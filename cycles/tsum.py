@@ -131,13 +131,13 @@ class Node:
 U128 = 1 << 128
 
 
-def push_bits(N, res, v, p3, o, dev, lost, k, l, tail_one):
+def push_bits(N, res, v, p3, o, dev, lost, k, l, tail_one, ncap=NCAP):
     """extend what is known about n_0 by the parity bits 1^k 0^l [1]"""
     for i in range(k + l + tail_one):
         b = 1 if (i < k or i == k + l) else 0
         if dev or lost:
             break
-        if N < NCAP and o < OCAP:  # refine the residue
+        if N < ncap and o < OCAP:  # refine the residue
             if (v & 1) != b:
                 res += 1 << N
                 v += p3
@@ -179,12 +179,14 @@ def n0_min(lb: int, N: int, res: int) -> int:
 
 
 class Prover:
-    def __init__(self, X0: int, c: Fraction, max_depth: int = 400):
+    def __init__(self, X0: int, c: Fraction, max_depth: int = 400, ncap: int = NCAP):
         self.X0 = X0
         self.c = Fraction(c)
         self.cf = self.c.numerator / self.c.denominator
         self.xf = float(X0)
         self.max_depth = max_depth
+        assert ncap <= NCAP
+        self.ncap = ncap  # a lower cap only serves to test the past-the-cap mode
         self.stats = Stats()
         self.fail_reason = None
 
@@ -199,7 +201,7 @@ class Prover:
         lb = st.lb
         if kind == KLUMP:
             lb = max(lb, need(xf + 1.0, al, ga))
-            N, res, _, _, _, dev, _ = push_bits(st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, 0, 0)
+            N, res, _, _, _, dev, _ = push_bits(st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, 0, 0, self.ncap)
         else:
             bound = 2.0 * xf + 3.0 if l >= 2 else xf + 1.0
             lb = max(lb, need(bound, al, ga))
@@ -208,7 +210,7 @@ class Prover:
             ga2 = (ga + 1.0) * f - INV2[l]
             lb = max(lb, need(xf + 1.0, al2, ga2))
             N, res, _, _, _, dev, _ = push_bits(
-                st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, l, 1 if kind == EXACT else 0
+                st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, l, 1 if kind == EXACT else 0, self.ncap
             )
         if dev:
             lb = max(lb, res + (1 << N))
@@ -249,7 +251,7 @@ class Prover:
         ga2 = (st.ga + 1.0) * f - INV2[l]
         lb = max(lb, need(xf + 1.0, al2, ga2))
         rho2 = min(st.rho, S2 / K2)
-        N, res, v, p3, o, dev, lost = push_bits(st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, l, 0)
+        N, res, v, p3, o, dev, lost = push_bits(st.N, st.res, st.v, st.p3, st.o, st.dev, st.lost, k, l, 0, self.ncap)
         if dev:
             lb = max(lb, res + (1 << N))
         h = mix(st.h, (k << 20) | (l << 4))

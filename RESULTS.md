@@ -1,7 +1,7 @@
 # Cycle-length bounds for the Collatz problem, reproduced
 
-Status as of 2026-12-28. Code: `cycles/`; tests: `python3 -m unittest discover -s tests -v`
-(21 tests, about 30 s, standard library only).
+Status as of 2026-12-28. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
+(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (27 tests, about 15 s).
 
 Map: T(n) = n/2 (n even), (3n+1)/2 (n odd). A cycle has **K odd** and **L even**
 members, so its length is K+L (in the plain 3n+1 map it is 2K+L). δ = log₂3.
@@ -20,6 +20,7 @@ X₀ means every cycle member is > X₀, from computer verification.
 | Hercher Remark 28 | K > 1.375·10¹¹ needs X₀ ≥ 3781·2⁶⁰ (or 2836·2⁶⁰ with Thm 27) | 3780.39·2⁶⁰ and 2835.29·2⁶⁰ | exact |
 | Hercher Thm 23 | no m-cycles for m ≤ 91 (bootstrap m₂ = 47, 67, 77, 82, 86, 88, 91; K → 7.94·10²¹) | identical sequence, final K ≥ 7.942·10²¹ > K₂(91) = 2.14·10²⁰ | exact |
 | Hercher Thm 27 | Σ T(nᵢ) ≤ (3/4)·K/X₀ (hand proof) | proved by automated case search (6 nodes, 16 leaf cases) | ✓ |
+| Hercher Cor 29 | computer-assisted K > 1.375·10¹¹ (5 weeks of an unpublished C++ program) | **re-proved independently** at X₀ = 2⁷¹ − 1 with c = 0.54174 (6.18·10¹⁰ cases, 29 min); see §5 | ✓ |
 | Steiner 1977 | no nontrivial 1-cycles | Rhin ⇒ K ≤ 96; exact integer search to K = 5000 finds only {1,2} | ✓ |
 
 The m-cycle exclusion is also re-derived independently of Hercher's bootstrap. For each m, the
@@ -31,8 +32,9 @@ every m ≤ 91 is excluded and m = 92 is the first with survivors. That is Herch
 
 **The current all-cycles bound.** Barina (2025) verified every n < 2⁷¹, so X₀ = 2⁷¹ − 1.
 Eliahou's method, and Hercher's Thm 27, still give only K ≥ 72,057,431,991 at this X₀, because
-2⁷¹ = 2048·2⁶⁰ < 2836·2⁶⁰. Hercher's computer-assisted Corollary 29 needs only X₀ ≥ 1536·2⁶⁰.
-Combining the two published results therefore gives:
+2⁷¹ = 2048·2⁶⁰ < 2836·2⁶⁰. Hercher's computer-assisted Corollary 29 needs only X₀ ≥ 1536·2⁶⁰,
+so combining the two published results already implies the next step. We re-proved the step
+with our own case search (§5), without relying on Hercher's program:
 
 > every nontrivial cycle has **K ≥ 137,528,045,312** odd members, length **K+L ≥ 217,976,794,617**
 > (3n+1 map: ≥ 355,504,839,929).
@@ -100,26 +102,51 @@ Rigour of the computations:
   count and a hash over every accepted case agree, which the tests check.
 - The roadmap thresholds are float estimates; the starred rows were confirmed rigorously.
 
-## 5. In progress: an independent Corollary 29 at 2⁷¹
+## 5. Independent proof of Corollary 29 at 2⁷¹
 
-To prove K ≥ 1.375·10¹¹ without Hercher's unpublished program, we need
-Σ T(nᵢ) ≤ c·K/X₀ with c ≤ 0.5417437… at X₀ = 2⁷¹ − 1. The case search
-(`cycles/tsum.py`, ported to `tsum-rs/`) uses Hercher's ideas:
-- the minimum after a block is above X₀ too;
-- residues of n₀ mod 2^N, with every leading sub-block re-tested once deeper runs fix the
-  residue;
-- past the 112-bit residue cap, the actual trajectory of the residue's integer.
+**Claim.** With X₀ = 2⁷¹ − 1 (Barina), every nontrivial cycle satisfies
+Σ T(nᵢ) ≤ 0.54174·K/X₀. By Hercher's Theorem 16, (K+L)/K then lies in (δ, δ + ε) with
+ε = 0.54174/(3 ln 2 · X₀). Interval arithmetic shows that the fraction with the smallest
+denominator in that window is 217,976,794,617 / 137,528,045,312. Hence K ≥ 137,528,045,312.
+The largest constant that works is c = 0.5417437…
 
-| c at X₀ = 2⁷¹ − 1 | result | nodes | time (18 threads) |
+**Method.** The case search (`cycles/tsum.py`, ported to `tsum-rs/`) proves that from any local
+minimum, some leading block of runs has Σ T(n_r) ≤ c·Σ k_r/X₀. Hercher's Thm 27 argument then
+gives the bound over the whole cycle. The search uses:
+- (F1) every minimum is > X₀ (Barina), including the one after the block;
+- (F2) l ≥ 2 ⇒ n ≥ 2X₀ + 3 (Hercher Lemma 9);
+- (F3) the parity pattern fixes n₀ mod 2^N. Every leading sub-block is re-tested whenever deeper
+  runs fix the residue more precisely (the idea in Hercher's Cor 29 proof).
+- Past 112 bits the search follows the actual trajectory of the residue's integer: a deviation
+  forces n₀ ≥ residue + 2¹¹². This is exact, and with a lowered cap it makes the same decisions
+  as continuing to refine the residue (tested).
+
+**The run** (18 threads on a loaded Mac; `results/tsum_X0_2_71_c_0.54174.json`):
+
+| c at X₀ = 2⁷¹ − 1 | result | nodes | time |
 |---|---|---|---|
 | 0.75 (Hercher Thm 27) | proved | 6 | instant |
 | 0.66 | proved | 1.09·10⁶ | 0.3 s |
 | 0.62 | proved | 7.77·10⁷ | 2.3 s |
 | 0.58 | proved | 2.90·10⁹ | 162 s |
-| 0.54174 (= 27087/50000, enough for K ≥ 137,528,045,312) | running | — | — |
+| **0.54174 = 27087/50000** | **proved** | **6.18·10¹⁰** (4.78·10¹¹ tests, 2.08·10¹¹ accepted cases) | **29 min** |
 
-Almost all nodes lie at 55–70 parity bits. These are runs of small k with l = 1 that keep the
-minima just above X₀, and only the residue argument at about 72 bits closes them.
+Details of the c = 0.54174 run:
+- The deepest case has 48 runs, and the residue cap of 112 bits was reached.
+- The largest accepted ratio is 0.5417399995. That is the margin c/(1 + 10⁻⁹) at work.
+- 80% of the nodes lie at 60–69 parity bits. These are runs of small k with l = 1 that keep the
+  minima just above X₀. Only the residue argument at about log₂(X₀/c) ≈ 72 bits closes them.
+- The hash over all accepted cases is `0x43a03603285829fb`. Any rerun must reproduce it.
+
+**Trust.**
+- The Python reference and the Rust port make bit-identical decisions. Node count, evaluation
+  count and the leaf hash agree for every c we compared, with and without the residue cap.
+- The full c = 0.54174 run is only feasible in Rust. Its rigor rests on the float-margin
+  argument in §4 and the facts (F1)–(F3).
+- The block argument and Theorem 16 are Hercher's (proofs in his paper; not re-proved here).
+
+For comparison, Hercher needed 5 weeks on 8 cores for c ≈ 0.406 (X₀ = 1536·2⁶⁰). The smaller
+X₀ makes his tree much larger: by his own Remark 30, time grows about 1.5% per 2⁶⁰ step.
 
 ## References
 

@@ -173,17 +173,27 @@ class BlockProver(unittest.TestCase):
             self.assertEqual((P.stats.nodes, P.stats.evals, P.stats.leaf_hash), (nodes, evals, h))
             self.assertLessEqual(P.stats.worst, float(c))
 
+    def test_past_the_cap_mode(self):
+        # with the residue cap lowered to 74 bits the search follows the trajectory of the
+        # residue's integer instead of refining; it must make exactly the same decisions
+        c = Fraction(17, 25)
+        P = Prover(BARINA_X0, c, ncap=74)
+        self.assertTrue(P.prove())
+        self.assertEqual(P.stats.max_bits, 74)
+        self.assertEqual((P.stats.nodes, P.stats.evals, P.stats.leaf_hash), self.REF[c])
+
     @unittest.skipUnless(os.path.exists(RUST_BIN), "tsum-rs not built (cargo build --release in tsum-rs/)")
     def test_rust_port_matches_reference(self):
-        for c, (nodes, evals, h) in self.REF.items():
-            for frontier in ("1", "1000"):
-                out = subprocess.run(
-                    [RUST_BIN, "--x0", str(BARINA_X0), "--c", f"{c.numerator}/{c.denominator}", "--frontier", frontier, "--quiet"],
-                    capture_output=True, text=True, check=True,
-                ).stdout
-                d = json.loads(out)
-                self.assertTrue(d["proved"])
-                self.assertEqual((d["nodes"], d["evals"], int(d["leaf_hash"], 16)), (nodes, evals, h))
+        cases = [(c, f, "112") for c in self.REF for f in ("1", "1000")] + [(Fraction(17, 25), "1000", "74")]
+        for c, frontier, ncap in cases:
+            out = subprocess.run(
+                [RUST_BIN, "--x0", str(BARINA_X0), "--c", f"{c.numerator}/{c.denominator}",
+                 "--frontier", frontier, "--ncap", ncap, "--quiet"],
+                capture_output=True, text=True, check=True,
+            ).stdout
+            d = json.loads(out)
+            self.assertTrue(d["proved"])
+            self.assertEqual((d["nodes"], d["evals"], int(d["leaf_hash"], 16)), self.REF[c])
 
     def test_target_constant(self):
         # c = 0.54174 at X0 = 2^71 - 1 forces K >= 137,528,045,312 (rigorous intervals)
@@ -199,6 +209,7 @@ class BlockProver(unittest.TestCase):
         self.assertEqual((d["x0"], d["c"]), (str(BARINA_X0), "27087/50000"))
         self.assertTrue(d["proved"])
         self.assertLessEqual(d["worst"], float(C_TARGET))
+        self.assertEqual((d["nodes"], d["evals"], d["leaf_hash"]), (61781920256, 477791096292, "0x43a03603285829fb"))
 
 
 class Steiner(unittest.TestCase):

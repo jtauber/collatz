@@ -6,7 +6,7 @@
 //! produce identical node counts, evaluation counts and leaf hashes; the Python
 //! version is the readable specification, this one is for the big runs.
 //!
-//! Usage: tsum --x0 <decimal> --c <p/q> [--threads N] [--frontier N] [--max-depth N]
+//! Usage: tsum --x0 <decimal> --c <p/q> [--threads N] [--frontier N] [--max-depth N] [--ncap N]
 //!        tsum --selftest
 
 use std::env;
@@ -132,13 +132,13 @@ struct Res {
 
 /// extend what is known about n_0 by the parity bits 1^k 0^l [1]
 #[inline]
-fn push_bits(mut r: Res, k: u32, l: u32, tail: u32) -> Res {
+fn push_bits(mut r: Res, k: u32, l: u32, tail: u32, ncap: u32) -> Res {
     for i in 0..(k + l + tail) {
         let b: u128 = if i < k || i == k + l { 1 } else { 0 };
         if r.dev || r.lost {
             break;
         }
-        if r.n < NCAP && r.o < OCAP {
+        if r.n < ncap && r.o < OCAP {
             // refine the residue
             if (r.v & 1) != b {
                 r.res += 1u128 << r.n;
@@ -201,6 +201,7 @@ struct Prover {
     xf: f64,
     cf: f64,
     max_depth: u32,
+    ncap: u32,
     t: Tables,
     progress: AtomicU64,
 }
@@ -219,7 +220,7 @@ impl Prover {
         let r;
         if kind == KLUMP {
             lb = lb.max(need(xf + 1.0, al, ga));
-            r = push_bits(st.resid(), k, 0, 0);
+            r = push_bits(st.resid(), k, 0, 0, self.ncap);
         } else {
             let bound = if l >= 2 { 2.0 * xf + 3.0 } else { xf + 1.0 };
             lb = lb.max(need(bound, al, ga));
@@ -227,7 +228,7 @@ impl Prover {
             let al2 = al * f;
             let ga2 = (ga + 1.0) * f - self.t.inv2[l as usize];
             lb = lb.max(need(xf + 1.0, al2, ga2));
-            r = push_bits(st.resid(), k, l, if kind == EXACT { 1 } else { 0 });
+            r = push_bits(st.resid(), k, l, if kind == EXACT { 1 } else { 0 }, self.ncap);
         }
         let (n, res) = (r.n, r.res);
         if r.dev {
@@ -282,7 +283,7 @@ impl Prover {
         lb = lb.max(need(xf + 1.0, al2, ga2));
         let q = s2 / (k2 as f64);
         let rho2 = if q < st.rho { q } else { st.rho };
-        let r = push_bits(st.resid(), k, l, 0);
+        let r = push_bits(st.resid(), k, l, 0, self.ncap);
         if r.dev {
             lb = lb.max(r.res + (1u128 << r.n));
         }
@@ -385,7 +386,7 @@ fn selftest() {
         let l = ((seed >> 8) % 7) as u32 + 1;
         let t = ((seed >> 16) % 2) as u32;
         let r0 = Res { n: 0, res: 0, v: 0, p3: 1, o: 0, dev: false, lost: false };
-        let Res { n, res, .. } = push_bits(r0, k, l, t);
+        let Res { n, res, .. } = push_bits(r0, k, l, t, NCAP);
         assert_eq!(n, k + l + t);
         let mut x = res;
         for i in 0..n {
@@ -413,8 +414,11 @@ fn main() {
     let frontier_target: usize = get("--frontier").map(|s| s.parse().unwrap()).unwrap_or(200_000);
     let max_depth: u32 = get("--max-depth").map(|s| s.parse().unwrap()).unwrap_or(400);
     let quiet = args.iter().any(|a| a == "--quiet");
+    // a lower residue cap only serves to test the past-the-cap mode against the Python reference
+    let ncap: u32 = get("--ncap").map(|s| s.parse().unwrap()).unwrap_or(NCAP);
+    assert!(ncap <= NCAP);
 
-    let p = Prover { x0, xf: x0 as f64, cf: cp as f64 / cq as f64, max_depth, t: tables(), progress: AtomicU64::new(0) };
+    let p = Prover { x0, xf: x0 as f64, cf: cp as f64 / cq as f64, max_depth, ncap, t: tables(), progress: AtomicU64::new(0) };
     let t0 = Instant::now();
     let mut total = Stats::new();
 
