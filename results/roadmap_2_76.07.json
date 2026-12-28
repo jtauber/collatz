@@ -1,0 +1,767 @@
+{
+ "X0": "79335756912210039590092",
+ "tests": [
+  "sdw5",
+  "sdw7",
+  "h17",
+  "h21",
+  "h27"
+ ],
+ "rows": [
+  {
+   "m": 1,
+   "K2": "6",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 2,
+   "K2": "20",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 3,
+   "K2": "46",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 4,
+   "K2": "92",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 5,
+   "K2": "172",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 6,
+   "K2": "307",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 7,
+   "K2": "536",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 8,
+   "K2": "922",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 9,
+   "K2": "1567",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 10,
+   "K2": "2644",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 11,
+   "K2": "4435",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 12,
+   "K2": "7407",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 13,
+   "K2": "12323",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 14,
+   "K2": "24876",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 15,
+   "K2": "40829",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 16,
+   "K2": "66906",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 17,
+   "K2": "109481",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 18,
+   "K2": "178919",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 19,
+   "K2": "292064",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 20,
+   "K2": "476254",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 21,
+   "K2": "775854",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 22,
+   "K2": "1262798",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 23,
+   "K2": "2053659",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 24,
+   "K2": "3337243",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 25,
+   "K2": "5419189",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 26,
+   "K2": "8794017",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 27,
+   "K2": "14261482",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 28,
+   "K2": "23114383",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 29,
+   "K2": "37441630",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 30,
+   "K2": "60617116",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 31,
+   "K2": "98088030",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 32,
+   "K2": "158645625",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 33,
+   "K2": "256473089",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 34,
+   "K2": "414444714",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 35,
+   "K2": "669439416",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 36,
+   "K2": "1080896157",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 37,
+   "K2": "1744585504",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 38,
+   "K2": "2814771843",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 39,
+   "K2": "4539869602",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 40,
+   "K2": "7319795812",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 41,
+   "K2": "11798199513",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 42,
+   "K2": "19010743728",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 43,
+   "K2": "30623454104",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 44,
+   "K2": "49315760101",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 45,
+   "K2": "79395940348",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 46,
+   "K2": "127789783813",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 47,
+   "K2": "205628485542",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 48,
+   "K2": "330798501563",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 49,
+   "K2": "532035383400",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 50,
+   "K2": "855495340955",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 51,
+   "K2": "1375302335372",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 52,
+   "K2": "2210472921792",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 53,
+   "K2": "3552071027113",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 54,
+   "K2": "5706769115144",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 55,
+   "K2": "9166717448432",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 56,
+   "K2": "14721593089965",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 57,
+   "K2": "23638266219861",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 58,
+   "K2": "37948847413643",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 59,
+   "K2": "60912431222564",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 60,
+   "K2": "97755177450057",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 61,
+   "K2": "156856355297881",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 62,
+   "K2": "251648837581723",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 63,
+   "K2": "403664034377283",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 64,
+   "K2": "647409827615893",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 65,
+   "K2": "1038184009650224",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 66,
+   "K2": "1664588328092433",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 67,
+   "K2": "2668568758797929",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 68,
+   "K2": "4277504868239208",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 69,
+   "K2": "6855587097189663",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 70,
+   "K2": "10986066555118240",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 71,
+   "K2": "17602914802436796",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 72,
+   "K2": "28201554176617379",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 73,
+   "K2": "45176112077873830",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 74,
+   "K2": "72359112187284721",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 75,
+   "K2": "115885032520042005",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 76,
+   "K2": "185571951756134530",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 77,
+   "K2": "297131905221990697",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 78,
+   "K2": "475706690185287552",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 79,
+   "K2": "761523431113804049",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 80,
+   "K2": "1218939942717018837",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 81,
+   "K2": "1950910415598190800",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 82,
+   "K2": "3122117554998144462",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 83,
+   "K2": "4995960251655486868",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 84,
+   "K2": "7993691124932927190",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 85,
+   "K2": "12788960815575642272",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 86,
+   "K2": "20458956007115442965",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 87,
+   "K2": "32725989527132044235",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 88,
+   "K2": "52343646864931908119",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 89,
+   "K2": "83713939779648861162",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 90,
+   "K2": "133873592935670001426",
+   "candidates": 0,
+   "survivors": [],
+   "kills": {}
+  },
+  {
+   "m": 91,
+   "K2": "214070138568819853622",
+   "candidates": 1,
+   "survivors": [],
+   "kills": {
+    "h21": 1
+   }
+  },
+  {
+   "m": 92,
+   "K2": "342280354457351440494",
+   "candidates": 1,
+   "survivors": [],
+   "kills": {
+    "h21": 1
+   }
+  },
+  {
+   "m": 93,
+   "K2": "547234195125196792378",
+   "candidates": 2,
+   "survivors": [],
+   "kills": {
+    "h21": 2
+   }
+  },
+  {
+   "m": 94,
+   "K2": "874843751048660550338",
+   "candidates": 4,
+   "survivors": [],
+   "kills": {
+    "h21": 4
+   }
+  },
+  {
+   "m": 95,
+   "K2": "1398473997789584924816",
+   "candidates": 6,
+   "survivors": [],
+   "kills": {
+    "h21": 6
+   }
+  },
+  {
+   "m": 96,
+   "K2": "2235350030358676964573",
+   "candidates": 8,
+   "survivors": [],
+   "kills": {
+    "h21": 8
+   }
+  },
+  {
+   "m": 97,
+   "K2": "3572765488019917734409",
+   "candidates": 8,
+   "survivors": [],
+   "kills": {
+    "h21": 8
+   }
+  },
+  {
+   "m": 98,
+   "K2": "5709944478869764460190",
+   "candidates": 8,
+   "survivors": [],
+   "kills": {
+    "h21": 8
+   }
+  },
+  {
+   "m": 99,
+   "K2": "9124902237204461529294",
+   "candidates": 14,
+   "survivors": [],
+   "kills": {
+    "h21": 10,
+    "sdw7+h21": 4
+   }
+  },
+  {
+   "m": 100,
+   "K2": "14581226547233098295562",
+   "candidates": 16,
+   "survivors": [],
+   "kills": {
+    "h21": 16
+   }
+  },
+  {
+   "m": 101,
+   "K2": "23298605393776639281764",
+   "candidates": 25,
+   "survivors": [],
+   "kills": {
+    "h21": 25
+   }
+  },
+  {
+   "m": 102,
+   "K2": "37225139954599667683273",
+   "candidates": 43,
+   "survivors": [
+    {
+     "K": "205632218873398596256",
+     "L": "120287136981023372109",
+     "Lambda": "8.9007552E-23",
+     "gcd": 1,
+     "m2": 90
+    },
+    {
+     "K": "31150961018190238869556",
+     "L": "18222144057067815701225",
+     "Lambda": "3.9910132E-25",
+     "gcd": 1,
+     "m2": 101
+    }
+   ],
+   "kills": {
+    "h21": 39,
+    "sdw7+h21": 2
+   }
+  }
+ ]
+}

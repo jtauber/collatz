@@ -1,0 +1,24 @@
+# collatz
+
+Computational reproduction of the known lower bounds on nontrivial Collatz cycles
+(Eliahou; Steiner; Simons–de Weger; Hercher), with rigorous interval arithmetic.
+Standard-library Python 3 only, plus one optional dependency-free Rust program
+for the large case-tree proof. See [RESULTS.md](RESULTS.md) for findings.
+
+```
+cycles/numbers.py      interval arithmetic on Decimal (certified comparisons), delta = log2 3
+cycles/cf.py           continued fraction of delta, smallest-denominator search, lattice strip enumeration
+cycles/all_cycles.py   Eliahou-type bounds for every cycle; threshold staircase
+cycles/chain.py        exact chain equation for m-cycles; 1-cycle solver
+cycles/steiner.py      Steiner's theorem end to end (Rhin bound + exhaustive search)
+cycles/sdw.py          Simons–de Weger: c_m, Lemma 7, K1, J2, K2, Lemma 10
+cycles/mcycles.py      candidate search + Hercher Thm 21/17/27 tests; bootstrap; verification roadmap
+cycles/run_mcycles.py  CLI: python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
+cycles/tsum.py         automated case-tree proof of  sum T(n_i) <= c K / X0  (Hercher Thm 27 / Cor 29 style);
+                       the readable reference implementation
+tsum-rs/               the same prover in Rust (bit-for-bit identical decisions), multithreaded:
+                         cargo build --release --manifest-path tsum-rs/Cargo.toml
+                         tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
+tests/                 python3 -m unittest discover -s tests -v
+results/               JSON/text output of the m-cycle runs
+```
