@@ -19,6 +19,8 @@ cycles/tsum.py         automated case-tree proof of  sum T(n_i) <= c K / X0  (He
 tsum-rs/               the same prover in Rust (bit-for-bit identical decisions), multithreaded:
                          cargo build --release --manifest-path tsum-rs/Cargo.toml
                          tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
+cycles/variants.py     the same methods for n/2, (a n + d)/2: 3n-1, 5n+1, 5n-1 (maps with real cycles)
+cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
 terras/                Lean 4 + Mathlib: complete proof of Terras's density theorem (see terras/README.md)
 tests/                 python3 -m unittest discover -s tests -v
 results/               JSON/text output of the m-cycle runs

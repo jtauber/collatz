@@ -18,6 +18,9 @@ from cycles.numbers import I, delta, set_precision
 from cycles.steiner import steiner
 from cycles.all_cycles import eps_linear
 from cycles.tsum import Prover, push_bits
+from cycles.variants import (MAPS, Map, approximation_kind, census, eliahou_bound, one_circuit_range,
+                             product_formula_holds, stopping_stats, stopping_time_counts,
+                             stopping_time_histogram)
 
 SDW_X0 = 5 * 2**60  # Simons-de Weger (2010)
 HERCHER_X0 = 695 * 2**60  # Hercher (2023)
@@ -222,6 +225,123 @@ class Steiner(unittest.TestCase):
         self.assertEqual(solve_chain([1], [1]), [1])
         self.assertEqual(solve_chain([1, 1], [1, 1]), [1, 1])
         self.assertIsNone(solve_chain([2], [1]))
+
+
+KNOWN_CYCLE_MINIMA = {"3n+1": [1], "3n-1": [1, 5, 17], "5n+1": [1, 13, 17], "5n-1": [1]}
+
+
+def rational_cycles(m: Map, max_len: int) -> set:
+    """Every cycle with at most max_len members, from the fixed point of each parity word
+    (Boehm-Sontacchi): x_N = (a^K x_0 + E)/2^N, so x_0 = E/(2^N - a^K)."""
+    found = set()
+    for N in range(1, max_len + 1):
+        for w in range(1 << N):
+            A, E = 1, 0
+            for i in range(N):
+                if w >> i & 1:
+                    A, E = A * m.a, E * m.a + m.d * (1 << i)
+            D = (1 << N) - A
+            if E % D or E // D < 1:
+                continue
+            x = x0 = E // D
+            for i in range(N):  # the word must really be x0's parity vector
+                if x & 1 != w >> i & 1:
+                    break
+                x = m.T(x)
+            else:
+                orbit = [x0]
+                while (y := m.T(orbit[-1])) != x0:
+                    orbit.append(y)
+                found.add(min(orbit))
+    return found
+
+
+class Variants(unittest.TestCase):
+    def test_census_finds_known_cycles(self):
+        for name, m in MAPS.items():
+            cen = census(m, 10**4)
+            self.assertEqual([c.min for c in cen.cycles], KNOWN_CYCLE_MINIMA[name], name)
+            self.assertTrue(all(product_formula_holds(m, c) for c in cen.cycles))
+            self.assertGreater(cen.K_bound, 100)
+            if m.a == 3:
+                self.assertEqual(cen.excluded, [])  # every other n <= X0 drops below itself
+
+    def test_census_against_rational_cycles(self):
+        for name, m in MAPS.items():
+            cen = census(m, 10**4)
+            short = {c.min for c in cen.cycles if c.N <= 14}
+            self.assertEqual(short, rational_cycles(m, 14), name)
+
+    def test_eliahou_agrees_with_3n_plus_1_code(self):
+        for X0 in (10**5, BARINA_X0):
+            f = eliahou_bound(Map(3, 1), X0)
+            b = cycle_bound(X0, "eliahou")
+            self.assertEqual((f.denominator, f.numerator), (b.K, b.length))
+
+    def test_eliahou_bound_is_attained_by_known_cycles(self):
+        cases = {"3n-1": [(5, 2, 3), (17, 7, 11)], "5n+1": [(13, 3, 7), (17, 3, 7)]}
+        for name, cs in cases.items():
+            m = MAPS[name]
+            for x, K, N in cs:
+                f = eliahou_bound(m, x - 1)
+                self.assertEqual((f.denominator, f.numerator), (K, N), (name, x))
+
+    def test_cycles_sit_at_good_approximations(self):
+        self.assertEqual(approximation_kind(MAPS["3n-1"], 11, 7), "semiconvergent")
+        self.assertEqual(approximation_kind(MAPS["3n-1"], 3, 2), "convergent")
+        self.assertEqual(approximation_kind(MAPS["5n+1"], 5, 2), "semiconvergent")
+        self.assertEqual(approximation_kind(MAPS["5n+1"], 7, 3), "convergent")
+        self.assertEqual(approximation_kind(MAPS["5n+1"], 9, 4), "semiconvergent")  # (2 + 7)/(1 + 3)
+        self.assertEqual(approximation_kind(MAPS["5n+1"], 12, 5), "other")
+
+    def test_one_circuits(self):
+        expect = {"3n+1": [(1, 1, 1)], "3n-1": [(1, 1, 0), (5, 2, 1)],
+                  "5n+1": [(1, 2, 3), (13, 3, 4)], "5n-1": [(1, 1, 1)]}
+        for name, m in MAPS.items():
+            cr = one_circuit_range(m, 10**40)
+            self.assertEqual([(c.min, c.K, c.L) for c in cr.circuits], expect[name], name)
+            self.assertGreater(cr.Q, 10**40)
+            self.assertLess(cr.K_searched, 150)
+
+    def test_stopping_counts_brute_force(self):
+        # coefficient stopping time read off each residue's parity vector directly
+        for a in (3, 5):
+            k = 14
+            first, alive = stopping_time_counts(a, k)
+            m = Map(a, 1)
+            cnt = [0] * (k + 1)
+            for r in range(1 << k):
+                x, o = r + (1 << 60), 0
+                for j in range(1, k + 1):
+                    o += x & 1
+                    x = m.T(x)
+                    if a**o < 2**j:
+                        cnt[j] += 1
+                        break
+            # a class mod 2^j holds 2^(k-j) residues mod 2^k
+            self.assertEqual(cnt, [f << (k - j) for j, f in enumerate(first)], a)
+            self.assertEqual(sum(cnt) + alive[k], 1 << k)
+
+    def test_stopping_time_histogram_exact(self):
+        for name, m in MAPS.items():
+            s = stopping_stats(m.a, 40)
+            h = stopping_time_histogram(m, 1 << 12, 1 << 13, 60)
+            for j in range(1, 13):
+                self.assertEqual(h["hist"][j], s.first[j] << (12 - j), (name, j))
+
+    def test_sigma_equals_tau_except_5n_plus_1_cycle_minima(self):
+        for name, m in MAPS.items():
+            h = stopping_time_histogram(m, 2, 1 << 12, 200)
+            self.assertEqual(h["mismatch"], [13, 17] if name == "5n+1" else [], name)
+
+    def test_stopping_constants(self):
+        s3 = stopping_stats(3, 1000)
+        self.assertEqual(s3.p_finite, (1, 1))
+        lo, hi = s3.mean
+        self.assertTrue(lo <= Fraction("3.49265185218645") <= hi and hi - lo < Fraction(1, 10**13))
+        s5 = stopping_stats(5, 2500)
+        lo, hi = s5.p_finite
+        self.assertTrue(lo <= Fraction("0.82397421543788") <= hi and hi - lo < Fraction(1, 10**8))
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # Cycle-length bounds for the Collatz problem, reproduced
 
-Status as of 2026-12-28. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
-(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (27 tests, about 15 s).
+Status as of 2026-12-29. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
+(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (37 tests, about 20 s).
 
 Map: T(n) = n/2 (n even), (3n+1)/2 (n odd). A cycle has **K odd** and **L even**
 members, so its length is K+L (in the plain 3n+1 map it is 2K+L). δ = log₂3.
@@ -148,6 +148,123 @@ Details of the c = 0.54174 run:
 For comparison, Hercher needed 5 weeks on 8 cores for c ≈ 0.406 (X₀ = 1536·2⁶⁰). The smaller
 X₀ makes his tree much larger: by his own Remark 30, time grows about 1.5% per 2⁶⁰ step.
 
+## 6. The same methods on 3n−1, 5n+1 and 5n−1
+
+Code: `cycles/variants.py`; run `python3 -m cycles.run_variants` (output in
+`results/variants.{json,txt,log}`, 10 tests). The maps are T(n) = n/2 (n even),
+(an + d)/2 (n odd). 3n−1 is 3n+1 on the negative integers (n ↦ −n), and 5n−1 is
+5n+1 on the negative integers.
+
+Why: these maps have cycles. A bound that is wrong, or proves more than it should, would
+rule out cycles that exist. Running the same code on them tests it, and shows which
+ingredient makes 3n+1 different.
+
+**Cycles.** Multiplying T(n)/n around a cycle gives the exact product formula
+2^N = ∏_{odd members} (a + d/nᵢ), with N = K + L. So cycles of the d > 0 maps have N/K just
+*above* log₂a, and cycles of the d < 0 maps just *below* it.
+
+The census iterates every odd n ≤ X₀ until one of three things happens:
+- it drops below n, so n is not a cycle minimum;
+- it returns to n, so the census has found a cycle;
+- the excluded case: n could now only be the minimum of a cycle with K above the target.
+
+The excluded case covers the 5n±1 orbits that keep growing. After s steps at x > 2ᵗn, a cycle
+with minimum n has N ≥ s + t + 1, since each step at most halves. And N ≤ K·log₂(a + d/n) for
+d > 0, or N < K·log₂a for d < 0. Members ≥ n also give an Eliahou bound of their own.
+
+Cycles with every member above X₀ fall to Eliahou's bound at X₀. Everything in the first table
+is rigorous and assumes no published verification:
+
+| map | census of odd n ≤ X₀ | n excluded by the length argument | every other cycle has | first fraction not excluded |
+|---|---|---|---|---|
+| 3n+1 (control) | 10⁹ | 0 | K ≥ 47,468, N ≥ 75,235 | 75235/47468, semiconvergent above log₂3 |
+| 3n−1 | 10⁹ | 0 | K ≥ 31,867, N ≥ 50,508 | 50508/31867, convergent below log₂3 |
+| 5n+1 | 10⁷ | 1,760,445 (35.2%) | K ≥ 8,651 | 20087/8651, convergent above log₂5 |
+| 5n−1 | 10⁷ | 1,760,237 (35.2%) | K ≥ 4,004 | 9297/4004, convergent below log₂5 |
+
+| map | cycle (min … max) | K | L | circuits | N/K | parity from the minimum |
+|---|---|---|---|---|---|---|
+| 3n+1 | 1, 2 | 1 | 1 | 1 | 2/1 convergent | 10 |
+| 3n−1 | 1 (fixed point) | 1 | 0 | 1 | 1/1 convergent | 1 |
+| 3n−1 | 5 … 10 | 2 | 1 | 1 | 3/2 convergent | 110 |
+| 3n−1 | 17 … 136 | 7 | 4 | 2 | 11/7 semiconvergent | 11110111000 |
+| 5n+1 | 1 … 8 | 2 | 3 | 1 | 5/2 semiconvergent | 11000 |
+| 5n+1 | 13 … 208 | 3 | 4 | 1 | 7/3 convergent | 1110000 |
+| 5n+1 | 17 … 108 | 3 | 4 | 2 | 7/3 convergent | 1100100 |
+| 5n−1 | 1, 2 | 1 | 1 | 1 | 2/1 convergent | 10 |
+
+- **The bounds never rule out a real cycle, and they are sharp.** Take X₀ = min − 1 for each
+  nontrivial known cycle. Eliahou's smallest denominator is then *exactly* that cycle's (K, N):
+  (2, 3) and (7, 11) for 3n−1, (3, 7) twice for 5n+1. The method finds the real cycles as the
+  first fractions it cannot exclude.
+- **Cycles sit at the best rational approximations of log₂a, on the side the sign of d dictates.**
+  Every known N/K is a convergent or semiconvergent: 1/1, 3/2, 11/7 below log₂3 = 1.58496…;
+  5/2, 7/3 above log₂5 = 2.32193…; 2/1 below log₂5. The first fraction a census cannot exclude
+  is again a convergent or semiconvergent on the right side (last column above). For 3n+1 none
+  of these is close enough to be a cycle: the gap must be below about 1/(3 X₀ ln 2).
+- **The census independently matches closed-form enumeration.** Solving x₀ = E/(2^N − a^K)
+  for every parity word of length N ≤ 14 (Böhm–Sontacchi) gives exactly the cycles the census
+  lists with N ≤ 14, for all four maps (test).
+- **1-circuits (Steiner).** Exhaustive search for K ≤ 136 finds the following. Beyond that, the
+  continued fraction excludes every K < 3.5·10⁴⁰ (log₂3) or < 2.1·10⁴⁰ (log₂5): a 1-circuit
+  needs |N − K log₂a| < 3·2^−K.
+  - 3n+1: only {1, 2}.
+  - 3n−1: {1} and {5, 7, 10}. The 17-cycle is a 2-circuit.
+  - 5n+1: {1, 3, 8, 4, 2} and the cycle at 13. The cycle at 17 is a 2-circuit.
+  - 5n−1: only {1, 2}.
+
+  For 3n+1, Steiner's theorem covers every K via Rhin's bound for log 3/log 2. We have no such
+  bound coded for log 5/log 2.
+
+**Stopping times.** Terras's bijection holds for every odd a and d: the parity vectors of the
+residues mod 2^k are all 2^k words, each once. So the distribution of the coefficient
+stopping time τ depends on a alone. τ is the first j with a^{o_j} < 2^j, where o_j counts the
+odd steps among the first j. Exact counts up to j = 4000, plus a Chernoff tail bound, give:
+
+| a | P(τ < ∞) | E[τ given τ < ∞] | 2^j·P(τ = j) for j = 1…14 |
+|---|---|---|---|
+| 3 | 1 (Terras) | 3.49265185218642 | 1, 1, 0, 1, 2, 0, 3, 7, 0, 12, 0, 30, 85, 0 |
+| 5 | 0.823974215437878 ± 10⁻¹⁵ | 5.55996792728 ± 10⁻¹¹ | 1, 0, 1, 0, 2, 0, 5, 0, 0, 14, 0, 56, 0, 202 |
+| 7 | 0.699248646904997 | 2.59328496251410 | 1, 0, 1, 0, 0, 2, 0, 0, 7, 0, 0, 30, 0, 0 |
+
+- **d does not matter.** For n ∈ [2²⁰, 2²¹), the number of n with stopping time σ(n) = j is
+  exactly 2^{20−j} times the count of words, for every j ≤ 20. This holds in all four maps.
+- **σ = τ** for every 2 ≤ n < 2²² in all four maps, with two exceptions: 13 and 17 under 5n+1,
+  its nontrivial cycle minima.
+  - The exceptions are forced. For d > 0 the product formula says the coefficient walk of a
+    cycle minimum has dropped by the end of the cycle, yet the orbit never goes below n.
+  - So Terras's coefficient stopping time conjecture for 3n+1 (σ = τ for all n ≥ 2) would rule
+    out nontrivial cycles.
+  - The 3n−1 cycle minima 5 and 17 do not break it: for d < 0 the product is < 1, and
+    σ = τ = ∞.
+  - For 3n±1 the comparison uses a 5000-step cap and decides every n. The largest stopping
+    times below 2²² are 224 for 3n+1 and 238 for 3n−1. The only n left open are the cycle
+    minima 5 and 17 of 3n−1, which never drop.
+  - For 5n±1 the cap is 200 steps, and n whose σ and τ both exceed it are not compared.
+- **What makes 3 special.** The walk adds log₂a − 1 or −1 with equal odds, so it drifts down
+  exactly when log₂a < 2, i.e. a < 4. For a = 5, the fraction of residue classes mod 2^k not
+  yet dropped by step k falls only to 17.6%.
+  - For 5n+1, σ ≥ τ, so for every k at least 17.6% of all integers (in density) stay above
+    their starting value for k steps.
+  - The census sees it: about 35% of odd n ≤ X₀ (twice 17.6%, since every even n drops at once)
+    neither drop nor return.
+  - This does not prove that any orbit diverges; as far as I know none has been proved to for
+    5n+1.
+- **The Lean proof's weight √3 is almost optimal.** In `terras/Terras/Tail.lean` the weight √3
+  gives decay rate 0.034668 per step. The optimal Chernoff weight β/(1−β) = 1.7095 gives
+  0.034688. That argument (ρ = (1+√a)/(2√2) < 1) works for a < 3.34. The general dichotomy is
+  a < 4.
+
+**What is proved here.**
+- *Exact or rigorous:* the census (integer iteration), the Eliahou intervals (interval
+  arithmetic), the bounds for excluded n, the 1-circuit range, the word counts, and the
+  Chernoff tail brackets.
+- *Empirical comparisons:* P(σ ≤ 200) in a window, which agrees with theory to about 10⁻⁴.
+- The census bounds assume nothing beyond the code. In particular they assume no published
+  verification.
+- The full run takes 10–13 minutes on 16 processes. Most of it is the 5n±1 censuses, whose
+  growing orbits run up to 20,736 steps.
+
 ## References
 
 - S. Eliahou, *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*, Discrete Math. 118 (1993).
@@ -161,3 +278,6 @@ X₀ makes his tree much larger: by his own Remark 30, time grows about 1.5% per
   arXiv:2602.10466 (2026).
 - G. Rhin, *Approximants de Padé et mesures effectives d'irrationalité*, Progr. Math. 71 (1987).
 - R. Steiner, *A theorem on the Syracuse problem*, Proc. 7th Manitoba Conf. (1977).
+- R. Terras, *A stopping time problem on the positive integers*, Acta Arith. 30 (1976).
+- C. Böhm, G. Sontacchi, *On the existence of cycles of given length in integer sequences like
+  x_{n+1} = x_n/2 if x_n even, and x_{n+1} = 3x_n + 1 otherwise*, Atti Accad. Naz. Lincei 64 (1978).
