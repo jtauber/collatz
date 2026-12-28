@@ -1,0 +1,19 @@
+name = "terras"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Terras"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false  # no Mathlib copyright header in this project
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.38.0-rc2"
+
+[[lean_lib]]
+name = "Terras"
