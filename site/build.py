@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -51,6 +52,7 @@ PAGES_DIR = SITE_DIR / "pages"
 DIAGRAMS_DIR = SITE_DIR / "diagrams"
 DERIVATIONS_DIR = SITE_DIR / "derivations"
 OUTLINES_DIR = SITE_DIR / "outlines"
+CHARTS_DIR = SITE_DIR / "charts"
 PANTRY_DIR = SITE_DIR / "pantry"
 SOURCE_URL = "https://github.com/jtauber/collatz"
 
@@ -64,7 +66,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -141,6 +143,57 @@ def derivation(name: str) -> str:
     return f'<div class="derivation"><script>{script}</script></div>'
 
 
+SUPERSCRIPT = re.compile("[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+")
+
+
+def sup(text: str) -> str:
+    """Escape text for HTML, with runs of Unicode superscript digits as <sup> markup.
+
+    The Unicode digits come from different blocks, so fonts draw ¹²³ unlike ⁰⁴⁵⁶⁷⁸⁹."""
+    return SUPERSCRIPT.sub(lambda m: "<sup>" + m[0].translate(str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "0123456789")) + "</sup>",
+                           html.escape(text))
+
+
+def chart(name: str) -> str:
+    """charts/name.json drawn by charts.js, with the same numbers in a table under it.
+
+    The table is written here, so the values are on the page without JavaScript."""
+    path = CHARTS_DIR / f"{name}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        series, rows = data["series"], data["milestones"]
+        e = sup
+        legend = "".join(f'<li><span class="key s{k + 1}"></span>{e(s["name"])} <span class="muted">{e(s["detail"])}</span></li>'
+                         for k, s in enumerate(series))
+        named: dict[str, list[str]] = {}
+        for r in data["records"]:
+            named.setdefault(r["who"], []).append(str(r["value"]))
+        best = ", ".join(f"{e(who)} {' and '.join(values)}" for who, values in named.items())
+        legend += (f'<li><span class="key ref"></span>Best in Lean elsewhere: {best}</li>'
+                   + ('' if rows[-1]["checked"] == "yes" else
+                      '<li><span class="key open"></span>Hollow end: independent check in progress</li>'))
+        head = "".join(f"<th>{e(s['name'])}</th>" for s in series)
+        body = "".join(
+            f"<tr><td>{e(r['label'])}</td><td><code>{e(r['file'])}</code></td>"
+            + "".join(f"<td>{r[s['key']]}</td>" for s in series)
+            + f"<td>{e(r['checked'])}</td></tr>" for r in rows)
+        refs = "".join(
+            f"<tr><td>{e(r['who'])}</td><td>{e(r.get('note', ''))}</td>"
+            + "".join(f"<td>{r['value'] if r['series'] == s['key'] else ''}</td>" for s in series)
+            + "<td></td></tr>" for r in data["records"])
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name}: {problem}")
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<figure class="chart" id="chart-{name}">'
+            f'<div class="chart-title">{e(data["title"])}</div><p class="chart-sub">{e(data["subtitle"])}</p>'
+            f'<ul class="legend">{legend}</ul>'
+            f'<div class="plot-wrap"><div class="plot"></div><div class="tip" role="status" hidden></div></div>'
+            f'<details class="chart-table"><summary>Table</summary><table>'
+            f'<thead><tr><th>Milestone</th><th>Lean file</th>{head}<th>Checked independently</th></tr></thead>'
+            f'<tbody>{body}{refs}</tbody></table></details>'
+            f'<script type="application/json">{blob}</script></figure>')
+
+
 OUTLINES: dict[str, dict] = {}
 
 
@@ -158,10 +211,10 @@ def directives(ryland: Ryland, context: dict) -> dict:
     def expand(m: re.Match) -> str:
         kind, name = m[1], m[2]
         uses.add(kind)
-        return {"diagram": diagram, "derivation": derivation, "outline": outline}[kind](name)
+        return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
-    return {**context, "content": content, "needs_player": "derivation" in uses}
+    return {**context, "content": content, "needs_player": "derivation" in uses, "needs_chart": "chart" in uses}
 
 
 BACK = ('<a href="{root}index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);'
@@ -182,8 +235,14 @@ def build_outlines() -> None:
             page.build()
         except Mistake as mistake:
             raise SystemExit(f"Not built. {mistake}")
+        # The link goes inside the side column: Euleri lays <main> out as a two-column
+        # grid on wide screens, and a direct child of <main> takes the first cell,
+        # pushing the sentences into the narrow column.
         written = page.out.read_text(encoding="utf-8")
-        page.out.write_text(written.replace("<main>", "<main>\n" + BACK.format(root=ryland.url_root), 1), encoding="utf-8")
+        side = '<div class="side">\n'
+        if written.count(side) != 1:
+            raise SystemExit(f"Not built. {page.out.name}: expected one {side.strip()} to hold the link home.")
+        page.out.write_text(written.replace(side, side + BACK.format(root=ryland.url_root) + "\n", 1), encoding="utf-8")
         OUTLINES[path.stem] = {"title": page.settings["title"], "description": page.settings["description"]}
 
 
@@ -202,6 +261,8 @@ def main() -> None:
     ryland.write_output("player.js", player())
     ryland.add_hash("site.css")
     ryland.add_hash("player.js")
+    ryland.write_output("charts.js", (PANTRY_DIR / "charts.js").read_text(encoding="utf-8"))
+    ryland.add_hash("charts.js")
     build_outlines()
 
     pages = []

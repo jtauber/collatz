@@ -12,6 +12,7 @@
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
 <link rel="stylesheet" href="{{ calc_url('site.css') }}">
 {% if needs_player %}<script src="{{ calc_url('player.js') }}"></script>{% endif %}
+{% if needs_chart %}<script src="{{ calc_url('charts.js') }}" defer></script>{% endif %}
 </head>
 <body>
 <header class="bar">

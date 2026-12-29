@@ -215,6 +215,8 @@ Each further climb costs more verification. By the route proved in Lean, and by 
 
 mmusson/collatz checks every ${n} < 293,601,280$ in the kernel, a little beyond $2^(28)$, with a residue sieve of its own. From that it proves the same ${K} ≥ 47,468$ with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at $2^(24)$, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, `mcycle_bound_uncond` is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.
 
+Since then, climbs charged two and three at a time have taken the same check to $2^(38)$ much further: Lean now proves at least 78 climbs with no hypothesis, and 122 given $2^(71)$. That work is on [the frontier](../frontier/).
+
 ## The Lean development
 
 {{diagram: lean-cycles}}

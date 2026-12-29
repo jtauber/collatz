@@ -96,3 +96,64 @@ euleri-derivation{margin:0}
 .pager a span{font-size:.8rem;color:var(--dusk)}
 .pager .next{text-align:right;margin-left:auto}
 .pager a:hover{color:var(--rose)}
+
+/* the dashboard on the overview page */
+.updated{font-weight:600;color:var(--amber)}
+.status{display:grid;gap:.8rem;margin:1.4rem 0;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.tile{display:grid;align-content:start;gap:.2rem;padding:.9rem 1rem;border-radius:10px;background:rgb(var(--tint) / .1)}
+.tile .label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dusk)}
+.tile .value{font-size:2.3rem;font-weight:300;line-height:1.15;color:var(--teal)}
+.tile .note{font-size:.88rem;line-height:1.45;color:var(--soft)}
+.facts .tag{display:inline-block;margin-left:.4rem;padding:0 .45rem;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;vertical-align:.1em;color:var(--amber);border:1px solid currentColor}
+.facts li a{white-space:nowrap}
+
+/* charts drawn by charts.js; series colours checked for contrast and colour blindness on both surfaces */
+:root{--series-1:#16afa5;--series-2:#ce8b32}
+:root[data-theme=light]{--series-1:#059488;--series-2:#b26a08}
+.chart{margin:2rem 0}
+.chart-title{font-size:1.15rem;font-weight:500}
+.chart-sub{margin:.2rem 0 .6rem;color:var(--soft);font-size:.92rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:0 0 .4rem;padding:0;list-style:none;font-size:.85rem;color:var(--ink)}
+.legend .muted{color:var(--dusk)}
+.key{display:inline-block;width:18px;height:0;margin-right:.45rem;vertical-align:.3em;border-top:2px solid}
+.key.s1{border-color:var(--series-1)}
+.key.s2{border-color:var(--series-2)}
+.key.ref{border-top:1.5px dashed var(--dusk)}
+.key.open{width:10px;height:10px;border:2px solid var(--dusk);border-radius:50%;vertical-align:-.05em}
+.plot-wrap{position:relative}
+.plot{min-height:300px}
+.plot svg{display:block;overflow:visible;font-family:Inter,system-ui,sans-serif}
+.plot svg:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:4px}
+.plot .grid{stroke:rgb(var(--tint) / .22);stroke-width:1}
+.plot .tick{fill:var(--dusk);font-size:12px;font-variant-numeric:tabular-nums}
+.plot .ref{stroke:var(--dusk);stroke-width:1.5;stroke-dasharray:6 4}
+.plot .ref-label{fill:var(--dusk);font-size:12px}
+.plot .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.plot .line.s1{stroke:var(--series-1)}
+.plot .line.s2{stroke:var(--series-2)}
+.plot .dot{stroke:var(--bg);stroke-width:2}
+.plot .dot.s1{fill:var(--series-1)}
+.plot .dot.s2{fill:var(--series-2)}
+.plot .dot.open{fill:var(--bg);stroke-width:2}
+.plot .dot.open.s1{stroke:var(--series-1)}
+.plot .dot.open.s2{stroke:var(--series-2)}
+.plot .end-label{fill:var(--ink);font-size:13px;font-weight:600}
+.plot .cross{stroke:rgb(var(--tint) / .6);stroke-width:1}
+.tip{position:absolute;top:0;z-index:2;max-width:16rem;padding:.55rem .7rem;border-radius:8px;background:var(--bg);border:1px solid rgb(var(--tint) / .45);box-shadow:0 4px 18px rgb(0 0 0 / .25);font-size:.82rem;line-height:1.4;pointer-events:none}
+.tip-head{font-weight:500;margin-bottom:.2rem}
+.tip-row b{font-weight:600;margin-right:.2rem}
+.tip-note{margin-top:.3rem;color:var(--dusk)}
+.chart-table summary{cursor:pointer;color:var(--dusk);font-size:.85rem;margin-top:.4rem}
+.chart-table table{width:100%;margin-top:.5rem;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.chart-table th,.chart-table td{padding:.25rem .5rem;border-bottom:1px solid rgb(var(--tint) / .2);text-align:left}
+
+/* the box on the overview page that says what may be new */
+.novel{margin:1.6rem 0;padding:1.1rem 1.3rem 1.2rem;border-radius:10px;border:1px solid rgb(var(--tint) / .35);border-left:4px solid var(--amber);background:rgb(var(--tint) / .08)}
+.novel-title{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.novel .lead{margin:.35rem 0 .9rem}
+.novel ol{display:grid;gap:.85rem;margin:0;padding-left:1.4rem}
+.novel li::marker{color:var(--dusk)}
+.novel .sure{display:block;margin-top:.25rem;font-size:.85rem;color:var(--dusk)}
+.novel .fine{margin:.9rem 0 0;font-size:.85rem;color:var(--soft)}
+.tile sup{line-height:0}
+.tile .value sup{font-size:.5em;vertical-align:.85em}

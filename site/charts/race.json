@@ -1,0 +1,135 @@
+{
+  "title": "Race to the records",
+  "subtitle": "The fewest climbs a nontrivial cycle could have, as proved in Lean at each milestone on 29 December 2026, against the best Lean results elsewhere.",
+  "y": {
+    "min": 40,
+    "max": 135,
+    "step": 20,
+    "label": "climbs"
+  },
+  "series": [
+    {
+      "key": "none",
+      "name": "No hypothesis",
+      "detail": "from Lean's own check of every n below 2³⁸"
+    },
+    {
+      "key": "given71",
+      "name": "Given 2⁷¹",
+      "detail": "if every n below 2⁷¹ reaches 1, as Barina checked"
+    }
+  ],
+  "milestones": [
+    {
+      "label": "Before",
+      "file": "Uncond38.lean, Hercher.lean",
+      "none": 44,
+      "given71": 92,
+      "checked": "yes",
+      "note": "the bounds proved in this repository before the collaboration (Hercher's method)"
+    },
+    {
+      "label": "RunBounds",
+      "file": "RunBounds.lean",
+      "none": 62,
+      "given71": 108,
+      "checked": "yes",
+      "note": "climbs charged in pairs, with a suffix average"
+    },
+    {
+      "label": "Adaptive",
+      "file": "Adaptive.lean",
+      "none": 64,
+      "given71": 112,
+      "checked": "yes",
+      "note": "pair tables with adaptive intervals"
+    },
+    {
+      "label": "Mixed",
+      "file": "Mixed.lean",
+      "none": 67,
+      "given71": 113,
+      "checked": "yes",
+      "note": "three-climb caps and a sharper charge"
+    },
+    {
+      "label": "Reverse",
+      "file": "Reverse.lean",
+      "none": 68,
+      "given71": 113,
+      "checked": "yes",
+      "note": "the backward bound on a climb that lands low"
+    },
+    {
+      "label": "Seventy",
+      "file": "Seventy.lean",
+      "none": 70,
+      "given71": 113,
+      "checked": "yes",
+      "note": "the shifted low-start test"
+    },
+    {
+      "label": "Frontier",
+      "file": "Frontier.lean",
+      "none": 71,
+      "given71": 113,
+      "checked": "yes",
+      "note": "taller rows, after the kernel's logarithm was removed"
+    },
+    {
+      "label": "Shared",
+      "file": "Shared.lean, SecondPass.lean",
+      "none": 74,
+      "given71": 119,
+      "checked": "yes",
+      "note": "one table shared by both floors, and a second pass"
+    },
+    {
+      "label": "Deep",
+      "file": "Deep.lean",
+      "none": 76,
+      "given71": 120,
+      "checked": "yes",
+      "note": "all candidates through 75 climbs reduced to one shape"
+    },
+    {
+      "label": "No76",
+      "file": "No76.lean, Row30.lean",
+      "none": 77,
+      "given71": 121,
+      "checked": "yes",
+      "note": "76 excluded with one more table row"
+    },
+    {
+      "label": "No77",
+      "file": "No77.lean",
+      "none": 78,
+      "given71": 122,
+      "checked": "yes",
+      "note": "77 excluded with a fourth three-climb cap"
+    }
+  ],
+  "records": [
+    {
+      "who": "duyvt6663/collatz",
+      "series": "given71",
+      "value": 130
+    },
+    {
+      "who": "Marshall",
+      "series": "given71",
+      "value": 112
+    },
+    {
+      "who": "Alick",
+      "series": "given71",
+      "value": 102
+    },
+    {
+      "who": "duyvt6663/collatz",
+      "series": "none",
+      "value": 89,
+      "note": "from a kernel check to 2⁴⁰"
+    }
+  ]
+}
