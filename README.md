@@ -1,66 +1,81 @@
-# collatz
+# Collatz cycles: theory and results
 
-Computational reproduction of the known lower bounds on nontrivial Collatz cycles
-(Eliahou; Steiner; Simons–de Weger; Hercher), with rigorous interval arithmetic.
-Standard-library Python 3 only, plus one optional dependency-free Rust program
-for the large case-tree proof. See [RESULTS.md](RESULTS.md) for findings.
+Lower bounds on the size of a nontrivial cycle of the Collatz map, computed in Python and
+Rust and proved in Lean 4. **The site at [jtauber.github.io/collatz](https://jtauber.github.io/collatz/)
+explains the mathematics behind every result**, with diagrams and step-by-step derivations.
 
-**Documentation:** [jtauber.github.io/collatz](https://jtauber.github.io/collatz/) explains
-the theory behind every result, with diagrams and step-by-step derivations.
+The map is T(n) = n/2 for even n and (3n + 1)/2 for odd n. A **climb** is a maximal run of odd
+steps, and a cycle with m climbs is an m-cycle.
 
+## Results
+
+| Result | Status |
+|---|---|
+| Any nontrivial cycle has at least 137,528,045,312 odd members | Rust case-tree prover, given Barina's verification to 2⁷¹ |
+| … at least 72,057,431,991 odd members | proved in Lean, given 2⁷¹ |
+| No m-cycle with m ≤ 91 (Hercher's bound) | proved in Lean, given 2⁷¹ |
+| Almost every number eventually drops below itself (Terras, 1976) | proved in Lean, no hypothesis |
+| At least 78 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
+| At least 122 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
+| The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
+
+None of these is a record. The strongest Lean results we know of are in
+[duyvt6663/collatz](https://github.com/duyvt6663/collatz): 89 climbs from a kernel check to 2⁴⁰,
+and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
+new here, and [RESULTS.md](RESULTS.md) has the full findings, including three minor
+discrepancies in the literature.
+
+Every Lean theorem rests only on Lean's three standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`); none uses `sorry` or `native_decide`.
+
+## What is where
+
+| Folder | Contents |
+|---|---|
+| `cycles/` | Python, standard library only: interval arithmetic, continued fractions of log₂ 3, the bounds of Eliahou, Steiner, Simons and de Weger, and Hercher, the m-cycle search, and the generators of the Lean certificates |
+| `tsum-rs/` | the case-tree prover in Rust, multithreaded, with the same decisions as `cycles/tsum.py` |
+| `terras/` | the Lean 4 and Mathlib library: Terras's theorem, the cycle prover proved sound, the bounds on K and m, and the kernel's own checks below 2²⁸ and 2³⁸; see [terras/README.md](terras/README.md) |
+| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 78 and 122 climbs, and the log of who did and checked what |
+| `results/` | output of the m-cycle runs |
+| `tests/` | unit tests for `cycles/` |
+| `site/` | the documentation site |
+
+## Running it
+
+Python 3, standard library only:
+
+```sh
+python3 -m unittest discover -s tests -v                      # 71 tests, about 40 s
+python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100         # m-cycle bounds at 2^71
+python3 -m cycles.run_variants --txt results/variants.txt       # 3n - 1, 5n + 1, 5n - 1
 ```
-cycles/numbers.py      interval arithmetic on Decimal (certified comparisons), delta = log2 3
-cycles/cf.py           continued fraction of delta, smallest-denominator search, lattice strip enumeration
-cycles/all_cycles.py   Eliahou-type bounds for every cycle; threshold staircase
-cycles/chain.py        exact chain equation for m-cycles; 1-cycle solver
-cycles/steiner.py      Steiner's theorem end to end (Rhin bound + exhaustive search)
-cycles/sdw.py          Simons–de Weger: c_m, Lemma 7, K1 (from Rhin's bound or a Lean-proved one), J2, K2, Lemma 10
-cycles/mcycles.py      candidate search + Hercher Thm 21/17/27 tests; bootstrap; verification roadmap
-cycles/run_mcycles.py  CLI: python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
-                       (--measure lean59 or leangap: a Lean-proved bound in place of Rhin's);
-                       --thresholds 19-102: the verification each m needs by the full search
-cycles/lean_mcycle_sizes.py, cycles/lean_mcert.py, cycles/lean_hercher_sizes.py, cycles/lean_hcert.py
-                       sizes, and the generators of the Lean certificates for m ≤ 82 (terras/Cycles/MCert82.lean)
-                       and m ≤ 91 (terras/Cycles/HCert91.lean); --e 77 --digits 55: m ≤ 101 at 2^77;
-                       --thresholds 92-102 (--from 20 for small m): the verification each m
-                       needs by the Lean route; --pairs, --quads: the runs outside the window
-                       charged two or four at a time
-cycles/lean_sieve.py   the parallel files of the kernel's own check that every n < 2^28 reaches 1
-                       (terras/Cycles/Sieve28/, Reach28.lean; also 2^31, 2^33, 2^36, 2^38, not in the default build)
-cycles/tsum.py         automated case-tree proof of  sum T(n_i) <= c K / X0  (Hercher Thm 27 / Cor 29 style);
-                       the readable reference implementation
-tsum-rs/               the same prover in Rust (bit-for-bit identical decisions), multithreaded:
-                         cargo build --release --manifest-path tsum-rs/Cargo.toml
-                         tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
-                       and tsum-rs/target/release/tree 36: the size of the kernel's residue tree below 2^36
-                       (and the share of its leaves that are 2 mod 3)
-cycles/variants.py     the same methods for n/2, (a n + d)/2: 3n-1, 5n+1, 5n-1 (maps with real cycles)
-cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
-terras/                Lean 4 + Mathlib: Terras's density theorem, the cycle prover verified, K ≥ 72,057,431,991,
-                       and no m-cycles with m ≤ 91, using mmusson/collatz's measure; with no hypothesis at all,
-                       from the kernel's own check below 2^28, no m-cycles with m ≤ 30, and with a longer check
-                       below 2^38, m ≤ 43 and K ≥ 190,537 (see terras/README.md)
-tests/                 python3 -m unittest discover -s tests -v
-results/               JSON/text output of the m-cycle runs
-site/                  documentation website: the theory behind every result (see below)
+
+Rust:
+
+```sh
+cargo build --release --manifest-path tsum-rs/Cargo.toml
+tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 ```
 
-## Documentation site
+Lean: read [terras/README.md](terras/README.md#building) first. The kernel's own check below
+2³⁸ is not in the default build, and takes about 38 hours of computing.
 
-`site/` explains the mathematics behind each result, from the product formula to the
-Lean proof, with diagrams and step-by-step derivations. It is built with
-[Ryland](https://github.com/jtauber/ryland) (pages), Sauvignon (diagrams, from XML) and
-Euleri (maths typesetting, animated derivations and outline pages). Euleri and
-Sauvignon are read from checkouts beside this repository (`../euleri`, `../sauvignon`).
-
-The published copy is at [jtauber.github.io/collatz](https://jtauber.github.io/collatz/).
-
+```sh
+cd terras && lake build
 ```
+
+The site is built with [Ryland](https://github.com/jtauber/ryland), Sauvignon (diagrams) and
+Euleri (maths, derivations and outlines), read from checkouts beside this repository:
+
+```sh
 uv run site/build.py                                     # writes site/output/
 python3 -m http.server 8765 --directory site/output      # then open http://localhost:8765/
 site/deploy.sh                                           # build for /collatz/ and push to gh-pages
 ```
 
-GitHub Pages serves the `gh-pages` branch. `deploy.sh` builds locally, because the
-build needs the Euleri and Sauvignon checkouts, and commits the output to that
-branch without touching the working tree.
+## Credits
+
+The Lean m-cycle bounds use the measure from [mmusson/collatz](https://github.com/mmusson/collatz).
+Some of the newer methods build on [rStation paper 206](https://rstation.ai/problems/collatz/papers/206).
+The site's [references page](https://jtauber.github.io/collatz/references/) lists the papers and
+the other Lean projects.
