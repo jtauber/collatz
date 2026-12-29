@@ -1,0 +1,168 @@
+# Plan: no m-cycles with m ≤ 82, in Lean
+
+Status: plan only, no Lean written yet. The numbers below come from
+`python3 -m cycles.lean_mcycle_sizes --mmax 83` (repository root) and from reading the source of
+mmusson/collatz at commit f4f7e3d (not built here).
+
+## Goal
+
+A nontrivial cycle of the shortcut map `T` has at least 83 *runs* (maximal blocks of consecutive
+odd steps; Simons and de Weger's m, the number of local minima), assuming Barina's verification:
+
+    hreach : ∀ n, 1 ≤ n → n ≤ 2^71 - 1 → ∃ i, T^[i] n = 1        -- as in cycle_bound
+    hcyc   : T^[p] x = x,  0 < x,  0 < p,  hnt : ∀ a, T^[a] x ≠ 1
+    ⊢ 83 ≤ runs p x
+
+with `runs p x` the number of `i < p` such that `T^[i] x` is odd and the member before it in the
+cycle is even. The final theorem should have Barina's verification as its only hypothesis and only
+Lean's standard axioms. The closest result in Lean now is mmusson/collatz's `MRuns.lean`: from a
+verified range of 2²⁴, at least 18 runs or at least 225,644,606 odd steps.
+
+## Why this route
+
+`run_mcycles --measure` (RESULTS.md §2) showed that Rhin's bound can be replaced by bounds that are
+already proved in Lean. Three further simplifications hold for m ≤ 82 at X₀ = 2⁷¹ − 1:
+
+- **No Lemma 16.** The first bound K₁′(m), from Lemma 7 and the Lean measure, can be used
+  directly; the continued-fraction reduction to K₂ is not needed. K₁′(82) ≈ 1.8·10²⁰, against
+  SdW's K₂(82) ≈ 3.1·10¹⁸, and it adds only a few candidates.
+- **No Hercher.** Simons and de Weger's Corollary 5 and Lemma 7 suffice up to 82. Going on to
+  91 would need Hercher's Corollary 17 (83 ≤ m ≤ 86) and Theorem 21 (87 ≤ m ≤ 91).
+- **No real exponents in Lemma 7.** δ = log₂ 3 can be replaced by the rational ρ = 65/41 > δ
+  (3⁴¹ < 2⁶⁵). Against a ρ within 10⁻¹⁵ of δ, that costs a factor of about 4 in the closest
+  kill, which has about 10¹⁰ to spare.
+
+With these ingredients the boundary is exactly m ≤ 82: m = 83 has a candidate that survives by
+5.4 bits.
+
+## Statements
+
+Notation: a cycle of period p (N in Simons–de Weger) with K odd members, m runs. Rotate it so
+that it starts at its least member x₀. That member is odd and starts a run: its predecessor
+cannot be odd, and it cannot be even. The run starts in order are x₀, x₁, …, x_{m−1}. Run j
+has k_j odd steps and top y_j = T^{k_j}(x_j). Every member is > X₀ (`Unreachable.floor`).
+
+**S1. Runs.**
+- x_j + 1 = a_j·2^{k_j} and y_j + 1 = a_j·3^{k_j} (`odd_run`, `two_pow_dvd_of_odd_run`).
+- x_{j+1} ≤ y_j (only even steps in between: `even_run`, `next_odd`).
+- Σ k_j = K (`oddCount_add`).
+
+Needs a definition of `runs` and a way to list the run starts of a cycle. This is the main new
+bookkeeping.
+
+**S2. Corollary 5, product form.** x₀^m · 2^p ≤ (x₀ + 1)^m · 3^K.
+
+Per run, 2^{k}·y < 3^{k}·(x + 1), and the product over runs telescopes. This is exactly
+lean-pool's `mcycle_size` (`LeanPool/Collatz/MCycle.lean`: `N^m 2^K ≤ (N+1)^m 3^k` for
+`m = oddBlocks`), so reprove it in our setting or port it.
+- With x₀ > X₀ it gives the strip 0 < Λ = p ln 2 − K ln 3 ≤ m ln(1 + 1/X₀) < m/X₀.
+- With a lower bound Λ ≥ Λ_lo it gives x₀ ≤ m/Λ_lo.
+
+**S3. Lemma 7′, integer form.** With (P, Q) = (65, 41):
+- (x_{j+1} + 1)^41 ≤ (y_j + 1)^41 ≤ (x_j + 1)^65, using 2^{41k}(y+1)^41 = 3^{41k}(x+1)^41 < 2^{65k}(x+1)^41 and 2^k ≤ x + 1;
+- hence 2^{K·41^{m−1}} ≤ (x₀ + 1)^{E_m}, with E_m = Σ_{j<m} 65^j·41^{m−1−j}.
+
+That is, x₀ + 1 ≥ 2^{K/D′} with D′ = E_m/41^{m−1} = 1 + ρ + … + ρ^{m−1}. E_82 has about 150
+digits, which is no problem for the kernel. This is Simons and de Weger's Lemma 7, with ρ in
+place of δ and without their constant c_m.
+
+**S4. Measure** (mmusson/collatz `gap_all59`, word for word):
+∀ k L, 0 < k → 3^k < 2^L → 2^L ≤ 2^172·k^58·(2^L − 3^k).
+
+Taken first as a hypothesis `MeasureHyp`, and discharged in stage E.
+
+**S5. K bound.** S2 and S4 give x₀ ≤ 2m·2^172·K^58, using (1 + 1/x)^m ≤ 1 + 2m/x for x ≥ m.
+So x₀ + 1 ≤ 2^{t(K)} with t(K) = 174 + ⌈log₂ m⌉ + 58·⌈log₂ K⌉. S3 then gives K·41^{m−1} ≤
+t(K)·E_m, which fails for every K ≥ K₁′(m). Prove the last step in ℕ with no calculus:
+- check it at K₁′(m) with 58 bits to spare;
+- then double: if K ≥ t(K)·D′ + 58·D′, the same holds at 2K, and every K′ in [K, 2K] is covered.
+
+**S6. Logarithms to 45 places.** Extend `Logs.lean` (now 30 places from 33 + 52 series terms) to
+about 48 + 76 terms. The checks need ln 2 and ln 3 within 3.6·10⁻⁴²: Λ of the smallest candidate
+(3.4·10⁻²¹ at K ≈ 7.8·10¹⁹) to within half. The strip needs δ to well within
+η/K₁′(82) ≈ 2.8·10⁻⁴⁰.
+
+**S7. Candidate lists, one per m.** Every lattice point (K, p) with 1 ≤ K < K₁′(m) and
+0 < p ln 2 − K ln 3 < m/X₀ is in an explicit list C_m. Proof:
+- write (K, p) = a·(q_n, p_n) + b·(q_{n+1}, p_{n+1}) in the basis of two consecutive convergents
+  of δ (determinant ±1, as `cf.strip_points` does);
+- bound |a| ≤ A_m from |θ_{n+1}| and the strip width;
+- for each a, b lies in an interval of a few integers; check every (a, b) by `decide`.
+
+**S8. Kills.** For each candidate:
+- Λ ≥ Λ_lo from S6, so x₀ + 1 ≤ 2^s with s = ⌈log₂(m/Λ_lo + 1)⌉ (S2);
+- S3 then needs K ≤ s·D′, which is false;
+- the tightest case is m = 82 at K = q₃₇ = 4,640,282,259,296,926,456, with s ≈ 72 against
+  K/D′ ≈ 105.5, i.e. 33.5 bits to spare.
+
+**Main theorem.** For each m ≤ 82, a cycle with m runs gives K < K₁′(m) (S5), then a candidate in
+C_m (S2, S7), which is killed (S8). So m ≥ 83.
+
+## Certificate sizes (X₀ = 2⁷¹ − 1, ρ = 65/41)
+
+| m | K₁′(m) | basis n | A_m | candidates | tightest slack |
+|---|---|---|---|---|---|
+| 1–74 | 724 … 4.2·10¹⁸ | 23–36 | 1 | 0 | — |
+| 75 | 6.7·10¹⁸ | 36 | 1 | 1 | 2584 bits |
+| 76 | 1.1·10¹⁹ | 36 | 1 | 1 | 1603 |
+| 77 | 1.7·10¹⁹ | 36 | 1 | 1 | 985 |
+| 78 | 2.7·10¹⁹ | 36 | 2 | 1 | 595 |
+| 79 | 4.4·10¹⁹ | 36 | 2 | 2 | 349 |
+| 80 | 7.0·10¹⁹ | 38 | 3 | 3 | 193 |
+| 81 | 1.1·10²⁰ | 38 | 3 | 6 | 95 |
+| 82 | 1.8·10²⁰ | 39 | 5 | 9 | 33.5 |
+| 83 | 2.9·10²⁰ | 40 | 6 | 15 | **−5.4: one survivor** |
+
+For m ≤ 82 that is 24 candidates in all and 266 coefficient values a to check. All the
+certificates together are small, far from the size of the c = 0.66 split check.
+
+The K₁′ column is an estimate. The Lean bound of S5 rounds logarithms up, so its K₁′ will be a
+few percent larger. With K₁′ 5% larger there are 26 candidates, all still killed, and the
+tightest slack is unchanged.
+
+## Getting mmusson's measure
+
+mmusson/collatz is Apache-2.0, on Lean v4.34.0-rc2 with Mathlib v4.34.0-rc2. We are on
+v4.38.0-rc2, and Lake needs a single Mathlib, so it cannot simply be a dependency. The plan is to
+**vendor and port**: copy the needed files into a separate library here, keep their license
+headers, add a NOTICE crediting mmusson/collatz, and fix whatever Mathlib has changed since. Two
+parts are needed:
+
+| part | gives | files | lines |
+|---|---|---|---|
+| Padé measure | `irrMeasHyp_59`, `linFormHyp_58`: 2^L ≤ 4k^58(2^L − 3^k) for k ≥ 2^167 | PadeArith, PadeBounds, PadeArithQ, PadeSign, LcmBound, LcmCheb, PadeAssembly, PadeBox, PadeSup, PadeLower, SignSplit, SignSplitR, TypeIITransfer, FareyBigCond, IrrMeasure, PadeCheb, and the `LinFormHyp` definition | ≈ 3,300 |
+| continued fraction to 3.15·10⁵⁰ | `gapBelow_K1big`: 2^L ≤ 2^170(2^L − 3^k) for k < K1big | Farey (part), FareyStretch (part), FareyBigCore, FareyBigChain (generated, about 100 `decide +kernel` steps), FareyBig | ≈ 1,900 |
+| join | `gap_all59` | CycleLenPoly59 (part) | ≈ 50 |
+
+Their files also import cycle results (`RunsWindow`, `RunsBridge`, `FewRunsUncond`,
+`Collatz.StateOfArt`, …), which pull the import closure up to 55 modules and about 12,500 lines.
+None of that is needed for the measure, so cut those imports when copying.
+
+If porting `FareyBigChain` turns out hard, there is a fallback for k < 2^167: our own Farey step
+there, as in `Bound.lean`, with logarithms to about 105 places.
+
+## Stages
+
+1. **A. Runs (new mathematics):** the `runs` definition, S1, S2 and S3, in `Cycles/Runs.lean`.
+   This is the bulk of the real proof work.
+2. **B. K bound:** `MeasureHyp` and S5.
+3. **C. Certificates:**
+   - S6 (logs to 45 places) and the generic strip lemma for S7;
+   - a generator (Python, from `cycles/`, like `split/gen.py`) for the per-m lists C_m and the
+     S8 kills.
+4. **D. Assemble:** `Cycles.no_small_mcycles`, with `MeasureHyp` as a hypothesis; axiom check.
+5. **E. Port the measure** (separate files; can run alongside A–D):
+   - prove `MeasureHyp`;
+   - restate the theorem with Barina's verification as its only hypothesis.
+6. **F. Docs:** `terras/README.md`, RESULTS.md, the site's Lean pages and the "papers in Lean"
+   table.
+
+## Risks
+
+- **The `runs` bookkeeping.** Run starts around a cycle, the rotation to x₀, and the cyclic
+  `x_{m} = x₀`. Our `Window.lean` already rotates cycles (`D_rotate`). lean-pool's
+  `oddBlocks`, and mmusson's `oddRuns`/`RunsWindow`, are models to follow.
+- **Porting effort for the Padé files.** Integrals, `Polynomial` and `intervalIntegral` APIs may
+  have moved between Mathlib v4.34 and v4.38. This is unmeasured until stage E starts.
+- **Kernel time** for `FareyBigChain` and for the 76-term log series: neither is measured yet.
+- **The boundary.** m = 83 needs Hercher's Corollary 17, and is a natural next step after 82.
