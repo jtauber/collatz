@@ -48,8 +48,9 @@
 <p>The code, the results and the source of these pages are in the repository <a href="https://github.com/jtauber/collatz">jtauber/collatz</a> on GitHub. Everything except the Lean proofs and the Rust prover needs only the Python 3 standard library.</p>
 <pre><code class="language-bash">python3 -m unittest discover -s tests -v
 </code></pre>
-<p>That runs 37 tests in about 20 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:</p>
+<p>That runs 41 tests in about 40 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:</p>
 <pre><code class="language-bash">python3 -m cycles.run_mcycles --x0 &quot;2**71-1&quot; --mmax 100
+python3 -m cycles.run_mcycles --x0 &quot;2**71-1&quot; --mmax 92 --measure leangap
 python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
 cargo build --release --manifest-path tsum-rs/Cargo.toml
 tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
@@ -98,7 +99,7 @@ lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
 </tr>
 <tr>
 <td><code>cycles/sdw.py</code></td>
-<td>Simons–de Weger: Lemma 7, K₁, K₂, Lemma 10</td>
+<td>Simons–de Weger: Lemma 7, K₁ (from Rhin's bound or a Lean-proved one), K₂, Lemma 10</td>
 <td><a href="../m-cycles/">m-cycles</a></td>
 </tr>
 <tr>
@@ -202,7 +203,7 @@ lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
 </tr>
 <tr>
 <td>Rhin (1987)</td>
-<td>Not his bound, but a weaker one of the same kind. mmusson/collatz (<code>PadeCheb.lean</code>) proves <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span> for <span class="m"><span class="nw short"><var>q</var> ≥ 2<sup>167</sup></span></span>, from Hata–Rhin-type Padé approximants.</td>
+<td>Not his bound, but a weaker one of the same kind. mmusson/collatz (<code>PadeCheb.lean</code>) proves <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span> for <span class="m"><span class="nw short"><var>q</var> ≥ 2<sup>167</sup></span></span>, from Hata–Rhin-type Padé approximants. For the <span class="m"><span class="nw short"><var>m</var></span></span>-cycle results it works as well as Rhin's (<a href="../m-cycles/#the-lower-bound-transcendence">m-cycles</a>).</td>
 </tr>
 <tr>
 <td>Barina (2025), Angeltveit (2026)</td>
@@ -210,7 +211,7 @@ lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
 </tr>
 </tbody>
 </table>
-<p>Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's <span class="m"><span class="nw short"><var>m</var> ≤ 68</span></span> and Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> use Rhin's bound for long cycles (Lemma 12 of Simons and de Weger) and a large verified range, and Lean has neither. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel (<a href="../lean-cycles/#the-step-out-of-reach">why</a>).</p>
+<p>Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's <span class="m"><span class="nw short"><var>m</var> ≤ 68</span></span> and Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> use Rhin's bound (Lemma 12 of Simons and de Weger), but the Lean-proved bounds give exactly the same search there. What Lean lacks for them is their elementary lemmas, the finite search, and a verified range large enough, which could be taken as a hypothesis. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel (<a href="../lean-cycles/#the-step-out-of-reach">why</a>).</p>
 <p>lean-pool also proves Korec's theorem (1994), and mmusson/collatz proves results of Crandall (1978) and Halbeisen and Hungerbühler (1997). These pages do not use them.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/variants/"><span>Previous</span>Other maps</a>
