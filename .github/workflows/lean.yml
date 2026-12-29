@@ -1,0 +1,33 @@
+# Build the Lean proof of Terras's theorem, and check that it rests only on Lean's
+# three standard axioms (so no sorry, native_decide or added axiom).
+name: Lean
+
+on:
+  push:
+    branches: [main]
+    paths: ["terras/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["terras/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terras:
+    name: Build the Terras proof and check its axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1  # installs Lean, fetches the Mathlib cache, runs lake build
+        with:
+          lake-package-directory: terras
+      - name: Check the axioms of the main theorem
+        working-directory: terras
+        run: |
+          printf 'import Terras\n#print axioms Terras.terras\n' > "$RUNNER_TEMP/Axioms.lean"
+          out=$(lake env lean "$RUNNER_TEMP/Axioms.lean")
+          echo "$out"
+          test "$out" = "'Terras.terras' depends on axioms: [propext, Classical.choice, Quot.sound]"

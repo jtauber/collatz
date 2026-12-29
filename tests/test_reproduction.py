@@ -185,7 +185,10 @@ class BlockProver(unittest.TestCase):
         self.assertEqual(P.stats.max_bits, 74)
         self.assertEqual((P.stats.nodes, P.stats.evals, P.stats.leaf_hash), self.REF[c])
 
-    @unittest.skipUnless(os.path.exists(RUST_BIN), "tsum-rs not built (cargo build --release in tsum-rs/)")
+    # Skipped when the Rust prover isn't built, unless REQUIRE_TSUM_RS is set (CI sets it), so the
+    # cross-check can't silently stop running.
+    @unittest.skipUnless(os.path.exists(RUST_BIN) or os.environ.get("REQUIRE_TSUM_RS"),
+                         "tsum-rs not built (cargo build --release in tsum-rs/)")
     def test_rust_port_matches_reference(self):
         cases = [(c, f, "112") for c in self.REF for f in ("1", "1000")] + [(Fraction(17, 25), "1000", "74")]
         for c, frontier, ncap in cases:
