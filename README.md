@@ -24,7 +24,7 @@ tsum-rs/               the same prover in Rust (bit-for-bit identical decisions)
                          tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 cycles/variants.py     the same methods for n/2, (a n + d)/2: 3n-1, 5n+1, 5n-1 (maps with real cycles)
 cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
-terras/                Lean 4 + Mathlib: complete proof of Terras's density theorem (see terras/README.md)
+terras/                Lean 4 + Mathlib: Terras's density theorem, the cycle prover verified, and K ≥ 72,057,431,991 (see terras/README.md)
 tests/                 python3 -m unittest discover -s tests -v
 .github/workflows/     CI: the tests and the Rust cross-check on every push; the Lean build
                        and an axiom check whenever terras/ changes

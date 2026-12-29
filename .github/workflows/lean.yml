@@ -1,5 +1,6 @@
-# Build the Lean proof of Terras's theorem, and check that it rests only on Lean's
-# three standard axioms (so no sorry, native_decide or added axiom).
+# Build the Lean proofs (Terras's theorem and the verified cycle checker), and check that the
+# main theorems rest only on Lean's three standard axioms (so no sorry, native_decide or added
+# axiom).
 name: Lean
 
 on:
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   terras:
-    name: Build the Terras proof and check its axioms
+    name: Build the Lean proofs and check their axioms
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -24,10 +25,12 @@ jobs:
       - uses: leanprover/lean-action@v1  # installs Lean, fetches the Mathlib cache, runs lake build
         with:
           lake-package-directory: terras
-      - name: Check the axioms of the main theorem
+      - name: Check the axioms of the main theorems
         working-directory: terras
         run: |
-          printf 'import Terras\n#print axioms Terras.terras\n' > "$RUNNER_TEMP/Axioms.lean"
-          out=$(lake env lean "$RUNNER_TEMP/Axioms.lean")
-          echo "$out"
-          test "$out" = "'Terras.terras' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          for thm in Terras.terras Cycles.window_three_quarters Cycles.cycle_bound; do
+            printf 'import Terras\nimport Cycles\n#print axioms %s\n' "$thm" > "$RUNNER_TEMP/Axioms.lean"
+            out=$(lake env lean "$RUNNER_TEMP/Axioms.lean")
+            echo "$out"
+            test "$out" = "'$thm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          done
