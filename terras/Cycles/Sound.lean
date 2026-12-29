@@ -287,6 +287,30 @@ theorem check_sound {depth : ℕ} (h : check X0 cn cd depth = true) {n0 : ℕ}
     (hU : Unreachable X0 n0) (hodd : n0 % 2 = 1) : Covered X0 cn cd n0 :=
   cover_sound hU depth (root X0) (root_ok hU hodd) h
 
+theorem coverWith_sound {S : List Node} {n0 : ℕ} (hU : Unreachable X0 n0)
+    (hS : ∀ nd ∈ S, NodeOK nd n0 → Covered X0 cn cd n0) :
+    ∀ d nd, NodeOK nd n0 → coverWith X0 cn cd S d nd = true → Covered X0 cn cd n0
+  | 0, _, _, h => by simp [coverWith] at h
+  | d + 1, nd, hnd, h => by
+    simp only [coverWith, Bool.or_eq_true, decide_eq_true_eq] at h
+    rcases h with hmem | h
+    · exact hS nd hmem hnd
+    · refine kLoop_sound (fun nd' hnd' h' => coverWith_sound hU hS d nd' hnd' h') hU hnd kmax 1
+        le_rfl (fun i hi => ?_) h
+      rw [Nat.lt_one_iff.mp hi, add_zero]
+      exact hnd.odd
+
+/-- A split check: the top of the tree with the subtrees at `paths` taken as checked, and each
+of those subtrees checked by `cover`. -/
+theorem split_sound {paths : List (List (ℕ × ℕ))} {depth depth' : ℕ}
+    (htop : coverWith X0 cn cd (paths.map (sub X0)) depth (root X0) = true)
+    (hsub : ∀ p ∈ paths, cover X0 cn cd depth' (sub X0 p) = true)
+    {n0 : ℕ} (hU : Unreachable X0 n0) (hodd : n0 % 2 = 1) : Covered X0 cn cd n0 :=
+  coverWith_sound hU (fun nd hnd hok => by
+      obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hnd
+      exact cover_sound hU depth' _ hok (hsub p hp))
+    depth (root X0) (root_ok hU hodd) htop
+
 end
 
 end Cycles

@@ -149,8 +149,9 @@ theorem tiling {y0 p : ℕ} (hp : 0 < p) (hper : T^[p] y0 = y0)
   · exact key i j h heq'
   · exact key j i h heq'.symm
 
-theorem window {depth : ℕ} (hX : 0 < X0) (hcd : 0 < cd)
-    (hcheck : check X0 cn cd depth = true)
+/-- The window, from any proof that every odd `n0` above the floors starts a good segment. -/
+theorem window_of_covered (hX : 0 < X0) (hcd : 0 < cd)
+    (hcov : ∀ {n0}, Unreachable X0 n0 → n0 % 2 = 1 → Covered X0 cn cd n0)
     {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
     (hreach : ∀ m, 1 ≤ m → m ≤ X0 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
     (p : ℝ) * log 2 ≤ oddCount p x * (log 3 + (cn / cd : ℝ) / (3 * X0)) := by
@@ -161,7 +162,7 @@ theorem window {depth : ℕ} (hX : 0 < X0) (hcd : 0 < cd)
       D X0 cn cd t (T^[b] (T^[a] x)) ≤ 0 := by
     intro b hb
     have hUb := (hU.shift a).shift b
-    obtain ⟨t, ht, hodd, hg⟩ := check_sound hcheck hUb hb
+    obtain ⟨t, ht, hodd, hg⟩ := hcov hUb hb
     exact ⟨t, ht, by rwa [← iter_add], D_nonpos hX hcd hUb.1 hg⟩
   have h := tiling hp hper hseg ha
   rw [D_rotate hcyc a] at h
@@ -170,6 +171,13 @@ theorem window {depth : ℕ} (hX : 0 < X0) (hcd : 0 < cd)
   have : (cn / cd : ℝ) * oddCount p x / (3 * X0) =
       oddCount p x * ((cn / cd : ℝ) / (3 * X0)) := by ring
   linarith
+
+theorem window {depth : ℕ} (hX : 0 < X0) (hcd : 0 < cd)
+    (hcheck : check X0 cn cd depth = true)
+    {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ X0 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    (p : ℝ) * log 2 ≤ oddCount p x * (log 3 + (cn / cd : ℝ) / (3 * X0)) :=
+  window_of_covered hX hcd (fun hU hb => check_sound hcheck hU hb) hx hp hcyc hreach hnt
 
 end
 

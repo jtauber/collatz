@@ -1,0 +1,6 @@
+name = "split"
+defaultTargets = ["plan"]
+
+[[lean_exe]]
+name = "plan"
+root = "Plan"

@@ -87,12 +87,14 @@ is the result. `#print axioms Cycles.window_three_quarters` reports only `propex
 |---|---|
 | `Cycles/Trajectory.lean` | `affine`: 2^t T^[t] n = 3^o n + g, with o odd steps and an offset g fixed by the parities; `odd_run`: Hercher's Lemma 8 and its converse |
 | `Cycles/Floor.lean` | from `hreach`: F1, every member exceeds X0; F2 (Hercher's Lemma 9), via `merge`: if n starts with k ≥ 1 odd steps and then two even ones, (n − 1)/2 reaches T^[k+2] n in k + 1 steps |
-| `Cycles/Checker.lean` | the checker: blocks of k odd and l even steps, lower bounds on n0 from F1, F2 and its residue modulo 2^M |
-| `Cycles/Sound.lean` | `check_sound`: every odd member starts a good segment, one whose product of (1 + 1/(3x)) over its odd members x is at most 1 + c·o/(3 X0) |
-| `Cycles/Window.lean` | `window`: chained good segments cover the cycle a whole number of times (pigeonhole), and log x ≤ x − 1 |
+| `Cycles/Checker.lean` | the checker: blocks of k odd and l even steps, lower bounds on n0 from F1, F2 and its residue modulo 2^M; `sub` and `coverWith` for split checks |
+| `Cycles/Sound.lean` | `check_sound`: every odd member starts a good segment, one whose product of (1 + 1/(3x)) over its odd members x is at most 1 + c·o/(3 X0); `split_sound`, the same for a split check |
+| `Cycles/Window.lean` | `window_of_covered` and `window`: chained good segments cover the cycle a whole number of times (pigeonhole), and log x ≤ x − 1 |
 | `Cycles/Run.lean` | `window_three_quarters` |
 | `Cycles/Logs.lean` | log 2 and log 3 to 30 decimals, from `log 2 = -log(8/9) - 2 log(3/4)`, `log 3 = -2 log(8/9) - 3 log(3/4)` and Mathlib's bound on the Taylor series of `log(1 - x)` |
 | `Cycles/Bound.lean` | `farey` and `cycle_bound` |
+| `Cycles/C066.lean`, `Cycles/C066/` | `Cycles.C066.window`, the window at c = 0.66 from a split check (generated; not in the default build) |
+| `split/` | the planner and generator for split checks (not trusted) |
 
 It differs from the Python prover in two ways. It uses no floating point: a segment of `t` steps
 with `o` odd ones is good when `3 X0 cd g ≤ cn o 3^o n0`. And a segment may end at any odd
@@ -102,21 +104,54 @@ prover's at c = 7/10, 17/25 and 0.66.
 
 ### How far the kernel goes
 
-Measured on one core of an 18-core, 128 GB machine. "Compiled" is the same Lean code built as a
-native executable.
+Measured on an 18-core, 128 GB machine. "Compiled" is the same Lean code built as a native
+executable, on one core.
 
 | c | nodes | kernel (`decide +kernel`) | compiled |
 |---|---|---|---|
 | 3/4 | 3 | about 1 s | under 1 ms |
 | 7/10 | 5,701 | 14 s | 0.1 s |
-| 17/25 | 82,663 | 7 min, 29 GB | 1.6 s |
-| 0.66 | 1,092,945 | not run: about 390 GB in one check | 22 s |
-| 0.54174 | about 6.2·10¹⁰ | about 7 CPU-years (estimate) | about 15 days (estimate) |
+| 17/25 | 82,663 | 7 min, 29 GB, one check | 1.6 s |
+| 0.66 | 1,092,945 | split: 111 checks, 5 to 6.5 min on 18 cores (about 65 CPU-minutes), about 3 GB each beyond the Mathlib import | 16 to 22 s |
+| 0.54174 | about 6.2·10¹⁰ | about 7 CPU-years, 7 months on 18 cores (estimate) | 10 to 15 days (estimate) |
+
+In one check, the kernel's memory grows with the tree, by about 350 KB a node: 0.66 would need
+about 390 GB. Split, no check holds more than 10,000 nodes.
+
+### Split checks
+
+`coverWith S` is `cover` with the nodes in `S` counted as checked, and `sub path` is the node
+reached from the root by the blocks `(k, l)` of `path`. `split_sound` turns one `coverWith`
+check of the top of the tree, with `S` the nodes at a list of paths, plus one `cover` check for
+each of those paths, into the same conclusion as `check_sound`. Each check is its own
+declaration in its own module, so Lake runs them in parallel, and each kernel check holds only
+its own subtrees.
+
+At c = 0.66 (`Cycles/C066/`) the tree is cut at the shallowest nodes with at most 10,000 nodes
+below them: 237 nodes above the cuts (`Top.lean`), and 531 subtrees packed into 110 groups
+(`G001.lean` to `G110.lean`). `Cycles.C066.window` is the window at c = 33/50, and
+`#print axioms` reports only the standard three. It is not in the default build:
+
+```bash
+lake build Cycles.C066
+```
+
+The cut points come from `split/`, a native copy of the checker's computable part that rebuilds
+the tree and cuts it, and `split/gen.py`, which writes the modules. Neither is trusted: a wrong
+cut only makes a check fail or take longer.
+
+```bash
+(cd split && lake build && .lake/build/bin/plan 33 50 10000 > /tmp/plan.txt)
+python3 split/gen.py /tmp/plan.txt C066 33 50 10000 Cycles
+```
 
 Every `c` from 1 down to just above 0.541743… gives the same bound at 2^71,
-K ≥ 72,057,431,991 (below). Only `c ≤ 0.541743…` gives K ≥ 137,528,045,312. That run needs the
-tree cut into subtrees checked separately, both to bound the kernel's memory and to use every
-core. Run as compiled code, it would also trust the compiler (`native_decide`).
+K ≥ 72,057,431,991 (below). Only `c ≤ 0.541743…` gives K ≥ 137,528,045,312, and this route
+does not reach it. At the rate measured at 0.66, about 3.5 ms of kernel time a node, the
+6.2·10¹⁰ nodes would take about 7 CPU-years, or 7 months on this machine. They would also need
+about 6 million modules, and `coverWith` finds a cut by searching the list `S`, so the top check
+would have to locate cuts by path instead. Compiled code would take 10 to 15 days on one core,
+about a day split over 18, but it trusts the compiler (`native_decide`).
 
 ### The bound on K
 

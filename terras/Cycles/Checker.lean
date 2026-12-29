@@ -33,6 +33,7 @@ structure St where
   g : ℕ
   res : ℕ
   v : ℕ
+deriving DecidableEq
 
 /-- Push one parity bit `b ∈ {0, 1}`. -/
 def push (s : St) (b : ℕ) : St where
@@ -58,6 +59,7 @@ structure Node where
   lb : ℕ
   /-- The best cut `(g, o)` seen on the way down. -/
   best : Option (ℕ × ℕ)
+deriving DecidableEq
 
 def kmax : ℕ := 400
 def lmax : ℕ := 400
@@ -117,6 +119,21 @@ def root : Node := ⟨⟨0, 0, 0, 0, 0⟩, X0 + 1, none⟩
 
 /-- `check X0 cn cd depth`: every odd `n0` is covered, with trees at most `depth` deep. -/
 def check (depth : ℕ) : Bool := cover X0 cn cd depth (root X0)
+
+/-! ### Split checks
+
+A large tree is checked in pieces: `coverWith S` is `cover` with the nodes in `S` taken as already
+checked, and each node of `S` is checked by `cover` in a separate declaration, so that no single
+kernel check holds the whole tree. -/
+
+/-- The node reached from the root by the blocks `(k, l)` of `path`. -/
+def sub (path : List (ℕ × ℕ)) : Node :=
+  path.foldl (fun nd kl => child X0 nd kl.1 kl.2) (root X0)
+
+/-- `cover`, except that the nodes in `S` count as checked. -/
+def coverWith (S : List Node) : ℕ → Node → Bool
+  | 0, _ => false
+  | d + 1, nd => decide (nd ∈ S) || kLoop X0 cn cd (coverWith S d) nd 1 kmax
 
 end
 
