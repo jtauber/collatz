@@ -15,8 +15,8 @@ steps, and a cycle with m climbs is an m-cycle.
 | … at least 72,057,431,991 odd members | proved in Lean, given 2⁷¹ |
 | No m-cycle with m ≤ 91 (Hercher's bound) | proved in Lean, given 2⁷¹ |
 | Almost every number eventually drops below itself (Terras, 1976) | proved in Lean, no hypothesis |
-| At least 80 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
-| At least 124 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
+| At least 81 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
+| At least 125 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
 | The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
 
 None of these is a record. The strongest Lean results we know of are in
@@ -35,7 +35,7 @@ Every Lean theorem rests only on Lean's three standard axioms (`propext`, `Class
 | `cycles/` | Python, standard library only: interval arithmetic, continued fractions of log₂ 3, the bounds of Eliahou, Steiner, Simons and de Weger, and Hercher, the m-cycle search, and the generators of the Lean certificates |
 | `tsum-rs/` | the case-tree prover in Rust, multithreaded, with the same decisions as `cycles/tsum.py` |
 | `terras/` | the Lean 4 and Mathlib library: Terras's theorem, the cycle prover proved sound, the bounds on K and m, and the kernel's own checks below 2²⁸ and 2³⁸; see [terras/README.md](terras/README.md) |
-| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 80 and 124 climbs, and the log of who did and checked what |
+| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 81 and 125 climbs, and the log of who did and checked what |
 | `results/` | output of the m-cycle runs |
 | `tests/` | unit tests for `cycles/` |
 | `site/` | the documentation site |

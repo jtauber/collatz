@@ -1,0 +1,15 @@
+Collatz.MCycles.Capacity
+Collatz.RiseCaps
+Collatz.FourRise.Cap74
+Collatz.FourRise.Cap125
+Collatz.FourRise.Cap203
+Collatz.FourRise.Size333.Complete
+Collatz.FourRise.Size532.Complete
+Collatz.FourRise.Size852.Complete
+Collatz.RiseCapsR3.Cap1371.Complete
+Collatz.RiseCapsR3.Cap2228.Complete
+Collatz.RiseCapsR3.Cap3499.Complete
+Collatz.RiseCapsR3.Cap5582.Complete
+Collatz.RiseCapsR3.Cap8903.Complete
+Collatz.RiseCapsR3.Cap14197.Complete
+Collatz.RiseCapsR3.Cap22633.Complete

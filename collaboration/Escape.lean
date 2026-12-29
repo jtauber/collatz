@@ -9,22 +9,26 @@ open Cycles Terras Real Finset
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 10000
 
-theorem reject {x k m n l d r s t v N : ℕ} (hN : 1024 ≤ N)
-    (hu : Unreachable (N-1) x) (hx : x < 2^77)
-    (hk : 1 ≤ k) (hm : 1 ≤ m) (hp : k+m ≤ 84) (hs : k+m+n ≤ 87)
+theorem reject {B A P L H : ℕ} (width : B < danger A 2+2)
+    (tail : 179*H ≤ 306*A+305*(L+3))
+    (checked : (List.range B).all (fun i => test B A P L (i+1)) = true)
+    {x k m n l d r s t v N : ℕ} (hN : 1024 ≤ N)
+    (hu : Unreachable (N-1) x) (hx : x < 2^B)
+    (hk : 1 ≤ k) (hm : 1 ≤ m) (hp : k+m ≤ P) (hs : k+m+n ≤ H)
     (hl : 1 ≤ l) (hd : 1 ≤ d) (hr : x+1=2^k*r)
     (h1 : 3^k*r = 2^l*t+1) (ht : t+1=2^m*s)
     (h2 : 3^m*s = 2^d*v+1) (hv : 2^n ∣ v+1) :
-    179*(k+m+n) ≤ 306*42+305*(l+d+1) := by
+    179*(k+m+n) ≤ 306*A+305*(l+d+1) := by
   by_contra! h
-  have hb : k ≤ 77 := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
+  have hb : k ≤ B := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
     ((Nat.le_of_dvd (by omega : 0 < x+1) (show 2^k ∣ x+1 from ⟨r,hr⟩)).trans hx)
-  have hq : 2 ≤ l+d ∧ l+d ≤ 7 := by omega
-  have htst := clear
+  have hq : 2 ≤ l+d ∧ l+d ≤ L+1 := by omega
+  have htst := checked
+  unfold danger at width
   simp only [test,List.all_eq_true,List.mem_range] at htst
   specialize htst (k-1) (by omega) (m-1) (by omega) (l+d-2) (by omega)
   rw [Nat.sub_add_cancel hk,Nat.sub_add_cancel hm,Nat.sub_add_cancel hq.1] at htst
-  let D := danger (l+d)-k+(l+d)
+  let D := danger A (l+d)-k+(l+d)
   let M := 2^D
   let u := FullModulus.inverse (3^k) D (D.log2+1)
   let c := (FullModulus.inverse (3^(k+m)) D (D.log2+1)*2^m)%M
@@ -80,45 +84,60 @@ theorem loss {s t k l r : ℕ} (ht : 1024 ≤ t) (hl : 1 ≤ l)
   linarith [mul_le_mul_of_nonneg_right hl' (Real.log_pos (by norm_num : (1:ℝ)<2)).le,
     mul_le_mul_of_nonneg_left h32 (Nat.cast_nonneg (α := ℝ) k)]
 
-/-- Under a lower floor, three runs from a 77-bit start consume at most 87
-odd steps and the next start lies below 2^119. -/
-theorem grow119 {y N j : ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
-    (hu : Unreachable (N-1) y) (hx : start y j < 2^77) : start y (j+3) < 2^119 := by
+theorem grow {B A P L H : ℕ} (width : B < danger A 2+2)
+    (tail : 179*H ≤ 306*A+305*(L+3))
+    (checked : (List.range B).all (fun i => test B A P L (i+1)) = true)
+    (hp : FullModulus.checkPair B (P+1) = true) (upper : TripleCheck.Upper B H)
+    {y N j : ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
+    (hu : Unreachable (N-1) y) (hx : start y j < 2^B) : start y (j+3) < 2^(B+A) := by
   obtain ⟨hk,r,l,hl,hr,h1⟩ := TripleRuns.data hy j
   obtain ⟨hm,s,d,hd,ht,h2⟩ := TripleRuns.data hy (j+1)
   obtain ⟨_,hv,_⟩ := FullModulus.block_data hy (j+2)
-  have h := reject hN (hu.shift (pos y j)) hx hk hm
-    (Nat.le_of_lt_succ (FullModulus.two_runs pair hy hx))
-    (WindowTriple.upper77 hy hx) hl hd hr h1 ht h2 hv
+  have h := reject width tail checked hN (hu.shift (pos y j)) hx hk hm
+    (Nat.le_of_lt_succ (FullModulus.two_runs hp hy hx))
+    (upper hy hx) hl hd hr h1 ht h2 hv
   have a := loss (by have := start_floor hu (j+1); omega) hl hr h1
   have b := loss (by have := start_floor hu (j+1+1); omega) hd ht h2
   have c := growth hy hN hu (j+2)
-  have hh : Height (start y j) (306*77) := height_of_lt hx
+  have hh : Height (start y j) (306*B) := height_of_lt (by simpa using hx)
   have he : (179:ℝ)*(klen y j + (klen y (j+1):ℝ) + klen y (j+2)) ≤
-      306*42+305*((l:ℝ)+d+1) := by exact_mod_cast h
-  apply height_pow (h:=306*119) _ le_rfl
+      306*(A:ℝ)+305*((l:ℝ)+d+1) := by exact_mod_cast h
+  apply height_pow (h:=306*(B+A)) _ le_rfl
   unfold Height at hh ⊢
   push_cast at hh ⊢
   linarith only [hh,a,b,c,mul_le_mul_of_nonneg_right he
     (Real.log_pos (by norm_num : (1:ℝ)<2)).le]
 
-theorem prepend77 {y N : ℕ} {f : ℕ → ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
-    (hu : Unreachable (N-1) y) (ht : Envelope y 119 f) :
-    Envelope y 77 (fun j => 87+f (j-3)) := by
+theorem prepend {B A P L H : ℕ} (width : B < danger A 2+2)
+    (tail : 179*H ≤ 306*A+305*(L+3))
+    (checked : (List.range B).all (fun i => test B A P L (i+1)) = true)
+    (hp : FullModulus.checkPair B (P+1) = true) (upper : TripleCheck.Upper B H)
+    {y N : ℕ} {f : ℕ → ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
+    (hu : Unreachable (N-1) y) (ht : Envelope y (B+A) f) :
+    Envelope y B (fun j => H+f (j-3)) := by
   intro a j hs
-  have hk := WindowTriple.upper77 hy hs
-  have sum3 : ∑ i ∈ range 3, klen y (a+i) ≤ 87 := by
+  have hk := upper hy hs
+  have sum3 : ∑ i ∈ range 3, klen y (a+i) ≤ H := by
     rw [sum_range_succ,sum_range_succ,sum_range_one,Nat.add_zero]
     exact hk
   by_cases hj : j ≤ 3
   · exact (sum_le_sum_of_subset_of_nonneg (range_mono hj) (by intros; omega)).trans
       (sum3.trans (Nat.le_add_right _ _))
-  have tail := ht (a+3) (j-3) (grow119 hy hN hu hs)
+  have tail := ht (a+3) (j-3) (grow width tail checked hp upper hy hN hu hs)
   have e := sum_range_add (fun i => klen y (a+i)) 3 (j-3)
   rw [Nat.add_sub_of_le (by omega)] at e
   simp only [← Nat.add_assoc] at e
   rw [e]
   exact Nat.add_le_add sum3 tail
+
+theorem grow119 {y N j : ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
+    (hu : Unreachable (N-1) y) (hx : start y j < 2^77) : start y (j+3) < 2^119 :=
+  grow (by decide) (by decide) clear pair WindowTriple.upper77 hy hN hu hx
+
+theorem prepend77 {y N : ℕ} {f : ℕ → ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
+    (hu : Unreachable (N-1) y) (ht : Envelope y 119 f) :
+    Envelope y 77 (fun j => 87+f (j-3)) :=
+  prepend (by decide) (by decide) clear pair WindowTriple.upper77 hy hN hu ht
 
 #print axioms grow119
 end Suffix.Escape

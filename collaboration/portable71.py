@@ -31,12 +31,46 @@ def local(name):
     return (ROOT / (name + '.lean')).read_text()
 
 
-def sources():
+def adapter(through140=False):
+    # Claude's much smaller set of imports, with RunBridge imported from our
+    # actual proof modules in place of the definitions copied for his audit.
+    bridge = (ROOT / 'external433/CapCheck.lean').read_text()
+    head = before(bridge, '/-! Run inside')
+    proof = after(bridge, '/-! The bridge from')
+    top = 'Bound140' if through140 else 'Bound139'
+    result = f'import Combined\nimport {top}\n' + head + proof + """
+
+namespace CapJoin
+open Terras Cycles
+theorem runs_ge_138 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 138 ≤ runs p x :=
+  RunBridge.runs_ge_138_of_caps CapCheck.common hx hp hc hreach hnt
+
+theorem runs_ge_139 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 139 ≤ runs p x :=
+  RunBridge.runs_ge_139_of_caps CapCheck.common CapCheck.small hx hp hc hreach hnt
+
+#check runs_ge_138
+#check runs_ge_139
+#print axioms runs_ge_138
+#print axioms runs_ge_139
+end CapJoin
+"""
+    if through140:
+        extra = before(after(result, 'theorem runs_ge_139 '), '#check runs_ge_138')
+        result = result.replace('end CapJoin', extra.replace('139','140') +
+                                '#check runs_ge_140\n#print axioms runs_ge_140\nend CapJoin')
+    return result
+
+
+def sources(through140=False):
     # Keep module names so kernel reductions and all proofs are unchanged.
     d = {name: local(name) for name in (
         'Charge Envelopes ExtraRows Tall Huge Budget Triples FullModulus '
         'TripleCheck TripleSound Grouped GroupSound PackedCheck PackedSound '
-        'WindowCheck WindowBits WindowSound Triple77 EscapeCheck'
+        'WindowCheck WindowBits WindowSound Triple77 EscapeCore EscapeCheck ProfileGap NextGap Fine Bound139'
     ).split()}
     a = after(local('Adaptive'), 'import Cycles.Quads')
     d['Adaptive'] = (before(a, 'private theorem r28_1 :') +
@@ -82,9 +116,10 @@ def sources():
                      .replace('/-! The 77-bit start is shared. The 48-bit case adds just one\n'
                               'single run. Both results now depend on exactly the same 12 caps. -/',
                               '/-! The 71-bit proof using the twelve published cap statements. -/'))
-    a = (ROOT / 'CapJoin.lean.in').read_text()
-    d['CapJoin'] = (before(a, 'theorem runs_ge_92') + after(a, 'theorem runs_ge_138')
-                    .replace('#check runs_ge_92\n','').replace('#print axioms runs_ge_92\n',''))
+    if through140:
+        for name in ('Narrow32','Narrow33','Rows33','Bound140'):
+            d[name] = local(name)
+    d['CapJoin'] = adapter(through140)
     return d
 
 
@@ -114,9 +149,17 @@ def main():
     parser.add_argument('--with-terras', action='store_true',
                         help='include the local dependency closure down to Mathlib')
     parser.add_argument('--emit-only', action='store_true')
+    parser.add_argument('--through140', action='store_true',
+                        help='also build the finer pair rows and the 140-run theorem')
     parser.add_argument('--link', action='store_true', help='also import the actual external caps')
+    parser.add_argument('--project', type=Path, default=TERRAS,
+                        help='source of lean-toolchain and prebuilt Mathlib. For a different '
+                             'project use --with-terras to rebuild all local dependencies')
     options = parser.parse_args()
-    src = sources()
+    project = options.project.resolve()
+    if project != TERRAS and not options.with_terras:
+        parser.error('a different project requires --with-terras')
+    src = sources(options.through140)
     ordered = arrange(src, 'CapJoin')
     names = [name for name in ordered if name in src or options.with_terras]
     cache = ROOT / '.work-lean'
@@ -139,15 +182,15 @@ def main():
     (out / 'modules.txt').write_text('\n'.join(names)+'\n')
     if options.emit_only:
         return
-    version = (TERRAS / 'lean-toolchain').read_text().strip().replace('/', '--').replace(':','---')
+    version = (project / 'lean-toolchain').read_text().strip().replace('/', '--').replace(':','---')
     elan = Path(os.environ.get('ELAN_HOME',Path.home()/'.elan'))
     lean = os.environ.get('LEAN_BIN', str(elan / 'toolchains' / version / 'bin/lean'))
     paths = [out]
     if not options.with_terras:
         paths.append(TERRAS / '.lake/build/lib/lean')
-    paths.extend(sorted((TERRAS / '.lake/packages').glob('*/.lake/build/lib/lean')))
+    paths.extend(sorted((project / '.lake/packages').glob('*/.lake/build/lib/lean')))
     if options.link:
-        paths.append(os.environ['COLLATZ_CAP_PATH'])
+        paths.append(os.environ.get('COLLATZ_CAP_PATH', project / '.lake/build/lib/lean'))
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)))
     for name in names:
         if name == 'CapJoin' and not options.link:

@@ -22,11 +22,12 @@ for f in Shapes Adaptive Q21 Budget Barrier FullModulus Triples TripleCheck \
     PackedCheck PackedSound PackedTable PackedRoute No77 SharpMasks SharpLanding \
     LandingProfile ShiftedGap WindowCheck WindowBits WindowSound Window348 \
     Window131 Window563 WindowRoute Finish38 Finish71 WindowBounds RunBridge \
-    JointBounds Huge Row31 Row32 Rows32 LastGap Tier77 Triple77 EscapeCheck \
-    Escape LocalBounds Combined; do
+    JointBounds Huge Row31 Row32 Rows32 LastGap Tier77 Triple77 EscapeCore EscapeCheck EscapeCheck49 \
+    Escape LocalBounds Combined ProfileGap NextGap Fine Bound139 Bound95 \
+    Top2pCheck Top2pSound Top2pCap Narrow32 Narrow33 Rows33 LocalMore Bound96 Bound140; do
     echo "Checking $f.lean"
     case "$f" in
-        PackedTable|Window563) jobs=3 ;;
+        PackedTable|Window563|Narrow32) jobs=3 ;;
         Row31|Row32) jobs=1 ;;
         *) jobs=2 ;;
     esac

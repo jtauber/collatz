@@ -1,4 +1,8 @@
 import Combined
+import Bound139
+import Bound95
+import Bound96
+import Bound140
 import Collatz.MCycles.Through86
 
 /- This is the live adapter. Run check.sh with COLLATZ_CAP_PATH to use
@@ -40,14 +44,48 @@ theorem runs_ge_92 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
   RunBridge.runs_ge_92_of_caps (common
     previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633) hx hp hc hnt
 
+theorem runs_ge_95 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 95 ≤ runs p x :=
+  RunBridge.runs_ge_95_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
+      (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hnt
+
+theorem runs_ge_96 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 96 ≤ runs p x :=
+  RunBridge.runs_ge_96_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
+      (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hnt
+
 theorem runs_ge_138 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
     (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
     (hnt : ∀ i, T^[i] x ≠ 1) : 138 ≤ runs p x :=
   RunBridge.runs_ge_138_of_caps (common
     previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633) hx hp hc hreach hnt
 
+theorem runs_ge_139 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 139 ≤ runs p x :=
+  RunBridge.runs_ge_139_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
+      (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hreach hnt
+
+theorem runs_ge_140 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 140 ≤ runs p x :=
+  RunBridge.runs_ge_140_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
+      (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hreach hnt
+
 #check runs_ge_92
+#check runs_ge_95
+#check runs_ge_96
 #check runs_ge_138
+#check runs_ge_139
+#check runs_ge_140
 #print axioms runs_ge_92
+#print axioms runs_ge_95
+#print axioms runs_ge_96
 #print axioms runs_ge_138
+#print axioms runs_ge_139
+#print axioms runs_ge_140
 end CapJoin

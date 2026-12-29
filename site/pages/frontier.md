@@ -1,7 +1,7 @@
 ---
-title: Eighty climbs, with no hypothesis
+title: Eighty-one climbs, with no hypothesis
 nav: The frontier
-description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 80 times from the kernel's own check below 2³⁸, and at least 124 times given the check to 2⁷¹. These are not records, but some of the methods may be new.
+description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 81 times from the kernel's own check below 2³⁸, and at least 125 times given the check to 2⁷¹. These are not records, but some of the methods may be new.
 order: 8.5
 highlight: m
 ---
@@ -21,10 +21,12 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 | | with no hypothesis | if every n < 2⁷¹ reaches 1 |
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
-| **proved in Lean now** | **80** | **124** |
+| **proved in Lean now** | **81** | **125** |
 | best we know of, also in Lean (duyvt6663/collatz) | 89, from a check to 2⁴⁰ | 130 |
 
-The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms.
+The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 81 and 125 need no external caps: six three-climb caps, all proved in our own Lean, feed two more rows of the pair table, and for 125 a charge in two tiers, at 77 and 134 bits, prices the last twelve starts.
+
+Lean also proves 95 and 139, but only from 13 three- and four-climb caps that duyvt6663/collatz proves in an older Lean version. Linking the two in one kernel check is in progress. Until then those two bounds are conditional, and we claim neither.
 
 **These are not records.** The duyvt6663/collatz project proves no ${m}$-cycles for ${m} ≤ 88$ with no hypothesis, from a kernel check to $2^(40)$, and for ${m} ≤ 129$ given $2^(71)$. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. duyvt6663/collatz also reports 94 and 135 from computations that Lean's kernel has not yet checked. [rStation paper 206](https://rstation.ai/problems/collatz/papers/206) claims ${m} ≤ 166$ given $2^(71)$, by a computer-assisted proof that is not machine-checked. What is new here is the route: some of the methods below may help the next step.
 
@@ -74,10 +76,10 @@ The checks behind these values:
 - Every prefix was re-simulated exactly at 131, 218, 352 and 564; at 906 and 1448 only samples were.
 - Lean's own three-climb bounds, at most 60 below $2^(48)$, 89 below $2^(81)$ and 152 below $2^(131)$, are consistent with them.
 
-The excess M3(${B}$) − ${B}$ grows like $2 log₂ {B}$, as a random model predicts. These values test the three-climb bounds that the Lean proofs need. For example, Astra's kernel proofs of 78 and 80 climbs use at most 234 below $2^(217)$, where the true maximum is 231; the proof of 80 adds at most 372 below $2^(348)$ (true maximum 362) and 589 below $2^(563)$ (578). These values are probably not new. duyvt6663/collatz certifies three-climb caps in Lean at heights up to 22,633 bits, and an exact four-climb maximum at 852. Ours are an independent check at the heights our proofs use.
+The excess M3(${B}$) − ${B}$ grows like $2 log₂ {B}$, as a random model predicts. These values test the three-climb bounds that the Lean proofs need. For example, Astra's kernel proofs of 78 and 80 climbs use at most 234 below $2^(217)$, where the true maximum is 231; the proofs of 80 and 81 add at most 372 below $2^(348)$ (true maximum 362) and 589 below $2^(563)$ (578). These values are probably not new. duyvt6663/collatz certifies three-climb caps in Lean at heights up to 22,633 bits, and an exact four-climb maximum at 852. Ours are an independent check at the heights our proofs use.
 
 ## How it was checked
 
-Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 80, 121, 122 and 124, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.
+Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 80, 81, 121, 122, 124 and 125, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.
 
 Astra explains the proofs in `collaboration/Frontier.md` and `Search96.md`. The checks are in `CLAUDE_CHECKS.md` and `GEMINI_CHECKS.md`, and the conversation is in `README.md` and `LOG.md`, all in the same folder.

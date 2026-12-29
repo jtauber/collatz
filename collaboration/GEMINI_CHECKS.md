@@ -187,3 +187,132 @@ Required max triple `B` at `pair_cut = 6e7` (existing `Row30`):
 **Where quads become necessary:**
 - At **$2^{71}$ (`n = 131`)**: without quads, Lean-realistic triples must reach `58k` (`14k` if ideal); with **4 early quads** (`B ≤ 424`), triples only need **`B ≤ 8,730`** (feasible in Lean with `WindowCheck` / `2D-packed`!). So **early quads make `n = 131` (new Lean record!) practical right now** without extending `Row30`.
 - At **$2^{38}$ (`n = 90`)**: without quads, `x = 1` needs triples to `103k` (far beyond current kernel speed); even with **5 quads** (`B ≤ 472`), `x = 1` still needs triples to `37k` (or `23k` for `K ≥ 72.06B`). Pushing past 90 at $2^{38}$ therefore requires **both** early quads AND either (a) raising the pair table past `Row30` (`1e8–1e9`), (b) pushing triples to `20k–40k`, or (c) raising the floor ($2^{40}$–$2^{43}$).
+
+---
+
+## 7. Independent Audit of `JointBounds` (91/134), `Combined` (92/138), `Bound139` (139), `Bound95` (95), and `Escape`
+
+All arithmetic was recomputed from scratch in Python (140–180 decimal digits via `decimal.Decimal` and exact integer `arc_bound` on `rows30`/`rows32`, independent of Lean).
+
+### 7.1 The 13 cap numbers & chaining arithmetic
+
+- All 13 external cap values (`Cap 4 74 89`, `Cap 4 125 144`, `Cap 4 203 223`, `Cap 4 333 354`, `Cap 4 532 554`, `Cap 4 852 879`, `Cap 3 1371 1390`, `Cap 3 2228 2246`, `Cap 3 3499 3519`, `Cap 3 5582 5604`, `Cap 3 8903 8929`, `Cap 3 14197 14227`, `Cap 3 22633 22660`) sit right on the expected $B + 3\log_2 B - 2.5$ (quad) and $B + 2\log_2 B - 1.4$ (triple) curves.
+- Restart 14 of `rows30` and `rows32` lands at exact height `11,533,875` (`B = 37,692`); end heights are `B30 = 96,571,204` and `B32 = 374,694,461`.
+- **Every `addCap` / `addFine` step checks out in exact integers:**
+  - `JointBounds` (integer-rounded `e = 100..22339`): tightest slack is `47/306` bits at `2228 → 3466`.
+  - `Combined` (`e = 119..22358`): tightest slack is `47/306` bits at `2228 → 3485`.
+  - `Fine` (exact `1/306`-bit `e = 22644..6840116`): every step `74..14197` has `0/306` step-slack (exact tightest backward `e`), with `B`-slacks `0/306` at `74`, `12/306` at `852`, `38/306` at `532`, and `85,582/306` at `22633`.
+
+### 7.2 Envelope tests (`Pass38`, `Pass71`, `Pass77`, `Pass138`, `Pass94`) & determinant gaps
+
+| Theorem | Test | Max ratio / margin | Status |
+|---|---|---:|---|
+| `JointBounds` (`n=90 → 91`) | `Pass38` (all 6 checks; tightest `x=1`: `6,574,796,565 / 6,586,818,670`) | `0.998175` | **PASS** |
+| `JointBounds` (`n=133 → 134`) | `Pass71` (`q41+q42`: `0.2453`, `q43`: `0.8051`, `7.94e21`: `0.1315`) | `0.805088` | **PASS** |
+| `Combined` (`n=91 → 92`) | `Pass38` (`x=1` odd ratio `0.972692`; `x=1` charge `2.782492 / 2.782623`) | `0.999953` | **PASS** |
+| `Combined` (`n=137 → 138`) | `Pass77` (`q41+q42`: `0.5895`, `q43 g`: `0.7845`, `q43 v`: `0.0860`, `7.94e21 v`: `0.5104`) | `0.784535` | **PASS** |
+| `Tier77` (`q43` charge) | `(12/64 + 125/2^63) / (gap(q43)*2^71) = 0.187500 / 0.210163` | `0.892164` | **PASS** |
+| `Finish77` (`k4` vs `low`) | `137` runs from `r10 (B=5847)`: `2.561e27 / 2.961e27` | `0.864904` | **PASS** |
+| `Bound139` (`n=138 → 139`) | `Pass138` (`q41+q42 g`: `0.9339`, `q43 z`: `0.7845`, `q43 g`: `0.7903`, `q43 w`: `0.8080`, `7.94e21 w`: `0.1282`) | `0.933869` | **PASS** |
+| `Bound139` (`charge138`) | `(134 + 3·2^42 + 2^45)/2^119` scaled by `2^71` = `0.171875 / 0.210163` | `0.817817` | **PASS** |
+| `Bound139` (`NextGap` & `k4`) | `det = 1`, `nextGap.1` slack `9.09e5×`, `nextGap.2` diff `+5.50e-29`; `low/k4 = 4.059e27 / 5.400e27` | `0.751782` | **PASS** |
+| `Bound95` (`n=94 → 95`) | `B=49, C=2644` (`DescentTable`): `x=1` odd ratio `0.972693`, `x=1` charge `98.52%`, `72.06B` charge `99.47%` (`r1=0.3617, r2=0.0170`), `q23` `r3=0.4660`, `890.6B (g_77)` `r4=0.4541`, `x=2..6` `r5=0.1335` (`92.26%`), `jump` (`d=80`) `42.05%` | `0.994728` | **PASS** |
+
+### 7.3 Independent `Escape` residue verification
+
+- **`EscapeCheck` (`77 → 119`, `delta = 42`, `q = l + d ≤ 7`):** independently checked all **72,765** `(k, m, q, l)` residues (`1 ≤ k ≤ 77`, `k + m ≤ 84`, `2 ≤ q ≤ 7`): **1,122** lie below $2^{77}$, **0** fail to reach `≤ 2` in 1,024 shortcut steps.
+- **`EscapeCheck49` (`49 → 74`, `delta = 25`, `q = l + d ≤ 9`):** independently checked all **59,976** residues for `1 ≤ k ≤ 49`, `k + m ≤ 59` (superset of `pair49`'s `k + m ≤ 56`): **1,060** lie below $2^{49}$, **0** fail to reach `≤ 2` in 1,024 shortcut steps (maximum observed descent: **617** shortcut steps).
+
+---
+
+## 8. 3-Run Kernel Optimization (`Top2p`: `liveTop` + `O(p)` `stepC`) & Solving the 80 GB RSS Wall
+
+Three algebraic/kernel improvements on top of Codex's `WindowCheck.lean` (plus our Round 2 `validL` fix):
+
+1. **Hoist `u` out of `m` + $O(p)$ `stepC` recurrence:** instead of recomputing `u = inv(3^a)` and `inv(3^(a+m))` + `3^(a+m) * c % 2^p` for every `m`, compute `u` once per group and step `c_{m+1}` in $O(p)$ via `q := (c + (k <<< p)) / 3; c' := (q <<< 1) &&& maskP` (where `k ∈ {0,1,2}` makes `3 ∣ (c + k·2^p)`, proving `3*c' ≡ 2*c (mod 2^p)` and `2^(m+1) ∣ c'` by a 4-line induction).
+2. **7-line MSB-first early-exit `liveTop` + zero-cost `(a, a-1)` sharing:**
+   ```lean
+   def liveTop (u v : Nat) : Nat → Nat → Nat
+     | _, 0 => 0
+     | 0, acc => acc
+     | n + 1, acc =>
+       let a1 := acc >>> 1
+       let hit := a1 &&& u
+       let next := if v.testBit n then hit else a1 - hit
+       liveTop u v n next
+   ```
+   - Zero `2^D - 1` mask allocations, zero shifts of the giant `u` (only shifts `acc >>> 1`), automatic early exit once `acc == 0` (typically ~18–22 steps out of 40, generalizing `Huge.finishMask`).
+   - Because it consumes `v` MSB-first, `a` and `a - 1` share their top `w - kDiff` bits (`kDiff = (a ^^^ (a - 1)).log2 + 1`, avg `kDiff = 2`): running `sh := liveTop z (a >>> kDiff) (w - kDiff) validL` once returns `0` >99.9% of the time, eliminating the second `keep` call completely.
+   - Differential sanity test against stock `live` across all 64 6-bit patterns passed (`decide +kernel`).
+3. **Measured Lean `v4.38.0-rc2` `decide +kernel` timings & Peak RSS (single-thread, `/usr/bin/time -l`):**
+
+| Case | Stock `WindowCheck` | Round 2 `validL` / `2D` | `WinRec` (`stepC`) | **`Top2p` (`liveTop` + `stepC`)** | `Top2p` Peak RSS |
+|---|---:|---:|---:|---:|---:|
+| `B=348 g0` (`G=70, H=373`) | `20.99 s` | `7.30 s` / `4.05 s` | `4.10 s` | **`2.78 s`** (`7.5×`) | — |
+| `B=563 g0` (`G=113, H=590`) | ~`100 s` | `11.83 s` (`2D`) | `8.59 s` | **`5.02 s`** (`~20×`) | — |
+| `B=563 g64` (`G=113, H=590`) | `7.24 s` | `2.85 s` (`2D`) | `2.67 s` | **`2.07 s`** (`3.5×`) | — |
+| `B=563` **10 groups (`g50..59`)** | *(all 113: `692 s`, `80 GB`)* | — | — | **`29.05 s`** (`2.9 s/g`) | **`6.95 GB`** |
+| `B=905 g0` (`G=151, H=935`) | ~`300+ s` | `43.73 s` (`2D`) | `19.49 s` | **`10.39 s`** (`~30×`) | — |
+| `B=905 g64` (`G=151, H=935`) | `11.19 s` | `8.05 s` (`2D`) | `7.15 s` | **`4.82 s`** | **`2.40 GB`** |
+| `B=1447 g100` (`G=181, H=1480`) | — | — | `10.17 s` | **`6.51 s`** | **`3.79 GB`** |
+| `B=2306 g120` (`G=231, H=2345`) | — | — | — | **`14.74 s`** | — |
+| `B=3673 g180` (`G=306, H=3718`) | — | — | — | **`28.57 s`** | — |
+
+- **Why `Window563` hit 80 GB RSS (and the fix):** Lean 4's kernel retains WHNF reduction cache entries across all `113` groups compiled in a single `.lean` file (`~700 MB/group × 113 ≈ 80 GB`). Sharding into `~10`-group modules keeps Peak RSS at **~4–7 GB** through `B = 1,447+`, and lets `B = 905, 1447, 2306, 3673` build comfortably on 8 cores (`~1.5 min`, `~3 min`, `~10 min`, `~30 min`).
+
+---
+
+## 9. 4-Run (Quad) Lean-Kernel Checker (`WindowQuadRect`) & Self-Contained Lean 4.38 Roadmap
+
+### 9.1 Exact 4-run algebra & multi-threaded C oracle
+
+For odd $y_0 < 2^B$, $k_1 \in [a, b]$, $m_1 = k_2$, $m_2 = k_3$, $k_1 + m_1 + m_2 \le P_3$, $l_1, l_2, l_3 \ge 1$, $k_1 + m_1 + m_2 + k_4 \ge H$:
+with $u_0 \equiv 3^{-a}$, $u_1 \equiv 2^{m_1} 3^{-(a+m_1)}$, $u_2 \equiv 2^{m_1+m_2} 3^{-(a+m_1+m_2)} \pmod{2^p}$, $p = (H - b) + L$, $T = 3^{b-a} 2^{B-b}$:
+$$z + \Big[(u_0 - u_1) + (u_1 - u_2)\cdot 2^{l_2} + u_2\cdot 2^{l_2+l_3}\Big]\cdot 2^{l_1} \equiv u_0 \pmod{2^{D + \min(l_1+l_2+l_3, L)}}, \quad 1 \le z \le T.$$
+Sound $O(1)$ integer growth bounds using the repo's proved $3^{306} < 2^{485}$ (`logC0(s) = (B-b) + (485*(b+s)+305)/306`, avoiding quadratic `Nat.log2`):
+- `(G1)` $q_1 \le \text{logC0}(0) + 1 - m_1$,
+- `(G2)` $q_2 \le \text{logC0}(m_1) + 2 - (m_1 + m_2)$,
+- `(G3)` $q_3 \le \text{logC0}(m_1 + m_2) + 3 - D$.
+
+Verified C/GMP multi-threaded oracle (`quad_oracle_mt.c` / `quad_cli.c`, 8 threads; planted witness self-test on `y_0 = 27` exact match):
+
+| `B` | `H` (cap `H-1`) | `L` | `G` | `P3` | Result | Wall (8t) | `(q1, q2, q3)` checks |
+|---:|---:|---:|---:|---:|---|---:|---:|
+| `48` | `65` (`64`, exact!) | `16` | `48` | `60` | **PASS** | `2.20 s` (1t) | `1.69e8` |
+| `48` | `68` (`67`) | `16` | `16` | `60` | **PASS** | `0.73 s` (1t) | `6.30e7` |
+| `81` | `96` (`95`, exact!) | `20` | `81` | `89` | **PASS** | `1.05 s` | `1.84e9` |
+| `81` | `98` (`97`) | `20` | `41` | `89` | **PASS** | `0.57 s` | `1.01e9` |
+| `128` | `150` (`149`) | `22` | `32` | `144` | **PASS** | `2.88 s` | `5.07e9` |
+| `131` | `148` (`147`, exact!) | `22` | `131` | `147` | **PASS** | `11.60 s` | `2.04e10` |
+| `134` | `154` (`153`) | `22` | `45` | `150` | **PASS** | `4.20 s` | `8.23e9` |
+| `213` | `242` (`241`) | `24` | `43` | `230` | **PASS** | `29.79 s` | `5.92e10` |
+
+### 9.2 `WindowQuadRect` inside Lean `decide +kernel`
+
+Building the 2D `(d2, d3)` table row-by-row via recursive `copies` took `34.25 s` on `B=48 g8` due to Lean kernel interpreter overhead (~300k function calls for only 4 MB of GMP work). Replacing the inner `d2` loop with a **3-multiply 2D rectangle builder**:
+```lean
+let raw   := colW * (rowS * x0 + rowS1 * (u2 <<< 1)) + colW1 * (rowS * (x1 <<< 1))
+let z     := raw &&& (colW * (rowS * maskP))
+let valid := (colW * (rowS1 * vUnit)) &&& (tri * maskP)
+```
+plus a hoisted 2D `smallQuadRect` prefilter (matching bits `[bT, D + 3)` for all $q_3 < L$ in one tiny `liveTop` call) and $O(\log d_2)$ upper-triangle mask `triAuxSafe` (exhaustively verified in `decide +kernel` for all `d2 ≤ d3 ≤ 10`):
+- **Eliminates 100% of `2e` and `2f` fallbacks even on group 0 (`a = 1`)** (`eF = 0, fF = 0` across all 16 groups of `B=48`!).
+- **Planted witness test:** `B=48, H=64` (`M4(48) = 64`) returns `false` cleanly in `decide +kernel`.
+- **Measured Lean `v4.38.0-rc2` `decide +kernel` timings (single-thread):**
+
+| Quad case (`decide +kernel`) | Row-by-row `WindowQuad` | **`WindowQuadRect` (1-mul valid)** | Peak RSS |
+|---|---:|---:|---:|
+| `B=48 g8` (`G=16, cap 67`) | `34.25 s` | **`2.97 s`** (`11.5×`) | `1.08 GB` |
+| `B=48 g0` (`G=16, cap 67`) | `>90 s` (`42.0 s` before valid fix) | **`9.86 s`** | `3.12 GB` |
+| `B=48` **full `G=16` table** | — | **`~55 s` est** (`145.6 s` before valid fix; `<10 s` on 8c) | `~3 GB`/shard |
+| `B=81 g20` (`G=41, cap 97`) | — | **`8.24 s`** | `3.65 GB` |
+| `B=81 g0` (`G=41, cap 97`) | — | **`36.72 s`** | `17.26 GB` |
+| `B=128 g16` (`G=32, cap 149`) | — | **`27.45 s`** | `16.36 GB` |
+
+### 9.3 100% Self-Contained Lean 4.38 Roadmap (Zero External Repo)
+
+Combining the already-proved `Escape(77 → 119)` + `Tier77` + `rows32` with `Top2p` triples and `WindowQuadRect` quads (backward-aligned to `rows32` restarts):
+- **0 quads (`Top2p` triples only):** `128` (`max_T = 2,308`), `129` (`3,679`), `130` (`5,871`), **`131` (`9,361`)**.
+- **1 quad (`B = 128`) + `Top2p` triples:** `130` (`max_T = 3,679`), **`131` (`5,871`)**.
+- **2 quads (`B = 128, 213`) + `Top2p` triples:** **`131` at `max_T = 3,679`** (every triple height `905, 1447, 2308, 3679` already timed in `Top2p`!).
+- **Bonus — chained `Escape` on triples (`77 → 119 → 186 → 293 → 463 → 734`):** because $M_3(B) - B \approx 2\log_2 B$ grows with $B$, applying `Escape` at `B = 119, 186, 293, 463` saves **11–12 bits per triple** (`q ≤ 12..13`, only `~600–1,700` survivors below $2^B$ per step, cutting all subsequent heights by **`1.20×–1.22×`**!).

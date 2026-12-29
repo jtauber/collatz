@@ -50,7 +50,7 @@ def pair(B,P):
 
 if __name__ == "__main__":
     import sys
-    tests = sys.argv[1:] or ["131,148,13,44,142", "348,373,13,70,359",
+    tests = sys.argv[1:] or ["77,88,16,77,84", "131,148,13,44,142", "348,373,13,70,359",
                              "563,590,14,113,578"]
     failed = False
     for test in tests:

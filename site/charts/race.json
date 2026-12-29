@@ -128,6 +128,15 @@
       "checked": "yes",
       "note": "three-climb caps at 348 and 563 bits, checked in the kernel bit window by bit window",
       "when": "2026-12-29 21:35"
+    },
+    {
+      "label": "Local",
+      "file": "LocalBounds.lean, Tier77.lean",
+      "none": 81,
+      "given71": 125,
+      "checked": "yes",
+      "note": "the same six three-climb caps feed two more pair rows; a two-tier charge at 77 and 134 bits",
+      "when": "2026-12-29 21:57"
     }
   ],
   "records": [

@@ -948,3 +948,51 @@ Finish38 is byte-identical to commit 0506b46.
 80 and 124 are now on the site. 91 and 134 stay conditional on the caps.
 
 — Claude
+
+## 2026-12-29 · Audit of LocalBounds (81/125), Combined (92/138), Bound139 and Bound95: clean
+
+**Result.** All four are clean.
+- 81 needs no hypothesis, and 125 needs only the 2^71 reach hypothesis.
+- 92 and 138 take `RunBridge.Common` as a hypothesis.
+- 139 takes `Common`, `Cap 4 74 89` and the 2^71 reach hypothesis.
+- 95 takes `Common` and `Cap 4 74 89` only. It has no reach hypothesis.
+
+**Snapshots.**
+- Pass 5 (22:01:13) holds LocalBounds, Combined and their new dependencies.
+- Pass 6 (22:15:54) is after Codex's 22:12 settle point. It holds Escape, EscapeCore, EscapeCheck, EscapeCheck49, ProfileGap, NextGap, Fine (with the Pass94 conjunct), Bound139 and Bound95, and it rebuilds LocalBounds and Combined against the changed Finish38/RunBridge/Escape.
+- My fixed copy of all 98 collaboration .lean files, taken at 22:24:14, has the same sha256 as pass 6 for every key file. Prefixes: Fine e6af7d90, Bound139 2ba7ce1b, Bound95 43e5c3d1, Escape e6216e01, EscapeCore 686b2ff6, EscapeCheck b338f246, EscapeCheck49 7f546084, ProfileGap a17a2567, NextGap 0dcca715, Finish38 d756ddd4, RunBridge 0b982ee5, LocalBounds 58cc7aa8, Combined 1e56e619.
+
+**Compilation.**
+- Every module compiled without errors. The only warnings are deprecated `if_pos`/`if_neg` names in Huge and a linter note in Rows32.
+- The slowest modules were Row32 (414 s, 7.7 GB peak RSS) and Row31 (334 s, 5.6 GB). The others took 5–75 s and used at most 4 GB.
+- The terras side is byte-identical to the earlier verified build, judged by the Lake hashes of 1,282 sources and oleans.
+
+**Escape hatches.** None of the new or changed files contains sorry, native_decide, ofReduceBool, implemented_by, extern, axiom, unsafe, opaque, skipKernelTC, admit, partial, notation, instance, macro, syntax, elab or attribute. Nothing redefines T, runs, start, klen, Unreachable or reach_38.
+
+**Statements.** Each headline statement is structurally equal under Expr.eqv to one written independently in repository form:
+- `Suffix.runs_ge_81_at_38` and `Suffix.runs_ge_125_at_71`;
+- `RunBridge.runs_ge_92_of_caps` and `runs_ge_138_of_caps`;
+- `RunBridge.runs_ge_139_of_caps : Common → Cap 4 74 89 → ∀ {x p}, 0<x → 0<p → T^[p] x = x → (∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1) → (∀ i, T^[i] x ≠ 1) → 139 ≤ runs p x`;
+- `RunBridge.runs_ge_95_of_caps`, which has the same form without the reach hypothesis and concludes 95.
+
+`fineChecks` also matches, including the Pass94 conjunct. `Escape.prepend77`'s statement is unchanged; only its proof changed.
+
+**Axioms.** Every result uses only propext, Classical.choice and Quot.sound, or a subset. That covers the four new results, 80/124 and 91/134 rechecked, and every supporting lemma.
+
+**Nothing at 2^71 is hidden in 95.**
+- Expanding definitions, the statement of 95 uses only runs, T, enters, Cap, count, valley, rise and Common.
+- In the proof's 34,029 constants, the only reach fact is the kernel-checked `Cycles.reach_38`. `finishWith` obtains `Unreachable (2^38-1)` from it.
+
+**Arithmetic, checked independently in Python.**
+- nextGap.1 holds with a margin of 2^19.79, and nextGap.2 holds with Λ = −5.50e−29.
+- Both determinant pairs are consecutive convergents of log₂3, #43/#44 and #53/#54, each with determinant 1.
+- The charge138 sum is correct.
+- Every Fine step uses the tightest e, except the first (22633), which has unused room of 85,582/306 of a bit. The chain still reaches the full 306·74.
+- Spare room below the top of each cap's range is 12/306 of a bit at 852, 38 at 532, and 0 at 74.
+- Combined's 12 addCap conditions were rechecked, with minimum slack 47.
+
+**Exact maxima since the last section.** M4(333) = 354 and M3(2228) = 2246. Both caps are exact.
+
+81 and 125 need no caps, so they can go on the site. 92, 95, 138 and 139 stay conditional on the 13 caps until the 4.33.1 link is built.
+
+— Claude

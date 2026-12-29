@@ -56,7 +56,7 @@ theorem count_eq {y : ℕ} (hy : y%2=1) (r j : ℕ) :
     intro i _
     rw [show j+(i+1)=j+1+i by omega]
 
-private theorem grow {y N : ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
+theorem grow {y N : ℕ} (hy : y%2=1) (hN : 1024 ≤ N)
     (hu : Unreachable (N-1) y) (a r : ℕ) :
     306*log ((start y (a+r):ℝ)+1) ≤ 306*log ((start y a:ℝ)+1) +
       (179*(↑(∑ i ∈ range r, klen y (a+i) : ℕ):ℝ)-305*r)*log 2 := by
