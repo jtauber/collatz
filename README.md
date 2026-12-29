@@ -26,8 +26,6 @@ cycles/variants.py     the same methods for n/2, (a n + d)/2: 3n-1, 5n+1, 5n-1 (
 cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
 terras/                Lean 4 + Mathlib: Terras's density theorem, the cycle prover verified, and K ≥ 72,057,431,991 (see terras/README.md)
 tests/                 python3 -m unittest discover -s tests -v
-.github/workflows/     CI: the tests and the Rust cross-check on every push; the Lean build
-                       and an axiom check whenever terras/ changes
 results/               JSON/text output of the m-cycle runs
 site/                  documentation website: the theory behind every result (see below)
 ```

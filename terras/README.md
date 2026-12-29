@@ -39,6 +39,8 @@ gives #bad ≤ ((1+√3)/√2)^k.
 ```bash
 lake exe cache get   # Mathlib build cache
 lake build
+# the main theorems should rest only on propext, Classical.choice and Quot.sound
+printf 'import Terras\nimport Cycles\n#print axioms Terras.terras\n#print axioms Cycles.window_three_quarters\n#print axioms Cycles.cycle_bound\n' | lake env lean --stdin
 ```
 
 Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (see `lean-toolchain`, `lake-manifest.json`).
@@ -137,8 +139,8 @@ denominator at least `b + d` and numerator at least `a + c`, since
 K ≥ 72,057,431,991 odd members and length p ≥ 114,208,327,604 steps of `T`
 (186,265,759,595 steps of the unshortened map, which spends two steps on each odd member).
 
-`#print axioms Cycles.cycle_bound` reports only `propext`, `Classical.choice` and `Quot.sound`,
-and CI checks it. The kernel check at `c = 3/4` is not what makes this bound: `c = 1` needs no
+`#print axioms Cycles.cycle_bound` reports only `propext`, `Classical.choice` and `Quot.sound`.
+The kernel check at `c = 3/4` is not what makes this bound: `c = 1` needs no
 case tree (every odd member above X0 starts a good segment: its odd step and the even steps
 after it) and gives the same K. This is the bound Eliahou's method gives at 2^71, and it is
 already in Lean in [solve-collatz](https://github.com/bohemian-miser/solve-collatz)
