@@ -49,7 +49,7 @@ For ${m} = 1$ everything is explicit. A 1-cycle is a single climb from ${x} = {a
 
 $${a} (2^({K} + {L}) − 3^({K})) = 2^({L}) − 1$$
 
-The climb starts at ${x} ≥ 2^({K}) − 1$, so ${Λ} < 1/(2^({K}) − 1)$. Rhin's bound says ${Λ} ≥ ({K} + {L})^(−13.3)$, and ${K} + {L} < {K} log₂ 3 + 1$. Together these give $2^({K}) − 1 < ({K} log₂ 3 + 1)^(13.3)$, which fails for every ${K} > 96$. The code then solves the chain equation exactly, in integers, for every ${K}$ up to 5000, which is far more than needed. Only ${K} = {L} = 1$, ${a} = 1$ survives, which is the cycle $1 → 2 → 1$. This is Steiner's theorem (1977). No verification bound is used anywhere.
+The climb starts at ${x} ≥ 2^({K}) − 1$, so ${Λ} < 1/(2^({K}) − 1)$. Rhin's bound says ${Λ} ≥ ({K} + {L})^(−13.3)$, and ${K} + {L} < {K} log₂ 3 + 1$. Together these give $2^({K}) − 1 < ({K} log₂ 3 + 1)^(13.3)$, which fails for every ${K} > 96$. The code then solves the chain equation exactly, in integers, for every ${K}$ up to 5000, which is far more than needed. Only ${K} = {L} = 1$, ${a} = 1$ survives, which is the cycle $1 → 2 → 1$. This is Steiner's theorem (1977). No verification bound is used anywhere. It has been proved in Lean, in another project, with a weaker bound of Rhin's kind that is also proved there: see [the papers in Lean](../references/#the-papers-in-lean).
 
 ## The lattice search
 

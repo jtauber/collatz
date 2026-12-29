@@ -79,7 +79,22 @@ The script expects checkouts of Euleri and Sauvignon beside this repository. Eve
 - T. Tao, *Almost all orbits of the Collatz map attain almost bounded values*, Forum Math. Pi 10 (2022).
 - R. Terras, *A stopping time problem on the positive integers*, Acta Arith. 30 (1976).
 
-Other Lean formalizations, found after this work was done:
+## The papers in Lean
 
-- [bohemian-miser/solve-collatz](https://github.com/bohemian-miser/solve-collatz): among much else, Terras's theorem (`Collatz/Known/TerrasDensity.lean`) and Eliahou's bound for a verified range (`Collatz/Known/BarinaCycleBounds.lean`), in Lean 4 core.
-- [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool): among much else, Terras's and Korec's theorems (`LeanPool/Collatz/Terras.lean`, `Korec.lean`), and cycle results that avoid Baker's theorem (`Circuit.lean`, `MCycle.lean`, `CycleBound.lean`).
+Which of these results have been proved in Lean, as of December 2026. Besides this repository there are three Lean projects with Collatz results, all found after this work was done: [solve-collatz](https://github.com/bohemian-miser/solve-collatz), in Lean 4 core; [lean-pool](https://github.com/LeanPool/lean-pool), with Mathlib; and [mmusson/collatz](https://github.com/mmusson/collatz), with Mathlib, whose `papers-lean/` folder is organized by paper. Their entries come from reading their source files. They were not built here.
+
+| paper | in Lean |
+|---|---|
+| Terras (1976), Everett (1977) | Yes, three times: [here](../terras/), in solve-collatz (`TerrasDensity.lean`) and in lean-pool (`Terras.lean`). mmusson/collatz has Terras's stopping-time bound and periodicity (`StoppingTime.lean`). |
+| Böhm and Sontacchi (1978) | The cycle equation, in all four: here (`affine`), in solve-collatz (`CycleLengthBounds.lean`), in lean-pool (`Cycle.lean`) and in mmusson/collatz (`CycleWord.lean`). |
+| Steiner (1977) | Yes, in mmusson/collatz (`FewRunsUncond.lean`): a cycle with at most two odd runs is trivial, with no hypothesis. That covers Simons's theorem on 2-cycles too. Baker's theory is replaced by an irrationality measure for $log₂ 3$ proved in the same project. solve-collatz and lean-pool prove the 1-cycle case below 10,781,274 and 1,636 odd steps. |
+| Eliahou (1993) | Yes, with the verified range as a hypothesis: [here](../lean-cycles/) at $2^(71)$, in solve-collatz (`BarinaCycleBounds.lean`) at $2^(68)$, and in mmusson/collatz as a general Farey lemma (`FareyBridge.lean`). |
+| Simons and de Weger (2005) | In part. mmusson/collatz (`MRuns.lean`) runs their ${m}$-cycle method with the verified range $2^(24)$: a nontrivial cycle has at least 18 odd runs or at least 225,644,606 odd steps. lean-pool (`MCycle.lean`) proves a lower bound on the odd steps of a short ${m}$-cycle. ${m} ≤ 68$ is not in Lean. |
+| Hercher (2023) | In part. His Lemma 9 is in mmusson/collatz (`Merge.lean`, as the merge lemma) and [here](../lean-cycles/), along with the window that Theorem 27 gives at $2^(71)$. Neither ${m} ≤ 91$ nor Corollary 29 is in Lean. |
+| Tao (2022) | Pieces. lean-pool (`TaoSyracuseValuation.lean`) proves Lemmas 2.1 and 6.2 and the count in Proposition 1.9. solve-collatz (`TaoBridge.lean`) proves the main theorem only from an assumed hypothesis. |
+| Rhin (1987) | Not his bound, but a weaker one of the same kind. mmusson/collatz (`PadeCheb.lean`) proves $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$ for ${q} ≥ 2^(167)$, from Hata–Rhin-type Padé approximants. |
+| Barina (2025), Angeltveit (2026) | No. Every Lean proof takes the verification as a hypothesis. The largest range checked in Lean is every ${n} < 293,601,280$, a little above $2^(28)$, in mmusson/collatz (`Sieve29.lean`); solve-collatz checks every ${n} < 2^(28)$ (`Range.lean`). |
+
+Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's ${m} ≤ 68$ and Hercher's ${m} ≤ 91$ use Rhin's bound for long cycles (Lemma 12 of Simons and de Weger) and a large verified range, and Lean has neither. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel ([why](../lean-cycles/#the-step-out-of-reach)).
+
+lean-pool also proves Korec's theorem (1994), and mmusson/collatz proves results of Crandall (1978) and Halbeisen and Hungerbühler (1997). These pages do not use them.

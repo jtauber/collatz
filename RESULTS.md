@@ -112,6 +112,12 @@ built here):
 - Eliahou's bound with the verified range as a hypothesis is in Lean in solve-collatz
   (`Collatz/Known/BarinaCycleBounds.lean`, 29 Nov 2026). At 2⁶⁸, and so at 2⁷¹, it gives the
   K ≥ 72,057,431,991 and N ≥ 114,208,327,604 of §1.
+- [mmusson/collatz](https://github.com/mmusson/collatz) `papers-lean/` (Mathlib) proves Steiner's
+  theorem, and Simons's on 2-cycles, with no hypothesis (`FewRunsUncond.lean`). In place of Baker's
+  theory it proves an irrationality measure |log₂ 3 − p/q| ≥ q^(−59) for q ≥ 2^167 from Hata–Rhin-type
+  Padé approximants. It also checks every n < 293,601,280 in the kernel, and has the Simons–de Weger
+  method at a verified range of 2²⁴ and Hercher's merge lemma.
+- A per-paper table of what is in Lean is on the site's references page.
 
 ## 5. Independent proof of Corollary 29 at 2⁷¹
 
