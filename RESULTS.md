@@ -1,7 +1,7 @@
 # Cycle-length bounds for the Collatz problem, reproduced
 
 Status as of 2026-12-29. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
-(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (44 tests, about 40 s).
+(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (71 tests, about 40 s).
 
 Map: T(n) = n/2 (n even), (3n+1)/2 (n odd). A cycle has **K odd** and **L even**
 members, so its length is K+L (in the plain 3n+1 map it is 2K+L). δ = log₂3.
@@ -42,6 +42,25 @@ with our own case search (§5), without relying on Hercher's program:
 The next step on the staircase (K ≥ 890,638,885,193) would need Σ T ≤ 0.046·K/X₀ at 2⁷¹.
 That is far below anything these methods reach.
 
+**Roadmap for K: verification needed per step.** More verification moves the staircase
+cheaply. With Farey neighbours a/b < log₂ 3 < e/d, the step to K ≥ b + d needs the window
+p/K ≤ log₂ 3 + c/(3 X₀ ln 2) to exclude e/d, so X₀ > c/(3 ln 2 (e/d − log₂ 3))
+(`cycles.all_cycles.X0_needed(K, c)`):
+
+| K ≥ | c = 1 (Eliahou) | c = 3/4 (Thm 27; 3 nodes in Lean) | c = 0.54174 (our prover) |
+|---|---|---|---|
+| 72,057,431,991 | 2^67.56 | 2^67.14 | 2^66.67 |
+| 137,528,045,312 | 2^71.88 | 2^71.47 | 2^71.00 |
+| 890,638,885,193 | 2^75.43 | 2^75.02 | 2^74.55 |
+| 1,643,749,725,074 | 2^78.33 | 2^77.92 | 2^77.45 |
+| 2,396,860,564,955 | 2^79.46 | 2^79.04 | 2^78.57 |
+| 3,149,971,404,836 | 2^80.29 | 2^79.87 | 2^79.40 |
+
+Each halving of c is worth one bit of verification (the window is c/(3X₀)), so c = 3/4 is
+0.42 bits from c = 1 and the prover's 0.54174 is 0.88 bits. A verification to 2^71.47 would
+make the prover's K ≥ 137,528,045,312 a three-node kernel check, and at 2⁷⁷ Lean already
+proves K ≥ 890,638,885,193 that way (`Cycles.cycle_bound_at_77`, §5).
+
 **m-cycles: Barina's 2⁷¹ does not move the m ≥ 92 bound.** At X₀ = 2⁷¹ − 1 exactly one
 candidate survives for m = 92:
 
@@ -51,6 +70,22 @@ K is the convergent denominator q₄₃ of log₂3. The m = 93, 94, … survivor
 multiples. A cycle with these K and L would need Σ T(nᵢ) ≥ 0.63/X₀. A cycle with one local
 minimum just above X₀ and near-maximal growth is consistent with all the published inequalities,
 so only more verification or a new idea removes it.
+
+**Per climb, exactly.** The odd members of one climb, s, T(s), …, of k odd steps, multiply out
+telescopically: (3n + 1)/(3n) = 2T(n)/(3n), so the climb's share of Λ = Σ log(1 + 1/(3n)) is
+log((2/3)^k T^k(s)/s) with T^k(s) = (3/2)^k (s + 1) − 1. Hence, for any cycle with an even member,
+
+    Λ = Σ over climbs log(1 + (1 − (2/3)^k)/s),
+
+exactly (checked on the cycles through 1, −5 and −17 in `tests/`). Corollary 5 per climb
+(`lam_le_sum_inv`) is the bound log(1 + x) ≤ x of this, with the factor 1 − (2/3)^k dropped.
+Every term is positive, so one climb alone gives s > (1 − (2/3)^k)/(e^Λ − 1). For q₄₃
+(Λ = 2^−73.25) every climb start must exceed 2^71.67 if k = 1, 2^72.40 if k = 2, 2^73.05 if
+k = 5 and 2^73.25 once k ≥ 20. Each of these is above 2⁷¹, so a verification to 2⁷¹ contradicts
+none of them. One climb of one odd step from just above 2^71.7 uses up all of Λ but 2^−78.6, and
+the other 91 climbs can start above 2^79, where they cost less than that, while Lemma 20 still
+lets them grow enough to carry K (with 4.5% to spare). So no inequality about one climb at a time
+removes q₄₃ at 2⁷¹; a verification to about 2^73.9 (the full search) does.
 
 **Roadmap: verification needed per m**, using only the published lemmas. These are float
 estimates; the starred rows were re-checked rigorously by the full interval search.
@@ -78,11 +113,12 @@ Rhin's (`run_mcycles --measure`, `sdw.MEASURES`). The proof of the first is vend
 - `leangap`: 2^(K+L) ≤ 2^170·(2^(K+L) − 3^K) for K < 3.15·10^50 (`gapBelow_K1big`), with
   `linFormHyp_58` to rule out K ≥ 2^167. It applies for m up to about 230.
 
-At X₀ = 2⁷¹ − 1 and m = 91, K₁ is 2.61·10²¹ with Rhin, 1.21·10²² with `lean59` and 4.75·10²⁰ with
-`leangap`. All three reach the same partial quotient (A = 55) and the same K₂ = 2.14·10²⁰. For
-every m ≤ 107 the candidates and survivors are identical; K₂ differs only at m = 10–14, where there
-are no candidates. SdW's m ≤ 68 at 5·2⁶⁰ and Hercher's m ≤ 91 at 695·2⁶⁰ also come out the same.
-So the m-cycle bounds need no transcendence theory beyond what is already proved in Lean.
+At X₀ = 2⁷¹ − 1 and m = 91, K₁ is 2.61·10²¹ with Rhin, 1.21·10²² with `lean59` and 4.75·10²⁰
+with `leangap`. All three reach the same partial quotient (A = 55) and the same K₂ = 2.14·10²⁰.
+For every m ≤ 107 the candidates and survivors are identical; K₂ differs only at m = 10–14,
+where there are no candidates. SdW's m ≤ 75 at 5·2⁶⁰ (their revised version) and Hercher's m ≤
+91 at 695·2⁶⁰ also come out the same. So the m-cycle bounds need no transcendence theory beyond
+what is already proved in Lean.
 
 **m ≤ 82 in Lean.** SdW's own tests (Cor. 5, Lemma 7) reach m ≤ 82 at 2⁷¹, and that part is now
 proved in Lean (`terras/Cycles/`, plan and details in `terras/MCYCLES_PLAN.md`):
@@ -95,9 +131,211 @@ rational ρ = 65/41 in place of log₂3; `gap_all59` with a doubling certificate
 K < 183,897,420,366,515,572,281; log 2 and log 3 to 45 places. One lattice strip, at m = 82, covers
 every m ≤ 82, and it holds 10 points (K, K+L). At each one, Cor. 5 puts the least member below
 2^s (s from 72 to 75), and Lemma 7 needs it larger. The certificate is generated by
-`cycles/lean_mcert.py` and checked by the kernel with `decide`. Hercher's results would carry it to
-m ≤ 91: the strip of his Cor. 17 is empty for 83 ≤ m ≤ 86, and his Thm 21 removes the candidates
-for 87 ≤ m ≤ 91. Neither is in Lean yet.
+`cycles/lean_mcert.py` and checked by the kernel with `decide`.
+
+**m ≤ 91 in Lean.** Hercher's Theorem 21 is now in Lean too (`terras/Cycles/Thm21.lean`, plan in
+`terras/HERCHER91_PLAN.md`):
+
+> If every n ≤ 2⁷¹ − 1 reaches 1, then every nontrivial cycle has at least **92** runs
+> (`Cycles.mcycle_bound_91`, only Lean's standard axioms).
+
+The route is simpler than Hercher's: no Theorem 14, Corollary 17 or bootstrap. Corollary 5,
+taken one run at a time, bounds Λ by Σ 1/s_j over the run starts. The window with the largest
+sum (the corrigendum's) gets two floors from a new lemma in place of the corrigendum's convexity
+argument: every run start in it has log₂(s+1) ≥ v, and all but one ≥ (1+ρ)v/2, with ρ = 485/306.
+The runs outside the window get the floor 2⁷¹. One strip at m = 91, K < K₁′(91) =
+12,602,459,488,003,089,449,209, covers every m ≤ 91 and holds 707 points; each one passes the
+integer kill, 697 of them with the whole cycle as the window. The tightest is
+K = 77,692,117,359,936,589,403, with 1.0 bit to spare at the window size Lean tries first that
+works (m₂ = 89; 1.4 bits at the best one, m₂ = 88). At
+m = 92 the same check leaves exactly the point K = q₄₃, the m = 92 candidate of §1. The
+certificate is generated by `cycles/lean_hcert.py` and checked row by row with `decide +kernel`
+in about 2 seconds.
+
+**The classic bounds from their own hypotheses.** Each paper assumed the verification known at
+the time, all of it below Barina's 2⁷¹. The same Lean proofs run from those smaller floors, so
+each paper's theorem is proved in Lean from its own hypothesis (`terras/Cycles/Classic.lean`,
+and `mcycle_bound_91_hercher` in `Hercher.lean`; only Lean's standard axioms):
+
+| paper | assumed: every n below | its result | Lean, from the same hypothesis |
+|---|---|---|---|
+| Eliahou 1993 | 2⁴⁰ | length ≥ 17,087,915, of the form 301994a + 17087915b + 85137581c | K ≥ 10,781,274 and length ≥ 17,087,915 (`cycle_bound_eliahou`); the form (`eliahou_lengths`) |
+| Simons–de Weger, revised 2010 | 5·2⁶⁰ ≈ 2^62.32 | no m-cycles with m ≤ 75 | at least 78 runs (`mcycle_bound_sdw`) |
+| Hercher 2023 | 695·2⁶⁰ ≈ 2^69.44 | K > 7.20·10¹⁰; no m-cycles with m ≤ 91 | K ≥ 72,057,431,991 (`cycle_bound_hercher`); at least 92 runs (`mcycle_bound_91_hercher`) |
+
+The K bounds take the 3/4 window (`check` at the floor, a second each) and the Farey neighbours
+of the bound: 16785921/10590737 and 301994/190537 for Eliahou's 17087915/10781274, and the same
+neighbours as `cycle_bound` for Hercher's. For Eliahou's form of the lengths (b ≥ 1, ac = 0, and
+K = 190537a + 10781274b + 53715833c), the window puts (p, K) strictly between the rays through
+(85137581, 53715833), below log₂ 3, and (301994, 190537), above the window; the ray through
+(17087915, 10781274) cuts that cone into two of determinant 1, so the coordinates are whole
+numbers (`window_cone`). The m bounds take Hercher's Theorem 21 at the floor. At 695·2⁶⁰ the
+strip for m ≤ 91 holds 2,071 points in 35 rows (`Cycles/HCert91Floor.lean`); the route needs
+only 2^69.41 there. At 5·2⁶⁰ the strip for m ≤ 77 holds 334 points (`Cycles/HCert77Floor.lean`),
+and at m = 78 one point survives (K = 397,560,349,370,386,783), so Theorem 21 takes Simons and
+de Weger's own verification two climbs past their 75 (their 2005 version proved m ≤ 68 from a
+smaller verification).
+
+**And at 2⁷⁷, conditionally.** The Lean kill takes the floor and the log precision as
+parameters. With log 2 and log 3 to 55 places:
+
+> If every n ≤ 2⁷⁷ − 1 reaches 1, then every nontrivial cycle has at least **102** runs
+> (`Cycles.mcycle_bound_101_at_77`, only Lean's standard axioms).
+
+Nobody has verified the conjecture that far yet; Angeltveit (2026) estimates that 2⁷⁷ is
+within reach. The strip at m = 101 (K < K₁′(101) = 1,377,295,911,446,394,663,468,310) holds
+1,329 points, all killed; at m = 102 the check leaves q₄₅ = 31,150,961,018,190,238,869,556.
+How much verification each m needs by this route, as the least multiple of 0.01 bits that
+suffices, bisected with the Python mirror of the kill (`hok`) and logs to 80 places
+(`python3 -m cycles.lean_hcert --thresholds 92-102`, about a minute), next to the m-cycle
+roadmap above:
+
+| no m-cycles for | full search (m-cycle roadmap) | Lean route (Thm 21, two floors) |
+|---|---|---|
+| m ≤ 92 | 2^73.87 | 2^74.26 |
+| m ≤ 93 | 2^74.42 | 2^74.84 |
+| m ≤ 94 | 2^74.76 | 2^75.26 |
+| m ≤ 95 | 2^75.04 | 2^75.58 |
+| m ≤ 96 … 100 | | 2^75.84 … 2^76.58 |
+| m ≤ 101 | 2^76.07 | 2^76.71 (in Lean at 2⁷⁷) |
+| m ≤ 102 | 2^81.05 | 2^81.06 |
+
+The Lean route, without Hercher's Theorem 14 and bootstrap, needs 0.4 to 0.65 bits more up to
+m = 101, and the same for m = 102. The point that sets the threshold up to 101 is q₄₃: the
+runs outside the window add (n − m₂)/N, which must stay below Λ(q₄₃) = 2^(−73.25), while the
+window's floors a₁, a₂ are rounded down to whole bits (at 2⁷⁴, m = 92 misses by a quarter of a
+bit). The floor N need not be a power of 2: `hkill` and `no_mcycles_of` take any N > 0, and
+`python3 -m cycles.lean_hcert --n 92 --floor N` writes the certificate (a scratch one at
+N = ⌊2^74.3⌋, 118 points, checks in Lean in a few seconds).
+
+Where the gap goes. `--thresholds` takes two refinements that the Lean proof does not have
+(`variant_ok`): `--cor17` charges the runs outside the window (97(n − m₂) + 73)/(162N) in all
+(1/N when m₂ = n − 1) in place of (n − m₂)/N, as Hercher's Theorem 21 does (that term comes from
+his Theorem 14, the bound behind Corollary 17); `--real-floors` uses 2^v in place of 2^⌊v⌋,
+with interval arithmetic. Each is a sound bound, and each column is the least multiple of 0.01
+bits that suffices (the full search's column, from the roadmap, is rounded to the nearest; at
+m = 102 both routes need 2^81.0515):
+
+| no m-cycles for | Lean route | `--cor17` | `--real-floors` | both | full search | `--pairs` (in Lean) | `--quads` (in Lean) |
+|---|---|---|---|---|---|---|---|
+| m ≤ 92 | 2^74.26 | 2^73.98 | 2^73.88 | 2^73.88 | 2^73.87 | 2^73.84 | 2^73.84 |
+| m ≤ 93 | 2^74.84 | 2^74.42 | 2^74.84 | 2^74.42 | 2^74.42 | 2^74.58 | 2^74.58 |
+| m ≤ 94 | 2^75.26 | 2^74.76 | 2^75.26 | 2^74.76 | 2^74.76 | 2^74.84 | 2^74.71 |
+| m ≤ 95 | 2^75.58 | 2^75.04 | 2^75.58 | 2^75.04 | 2^75.04 | 2^75.26 | 2^75.16 |
+| m ≤ 101 | 2^76.71 | 2^76.07 | 2^76.71 | 2^76.07 | 2^76.07 | 2^76.34 | 2^76.26 |
+
+So from m = 93 on, Theorem 14 is the whole gap and rounding the floors costs nothing. At m = 92
+the gap is 0.39 bits: real floors alone close it, and Theorem 14 alone takes 0.28 of it. With
+both, the route is within 0.01 bits of the full search, so near the threshold Theorem 21 is the
+only test that matters. Pairs of runs (below), which are proved in Lean, take 0.26 to 0.42 bits
+of the gap from m = 92 to 101; at m = 92 they need less than the full search. Four runs at a time
+take up to 0.13 bits more, and at m = 94 need less than the full search too.
+
+Below m = 92 the picture is the same. Bisected the same way for every m from 19 to 102, the full
+search (`cycles/mcycles.py`, every test, the Lean-proved measure) never needs more verification
+than the Lean route without pairs, and on average 0.43 bits less up to m = 91 (at most 1.04, at
+m = 69). At the kernel's own floors that is one climb at 2²⁸ (31 against 30) and one at 2³⁸ (43
+against 42), both from Hercher's Theorem 14, and none at 2³¹ or 2³⁶; pairs of runs (below) win
+both back, and four runs at a time one more at 2³⁸ (44 against 43). `site/diagrams/climbs.svgn`
+draws the Lean route with four runs at a time and the full search
+(`python3 -m cycles.lean_hcert --thresholds 19-102 --from 20 --quads` and `python3 -m
+cycles.run_mcycles --thresholds 19-102 --measure leangap`, half a minute and four minutes), and
+`test_climbs_diagram` checks a sample of their steps.
+
+**Pairs of runs.** The route charges each run outside its window 1/N, Corollary 5's bound for a
+run. Kept whole, Corollary 5 is exact: Λ = Σ log(1 + (1 − (2/3)^k)/s) over the runs, with s the
+run's start and k its odd steps. Two consecutive runs then cost at most 3/(2N) once every n < N
+reaches 1 (`Cycles/Pairs.lean`, `pair_le`). A fall of two or more halvings puts the run's start
+at 2N + 1 or above (Hercher's Lemma 9, `Cycles/Floor.lean`). After a single halving the next start
+s′ has 2s′ + 1 = (3/2)^k (s + 1): for k = 1 the run costs 1/(3s) ≤ 1/(2N), and for k ≥ 2 the
+pair costs at most (1 + (2/3)^k)/N ≤ (13/9)/N. So R consecutive runs cost at most
+(3⌊R/2⌋ + 2 (R mod 2))/(2N) (`arc_le`, `thm21_pairs`); Hercher's Theorem 14 charges
+(97R + 73)/(162N), less from three runs on but more for two. With pairs (`lean_hcert --pairs`)
+the route needs 0.31 bits less on average for m from 19 to 102 (at most 0.42), and 0.13 bits more
+than the full search; for ten values of m it needs less than the full search, for instance
+2^73.84 against 2^73.87 for m ≤ 92 and 2^59.54 against 2^59.68 for m ≤ 77. At the kernel's own
+floors pairs gain exactly the climbs that Theorem 14 gives the full search: 31 at 2²⁸ (583
+points, `Cycles/PCert30At28.lean`) and 43 at 2³⁸. At 2³¹, 2³³, 2³⁶ and the published floors they
+change nothing.
+
+**Four runs at a time.** Four consecutive runs cost at most 11/(4N) (`Cycles/Quads.lean`,
+`quad_le`), against 3/N for two pairs and about 2.85/N from Theorem 14. Write a = 1/s for a
+run's start and u = (2/3)^k. Each run halves twice or more, so a ≤ 1/(2N), or halves once, so
+the next start has a′ ≤ 2u·a. That is all the proof uses: two runs cost (1 − u)a + a′ ≤ 3/(2N),
+or 5/(4N) when a′ ≤ 1/(2N); three runs after a single halving cost at most a + 5/(4N); and four
+runs at most 11/(4N), splitting on how the second run falls. The bound is close to the truth. A
+search over run patterns (large N) puts the worst four runs at (3/2 + 97/81)/N ≈ 2.698/N, a run
+from 2N, a climb of four from N, a long fall from about 2.53N and a run from N, and the worst
+R runs at (97R + 65)/(162N) for odd R and (97R + 49)/(162N) for even R (checked to R = 7):
+Theorem 14's (97R + 73)/(162N) is nearly tight. With quads (`lean_hcert --quads`) the route
+needs 0.06 bits less than with pairs on average (at most 0.13), 0.07 bits more than the full
+search on average, and less than it for 23 values of m. At the kernel's floors it changes one
+thing: m ≤ 43 needs 2^37.99, so the check to 2³⁸ gives 44 climbs (408 points,
+`Cycles/QCert43At38.lean`), one more than the full search, which needs 2^38.04.
+
+**No charge gets further.** The search above uses the block equation exactly: a run that halves
+once fixes the next start, s′ = (s + 1)/(2u) − 1/2. With only the inequality a′ ≤ 2u·a, a climb
+of three from N could be followed by a run from 2N, and four runs could cost 73/(27N) ≈ 2.704/N,
+more than the search finds; R runs could cost (65R + 43)/(108N) for odd R, more than Theorem 14
+charges from R = 19 on. A dynamic program over the exact model, with starts on a fine grid and
+at every break point (`lean_hcert.worst_runs`, `test_worst_runs`), gives the search's worst case
+to R = 7. Charging (97R + 65)/(162N) would take another 0.095 bits off on average (at most 0.2),
+but it gains no climb at the kernel's floors or the published ones, and no charge can. The point
+that keeps 32 climbs from 2²⁸ (K = 10,781,274) and the one that keeps 45 from 2³⁸ (K =
+6,586,818,670) both come closest with a window that leaves five runs outside: 3.245/N and
+2.783/N to spend, where the worst five runs cost 550/(162N) ≈ 3.395/N. A window one run longer
+is charged 154/N and 16/N, because its floor 2^a1 falls below N; capping each of its runs at 1/N
+still leaves less than the worst four runs need. Real floors change nothing at either point (at
+m2 = 26 and 39 the window costs 0.03/N and nothing). Beyond 44 climbs at 2³⁸, this route needs a
+longer check, not a sharper charge.
+
+**With no hypothesis.** The same Lean route at a floor that the kernel checks itself.
+`Cycles/Reach.lean` refines the classes n ≡ 3 (mod 4) into a binary tree of residue classes r
+mod 2^j, each carrying the affine form T^j(r + 2^j m) = v + 3^o m of its first j steps, and a
+class is done as soon as v < r and 3^o ≤ 2^j (every member drops at step j). Below 2²⁸ only
+3,524,586 of the 2²⁶ classes reach single numbers; each of those runs on until it drops (the
+longest needs 367 more steps), eight steps at a time from a 256-entry table that the kernel
+checks (T⁸(a + 256m) = T⁸(a) + 3^o m). The kernel checks the tree below 2²⁸ in 16 parallel files
+(`Cycles/Sieve28/`, from `python3 -m cycles.lean_sieve`): about 290 CPU seconds, half a minute
+on 18 cores. Below 2²⁰ it takes under a second, where running every n ≡ 3 (mod 4) to a value
+below itself took 50 seconds. Strong induction gives `Cycles.reach_28`: every n < 2²⁸ reaches 1.
+
+Then `Cycles.mcycle_bound_uncond`: every nontrivial cycle has at least 31 runs (583 points at m
+≤ 30 with pairs, `Cycles/PCert30At28.lean`), and `Cycles.cycle_bound_uncond`: K ≥ 47,468 and
+length ≥ 75,235 (the 3/4 window at 2²⁸ − 1), the bound mmusson/collatz proves another way (§4).
+Both assume nothing. Longer checks, outside the default build, give more (`lake build
+Cycles.Uncond31`, `Cycles.Uncond33`, `Cycles.Uncond36`, `Cycles.Uncond38`):
+
+| check below | files | kernel time | on 18 cores | runs ≥ | strip | K ≥ | length ≥ |
+|---|---|---|---|---|---|---|---|
+| 2²⁸ (default) | 16 | 290 s | half a minute | 31 | 583 points | 47,468 | 75,235 |
+| 2³¹ | 36 | 28 min | 2 min | 35 | 565 points | 79,335 | 125,743 |
+| 2³³ | 72 | 97 min | 6 min | 35 | (as at 2³¹) | 190,537 | 301,994 |
+| 2³⁶ | 144 | 11.6 h | 41 min | 41 | 365 points | 190,537 | 301,994 |
+| 2³⁸ | 576 | 37.5 h | 2.2 h | 44 | 408 points (quads) | 190,537 | 301,994 |
+
+The Farey neighbours are 50508/31867 with 24727/15601 at 2²⁸, with 75235/47468 at 2³¹, and
+176251/111202 with 125743/79335 beyond. The tree's work grows about 1.8 times with each doubling
+of the range: below 2³⁸ it has 4,170,426,979 nodes and 1,934,757,182 single numbers that run on,
+at most 64 of the fuel's 200 jumps (`tsum-rs/src/bin/tree.rs` walks the same tree natively in
+three and a half minutes). With quads the Lean route needs a verification to 2^24.3 for m ≤ 19,
+2^27.76 for m ≤ 30, 2^28.21 for m ≤ 31, 2^29.65 for m ≤ 34, 2^33.62 for m ≤ 35, 2^35.53 for m ≤
+40, 2^37.11 for m ≤ 41, 2^37.85 for m ≤ 42, 2^37.99 for m ≤ 43 and 2^38.44 for m ≤ 44. The full
+search (`run_mcycles --measure leangap`) stops at the same m at 2²⁸, 2³¹, 2³³ and 2³⁶, and one m
+sooner at 2³⁸, 2^29.65 and 2^37.11. The K bound stays at 190,537 from 2^32.33 to 2^39.43, where
+it rises to 10,781,274. As far as we know, these m-cycle bounds are the first in Lean with no
+hypothesis beyond two runs, and K ≥ 190,537 is the largest K bound with no hypothesis in Lean.
+
+**What did not help.** Lemma 7 of Simons and de Weger, which the m ≤ 82 proof uses and the
+Theorem 21 route does not, removes none of that route's survivors at 2²⁸, 2³¹, 2³³, 2³⁶ or 2³⁸.
+A third of the numbers that run on at the leaves are ≡ 2 (mod 3), so each is T of the smaller
+odd number (2n − 1)/3 and strong induction covers it; skipping them would save a third of the
+leaves' steps (at 2³³, `tree.rs` counts 27,564,411 of the 82,694,966 leaves and 467,361,663 of
+their 1,402,038,813 steps), so perhaps a sixth of the kernel's work: not enough to bring
+anything new in reach. The next step of K, 10,781,274, needs a check to 2⁴⁰, about 120 CPU hours
+at the measured growth; the check to 2³⁸ took 37.5 h of kernel time, for three more climbs with
+quads (44). A check to 2³⁹, about 70 CPU hours, would give 47 climbs: m ≤ 46 needs 2^38.92, and
+`lean_hcert --n 46 --e 39 --quads` leaves none of its 906 points.
 
 ## 3. Discrepancies found in the literature (minor)
 
@@ -118,13 +356,13 @@ for 87 ≤ m ≤ 91. Neither is in Lean yet.
 
 Taken as inputs (not re-proved):
 - Rhin's linear-forms bound Λ ≥ H^(−13.3), used as SdW Lemma 12. This is the transcendence input.
-  The m-cycle results do not depend on it: bounds proved in Lean give the same search, and m ≤ 82
+  The m-cycle results do not depend on it: bounds proved in Lean give the same search, and m ≤ 91
   is proved in Lean with one of them (§2).
 - The verification bounds X₀ (Barina; Oliveira e Silva).
 - The statements of Hercher's Thms 14, 21 (with corrigendum), 27 and Lemma 9, and of SdW's
   Lemmas 4–16. The code implements their statements and does not re-prove them. (Lemma 9, and
   the window that Thm 27 gives at X₀ = 2⁷¹ − 1, are proved in Lean in `terras/Cycles/`; see §5.
-  So are SdW's Cor. 5 and Lemma 7; see §2.)
+  So are SdW's Cor. 5 and Lemma 7, and Hercher's Thm 21 in a form of our own; see §2.)
 
 Rigour of the computations:
 - Every comparison in the bounds and searches uses interval arithmetic with directed rounding
@@ -150,8 +388,11 @@ built here, except for the part of mmusson/collatz vendored into `terras/Musson/
 - [mmusson/collatz](https://github.com/mmusson/collatz) `papers-lean/` (Mathlib) proves Steiner's
   theorem, and Simons's on 2-cycles, with no hypothesis (`FewRunsUncond.lean`). In place of Baker's
   theory it proves an irrationality measure |log₂ 3 − p/q| ≥ q^(−59) for q ≥ 2^167 from Hata–Rhin-type
-  Padé approximants. It also checks every n < 293,601,280 in the kernel, and has the Simons–de Weger
-  method at a verified range of 2²⁴ and Hercher's merge lemma. Its proof of the bound
+  Padé approximants. It also checks every n < 293,601,280 in the kernel, and from that proves
+  K ≥ 47,468 and length ≥ 75,235 with no hypothesis (`Crandall.lean`); `Cycles.cycle_bound_uncond`
+  reaches the same bound from our own check below 2²⁸ (§2). It has the Simons–de Weger
+  method at a verified range of 2²⁴ (at least 18 runs or at least 225,644,606 odd steps,
+  `MRuns.lean`) and Hercher's merge lemma. Its proof of the bound
   2^(K+L) ≤ 2^172·K^58·(2^(K+L) − 3^K) (`gap_all59`, about 4,500 lines) is vendored into
   `terras/Musson/` (Apache-2.0) and ported to our Mathlib with two small edits; `Cycles.mcycle_bound`
   uses it (§2).
@@ -209,7 +450,9 @@ pigeonhole argument in place of the block argument. The tree has the same node c
 c = 3/4 (3 nodes) and, split into 111 checks of at most 10,000 nodes, at c = 0.66 (5 to 6.5 min
 on 18 cores). With log 2 and log 3 proved to 30 places and a Farey step, `Cycles.cycle_bound`
 proves K ≥ 72,057,431,991 and N ≥ 114,208,327,604, with Barina's verification as a hypothesis
-and only Lean's standard axioms. c = 0.54174 is out of reach this way: its 6.2·10¹⁰ nodes would
+and only Lean's standard axioms. At 2⁷⁷ the window at c = 3/4 already reaches the next step:
+`Cycles.cycle_bound_at_77` proves that if every n ≤ 2⁷⁷ − 1 reaches 1, then K ≥ 890,638,885,193
+and N ≥ 1,411,629,234,715 (the step needs X₀ ≥ 2^75.02 at c = 3/4, 2^75.43 at c = 1). c = 0.54174 is out of reach this way: its 6.2·10¹⁰ nodes would
 take about 7 CPU-years in the kernel.
 
 For comparison, Hercher needed 5 weeks on 8 cores for c ≈ 0.406 (X₀ = 1536·2⁶⁰). The smaller

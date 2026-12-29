@@ -97,4 +97,16 @@ For comparison, Hercher needed five weeks on 8 cores for ${c} ≈ 0.406$ at ${X}
 
 ## The next step is far away
 
-The next denominator on the staircase is 890,638,885,193. Reaching it at $2^(71)$ would need ${c} ≈ 0.046$, about twelve times smaller than this proof achieves. Pushing ${c}$ down is not enough to get there. It would take much more verification, or a different idea.
+The next denominator on the staircase is 890,638,885,193. Reaching it at $2^(71)$ would need ${c} ≈ 0.046$, about twelve times smaller than this proof achieves. Pushing ${c}$ down that far is out of reach. More verification would do it instead: at ${c} = 3/4$ the step needs ${X}₀ ≥ 2^(75.02)$, and at $2^(77)$ [Lean already proves it](../lean-cycles/#ready-for-277), conditionally on that verification.
+
+Since the window is ${c}/(3{X}₀)$, halving ${c}$ is worth exactly one bit of verification. That makes the staircase cheap to climb from the other side:
+
+| ${K}$ ≥ | ${c} = 1$ (Eliahou) | ${c} = 3/4$ (three nodes) | ${c} = 0.54174$ (this prover) |
+|---|---|---|---|
+| 72,057,431,991 | $2^(67.56)$ | $2^(67.14)$ | $2^(66.67)$ |
+| 137,528,045,312 | $2^(71.88)$ | $2^(71.47)$ | $2^(71.00)$ |
+| 890,638,885,193 | $2^(75.43)$ | $2^(75.02)$ | $2^(74.55)$ |
+| 1,643,749,725,074 | $2^(78.33)$ | $2^(77.92)$ | $2^(77.45)$ |
+| 2,396,860,564,955 | $2^(79.46)$ | $2^(79.04)$ | $2^(78.57)$ |
+
+A verification only 0.47 bits beyond Barina's would make this prover's bound a three-node check.

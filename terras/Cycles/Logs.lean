@@ -61,4 +61,20 @@ lemma log_two_three_45 :
   norm_num at u1 u2 v1 v2
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
+/-- log 2 and log 3 to 55 decimals, for the m-cycle certificate at `2^77`
+(`Cycles/HCert101At77.lean`, `Cycles/Hercher.lean`): 60 terms at `x = 1/9` and 96 at
+`x = 1/4`. -/
+lemma log_two_three_55 :
+    (6931471805599453094172321214581765680755001343602552541 / 10 ^ 55 : ℝ) < log 2 ∧
+      log 2 < 6931471805599453094172321214581765680755001343602552542 / 10 ^ 55 ∧
+      (10986122886681096913952452369225257046474905578227494517 / 10 ^ 55 : ℝ) < log 3 ∧
+      log 3 < 10986122886681096913952452369225257046474905578227494518 / 10 ^ 55 := by
+  obtain ⟨u1, u2⟩ := log_one_sub_near (x := 1 / 9) (by norm_num) (by norm_num) 60
+  obtain ⟨v1, v2⟩ := log_one_sub_near (x := 1 / 4) (by norm_num) (by norm_num) 96
+  rw [show (1 : ℝ) - 1 / 9 = 8 / 9 by norm_num, log_eight_ninths] at u1 u2
+  rw [show (1 : ℝ) - 1 / 4 = 3 / 4 by norm_num, log_three_quarters] at v1 v2
+  simp only [sum_range_succ, sum_range_zero] at u1 u2 v1 v2
+  norm_num at u1 u2 v1 v2
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+
 end Cycles

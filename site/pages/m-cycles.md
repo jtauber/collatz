@@ -7,6 +7,8 @@ highlight: m
 
 Eliahou's bound treats every cycle alike. A finer question is how often a cycle climbs. An **${m}$-cycle** has ${m}$ local minima: it climbs and falls ${m}$ times on each trip round (see [the map](../map/#climbs-and-falls)). The trivial cycle is a 1-cycle. This page explains why there are no other ${m}$-cycles for ${m} ≤ 91$. The code is in `cycles/steiner.py`, `sdw.py` and `mcycles.py`.
 
+{{outline: why-cycles-climb-often}}
+
 ## The quantity Λ
 
 All the arguments here are about the linear form
@@ -48,7 +50,7 @@ So Rhin's bound is needed only to make ${K}₁$ finite. After that only the cont
 - $Λ ≥ 2^(−172) {K}^(−58)$ for every ${K}$, from an irrationality measure of $log₂ 3$ with exponent 59;
 - $Λ ≥ 2^(−170)$ for every ${K} < 3.15 · 10^(50)$, from a continued-fraction certificate, with the first bound to rule out larger ${K}$.
 
-With either one in place of Rhin's, ${K}₁(91)$ at $2^(71)$ moves, to $1.2 · 10^(22)$ or $4.8 · 10^(20)$ from $2.6 · 10^(21)$. But ${K}₂(91)$ stays the same, and the search below finds exactly the same candidates for every ${m} ≤ 107$. So the results on this page need no transcendence theory beyond what Lean already has. `run_mcycles --measure lean59` (or `leangap`) reruns them that way. At $2^(71)$, Simons and de Weger's own tests reach ${m} ≤ 82$, and that part is now [proved in Lean](../lean-cycles/#few-climbs-no-m-cycles-with-m-82), with the first bound and Barina's verification as a hypothesis. Hercher's Corollary 17 and Theorem 21, which take it to ${m} ≤ 91$, are not in Lean yet.
+With either one in place of Rhin's, ${K}₁(91)$ at $2^(71)$ moves, to $1.2 · 10^(22)$ or $4.8 · 10^(20)$ from $2.6 · 10^(21)$. But ${K}₂(91)$ stays the same, and the search below finds exactly the same candidates for every ${m} ≤ 107$. So the results on this page need no transcendence theory beyond what Lean already has. `run_mcycles --measure lean59` (or `leangap`) reruns them that way. At $2^(71)$, Simons and de Weger's own tests reach ${m} ≤ 82$, and that part is now [proved in Lean](../lean-cycles/#few-climbs-no-m-cycles-with-m-82), with the first bound and Barina's verification as a hypothesis. So is ${m} ≤ 91$, by [a shorter route](../lean-cycles/#more-climbs-no-m-cycles-with-m-91) through Hercher's Theorem 21.
 
 ## Steiner's theorem: the only 1-cycle
 
@@ -116,6 +118,8 @@ The code also estimates how much verification each further step would need, usin
 | 2^81.05 | m ≤ 102 | K ≈ 3.115·10²² |
 
 Angeltveit (2026) estimates that $2^(77)$ is within reach of resources like Barina's. That would give **no ${m}$-cycles for ${m} ≤ 101$** with no new theory.
+
+The [Lean proof](../lean-cycles/#ready-for-277) is already waiting for it. Its simpler route, without Hercher's Theorem 14 and bootstrap, needs 0.4 to 0.65 bits more than the table up to ${m} = 101$, for instance $2^(74.26)$ for ${m} ≤ 92$ and $2^(76.71)$ for ${m} ≤ 101$. Nearly all of that gap is Theorem 14 (RESULTS.md has the breakdown), and charging the climbs outside the window [two or four at a time](../lean-cycles/#two-climbs-at-a-time), as Lean also proves, closes most of it: $2^(73.84)$ for ${m} ≤ 92$, slightly less than the table, and $2^(76.26)$ for ${m} ≤ 101$. The floor need not be a power of 2, and Lean proves the case $2^(77)$ now: if every ${n} < 2^(77)$ reaches 1, no nontrivial cycle has ${m} ≤ 101$.
 
 ## Small corrections to the literature
 

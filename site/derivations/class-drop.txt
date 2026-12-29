@@ -1,0 +1,17 @@
+title: A whole class drops at once
+highlight: m
+
+By the shift lemma, the first {j} steps of every member of the class [[{r} mod 2^({j})]] are affine in {m}.
+  {T}^( {j} ) ({r} + 2^( {j} ) {m}) = {v} + 3^( {o} ) {m}@m
+
+If [[{v} < {r}]], the part without {m} has dropped.
+  {v} + 3^( {o} ) {m} < {r} + 3^( {o} ) {m}@m
+
+If also [[3^({o}) ≤ 2^({j})]], the part with {m} has not grown.
+  {r} + 3^( {o} ) {m} ≤ {r} + 2^( {j} ) {m}@m
+
+So every member, whatever {m} is, is below itself after {j} steps.
+  {T}^( {j} ) ({r} + 2^( {j} ) {m}) < {r} + 2^( {j} ) {m}@m
+
+Otherwise the class splits by the parity of {m}. The even {m} give [[{r} mod 2^({j} + 1)]], which keeps {v}; the odd {m} give [[{r} + 2^({j}) mod 2^({j} + 1)]], which starts from [[{v} + 3^({o})]]. In each half the value after {j} steps has a fixed parity, so the half stays affine for one more step.
+  {T}^( {j} ) ({r} + 2^( {j} ) + 2^( {j} + 1 ) {m}) = {v} + 3^( {o} ) + 3^( {o} ) 2{m}@m

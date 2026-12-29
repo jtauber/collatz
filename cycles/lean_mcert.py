@@ -22,6 +22,9 @@ no_point, which joins them. Nothing here is trusted: Lean checks all of it.
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
+from functools import cached_property
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from math import ceil, floor
 
@@ -37,35 +40,80 @@ S71 = 2**71
 D45 = 10**45
 
 
-def check_logs():
+@dataclass(frozen=True)
+class Consts:
+    """The floor N = 2^e on the members (or `floor`, if given), and log 2, log 3 to `digits`
+    decimal places: L2LO/D < log 2 < L2HI/D and L3LO/D < log 3 < L3HI/D, with D = 10^digits."""
+
+    e: int = 71
+    digits: int = 45
+    floor: int = 0
+
+    @property
+    def N(self) -> int:
+        return self.floor or 2**self.e
+
+    @property
+    def D(self) -> int:
+        return 10**self.digits
+
+    def _floor_log(self, x: int) -> int:
+        with localcontext() as ctx:
+            ctx.prec = self.digits + 40
+            return int(Decimal(x).ln().scaleb(self.digits))
+
+    @cached_property
+    def L2LO(self) -> int:
+        return self._floor_log(2)
+
+    @property
+    def L2HI(self) -> int:
+        return self.L2LO + 1
+
+    @cached_property
+    def L3LO(self) -> int:
+        return self._floor_log(3)
+
+    @property
+    def L3HI(self) -> int:
+        return self.L3LO + 1
+
+
+C71 = Consts()
+assert (C71.L2LO, C71.L3LO) == (L2LO, L3LO)
+
+
+def check_logs(c: Consts = C71):
     """The constants bracket log 2 and log 3 (a sanity check; Lean proves it)."""
     l2, l3 = LN2(), LN3()
-    assert Fraction(L2LO, D45) < Fraction(l2.lo) and Fraction(l2.hi) < Fraction(L2HI, D45)
-    assert Fraction(L3LO, D45) < Fraction(l3.lo) and Fraction(l3.hi) < Fraction(L3HI, D45)
+    assert Fraction(c.L2LO, c.D) < Fraction(l2.lo) and Fraction(l2.hi) < Fraction(c.L2HI, c.D)
+    assert Fraction(c.L3LO, c.D) < Fraction(l3.lo) and Fraction(l3.hi) < Fraction(c.L3HI, c.D)
 
 
-def in_region(K: int, p: int, n: int, K1: int) -> bool:
-    return 1 <= K < K1 and K * L3LO < p * L2HI and p * L2LO * S71 <= K * L3HI * S71 + n * D45
+def in_region(K: int, p: int, n: int, K1: int, c: Consts = C71) -> bool:
+    return (1 <= K < K1 and K * c.L3LO < p * c.L2HI
+            and p * c.L2LO * c.N <= K * c.L3HI * c.N + n * c.D)
 
 
-def corners(n: int, K1: int) -> list[tuple[Fraction, Fraction]]:
+def corners(n: int, K1: int, c: Consts = C71) -> list[tuple[Fraction, Fraction]]:
     out = []
     for K in (1, K1 - 1):
-        lo = Fraction(K * L3LO, L2HI)
-        hi = Fraction(K * L3HI * S71 + n * D45, L2LO * S71)
+        lo = Fraction(K * c.L3LO, c.L2HI)
+        hi = Fraction(K * c.L3HI * c.N + n * c.D, c.L2LO * c.N)
         out += [(Fraction(K), lo), (Fraction(K), hi)]
     return out
 
 
-def a_range(basis, n: int, K1: int) -> tuple[int, int]:
+def a_range(basis, n: int, K1: int, c: Consts = C71) -> tuple[int, int]:
     (qk, pk), (qk1, pk1), d = basis
-    vals = [d * (K * pk1 - p * qk1) for K, p in corners(n, K1)]
+    vals = [d * (K * pk1 - p * qk1) for K, p in corners(n, K1, c)]
     return ceil(min(vals)), floor(max(vals))
 
 
-def b_range(basis, a: int, n: int, K1: int) -> tuple[int, int]:
+def b_range(basis, a: int, n: int, K1: int, c: Consts = C71) -> tuple[int, int]:
     """Integer b with (K, p) = a (q_k, p_k) + b (q_{k+1}, p_{k+1}) in the region."""
     (qk, pk), (qk1, pk1), d = basis
+    L2LO, L2HI, L3LO, L3HI, N, D = c.L2LO, c.L2HI, c.L3LO, c.L3HI, c.N, c.D
     lo, hi = [], []
     # 1 <= a qk + b qk1 <= K1 - 1  (qk1 > 0)
     lo.append(ceil(Fraction(1 - a * qk, qk1)))
@@ -77,8 +125,8 @@ def b_range(basis, a: int, n: int, K1: int) -> tuple[int, int]:
     else:
         lo.append(floor(Fraction(r3, c3)) + 1)
     # b c4 <= r4
-    c4 = (pk1 * L2LO - qk1 * L3HI) * S71
-    r4 = a * (qk * L3HI - pk * L2LO) * S71 + n * D45
+    c4 = (pk1 * L2LO - qk1 * L3HI) * N
+    r4 = a * (qk * L3HI - pk * L2LO) * N + n * D
     if c4 > 0:
         hi.append(floor(Fraction(r4, c4)))
     else:
@@ -86,7 +134,11 @@ def b_range(basis, a: int, n: int, K1: int) -> tuple[int, int]:
     return max(lo), min(hi)
 
 
-def choose_basis(n: int, K1: int):
+class StripTooWide(ValueError):
+    """No basis of consecutive convergents lists the strip in at most 1000 rows."""
+
+
+def choose_basis(n: int, K1: int, c: Consts = C71):
     conv = convergents()
     best = None
     for k in range(len(conv) - 1):
@@ -94,15 +146,17 @@ def choose_basis(n: int, K1: int):
         d = qk * pk1 - qk1 * pk
         assert d in (1, -1)
         basis = ((qk, pk), (qk1, pk1), d)
-        lo, hi = a_range(basis, n, K1)
+        lo, hi = a_range(basis, n, K1, c)
         if hi - lo > 1000:
             continue
         cost = (hi - lo + 1, sum(max(0, h - l + 1) for l, h in
-                                 (b_range(basis, a, n, K1) for a in range(lo, hi + 1))))
+                                 (b_range(basis, a, n, K1, c) for a in range(lo, hi + 1))))
         if best is None or cost < best[0]:
             best = (cost, k, basis)
         if qk > 1000 * K1:
             break
+    if best is None:
+        raise StripTooWide(f"the strip for m <= {n} is too wide: every basis has over 1000 rows")
     return best[1], best[2]
 
 

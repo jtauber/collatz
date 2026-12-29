@@ -1,4 +1,4 @@
-<!-- The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina's verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz. -->
+<!-- The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina's verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel's own check below 2²⁸ (or 2³¹, 2³³, 2³⁶, 2³⁸) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher's window two at a time, for one more climb at 2²⁸, and Quads four at a time, for two more at 2³⁸. Musson is copied from mmusson/collatz. -->
 <diagram background="transparent">
   <style>
     .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
@@ -12,7 +12,7 @@
     <rect id="wi" class="file" width="230" label="Window.lean: pigeonhole and logs, window"/>
     <rect id="c6" class="main" width="230" label="C066: split kernel check, the window at 0.66"/>
     <rect id="ru" class="file" width="230" label="Run.lean: the kernel run at 3/4"/>
-    <rect id="lo" class="file" width="230" label="Logs.lean: log 2 and log 3 to 30 and 45 places"/>
+    <rect id="lo" class="file" width="230" label="Logs.lean: log 2 and log 3 to 30, 45, 55 places"/>
     <rect id="bo" class="main" width="230" label="Bound.lean: Farey step, cycle_bound"/>
     <rect id="rn" class="file" width="230" label="Runs.lean: runs, Corollary 5, Lemma 7"/>
     <rect id="mu" class="file" width="230" label="Musson: the measure gap_all59"/>
@@ -21,6 +21,20 @@
     <rect id="mc" class="file" width="230" label="MCert82.lean: 10 points, kernel-checked"/>
     <rect id="my" class="file" width="230" label="MCycles.lean: no_small_mcycles"/>
     <rect id="me" class="main" width="230" label="Measure.lean: mcycle_bound, m ≥ 83"/>
+    <rect id="cl" class="file" width="230" label="Climbs.lean: run starts, Corollary 5 per climb"/>
+    <rect id="bl" class="file" width="230" label="Block.lean: the window and two floors"/>
+    <rect id="t2" class="file" width="230" label="Thm21.lean: Theorem 21, hkill, hsearch"/>
+    <rect id="hc" class="file" width="230" label="HCert91.lean: 707 points, kernel-checked"/>
+    <rect id="h7" class="file" width="230" label="HCert101At77.lean: 1,329 points at 2⁷⁷"/>
+    <rect id="he" class="main" width="230" label="Hercher.lean: m ≥ 92; m ≥ 102 at 2⁷⁷"/>
+    <rect id="cs" class="main" width="230" label="Classic.lean: each paper from its own floor"/>
+    <rect id="re" class="file" width="230" label="Reach.lean: the residue tree, made sound"/>
+    <rect id="r8" class="file" width="230" label="Reach28 and Sieve28: every n &lt; 2²⁸ reaches 1"/>
+    <rect id="pa" class="file" width="230" label="Pairs.lean: two climbs at a time"/>
+    <rect id="qu" class="file" width="230" label="Quads.lean: four climbs at a time"/>
+    <rect id="h2" class="file" width="230" label="PCert30At28.lean: 583 points at 2²⁸"/>
+    <rect id="un" class="main" width="230" label="Uncond.lean: m ≥ 31, K ≥ 47,468, no hypothesis"/>
+    <rect id="u3" class="main" width="230" label="Uncond36 and 38, optional: m ≥ 44 at 2³⁸"/>
   </graph>
   <connect from="tr" to="fl"/>
   <connect from="fl" to="ch"/>
@@ -39,4 +53,32 @@
   <connect from="mc" to="my"/>
   <connect from="my" to="me"/>
   <connect from="mu" to="me"/>
+  <connect from="rn" to="cl"/>
+  <connect from="cl" to="t2"/>
+  <connect from="bl" to="t2"/>
+  <connect from="lo" to="t2"/>
+  <connect from="t2" to="hc"/>
+  <connect from="st" to="hc"/>
+  <connect from="hc" to="he"/>
+  <connect from="t2" to="h7"/>
+  <connect from="st" to="h7"/>
+  <connect from="h7" to="he"/>
+  <connect from="me" to="he"/>
+  <connect from="bo" to="cs"/>
+  <connect from="he" to="cs"/>
+  <connect from="tr" to="re"/>
+  <connect from="fl" to="pa"/>
+  <connect from="he" to="pa"/>
+  <connect from="pa" to="h2"/>
+  <connect from="pa" to="qu"/>
+  <connect from="st" to="h2"/>
+  <connect from="re" to="r8"/>
+  <connect from="r8" to="un"/>
+  <connect from="h2" to="un"/>
+  <connect from="he" to="un"/>
+  <connect from="bo" to="un"/>
+  <connect from="re" to="u3"/>
+  <connect from="bo" to="u3"/>
+  <connect from="he" to="u3"/>
+  <connect from="qu" to="u3"/>
 </diagram>

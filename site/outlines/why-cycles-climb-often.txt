@@ -1,0 +1,47 @@
+title: Why a Collatz cycle would have to climb and fall many times
+description: The argument that any cycle other than 1, 2, 1, … climbs and falls at least 92 times, as a list of short sentences. Open a sentence to see why it is true.
+highlight: m
+maths: marked
+
+Any cycle other than 1 → 2 → 1 would have to climb and fall at least 92 times.
+  A climb is a run of odd steps, and a fall is the run of halvings after it.
+    An odd {n} goes to (3{n} + 1)/2, which is bigger, and an even {n} goes to {n}/2.
+    A cycle that climbs and falls {m} times is called an {m}-cycle.
+  Each climb has its own version of the cycle equation.
+    A climb of {k} odd steps from {s} multiplies [[{s} + 1]] by exactly [[(3/2)^({k})]].
+    Going round the cycle a climb at a time gives [[{p} log 2 − {K} log 3 ≤ ∑ 1/{s}ᵢ]], with one term for each climb start {s}ᵢ.
+    The left side, [[{Λ}]], is positive and tiny, and it depends only on the number of odd members {K} and the length {p}.
+  A cycle with few climbs must have very many odd members, but not too many.
+    A long climb needs a big start: [[{s} + 1]] is divisible by [[2^({k})]], so [[{k} ≤ log₂({s} + 1)]].
+    With few climbs and {K} odd steps, some climbs are long, so some climb starts are enormous, and [[{Λ}]] has to be tiny.
+    An irrationality measure for [[log₂ 3]] says how tiny [[{Λ}]] can be, and that caps {K}: for {m} ≤ 91, [[{K} < 1.26·10^(22)]].
+      The measure, [[|log₂ 3 − {p}/{q}| ≥ {q}^(−59)]] for large {q}, is proved in Lean in mmusson/collatz.
+  Between those limits, only 707 pairs ({K}, {p}) make [[{Λ}]] small enough.
+    They are the lattice points of a thin strip, found exactly with two consecutive convergents of [[log₂ 3]].
+  Each of the 707 fails because the climb starts can't all be small.
+    A climb can make a number at most about [[{s}^(log₂ 3)]], so each climb start is at most a fixed power of the one before.
+      [[log({s}ᵢ₊₁ + 1) ≤ ρ log({s}ᵢ + 1)]], with [[ρ = 485/306]], just above [[log₂ 3]].
+    The logs of the climb starts add up to at least [[{K} log 2]], which is huge.
+    So the stretch of climbs with the largest total has every start above one floor, and all but one above a higher floor.
+      This is Hercher's Theorem 21, with the window from its corrigendum and a new lemma for the two floors.
+    The climbs outside that stretch start above [[2^(71)]], since every number below that reaches 1.
+    For each of the 707 pairs, the floors make [[∑ 1/{s}ᵢ]] smaller than [[{Λ}]], which is impossible.
+    Lean's kernel checks all 707 in about two seconds.
+  At 92 climbs one pair survives, with [[{K} = 205,632,218,873,398,596,256]].
+    This {K} is a convergent denominator of [[log₂ 3]], so [[{Λ} ≈ 2^(−73.25)]] is exceptionally small.
+    One climb start just above [[2^(71)]] would contribute [[2^(−71)]], more than [[{Λ}]] itself.
+    A verification up to [[2^(73.84)]] would rule it out, by the argument proved in Lean, with the climbs charged two at a time.
+    If every number below [[2^(77)]] is ever checked, Lean already proves that every cycle climbs and falls at least 102 times.
+  With no verification at all beyond what Lean's kernel does itself, the bound is 31 climbs, or 44 with a longer check.
+    The kernel checks that every number below [[2^(28)]] reaches 1.
+      Residue classes that are sure to drop are set aside whole, so only about 1 number in 76 is run on its own.
+      Those numbers jump eight steps at a time, from a table of 256 entries that the kernel checks.
+      The check takes about 290 seconds of computing, split over 16 files that run in parallel.
+    The same argument then rules out 30 climbs or fewer, with a strip of 583 points.
+      It needs one refinement: the climbs outside the window are charged two at a time.
+      If a climb's fall halves twice or more, the climb started above twice the checked range.
+      If it halves only once, either the climb had one odd step and costs at most half as much, or the next climb starts higher.
+      Either way the two together cost at most one and a half times one alone.
+    Ruling out 31 climbs as well would need every number below about [[2^(28.2)]].
+    Longer checks rule out more: to [[2^(31)]], 34 climbs or fewer; to [[2^(36)]], 40; to [[2^(38)]], 43.
+      The work grows by about 1.8 with each doubling, so the check to [[2^(38)]] takes about 38 hours of computing.

@@ -72,6 +72,40 @@ theorem strip_ineqs {m p K : ℕ} (hlt : 3 ^ K < 2 ^ p)
       linarith
     exact_mod_cast this
 
+/-- **The strip**, for any floor `N` on the members and any decimal brackets
+`a₂/D < log 2 < b₂/D`, `a₃/D < log 3 < b₃/D`: `K a₃ < p b₂` and `p a₂ N ≤ K b₃ N + m D`. -/
+theorem strip_ineqs_gen {m p K N D a2 b2 a3 b3 : ℕ} (hN : 0 < N) (hD : 0 < D)
+    (l2a : (a2 : ℝ) / D < log 2) (l2b : log 2 < (b2 : ℝ) / D)
+    (l3a : (a3 : ℝ) / D < log 3) (l3b : log 3 < (b3 : ℝ) / D)
+    (hlt : 3 ^ K < 2 ^ p) (h5 : N ^ m * 2 ^ p ≤ (N + 1) ^ m * 3 ^ K) :
+    K * a3 < p * b2 ∧ p * a2 * N ≤ K * b3 * N + m * D := by
+  have hDr : (0 : ℝ) < D := by exact_mod_cast hD
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
+  rw [div_lt_iff₀ hDr] at l2a l3a
+  rw [lt_div_iff₀ hDr] at l2b l3b
+  have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
+  have hp0 : (0 : ℝ) ≤ p := Nat.cast_nonneg p
+  constructor
+  · have hlog : (K : ℝ) * log 3 < p * log 2 := by
+      have := Real.log_lt_log (by positivity) (show ((3 : ℝ) ^ K) < 2 ^ p by exact_mod_cast hlt)
+      rwa [Real.log_pow, Real.log_pow] at this
+    have e1 : (K : ℝ) * a3 ≤ K * (log 3 * D) := mul_le_mul_of_nonneg_left l3a.le hK0
+    have e2 : (p : ℝ) * (log 2 * D) ≤ p * b2 := mul_le_mul_of_nonneg_left l2b.le hp0
+    have e3 : (K : ℝ) * log 3 * D < p * log 2 * D := mul_lt_mul_of_pos_right hlog hDr
+    have : (K : ℝ) * a3 < p * b2 := by nlinarith
+    exact_mod_cast this
+  · have hlam := lam_le hN h5
+    have e0 : ((p : ℝ) * log 2 - K * log 3) * N ≤ m := by
+      have := mul_le_mul_of_nonneg_right hlam hNr.le
+      rwa [div_mul_cancel₀ _ hNr.ne'] at this
+    have e1 : (p : ℝ) * a2 ≤ p * (log 2 * D) := mul_le_mul_of_nonneg_left l2a.le hp0
+    have e2 : (K : ℝ) * (log 3 * D) ≤ K * b3 := mul_le_mul_of_nonneg_left l3b.le hK0
+    have e3 : ((p : ℝ) * log 2 - K * log 3) * N * D ≤ m * D := mul_le_mul_of_nonneg_right e0 hDr.le
+    have e4 : (p : ℝ) * a2 * N ≤ p * (log 2 * D) * N := mul_le_mul_of_nonneg_right e1 hNr.le
+    have e5 : (K : ℝ) * (log 3 * D) * N ≤ K * b3 * N := mul_le_mul_of_nonneg_right e2 hNr.le
+    have : (p : ℝ) * a2 * N ≤ K * b3 * N + m * D := by nlinarith
+    exact_mod_cast this
+
 /-- `(65^m - 41^m) 41^(n-m) ≤ 65^n - 41^n` for `m ≤ n`: `D′` grows with `m`. -/
 lemma A_mono {m n : ℕ} (h : m ≤ n) : (65 ^ m - 41 ^ m) * 41 ^ (n - m) ≤ 65 ^ n - 41 ^ n := by
   have h1 : 41 ^ (n - m) ≤ 65 ^ (n - m) := Nat.pow_le_pow_left (by norm_num) _

@@ -38,18 +38,15 @@ lemma oddCount_le_gOf (t n : ℕ) : oddCount t n ≤ gOf t n := by
     have := Nat.one_le_two_pow (n := t)
     split_ifs with h <;> omega
 
-/-- **Cycle bound.** Assume every `m ≤ 2^71 - 1` reaches 1 (Barina's verification). Then every
-nontrivial cycle of the shortcut map `T` has at least `72,057,431,991` odd members and length
-at least `114,208,327,604`. -/
-theorem cycle_bound {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
-    (hreach : ∀ m, 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
-    72057431991 ≤ oddCount p x ∧ 114208327604 ≤ p := by
-  have hw := window_three_quarters hx hp hcyc hreach hnt
+/-- **The Farey step.** A nontrivial cycle with the window `p log 2 ≤ K (log 3 + E)`, and Farey
+neighbours `a / b < log₂ 3` and `c / d > log₂ 3 + E / log 2` (`b c - a d = 1`), has
+`K ≥ b + d` odd members and length `p ≥ a + c`. -/
+theorem bound_of_window {x p a b c d : ℕ} {E : ℝ} (hp : 0 < p) (hcyc : T^[p] x = x)
+    (hw : (p : ℝ) * log 2 ≤ oddCount p x * (log 3 + E)) (hdet : b * c = a * d + 1)
+    (hA : (a : ℝ) * log 2 < b * log 3) (hB : (d : ℝ) * (log 3 + E) < c * log 2) :
+    b + d ≤ oddCount p x ∧ a + c ≤ p := by
   set K := oddCount p x
-  set E : ℝ := ((3 : ℕ) / (4 : ℕ) : ℝ) / (3 * ((2 ^ 71 - 1 : ℕ) : ℝ)) with hE
-  have hEv : E = 1 / (4 * 2361183241434822606847) := by rw [hE]; norm_num
-  obtain ⟨l2a, l2b, l3a, l3b⟩ := log_two_three_near
-  have hl2 : 0 < log 2 := by linarith
+  have hl2 : 0 < log 2 := log_pos (by norm_num)
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   -- K ≥ 1, else the window says p log 2 ≤ 0
   have hK : 0 < K := by
@@ -70,20 +67,58 @@ theorem cycle_bound {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
   have hlog : (K : ℝ) * log 3 < p * log 2 := by
     have := log_lt_log (by positivity) (show ((3 : ℝ) ^ K) < 2 ^ p by exact_mod_cast hlt)
     rwa [log_pow, log_pow] at this
-  -- the two Farey inequalities, in ℝ
-  have hA : (103768467013 : ℝ) * log 2 < 65470613321 * log 3 := by linarith
-  have hB : (6586818670 : ℝ) * (log 3 + E) < 10439860591 * log 2 := by rw [hEv]; linarith
-  have h1 : 103768467013 * K < 65470613321 * p := by
-    have : (103768467013 : ℝ) * K < 65470613321 * p := by
-      nlinarith [mul_lt_mul_of_pos_left hA hKR,
-        mul_lt_mul_of_pos_left hlog (show (0 : ℝ) < 65470613321 by norm_num)]
+  -- the two Farey inequalities
+  have hb : (0 : ℝ) < b := by
+    have : 0 < b := Nat.pos_of_ne_zero (by rintro rfl; omega)
     exact_mod_cast this
-  have h2 : 6586818670 * p < 10439860591 * K := by
-    have : (6586818670 : ℝ) * p < 10439860591 * K := by
+  have h1 : a * K < b * p := by
+    have : (a : ℝ) * K < b * p := by
+      nlinarith [mul_lt_mul_of_pos_left hA hKR, mul_lt_mul_of_pos_left hlog hb]
+    exact_mod_cast this
+  have h2 : d * p < c * K := by
+    have : (d : ℝ) * p < c * K := by
       nlinarith [mul_lt_mul_of_pos_left hB hKR,
-        mul_le_mul_of_nonneg_left hw (show (0 : ℝ) ≤ 6586818670 by norm_num)]
+        mul_le_mul_of_nonneg_left hw (Nat.cast_nonneg (α := ℝ) d)]
     exact_mod_cast this
-  have := farey (by norm_num) h1 h2
+  exact farey hdet h1 h2
+
+/-- **Cycle bound.** Assume every `m ≤ 2^71 - 1` reaches 1 (Barina's verification). Then every
+nontrivial cycle of the shortcut map `T` has at least `72,057,431,991` odd members and length
+at least `114,208,327,604`. -/
+theorem cycle_bound {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    72057431991 ≤ oddCount p x ∧ 114208327604 ≤ p := by
+  have hw := window_three_quarters hx hp hcyc hreach hnt
+  have hE : ((3 : ℕ) / (4 : ℕ) : ℝ) / (3 * ((2 ^ 71 - 1 : ℕ) : ℝ)) =
+      1 / (4 * 2361183241434822606847) := by norm_num
+  rw [hE] at hw
+  obtain ⟨l2a, l2b, l3a, l3b⟩ := log_two_three_near
+  have := bound_of_window (a := 103768467013) (b := 65470613321) (c := 10439860591)
+    (d := 6586818670) hp hcyc hw (by norm_num) (by push_cast; linarith)
+    (by push_cast; linarith)
+  omega
+
+/-! ### At `2^77`
+
+Nobody has verified the conjecture up to `2^77` yet. If someone does, the window at `c = 3/4`
+(three nodes in the kernel again) already gives the next step of Eliahou's staircase. -/
+
+theorem check_three_quarters_77 : check (2 ^ 77 - 1) 3 4 64 = true := by decide +kernel
+
+/-- **Cycle bound at `2^77`.** Assume every `m ≤ 2^77 - 1` reaches 1, a verification that nobody
+has done yet. Then every nontrivial cycle of `T` has at least `890,638,885,193` odd members and
+length at least `1,411,629,234,715`. -/
+theorem cycle_bound_at_77 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2 ^ 77 - 1 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    890638885193 ≤ oddCount p x ∧ 1411629234715 ≤ p := by
+  have hw := window (by norm_num) (by norm_num) check_three_quarters_77 hx hp hcyc hreach hnt
+  have hE : ((3 : ℕ) / (4 : ℕ) : ℝ) / (3 * ((2 ^ 77 - 1 : ℕ) : ℝ)) =
+      1 / (4 * 151115727451828646838271) := by norm_num
+  rw [hE] at hw
+  obtain ⟨l2a, l2b, l3a, l3b⟩ := log_two_three_near
+  have := bound_of_window (a := 1193652440098) (b := 753110839881) (c := 217976794617)
+    (d := 137528045312) hp hcyc hw (by norm_num) (by push_cast; linarith)
+    (by push_cast; linarith)
   omega
 
 end Cycles
