@@ -8,7 +8,9 @@
 # ///
 """Build the documentation site with Ryland, Sauvignon and Euleri.
 
-    uv run site/build.py            writes site/output/
+    uv run site/build.py                        writes site/output/, served from /
+    uv run site/build.py --url-root /collatz/   for a site served under /collatz/
+                                                (GitHub Pages; see deploy.sh)
 
 Euleri and Sauvignon are read from checkouts beside this repository
 (../euleri and ../sauvignon; see the script header above).
@@ -32,6 +34,7 @@ is broken stops the build instead of shipping.
 
 from __future__ import annotations
 
+import argparse
 import html
 import re
 import sys
@@ -50,7 +53,12 @@ DERIVATIONS_DIR = SITE_DIR / "derivations"
 OUTLINES_DIR = SITE_DIR / "outlines"
 PANTRY_DIR = SITE_DIR / "pantry"
 
-ryland = Ryland(__file__, markdown_extensions=["fenced_code", "tables", "toc", "attr_list"])
+parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
+parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
+URL_ROOT = "/" + parser.parse_args().url_root.strip("/") + "/"
+URL_ROOT = URL_ROOT.replace("//", "/")
+
+ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code", "tables", "toc", "attr_list"])
 
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)

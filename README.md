@@ -35,7 +35,14 @@ Lean proof, with diagrams and step-by-step derivations. It is built with
 Euleri (maths typesetting, animated derivations and outline pages). Euleri and
 Sauvignon are read from checkouts beside this repository (`../euleri`, `../sauvignon`).
 
+The published copy is at https://jtauber.github.io/collatz/.
+
 ```
 uv run site/build.py                                     # writes site/output/
 python3 -m http.server 8765 --directory site/output      # then open http://localhost:8765/
+site/deploy.sh                                           # build for /collatz/ and push to gh-pages
 ```
+
+GitHub Pages serves the `gh-pages` branch. `deploy.sh` builds locally, because the
+build needs the Euleri and Sauvignon checkouts, and commits the output to that
+branch without touching the working tree.
