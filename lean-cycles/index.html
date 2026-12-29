@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The cycle bound in Lean · Collatz cycles</title>
-<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search.">
+<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 82 times or fewer.">
 <meta name="theme-color" content="#1a0f1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
 <article>
 <header class="page-head">
   <h1>The cycle bound in Lean</h1>
-  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search.</p>
+  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 82 times or fewer.</p>
 </header>
 <p><a href="../prover/">The case-tree prover</a> works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error (<a href="../certainty/#floating-point-with-margins">certainty</a>). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in <code>terras/Cycles/</code>, beside <a href="../terras/">Terras's theorem</a>.</p>
 <blockquote>
@@ -53,7 +53,7 @@
     72057431991 ≤ oddCount p x ∧ 114208327604 ≤ p
 </code></pre>
 <p>Here <code>T</code> is the shortcut map, <code>x</code> is a member of the cycle, <code>p</code> is its length <span class="m"><span class="nw short"><var>N</var></span></span> and <code>oddCount p x</code> is its number of odd members <span class="m"><span class="nw short"><var class="in">K</var></span></span>. Barina's verification enters as the hypothesis <code>hreach</code>. It is a computation from 2025 that Lean does not repeat. <code>#print axioms Cycles.cycle_bound</code> lists only Lean's three standard axioms.</p>
-<p>This is <a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it was already in Lean, in <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>. What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span>. The last section explains why that computation is out of reach for now.</p>
+<p>This is <a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it was already in Lean, in <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>. What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span>. <a href="#the-step-out-of-reach">A later section</a> explains why that computation is out of reach for now. The last one proves a second bound, on how often a cycle climbs: <a href="#few-climbs-no-m-cycles-with-m-82">no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 82</span></span></a>.</p>
 <h2 id="good-segments-exactly">Good segments, exactly</h2>
 <p>The prover adds up run sums of <span class="m"><span class="nw short">1/<var>n</var></span></span> with floating-point bounds. The Lean version uses the affine form of a trajectory instead. After <span class="m"><span class="nw short"><var>t</var></span></span> steps from <span class="m"><span class="nw short"><var>n</var></span></span>, <span class="m"><span class="nw short"><var>o</var></span></span> of them odd,</p>
 <div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>t</var></sup> <var>T</var><sup><var>t</var></sup>(<var>n</var>) = 3<sup><var>o</var></sup> <var>n</var> + <var>g</var></span></span></span></div>
@@ -79,7 +79,7 @@
 <h2 id="logarithms-to-thirty-places">Logarithms to thirty places</h2>
 <p>The two strict inequalities hold with very little room, so they need log 2 and log 3 to about <span class="m"><span class="nw short">2.7·10<sup>−23</sup></span></span>. Lean's mathematical library, Mathlib, bounds <span class="m"><span class="nw short">log(1 − <var>x</var>)</span></span> by its Taylor polynomial, and</p>
 <div class="display"><span class="m"><span class="eq"><span class="nw">log 2 = −log(8/9) − 2 log(3/4),</span> <span class="nw">log 3 = −2 log(8/9) − 3 log(3/4)</span></span></span></div>
-<p>With <span class="m"><span class="nw short"><var>x</var> = 1/9</span></span> and 33 terms, and <span class="m"><span class="nw short"><var>x</var> = 1/4</span></span> and 52 terms, the error is below <span class="m"><span class="nw short">10<sup>−31</sup></span></span>. Lean evaluates both polynomials exactly, as fractions, in a few seconds (<code>Logs.lean</code>).</p>
+<p>With <span class="m"><span class="nw short"><var>x</var> = 1/9</span></span> and 33 terms, and <span class="m"><span class="nw short"><var>x</var> = 1/4</span></span> and 52 terms, the error is below <span class="m"><span class="nw short">10<sup>−31</sup></span></span>. Lean evaluates both polynomials exactly, as fractions, in a few seconds (<code>Logs.lean</code>). The <span class="m"><span class="nw short"><var>m</var></span></span>-cycle bound <a href="#few-climbs-no-m-cycles-with-m-82">below</a> needs 45 places, from 49 and 78 terms, in about 6 seconds.</p>
 <h2 id="how-far-the-kernel-goes">How far the kernel goes</h2>
 <p><code>decide +kernel</code> makes Lean's kernel run the checker itself. Nothing is trusted beyond the kernel, and in particular no compiled code (<code>native_decide</code>). That is slow. On an 18-core machine with 128 GB:</p>
 <table>
@@ -128,11 +128,30 @@
 <p>In one check the kernel's memory grows by about 350 KB a node, so 0.66 would need about 390 GB. A <strong>split check</strong> avoids that. The kernel checks the top of the tree with the subtrees below chosen cut points counted as done (<code>coverWith</code>), and checks each of those subtrees in a declaration of its own. <code>split_sound</code> proves that the pieces together are as good as one check. At <span class="m"><span class="nw short"><var>c</var> = 0.66</span></span> the cuts leave 237 nodes on top and 531 subtrees, packed into 110 groups of at most 10,000 nodes. Lean's build tool checks the groups in parallel, in 5 to 6.5 minutes on 18 cores and about 3 GB each. The result, <code>Cycles.C066.window</code>, is the window at <span class="m"><span class="nw short"><var>c</var> = 33/50</span></span>.</p>
 <h2 id="the-step-out-of-reach">The step out of reach</h2>
 <p>The prover's bound <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span> needs <span class="m"><span class="nw"><var>c</var> ≤ 0.5417437…</span></span> and a tree of about <span class="m"><span class="nw short">6.2·10<sup>10</sup></span></span> nodes. At 3.5 ms of kernel time a node, the rate measured at 0.66, that is about 7 CPU-years, or 7 months on this machine even when split. It would also take about 6 million modules, and the top check, which finds the cut points by searching a list, would have to find them by path. Compiled code would take 10 to 15 days on one core and about a day on 18, but then the compiler is trusted as well as the kernel. For now the Lean proof stops at Eliahou's bound, and the prover's step rests on <a href="../certainty/#floating-point-with-margins">the floating-point argument</a>.</p>
+<h2 id="few-climbs-no-m-cycles-with-m-82">Few climbs: no m-cycles with m ≤ 82</h2>
+<p>The same library proves a bound of another kind, on how often a cycle climbs and falls (<a href="../m-cycles/">cycles with few climbs</a>).</p>
+<blockquote>
+<p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>71</sup> − 1</span></span> reaches 1, then every nontrivial cycle climbs and falls at least <strong>83</strong> times.</p>
+</blockquote>
+<pre><code class="language-lean">theorem mcycle_bound {x p : ℕ} (hx : 0 &lt; x) (hp : 0 &lt; p) (hcyc : T^[p] x = x)
+    (hreach : ∀ n, 1 ≤ n → n ≤ 2 ^ 71 - 1 → ∃ i, T^[i] n = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    83 ≤ runs p x
+</code></pre>
+<p><code>runs p x</code> counts the steps round the cycle from an even member to an odd one, where the climbs start. This is Simons and de Weger's own method at Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> needs two more of his results, his Corollary 17 and Theorem 21, which are not in Lean yet. <code>#print axioms Cycles.mcycle_bound</code> again lists only the three standard axioms.</p>
+<p>The proof follows <a href="../m-cycles/#the-lattice-search">the lattice search</a>, with four changes that turn it into a finite check of whole numbers:</p>
+<ul>
+<li><strong>Corollary 5 as a product.</strong> If every member is at least <span class="m"><span class="nw short"><var>X</var></span></span>, the climbs give <span class="m"><span class="nw long"><var>X</var><sup><var>m</var></sup> 2<sup><var>N</var></sup> ≤ (<var>X</var> + 1)<sup><var>m</var></sup> 3<sup><var class="in">K</var></sup></span></span> (<code>cor5</code>). Logarithms are left to the end.</li>
+<li><strong>Lemma 7 with a fraction.</strong> Lemma 7 compares the start of each climb with the start of the next through <span class="m"><span class="nw short">log₂ 3</span></span>. Any <span class="m"><span class="nw short"><var>ρ</var> ≥ log₂ 3</span></span> will do, and <span class="m"><span class="nw short"><var>ρ</var> = 65/41</span></span> keeps it in whole numbers. For the least member <span class="m"><span class="nw short"><var>x</var></span></span>, <span class="m"><span class="nw long">2<sup><var class="in">K</var> · 41<sup><var>m</var>−1</sup></sup> ≤ (<var>x</var> + 1)<sup><var>E</var>ₘ</sup></span></span>, where <span class="m"><span class="nw long">24 <var>E</var>ₘ = 65<sup><var>m</var></sup> − 41<sup><var>m</var></sup></span></span> (<code>lemma7_65_41</code>).</li>
+<li><strong>A measure in place of Rhin's bound.</strong> The bound <span class="m"><span class="nw long">2<sup><var>N</var></sup> ≤ 2<sup>172</sup> <var class="in">K</var><sup>58</sup> (2<sup><var>N</var></sup> − 3<sup><var class="in">K</var></sup>)</span></span> (<code>gap_all59</code>) puts the least member below <span class="m"><span class="nw">2<sup>173</sup> <var>m</var> <var class="in">K</var><sup>58</sup></span></span>. With Lemma 7 that gives <span class="m"><span class="nw long"><var class="in">K</var> &lt; 183,897,420,366,515,572,281</span></span>, about <span class="m"><span class="nw short">1.8 · 10<sup>20</sup></span></span>, for every <span class="m"><span class="nw short"><var>m</var> ≤ 82</span></span> (<code>oddCount_lt</code>). A short certificate covers every larger <span class="m"><span class="nw short"><var class="in">K</var></span></span> at once, by doubling.</li>
+<li><strong>One strip for every <span class="m"><span class="nw short"><var>m</var></span></span>.</strong> Corollary 5's strip widens as <span class="m"><span class="nw short"><var>m</var></span></span> grows, and Lemma 7's demand on <span class="m"><span class="nw short"><var>x</var></span></span> grows as <span class="m"><span class="nw short"><var>m</var></span></span> shrinks. So the strip for <span class="m"><span class="nw short"><var>m</var> = 82</span></span> holds every point a smaller <span class="m"><span class="nw short"><var>m</var></span></span> could use, and a point ruled out there is ruled out for every smaller <span class="m"><span class="nw short"><var>m</var></span></span> too (<code>A_mono</code>).</li>
+</ul>
+<p>With <span class="m"><span class="nw short"><var>X</var> = 2<sup>71</sup></span></span>, Corollary 5 puts every cycle in the strip <span class="m"><span class="nw">0 &lt; <var>Λ</var> ≤ 82/2<sup>71</sup></span></span>, about <span class="m"><span class="nw">3.5 · 10<sup>−20</sup></span></span> wide. With log 2 and log 3 to 45 places, <code>linarith</code> and <code>interval_cases</code> prove that the strip holds only 10 lattice points below <span class="m"><span class="nw short"><var class="in">K</var>₁</span></span>. At each of them <span class="m"><span class="nw short"><var>Λ</var></span></span> exceeds <span class="m"><span class="nw short">82/2<sup><var>s</var></sup></span></span>, with <span class="m"><span class="nw short"><var>s</var></span></span> from 72 to 75. Corollary 5 with the least member as the floor then puts that member below <span class="m"><span class="nw short">2<sup><var>s</var></sup></span></span>, while Lemma 7 needs it far larger (<code>kill</code>). The kernel checks the 10 kills with <code>decide</code>. The list is written by <code>cycles/lean_mcert.py</code> (<code>MCert82.lean</code>). At <span class="m"><span class="nw short"><var>m</var> = 83</span></span> the strip holds 16 points and one survives, which is where Simons and de Weger's tests stop.</p>
+<p>The measure comes from <a href="https://github.com/mmusson/collatz">mmusson/collatz</a>, whose Lean proofs follow the papers on Collatz cycles one by one. <code>gap_all59</code> has two halves. Below <span class="m"><span class="nw"><var class="in">K</var> ≈ 3.15 · 10<sup>50</sup></span></span> it follows the continued fraction of <span class="m"><span class="nw short">log₂ 3</span></span> for 102 steps with certified brackets. From <span class="m"><span class="nw short"><var class="in">K</var> = 2<sup>167</sup></span></span> on, it uses Padé approximants of the kind Hata and Rhin use, which give <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span>. Those files, about 4,500 lines under the Apache License, are copied into <code>terras/Musson/</code>, with their results about cycles cut away. Porting them to our Mathlib took two small edits.</p>
 <h2 id="the-lean-development">The Lean development</h2>
-<figure class="diagram" role="img" aria-label="The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-a6f45b3b" width="615.5" height="603.6" viewBox="0 0 615.5 603.6">
+<figure class="diagram" role="img" aria-label="The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-a2201e42" width="848" height="1014.6" viewBox="0 0 848 1014.6">
 <style>
 <![CDATA[
-  .sv-d-a6f45b3b {
+  .sv-d-a2201e42 {
     --sv-bg: #ffffff;
     --sv-node-fill: #ffffff;
     --sv-node-stroke: #333333;
@@ -149,12 +168,12 @@
     --sv-grid: #e5e7eb;
     --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  .sv-d-a6f45b3b .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
-  .sv-d-a6f45b3b .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
-  .sv-d-a6f45b3b .sv-arrowhead { fill: context-stroke; }
-  .sv-d-a6f45b3b .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  .sv-d-a2201e42 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-a2201e42 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-a2201e42 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-a2201e42 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
   @media (prefers-color-scheme: dark) {
-    .sv-d-a6f45b3b {
+    .sv-d-a2201e42 {
       --sv-bg: #12151d;
       --sv-node-fill: #1b2030;
       --sv-node-stroke: #3b4256;
@@ -170,53 +189,83 @@
       --sv-grid: #2b3242;
     }
   }
-.sv-d-a6f45b3b .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
-    .sv-d-a6f45b3b .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+.sv-d-a2201e42 .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .sv-d-a2201e42 .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
 ]]>
 </style>
 <defs>
-  <marker id="sauv-arrow-a6f45b3b" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+  <marker id="sauv-arrow-a2201e42" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
     <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
   </marker>
 </defs>
-  <path d="M 161.38 68.2 L 170.53 106.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 180.64 150.4 L 188.88 188.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 204.52 250.8 L 215.33 288.8" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 229.94 333 L 244.24 371" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 291.93 415.2 L 359.63 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 222.03 415.2 L 169.53 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 419.84 497.4 L 455.66 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <path d="M 432.98 68.2 L 432.98 73.2 Q 432.98 78.2 434.19 83.05 L 521.82 434.47 Q 524 443.2 524 452.2 L 524 498.4 Q 524 507.4 515.58 510.59 L 481.18 523.63 Q 476.5 525.4 476.5 530.4 L 476.5 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
-  <rect x="41.05" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="60.85" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="80.65" y="188.4" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
-  <rect x="106.62" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="137.56" y="371" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <path d="M 162.01 68.2 L 172.08 106.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 187.36 150.4 L 203.57 188.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 235.32 250.8 L 257.8 288.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 290.56 333 L 324.41 371" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 358.85 415.2 L 384.24 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 288.95 415.2 L 194.14 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 383 497.4 L 355.5 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 409.27 68.2 L 409.27 73.2 Q 409.27 78.2 410.72 82.98 L 517.47 434 Q 520.08 442.61 520.08 451.61 L 520.08 497.81 Q 520.08 506.81 511.13 507.73 L 343.91 524.89 Q 338.94 525.4 338.94 530.4 L 338.94 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 459.09 393.1 L 594 469.7" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 594 480.9 L 444.12 639.7" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 336.71 579.6 L 331.91 617.6" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 334.55 661.8 L 343.9 699.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 420.39 68.2 L 420.39 73.2 Q 420.39 78.2 421.82 82.99 L 527.39 435.17 Q 529.97 443.8 529.97 452.8 L 529.97 499 Q 529.97 508 526.45 516.28 L 463.61 664.11 Q 460.09 672.4 451.21 673.9 L 362.66 688.96 Q 357.73 689.8 357.73 694.8 L 357.73 699.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 322.69 744 L 276.87 782" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 226.39 826.2 L 185.4 864.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 181.03 908.4 L 214.5 946.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <path d="M 692.44 68.2 L 692.44 73.2 Q 692.44 78.2 690.9 82.96 L 477.1 745.44 Q 474.33 754 467.29 759.61 L 249.14 933.29 Q 245.23 936.4 245.23 941.4 L 245.23 946.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
+  <rect x="41.16" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="62.94" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="101.87" y="188.4" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
+  <rect x="155.87" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="229.09" y="371" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
   <rect x="24" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
   <rect x="284" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="317.98" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="361.5" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
-  <text x="156.05" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Trajectory.lean: 2ᵗ Tᵗ(n)</text>
-  <text x="156.05" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">= 3ᵒ n + g, affine</text>
-  <text x="175.85" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Floor.lean: facts F1 and</text>
-  <text x="175.85" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">F2, merge</text>
-  <text x="195.65" y="201.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Checker.lean: the</text>
-  <text x="195.65" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">checker, cover and</text>
-  <text x="195.65" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">coverWith</text>
-  <text x="221.62" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Sound.lean: check_sound</text>
-  <text x="221.62" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">and split_sound</text>
-  <text x="252.56" y="384" text-anchor="middle" dominant-baseline="central" class="sv-label">Window.lean: pigeonhole</text>
-  <text x="252.56" y="402.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and logs, window</text>
+  <rect x="301.72" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="224.5" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="594" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="588.69" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="214.12" y="617.6" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="234.33" y="699.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="135.23" y="782" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="46.56" y="864.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="118.97" y="946.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <text x="156.16" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Trajectory.lean: 2ᵗ Tᵗ(n)</text>
+  <text x="156.16" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">= 3ᵒ n + g, affine</text>
+  <text x="177.94" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Floor.lean: facts F1 and</text>
+  <text x="177.94" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">F2, merge</text>
+  <text x="216.87" y="201.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Checker.lean: the</text>
+  <text x="216.87" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">checker, cover and</text>
+  <text x="216.87" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">coverWith</text>
+  <text x="270.87" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Sound.lean: check_sound</text>
+  <text x="270.87" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">and split_sound</text>
+  <text x="344.09" y="384" text-anchor="middle" dominant-baseline="central" class="sv-label">Window.lean: pigeonhole</text>
+  <text x="344.09" y="402.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and logs, window</text>
   <text x="139" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">C066: split kernel check,</text>
   <text x="139" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">the window at 0.66</text>
   <text x="399" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Run.lean: the kernel run</text>
   <text x="399" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">at 3/4</text>
-  <text x="432.98" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Logs.lean: log 2 and log</text>
-  <text x="432.98" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">3 to 30 places</text>
-  <text x="476.5" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Bound.lean: Farey step,</text>
-  <text x="476.5" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycle_bound</text>
+  <text x="416.72" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Logs.lean: log 2 and log</text>
+  <text x="416.72" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">3 to 30 and 45 places</text>
+  <text x="339.5" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Bound.lean: Farey step,</text>
+  <text x="339.5" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycle_bound</text>
+  <text x="709" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Runs.lean: runs,</text>
+  <text x="709" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Corollary 5, Lemma 7</text>
+  <text x="703.69" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Musson: the measure</text>
+  <text x="703.69" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">gap_all59</text>
+  <text x="329.12" y="630.6" text-anchor="middle" dominant-baseline="central" class="sv-label">KBound.lean: K below K₁,</text>
+  <text x="329.12" y="648.8" text-anchor="middle" dominant-baseline="central" class="sv-label">from the measure</text>
+  <text x="349.33" y="712.8" text-anchor="middle" dominant-baseline="central" class="sv-label">MStrip.lean: the strip</text>
+  <text x="349.33" y="731" text-anchor="middle" dominant-baseline="central" class="sv-label">and the kill</text>
+  <text x="250.23" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">MCert82.lean: 10 points,</text>
+  <text x="250.23" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">kernel-checked</text>
+  <text x="161.56" y="877.2" text-anchor="middle" dominant-baseline="central" class="sv-label">MCycles.lean:</text>
+  <text x="161.56" y="895.4" text-anchor="middle" dominant-baseline="central" class="sv-label">no_small_mcycles</text>
+  <text x="233.97" y="959.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Measure.lean:</text>
+  <text x="233.97" y="977.6" text-anchor="middle" dominant-baseline="central" class="sv-label">mcycle_bound, m ≥ 83</text>
 </svg>
-<figcaption>The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems.</figcaption></figure>
+<figcaption>The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz.</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -258,8 +307,8 @@
 </tr>
 <tr>
 <td><code>Cycles/Logs.lean</code></td>
-<td>48</td>
-<td>log 2 and log 3 to 30 decimal places</td>
+<td>64</td>
+<td>log 2 and log 3 to 30 and to 45 decimal places</td>
 </tr>
 <tr>
 <td><code>Cycles/Bound.lean</code></td>
@@ -271,9 +320,44 @@
 <td>generated</td>
 <td><code>Cycles.C066.window</code>, from the split check at <span class="m"><span class="nw short"><var>c</var> = 0.66</span></span></td>
 </tr>
+<tr>
+<td><code>Cycles/Runs.lean</code></td>
+<td>411</td>
+<td><code>runs</code>; Corollary 5 (<code>cor5</code>) and Lemma 7 (<code>lemma7_65_41</code>) of Simons and de Weger</td>
+</tr>
+<tr>
+<td><code>Cycles/KBound.lean</code></td>
+<td>206</td>
+<td><code>oddCount_lt</code>: <span class="m"><span class="nw short"><var class="in">K</var> &lt; <var class="in">K</var>₁</span></span>, from the measure</td>
+</tr>
+<tr>
+<td><code>Cycles/MStrip.lean</code></td>
+<td>153</td>
+<td><code>strip_ineqs</code>, <code>A_mono</code> and <code>kill</code></td>
+</tr>
+<tr>
+<td><code>Cycles/MCert82.lean</code></td>
+<td>generated</td>
+<td>the 10 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 82</span></span>, and their kills</td>
+</tr>
+<tr>
+<td><code>Cycles/MCycles.lean</code></td>
+<td>81</td>
+<td><code>no_small_mcycles</code>, with the measure as a hypothesis</td>
+</tr>
+<tr>
+<td><code>Cycles/Measure.lean</code></td>
+<td>29</td>
+<td><code>mcycle_bound</code></td>
+</tr>
+<tr>
+<td><code>Musson/</code></td>
+<td>about 4,500</td>
+<td><code>gap_all59</code>, copied from mmusson/collatz</td>
+</tr>
 </tbody>
 </table>
-<p><code>lake build</code> in <code>terras/</code> builds this library and Terras's theorem. The split check at 0.66 is not in the default build. It needs <code>lake build Cycles.C066</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
+<p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 is not in the default build. It needs <code>lake build Cycles.C066</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/terras/"><span>Previous</span>Terras's theorem in Lean</a>
   <a class="next" href="/collatz/variants/"><span>Next</span>Other maps</a>

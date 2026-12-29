@@ -51,7 +51,7 @@
 <li><b>Every other cycle is enormous</b>Any nontrivial cycle has at least 137,528,045,312 odd members and 217,976,794,617 steps of the shortcut map. This is an independent proof of Hercher's computer-assisted bound, at today's verification limit of <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</li>
 <li><b>No cycle with few climbs</b>No nontrivial cycle climbs and falls 91 times or fewer. The lattice search and Hercher's bootstrap were reproduced exactly, and one candidate survives for 92 climbs.</li>
 <li><b>Almost every number drops</b>Terras's 1976 theorem, that almost every number eventually goes below itself, is proved in Lean 4 with no gaps.</li>
-<li><b>The cycle bound, checked by Lean</b>The case-tree checker, rewritten with exact integers, is proved sound in Lean 4 and run by Lean's kernel. With Barina's verification as a hypothesis, it proves that any nontrivial cycle has at least 72,057,431,991 odd members.</li>
+<li><b>The cycle bound, checked by Lean</b>The case-tree checker, rewritten with exact integers, is proved sound in Lean 4 and run by Lean's kernel. With Barina's verification as a hypothesis, it proves that any nontrivial cycle has at least 72,057,431,991 odd members, and that it climbs and falls at least 83 times.</li>
 <li><b>The bounds are sharp</b>On the maps <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> + 1</span></span>, which have nontrivial cycles, the same bound is exactly attained by the cycles that exist.</li>
 </ul>
 
@@ -197,7 +197,7 @@
 <li><a href="prover/">The case-tree prover</a>: Hercher's sum bound, proved at <span class="m"><span class="nw short">2<sup>71</sup></span></span> by a search through a tree of 61.8 billion patterns.</li>
 <li><a href="certainty/">Certainty</a>: interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.</li>
 <li><a href="terras/">Terras's theorem in Lean</a>: parity vectors, the shift lemma, and why almost every number drops.</li>
-<li><a href="lean-cycles/">The cycle bound in Lean</a>: the checker proved sound, run by Lean's kernel, and the Farey step to <span class="m"><span class="nw"><var class="in">K</var> ≥ 72,057,431,991</span></span>.</li>
+<li><a href="lean-cycles/">The cycle bound in Lean</a>: the checker proved sound, run by Lean's kernel, and the Farey step to <span class="m"><span class="nw"><var class="in">K</var> ≥ 72,057,431,991</span></span>; then no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 82</span></span>.</li>
 <li><a href="variants/">Other maps</a>: <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> ± 1</span></span>, where the bounds meet real cycles, and where numbers drift upward.</li>
 <li><a href="references/">Running it, and references</a>.</li>
 </ol>
