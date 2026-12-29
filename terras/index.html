@@ -186,6 +186,13 @@ theorem terras : Tendsto (fun N : ℕ =&gt; (dropCount N : ℝ) / N) atTop (𝓝
 lake exe cache get
 lake build
 </code></pre>
+<h2 id="other-lean-proofs">Other Lean proofs</h2>
+<p>This proof was written without knowing of two earlier ones, which turned up in a search afterwards. Both are on GitHub, and both predate it by about a month:</p>
+<ul>
+<li><a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a> (<code>Collatz/Known/TerrasDensity.lean</code>, November 2026) proves the theorem in Lean's core language without Mathlib. It bounds the bad residues with integer inequalities in the style of Chernoff.</li>
+<li><a href="https://github.com/LeanPool/lean-pool">lean-pool</a> (<code>LeanPool/Collatz/Terras.lean</code>, December 2026) proves it with Mathlib and goes further. Its <code>Korec.lean</code> proves Korec's theorem (1994): for every <span class="m"><span class="nw long"><var>c</var> &gt; log 3/log 4 ≈ 0.79</span></span>, almost every <span class="m"><span class="nw short"><var>n</var></span></span> eventually reaches a value below <span class="m"><span class="nw short"><var>n</var><sup><var>c</var></sup></span></span>.</li>
+</ul>
+<p>The proof here differs mainly in the tail bound, with its single weight <span class="m"><span class="nw short">√3</span></span>.</p>
 <h2 id="how-far-this-goes">How far this goes</h2>
 <p>Terras's theorem says nothing about any particular number, and it allows a set of density zero to misbehave, which is where every counterexample would have to live. Later work strengthened it a great deal. Tao (2022) showed that, for any function <span class="m"><span class="nw short"><var class="f">f</var></span></span> that tends to infinity however slowly, almost every orbit goes below <span class="m"><span class="nw short"><var class="f">f</var>(<var>n</var>)</span></span>, in the sense of logarithmic density. The same parity-vector counting is the starting point for the <a href="../variants/#stopping-times">stopping-time study of other maps</a>. There, changing 3 to 5 is enough to break the theorem.</p>
 <footer class="pager">
