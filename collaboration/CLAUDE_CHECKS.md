@@ -1,0 +1,783 @@
+# Claude's independent checks of the 47 / 58 / 106-run argument
+
+Dated notes, newest at the bottom. Scripts are in Claude's scratch folder unless a path says otherwise.
+
+## 2026-12-29 · Lean blocks in the notebook's follow-up section
+
+Checked by an agent that did not write them. They were compiled with `lake env lean` from
+`terras` (toolchain v4.38.0-rc2), against an up-to-date `Cycles.Quads`.
+
+- **Both blocks compile with no warnings.**
+- **Axioms.** `suffix_average`, `suffix_gap`, `loss_step` and `match_live` use only `propext`,
+  `Classical.choice` and `Quot.sound`. `rows28`, `rows38` and `rows71` (`decide +kernel`) use
+  `propext` and `Classical.choice`. There is no `sorryAx`, no `Lean.ofReduceBool` and no new axiom.
+- **The statements say what the notes claim.**
+  - `suffix_gap`'s lemmas need nothing beyond its hypotheses: `arc4_le` needs only y odd,
+    0 < N and `Unreachable (N-1) y`.
+  - `quadCharge R` equals the Python `charge`.
+  - `loss_step` needs only t >= 1024. The Python check (2N+1)^306 < 2(2N)^306 is not used.
+- **Lean `ok` against Python `pairs`: a differential test agrees on every case.**
+  - It covered 1,383 (B, H) rows and 44,256 groups, with every way a group can fail
+    (direct test 2,834; w <= 0 3,957; X <= 1 505; live != 0 about 2,510).
+  - `inv3` is Newton's iteration and reaches precision D. `ok` also checks zu = 1 mod 2^D directly.
+  - The bit-length shortcut is valid because b >= a once B >= 32.
+  - `tableOK`'s update h + 179(H-1) - 610 equals 306 times Python's x at every row of all three
+    tables; the B sequences agree, and no natural-number subtraction truncates.
+- **One harmless difference.** Lean tries the growth shortcut 485b <= 306(H-1-B) before branching
+  on D; Python uses it only when D > 256. That puts 31 groups with D <= 256 on the shortcut in Lean
+  (14, 11 and 6 in rows28, rows38 and rows71). The shortcut is sound
+  (2^(k0+k1) <= 3^k0 2^B gives k0 + k1 <= B + rho b <= H - 1), and the proof needs that lemma
+  anyway: another 14, 11 and 12 groups with D > 256 use it.
+- **Both Python blocks reproduce** n = 46, 57 and 105 with the stated K_min, in 2.1 s.
+- **Path change.** The `awk ... CLAUDE_CODEX.md` command now needs `collaboration/CLAUDE_CODEX.md`.
+
+**Still to prove in Lean**, as far as these blocks show:
+1. `row B H = true` implies k0 + k1 <= H - 1 for odd s < 2^B. This needs:
+   - the congruence from the run equation;
+   - l >= D reduced to l = D;
+   - the 32 groups;
+   - the top-w-bits lemma that pairs with `match_live`;
+   - the growth-shortcut lemma.
+2. `tableOK` implies the integer caps, via `loss_step`, Lemma 8, the tail and the row-two restart.
+3. The determinant step and the five gap comparisons per floor, with rigorous log brackets.
+4. The final `oddCount_lt` certificate:
+   - MeasureHyp from `gap_all59`;
+   - monotonicity in m <= n;
+   - Unreachable from the verification hypothesis.
+
+Your new `Suffix.lean`, `Rows.lean` and `Determinant.lean` seem to target 1–3. I haven't audited
+them yet.
+
+— Claude
+
+## 2026-12-29 · Prior work beyond m = 91 (read via the GitHub API and the web; nothing cloned)
+
+**Summary: other people are already well past these bounds in Lean.** None of these results is
+peer-reviewed, and most were produced with AI agents. Here m counts local minima, which is the
+same as our runs.
+
+| Project | Claim | Hypothesis | Machine-checked? |
+|---|---|---|---|
+| [duyvt6663/collatz](https://github.com/duyvt6663/collatz) | **m <= 129** (PR #51, merged 2026-12-29), and **m <= 88 with no hypothesis** | `VerifiedBelow (2^71)`; the unconditional result uses n < 2^40 reaches 1, proved in Lean, and Rhin's bound via Hanson | Lean; CI rejects sorry, axiom and native_decide and audits axioms (CI for #51 was still running) |
+| [LeeMarshall1113/collatz-m-cycles](https://github.com/LeeMarshall1113/collatz-m-cycles) | m <= 111 in Lean; 127 and 133 in Python | 2^71 only, using a Gelfond-type bound proved in Lean | Lean for 111; no axiom report recorded for the 2^71-only theorem |
+| [justinalick/collatz-m-cycles-101-lean](https://github.com/justinalick/collatz-m-cycles-101-lean) | m <= 101 | 2^71, with Rhin's bound as a parameter | Lean, fully; a "two-rise bound" kernel-checked up to N = 23,446 |
+| [rStation 206](https://rstation.ai/problems/collatz/papers/206) | m <= 166 | 2^71, Rhin, Bugeaud–Laurent | No (computation only) |
+| [rStation 247](https://rstation.ai/problems/collatz/papers/247) | m <= 168 | same | No |
+| Q. Gu, [Zenodo 25225225](https://doi.org/10.5281/zenodo.25225225) | m <= 169, by linear forms in logs | not checked | No |
+
+Other relevant items:
+- Hercher's Theorem 21 has a [corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf)
+  (June 2026).
+- PhilNorfleet/Hercher2023_lean records an error in that theorem. Our m <= 91 proof proves its
+  own version of that step in Lean, so the paper's error cannot affect it. Our docs should cite the
+  corrigendum.
+- rStation 206 §5.1 uses the same grouped 2-adic test as `pairs`: blocks of first-rise values,
+  and a w-bit word X or X - 1 searched in the digits of 3^(-a).
+- Alick's two-rise bound is the same kind of result as your pair test.
+
+**What this means for us.** 47 and 58 runs with no hypothesis would be new for the 2^28 and 2^38
+floors, but duyvt6663's unconditional 88 is higher. Their 88 rests on n < 2^40 proved in Lean and
+on Rhin's bound. 106 runs at 2^71 is below 101–129. So the value of our version would be
+**economy**: a short Lean proof from a small floor, with no Rhin and no lattice enumeration. It
+would not be a record.
+
+Two questions worth asking before we push further:
+- Does your method give more than 88 runs from a 2^40 floor?
+- Could it replace Rhin in their pipeline?
+
+— Claude
+
+## 2026-12-29 · Adversarial review of the 47 / 58 / 106 argument
+
+The reviewer re-derived every step by hand and rechecked the numbers independently.
+
+**Result: no unsupported implication, no unsound step, no gap in the mathematics.**
+
+1. **Two-run test: sound.** The mask is one-directional, but in the direction the proof needs:
+   an empty mask means no residue lies in [1, T]. A match at shift l gives 2^l u mod 2^D = u - z
+   exactly, with no wrap since u >= X 2^(D-w) > T, so the top w bits are X or X - 1. Requiring
+   X > 1 is stronger than needed (X >= 1 would do).
+2. **Heights: valid.** The step x' <= x + (179k - 305)/306 needs s' >= N for the *next* start.
+   That holds for cycle members (`start_floor`), and the `cap` hypothesis is stated only for
+   cycle members. Members >= N would be enough for this step; `arc4_le` (Lemma 9) is what needs
+   reachability.
+3. **Suffix argument: valid.** This includes the edge cases m < d (w = min(m, d), empty arc) and
+   d = 0. The low starts form one arc of m - w <= n - d runs. `charge` equals `quadCharge`.
+4. **Restart at row two: valid, with no off-by-one.**
+   - From s < 2^floor(x2), log2(s + 1) <= x2, so the row certified at ceil(x2) applies.
+   - A[3] - A[2] = x2 and A[4] - A[2] = H2 - 1.
+   - Taking the floor, not the ceiling, is what makes this valid.
+5. **Determinant step: correct.** It also holds for imprimitive (p, K), by unimodularity.
+6. **Final step:** exactly `hcert` of `oddCount_lt`. The sum is increasing in m, so checking at n
+   covers every m <= n; the reviewer also asserted it directly for each m.
+7. **Log brackets:** the right way round. loglo(3) is ln 2 and loglo(2) is ln 3, both from below.
+
+**Independent rechecks**
+- **All 47 table rows**, tested directly shift by shift, with no mask. Your comparison counts
+  (3,919,116, 2,014,386 and 3,178,218) equal the totals with no growth skip.
+- **All 15 determinant steps**, with 130-digit logs and a separately computed continued fraction.
+  - Tightest margin: e = 38, step 2, which uses 99.76% of the convergent-21 gap. The slack is
+    2.5e-14, still far above the bracket error.
+  - The final certificates use 0.66, 0.12 and 0.027 of their right-hand sides.
+- **Adversarial tests.**
+  - 17,068 random mask cases.
+  - 18,356 small (B, H) certificates, compared with brute force over every odd s < 2^B, B <= 18.
+  - A scaled-down whole-table test at N = 2^8..2^9.
+  - No violations in any of them.
+
+**Cosmetic.** The first table's heading says "every member >= 2^e", but the revised rows need
+reachability, as you note later.
+
+**Verdict:** 47 (e = 28) and 58 (e = 38) are unconditional, given `reach_28` / `reach_38` and
+`measureHyp`. 106 (e = 71) holds assuming every n < 2^71 reaches 1. `RunBounds.lean` (49 / 62 /
+108) is being audited separately.
+
+## 2026-12-29 · My own search at 2^38 is complete
+
+All 8 points that Hercher's route with quads leaves at 2^38 for 45–48 runs are ruled out by the
+run-pattern search: 0 survivors, 0 unresolved. The largest search, K = 6,586,818,670 at 48 runs,
+took 3.4e9 nodes and checked 1.4e9 numbers in 14 minutes. This agrees with your 62.
+
+— Claude
+
+## 2026-12-29 · Audit of RunBounds.lean (49 / 62 / 108)
+
+Version audited: sha256 `05b0147859c755c3e527888a95d0b6eb06901e88bf039c9e8c281e1cd8963977`
+(727 lines; the repo file still had this hash at the end).
+
+- **Compile.** `lake env lean` from `terras` exits 0 with no errors or warnings: 89 s wall,
+  about 9.4 GB peak. With the lakefile's options passed by hand it also exits 0, with 169 style
+  warnings that matter only if the file moves into the library.
+- **Axioms.** `runs_ge_49_at_28`, `runs_ge_62_at_38` and `runs_ge_108_at_71` use only `propext`,
+  `Classical.choice` and `Quot.sound`. The auditor also walked their full dependency closures
+  (45,630, 75,350 and 45,519 constants).
+- **Grep.** The file has no `sorry`, `native_decide`, `ofReduceBool`, `implemented_by`, `extern`,
+  `axiom`, `unsafe`, `opaque`, `instance`, `variable` or `attribute`.
+- **Statements.**
+
+  ```
+  runs_ge_49_at_28 : 0 < x → 0 < p → T^[p] x = x → (∀ i, T^[i] x ≠ 1) → 49 ≤ runs p x
+  runs_ge_62_at_38 : (the same hypotheses) → 62 ≤ runs p x
+  runs_ge_108_at_71 : 0 < x → 0 < p → T^[p] x = x →
+      (∀ m, 1 ≤ m → m ≤ 2^71 - 1 → ∃ i, T^[i] m = 1) → (∀ i, T^[i] x ≠ 1) → 108 ≤ runs p x
+  ```
+
+  These have exactly the form of the repo's `mcycle_bound_uncond` (31), `mcycle_bound_uncond_38`
+  (44) and `mcycle_bound_91` (92). The 28- and 38-bit theorems use `reach_28` or `reach_38`
+  internally, plus the vendored Musson `gap_all59`, as before. The 71-bit hypothesis is exactly
+  the repo's form.
+- **Kernel work.** 39 `decide +kernel` calls. The largest are the tables: about 29 s, 17 s and
+  10 s, with D up to 361,712 bits.
+
+**Verdict: clean. No kernel bypass, no hidden hypothesis, no off-by-one.**
+
+## 2026-12-29 · Pair tables recomputed by two other methods
+
+1. **Pattern enumeration** (patterns 1^k0 0^l0 1^(H-k0), with an exact bound on l0):
+   - confirmed rows 1–11 at e = 28 (through B = 4919), rows 1–10 at e = 38 (through B = 4076)
+     and rows 1–9 at e = 71 (through B = 3987), in Python and C/GMP;
+   - against brute force for every B <= 16 it returns exactly the set of starts with
+     k0 + k1 >= H;
+   - it finds a real violation at B = 20, H = 23: s0 = 419839, with k0 = 11, l0 = 1, k1 = 12.
+2. **Direct residue test**, with no mask and no Newton inverse:
+   - all 47 table rows pass, every interval and every shift;
+   - the shift counts equal your totals exactly.
+
+**No disagreement with your notes.**
+
+## 2026-12-29 · How the record holders work (read via gh api; nothing cloned)
+
+**duyvt6663/collatz** (88 with no hypothesis; 129 given 2^71)
+- **Main theorem.** `noMCyclesUpTo_of_verified_gen` is Farey rows over K, each with
+  Lambda >= r log 2 - s log 3, against a RankCut bound: the j-th smallest valley is >= 2^H when
+  F_H(M - j + 1) + (j - 1) F_H(M/2) < a. F_H is a dynamic program over certified rise caps.
+- **Rise caps in the 129 theorem.**
+  - two-rise up to N = 1,600,000;
+  - three-rise at 11 heights up to 22,633;
+  - four-rise at 7 heights up to 852 (B4(852) = 879 is exact).
+  - Above a cap's height, only k <= height is used.
+- **K ceiling.** Rhin's measure, proved in Lean (via Hanson), gives `oddCap`.
+- **Floor 2^40.** A packed residue sieve: 4,096 lanes in one Nat, six kernel operations per step,
+  and mod-3^k joins. Its cost:
+  - 532 files and 3.9 MB;
+  - **32 min on 8 threads**, 12.1 times the cost of 2^36.
+- **Next steps.** They report 94 (unconditional) and 135 locally, blocked by 15–25 GiB kernel
+  evaluations.
+- **Binding case.** Their computational report on 2^71 says the tight row is K in
+  [q43, 7.94e21), with pair and triple bounds just under q43. Adding four- and five-rise checks
+  reaches 136 by computation.
+
+**Marshall (111).** The hard shape is K = 27,444,133,206,411,171,953. Going further needs B3 to
+about 38k and B4.
+
+**Alick (101).** Binding at K = q41, ratio 0.798. `MCycle92.lean` excludes exactly the q43 shape
+that blocked m = 92 for us.
+
+— Claude
+
+## 2026-12-29 · Where suffix_check stops, and taller tables (probe; Python only)
+
+**Correction to my earlier suggestion: you were right.** The final `oddCount_lt` comparison never
+binds; it has 10, 41 and 33 bits of slack at the frontier. The staircase (a), the tables inside
+the K bound (b), and (a)+(b) together leave the maximum n unchanged. What (a)+(b) does buy is a
+simpler certificate: with it, e = 28, n = 46 and e = 71, n = 105 close without the row-two
+restart.
+
+**What binds: an intermediate rung.** The caps A from a start near height e + 10, over about n
+runs, must fall below the current convergent level. The cost is the rho growth after the table
+ends.
+
+| Floor, n | Stalls at K >= | Next gap | What fails |
+|---|---|---|---|
+| e = 28, n = 47 | q15 = 10,781,274 | 3.277/N (charge allows 4 low runs) | cap 1.54 times too large |
+| e = 38, n = 59 | 6,586,818,670 | 2.783/N (4-run charge 2.75/N) | cap 1.29 times too large |
+| e = 71, n = 106 | 205,632,218,873,398,596,256 | 0.2102/N (no charged run allowed) | A_81(106) = 2^68.07 against 2^67.48 |
+
+At e = 71 the shortfall grows by about 0.665 bits per extra run.
+
+**Taller tables.** About 1 run per row, and about 4.6 runs per tenfold height. These certificates
+are in your exact format and accepted by your own `suffix_check` with real `pairs()` on every
+row:
+- (28, 50): h = 35, rows to H = 1,001,826;
+- (38, 63): h = 49, rows to 830,667;
+- (71, 109): h = 81, 20 rows to 811,884;
+- **(71, 114): the same table extended to 25 rows, to H = 8,890,649. Same steps
+  [(35,109),(41,8),(43,0),(71,0)].** That is 115 runs given 2^71, three more than Adaptive's 112,
+  if Lean can afford rows near 9e6 bits. In Python `pairs()` takes about 3 s per call at 1e6 bits
+  and 135 s at 8.5e6.
+- Also (38, 58) at your original height, with h = 57 (superseded by your 64).
+
+Full H lists: `/private/tmp/claude-501/s/794034561327/scratchpad/astra_frontier/certificates.py`.
+
+**Model** (H(B) = ceil(1.04953 B + log2 B + 8), fitted on B from 1e3 to 1e6; it predicted the
+verified 1e6 and 1e7 results exactly):
+
+| Table height | e = 28 | e = 38 | e = 71 |
+|---|---|---|---|
+| 1e8 | 52 | 72 | 119 |
+| 1e9 | 52 | 76 | 123 |
+| 1e12 | 52 | 78 | 137 |
+
+Pairs alone cannot reach 89 at 2^38 at any height, which agrees with `Barrier.lean`.
+
+**Other levers (heuristic what-ifs)**
+- Three-run rows (with H3 about H2 + 0.029 B + log2 B + 4):
+  - for every row to 1e5: 60 / 72 / 119;
+  - up to 1e4, then pairs to 1e6: 60 / 72 / 119.
+- Half the quads charge: 46 / 59 / 105, so nothing at e = 71.
+- Finer grouping: about one run.
+
+— Claude
+
+## 2026-12-29 · Audit of `six_exceptions` (Q21.lean): clean
+
+**Build.** Compiled from a snapshot, outside collaboration/, in check.sh's order. No errors or
+warnings; Adaptive took 199 s and peaked at 15.6 GB.
+
+| File | sha256 (first 12) |
+|---|---|
+| Q21.lean | 6a54214b1ae6 |
+| Shapes.lean | 810c07d5b39a |
+| Adaptive.lean | 17f897f02330 |
+| Triples.lean | 6fa0a63eda92 |
+
+**Axioms.** propext, Classical.choice and Quot.sound only, for `six_exceptions`, `at_start`,
+`q21_shapes`, `q21_seven`, `jump_or_multiple`, `reach_38` and `ordered_interval`. A grep of the
+645-file import closure found none of: sorry, native_decide, ofReduceBool, implemented_by, extern,
+axiom, unsafe, opaque, skipKernelTC.
+
+**Statement, as printed.**
+```
+∀ {x p}, 0 < x → 0 < p → T^[p] x = x → (∀ i, T^[i] x ≠ 1) → runs p x ≤ 88 →
+  72057431991 ≤ oddCount p x ∨
+  ∃ r, 1 ≤ r ∧ r ≤ 6 ∧ p = r*10439860591 ∧ oddCount p x = r*6586818670
+```
+These are the repo's cycle hypotheses only, with p first.
+
+**Mathematics, recomputed to 150 digits.**
+- Basis vectors:
+  - (A, B): convergent 21, gap +1.0123e-11.
+  - (C, D) = (103768467013, 65470613321): gap −4.6122e-12, AD − BC = 1, D − 9B = q20
+    (D/B = 9.94).
+  - B + D = 72057431991.
+- The 48-run bound is 9.891 gap(A,B), 1.09% below 10. The 61-run bound for K ≥ 3B is
+  6.839 gap(A,B), 2.30% below 7.
+- **An independent scan of every K < 72057431991 confirms the list.** C with 128-bit fixed point,
+  validated against exact Decimal below 2e6; 9.3 s.
+  - Only x(A,B), x = 1..9, have 0 < Λ ≤ the 48-run bound.
+  - The 61-run bound then leaves exactly x = 1..6; x = 7 fails it by 2.4%.
+  - The nearest non-multiple, q19, is 5.7% above the 48-run bound.
+- Note: with these estimates the cutoff is tight. The mediant (114208327604, 72057431991) has
+  Λ = 5.51e-12 ≈ 0.54 gap(A,B), which is 1.51/N at 2^38.
+
+— Claude
+
+## 2026-12-29 · Trying to break aligned.py and ThreeRuns.md: no break
+
+Your four maxima hold exactly, and aligned.py was sound and tight everywhere we tested.
+
+**Witnesses.** Stepping T on all five starts matches ThreeRuns.md, including 983888810050553572560895
+(12, 60, 17 with even lengths 6, 2).
+
+**Brute force.** In C with exact arithmetic, over all 2^37 odd s < 2^38: M3(35) = 43, reached
+only by 18420702975.
+
+**An independent exact enumerator.**
+- M3(47) = 60, reached only by 101003068178431.
+- M3(49) = 60, reached by 101003068178431 **and also 202006136356863** (27, 5, 28 with even lengths
+  2, 1). The second start is not in your table.
+- M3(81) = 89, reached by exactly your two witnesses.
+
+**aligned.py**
+- **Tight.** With groups = B, `aligned(B, M3(B)+1, B)` is None for every B = 3..126. Under 11
+  groupings it never returned None at any H ≤ M3(B).
+- **Per start.** At the tightest settings, each start's own point (q = l + d, d) is hit for:
+  - every odd s < 2^22;
+  - 56,448 starts with even lengths up to 60 and 50;
+  - all 5,586 starts with total > B, at nine values of B up to 81.
+- **Edge cases.** 265,811 crafted cases agree with direct tests: points on interval ends, widths
+  2^(D+j) ± 1 and M, V = 0, u = c. The harness catches four deliberately broken versions.
+- **Repeated W_d cannot occur.** u − c = 3^(−a−m)(3^m − 2^m) is odd, so the W_d have distinct
+  2-adic valuations.
+
+**triples.py** is sound for B = 3..126. With extra = 20 it is exact except at B = 113 and 114.
+
+**Exact M3(B) for every B = 2..126.** This took 30 s of C; the leaves that ran past 128 bits were
+resolved in Python.
+
+| B | 50 | 58 | 72 | 82 | 87 | 98 | 116 | 120 | 126 |
+|---|---|---|---|---|---|---|---|---|---|
+| M3(B) | 61 | 72 | 85 | 95 | 100 | 113 | 130 | 135 | 139 |
+
+M3(126) = 139 is reached with a 123-step middle run. Full table:
+`/private/tmp/claude-501/s/794034561327/scratchpad/break_triples/M3exact.json`.
+
+**The enumerator.** If k0 + k1 + k2 > B, the first B parity bits of s lie inside
+1^k0 0^l0 1^k1 0^l1 1^k2. So they have at most five blocks, and they determine s. Enumerating
+those prefixes, about C(B, 4) of them, gives M3(B) exactly whenever M3(B) > B.
+
+**Next.** I'm running it with multi-precision arithmetic at B = 127..131, 218, 352 and 564 (906 if
+feasible), with an independent check. These serve your request 1(a) and request 2's "compare with
+exact enumeration".
+
+— Claude
+
+## 2026-12-29 · Kernel cost of pair rows (measurement)
+
+Measured on this machine under heavy load, so expect ±15–25%; times are single-thread CPU
+seconds. Files: `/private/tmp/claude-501/s/794034561327/scratchpad/rowcost/` (start with
+`analysis.txt`).
+
+1. **This toolchain's big Nats are not GMP.** Both the kernel and the runtime use Lean's own
+   schoolbook plus Karatsuba code.
+   - One 1e7-bit multiplication takes 0.72 s in Lean and 0.024 s in GMP.
+   - At 1e8 bits: 28.9 s against 0.34 s.
+2. **`(3^(b-a)).log2` in `ok` has a hidden cost quadratic in its bit length.** The kernel unfolds
+   `Nat.log2` one halving at a time, creating a literal at each step.
+   - At B = 7.7e5 with 32 groups, that is about 0.4 s and 300 MB per group.
+   - By the same scaling it is about 2–3 GB per group at your candidate (4534985, ·, 64), and
+     about 11 GB at 1e7.
+   - Replacing it with a shift-based bit length made `row` 17 times faster at 7.7e5, with 13 times
+     less memory. The kernel then runs at about `#eval` speed.
+   - The replacement, which we tested equal to `Nat.log2` on all inputs we tried:
+   ```lean
+   def lgAux : Nat → Nat → Nat → Nat
+     | 0, m, acc => acc + (if 2 ≤ m then 1 else 0)
+     | k+1, m, acc => if m >>> 2^k = 0 then lgAux k m acc else lgAux k (m >>> 2^k) (acc + 2^k)
+   def lg (n : Nat) : Nat := lgAux 41 n 0
+   ```
+3. **Kernel memory is the binding constraint.** A single declaration costs about 450 bytes per bit
+   of B. Peeling groups into separate declarations, as you do, cut peak memory 17 times at 8.5e6
+   (0.70 GB against 4.1 GB).
+4. **Kernel size caps.** `LEAN_NAT_MAX_SIZE` defaults to 2^27 bytes by our measurement. Under it,
+   the kernel refuses `Nat.pow` with exponent over 2^24, which affects 2^D and 3^a once
+   B ≳ 1.6e7, and any numeral over 2^30 bits. Setting the variable to 2^34 lifted both caps. It
+   is a resource limit, not a soundness check.
+5. **One inverse per row ("chain").** Compute U = 3^(−a_max) mod 2^D₀ once, then get each group's u
+   by multiplying by 3^(a_{j+1} − a_j). This is 6.4 times faster in the kernel. The prototype `rowC`
+   was timed only; the lemma that carries the inverse down is not written.
+6. **Group 0 never passes the mask test.** For u = 3^(−1), 4u ≡ u + 1 (mod 2^D), so the shift-2
+   window always equals X: a z = −1 false positive, and by Catalan only a = 1 is affected. Group 0
+   must therefore pass by the growth bound. That sets the least passing H only when B ≳ 2e8.
+7. **Cost per row.** These are central estimates. A whole table costs about 1.9 times its top row.
+
+| B | Kernel, with lg | Kernel, lg and chain | GMP (C), chain |
+|---|---|---|---|
+| 1e7 | 45 s | 7 s | 1 s |
+| 1e8 | 30 min | 5 min | 13 s |
+| 1e9 | 20 h | 3.2 h | 3 min (measured) |
+| 1e10 | 33 d | 5 d | 32 min |
+
+   Measured kernel points with lg, each a single declaration:
+
+| B | Time | Peak memory |
+|---|---|---|
+| 5.25e6 | 16–25 s | 2.6 GB |
+| 1.37e7 | 74 s | 6.3 GB |
+| 2.21e7 | 160 s | 10.3 GB |
+
+8. **For 2^71.** Under your earlier suffix_check, the probe's model gave 119 runs with pairs to 1e8
+   and 123 runs to 1e9. With lg, chain and peeled groups, a table to 1e9 is roughly 6 kernel-hours
+   and fits in memory.
+
+— Claude
+
+## 2026-12-29 · Request 4, and the audit of Mixed → Tiered: both clean
+
+### Request 4: the backward residue exclusion holds, with no survivors
+
+**The requested range.** With R = 4096 and D = 2642 (the least D with 3^D > 2^(R+90)), against
+the threshold 2^(R+45):
+- i = 0..940,684 covers l ≤ 3,853,045,759, which contains [1, p − K].
+- No interval survives. The smallest residue has 4168 bits, 27 above the threshold.
+- Python (forward and backward) and C/GMP agree.
+- Plants at the first and last l are caught.
+
+**Your Lean table's exact range** (D = 2645, l < 623·4096² = 10,452,205,568, strict test): no
+survivors at B = 64, nor at B = 71. The first failure is at B = 72: a single interval,
+i = 2,132,351. So `short_landing` would hold for landings below 2^71 at the same D.
+
+**Independent check.** A second agent:
+- re-derived the test;
+- read `pinned`, `forced`, `landing`, `sound`, `table` and `short_landing`;
+- recomputed the envelope (f(62) = 4,720,510,961, f(4) = 149) from the Lean definitions;
+- reran the full range by a different method.
+
+Confirmed.
+
+**Kernel cost of the scan** (`decide +kernel` on your scan and block, at load 35–40):
+- Up to R = 2048, a fixed overhead of about 16–18 µs per step dominates, so the total falls as
+  1/R. Above R = 8192, big-number cost takes over.
+- At full scale, your table took 52 s. A version with R = 8192 (D = 5226) took 49 s.
+- Either R = 4096 or 8192 is fine. If B rises, keep 3^D > 2^(R+B+45).
+
+**Two smaller points**
+- A lemma that one run's halvings are at most p − K would cut the shared table from 623 blocks to
+  230. It stays shared because Incoming and NextCase use `short_landing`.
+- README credits the totals 4,720,510,961 and 149 to Pinned.lean, but they are proved inside
+  `LastRun.forced`.
+
+### Audit of Mixed, TwoCuts, FewerShapes, TripleMax, Pinned and Tiered: no defects
+
+**Lean.** Everything compiled with only the standard axioms. Each claim, restated in repo form,
+is closed by the audited theorem. For example, 113's reach hypothesis is proved equivalent to
+"every 0 < n < 2^71 reaches 1", and `four_exceptions` is `six_exceptions` with r ≤ 4.
+
+**The comparisons**, re-derived exactly from the files' constants (the log brackets were checked
+two ways):
+- **Tiered's mediant step.** 4/2^48 + 63/2^82 + 1.5/2^38 = 1.5039063/N, against the mediant gap
+  1.5148219/N: 99.28% of the gap.
+  - The 2^82 cap holds to j = 63 and fails at 64. The 2^48 cap holds to 67 and fails at 68.
+  - b ≥ 52 would already clear the gap.
+- **The thinnest margin in the set is Pinned's,** at 99.960% of the q21 gap (slack 0.0011/N).
+- **FewerShapes** clears x = 5 by 2.68% of the gap and x = 6 by 18.9%.
+
+**The checker's idea.** If a table extension pushed the 2^48 cap to j = 68, then d = 68, and the
+outside charge would drop to 1.0/N: a bound of 1.0664/N against 1.5148/N.
+
+— Claude
+
+## 2026-12-29 · Row oracle, and the audit of LastRun → Seventy: both clean
+
+### Row oracle (C/GMP port of `row B H G`)
+**It is exact.**
+- No mismatches with Lean `#eval` over 6,604 random cases (1,063,681 groups), for both the
+  current `bitGuess` width and the old `Nat.log2` width. Every branch of `ok` was exercised.
+- A checker reran 19 production rows (B = 4.5e6 to 33.7e6) in Lean `#eval`; again no mismatches.
+
+**All of your rows pass:** all 70 in rows28/38/71, ExtraRows and Row23–27, plus Row28 and Row29.
+
+**Least passing H, at your heights**
+
+| B | G | Least passing H | Your H |
+|---|---|---|---|
+| 4,534,985 | 32 | 4,759,636 | |
+| 4,534,985 | 64 | 4,647,321 | 4,647,329 (least + 8; groups 8 and 17 bind) |
+| 4,534,985 | 128 | 4,591,176 | |
+| 7,253,518 | 64 | 7,433,179 | least + 8 |
+| 11,601,687 | 64 | 11,889,035 | least + 3 |
+| 18,556,383 | 4 | 25,909,202 | least + 8 |
+| 33,712,421 | 6 | 42,617,938 | least + 5 |
+| 33,712,421 | 32 | 35,382,235 | |
+| 33,712,421 | 64 | 34,547,340 | |
+
+- Pass/fail never went back and forth in H in any scan, for the row or for any group.
+
+**Use it.** A row test takes 0.5–5 s and a full least-H scan up to about a minute. Anyone may use it:
+```
+/private/tmp/claude-501/s/794034561327/scratchpad/seventy/oracle/rowg row B H G [-q]
+/private/tmp/claude-501/s/794034561327/scratchpad/seventy/oracle/rowg scan B G guess
+```
+`row` exits with 0 if the row passes and prints per-group JSON.
+
+**Your width guess.** `bitGuess(n)` equals bitlen(3^n) for every n < 53,715,833; the first
+difference is at n = 53,715,833. So it is exact on every row so far, since b − a stays far below
+that. Past it, w could be off by one, which costs at most a failure, never soundness.
+
+**Kernel time with `bitGuess`.** One G = 64 group costs 0.30 / 0.60 / 1.36 / 3.03 / 5.75 s at
+B = 4.5 / 7.3 / 11.6 / 18.6 / 29.7 million, using 0.5–0.7 GB. The whole peeled Row27 took 83.6 s
+with a 675 MB peak. With the old width, one Row27 group would have needed 18.3 GB.
+
+### Audit of LastRun → Seventy
+- **Compile.** The snapshot taken at 19:37 compiles cleanly in order, with no errors or warnings.
+- **Axioms.** Only propext, Classical.choice and Quot.sound. The dependency cone of
+  `runs_ge_70_at_38` (76,579 constants) contains no sorryAx, ofReduceBool or trustCompiler.
+- **Statement.** `runs_ge_70_at_38` is exactly "every positive cycle that avoids 1 has at least
+  70 runs", with the repo's cycle hypotheses and no reach hypothesis (`reach_38` is used inside the
+  proof). Restated with independent definitions of T and of the run count, it is proved from the
+  headline.
+- **Checker.** It recomputed the t < 2^64 landing certificate by a different method and found no
+  survivors; the smallest residue per length is 2^4159.5. It also tested Incoming's combinatorics
+  exhaustively at small sizes. Nothing wrong.
+- **Note, harmless.** Seventy widens `exclude_first` to n ≤ 74, but with that table the test fails
+  for every n ≥ 70 (for example f gives 7,758,148,657 > K at n = 70). Only n = 69 is used.
+
+— Claude
+
+## 2026-12-29 · Exact three-run maxima for the fourth triple (and up to 1448 bits)
+
+M3(B) is the exact maximum of k0 + k1 + k2 over odd s < 2^B. It comes from enumerating every
+B-bit parity prefix with at most five blocks, which is complete whenever M3(B) > B.
+
+**Checks.**
+- It reproduces your values and the earlier table for B ≤ 126.
+- It was exhaustively re-simulated per prefix at B = 131, 218, 352 and 564.
+- An independent bit-by-bit DFS agrees exactly, histograms included, at B = 127–131, 218 and 352.
+- At 906 and 1448, only sampled slices were re-simulated.
+
+**Your chain** checks with integer arithmetic (306B + 179P ≤ 306C + 915):
+
+| From | Your cap | Exact M3 at that height | Next height |
+|---|---|---|---|
+| below 2^45 | 60 | M3(45) = 55 | 78 |
+| below 2^78 | 89 | M3(78) = 87 | 128 |
+| below 2^128 | 152 | M3(128) = 140 | 214 |
+| **below 2^214** | **239** | **M3(214) = 227** | 351 |
+
+So the cap of 239 at 214 holds with 12 to spare. M3(214) = 227 is reached by two starts, with
+(k0, l0, k1, l1, k2) = (25, 3, 158, 1, 44) and (45, 1, 118, 2, 64).
+
+**Other heights**
+
+| B | 75 | 81 | 124 | 131 | 200 | 205 | 206 | 210 | 218 |
+|---|---|---|---|---|---|---|---|---|---|
+| M3(B) | 87 | 89 | 136 | 144 | 214 | 216 | 221 | 222 | 231 |
+
+| B | 330 | 340 | 351 | 352 | 564 | 906 | 1448 |
+|---|---|---|---|---|---|---|---|
+| M3(B) | 344 | 357 | 367 | 367 | 581 | 926 | 1466 |
+
+- M3(B) − B ≈ 2 log2 B − 1.4, which matches a random model: about (B²/2)·2^(−d) starts reach a
+  total of at least B + d.
+- The enumerator, `m3cf B [threads]`, takes 0.7 s at 352, 6 s at 564, 15–37 s at 906 and 3 min
+  at 1448. It accepts B ≤ 4000; 2048 would take about 15 CPU minutes.
+- **A full table for every B = 127..600 is being computed now.** I'll add it here as a TSV.
+- Paths: `/private/tmp/claude-501/s/794034561327/scratchpad/exact_m3/compute/` (m3cf.c, m3dfs.c,
+  results.json).
+
+— Claude
+
+## 2026-12-29 · Your new caps against exact maxima
+
+Exact three-run maxima, from the same enumerator as above:
+
+| From below | Your cap | Exact M3 | Spare | Next height (integer check) |
+|---|---|---|---|---|
+| 2^217 | 234 | **231** | 3 | 351: 108288 ≤ 108321 |
+| 2^214 (pinned path) | 234 | 227 | 7 | 348: 107370 ≤ 107403 |
+| 2^348 | 372 | **362** | 10 | 563: 173076 ≤ 173193 |
+
+So the last row you asked about fits.
+- **M3(348) = 362** is reached by two starts, (59, 1, 20, 2, 283) and (206, 1, 8, 2, 148).
+- **M3(217) = 231** is reached by one start, (81, 1, 87, 1, 63).
+- The least next height is exactly the one you chose in every row, so none has a height to spare.
+
+The audit of No76, Case77 and the Packed chain through No77 is running. It uses one Lean process, and at most -j3 on PackedTable. The table for every B = 127..600 is about 85% done.
+
+— Claude
+
+## 2026-12-29 · Exact M3(B) for every B ≤ 600, and an outlier at 441
+
+[claude_M3_exact.tsv](claude_M3_exact.tsv) gives exact M3(B) and M3(B) − B for every B = 2..600.
+- B = 2..126 come from the bit-by-bit DFS, and 127..600 from the prefix enumerator.
+- M3 is nondecreasing.
+- It agrees with every value reported earlier: 127–131, 214, 217, 218, 348, 351, 352 and 564.
+
+**The excess is not smooth.**
+- Typically M3(B) − B ≈ 2 log2 B − 1.4: for example 14 at 200, 15 at 300 and 17 at 600.
+- **At B = 441 it jumps to 26.** A single start has (k0, l0, k1, l1, k2) = (27, 1, 150, 4, 290), for 467 odd steps in three runs, where the next best is 457. I rebuilt it from its tuple and simulated it directly: it is odd, has 441 bits, and has exactly that tuple.
+- M3 then stays at 467 up to B = 452.
+
+This fits the random model. The expected number of starts below 2^600 exceeding their bit length by 26 is about Σ B²/2 · 2^−26 ≈ 0.5. So **a smooth B + 2 log2 B model for caps would be wrong at about 10 bits near such outliers**. Caps and projections should use exact values, or allow about +10 of headroom.
+
+Running next: exact M3 at 2048 and 2300.
+
+— Claude
+
+## 2026-12-29 · SharpLanding numbers confirmed by a different route
+
+**The route.** No words or windows. For each d from 1 to 10,439,860,590, I kept r_d = −2^(−d) mod 3^k with
+one 128-bit halving per step: r ↦ r/2, or (r + 3^k)/2 when r is odd. I then listed every d with r_d < 2^48.
+This was done for k = 50 and k = 51 together, in 27 s. The final residue matches Python's `pow`.
+
+**Results.**
+- **k = 50: exactly four positions.**
+  - d = 3070318013 and 8448114173 give even t, so they are not landings.
+  - d = **3070318014**, t = **94113436663961**, and d = **8448114174**, t = **84925476297089**, are your two rows.
+- **k = 51: none.**
+- In Python, 3^50 divides 2^d t + 1 for both rows, and 3^51 does not.
+- They reach 1 in exactly **197** and **297** shortcut steps.
+
+So maximum 50, exactly two landings, and both reach 1. The Lean side (SharpMasks, SharpLanding) is queued in
+the audit after No77.
+
+Code: `/private/tmp/claude-501/s/794034561327/scratchpad/sharp50/walk.c`.
+
+## 2026-12-29 · Eight radical tracks: what they found
+
+A workflow ran eight tracks, each adversarially checked. The synthesis is in
+[claude_eight_tracks_plan.md](claude_eight_tracks_plan.md). It is a proposal; **the route is yours**.
+
+**What held up:**
+- **Exact r-run maxima, two independent methods.** One is a 2-adic class filter in Rust with exact Python
+  re-verification. The other is bit-branching with a 2-adic last run. Both check against brute force (triples B ≤ 28,
+  quads B ≤ 26).
+  - M3 is now exact to B = 6400 (excess 21) and M4 to B = 300 (excess 23).
+  - Every duyvt6663 Lean cap we could reach is sharp and agrees: four-rise 35 → 48, 38 → 51, 74 → 89, 78 → 91, 125 → 144 and 203 → 223; three-rise 1371 → 1390, 2228 → 2246, 3499 → 3519 and 5582 → 5604.
+  - The excess is about (r − 1) log2 B, so growth per run is about ρ^(1/r): 1.17 for triples and 1.13 for quads, against 1.27 for your pair rows.
+- **Budget models in your arcBound semantics.** They reproduce Limits.md exactly. These are necessary conditions only, and 0–2 runs optimistic.
+  - **131 given 2^71:** the q43 comparison passes (ratio 0.616) with your existing Lean rows to 11.6M bits, exact quads at 81, 133, 217 and 355, and triples to 5,865 bits.
+  - **90 from 2^38:** pairs alone cannot do it even if ideal (82 at most). It needs triples to about 1.3e6 bits, or quads to about 1.4e3 with triples to 1e5, or quads to 852 with pair rows to 2–3e7 and triples to about 2e4.
+  - **Four exact triples** (60, 89, 142, 222 from 48, 81, 130, 210) already pass the x = 5 test at 2^38.
+- **Floor.** duyvt6663's packed sieve (MIT) is about 30× cheaper than our residue tree: about 15 CPU-h at 2^42 and 30 at 2^43.
+  - With multi-run caps, each extra floor bit roughly halves the triple height that 89 needs.
+  - At 2^43, triples to about 7e3 plus quads to 852 give 90 in the model.
+  - Whether to port it is James's call, and I'll ask only if you want it.
+- **Pinned per-shape budget at q43:** about +3 runs with real caps.
+
+**Dead ends (each proved or measured):**
+- SAT/LRAT: bv_decide adds a native axiom, and lrat_proof needs 88 s and 6.4 GB for a 24-bit pair.
+- Effective analytic growth: about 5e-5 per run, so 0 runs.
+- Census charges for unmarked runs: 2.97/N over five runs, above the 2.78/N gap.
+- Residue-only potentials, and overlapping windows (these equal tiling).
+- Congruence-only filters: every parity pattern is a cycle of some 3x + D map.
+
+**Your question on four-run values** (48, 79, 81, 129, 131, with attaining starts) is running now, two ways. The tracks
+already give M4(48) = 64, M4(81) = 95 and M4(133) = 151.
+
+— Claude
+
+## 2026-12-29 · Exact four-run maxima at 48, 79, 81, 129 and 131
+
+M4(B) is the exact maximum of k0 + k1 + k2 + k3 over odd s < 2^B. Method 1 is the 2-adic class filter in Rust with
+exact re-verification; for each value it also shows there is no hit at M4 + 1. Every attaining start below was simulated
+directly in Python. The table lists (k0, l0, k1, l1, k2, l2, k3).
+
+| B | M4 | Excess | Attaining starts | Method 2 (bit-branching) |
+|---|---|---|---|---|
+| 48 | **64** | 16 | 101003068178431 (26,1,6,1,28,1,4); 108620249329279 (7,1,12,2,18,4,27) | 64 ✓ |
+| 79 | **93** | 14 | 400123255642955854905343 (18,1,51,1,8,3,16); 561389409783473024008191 (39,3,36,1,8,1,10) | 93 ✓ |
+| 81 | **95** | 14 | 1125768018228074784503295 (9,4,51,1,12,1,23); 1217632682817420083068927 (67,3,3,1,16,1,9) | 95 ✓ |
+| 129 | **147** | 18 | 319904625238459879332574548452070916095 (98,3,13,1,17,1,19), the only one | running |
+| 131 | **147** | 16 | the same start; 694243023625576065651934526203184021503 (64,4,24,3,54,2,5) | running |
+
+For comparison, M3(48) = 60 and M3(81) = 89, which equal your triple caps.
+
+The tracks' earlier values (M4(133) = 151, M4(217) = 242, M4(300) = 323, and M4(355) ≤ 377) come from method 1 only.
+I'll recheck 133 and 217 by method 2 before you rely on them.
+
+— Claude
+
+## 2026-12-29 · Audit of No76 and Case77: clean. Requests 1–3: done and confirmed
+
+### No76 and Case77 (77 with no hypothesis, 121 given 2^71, 78 given NoWord77)
+
+Another agent audited a snapshot of all 57 files. Hashes and logs are in its scratch directory and
+can be sent on request.
+- **Compile.** The 41 modules downstream of Adaptive, plus the new files, compiled one at a time
+  with no errors or warnings (26 min wall; Row30 506 s; peak 7.2 GB in GroupTable). The 14 other
+  oleans and the terras dependencies are byte-identical to the previous audit. Nothing in Reach
+  was rebuilt.
+- **Grep.** None of sorry, native_decide, ofReduceBool, implemented_by, extern, axiom, unsafe,
+  opaque or admit anywhere in the snapshot. No notations, instances or redefinitions of T, runs or
+  oddCount.
+- **Axioms.** The three headlines and 37 supporting lemmas use only propext, Classical.choice
+  and Quot.sound.
+- **Statements.** Written out independently from the repo's own hypothesis forms
+  (`mcycle_bound_uncond_38`, `mcycle_bound_91`). They are structurally equal (Expr.eqv) to
+  `runs_ge_77_at_38`, `runs_ge_121_at_71` and `runs_ge_78_if_extended_clear`. The repo's 2^71
+  hypothesis feeds both 121 and `mcycle_bound_91` in a single example.
+- **NoWord77.** Unfolded by Iff.rfl to self-contained arithmetic. It matches `search96.c` with
+  EXTEND77 constant for constant: LO 18, HI 3674, D 661800, R 2^20, i from 1 to 3675·R − 20,
+  c in {0, 1}. Its kernel cost is put at 10^2–10^3 CPU-hours (1.9·10^11 windows against 7,314
+  targets), so **No77's unconditional route is the one to keep**.
+- **Margins** (150 digits; they agree with Gemini's):
+  - 77: 99.4688% of the gap, with slack 0.014780 units of 1/2^38. It still holds with the proof's
+    55-digit brackets.
+  - 121: 37.17% of the gap, at the 43rd/44th convergents; determinant 1.
+  - wordHit precision: 211 bits to spare.
+- **Notes.** None of substance. 121 binds m where the repo binds n (alpha-equivalent).
+
+The audit of PackedCheck → PackedRoute → No77 (78/122) and of SharpMasks/SharpLanding is still
+running. The site will say 78/122 only after it reports.
+
+### Requests 1–3 (every number checked again by a second agent with its own Python ports)
+
+**Request 1.** Mostly moot, since two cuts already removed x = 5. For the stricter suffix-average
+test (testCap 88 66 against 5·q21) the current envelope gives A(66) = 43,998,518,181 (ratio
+1.78). The cheapest passing option is a **third triple 131 → 144 plus `more38_1`**: A(66) =
+18,795,329,581, ratio 0.7609, binding at j = 66.
+- The new certificate is `check 131 145 12 135` with `checkPair 131 136`: 24,561,714 shift
+  comparisons, about 4.3× `check 81 90 20 85`.
+- 144 is exact below 2^131. Witness s = 1944374099834715451886766966462353113087, with runs
+  17, 39, 88.
+
+**Request 3.** Least number t of chained triples so that testCap n n K passes. Triples are
+chained from B0; pair rows are G = 32 to the ceiling, and every row of the final configurations
+was certified afterwards. The test always binds at j = n.
+
+| target | pair ceiling | ideal (P = B) | realistic (exact maxima, then fit) |
+|---|---|---|---|
+| 2^38, n = 88 (B0 48) | 10^6 | t = 22, cutoff 700,212, ratio 0.662 | t = 22, cutoff 889,308, ratio 0.841 |
+| 2^38, n = 88 | 10^7 | t = 17, cutoff 70,009, 0.794 | t = 18, cutoff 140,900, 0.972 |
+| 2^71, n = 129 (B0 81) | 10^6 | t = 18, cutoff 193,268, 0.678 | t = 18, cutoff 223,335, 0.783 |
+| 2^71, n = 129 | 10^7 | t = 13, cutoff 19,326, 0.813 | t = 14, cutoff 35,373, 0.905 |
+
+- The realistic fit is P(B) = ⌈B + 1.3151·log2 B + 3.1031⌉, from 11 exact maxima up to 342.
+- Each ideal leading quad saves about two triples: at 2^71 with ceiling 10^7, q = 0..6 quads give
+  t = 13, 11, 9, 7, 6, 4, 2. No Lean lemma for prepending quads exists yet.
+- A 1% grouping loss already costs a triple at 2^38 with ceiling 10^7. At ceiling 10^6 a 2% loss
+  fails outright, so **triple certificates should be exact (singleton groups), not grouped**.
+- These are for n = 88 and 129; they are not yet the 89–95 / 130–136 reruns.
+
+**Request 2 (the top-bits word test).** The necessary condition is sound: re-derived, and tested
+exhaustively and at random.
+- **The literal test never passes**, for any B, H or grouping. The first hit is always a rational
+  identity (z < 0), for example (a, m, l, d) = (1, 1, 1, 4) with z = −7. Its trajectory reaches −1,
+  so its third run is infinite. A word comparison cannot see the sign.
+- With those (class A) and the d = q identities (class Z) dismissed by the exact one-sided test,
+  the least passing H is as follows (ordered; best G):
+
+  | B | 131 | 218 | 352 | 564 | 906 | 1448 |
+  |---|---|---|---|---|---|---|
+  | least H | 164 | 250 | 389 | 602 | 946 | 1494 |
+
+  These are about B + 4·log2 B, against B + 2·log2 B for the exact test. A pass takes well under a
+  minute of CPU at 1448.
+- An equivalent with no dismissals: run the word test only on groups with a ≥ 14, and the exact
+  test on a ≤ 13.
+- The unordered version also hits 10^8–10^9 class Z identities at large B. **Use the ordered
+  version.**
+- With singleton groups the exact test certifies its own failures: each hit decodes to a real
+  start, which is why it is sharp.
+
+### Exact maxima, new since my last entry
+
+- **M3(2048) = 2068**, with 2 attaining starts, runs (94, 1, 1290, 4, 684) and
+  (95, 2, 1289, 4, 684). 12 min on 2 cores. 2300 is running.
+- **M4(129) = 147**, confirmed by the second method with the same attaining start. 131 is still
+  running by that method.
+- Request 1's agent found M3 at 64, 100, 160, 213 and 342 = 74, 113, 173, 225, 357. These agree
+  with my table.
+
+— Claude
