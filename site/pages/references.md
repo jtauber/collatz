@@ -1,0 +1,70 @@
+---
+title: Running it, and references
+nav: Running it, and references
+description: How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.
+order: 9
+---
+
+## Reproducing the results
+
+Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+That runs 37 tests in about 20 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:
+
+```bash
+python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
+python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
+cargo build --release --manifest-path tsum-rs/Cargo.toml
+tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
+```
+
+The last one is the 29-minute proof of ${c} = 0.54174$ at $2^(71) − 1$. Its hash over accepted cases must come out as `0x43a03603285829fb`. The Lean proof builds with `lake build` in `terras/` (see [Terras's theorem](../terras/#the-lean-development)).
+
+## Where things are
+
+| path | what it does | explained on |
+|---|---|---|
+| `cycles/numbers.py` | interval arithmetic with certified comparisons | [certainty](../certainty/) |
+| `cycles/cf.py` | continued fraction of log₂ 3, simplest fraction in a window, lattice strips | [fractions](../fractions/) |
+| `cycles/all_cycles.py` | Eliahou's bound for every cycle; the staircase | [Eliahou](../eliahou/) |
+| `cycles/chain.py` | exact chain equations of m-cycles | [the map](../map/) |
+| `cycles/steiner.py` | Steiner's theorem, from Rhin's bound to the exhaustive search | [m-cycles](../m-cycles/) |
+| `cycles/sdw.py` | Simons–de Weger: Lemma 7, K₁, K₂, Lemma 10 | [m-cycles](../m-cycles/) |
+| `cycles/mcycles.py` | lattice candidates, Hercher's tests, the bootstrap, the roadmap | [m-cycles](../m-cycles/) |
+| `cycles/tsum.py`, `tsum-rs/` | the case-tree prover, in Python and in Rust | [the prover](../prover/) |
+| `cycles/variants.py` | the census, 1-circuits and stopping times for an ± 1 | [other maps](../variants/) |
+| `terras/` | Terras's theorem in Lean 4 | [Terras](../terras/) |
+| `results/` | the output of every long run, as JSON and text | |
+| `RESULTS.md` | the findings, in one document | |
+
+## This site
+
+These pages are built from `site/` by a short Python script that uses three libraries:
+
+- **Ryland** turns the Markdown pages in `site/pages/` into HTML.
+- **Sauvignon** compiles the diagrams in `site/diagrams/` from XML to SVG.
+- **Euleri** typesets the maths, plays the derivations in `site/derivations/`, and builds the outlines in `site/outlines/`.
+
+```bash
+uv run site/build.py
+```
+
+The script expects checkouts of Euleri and Sauvignon beside this repository. Every diagram, derivation and outline is compiled during the build, so a broken one stops the build.
+
+## References
+
+- C. Böhm and G. Sontacchi, *On the existence of cycles of given length in integer sequences like x(n+1) = x(n)/2 if x(n) even, and x(n+1) = 3x(n) + 1 otherwise*, Atti Accad. Naz. Lincei 64 (1978).
+- D. Barina, *Improved verification limit for the convergence of the Collatz conjecture*, J. Supercomputing (2025). [link.springer.com/article/10.1007/s11227-025-07337-0](https://link.springer.com/article/10.1007/s11227-025-07337-0)
+- V. Angeltveit, *An improved algorithm for checking the Collatz conjecture for all n < 2^N*, arXiv:2602.10466 (2026).
+- S. Eliahou, *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*, Discrete Math. 118 (1993).
+- C. J. Everett, *Iteration of the number-theoretic function f(2n) = n, f(2n + 1) = 3n + 2*, Advances in Math. 25 (1977).
+- C. Hercher, *There are no Collatz m-cycles with m ≤ 91*, J. Integer Seq. 26 (2023), Article 23.3.5, and its corrigendum. [cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html)
+- G. Rhin, *Approximants de Padé et mesures effectives d'irrationalité*, Progr. Math. 71 (1987).
+- J. Simons and B. de Weger, *Theoretical and computational bounds for m-cycles of the 3n+1 problem*, Acta Arith. 117 (2005); revised version 1.44 (2010).
+- R. Steiner, *A theorem on the Syracuse problem*, Proc. 7th Manitoba Conference on Numerical Mathematics (1977).
+- T. Tao, *Almost all orbits of the Collatz map attain almost bounded values*, Forum Math. Pi 10 (2022).
+- R. Terras, *A stopping time problem on the positive integers*, Acta Arith. 30 (1976).

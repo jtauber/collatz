@@ -1,0 +1,22 @@
+title: What other maps say about 3n + 1
+description: What changes when 3n + 1 becomes 3n − 1 or 5n ± 1, as a list of short sentences. Open a sentence to see why it is true.
+highlight: a
+maths: marked
+
+Maps that do have cycles show that the bounds are sharp, and that multiplying by 3 is the edge case for drift.
+  The same methods work for any map [[{n}/2]] or [[({a}{n} + {d})/2]] with {a} odd.
+    The product formula becomes [[2^({N}) = ∏ ({a} + {d}/{n}ᵢ)]], so [[{N}/{K}]] sits next to [[log₂ {a}]].
+    With [[{d} = +1]] every factor is above {a}, so [[{N}/{K}]] is just above [[log₂ {a}]]; with [[{d} = −1]] it is just below.
+  3n − 1 has three cycles, 5n + 1 has three, and every one of them sits exactly where the theory says it should.
+    3n − 1 is the same as 3n + 1 on the negative numbers: its cycles start at 1, 5 and 17.
+    The cycle through 17 has 7 odd members and 11 in all, and [[11/7]] is one of the closest fractions to [[log₂ 3]] from below.
+    Eliahou's bound, run with [[{X}₀]] one less than a cycle's smallest member, gives exactly that cycle's {K} and {N}.
+    So the bound can't be improved without new information: it is attained.
+  For 3n ± 1 almost every number drops; for 5n ± 1 at least one in six has still not dropped after any fixed number of steps.
+    Each step multiplies by about 1/2 or about {a}/2, each half the time.
+    The average change in [[log₂ {n}]] per step is [[(log₂ {a} − 2)/2]], which is negative when [[{a} < 4]].
+    For {a} = 3 almost every residue class eventually drops; for {a} = 5 only [[0.82397…]] of them do.
+    The counts come from parity vectors, exactly as in Terras's theorem, so they are exact and not sampled.
+  So {a} = 3 is the only multiplier in the family where shrinking wins, and only just: 3n + 1 and 3n − 1 behave alike here.
+    [[log₂ 3 ≈ 1.585]] is less than 2, so steps shrink numbers on average, by a factor of about 0.87 per step.
+    That margin is what Terras's theorem uses, and what any proof of the full conjecture must somehow use too.

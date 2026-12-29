@@ -1,0 +1,20 @@
+title: The equation of a 1-cycle
+highlight: a
+
+A climb of {K} odd steps multiplies [[{x} + 1]] by [[(3/2)^({K})]], so [[{x} + 1]] must be divisible by [[2^({K})]].
+  {x}@x = {a}@a 2^( {K} )@k − 1@m
+
+At the top of the climb the 2s have all turned into 3s.
+  {y}@y = {a}@a 3^( {K} )@k3 − 1@m
+
+The fall halves {L} times and must land back on {x}.
+  [{y}@y over 2^( {L} )@l] = {x}@x
+
+Put in what {x} and {y} are.
+  [{a}@a 3^( {K} )@k3 − 1@m over 2^( {L} )@l] = {a}@a 2^( {K} )@k − 1@m2
+
+Multiply both sides by [[2^({L})]].
+  {a}@a 3^( {K} )@k3 − 1@m = {a}@a 2^( {K} + {L} )@k − 2^( {L} )@l
+
+Gather what has {a} in it on one side.
+  {a}@a ( 2^( {K} + {L} )@k − 3^( {K} )@k3 ) = 2^( {L} )@l − 1@m

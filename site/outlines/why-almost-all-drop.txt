@@ -1,0 +1,31 @@
+title: Why almost every number eventually drops
+description: Terras's theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.
+highlight: k
+maths: marked
+
+Almost every positive integer eventually reaches a number smaller than itself.
+  "Almost every" means that the fraction of numbers below {N} that drop goes to 1 as {N} grows.
+    It doesn't say every number drops: that would prove there are no cycles and no runaway numbers, which is the Collatz conjecture.
+    The first time the trajectory of {n} goes below {n} is called its stopping time.
+  The first {k} steps of {n} depend only on {n} modulo [[2^({k})]].
+    Adding [[2^({k}){m}]] to {r} doesn't change whether the first {k} steps are odd or even.
+    animation: shift.txt
+    After {k} steps the extra [[2^({k}){m}]] has become [[3^({o}){m}]], where {o} counts the odd steps.
+    Every pattern of {k} odd and even steps happens for exactly one residue below [[2^({k})]].
+  So a big number {n} with [[3^({o}) < 2^({k})]] shrinks within {k} steps.
+    Write [[{n} = {r} + 2^({k}){m}]] with [[{r} < 2^({k})]]: after {k} steps it is [[{T}^({k})({r}) + 3^({o}){m}]].
+    That is about [[3^({o})/2^({k})]] times {n}, which is less than {n} once {m} is large enough.
+    Call a residue good when [[3^({o}) < 2^({k})]] and bad otherwise.
+  Most residues are good, because a typical pattern has about half its steps odd.
+    Exactly [[C({k}, {j})]] of the [[2^({k})]] residues have {j} odd steps.
+      The residues {r} and [[{r} + 2^({k})]] agree for {k} steps and then differ by an odd number, so exactly one of them takes an odd step next.
+      That pairing gives [[∑ {x}^({o}) = (1 + {x})^({k})]], summing over the residues below [[2^({k})]].
+    A bad residue needs [[{o} ≥ {k} log₃ 2 ≈ 0.63 {k}]], far more odd steps than the [[{k}/2]] a typical one has.
+    animation: tail.txt
+    So the fraction of bad residues is at most [[0.966^({k})]], which goes to 0.
+  Letting {k} grow, the numbers that don't drop have density 0.
+    For each {k}, all but a fraction [[0.966^({k})]] of residue classes drop, apart from finitely many small members.
+    So at least [[1 − 0.966^({k})]] of the numbers below {N} drop, once {N} is large.
+    Since {k} can be as large as we like, the fraction that drops goes to 1.
+  The proof has been checked by Lean, a program that checks every step of a proof.
+    It is 337 lines in four files, with no gaps, and it relies only on Lean's three standard axioms.

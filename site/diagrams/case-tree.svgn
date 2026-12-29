@@ -1,0 +1,29 @@
+<!-- The shape of the case search. Every node is a pattern of climbs and falls that starts at a local minimum. A leaf is a pattern for which some leading block of runs already satisfies Σ T(nᵣ) ≤ c Σ kᵣ / X₀; a pattern that is not yet good is split further. -->
+<diagram background="transparent">
+  <style>
+    .good { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
+    .open { fill: none; stroke: var(--amber); }
+    .node { fill: rgb(var(--tint) / .1); stroke: rgb(var(--tint) / .9); }
+  </style>
+  <graph gap="18" row-gap="44">
+    <rect id="p"   class="node" label="prefix (k₀,l₀) … (kᵣ₋₁,lᵣ₋₁), then a next run"/>
+    <rect id="k1"  class="good" label="k = 1: good"/>
+    <rect id="k2"  class="node" label="k = 2"/>
+    <rect id="kd"  class="node" label="k = 3, 4, …"/>
+    <rect id="kb"  class="good" label="k ≥ k*: good at once"/>
+    <rect id="any" class="open" label="any l: not yet good"/>
+    <rect id="l1"  class="open" label="l = 1: not good"/>
+    <rect id="l2"  class="good" label="l = 2: good"/>
+    <rect id="lb"  class="good" label="l ≥ 3: good"/>
+    <rect id="rec" class="node" label="recurse: prefix + (2, 1)"/>
+  </graph>
+  <connect from="p" to="k1"/>
+  <connect from="p" to="k2"/>
+  <connect from="p" to="kd"/>
+  <connect from="p" to="kb"/>
+  <connect from="k2" to="any"/>
+  <connect from="any" to="l1"/>
+  <connect from="any" to="l2"/>
+  <connect from="any" to="lb"/>
+  <connect from="l1" to="rec"/>
+</diagram>

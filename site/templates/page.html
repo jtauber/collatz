@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+<header class="page-head">
+  <h1>{{ frontmatter.title }}</h1>
+  {% if frontmatter.description %}<p class="lede">{{ frontmatter.description }}</p>{% endif %}
+</header>
+{{ content }}
+<footer class="pager">
+  {% if prev %}<a class="prev" href="{{ calc_url(prev.url) }}"><span>Previous</span>{{ prev.frontmatter.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a class="next" href="{{ calc_url(next.url) }}"><span>Next</span>{{ next.frontmatter.title }}</a>{% endif %}
+</footer>
+</article>
+{% endblock %}

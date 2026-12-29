@@ -1,0 +1,47 @@
+<!-- How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results. -->
+<diagram background="transparent">
+  <style>
+    .idea   { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
+    .result { fill: none; stroke: var(--rose); font-weight: 600; }
+    .input  { fill: none; stroke: rgb(var(--tint) / .9); stroke-dasharray: 4 3; }
+  </style>
+  <column gap="30" align="center">
+    <contains label="Cycles: how long must one be?" layout="graph" gap="20" row-gap="38">
+      <rect id="prod"   class="idea"   width="176" label="The product formula"/>
+      <rect id="cf"     class="idea"   width="176" label="Continued fractions of log₂ 3"/>
+      <rect id="ver"    class="input"  width="176" label="All n &lt; 2⁷¹ reach 1 (Barina)"/>
+      <rect id="rhin"   class="input"  width="176" label="Rhin's bound on N log 2 − K log 3"/>
+      <rect id="eli"    class="idea"   width="176" label="Eliahou's interval for N/K"/>
+      <rect id="tree"   class="idea"   width="176" label="Case-tree prover"/>
+      <rect id="lat"    class="idea"   width="176" label="Lattice search for (K, N)"/>
+      <rect id="kbound" class="result" width="176" label="K ≥ 137,528,045,312"/>
+      <rect id="mcyc"   class="result" width="176" label="No m-cycles for m ≤ 91"/>
+      <rect id="st"     class="result" width="176" label="Only one 1-cycle"/>
+    </contains>
+    <row gap="30" align="start">
+      <contains label="Density: do most numbers fall?" layout="graph" gap="20" row-gap="38">
+        <rect id="shift" class="idea"   width="176" label="The shift lemma"/>
+        <rect id="count" class="idea"   width="176" label="Counting parity vectors"/>
+        <rect id="terr"  class="result" width="176" label="Terras's theorem, in Lean"/>
+      </contains>
+      <contains label="Other maps: 3n − 1, 5n ± 1" layout="graph" gap="20" row-gap="38">
+        <rect id="cens"  class="idea"   width="176" label="Census of small cycles"/>
+        <rect id="drift" class="idea"   width="176" label="Stopping times"/>
+        <rect id="cal"   class="result" width="176" label="The bounds are sharp there"/>
+      </contains>
+    </row>
+  </column>
+  <connect from="prod" to="eli"/>
+  <connect from="cf" to="eli"/>
+  <connect from="ver" to="eli"/>
+  <connect from="eli" to="tree"/>
+  <connect from="tree" to="kbound"/>
+  <connect from="cf" to="lat"/>
+  <connect from="rhin" to="lat"/>
+  <connect from="lat" to="mcyc"/>
+  <connect from="rhin" to="st"/>
+  <connect from="shift" to="count"/>
+  <connect from="count" to="terr"/>
+  <connect from="cens" to="cal"/>
+  <connect from="drift" to="cal"/>
+</diagram>

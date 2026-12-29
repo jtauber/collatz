@@ -1,0 +1,39 @@
+<!-- The probability that a random large starting number has dropped below itself within j steps, computed exactly by counting parity vectors. The lines are for the maps an ± 1 with a = three, five and seven. For three the probability tends to 1. For five it tends only to 0.8240, and for seven to 0.6992, because there the average step multiplies by more than 1. -->
+<diagram background="transparent">
+  <data name="p">
+    <record j="0" three="0.000000" five="0.000000" seven="0.000000"/>
+    <record j="1" three="0.500000" five="0.500000" seven="0.500000"/>
+    <record j="2" three="0.750000" five="0.500000" seven="0.500000"/>
+    <record j="3" three="0.750000" five="0.625000" seven="0.625000"/>
+    <record j="4" three="0.812500" five="0.625000" seven="0.625000"/>
+    <record j="5" three="0.875000" five="0.687500" seven="0.625000"/>
+    <record j="6" three="0.875000" five="0.687500" seven="0.656250"/>
+    <record j="7" three="0.898438" five="0.726562" seven="0.656250"/>
+    <record j="8" three="0.925781" five="0.726562" seven="0.656250"/>
+    <record j="9" three="0.925781" five="0.726562" seven="0.669922"/>
+    <record j="10" three="0.937500" five="0.740234" seven="0.669922"/>
+    <record j="11" three="0.937500" five="0.740234" seven="0.669922"/>
+    <record j="12" three="0.944824" five="0.753906" seven="0.677246"/>
+    <record j="13" three="0.955200" five="0.753906" seven="0.677246"/>
+    <record j="14" three="0.955200" five="0.766235" seven="0.677246"/>
+    <record j="15" three="0.960480" five="0.766235" seven="0.681610"/>
+    <record j="16" three="0.967743" five="0.766235" seven="0.681610"/>
+    <record j="17" three="0.967743" five="0.771690" seven="0.687164"/>
+    <record j="18" three="0.971409" five="0.771690" seven="0.687164"/>
+    <record j="19" three="0.971409" five="0.777878" seven="0.687164"/>
+    <record j="20" three="0.973938" five="0.777878" seven="0.690166"/>
+    <record j="21" three="0.977774" five="0.784050" seven="0.690166"/>
+    <record j="22" three="0.977774" five="0.784050" seven="0.690166"/>
+    <record j="23" three="0.979877" five="0.784050" seven="0.692072"/>
+    <record j="24" three="0.982918" five="0.787015" seven="0.692072"/>
+    <record j="25" three="0.982918" five="0.787015" seven="0.692072"/>
+    <record j="26" three="0.984542" five="0.790563" seven="0.693354"/>
+    <record j="27" three="0.986870" five="0.790563" seven="0.693354"/>
+    <record j="28" three="0.986870" five="0.794273" seven="0.693354"/>
+    <record j="29" three="0.988106" five="0.794273" seven="0.694246"/>
+    <record j="30" three="0.988106" five="0.794273" seven="0.694246"/>
+  </data>
+  <plot data="p" width="540" height="260" x-title="steps j" y-title="P(dropped by step j)">
+    <line x="j" y="three five seven"/>
+  </plot>
+</diagram>

@@ -1,0 +1,38 @@
+title: Why a Collatz cycle would have to be enormous
+description: The argument that any cycle other than 1, 2, 1, … has more than 137 billion odd members, as a list of short sentences. Open a sentence to see why it is true.
+highlight: K
+maths: marked
+
+Any cycle other than 1 → 2 → 1 would need at least 137,528,045,312 odd members.
+  Going once round a cycle gives an exact equation.
+    The map sends an even {n} to {n}/2 and an odd {n} to (3{n} + 1)/2.
+    Going round the cycle, every member comes back to itself, so the ratios [[{T}({n})/{n}]] multiply to exactly 1.
+    animation: product.txt
+    With {K} odd members and {N} members in all, that gives <<2^({N}) = 3^({K}) ∏ (1 + 1/(3{n}ᵢ)).>>
+  The equation puts [[{N}/{K}]] just above [[log₂ 3 = 1.5849625…]].
+    Every factor [[1 + 1/(3{n}ᵢ)]] is a little more than 1, so [[2^({N})]] is a little more than [[3^({K})]].
+    The bigger the members, the closer the factors are to 1, and the closer [[{N}/{K}]] is to [[log₂ 3]].
+    Every number below [[2^(71)]] is known to reach 1, so every member of any other cycle is bigger than that.
+      Barina finished checking every number below [[2^(71)]] in 2025.
+      A cycle member below [[2^(71)]] would reach 1, and then it couldn't come back to itself.
+    animation: interval.txt
+  Fractions that close to [[log₂ 3]] have very large denominators.
+    [[log₂ 3]] is irrational, because no power of 3 is a power of 2, so no fraction equals it exactly.
+    Its continued fraction, 1; 1, 1, 2, 2, 3, 1, 5, 2, 23, …, lists the fractions that come closest for their size.
+    The fraction with the smallest denominator in a window just above [[log₂ 3]] is found exactly by walking down the Stern–Brocot tree.
+      Each step goes to the mediant of the two nearest fractions so far: add the tops, and add the bottoms.
+      The first fraction on the way that lands in the window has the smallest denominator of any fraction in it.
+    The reduced form of [[{N}/{K}]] is in the window, so {K} is at least that smallest denominator.
+  Knowing only that every member is above [[2^(71)]] already gives [[{K} ≥ 72,057,431,991]].
+    This is Eliahou's method from 1993, run with today's verification bound.
+    Eliahou himself used [[2^(40)]] and found that a cycle needs at least 17,087,915 members; the program reproduces his numbers exactly.
+  A computer proof that the odd members can't all crowd down near [[2^(71)]] narrows the window further.
+    Within one climb each odd step multiplies [[{n} + 1]] by 3/2, so only the first few members of a climb are near its bottom.
+      animation: climb.txt
+    Hercher turned that into a bound on the average of [[1/{n}]] over the odd members, and checked it case by case with a computer.
+    Our own program, written from his description, searched a tree of 61.8 billion patterns of climbs and falls in 29 minutes.
+    It proved [[∑ 1/{n}ᵢ ≤ 0.54174 {K}/{X}₀]] for every cycle, where [[{X}₀ = 2^(71) − 1]].
+    With that narrower window the smallest denominator is 137,528,045,312.
+  None of this rules out a cycle: it says how long one would have to be.
+    The bound grows as more numbers are checked, but in jumps, because it is always a denominator of a fraction near [[log₂ 3]].
+    The next jump, to 890,638,885,193, would need a much stronger inequality than anything these methods reach.

@@ -20,7 +20,7 @@ X₀ means every cycle member is > X₀, from computer verification.
 | Hercher Remark 28 | K > 1.375·10¹¹ needs X₀ ≥ 3781·2⁶⁰ (or 2836·2⁶⁰ with Thm 27) | 3780.39·2⁶⁰ and 2835.29·2⁶⁰ | exact |
 | Hercher Thm 23 | no m-cycles for m ≤ 91 (bootstrap m₂ = 47, 67, 77, 82, 86, 88, 91; K → 7.94·10²¹) | identical sequence, final K ≥ 7.942·10²¹ > K₂(91) = 2.14·10²⁰ | exact |
 | Hercher Thm 27 | Σ T(nᵢ) ≤ (3/4)·K/X₀ (hand proof) | proved by automated case search (6 nodes, 16 leaf cases) | ✓ |
-| Hercher Cor 29 | computer-assisted K > 1.375·10¹¹ (5 weeks of an unpublished C++ program) | **re-proved independently** at X₀ = 2⁷¹ − 1 with c = 0.54174 (6.18·10¹⁰ cases, 29 min); see §5 | ✓ |
+| Hercher Cor 29 | computer-assisted K > 1.375·10¹¹ (5 weeks of an unpublished C++ program) | **re-proved independently** at X₀ = 2⁷¹ − 1 with c = 0.54174 (6.18·10¹⁰ nodes, 29 min); see §5 | ✓ |
 | Steiner 1977 | no nontrivial 1-cycles | Rhin ⇒ K ≤ 96; exact integer search to K = 5000 finds only {1,2} | ✓ |
 
 The m-cycle exclusion is also re-derived independently of Hercher's bootstrap. For each m, the

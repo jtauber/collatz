@@ -1,0 +1,21 @@
+<!-- A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7. -->
+<diagram background="transparent">
+  <data name="cycle">
+    <record step="0"  n="17"  odd="17"/>
+    <record step="1"  n="25"  odd="25"/>
+    <record step="2"  n="37"  odd="37"/>
+    <record step="3"  n="55"  odd="55"/>
+    <record step="4"  n="82"  odd=""/>
+    <record step="5"  n="41"  odd="41"/>
+    <record step="6"  n="61"  odd="61"/>
+    <record step="7"  n="91"  odd="91"/>
+    <record step="8"  n="136" odd=""/>
+    <record step="9"  n="68"  odd=""/>
+    <record step="10" n="34"  odd=""/>
+    <record step="11" n="17"  odd="17"/>
+  </data>
+  <plot data="cycle" width="560" height="250" x-title="step of T(n) = n/2 or (3n − 1)/2" y-title="n">
+    <line x="step" y="n"/>
+    <points x="step" y="n" r="4" labels="n"/>
+  </plot>
+</diagram>

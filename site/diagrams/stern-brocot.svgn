@@ -1,0 +1,37 @@
+<!-- The search for log₂ 3 = 1.5849625… in the Stern–Brocot tree. Start at 1/1; the next fraction is always the mediant (add tops, add bottoms) of the nearest fraction found so far on each side. Fractions below log₂ 3 are on the left, those above on the right. The filled ones, the last on each side before the path crosses over, are the convergents; the others are semiconvergents. -->
+<diagram background="transparent">
+  <style>
+    .conv { fill: rgb(var(--tint) / .3); stroke: var(--teal); font-weight: 600; }
+    .semi { fill: none; stroke: rgb(var(--tint) / .8); }
+    .head { fill: none; stroke: none; color: var(--soft); }
+  </style>
+  <stack>
+    <rect class="head" at="0 0" width="170" label="below log₂ 3"/>
+    <rect class="head" at="290 0" width="170" label="above log₂ 3"/>
+    <rect id="f0" class="conv" at="0 44" width="170" label="1/1 = 1.000000"/>
+    <rect id="f1" class="conv" at="290 92" width="170" label="2/1 = 2.000000"/>
+    <rect id="f2" class="conv" at="0 140" width="170" label="3/2 = 1.500000"/>
+    <rect id="f3" class="semi" at="290 188" width="170" label="5/3 = 1.666667"/>
+    <rect id="f4" class="conv" at="290 236" width="170" label="8/5 = 1.600000"/>
+    <rect id="f5" class="semi" at="0 284" width="170" label="11/7 = 1.571429"/>
+    <rect id="f6" class="conv" at="0 332" width="170" label="19/12 = 1.583333"/>
+    <rect id="f7" class="semi" at="290 380" width="170" label="27/17 = 1.588235"/>
+    <rect id="f8" class="semi" at="290 428" width="170" label="46/29 = 1.586207"/>
+    <rect id="f9" class="conv" at="290 476" width="170" label="65/41 = 1.585366"/>
+    <rect id="f10" class="conv" at="0 524" width="170" label="84/53 = 1.584906"/>
+    <rect id="f11" class="semi" at="290 572" width="170" label="149/94 = 1.585106"/>
+    <rect id="f12" class="semi" at="290 620" width="170" label="233/147 = 1.585034"/>
+  </stack>
+  <connect from="f0" to="f1"/>
+  <connect from="f1" to="f2"/>
+  <connect from="f2" to="f3"/>
+  <connect from="f3" to="f4"/>
+  <connect from="f4" to="f5"/>
+  <connect from="f5" to="f6"/>
+  <connect from="f6" to="f7"/>
+  <connect from="f7" to="f8"/>
+  <connect from="f8" to="f9"/>
+  <connect from="f9" to="f10"/>
+  <connect from="f10" to="f11"/>
+  <connect from="f11" to="f12"/>
+</diagram>

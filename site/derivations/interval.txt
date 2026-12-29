@@ -1,0 +1,17 @@
+title: From the product formula to a window for N/K
+highlight: K
+
+Write {N} for [[{K} + {L}]]. Every odd member contributes a factor to the product formula.
+  2^( {N} )@two = ∏@p [3 + 1/{n}ᵢ]@f
+
+Every member is bigger than {X}₀, so every factor is a little more than 3, and less than [[3 + 1/{X}₀]].
+  3@lo < [3 + 1/{n}ᵢ]@f < [3 + 1/{X}₀]@hi
+
+There are {K} factors. Multiply them all.
+  3^( {K} )@lo < 2^( {N} )@two < [3 + 1/{X}₀]^( {K} )@hi
+
+Take logarithms to base 2.
+  {K}@k1 log₂_3@lo < {N}@two < {K}@k2 log₂(3 + 1/{X}₀)@hi
+
+Divide by {K}.
+  log₂_3@lo < [{N}@two over {K}@k1@k2] < log₂(3 + 1/{X}₀)@hi

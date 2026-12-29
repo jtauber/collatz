@@ -1,0 +1,17 @@
+<!-- The four files of the Lean proof and the theorem each one ends with. An arrow points from a file to a file that uses it. -->
+<diagram background="transparent">
+  <style>
+    .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+  </style>
+  <graph gap="40" row-gap="38">
+    <rect id="b" class="file" width="230" label="Basic.lean: the shift lemma, iterate_shift"/>
+    <rect id="c" class="file" width="230" label="Counting.lean: (1 + x)ᵏ and C(k, j), sum_pow_oddCount"/>
+    <rect id="t" class="file" width="230" label="Tail.lean: few residues are bad, badCount_div_le"/>
+    <rect id="d" class="main" width="230" label="Density.lean: the theorem, terras"/>
+  </graph>
+  <connect from="b" to="c"/>
+  <connect from="c" to="t"/>
+  <connect from="t" to="d"/>
+  <connect from="b" to="d"/>
+</diagram>

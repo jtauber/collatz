@@ -24,4 +24,18 @@ cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/varian
 terras/                Lean 4 + Mathlib: complete proof of Terras's density theorem (see terras/README.md)
 tests/                 python3 -m unittest discover -s tests -v
 results/               JSON/text output of the m-cycle runs
+site/                  documentation website: the theory behind every result (see below)
+```
+
+## Documentation site
+
+`site/` explains the mathematics behind each result, from the product formula to the
+Lean proof, with diagrams and step-by-step derivations. It is built with
+[Ryland](https://github.com/jtauber/ryland) (pages), Sauvignon (diagrams, from XML) and
+Euleri (maths typesetting, animated derivations and outline pages). Euleri and
+Sauvignon are read from checkouts beside this repository (`../euleri`, `../sauvignon`).
+
+```
+uv run site/build.py                                     # writes site/output/
+python3 -m http.server 8765 --directory site/output      # then open http://localhost:8765/
 ```

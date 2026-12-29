@@ -1,0 +1,20 @@
+title: One climb adds less than 1/x to Λ
+highlight: x
+
+An odd step sends {n} to [[(3{n} + 1)/2]], so [[3 + 1/{n}]] is twice the next number divided by {n}.
+  3 + [1 over {n}] = [2 {C}({n}) over {n}]
+
+Over a climb from the minimum {x} to the top {y}, the quotients cancel in a chain, and only the ends are left.
+  ∏@p (3 + [1 over {n}])@f = [2^( {k} ) {y} over {x}]@r
+
+Divide by [[3^({k})]], one 3 for each factor.
+  ∏@p (1 + [1 over 3{n}])@f = ([2 over 3])^( {k} ) [{y} over {x}]@r
+
+Put in [[{x} = {a}2^({k}) − 1]] and [[{y} = {a}3^({k}) − 1]].
+  ∏@p (1 + [1 over 3{n}])@f = [{a} 2^( {k} ) − ([2 over 3])^( {k} ) over {a} 2^( {k} ) − 1]@r
+
+That is 1 and a little more.
+  ∏@p (1 + [1 over 3{n}])@f = 1 + [1 − ([2 over 3])^( {k} ) over {x}]@r
+
+And the little more is less than [[1/{x}]].
+  ∏@p (1 + [1 over 3{n}])@f < 1 + [1 over {x}]@r

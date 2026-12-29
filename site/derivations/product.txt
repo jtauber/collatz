@@ -1,0 +1,17 @@
+title: The product formula for a cycle
+highlight: n
+
+Going once round a cycle brings every member back to itself, so the ratios [[{T}({n})/{n}]] multiply to 1.
+  ∏@p [{T}({n}) over {n}]@f = 1@one
+
+An even member is halved. An odd member becomes [[(3{n} + 1)/2]], which is {n} times [[(3 + 1/{n})/2]].
+  ([1 over 2])^( {L} )@h × ∏@p [3 + 1/{n}ᵢ over 2]@f = 1@one
+
+There are {L} even members and {K} odd ones, so a 2 turns up [[{K} + {L}]] times underneath.
+  [∏@p (3 + 1/{n}ᵢ)@f over 2^( {K} + {L} )@two] = 1@one
+
+Multiply both sides by [[2^({K} + {L})]].
+  ∏@p (3 + 1/{n}ᵢ)@f = 2^( {K} + {L} )@two
+
+Take a 3 out of every factor, and turn the equation round.
+  2^( {K} + {L} )@two = 3^( {K} ) ∏@p (1 + [1 over 3{n}ᵢ])@f
