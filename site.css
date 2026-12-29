@@ -175,3 +175,5 @@ euleri-derivation{margin:0}
 .novel li::marker{color:var(--dusk)}
 .novel .sure{display:block;margin-top:.25rem;font-size:.85rem;color:var(--dusk)}
 .novel .fine{margin:.9rem 0 0;font-size:.85rem;color:var(--soft)}
+.tile sup{line-height:0}
+.tile .value sup{font-size:.5em;vertical-align:.85em}

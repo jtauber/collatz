@@ -9,10 +9,38 @@
     if (parent) parent.appendChild(e);
     return e;
   };
+  // Unicode superscript digits come from different blocks and fonts draw them at
+  // different sizes, so runs of them are set as real superscripts instead.
+  const SUP = /[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+/g;
+  const digits = run => run.replace(/./g, c => "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079".indexOf(c));
+  const pieces = words => {
+    const out = []; let last = 0;
+    for (const m of words.matchAll(SUP)) {
+      if (m.index > last) out.push([words.slice(last, m.index), false]);
+      out.push([digits(m[0]), true]);
+      last = m.index + m[0].length;
+    }
+    if (last < words.length) out.push([words.slice(last), false]);
+    return out;
+  };
   const text = (parent, x, y, words, cls, anchor = "start") => {
     const t = el("text", { x, y, class: cls, "text-anchor": anchor }, parent);
-    t.textContent = words;
+    let raised = false;
+    for (const [part, up] of pieces(words)) {
+      const span = el("tspan", {}, t);
+      if (up !== raised) span.setAttribute("dy", up ? "-0.4em" : "0.4em");
+      if (up) span.setAttribute("font-size", "75%");
+      span.textContent = part;
+      raised = up;
+    }
     return t;
+  };
+  const html = (node, words) => {
+    for (const [part, up] of pieces(words)) {
+      if (!up) { node.appendChild(document.createTextNode(part)); continue; }
+      const s = document.createElement("sup"); s.textContent = part; node.appendChild(s);
+    }
+    return node;
   };
 
   function draw(figure, data) {
@@ -86,16 +114,16 @@
       cross.setAttribute("visibility", "visible");
       tip.textContent = "";
       const head = document.createElement("div"); head.className = "tip-head";
-      head.textContent = `${d.label} · ${d.file}`; tip.appendChild(head);
+      html(head, `${d.label} · ${d.file}`); tip.appendChild(head);
       data.series.forEach((s, k) => {
         const row = document.createElement("div"); row.className = "tip-row";
         const key = document.createElement("span"); key.className = `key s${k + 1}`;
         const v = document.createElement("b"); v.textContent = d[s.key];
-        row.append(key, v, document.createTextNode(` ${s.name.toLowerCase()}`));
+        row.append(key, v); html(row, ` ${s.name.toLowerCase()}`);
         tip.appendChild(row);
       });
       const note = document.createElement("div"); note.className = "tip-note";
-      note.textContent = `${d.note}. Checked independently: ${d.checked}.`; tip.appendChild(note);
+      html(note, `${d.note}. Checked independently: ${d.checked}.`); tip.appendChild(note);
       tip.hidden = false;
       const left = Math.min(Math.max(x(at) - tip.offsetWidth / 2, 0), width - tip.offsetWidth);
       tip.style.left = `${left}px`;
