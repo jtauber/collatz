@@ -1,7 +1,7 @@
 name = "terras"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Terras", "Cycles"]
+defaultTargets = ["Terras", "Cycles", "Musson"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -20,3 +20,8 @@ name = "Terras"
 
 [[lean_lib]]
 name = "Cycles"
+
+# mmusson/collatz's proof of the measure gap_all59 (Apache-2.0), vendored: see Musson/README.md
+[[lean_lib]]
+name = "Musson"
+leanOptions = {weak.linter.mathlibStandardSet = false}

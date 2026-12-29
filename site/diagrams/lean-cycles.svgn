@@ -1,4 +1,4 @@
-<!-- The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina's verification enters only as a hypothesis of the final theorems. -->
+<!-- The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina's verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz. -->
 <diagram background="transparent">
   <style>
     .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
@@ -12,8 +12,15 @@
     <rect id="wi" class="file" width="230" label="Window.lean: pigeonhole and logs, window"/>
     <rect id="c6" class="main" width="230" label="C066: split kernel check, the window at 0.66"/>
     <rect id="ru" class="file" width="230" label="Run.lean: the kernel run at 3/4"/>
-    <rect id="lo" class="file" width="230" label="Logs.lean: log 2 and log 3 to 30 places"/>
+    <rect id="lo" class="file" width="230" label="Logs.lean: log 2 and log 3 to 30 and 45 places"/>
     <rect id="bo" class="main" width="230" label="Bound.lean: Farey step, cycle_bound"/>
+    <rect id="rn" class="file" width="230" label="Runs.lean: runs, Corollary 5, Lemma 7"/>
+    <rect id="mu" class="file" width="230" label="Musson: the measure gap_all59"/>
+    <rect id="kb" class="file" width="230" label="KBound.lean: K below K₁, from the measure"/>
+    <rect id="st" class="file" width="230" label="MStrip.lean: the strip and the kill"/>
+    <rect id="mc" class="file" width="230" label="MCert82.lean: 10 points, kernel-checked"/>
+    <rect id="my" class="file" width="230" label="MCycles.lean: no_small_mcycles"/>
+    <rect id="me" class="main" width="230" label="Measure.lean: mcycle_bound, m ≥ 83"/>
   </graph>
   <connect from="tr" to="fl"/>
   <connect from="fl" to="ch"/>
@@ -23,4 +30,13 @@
   <connect from="wi" to="c6"/>
   <connect from="ru" to="bo"/>
   <connect from="lo" to="bo"/>
+  <connect from="wi" to="rn"/>
+  <connect from="rn" to="kb"/>
+  <connect from="bo" to="kb"/>
+  <connect from="kb" to="st"/>
+  <connect from="lo" to="st"/>
+  <connect from="st" to="mc"/>
+  <connect from="mc" to="my"/>
+  <connect from="my" to="me"/>
+  <connect from="mu" to="me"/>
 </diagram>

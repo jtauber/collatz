@@ -1,6 +1,6 @@
 ---
 title: The cycle bound in Lean
-description: The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search.
+description: The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 82 times or fewer.
 order: 8
 highlight: K
 ---
@@ -17,7 +17,7 @@ theorem cycle_bound {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
 
 Here `T` is the shortcut map, `x` is a member of the cycle, `p` is its length ${N}$ and `oddCount p x` is its number of odd members ${K}$. Barina's verification enters as the hypothesis `hreach`. It is a computation from 2025 that Lean does not repeat. `#print axioms Cycles.cycle_bound` lists only Lean's three standard axioms.
 
-This is [Eliahou's bound](../eliahou/) at $2^(71)$, and it was already in Lean, in [solve-collatz](https://github.com/bohemian-miser/solve-collatz). What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's ${K} ≥ 137,528,045,312$. The last section explains why that computation is out of reach for now.
+This is [Eliahou's bound](../eliahou/) at $2^(71)$, and it was already in Lean, in [solve-collatz](https://github.com/bohemian-miser/solve-collatz). What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's ${K} ≥ 137,528,045,312$. [A later section](#the-step-out-of-reach) explains why that computation is out of reach for now. The last one proves a second bound, on how often a cycle climbs: [no ${m}$-cycles with ${m} ≤ 82$](#few-climbs-no-m-cycles-with-m-82).
 
 ## Good segments, exactly
 
@@ -65,7 +65,7 @@ The two strict inequalities hold with very little room, so they need log 2 and l
 
 $$log 2 = −log(8/9) − 2 log(3/4),|log 3 = −2 log(8/9) − 3 log(3/4)$$
 
-With ${x} = 1/9$ and 33 terms, and ${x} = 1/4$ and 52 terms, the error is below $10^(−31)$. Lean evaluates both polynomials exactly, as fractions, in a few seconds (`Logs.lean`).
+With ${x} = 1/9$ and 33 terms, and ${x} = 1/4$ and 52 terms, the error is below $10^(−31)$. Lean evaluates both polynomials exactly, as fractions, in a few seconds (`Logs.lean`). The ${m}$-cycle bound [below](#few-climbs-no-m-cycles-with-m-82) needs 45 places, from 49 and 78 terms, in about 6 seconds.
 
 ## How far the kernel goes
 
@@ -87,6 +87,31 @@ In one check the kernel's memory grows by about 350 KB a node, so 0.66 would nee
 
 The prover's bound ${K} ≥ 137,528,045,312$ needs ${c} ≤ 0.5417437…$ and a tree of about $6.2·10^(10)$ nodes. At 3.5 ms of kernel time a node, the rate measured at 0.66, that is about 7 CPU-years, or 7 months on this machine even when split. It would also take about 6 million modules, and the top check, which finds the cut points by searching a list, would have to find them by path. Compiled code would take 10 to 15 days on one core and about a day on 18, but then the compiler is trusted as well as the kernel. For now the Lean proof stops at Eliahou's bound, and the prover's step rests on [the floating-point argument](../certainty/#floating-point-with-margins).
 
+## Few climbs: no m-cycles with m ≤ 82
+
+The same library proves a bound of another kind, on how often a cycle climbs and falls ([cycles with few climbs](../m-cycles/)).
+
+> If every ${n} ≤ 2^(71) − 1$ reaches 1, then every nontrivial cycle climbs and falls at least **83** times.
+
+```lean
+theorem mcycle_bound {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
+    (hreach : ∀ n, 1 ≤ n → n ≤ 2 ^ 71 - 1 → ∃ i, T^[i] n = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    83 ≤ runs p x
+```
+
+`runs p x` counts the steps round the cycle from an even member to an odd one, where the climbs start. This is Simons and de Weger's own method at Barina's $2^(71)$. Hercher's ${m} ≤ 91$ needs two more of his results, his Corollary 17 and Theorem 21, which are not in Lean yet. `#print axioms Cycles.mcycle_bound` again lists only the three standard axioms.
+
+The proof follows [the lattice search](../m-cycles/#the-lattice-search), with four changes that turn it into a finite check of whole numbers:
+
+- **Corollary 5 as a product.** If every member is at least ${X}$, the climbs give ${X}^({m}) 2^({N}) ≤ ({X} + 1)^({m}) 3^({K})$ (`cor5`). Logarithms are left to the end.
+- **Lemma 7 with a fraction.** Lemma 7 compares the start of each climb with the start of the next through $log₂ 3$. Any ${ρ} ≥ log₂ 3$ will do, and ${ρ} = 65/41$ keeps it in whole numbers. For the least member ${x}$, $2^({K} · 41^({m}−1)) ≤ ({x} + 1)^({E}ₘ)$, where $24 {E}ₘ = 65^({m}) − 41^({m})$ (`lemma7_65_41`).
+- **A measure in place of Rhin's bound.** The bound $2^({N}) ≤ 2^(172) {K}^(58) (2^({N}) − 3^({K}))$ (`gap_all59`) puts the least member below $2^(173) {m} {K}^(58)$. With Lemma 7 that gives ${K} < 183,897,420,366,515,572,281$, about $1.8 · 10^(20)$, for every ${m} ≤ 82$ (`oddCount_lt`). A short certificate covers every larger ${K}$ at once, by doubling.
+- **One strip for every ${m}$.** Corollary 5's strip widens as ${m}$ grows, and Lemma 7's demand on ${x}$ grows as ${m}$ shrinks. So the strip for ${m} = 82$ holds every point a smaller ${m}$ could use, and a point ruled out there is ruled out for every smaller ${m}$ too (`A_mono`).
+
+With ${X} = 2^(71)$, Corollary 5 puts every cycle in the strip $0 < {Λ} ≤ 82/2^(71)$, about $3.5 · 10^(−20)$ wide. With log 2 and log 3 to 45 places, `linarith` and `interval_cases` prove that the strip holds only 10 lattice points below ${K}₁$. At each of them ${Λ}$ exceeds $82/2^({s})$, with ${s}$ from 72 to 75. Corollary 5 with the least member as the floor then puts that member below $2^({s})$, while Lemma 7 needs it far larger (`kill`). The kernel checks the 10 kills with `decide`. The list is written by `cycles/lean_mcert.py` (`MCert82.lean`). At ${m} = 83$ the strip holds 16 points and one survives, which is where Simons and de Weger's tests stop.
+
+The measure comes from [mmusson/collatz](https://github.com/mmusson/collatz), whose Lean proofs follow the papers on Collatz cycles one by one. `gap_all59` has two halves. Below ${K} ≈ 3.15 · 10^(50)$ it follows the continued fraction of $log₂ 3$ for 102 steps with certified brackets. From ${K} = 2^(167)$ on, it uses Padé approximants of the kind Hata and Rhin use, which give $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$. Those files, about 4,500 lines under the Apache License, are copied into `terras/Musson/`, with their results about cycles cut away. Porting them to our Mathlib took two small edits.
+
 ## The Lean development
 
 {{diagram: lean-cycles}}
@@ -99,8 +124,15 @@ The prover's bound ${K} ≥ 137,528,045,312$ needs ${c} ≤ 0.5417437…$ and a 
 | `Cycles/Sound.lean` | 316 | `check_sound`, `split_sound`: every odd member starts a good segment |
 | `Cycles/Window.lean` | 184 | `window`: the defect, the pigeonhole, and log(1 + u) ≤ u |
 | `Cycles/Run.lean` | 28 | `window_three_quarters`: the kernel runs the checker at ${c} = 3/4$ |
-| `Cycles/Logs.lean` | 48 | log 2 and log 3 to 30 decimal places |
+| `Cycles/Logs.lean` | 64 | log 2 and log 3 to 30 and to 45 decimal places |
 | `Cycles/Bound.lean` | 89 | `farey` and `cycle_bound` |
 | `Cycles/C066.lean`, `Cycles/C066/` | generated | `Cycles.C066.window`, from the split check at ${c} = 0.66$ |
+| `Cycles/Runs.lean` | 411 | `runs`; Corollary 5 (`cor5`) and Lemma 7 (`lemma7_65_41`) of Simons and de Weger |
+| `Cycles/KBound.lean` | 206 | `oddCount_lt`: ${K} < {K}₁$, from the measure |
+| `Cycles/MStrip.lean` | 153 | `strip_ineqs`, `A_mono` and `kill` |
+| `Cycles/MCert82.lean` | generated | the 10 points of the strip at ${m} = 82$, and their kills |
+| `Cycles/MCycles.lean` | 81 | `no_small_mcycles`, with the measure as a hypothesis |
+| `Cycles/Measure.lean` | 29 | `mcycle_bound` |
+| `Musson/` | about 4,500 | `gap_all59`, copied from mmusson/collatz |
 
-`lake build` in `terras/` builds this library and Terras's theorem. The split check at 0.66 is not in the default build. It needs `lake build Cycles.C066`. The cut points come from `terras/split/`, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.
+`lake build` in `terras/` builds this library, the copied measure and Terras's theorem. The split check at 0.66 is not in the default build. It needs `lake build Cycles.C066`. The cut points come from `terras/split/`, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.

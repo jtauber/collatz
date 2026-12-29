@@ -39,19 +39,19 @@ The Python reference and the Rust port of the prover make bit-identical decision
 
 ## The Lean proofs
 
-[Terras's theorem](../terras/) and [the cycle bound](../lean-cycles/) ${K} ≥ 72,057,431,991$ are proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proofs, down to the axioms. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean's mathematics, for `Terras.terras`, `Cycles.cycle_bound` and the two cycle windows. There is no `sorry` and no custom axiom.
+[Terras's theorem](../terras/), [the cycle bound](../lean-cycles/) ${K} ≥ 72,057,431,991$ and [no ${m}$-cycles with ${m} ≤ 82$](../lean-cycles/#few-climbs-no-m-cycles-with-m-82) are proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proofs, down to the axioms. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean's mathematics, for `Terras.terras`, `Cycles.cycle_bound`, the two cycle windows and `Cycles.mcycle_bound`. There is no `sorry` and no custom axiom. The ${m}$-cycle bound uses an irrationality measure proved in [mmusson/collatz](https://github.com/mmusson/collatz), whose Lean files are copied into this repository and checked by the same build.
 
-The cycle bound needs a computation: a case tree at ${c} = 3/4$, and the split one at 0.66. Lean's kernel runs it with `decide +kernel`, not as compiled code, so no compiler has to be trusted. Barina's verification is a hypothesis of the theorem, not something Lean checks.
+The cycle bound needs a computation: a case tree at ${c} = 3/4$, and the split one at 0.66. Lean's kernel runs it with `decide +kernel`, not as compiled code, so no compiler has to be trusted. The ${m}$-cycle bound's computation, 10 lattice points, is checked the same way. Barina's verification is a hypothesis of both theorems, not something Lean checks.
 
 ## What is proved here and what is taken from the literature
 
 Taken as inputs and not re-proved:
 
-- **Rhin's bound** for linear forms in $ln 2$ and $ln 3$, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the [m-cycle](../m-cycles/) results and Steiner's theorem use it. The m-cycle results do not actually need it: weaker bounds proved in Lean give the same search ([details](../m-cycles/#the-lower-bound-transcendence)).
+- **Rhin's bound** for linear forms in $ln 2$ and $ln 3$, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the [m-cycle](../m-cycles/) results and Steiner's theorem use it. The m-cycle results do not actually need it: weaker bounds proved in Lean give the same search ([details](../m-cycles/#the-lower-bound-transcendence)), and ${m} ≤ 82$ is proved in Lean with one of them.
 - **The verification bounds** ${X}₀$: Barina's $2^(71)$, and the older bounds used to check Eliahou and Hercher.
-- **The statements** of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at ${X}₀ = 2^(71) − 1$, and Lemma 9 and the window that Theorem 27 gives there are proved in [Lean](../lean-cycles/).
+- **The statements** of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at ${X}₀ = 2^(71) − 1$, and Lemma 9, the window that Theorem 27 gives there, and Simons and de Weger's Corollary 5 and Lemma 7 are proved in [Lean](../lean-cycles/).
 
-Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at $2^(71)$, Terras's theorem and the bound ${K} ≥ 72,057,431,991$ in Lean, and the whole study of [other maps](../variants/).
+Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at $2^(71)$, Terras's theorem, the bound ${K} ≥ 72,057,431,991$ and ${m} ≥ 83$ in Lean, and the whole study of [other maps](../variants/).
 
 ## Discrepancies found in the literature
 
@@ -63,4 +63,4 @@ Reproducing Simons and de Weger's tables turned up three small discrepancies. No
 
 ## Tests
 
-`python3 -m unittest discover -s tests -v` runs 41 tests in about 40 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to ${K} = 1000$, for instance, and Eliahou's length formula to $2·10^(8)$). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.
+`python3 -m unittest discover -s tests -v` runs 44 tests in about 40 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to ${K} = 1000$, for instance, and Eliahou's length formula to $2·10^(8)$). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.

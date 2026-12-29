@@ -9,10 +9,12 @@ Only Lean-friendly ingredients are used, with X0 = 2^71 - 1:
              i.e. x0 + 1 >= 2^(K/D'),  D' = 1 + rho + ... + rho^(m-1)
   measure    2^N <= 2^172 K^58 (2^N - 3^K)        (gap_all59, mmusson/collatz)
 so K < K1'(m) (no continued-fraction reduction), and every lattice candidate (K, N) with K < K1'
-and 0 < N - K log2 3 < m/(X0 ln 2) must fail Lemma 7'.  For each m this prints K1', the
-convergent basis (q_n, q_{n+1}) and coefficient range |a| <= A used to list the candidates (as in
-cf.strip_points), the number of candidates and how many survive.  Floats are used for K1' and
-the margins (estimates); the candidates themselves come from the certified strip_points.
+and 0 < N - K log2 3 < m/(X0 ln 2) must fail Lemma 7'.  K1' is the least K1 that passes the
+certificate of terras/Cycles/KBound.lean (oddCount_lt): K1 < 2^b and
+E_m (231 + a + 58 b) <= K1 Q^(m-1), with m <= 2^a (exact integers).  For each m this prints K1',
+the convergent basis (q_n, q_{n+1}) and coefficient range |a| <= A used to list the candidates
+(as in cf.strip_points), the number of candidates and how many survive.  Floats are used for the
+margins (estimates); the candidates themselves come from the certified strip_points.
 """
 
 from __future__ import annotations
@@ -32,14 +34,27 @@ def d_prime(m: int, rho: Fraction) -> Fraction:
     return sum(rho**j for j in range(m))
 
 
+def e_m(m: int, rho: Fraction) -> int:
+    """E_m = sum_{j<m} P^j Q^(m-1-j), so that E_m / Q^(m-1) = D'."""
+    P, Q = rho.numerator, rho.denominator
+    return sum(P**j * Q ** (m - 1 - j) for j in range(m))
+
+
+def k1_cert(m: int, rho: Fraction) -> tuple[int, int, int]:
+    """The least K1, with a and b, that passes KBound.lean's certificate:
+    m <= 2^a, K1 < 2^b, E_m (231 + a + 58 b) <= K1 Q^(m-1)."""
+    a = (m - 1).bit_length()
+    E, Qm = e_m(m, rho), rho.denominator ** (m - 1)
+    b = 1
+    while True:
+        K1 = -(-E * (231 + a + 58 * b) // Qm)
+        if K1 < 2**b:
+            return max(K1, 1), a, b
+        b += 1
+
+
 def k1_prime(m: int, rho: Fraction) -> int:
-    """Estimate of the least K beyond which Lemma 7' and the measure are incompatible:
-    K = D' (log2 m + 172 + 58 log2 K), padded by 0.1%."""
-    D = float(d_prime(m, rho))
-    K = 300 * D
-    for _ in range(100):
-        K = D * (math.log2(m) + 172 + 58 * math.log2(K))
-    return int(K * 1.001) + 1
+    return k1_cert(m, rho)[0]
 
 
 def basis_and_range(Q: int, eta_hi: Fraction) -> tuple[int, int]:

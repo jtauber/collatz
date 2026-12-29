@@ -18,6 +18,8 @@ cycles/sdw.py          Simons–de Weger: c_m, Lemma 7, K1 (from Rhin's bound or
 cycles/mcycles.py      candidate search + Hercher Thm 21/17/27 tests; bootstrap; verification roadmap
 cycles/run_mcycles.py  CLI: python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
                        (--measure lean59 or leangap: a Lean-proved bound in place of Rhin's)
+cycles/lean_mcycle_sizes.py, cycles/lean_mcert.py
+                       sizes, and the generator of the Lean certificate (terras/Cycles/MCert82.lean) for m ≤ 82
 cycles/tsum.py         automated case-tree proof of  sum T(n_i) <= c K / X0  (Hercher Thm 27 / Cor 29 style);
                        the readable reference implementation
 tsum-rs/               the same prover in Rust (bit-for-bit identical decisions), multithreaded:
@@ -25,7 +27,8 @@ tsum-rs/               the same prover in Rust (bit-for-bit identical decisions)
                          tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 cycles/variants.py     the same methods for n/2, (a n + d)/2: 3n-1, 5n+1, 5n-1 (maps with real cycles)
 cycles/run_variants.py CLI: python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
-terras/                Lean 4 + Mathlib: Terras's density theorem, the cycle prover verified, and K ≥ 72,057,431,991 (see terras/README.md)
+terras/                Lean 4 + Mathlib: Terras's density theorem, the cycle prover verified, K ≥ 72,057,431,991,
+                       and no m-cycles with m ≤ 82, using mmusson/collatz's measure (see terras/README.md)
 tests/                 python3 -m unittest discover -s tests -v
 results/               JSON/text output of the m-cycle runs
 site/                  documentation website: the theory behind every result (see below)

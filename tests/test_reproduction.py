@@ -14,7 +14,8 @@ from cycles.all_cycles import X0_needed, cycle_bound, eliahou_lengths, staircase
 from cycles.cf import convergents, delta_cf, min_denominator_above_delta, simplest_between, strip_points
 from cycles.chain import one_cycles_up_to, solve_chain
 from cycles.mcycles import TESTS_SDW, hercher_bootstrap, search
-from cycles.numbers import I, delta, set_precision
+from cycles import lean_mcert
+from cycles.numbers import LN2, I, delta, precision, set_precision
 from cycles.steiner import steiner
 from cycles.all_cycles import eps_linear
 from cycles.tsum import Prover, push_bits
@@ -176,6 +177,35 @@ class LeanMeasure(unittest.TestCase):
         sdw.K1(230, BARINA_X0, "leangap")
         with self.assertRaises(ValueError):
             sdw.K1(240, BARINA_X0, "leangap")
+
+
+class LeanMCert(unittest.TestCase):
+    """cycles/lean_mcert.py: the strip certificate for at most 82 runs
+    (terras/Cycles/MCert82.lean)."""
+
+    def setUp(self):
+        self.prec = precision()
+
+    def tearDown(self):
+        set_precision(self.prec)
+
+    def test_82(self):
+        g = lean_mcert.generate(82)
+        self.assertEqual(g["K1"], 183897420366515572281)
+        pts = sorted((K, p) for _, _, K, p, _, _ in g["points"])
+        self.assertEqual(len(pts), 10)
+        self.assertTrue(all(ok for *_, ok in g["points"]))
+        eta = I(Fraction(82, 2**71)) / LN2()
+        self.assertEqual(pts, sorted(strip_points(g["K1"] - 1, eta)))
+
+    def test_83_has_a_survivor(self):
+        g = lean_mcert.generate(83)
+        self.assertEqual(sum(not ok for *_, ok in g["points"]), 1)
+
+    def test_generated_file_is_current(self):
+        path = os.path.join(os.path.dirname(__file__), "..", "terras", "Cycles", "MCert82.lean")
+        with open(path) as f:
+            self.assertEqual(f.read(), lean_mcert.lean(lean_mcert.generate(82)))
 
 
 class BlockProver(unittest.TestCase):
