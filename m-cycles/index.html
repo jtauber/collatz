@@ -45,7 +45,7 @@
 <article>
 <header class="page-head">
   <h1>Cycles with few climbs</h1>
-  <p class="lede">Steiner's theorem, the Simons–de Weger lattice search and Hercher's bootstrap. They show that no nontrivial cycle climbs and falls 91 times or fewer.</p>
+  <p class="lede">Steiner&#x27;s theorem, the Simons–de Weger lattice search and Hercher&#x27;s bootstrap. They show that no nontrivial cycle climbs and falls 91 times or fewer.</p>
 </header>
 <p>Eliahou's bound treats every cycle alike. A finer question is how often a cycle climbs. An <strong><span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle</strong> has <span class="m"><span class="nw short"><var class="in">m</var></span></span> local minima: it climbs and falls <span class="m"><span class="nw short"><var class="in">m</var></span></span> times on each trip round (see <a href="../map/#climbs-and-falls">the map</a>). The trivial cycle is a 1-cycle. This page explains why there are no other <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 91</span></span>. The code is in <code>cycles/steiner.py</code>, <code>sdw.py</code> and <code>mcycles.py</code>.</p>
 <a class="outline-card" href="/collatz/explore/why-cycles-climb-often.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why a Collatz cycle would have to climb and fall many times</span><span class="blurb">The argument that any cycle other than 1, 2, 1, … climbs and falls at least 92 times, as a list of short sentences. Open a sentence to see why it is true.</span></a>
@@ -134,49 +134,49 @@
 <tbody>
 <tr>
 <td>50</td>
-<td>8.6·10¹¹</td>
+<td>8.6·10<sup>11</sup></td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
 <td>80</td>
-<td>1.2·10¹⁸</td>
+<td>1.2·10<sup>18</sup></td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
 <td>87</td>
-<td>3.3·10¹⁹</td>
+<td>3.3·10<sup>19</sup></td>
 <td>1</td>
 <td>1</td>
 <td>0</td>
 </tr>
 <tr>
 <td>90</td>
-<td>1.3·10²⁰</td>
+<td>1.3·10<sup>20</sup></td>
 <td>4</td>
 <td>4</td>
 <td>0</td>
 </tr>
 <tr>
 <td>91</td>
-<td>2.1·10²⁰</td>
+<td>2.1·10<sup>20</sup></td>
 <td>7</td>
 <td>7</td>
 <td>0</td>
 </tr>
 <tr>
 <td>92</td>
-<td>3.4·10²⁰</td>
+<td>3.4·10<sup>20</sup></td>
 <td>11</td>
 <td>10</td>
 <td><strong>1</strong></td>
 </tr>
 <tr>
 <td>100</td>
-<td>1.46·10²²</td>
+<td>1.46·10<sup>22</sup></td>
 <td>536</td>
 <td>518</td>
 <td>18</td>
@@ -191,7 +191,7 @@
 <li>The smallest denominator in that window is a new, larger lower bound on <span class="m"><span class="nw short"><var>K</var></span></span>. Go back to step 2.</li>
 </ol>
 <p>For <span class="m"><span class="nw short"><var class="in">m</var> = 91</span></span> the loop chooses <span class="m"><span class="nw long"><var class="in">m</var>₂ = 47, 67, 77, 82, 86, 88, 91</span></span> in turn and ends at <span class="m"><span class="nw"><var>K</var> ≥ 7.942·10<sup>21</sup></span></span>. That is more than <span class="m"><span class="nw long"><var>K</var>₂(91) = 2.14·10<sup>20</sup></span></span>, so there is no 91-cycle. The code (<code>hercher_bootstrap</code>) reproduces this sequence step for step. It also re-derives the whole exclusion independently with the lattice search above. At Hercher's <span class="m"><span class="nw"><var>X</var>₀ = 695·2<sup>60</sup></span></span>, every <span class="m"><span class="nw short"><var class="in">m</var> ≤ 91</span></span> is excluded and <span class="m"><span class="nw short"><var class="in">m</var> = 92</span></span> is the first with survivors, exactly his boundary.</p>
-<h2 id="what-271-does-and-doesnt-change">What 2⁷¹ does and doesn't change</h2>
+<h2 id="what-271-does-and-doesnt-change">What 2<sup>71</sup> does and doesn't change</h2>
 <p>Barina's newer verification bound does <strong>not</strong> extend the result to <span class="m"><span class="nw short"><var class="in">m</var> = 92</span></span>. Exactly one candidate survives:</p>
 <div class="display"><span class="m"><span class="eq"><span class="nw"><var>K</var> = 205,632,218,873,398,596,256,</span> <span class="nw"><var>L</var> = 120,287,136,981,023,372,109</span></span></span></div>
 <p>This <span class="m"><span class="nw short"><var>K</var></span></span> is the denominator of the 43rd convergent of <span class="m"><span class="nw short">log₂ 3</span></span>, so <span class="m"><span class="nw short">2<sup><var>K</var> + <var>L</var></sup></span></span> is exceptionally close to <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>: <span class="m"><span class="nw"><var>Λ</var> ≈ 8.9·10<sup>−23</sup></span></span>. A cycle with these <span class="m"><span class="nw short"><var>K</var></span></span> and <span class="m"><span class="nw short"><var>L</var></span></span> would need <span class="m"><span class="nw">∑ 1/<var>n</var>ᵢ ≥ 0.63/<var>X</var>₀</span></span>. That is consistent with every published inequality, for instance a cycle with one local minimum just above <span class="m"><span class="nw short"><var>X</var>₀</span></span> that then grows almost as fast as it can. Only more verification, or a new idea, removes it.</p>
@@ -206,9 +206,9 @@
 </thead>
 <tbody>
 <tr>
-<td>2⁷¹ (Barina 2025)</td>
+<td>2<sup>71</sup> (Barina 2025)</td>
 <td>m ≤ 91</td>
-<td>K = q₄₃ ≈ 2.06·10²⁰</td>
+<td>K = q₄₃ ≈ 2.06·10<sup>20</sup></td>
 </tr>
 <tr>
 <td>2^73.87 ★</td>
@@ -223,7 +223,7 @@
 <tr>
 <td>2^81.05</td>
 <td>m ≤ 102</td>
-<td>K ≈ 3.115·10²²</td>
+<td>K ≈ 3.115·10<sup>22</sup></td>
 </tr>
 </tbody>
 </table>

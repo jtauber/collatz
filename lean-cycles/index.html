@@ -45,7 +45,7 @@
 <article>
 <header class="page-head">
   <h1>The cycle bound in Lean</h1>
-  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2^36, 40 times or fewer with no hypothesis at all.</p>
+  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean&#x27;s kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel&#x27;s own check of every number below 2^36, 40 times or fewer with no hypothesis at all.</p>
 </header>
 <p><a href="../prover/">The case-tree prover</a> works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error (<a href="../certainty/#floating-point-with-margins">certainty</a>). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in <code>terras/Cycles/</code>, beside <a href="../terras/">Terras's theorem</a>.</p>
 <blockquote>
@@ -121,7 +121,7 @@
 </tr>
 <tr>
 <td>0.54174</td>
-<td>about 6.2·10¹⁰</td>
+<td>about 6.2·10<sup>10</sup></td>
 <td>about 7 CPU-years (estimate)</td>
 <td>10 to 15 days (estimate)</td>
 </tr>
@@ -200,7 +200,7 @@
 </tbody>
 </table>
 <p>The <span class="m"><span class="nw short"><var class="in">K</var></span></span> bounds take the three-quarters window at the lower floor and the Farey step; Eliahou's needs the neighbours <span class="m"><span class="nw">16785921/10590737</span></span> and <span class="m"><span class="nw">301994/190537</span></span>. His form of the lengths, with <span class="m"><span class="nw short"><var>b</var> ≥ 1</span></span> and <span class="m"><span class="nw short"><var>a</var><var>c</var> = 0</span></span>, comes from the same window: it puts the pair (length, <span class="m"><span class="nw short"><var class="in">K</var></span></span>) strictly between the rays through <span class="m"><span class="nw long">(85137581, 53715833)</span></span> and <span class="m"><span class="nw">(301994, 190537)</span></span>, and the ray through <span class="m"><span class="nw long">(17087915, 10781274)</span></span> cuts that wedge into two wedges whose corner vectors have determinant 1, so the coordinates are whole numbers (<code>eliahou_lengths</code>). The climb bounds take the Theorem 21 route above. Hercher's floor, about <span class="m"><span class="nw short">2<sup>69.44</sup></span></span>, is just above the <span class="m"><span class="nw short">2<sup>69.41</sup></span></span> that the route needs for 92 climbs, and the strip there holds 2,071 points. From Simons and de Weger's floor the route goes two climbs past their own tests, which give at least 76 there (their 2005 version proved 69, from a smaller verification): the strip for at most 77 climbs holds 334 points, and at 78 one point survives.</p>
-<h3 id="ready-for-277">Ready for 2⁷⁷</h3>
+<h3 id="ready-for-277">Ready for 2<sup>77</sup></h3>
 <p>The kill takes the floor <span class="m"><span class="nw short">2<sup><var>e</var></sup></span></span> and the precision of the logs as parameters, so the same proof runs at any verification bound. Nobody has checked the conjecture up to <span class="m"><span class="nw short">2<sup>77</sup></span></span> yet, but <a href="../m-cycles/#what-271-does-and-doesnt-change">Angeltveit</a> estimates that it is within reach. Lean already proves what it would give:</p>
 <blockquote>
 <p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>77</sup> − 1</span></span> reaches 1, then every nontrivial cycle climbs and falls at least <strong>102</strong> times.</p>
@@ -377,7 +377,7 @@
     <text x="483.28" y="40" text-anchor="start" dominant-baseline="central" class="sv-legend">Hercher</text>
   </g>
 </svg>
-<figcaption>The fewest climbs (runs) that a nontrivial cycle can have, against the verification bound X₀ (log scale): by the route proved in Lean (Hercher&#x27;s Theorem 21 in our form, with the climbs outside its window charged four at a time, on the strip of lattice points), and by Hercher&#x27;s full method (every published test, his Theorem 14 included, run in Python with the measure proved in Lean). The thin lines mark where Lean proves it: from the kernel&#x27;s own checks, to 2²⁸ (31 climbs), 2³¹ (35), 2³⁶ (41) and 2³⁸ (44), and assuming a verification, at Simons and de Weger&#x27;s 5·2⁶⁰ (78), Hercher&#x27;s 695·2⁶⁰ (92), Barina&#x27;s 2⁷¹ (92) and 2⁷⁷ (102), which nobody has reached yet. Elsewhere the lines show what the same methods would give. Neither line is always lower: the Lean line charges a few climbs outside the window more tightly than Hercher&#x27;s Theorem 14, while his sharper floors inside the window, and his charge for long stretches, win elsewhere. The long flat stretches end where a fraction N/K very close to log₂ 3 has to be ruled out, since a cycle with those N and K would have 2^N and 3^K unusually close: for example K = 397,573,379 at 2^33.6, K = 6,586,818,670 at 2^37.1, K = 130,441,933,147,714,940 at 2^59.0, and the denominators of the 43rd and 45th convergents at 2^73.8 and 2^81.1. Each step is at the least multiple of 0.01 bits that suffices, computed by cycles/lean_hcert.py with quads (Lean) and cycles/run_mcycles.py (Hercher); RESULTS.md gives the commands.</figcaption></figure>
+<figcaption>The fewest climbs (runs) that a nontrivial cycle can have, against the verification bound X₀ (log scale): by the route proved in Lean (Hercher&#x27;s Theorem 21 in our form, with the climbs outside its window charged four at a time, on the strip of lattice points), and by Hercher&#x27;s full method (every published test, his Theorem 14 included, run in Python with the measure proved in Lean). The thin lines mark where Lean proves it: from the kernel&#x27;s own checks, to 2<sup>28</sup> (31 climbs), 2<sup>31</sup> (35), 2<sup>36</sup> (41) and 2<sup>38</sup> (44), and assuming a verification, at Simons and de Weger&#x27;s 5·2<sup>60</sup> (78), Hercher&#x27;s 695·2<sup>60</sup> (92), Barina&#x27;s 2<sup>71</sup> (92) and 2<sup>77</sup> (102), which nobody has reached yet. Elsewhere the lines show what the same methods would give. Neither line is always lower: the Lean line charges a few climbs outside the window more tightly than Hercher&#x27;s Theorem 14, while his sharper floors inside the window, and his charge for long stretches, win elsewhere. The long flat stretches end where a fraction N/K very close to log₂ 3 has to be ruled out, since a cycle with those N and K would have 2^N and 3^K unusually close: for example K = 397,573,379 at 2^33.6, K = 6,586,818,670 at 2^37.1, K = 130,441,933,147,714,940 at 2^59.0, and the denominators of the 43rd and 45th convergents at 2^73.8 and 2^81.1. Each step is at the least multiple of 0.01 bits that suffices, computed by cycles/lean_hcert.py with quads (Lean) and cycles/run_mcycles.py (Hercher); RESULTS.md gives the commands.</figcaption></figure>
 <p>mmusson/collatz checks every <span class="m"><span class="nw"><var>n</var> &lt; 293,601,280</span></span> in the kernel, a little beyond <span class="m"><span class="nw short">2<sup>28</sup></span></span>, with a residue sieve of its own. From that it proves the same <span class="m"><span class="nw short"><var class="in">K</var> ≥ 47,468</span></span> with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at <span class="m"><span class="nw short">2<sup>24</sup></span></span>, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, <code>mcycle_bound_uncond</code> is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.</p>
 <p>Since then, climbs charged two and three at a time have taken the same check to <span class="m"><span class="nw short">2<sup>38</sup></span></span> much further: Lean now proves at least 81 climbs with no hypothesis, and 125 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>. That work is on <a href="../frontier/">the frontier</a>.</p>
 <h2 id="the-lean-development">The Lean development</h2>
@@ -548,27 +548,27 @@
   <text x="339" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">HCert91.lean: 707 points,</text>
   <text x="339" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">kernel-checked</text>
   <text x="909" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">HCert101At77.lean: 1,329</text>
-  <text x="909" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2⁷⁷</text>
+  <text x="909" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2<tspan baseline-shift="super" font-size="70%">77</tspan></text>
   <text x="472.09" y="1041.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Hercher.lean: m ≥ 92; m ≥</text>
-  <text x="472.09" y="1059.8" text-anchor="middle" dominant-baseline="central" class="sv-label">102 at 2⁷⁷</text>
+  <text x="472.09" y="1059.8" text-anchor="middle" dominant-baseline="central" class="sv-label">102 at 2<tspan baseline-shift="super" font-size="70%">77</tspan></text>
   <text x="239" y="1123.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Classic.lean: each paper</text>
   <text x="239" y="1142" text-anchor="middle" dominant-baseline="central" class="sv-label">from its own floor</text>
   <text x="650.67" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Reach.lean: the residue</text>
   <text x="650.67" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">tree, made sound</text>
   <text x="699" y="210.5" text-anchor="middle" dominant-baseline="central" class="sv-label">Reach28 and Sieve28:</text>
-  <text x="699" y="228.7" text-anchor="middle" dominant-baseline="central" class="sv-label">every n &lt; 2²⁸ reaches 1</text>
+  <text x="699" y="228.7" text-anchor="middle" dominant-baseline="central" class="sv-label">every n &lt; 2<tspan baseline-shift="super" font-size="70%">28</tspan> reaches 1</text>
   <text x="549" y="1123.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Pairs.lean: two climbs at</text>
   <text x="549" y="1142" text-anchor="middle" dominant-baseline="central" class="sv-label">a time</text>
   <text x="599" y="1206" text-anchor="middle" dominant-baseline="central" class="sv-label">Quads.lean: four climbs</text>
   <text x="599" y="1224.2" text-anchor="middle" dominant-baseline="central" class="sv-label">at a time</text>
   <text x="189" y="1206" text-anchor="middle" dominant-baseline="central" class="sv-label">PCert30At28.lean: 583</text>
-  <text x="189" y="1224.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2²⁸</text>
+  <text x="189" y="1224.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2<tspan baseline-shift="super" font-size="70%">28</tspan></text>
   <text x="240.25" y="1288.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Uncond.lean: m ≥ 31, K ≥</text>
   <text x="240.25" y="1306.4" text-anchor="middle" dominant-baseline="central" class="sv-label">47,468, no hypothesis</text>
   <text x="650.25" y="1288.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Uncond36 and 38,</text>
-  <text x="650.25" y="1306.4" text-anchor="middle" dominant-baseline="central" class="sv-label">optional: m ≥ 44 at 2³⁸</text>
+  <text x="650.25" y="1306.4" text-anchor="middle" dominant-baseline="central" class="sv-label">optional: m ≥ 44 at 2<tspan baseline-shift="super" font-size="70%">38</tspan></text>
 </svg>
-<figcaption>The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel&#x27;s own check below 2²⁸ (or 2³¹, 2³³, 2³⁶, 2³⁸) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher&#x27;s window two at a time, for one more climb at 2²⁸, and Quads four at a time, for two more at 2³⁸. Musson is copied from mmusson/collatz.</figcaption></figure>
+<figcaption>The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel&#x27;s own check below 2<sup>28</sup> (or 2<sup>31</sup>, 2<sup>33</sup>, 2<sup>36</sup>, 2<sup>38</sup>) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher&#x27;s window two at a time, for one more climb at 2<sup>28</sup>, and Quads four at a time, for two more at 2<sup>38</sup>. Musson is copied from mmusson/collatz.</figcaption></figure>
 <table>
 <thead>
 <tr>
