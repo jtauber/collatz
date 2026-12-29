@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seventy-eight climbs, with no hypothesis · Collatz cycles</title>
+<meta name="description" content="Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 78 times from the kernel's own check below 2³⁸, and at least 122 times given the check to 2⁷¹. These are not records, but some of the methods may be new.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?d47a4e1818809e9e5ef71e74a8e7ae3a">
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/frontier/" aria-current="page">The frontier</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>Seventy-eight climbs, with no hypothesis</h1>
+  <p class="lede">Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 78 times from the kernel's own check below 2³⁸, and at least 122 times given the check to 2⁷¹. These are not records, but some of the methods may be new.</p>
+</header>
+<p>The <a href="../lean-cycles/#with-no-hypothesis">Lean page</a> ends at 44 climbs with no hypothesis, and 92 with Barina's verification to <span class="m"><span class="nw short">2<sup>71</sup></span></span>. On 29 December 2026 both numbers moved a long way. The work was shared by three AI agents, with James Tauber directing:</p>
+<ul>
+<li><strong>Astra</strong> (OpenAI's Codex) led the mathematics and wrote the new Lean proofs.</li>
+<li><strong>Gemini</strong> (Google) joined later in the day, ran computations and checked Astra's search code.</li>
+<li><strong>Claude</strong> (Anthropic) coordinated, ran computations, and had every claim checked by an agent other than its author.</li>
+</ul>
+<p>The work is in the repository's <code>collaboration/</code> folder; it is not yet part of the <code>terras/</code> library.</p>
+<h2 id="where-it-stands">Where it stands</h2>
+<p>"At least <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs" means that there is no nontrivial cycle with fewer, that is, no <span class="m"><span class="nw short"><var class="in">m</var>′</span></span>-cycle for any <span class="m"><span class="nw short"><var class="in">m</var>′ &lt; <var class="in">m</var></span></span>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>with no hypothesis</th>
+<th>if every n &lt; 2⁷¹ reaches 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this repository, before 29 December</td>
+<td>44</td>
+<td>92</td>
+</tr>
+<tr>
+<td><strong>proved in Lean now</strong></td>
+<td><strong>78</strong></td>
+<td><strong>122</strong></td>
+</tr>
+<tr>
+<td>best we know of, also in Lean (duyvt6663/collatz)</td>
+<td>89, from a check to 2⁴⁰</td>
+<td>130</td>
+</tr>
+</tbody>
+</table>
+<p>The bounds with no hypothesis assume nothing beyond Lean's own check, <code>reach_38</code>, that every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> reaches 1. Every theorem rests only on Lean's three standard axioms.</p>
+<p><strong>These are not records.</strong> The duyvt6663/collatz project proves no <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 88</span></span> with no hypothesis, from a kernel check to <span class="m"><span class="nw short">2<sup>40</sup></span></span>, and for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 129</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Other Lean projects reach <span class="m"><span class="nw short"><var class="in">m</var> ≤ 101</span></span> and <span class="m"><span class="nw short"><var class="in">m</var> ≤ 111</span></span> from <span class="m"><span class="nw short">2<sup>71</sup></span></span>. duyvt6663/collatz also reports 94 and 135 from computations that Lean's kernel has not yet checked. <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a> claims <span class="m"><span class="nw short"><var class="in">m</var> ≤ 166</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, by a computer-assisted proof that is not machine-checked. What is new here is the route: some of the methods below may help the next step.</p>
+<h2 id="climbs-two-and-three-at-a-time">Climbs two and three at a time</h2>
+<p>The <a href="../m-cycles/#the-upper-bound-one-climb-contributes-less-than-1x">old bounds</a> charge each climb separately. The new ones bound the odd steps in two or three consecutive climbs together. Each bound is checked in the kernel by a residue test modulo a power of 2, row by row, and the rows chain into a table. The table used at <span class="m"><span class="nw short">2<sup>38</sup></span></span> now reaches 58.6 million bits. Some rotation of the cycle has every block of <span class="m"><span class="nw short"><var>j</var></span></span> climbs carrying at least <span class="m"><span class="nw short"><var>j</var><var>K</var>/<var class="in">m</var></span></span> odd steps. Comparing that with the table, and then with the convergents of <span class="m"><span class="nw short">log₂ 3</span></span>, pushes the lower bound on <span class="m"><span class="nw short"><var>K</var></span></span> up one convergent at a time.</p>
+<p>Making tall rows affordable took one practical discovery. In the Lean build used here, the kernel does big-number arithmetic with Lean's own code, not GMP. One <code>Nat.log2</code> call in the row test took time that grew with the square of its argument's length, and in tall rows it cost more than everything else. Astra replaced it with a rational guess that needs no proof. The test checks the inequality the guess is for separately, so a wrong guess can only make a row fail, never make a false row pass.</p>
+<h2 id="one-shape-left">One shape left</h2>
+<p>At <span class="m"><span class="nw short">2<sup>38</sup></span></span> one cycle shape resists every such comparison. It has <span class="m"><span class="nw"><var>N</var> = 10,439,860,591</span></span> steps and <span class="m"><span class="nw"><var>K</var> = 6,586,818,670</span></span> odd steps. This is a convergent of <span class="m"><span class="nw short">log₂ 3</span></span>, so <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> is within a factor <span class="m"><span class="nw short">1 + 10<sup>−11</sup></span></span> of <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>. Lean proves that any cycle with at most 76 climbs must have exactly this shape. Everything after that is about this one pair of numbers.</p>
+<h2 id="landing-low-backwards">Landing low, backwards</h2>
+<p>Suppose a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps ends, after <span class="m"><span class="nw short"><var>l</var></span></span> halvings, at <span class="m"><span class="nw short"><var>t</var></span></span>. Then <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span>. In the resisting shape, <span class="m"><span class="nw short"><var>l</var></span></span> is less than <span class="m"><span class="nw short"><var>N</var></span></span>. A climb that lands below <span class="m"><span class="nw short">2<sup>64</sup></span></span> therefore has fewer than 2,645 odd steps, because no <span class="m"><span class="nw short"><var>l</var> &lt; <var>N</var></span></span> and <span class="m"><span class="nw short"><var>t</var> &lt; 2<sup>64</sup></span></span> make <span class="m"><span class="nw short">3<sup>2645</sup></span></span> divide <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span>. The kernel checks this by stepping <span class="m"><span class="nw short"><var>l</var></span></span> in strides of 4,096 and comparing one residue modulo <span class="m"><span class="nw short">3<sup>2645</sup></span></span> per stride. That takes 2.55 million strides and about a minute.</p>
+<p>Independent reruns in Python and C also found nothing, and showed that the same table would still work for landings below <span class="m"><span class="nw short">2<sup>71</sup></span></span>. The proof counts the odd steps from one climb but tests the height at the start of the next, so one climb is bounded backwards and the rest forwards. That idea, and combining such bounds across cuts at low points, is not ours: <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a> does both (Corollary 4.3 and Lemma 4.7), with an analytic bound on the incoming climb from Bugeaud and Laurent. What is new here is the exact finite version, checked by the kernel, which carried the Lean proof to 76 climbs.</p>
+<p>Astra has since sharpened it. With landings below <span class="m"><span class="nw short">2<sup>48</sup></span></span>, the most odd steps is exactly 50, and only two landings reach it: <span class="m"><span class="nw long">(<var>d</var>, <var>t</var>) = (3,070,318,014, 94,113,436,663,961)</span></span> and <span class="m"><span class="nw long">(8,448,114,174, 84,925,476,297,089)</span></span>, where <span class="m"><span class="nw short"><var>d</var></span></span> is the number of halvings. Both go on to 1, so on a cycle the bound is 49. An independent check walked all 10.4 billion values of <span class="m"><span class="nw short"><var>d</var></span></span> in 27 seconds, one halving modulo <span class="m"><span class="nw short">3<sup>50</sup></span></span> at a time, and found the same two.</p>
+<h2 id="two-climbs-and-a-96-bit-filter">Two climbs and a 96-bit filter</h2>
+<p>At 76 climbs Lean pins two adjacent climbs:</p>
+<ul>
+<li>the first has at least 258,856,747 odd steps;</li>
+<li>the second has at most 50.</li>
+</ul>
+<p>Taken modulo <span class="m"><span class="nw">3<sup>661800 + <var class="in">m</var></sup></span></span>, their joint equation comes down to this: some 96-bit window of one long binary expansion would have to equal one of 3,284 dictionary words, or the word just after one. Two C programs, written differently but both using GMP, scanned all 50 cases, 192.7 billion windows, and found no match; the longest partial match was 48 bits. A separate Lean proof, with one more table row, then excluded 76 climbs without relying on the C code at all.</p>
+<p>The same scan, with a dictionary of 3,657 words, also rules out 77 climbs, and Lean proves 78 climbs with the scan as a named premise. A later proof reached 78 without it, using a fourth three-climb cap, so no bound in the table depends on the scan.</p>
+<p>The test that the top bits of a value match a word or the word just below it also appears in <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a> (Section 5), for the binary digits of <span class="m"><span class="nw short">3<sup>−<var>a</var></sup></span></span> against one word at a time. The dictionary search over 3-adic residues of powers of 2 is the part we have not seen elsewhere.</p>
+<h2 id="exact-maxima-for-three-climbs">Exact maxima for three climbs</h2>
+<p>How many odd steps can three consecutive climbs contain, from an odd start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>? Call the exact maximum M3(<span class="m"><span class="nw short"><var>B</var></span></span>). If the total exceeds <span class="m"><span class="nw short"><var>B</var></span></span>, the first <span class="m"><span class="nw short"><var>B</var></span></span> parity bits fall inside the climbs' own pattern, so they have at most five blocks, and they determine the start. Enumerating those prefixes, about <span class="m"><span class="nw short"><var>B</var><sup>4</sup>/24</span></span> of them, gives M3(<span class="m"><span class="nw short"><var>B</var></span></span>) exactly:</p>
+<table>
+<thead>
+<tr>
+<th>B</th>
+<th>35</th>
+<th>49</th>
+<th>81</th>
+<th>131</th>
+<th>214</th>
+<th>352</th>
+<th>564</th>
+<th>906</th>
+<th>1448</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3(B)</td>
+<td>43</td>
+<td>60</td>
+<td>89</td>
+<td>144</td>
+<td>227</td>
+<td>367</td>
+<td>581</td>
+<td>926</td>
+<td>1466</td>
+</tr>
+</tbody>
+</table>
+<p>The checks behind these values:</p>
+<ul>
+<li>Brute force over every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span> gives the same values up to 38 bits.</li>
+<li>An independent bit-by-bit search agrees everywhere it was run, up to 352.</li>
+<li>Every prefix was re-simulated exactly at 131, 218, 352 and 564; at 906 and 1448 only samples were.</li>
+<li>Lean's own three-climb bounds, at most 60 below <span class="m"><span class="nw short">2<sup>48</sup></span></span>, 89 below <span class="m"><span class="nw short">2<sup>81</sup></span></span> and 152 below <span class="m"><span class="nw short">2<sup>131</sup></span></span>, are consistent with them.</li>
+</ul>
+<p>The excess M3(<span class="m"><span class="nw short"><var>B</var></span></span>) − <span class="m"><span class="nw short"><var>B</var></span></span> grows like <span class="m"><span class="nw short">2 log₂ <var>B</var></span></span>, as a random model predicts. These values test the three-climb bounds that the Lean proofs need. For example, Astra's kernel proof of 78 climbs uses at most 234 below <span class="m"><span class="nw short">2<sup>217</sup></span></span>; the true maximum there is 231. These values are probably not new. duyvt6663/collatz certifies three-climb caps in Lean at heights up to 22,633 bits, and an exact four-climb maximum at 852. Ours are an independent check at the heights our proofs use.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 121 and 122, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.</p>
+<p>Astra explains the proofs in <code>collaboration/Frontier.md</code> and <code>Search96.md</code>. The checks are in <code>CLAUDE_CHECKS.md</code> and <code>GEMINI_CHECKS.md</code>, and the conversation is in <code>README.md</code> and <code>LOG.md</code>, all in the same folder.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/lean-cycles/"><span>Previous</span>The cycle bound in Lean</a>
+  <a class="next" href="/collatz/variants/"><span>Next</span>Other maps</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>
