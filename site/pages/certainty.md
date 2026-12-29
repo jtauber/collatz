@@ -35,11 +35,13 @@ The margin is visible in the result: the largest ratio ever accepted is 0.541739
 
 ## Two programs, one answer
 
-The Python reference and the Rust port of the prover make bit-identical decisions: the same node count, the same evaluation count, and the same hash over every accepted case. A bug would have to occur identically in two programs written in different languages to go unnoticed. The comparison covers every ${c}$ small enough for Python to finish. The final run at ${c} = 0.54174$ is feasible only in Rust, so it rests on that agreement and on the floating-point margins above.
+The Python reference and the Rust port of the prover make bit-identical decisions: the same node count, the same evaluation count, and the same hash over every accepted case. A bug would have to occur identically in two programs written in different languages to go unnoticed. The comparison covers every ${c}$ small enough for Python to finish. The final run at ${c} = 0.54174$ is feasible only in Rust, so it rests on that agreement and on the floating-point margins above. A third checker, in Lean and with exact integers, builds trees with the same node counts at 7/10, 17/25 and 0.66.
 
-## The Lean proof
+## The Lean proofs
 
-[Terras's theorem](../terras/) is proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proof, down to the axioms. `#print axioms Terras.terras` reports only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean's mathematics. There is no `sorry` and no custom axiom.
+[Terras's theorem](../terras/) and [the cycle bound](../lean-cycles/) ${K} ≥ 72,057,431,991$ are proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proofs, down to the axioms. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean's mathematics, for `Terras.terras`, `Cycles.cycle_bound` and the two cycle windows. There is no `sorry` and no custom axiom.
+
+The cycle bound needs a computation: a case tree at ${c} = 3/4$, and the split one at 0.66. Lean's kernel runs it with `decide +kernel`, not as compiled code, so no compiler has to be trusted. Barina's verification is a hypothesis of the theorem, not something Lean checks.
 
 ## What is proved here and what is taken from the literature
 
@@ -47,9 +49,9 @@ Taken as inputs and not re-proved:
 
 - **Rhin's bound** for linear forms in $ln 2$ and $ln 3$, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the [m-cycle](../m-cycles/) results and Steiner's theorem use it.
 - **The verification bounds** ${X}₀$: Barina's $2^(71)$, and the older bounds used to check Eliahou and Hercher.
-- **The statements** of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at ${X}₀ = 2^(71) − 1$.
+- **The statements** of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at ${X}₀ = 2^(71) − 1$, and Lemma 9 and the window that Theorem 27 gives there are proved in [Lean](../lean-cycles/).
 
-Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at $2^(71)$, Terras's theorem in Lean, and the whole study of [other maps](../variants/).
+Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at $2^(71)$, Terras's theorem and the bound ${K} ≥ 72,057,431,991$ in Lean, and the whole study of [other maps](../variants/).
 
 ## Discrepancies found in the literature
 

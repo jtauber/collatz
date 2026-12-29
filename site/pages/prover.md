@@ -91,6 +91,8 @@ The tree grows very fast as ${c}$ approaches its limit. The final run made $4.78
 
 The Python module is the reference. The Rust port performs the same floating-point operations in the same order. The two are required to make **bit-identical decisions**: the same node count, the same evaluation count, and the same hash over every accepted case. They agreed for every ${c}$ compared, with and without the residue cap. The test suite repeats the comparison for ${c} = 7/10$ and $17/25$, the second also with a lowered cap, whenever the Rust binary has been built. The hash for the final run is `0x43a03603285829fb`, and any rerun must reproduce it. Only the Rust version is fast enough for the final run, so that run has no Python twin. Its trust rests on the agreement at smaller ${c}$ and on the floating-point argument. Why floating point is safe here is explained on [the certainty page](../certainty/#floating-point-with-margins).
 
+A third version, in Lean, uses exact integers in place of floating point and builds the same tree: 5,701, 82,663 and 1,092,945 nodes at ${c}$ = 7/10, 17/25 and 0.66. Lean proves it sound, and Lean's kernel runs it at ${c} = 3/4$ and 0.66. The kernel is far too slow for the final run, so the Lean proof stops at Eliahou's bound (see [the cycle bound in Lean](../lean-cycles/)).
+
 For comparison, Hercher needed five weeks on 8 cores for ${c} ≈ 0.406$ at ${X}₀ = 1536·2^(60)$. His smaller ${X}₀$ makes his tree much bigger.
 
 ## The next step is far away

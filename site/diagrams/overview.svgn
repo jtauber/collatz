@@ -15,6 +15,7 @@
       <rect id="tree"   class="idea"   width="176" label="Case-tree prover"/>
       <rect id="lat"    class="idea"   width="176" label="Lattice search for (K, N)"/>
       <rect id="kbound" class="result" width="176" label="K ≥ 137,528,045,312"/>
+      <rect id="klean"  class="result" width="176" label="K ≥ 72,057,431,991, in Lean"/>
       <rect id="mcyc"   class="result" width="176" label="No m-cycles for m ≤ 91"/>
       <rect id="st"     class="result" width="176" label="Only one 1-cycle"/>
     </contains>
@@ -36,6 +37,7 @@
   <connect from="ver" to="eli"/>
   <connect from="eli" to="tree"/>
   <connect from="tree" to="kbound"/>
+  <connect from="tree" to="klean"/>
   <connect from="cf" to="lat"/>
   <connect from="rhin" to="lat"/>
   <connect from="lat" to="mcyc"/>

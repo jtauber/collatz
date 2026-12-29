@@ -1,7 +1,7 @@
 ---
 title: Other maps
 description: The same methods run on 3n − 1 and 5n ± 1. Two of them have cycles besides 1, which shows that the bounds are sharp, and multiplying by 3 turns out to be the edge case for drift.
-order: 8
+order: 9
 highlight: a
 ---
 

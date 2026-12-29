@@ -36,7 +36,7 @@ The first row is Eliahou's own result. The code reproduces his numbers exactly, 
 
 The last two rows are the same. The window at $2^(71)$ is narrower, but not narrow enough to shut out 114,208,327,604/72,057,431,991, so the bound does not move. To get past it, the window has to shrink by a factor of about 0.54. That is what [the case-tree prover](../prover/) does, by proving more about the members than just that they exceed ${X}₀$.
 
-Eliahou's argument has also been checked in Lean, by the [solve-collatz](https://github.com/bohemian-miser/solve-collatz) project (`Collatz/Known/BarinaCycleBounds.lean`). With the verified range as a hypothesis, it proves the bound for $2^(68)$, and so for $2^(71)$: the same ${K} ≥ 72057431991$ and ${N} ≥ 114208327604$ as the table.
+Eliahou's argument has also been checked in Lean, by the [solve-collatz](https://github.com/bohemian-miser/solve-collatz) project (`Collatz/Known/BarinaCycleBounds.lean`). With the verified range as a hypothesis, it proves the bound for $2^(68)$, and so for $2^(71)$: the same ${K} ≥ 72057431991$ and ${N} ≥ 114208327604$ as the table. This repository proves the same bound in Lean by another route, through a verified version of the case-tree prover: see [the cycle bound in Lean](../lean-cycles/).
 
 ## The staircase
 

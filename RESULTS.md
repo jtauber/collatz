@@ -88,7 +88,8 @@ Taken as inputs (not re-proved):
 - Rhin's linear-forms bound Λ ≥ H^(−13.3), used as SdW Lemma 12. This is the transcendence input.
 - The verification bounds X₀ (Barina; Oliveira e Silva).
 - The statements of Hercher's Thms 14, 21 (with corrigendum), 27 and Lemma 9, and of SdW's
-  Lemmas 4–16. The code implements their statements and does not re-prove them.
+  Lemmas 4–16. The code implements their statements and does not re-prove them. (Lemma 9, and
+  the window that Thm 27 gives at X₀ = 2⁷¹ − 1, are proved in Lean in `terras/Cycles/`; see §5.)
 
 Rigour of the computations:
 - Every comparison in the bounds and searches uses interval arithmetic with directed rounding
@@ -154,6 +155,18 @@ Details of the c = 0.54174 run:
 - The full c = 0.54174 run is only feasible in Rust. Its rigor rests on the float-margin
   argument in §4 and the facts (F1)–(F3).
 - The block argument and Theorem 16 are Hercher's (proofs in his paper; not re-proved here).
+
+**In Lean** (`terras/Cycles/`, see `terras/README.md`). The checker is re-implemented with exact
+integers: a segment of t steps with o odd ones, from n₀, is good when 3·X₀·g ≤ c·o·3^o·n₀, where
+2^t·T^t(n₀) = 3^o·n₀ + g. Lean proves it sound, with (F1)–(F3) and Lemma 9 proved from the
+verification hypothesis, and proves the window p·log 2 ≤ K·(log 3 + c/(3X₀)) from it by a
+pigeonhole argument in place of the block argument. The tree has the same node counts as
+`tsum.py` at c = 7/10, 17/25 and 0.66 (5,701, 82,663 and 1,092,945). Lean's kernel runs it at
+c = 3/4 (3 nodes) and, split into 111 checks of at most 10,000 nodes, at c = 0.66 (5 to 6.5 min
+on 18 cores). With log 2 and log 3 proved to 30 places and a Farey step, `Cycles.cycle_bound`
+proves K ≥ 72,057,431,991 and N ≥ 114,208,327,604, with Barina's verification as a hypothesis
+and only Lean's standard axioms. c = 0.54174 is out of reach this way: its 6.2·10¹⁰ nodes would
+take about 7 CPU-years in the kernel.
 
 For comparison, Hercher needed 5 weeks on 8 cores for c ≈ 0.406 (X₀ = 1536·2⁶⁰). The smaller
 X₀ makes his tree much larger: by his own Remark 30, time grows about 1.5% per 2⁶⁰ step.

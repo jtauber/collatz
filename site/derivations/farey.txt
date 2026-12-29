@@ -1,0 +1,15 @@
+title: Why a fraction between neighbours has a large denominator
+highlight: K
+
+The fractions [[{p}/{q}]] and [[{p}′/{q}′]] are neighbours in the Stern–Brocot tree: their cross difference is 1.
+  {q}{p}′ − {p}{q}′ = 1
+
+Suppose [[{N}/{K}]] lies strictly between them. Cross-multiplying turns each inequality into a positive whole number.
+  {q}{N} − {p}{K} ≥ 1
+  {p}′{K} − {q}′{N} ≥ 1
+
+Multiply {K} by the cross difference, which is 1, and regroup the four terms.
+  {K} = {q}({p}′{K} − {q}′{N}) + {q}′({q}{N} − {p}{K})
+
+Each bracket is at least 1.
+  {K} ≥ {q} + {q}′

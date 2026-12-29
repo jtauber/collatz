@@ -2,12 +2,12 @@
 title: Running it, and references
 nav: Running it, and references
 description: How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.
-order: 9
+order: 10
 ---
 
 ## Reproducing the results
 
-The code, the results and the source of these pages are in the repository [jtauber/collatz](https://github.com/jtauber/collatz) on GitHub. Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.
+The code, the results and the source of these pages are in the repository [jtauber/collatz](https://github.com/jtauber/collatz) on GitHub. Everything except the Lean proofs and the Rust prover needs only the Python 3 standard library.
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -22,7 +22,16 @@ cargo build --release --manifest-path tsum-rs/Cargo.toml
 tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 ```
 
-The last one is the 29-minute proof of ${c} = 0.54174$ at $2^(71) − 1$. Its hash over accepted cases must come out as `0x43a03603285829fb`. The Lean proof builds with `lake build` in `terras/` (see [Terras's theorem](../terras/#the-lean-development)).
+The last one is the 29-minute proof of ${c} = 0.54174$ at $2^(71) − 1$. Its hash over accepted cases must come out as `0x43a03603285829fb`. The Lean proofs build in `terras/`:
+
+```bash
+cd terras
+lake exe cache get       # Mathlib build cache
+lake build               # Terras's theorem and the cycle bound
+lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
+```
+
+See [Terras's theorem](../terras/#the-lean-development) and [the cycle bound in Lean](../lean-cycles/#the-lean-development).
 
 ## Where things are
 
@@ -37,7 +46,8 @@ The last one is the 29-minute proof of ${c} = 0.54174$ at $2^(71) − 1$. Its ha
 | `cycles/mcycles.py` | lattice candidates, Hercher's tests, the bootstrap, the roadmap | [m-cycles](../m-cycles/) |
 | `cycles/tsum.py`, `tsum-rs/` | the case-tree prover, in Python and in Rust | [the prover](../prover/) |
 | `cycles/variants.py` | the census, 1-circuits and stopping times for an ± 1 | [other maps](../variants/) |
-| `terras/` | Terras's theorem in Lean 4 | [Terras](../terras/) |
+| `terras/Terras/` | Terras's theorem in Lean 4 | [Terras](../terras/) |
+| `terras/Cycles/`, `terras/split/` | the checker proved sound in Lean 4, the cycle bound, and the split checks | [the cycle bound in Lean](../lean-cycles/) |
 | `results/` | the output of every long run, as JSON and text | |
 | `RESULTS.md` | the findings, in one document | |
 

@@ -1,0 +1,26 @@
+<!-- The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina's verification enters only as a hypothesis of the final theorems. -->
+<diagram background="transparent">
+  <style>
+    .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+  </style>
+  <graph gap="30" row-gap="38">
+    <rect id="tr" class="file" width="230" label="Trajectory.lean: 2ᵗ Tᵗ(n) = 3ᵒ n + g, affine"/>
+    <rect id="fl" class="file" width="230" label="Floor.lean: facts F1 and F2, merge"/>
+    <rect id="ch" class="file" width="230" label="Checker.lean: the checker, cover and coverWith"/>
+    <rect id="so" class="file" width="230" label="Sound.lean: check_sound and split_sound"/>
+    <rect id="wi" class="file" width="230" label="Window.lean: pigeonhole and logs, window"/>
+    <rect id="c6" class="main" width="230" label="C066: split kernel check, the window at 0.66"/>
+    <rect id="ru" class="file" width="230" label="Run.lean: the kernel run at 3/4"/>
+    <rect id="lo" class="file" width="230" label="Logs.lean: log 2 and log 3 to 30 places"/>
+    <rect id="bo" class="main" width="230" label="Bound.lean: Farey step, cycle_bound"/>
+  </graph>
+  <connect from="tr" to="fl"/>
+  <connect from="fl" to="ch"/>
+  <connect from="ch" to="so"/>
+  <connect from="so" to="wi"/>
+  <connect from="wi" to="ru"/>
+  <connect from="wi" to="c6"/>
+  <connect from="ru" to="bo"/>
+  <connect from="lo" to="bo"/>
+</diagram>
