@@ -3,7 +3,7 @@
 <article>
 <header class="page-head">
   <h1>{{ frontmatter.title }}</h1>
-  {% if frontmatter.description %}<p class="lede">{{ frontmatter.description }}</p>{% endif %}
+  {% if frontmatter.description %}<p class="lede">{{ frontmatter.description | sup }}</p>{% endif %}
 </header>
 {{ content }}
 <footer class="pager">

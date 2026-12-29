@@ -154,6 +154,41 @@ def sup(text: str) -> str:
                            html.escape(text))
 
 
+SUP_DIGITS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "0123456789")
+SKIP_TAGS = {"script", "style", "code", "pre", "math", "title", "textarea"}
+TAG = re.compile(r"(<[^>]*>)")
+
+
+def sup_html(page: str) -> str:
+    """Runs of Unicode superscript digits in an HTML fragment's text become markup.
+
+    <sup> in HTML, and a raised <tspan> inside SVG, where <sup> means nothing. Tags,
+    attributes, and the text of code, scripts, styles and maths are left as they are."""
+    out, skip, svg = [], 0, 0
+    for part in TAG.split(page):
+        if part.startswith("<"):
+            name = re.match(r"</?\s*([a-zA-Z][\w:-]*)", part)
+            tag = name[1].lower() if name else ""
+            closing, selfclosing = part.startswith("</"), part.endswith("/>")
+            if tag in SKIP_TAGS and not selfclosing:
+                skip += -1 if closing else 1
+            if tag == "svg" and not selfclosing:
+                svg += -1 if closing else 1
+            out.append(part)
+        elif skip > 0:
+            out.append(part)
+        elif svg > 0:
+            out.append(SUPERSCRIPT.sub(lambda m: '<tspan baseline-shift="super" font-size="70%">'
+                                       + m[0].translate(SUP_DIGITS) + "</tspan>", part))
+        else:
+            out.append(SUPERSCRIPT.sub(lambda m: "<sup>" + m[0].translate(SUP_DIGITS) + "</sup>", part))
+    return "".join(out)
+
+
+def superscripts(ryland: Ryland, context: dict) -> dict:
+    return {**context, "content": sup_html(context["content"])}
+
+
 def chart(name: str) -> str:
     """charts/name.json drawn by charts.js, with the same numbers in a table under it.
 
@@ -319,10 +354,12 @@ def main() -> None:
             markdown(frontmatter=True),
             render_maths,
             directives,
+            superscripts,
             {"url": get_context("frontmatter.url", "/index.html" if page_file.stem == "index" else f"/{page_file.stem}/")},
             {"template_name": get_context("frontmatter.template_name", "page.html")},
         ))
     pages.sort(key=lambda p: p["frontmatter"].get("order", 99))
+    ryland.add_filter("sup", sup)
     ryland.set_global("source_url", SOURCE_URL)
     ryland.set_global("nav", [{"url": p["url"], "title": p["frontmatter"].get("nav", p["frontmatter"]["title"])} for p in pages])
     for context in ryland.paginated(pages, fields=["url", "frontmatter"]):
