@@ -32,6 +32,7 @@
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
   <li><a href="/collatz/certainty/">Certainty</a></li>
   <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
   <li><a href="/collatz/variants/">Other maps</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
@@ -50,13 +51,14 @@
 <li><b>Every other cycle is enormous</b>Any nontrivial cycle has at least 137,528,045,312 odd members and 217,976,794,617 steps of the shortcut map. This is an independent proof of Hercher's computer-assisted bound, at today's verification limit of <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</li>
 <li><b>No cycle with few climbs</b>No nontrivial cycle climbs and falls 91 times or fewer. The lattice search and Hercher's bootstrap were reproduced exactly, and one candidate survives for 92 climbs.</li>
 <li><b>Almost every number drops</b>Terras's 1976 theorem, that almost every number eventually goes below itself, is proved in Lean 4 with no gaps.</li>
+<li><b>The cycle bound, checked by Lean</b>The case-tree checker, rewritten with exact integers, is proved sound in Lean 4 and run by Lean's kernel. With Barina's verification as a hypothesis, it proves that any nontrivial cycle has at least 72,057,431,991 odd members.</li>
 <li><b>The bounds are sharp</b>On the maps <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> + 1</span></span>, which have nontrivial cycles, the same bound is exactly attained by the cycles that exist.</li>
 </ul>
 
-<figure class="diagram" role="img" aria-label="How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-cd591781" width="844" height="698.6" viewBox="0 0 844 698.6">
+<figure class="diagram" role="img" aria-label="How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-8e1fc229" width="844" height="716.8" viewBox="0 0 844 716.8">
 <style>
 <![CDATA[
-  .sv-d-cd591781 {
+  .sv-d-8e1fc229 {
     --sv-bg: #ffffff;
     --sv-node-fill: #ffffff;
     --sv-node-stroke: #333333;
@@ -73,14 +75,14 @@
     --sv-grid: #e5e7eb;
     --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  .sv-d-cd591781 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
-  .sv-d-cd591781 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
-  .sv-d-cd591781 .sv-panel { fill: var(--sv-panel-fill); stroke: var(--sv-panel-stroke); stroke-width: var(--sv-stroke-width); }
-  .sv-d-cd591781 .sv-arrowhead { fill: context-stroke; }
-  .sv-d-cd591781 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
-  .sv-d-cd591781 .sv-title { font-family: var(--sv-font); font-size: 13px; font-weight: 600; fill: var(--sv-title); }
+  .sv-d-8e1fc229 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8e1fc229 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8e1fc229 .sv-panel { fill: var(--sv-panel-fill); stroke: var(--sv-panel-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8e1fc229 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-8e1fc229 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  .sv-d-8e1fc229 .sv-title { font-family: var(--sv-font); font-size: 13px; font-weight: 600; fill: var(--sv-title); }
   @media (prefers-color-scheme: dark) {
-    .sv-d-cd591781 {
+    .sv-d-8e1fc229 {
       --sv-bg: #12151d;
       --sv-node-fill: #1b2030;
       --sv-node-stroke: #3b4256;
@@ -96,48 +98,50 @@
       --sv-grid: #2b3242;
     }
   }
-.sv-d-cd591781 .idea { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
-    .sv-d-cd591781 .result { fill: none; stroke: var(--rose); font-weight: 600; }
-    .sv-d-cd591781 .input { fill: none; stroke: rgb(var(--tint) / .9); stroke-dasharray: 4 3; }
+.sv-d-8e1fc229 .idea { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
+    .sv-d-8e1fc229 .result { fill: none; stroke: var(--rose); font-weight: 600; }
+    .sv-d-8e1fc229 .input { fill: none; stroke: rgb(var(--tint) / .9); stroke-dasharray: 4 3; }
 ]]>
 </style>
 <defs>
-  <marker id="sauv-arrow-cd591781" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+  <marker id="sauv-arrow-8e1fc229" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
     <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
   </marker>
 </defs>
-  <rect x="24" y="24" width="796" height="363.6" rx="12" class="sv-panel sv-rect"/>
-  <rect x="71.9" y="417.6" width="266.2" height="257" rx="12" class="sv-panel sv-rect"/>
-  <rect x="368.1" y="417.6" width="404" height="181" rx="12" class="sv-panel sv-rect"/>
-  <path d="M 151.61 115.9 L 225.54 185.1" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 476 125 L 357.54 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 321.47 115.9 L 316.08 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 305.11 207.2 L 289.43 248.3" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 276.67 286.3 L 264.75 327.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 520 125 L 520 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 672 115.9 L 564 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 520 207.2 L 520 245.2" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 716 115.9 L 716 166.1" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 175.9 494.2 L 175.9 532.2" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 175.9 576.4 L 175.9 614.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 498.45 500.4 L 543.75 538.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
-  <path d="M 645.45 497.3 L 596.45 538.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <rect x="24" y="24" width="796" height="381.8" rx="12" class="sv-panel sv-rect"/>
+  <rect x="71.9" y="435.8" width="266.2" height="257" rx="12" class="sv-panel sv-rect"/>
+  <rect x="368.1" y="435.8" width="404" height="181" rx="12" class="sv-panel sv-rect"/>
+  <path d="M 171.13 115.9 L 263.04 163" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 432 93.8 L 394.16 185.1" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 319.68 115.9 L 310.48 163" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 291.78 207.2 L 265.02 248.3" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 226.71 286.3 L 158.17 336.5" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 267.5 286.3 L 299.62 327.4" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 520 125 L 520 163" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 672 115.9 L 564 163" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 520 207.2 L 520 245.2" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 716 115.9 L 716 166.1" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 175.9 512.4 L 175.9 550.4" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 175.9 594.6 L 175.9 632.6" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 498.45 518.6 L 543.75 556.6" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
+  <path d="M 645.45 515.5 L 596.45 556.6" class="sv-edge" marker-end="url(#sauv-arrow-8e1fc229)"/>
   <rect x="40" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
   <rect x="432" y="62.6" width="176" height="62.4" rx="6" class="sv-node sv-rect idea"/>
   <rect x="236" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect input"/>
   <rect x="628" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect input"/>
-  <rect x="225.54" y="163" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="194.18" y="248.3" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="218.16" y="163" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="164.66" y="248.3" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
   <rect x="432" y="163" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="170.35" y="327.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="40" y="336.5" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="236" y="327.4" width="176" height="62.4" rx="6" class="sv-node sv-rect result"/>
   <rect x="432" y="245.2" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
   <rect x="628" y="166.1" width="176" height="38" rx="6" class="sv-node sv-rect result"/>
-  <rect x="87.9" y="456.2" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="87.9" y="532.2" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="87.9" y="614.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
-  <rect x="384.1" y="456.2" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="580.1" y="459.3" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
-  <rect x="482.1" y="538.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="87.9" y="474.4" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="87.9" y="550.4" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="87.9" y="632.6" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="384.1" y="474.4" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="580.1" y="477.5" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="482.1" y="556.6" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
   <text x="40" y="40.1" text-anchor="start" dominant-baseline="central" class="sv-title">Cycles: how long must one be?</text>
   <text x="128" y="84.7" text-anchor="middle" dominant-baseline="central" class="sv-label">The product</text>
   <text x="128" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">formula</text>
@@ -148,28 +152,31 @@
   <text x="324" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">1 (Barina)</text>
   <text x="716" y="84.7" text-anchor="middle" dominant-baseline="central" class="sv-label">Rhin's bound on N</text>
   <text x="716" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">log 2 − K log 3</text>
-  <text x="313.54" y="176" text-anchor="middle" dominant-baseline="central" class="sv-label">Eliahou's interval</text>
-  <text x="313.54" y="194.2" text-anchor="middle" dominant-baseline="central" class="sv-label">for N/K</text>
-  <text x="282.18" y="267.3" text-anchor="middle" dominant-baseline="central" class="sv-label">Case-tree prover</text>
+  <text x="306.16" y="176" text-anchor="middle" dominant-baseline="central" class="sv-label">Eliahou's interval</text>
+  <text x="306.16" y="194.2" text-anchor="middle" dominant-baseline="central" class="sv-label">for N/K</text>
+  <text x="252.66" y="267.3" text-anchor="middle" dominant-baseline="central" class="sv-label">Case-tree prover</text>
   <text x="520" y="176" text-anchor="middle" dominant-baseline="central" class="sv-label">Lattice search for</text>
   <text x="520" y="194.2" text-anchor="middle" dominant-baseline="central" class="sv-label">(K, N)</text>
-  <text x="258.35" y="340.4" text-anchor="middle" dominant-baseline="central" class="sv-label">K ≥</text>
-  <text x="258.35" y="358.6" text-anchor="middle" dominant-baseline="central" class="sv-label">137,528,045,312</text>
+  <text x="128" y="349.5" text-anchor="middle" dominant-baseline="central" class="sv-label">K ≥</text>
+  <text x="128" y="367.7" text-anchor="middle" dominant-baseline="central" class="sv-label">137,528,045,312</text>
+  <text x="324" y="340.4" text-anchor="middle" dominant-baseline="central" class="sv-label">K ≥</text>
+  <text x="324" y="358.6" text-anchor="middle" dominant-baseline="central" class="sv-label">72,057,431,991, in</text>
+  <text x="324" y="376.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Lean</text>
   <text x="520" y="258.2" text-anchor="middle" dominant-baseline="central" class="sv-label">No m-cycles for m</text>
   <text x="520" y="276.4" text-anchor="middle" dominant-baseline="central" class="sv-label">≤ 91</text>
   <text x="716" y="185.1" text-anchor="middle" dominant-baseline="central" class="sv-label">Only one 1-cycle</text>
-  <text x="87.9" y="433.7" text-anchor="start" dominant-baseline="central" class="sv-title">Density: do most numbers fall?</text>
-  <text x="175.9" y="475.2" text-anchor="middle" dominant-baseline="central" class="sv-label">The shift lemma</text>
-  <text x="175.9" y="545.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Counting parity</text>
-  <text x="175.9" y="563.4" text-anchor="middle" dominant-baseline="central" class="sv-label">vectors</text>
-  <text x="175.9" y="627.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Terras's theorem,</text>
-  <text x="175.9" y="645.6" text-anchor="middle" dominant-baseline="central" class="sv-label">in Lean</text>
-  <text x="384.1" y="433.7" text-anchor="start" dominant-baseline="central" class="sv-title">Other maps: 3n − 1, 5n ± 1</text>
-  <text x="472.1" y="469.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Census of small</text>
-  <text x="472.1" y="487.4" text-anchor="middle" dominant-baseline="central" class="sv-label">cycles</text>
-  <text x="668.1" y="478.3" text-anchor="middle" dominant-baseline="central" class="sv-label">Stopping times</text>
-  <text x="570.1" y="551.4" text-anchor="middle" dominant-baseline="central" class="sv-label">The bounds are</text>
-  <text x="570.1" y="569.6" text-anchor="middle" dominant-baseline="central" class="sv-label">sharp there</text>
+  <text x="87.9" y="451.9" text-anchor="start" dominant-baseline="central" class="sv-title">Density: do most numbers fall?</text>
+  <text x="175.9" y="493.4" text-anchor="middle" dominant-baseline="central" class="sv-label">The shift lemma</text>
+  <text x="175.9" y="563.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Counting parity</text>
+  <text x="175.9" y="581.6" text-anchor="middle" dominant-baseline="central" class="sv-label">vectors</text>
+  <text x="175.9" y="645.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Terras's theorem,</text>
+  <text x="175.9" y="663.8" text-anchor="middle" dominant-baseline="central" class="sv-label">in Lean</text>
+  <text x="384.1" y="451.9" text-anchor="start" dominant-baseline="central" class="sv-title">Other maps: 3n − 1, 5n ± 1</text>
+  <text x="472.1" y="487.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Census of small</text>
+  <text x="472.1" y="505.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycles</text>
+  <text x="668.1" y="496.5" text-anchor="middle" dominant-baseline="central" class="sv-label">Stopping times</text>
+  <text x="570.1" y="569.6" text-anchor="middle" dominant-baseline="central" class="sv-label">The bounds are</text>
+  <text x="570.1" y="587.8" text-anchor="middle" dominant-baseline="central" class="sv-label">sharp there</text>
 </svg>
 <figcaption>How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results.</figcaption></figure>
 <h2 id="how-to-read-these-pages">How to read these pages</h2>
@@ -190,6 +197,7 @@
 <li><a href="prover/">The case-tree prover</a>: Hercher's sum bound, proved at <span class="m"><span class="nw short">2<sup>71</sup></span></span> by a search through a tree of 61.8 billion patterns.</li>
 <li><a href="certainty/">Certainty</a>: interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.</li>
 <li><a href="terras/">Terras's theorem in Lean</a>: parity vectors, the shift lemma, and why almost every number drops.</li>
+<li><a href="lean-cycles/">The cycle bound in Lean</a>: the checker proved sound, run by Lean's kernel, and the Farey step to <span class="m"><span class="nw"><var class="in">K</var> ≥ 72,057,431,991</span></span>.</li>
 <li><a href="variants/">Other maps</a>: <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> ± 1</span></span>, where the bounds meet real cycles, and where numbers drift upward.</li>
 <li><a href="references/">Running it, and references</a>.</li>
 </ol>

@@ -32,6 +32,7 @@
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
   <li><a href="/collatz/certainty/">Certainty</a></li>
   <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
   <li><a href="/collatz/variants/">Other maps</a></li>
   <li><a href="/collatz/references/" aria-current="page">Running it, and references</a></li>
   </ol>
@@ -44,7 +45,7 @@
   <p class="lede">How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.</p>
 </header>
 <h2 id="reproducing-the-results">Reproducing the results</h2>
-<p>The code, the results and the source of these pages are in the repository <a href="https://github.com/jtauber/collatz">jtauber/collatz</a> on GitHub. Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.</p>
+<p>The code, the results and the source of these pages are in the repository <a href="https://github.com/jtauber/collatz">jtauber/collatz</a> on GitHub. Everything except the Lean proofs and the Rust prover needs only the Python 3 standard library.</p>
 <pre><code class="language-bash">python3 -m unittest discover -s tests -v
 </code></pre>
 <p>That runs 37 tests in about 20 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:</p>
@@ -53,7 +54,13 @@ python3 -m cycles.run_variants --json results/variants.json --txt results/varian
 cargo build --release --manifest-path tsum-rs/Cargo.toml
 tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 </code></pre>
-<p>The last one is the 29-minute proof of <span class="m"><span class="nw short"><var>c</var> = 0.54174</span></span> at <span class="m"><span class="nw short">2<sup>71</sup> − 1</span></span>. Its hash over accepted cases must come out as <code>0x43a03603285829fb</code>. The Lean proof builds with <code>lake build</code> in <code>terras/</code> (see <a href="../terras/#the-lean-development">Terras's theorem</a>).</p>
+<p>The last one is the 29-minute proof of <span class="m"><span class="nw short"><var>c</var> = 0.54174</span></span> at <span class="m"><span class="nw short">2<sup>71</sup> − 1</span></span>. Its hash over accepted cases must come out as <code>0x43a03603285829fb</code>. The Lean proofs build in <code>terras/</code>:</p>
+<pre><code class="language-bash">cd terras
+lake exe cache get       # Mathlib build cache
+lake build               # Terras's theorem and the cycle bound
+lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
+</code></pre>
+<p>See <a href="../terras/#the-lean-development">Terras's theorem</a> and <a href="../lean-cycles/#the-lean-development">the cycle bound in Lean</a>.</p>
 <h2 id="where-things-are">Where things are</h2>
 <table>
 <thead>
@@ -110,9 +117,14 @@ tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
 <td><a href="../variants/">other maps</a></td>
 </tr>
 <tr>
-<td><code>terras/</code></td>
+<td><code>terras/Terras/</code></td>
 <td>Terras's theorem in Lean 4</td>
 <td><a href="../terras/">Terras</a></td>
+</tr>
+<tr>
+<td><code>terras/Cycles/</code>, <code>terras/split/</code></td>
+<td>the checker proved sound in Lean 4, the cycle bound, and the split checks</td>
+<td><a href="../lean-cycles/">the cycle bound in Lean</a></td>
 </tr>
 <tr>
 <td><code>results/</code></td>

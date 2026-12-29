@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cycle bound in Lean · Collatz cycles</title>
+<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?a0d188da555cc4968e472fddaac82eae">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/lean-cycles/" aria-current="page">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>The cycle bound in Lean</h1>
+  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search.</p>
+</header>
+<p><a href="../prover/">The case-tree prover</a> works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error (<a href="../certainty/#floating-point-with-margins">certainty</a>). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in <code>terras/Cycles/</code>, beside <a href="../terras/">Terras's theorem</a>.</p>
+<blockquote>
+<p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>71</sup> − 1</span></span> reaches 1, then every nontrivial cycle has at least <strong>72,057,431,991</strong> odd members and at least <strong>114,208,327,604</strong> members.</p>
+</blockquote>
+<pre><code class="language-lean">theorem cycle_bound {x p : ℕ} (hx : 0 &lt; x) (hp : 0 &lt; p) (hcyc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    72057431991 ≤ oddCount p x ∧ 114208327604 ≤ p
+</code></pre>
+<p>Here <code>T</code> is the shortcut map, <code>x</code> is a member of the cycle, <code>p</code> is its length <span class="m"><span class="nw short"><var>N</var></span></span> and <code>oddCount p x</code> is its number of odd members <span class="m"><span class="nw short"><var class="in">K</var></span></span>. Barina's verification enters as the hypothesis <code>hreach</code>. It is a computation from 2025 that Lean does not repeat. <code>#print axioms Cycles.cycle_bound</code> lists only Lean's three standard axioms.</p>
+<p>This is <a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it was already in Lean, in <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>. What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span>. The last section explains why that computation is out of reach for now.</p>
+<h2 id="good-segments-exactly">Good segments, exactly</h2>
+<p>The prover adds up run sums of <span class="m"><span class="nw short">1/<var>n</var></span></span> with floating-point bounds. The Lean version uses the affine form of a trajectory instead. After <span class="m"><span class="nw short"><var>t</var></span></span> steps from <span class="m"><span class="nw short"><var>n</var></span></span>, <span class="m"><span class="nw short"><var>o</var></span></span> of them odd,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>t</var></sup> <var>T</var><sup><var>t</var></sup>(<var>n</var>) = 3<sup><var>o</var></sup> <var>n</var> + <var>g</var></span></span></span></div>
+<p>where the whole number <span class="m"><span class="nw short"><var>g</var></span></span> depends only on the parities of the steps (<code>affine</code>, in <code>Trajectory.lean</code>). Divided by <span class="m"><span class="nw short">3<sup><var>o</var></sup> <var>n</var></span></span>, the left side is the product of the factors <span class="m"><span class="nw short">1 + 1/(3<var>x</var>)</span></span> over the odd members <span class="m"><span class="nw short"><var>x</var></span></span> of the segment, so <span class="m"><span class="nw short"><var>g</var>/(3<sup><var>o</var></sup><var>n</var>)</span></span> is how far that product exceeds 1. A segment from <span class="m"><span class="nw short"><var>n</var></span></span> is <strong>good</strong> for the constant <span class="m"><span class="nw short"><var>c</var></span></span> when the excess is at most <span class="m"><span class="nw short"><var>c</var><var>o</var>/(3<var>X</var>₀)</span></span>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">3 <var>X</var>₀ <var>g</var> ≤ <var>c</var> <var>o</var> 3<sup><var>o</var></sup> <var>n</var></span></span></span></div>
+<p>With <span class="m"><span class="nw short"><var>c</var></span></span> a fraction, this is a comparison of whole numbers, and nothing is rounded. The checker splits on blocks of <span class="m"><span class="nw short"><var>k</var></span></span> odd and <span class="m"><span class="nw short"><var>l</var></span></span> even steps exactly as the prover does, and uses the same three facts about a cycle's members. Lean proves all three. (F1) and (F2) come from the hypothesis <code>hreach</code>, (F2) through Hercher's Lemma 9 (<code>merge</code>, in <code>Floor.lean</code>), and (F3) from <a href="../terras/#parity-vectors">the shift lemma</a>.</p>
+<p>There is one difference from the prover. Here a good segment may end at any odd member, not only at a local minimum, so the prover's extra test on a climb taken all at once ("more odd steps cannot hurt") is not needed. Dropping it changes nothing. At <span class="m"><span class="nw short"><var>c</var></span></span> = 7/10, 17/25 and 0.66 the Lean checker's tree has exactly as many nodes as the prover's: 5,701, 82,663 and 1,092,945. At 3/4 the exact test accepts a little more, and the tree has 3 nodes instead of 6.</p>
+<h2 id="from-segments-to-the-window">From segments to the window</h2>
+<p><code>check_sound</code> says that if the checker accepts, every odd member of a nontrivial cycle starts a good segment. <code>window</code> turns that into the window for <span class="m"><span class="nw short"><var>N</var>/<var class="in">K</var></span></span>, by a route different from the prover's greedy cutting.</p>
+<p>The <strong>defect</strong> of a segment of <span class="m"><span class="nw short"><var>t</var></span></span> steps from <span class="m"><span class="nw short"><var>y</var></span></span>, with <span class="m"><span class="nw short"><var>o</var></span></span> odd steps, is</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>D</var> = <var>t</var> log 2 + log <var>T</var><sup><var>t</var></sup>(<var>y</var>) − log <var>y</var> − <var>o</var> log 3 − <var>c</var><var>o</var>/(3<var>X</var>₀)</span></span></span></div>
+<p>It is additive: the defect of <span class="m"><span class="nw short"><var>t</var>₁ + <var>t</var>₂</span></span> steps is the sum of the two defects. And it is at most 0 on a good segment, because <span class="m"><span class="nw">log(1 + <var>u</var>) ≤ <var>u</var></span></span>. Now chain good segments round the cycle, each starting where the last one ended. Two of the first <span class="m"><span class="nw short"><var>N</var> + 1</span></span> endpoints agree modulo <span class="m"><span class="nw short"><var>N</var></span></span>, so the segments between them go round the cycle a whole number <span class="m"><span class="nw short"><var>m</var> ≥ 1</span></span> of times. Their defects add up to <span class="m"><span class="nw short"><var>m</var></span></span> times the defect of the whole cycle, which is therefore at most 0. Round a whole cycle the two log terms cancel, and what is left is</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>N</var> log 2 ≤ <var class="in">K</var> (log 3 + <var>c</var>/(3 <var>X</var>₀))</span></span></span></div>
+<p>This is the window of <a href="../eliahou/#a-sharper-form-of-the-window">the Eliahou page</a>, with <span class="m"><span class="nw short"><var>c</var>/<var>X</var>₀</span></span> in place of the average of <span class="m"><span class="nw short">1/<var>n</var>ᵢ</span></span>.</p>
+<h2 id="the-farey-step">The Farey step</h2>
+<p>The other side of the window is exact. In a cycle <span class="m"><span class="nw">2<sup><var>N</var></sup> <var>x</var> = 3<sup><var class="in">K</var></sup> <var>x</var> + <var>g</var></span></span> with <span class="m"><span class="nw short"><var>g</var> ≥ <var class="in">K</var> ≥ 1</span></span>, so <span class="m"><span class="nw">3<sup><var class="in">K</var></sup> &lt; 2<sup><var>N</var></sup></span></span>. With Barina's bound and <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, the two sides put <span class="m"><span class="nw short"><var>N</var>/<var class="in">K</var></span></span> strictly between two neighbouring fractions of the <a href="../fractions/#the-stern-brocot-tree">Stern–Brocot tree</a>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">103768467013/65470613321 &lt; <var>N</var>/<var class="in">K</var> &lt; 10439860591/6586818670</span></span></span></div>
+<p>Their cross difference is <span class="m"><span class="nw long">65470613321 × 10439860591 − 103768467013 × 6586818670 = 1</span></span>. Any fraction strictly between two neighbours has a large denominator:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"The fractions <span class=\"m\"><span class=\"nw short\"><var>p</var>/<var>q</var></span></span> and <span class=\"nw short\"><span class=\"m\"><var>p</var></span>′<span class=\"m\">/<var>q</var></span>′</span> are neighbours in the Stern–Brocot tree: their cross difference is <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]]],"pieces":[{"html":"<span class=\"m\"><var>q</var><var>p</var></span>′"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var>q</var></span>′"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Suppose <span class=\"m\"><span class=\"nw short\"><var>N</var>/<var class=\"in\">K</var></span></span> lies strictly between them. Cross-multiplying turns each inequality into a positive whole number.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]],[["",[5,6,7,8,9]]]],"pieces":[{"html":"<span class=\"m\"><var>q</var><var>N</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var>p</var></span>′<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>q</var></span>′<span class=\"m\"><var>N</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,1,0,1],[4,4,0,1]]}]},{"says":"Multiply <span class=\"m\"><var class=\"in\">K</var></span> by the cross difference, which is <span class=\"m\">1</span>, and regroup the four terms.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,6,7,8]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>(<span class=\"m\"><var>p</var></span>′<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>q</var></span>′<span class=\"m\"><var>N</var></span>)"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>′(<span class=\"m\"><var>q</var><var>N</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var class=\"in\">K</var></span>)"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[6,7,0,1]]}]},{"says":"Each bracket is at least <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>′"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[5,3,0,1]]}]}]}),
+"Why a fraction between neighbours has a large denominator");
+</script></div>
+<p>The same regrouping gives <span class="m"><span class="nw short"><var>N</var> ≥ <var>p</var> + <var>p</var>′</span></span>. So <span class="m"><span class="nw long"><var class="in">K</var> ≥ 65470613321 + 6586818670 = 72057431991</span></span> and <span class="m"><span class="nw long"><var>N</var> ≥ 103768467013 + 10439860591 = 114208327604</span></span>. Their mediant, 114208327604/72057431991, is the fraction on the Eliahou page. In Lean this step is <code>farey</code>, a few lines long.</p>
+<h2 id="logarithms-to-thirty-places">Logarithms to thirty places</h2>
+<p>The two strict inequalities hold with very little room, so they need log 2 and log 3 to about <span class="m"><span class="nw short">2.7·10<sup>−23</sup></span></span>. Lean's mathematical library, Mathlib, bounds <span class="m"><span class="nw short">log(1 − <var>x</var>)</span></span> by its Taylor polynomial, and</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">log 2 = −log(8/9) − 2 log(3/4),</span> <span class="nw">log 3 = −2 log(8/9) − 3 log(3/4)</span></span></span></div>
+<p>With <span class="m"><span class="nw short"><var>x</var> = 1/9</span></span> and 33 terms, and <span class="m"><span class="nw short"><var>x</var> = 1/4</span></span> and 52 terms, the error is below <span class="m"><span class="nw short">10<sup>−31</sup></span></span>. Lean evaluates both polynomials exactly, as fractions, in a few seconds (<code>Logs.lean</code>).</p>
+<h2 id="how-far-the-kernel-goes">How far the kernel goes</h2>
+<p><code>decide +kernel</code> makes Lean's kernel run the checker itself. Nothing is trusted beyond the kernel, and in particular no compiled code (<code>native_decide</code>). That is slow. On an 18-core machine with 128 GB:</p>
+<table>
+<thead>
+<tr>
+<th>c</th>
+<th>nodes</th>
+<th>kernel</th>
+<th>compiled, one core</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3/4</td>
+<td>3</td>
+<td>about 1 s</td>
+<td>under 1 ms</td>
+</tr>
+<tr>
+<td>7/10</td>
+<td>5,701</td>
+<td>14 s</td>
+<td>0.1 s</td>
+</tr>
+<tr>
+<td>17/25</td>
+<td>82,663</td>
+<td>7 min, 29 GB, one check</td>
+<td>1.6 s</td>
+</tr>
+<tr>
+<td>0.66</td>
+<td>1,092,945</td>
+<td>5 to 6.5 min on 18 cores, split into 111 checks</td>
+<td>16 to 22 s</td>
+</tr>
+<tr>
+<td>0.54174</td>
+<td>about 6.2·10¹⁰</td>
+<td>about 7 CPU-years (estimate)</td>
+<td>10 to 15 days (estimate)</td>
+</tr>
+</tbody>
+</table>
+<p><code>cycle_bound</code> uses <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, Hercher's Theorem 27, where the tree has 3 nodes. A smaller <span class="m"><span class="nw short"><var>c</var></span></span> would not help. Every <span class="m"><span class="nw short"><var>c</var></span></span> from 1 down to just above 0.5417437… gives the same <span class="m"><span class="nw short"><var class="in">K</var></span></span>, because the window must shrink past the next step of <a href="../eliahou/#the-staircase">the staircase</a> before the bound moves. At <span class="m"><span class="nw short"><var>c</var> = 1</span></span> no tree is needed at all.</p>
+<p>In one check the kernel's memory grows by about 350 KB a node, so 0.66 would need about 390 GB. A <strong>split check</strong> avoids that. The kernel checks the top of the tree with the subtrees below chosen cut points counted as done (<code>coverWith</code>), and checks each of those subtrees in a declaration of its own. <code>split_sound</code> proves that the pieces together are as good as one check. At <span class="m"><span class="nw short"><var>c</var> = 0.66</span></span> the cuts leave 237 nodes on top and 531 subtrees, packed into 110 groups of at most 10,000 nodes. Lean's build tool checks the groups in parallel, in 5 to 6.5 minutes on 18 cores and about 3 GB each. The result, <code>Cycles.C066.window</code>, is the window at <span class="m"><span class="nw short"><var>c</var> = 33/50</span></span>.</p>
+<h2 id="the-step-out-of-reach">The step out of reach</h2>
+<p>The prover's bound <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span> needs <span class="m"><span class="nw"><var>c</var> ≤ 0.5417437…</span></span> and a tree of about <span class="m"><span class="nw short">6.2·10<sup>10</sup></span></span> nodes. At 3.5 ms of kernel time a node, the rate measured at 0.66, that is about 7 CPU-years, or 7 months on this machine even when split. It would also take about 6 million modules, and the top check, which finds the cut points by searching a list, would have to find them by path. Compiled code would take 10 to 15 days on one core and about a day on 18, but then the compiler is trusted as well as the kernel. For now the Lean proof stops at Eliahou's bound, and the prover's step rests on <a href="../certainty/#floating-point-with-margins">the floating-point argument</a>.</p>
+<h2 id="the-lean-development">The Lean development</h2>
+<figure class="diagram" role="img" aria-label="The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-a6f45b3b" width="615.5" height="603.6" viewBox="0 0 615.5 603.6">
+<style>
+<![CDATA[
+  .sv-d-a6f45b3b {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-a6f45b3b .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-a6f45b3b .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-a6f45b3b .sv-arrowhead { fill: context-stroke; }
+  .sv-d-a6f45b3b .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-a6f45b3b {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-a6f45b3b .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .sv-d-a6f45b3b .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-a6f45b3b" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+    <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
+  </marker>
+</defs>
+  <path d="M 161.38 68.2 L 170.53 106.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 180.64 150.4 L 188.88 188.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 204.52 250.8 L 215.33 288.8" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 229.94 333 L 244.24 371" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 291.93 415.2 L 359.63 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 222.03 415.2 L 169.53 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 419.84 497.4 L 455.66 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <path d="M 432.98 68.2 L 432.98 73.2 Q 432.98 78.2 434.19 83.05 L 521.82 434.47 Q 524 443.2 524 452.2 L 524 498.4 Q 524 507.4 515.58 510.59 L 481.18 523.63 Q 476.5 525.4 476.5 530.4 L 476.5 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a6f45b3b)"/>
+  <rect x="41.05" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="60.85" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="80.65" y="188.4" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
+  <rect x="106.62" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="137.56" y="371" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="24" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="284" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="317.98" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="361.5" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <text x="156.05" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Trajectory.lean: 2ᵗ Tᵗ(n)</text>
+  <text x="156.05" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">= 3ᵒ n + g, affine</text>
+  <text x="175.85" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Floor.lean: facts F1 and</text>
+  <text x="175.85" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">F2, merge</text>
+  <text x="195.65" y="201.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Checker.lean: the</text>
+  <text x="195.65" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">checker, cover and</text>
+  <text x="195.65" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">coverWith</text>
+  <text x="221.62" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Sound.lean: check_sound</text>
+  <text x="221.62" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">and split_sound</text>
+  <text x="252.56" y="384" text-anchor="middle" dominant-baseline="central" class="sv-label">Window.lean: pigeonhole</text>
+  <text x="252.56" y="402.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and logs, window</text>
+  <text x="139" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">C066: split kernel check,</text>
+  <text x="139" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">the window at 0.66</text>
+  <text x="399" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Run.lean: the kernel run</text>
+  <text x="399" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">at 3/4</text>
+  <text x="432.98" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Logs.lean: log 2 and log</text>
+  <text x="432.98" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">3 to 30 places</text>
+  <text x="476.5" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Bound.lean: Farey step,</text>
+  <text x="476.5" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycle_bound</text>
+</svg>
+<figcaption>The files of the Lean cycle proof and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>lines</th>
+<th>main result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cycles/Trajectory.lean</code></td>
+<td>173</td>
+<td><code>affine</code>: <span class="m"><span class="nw long">2<sup><var>t</var></sup> <var>T</var><sup><var>t</var></sup>(<var>n</var>) = 3<sup><var>o</var></sup> <var>n</var> + <var>g</var></span></span>; Hercher's Lemma 8</td>
+</tr>
+<tr>
+<td><code>Cycles/Floor.lean</code></td>
+<td>105</td>
+<td>(F1): every member exceeds <span class="m"><span class="nw short"><var>X</var>₀</span></span>; (F2), via <code>merge</code></td>
+</tr>
+<tr>
+<td><code>Cycles/Checker.lean</code></td>
+<td>140</td>
+<td>the checker, and <code>sub</code> and <code>coverWith</code> for split checks</td>
+</tr>
+<tr>
+<td><code>Cycles/Sound.lean</code></td>
+<td>316</td>
+<td><code>check_sound</code>, <code>split_sound</code>: every odd member starts a good segment</td>
+</tr>
+<tr>
+<td><code>Cycles/Window.lean</code></td>
+<td>184</td>
+<td><code>window</code>: the defect, the pigeonhole, and log(1 + u) ≤ u</td>
+</tr>
+<tr>
+<td><code>Cycles/Run.lean</code></td>
+<td>28</td>
+<td><code>window_three_quarters</code>: the kernel runs the checker at <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span></td>
+</tr>
+<tr>
+<td><code>Cycles/Logs.lean</code></td>
+<td>48</td>
+<td>log 2 and log 3 to 30 decimal places</td>
+</tr>
+<tr>
+<td><code>Cycles/Bound.lean</code></td>
+<td>89</td>
+<td><code>farey</code> and <code>cycle_bound</code></td>
+</tr>
+<tr>
+<td><code>Cycles/C066.lean</code>, <code>Cycles/C066/</code></td>
+<td>generated</td>
+<td><code>Cycles.C066.window</code>, from the split check at <span class="m"><span class="nw short"><var>c</var> = 0.66</span></span></td>
+</tr>
+</tbody>
+</table>
+<p><code>lake build</code> in <code>terras/</code> builds this library and Terras's theorem. The split check at 0.66 is not in the default build. It needs <code>lake build Cycles.C066</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/terras/"><span>Previous</span>Terras's theorem in Lean</a>
+  <a class="next" href="/collatz/variants/"><span>Next</span>Other maps</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

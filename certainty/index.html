@@ -32,6 +32,7 @@
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
   <li><a href="/collatz/certainty/" aria-current="page">Certainty</a></li>
   <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
   <li><a href="/collatz/variants/">Other maps</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
@@ -65,17 +66,18 @@
 </ul>
 <p>The margin is visible in the result: the largest ratio ever accepted is 0.5417399995, just under <span class="m"><span class="nw"><var>c</var>/(1 + 10<sup>−9</sup>)</span></span>.</p>
 <h2 id="two-programs-one-answer">Two programs, one answer</h2>
-<p>The Python reference and the Rust port of the prover make bit-identical decisions: the same node count, the same evaluation count, and the same hash over every accepted case. A bug would have to occur identically in two programs written in different languages to go unnoticed. The comparison covers every <span class="m"><span class="nw short"><var>c</var></span></span> small enough for Python to finish. The final run at <span class="m"><span class="nw short"><var>c</var> = 0.54174</span></span> is feasible only in Rust, so it rests on that agreement and on the floating-point margins above.</p>
-<h2 id="the-lean-proof">The Lean proof</h2>
-<p><a href="../terras/">Terras's theorem</a> is proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proof, down to the axioms. <code>#print axioms Terras.terras</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, the standard axioms of Lean's mathematics. There is no <code>sorry</code> and no custom axiom.</p>
+<p>The Python reference and the Rust port of the prover make bit-identical decisions: the same node count, the same evaluation count, and the same hash over every accepted case. A bug would have to occur identically in two programs written in different languages to go unnoticed. The comparison covers every <span class="m"><span class="nw short"><var>c</var></span></span> small enough for Python to finish. The final run at <span class="m"><span class="nw short"><var>c</var> = 0.54174</span></span> is feasible only in Rust, so it rests on that agreement and on the floating-point margins above. A third checker, in Lean and with exact integers, builds trees with the same node counts at 7/10, 17/25 and 0.66.</p>
+<h2 id="the-lean-proofs">The Lean proofs</h2>
+<p><a href="../terras/">Terras's theorem</a> and <a href="../lean-cycles/">the cycle bound</a> <span class="m"><span class="nw"><var>K</var> ≥ 72,057,431,991</span></span> are proved in Lean 4 with Mathlib. Lean's kernel checks every step of the proofs, down to the axioms. <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, the standard axioms of Lean's mathematics, for <code>Terras.terras</code>, <code>Cycles.cycle_bound</code> and the two cycle windows. There is no <code>sorry</code> and no custom axiom.</p>
+<p>The cycle bound needs a computation: a case tree at <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, and the split one at 0.66. Lean's kernel runs it with <code>decide +kernel</code>, not as compiled code, so no compiler has to be trusted. Barina's verification is a hypothesis of the theorem, not something Lean checks.</p>
 <h2 id="what-is-proved-here-and-what-is-taken-from-the-literature">What is proved here and what is taken from the literature</h2>
 <p>Taken as inputs and not re-proved:</p>
 <ul>
 <li><strong>Rhin's bound</strong> for linear forms in <span class="m"><span class="nw short">ln 2</span></span> and <span class="m"><span class="nw short">ln 3</span></span>, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the <a href="../m-cycles/">m-cycle</a> results and Steiner's theorem use it.</li>
 <li><strong>The verification bounds</strong> <span class="m"><span class="nw short"><var>X</var>₀</span></span>: Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and the older bounds used to check Eliahou and Hercher.</li>
-<li><strong>The statements</strong> of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at <span class="m"><span class="nw"><var>X</var>₀ = 2<sup>71</sup> − 1</span></span>.</li>
+<li><strong>The statements</strong> of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at <span class="m"><span class="nw"><var>X</var>₀ = 2<sup>71</sup> − 1</span></span>, and Lemma 9 and the window that Theorem 27 gives there are proved in <a href="../lean-cycles/">Lean</a>.</li>
 </ul>
-<p>Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, Terras's theorem in Lean, and the whole study of <a href="../variants/">other maps</a>.</p>
+<p>Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, Terras's theorem and the bound <span class="m"><span class="nw"><var>K</var> ≥ 72,057,431,991</span></span> in Lean, and the whole study of <a href="../variants/">other maps</a>.</p>
 <h2 id="discrepancies-found-in-the-literature">Discrepancies found in the literature</h2>
 <p>Reproducing Simons and de Weger's tables turned up three small discrepancies. None affects any conclusion.</p>
 <ol>
