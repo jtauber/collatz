@@ -86,6 +86,15 @@ lake exe cache get
 lake build
 ```
 
+## Other Lean proofs
+
+This proof was written without knowing of two earlier ones, which turned up in a search afterwards. Both are on GitHub, and both predate it by about a month:
+
+- [solve-collatz](https://github.com/bohemian-miser/solve-collatz) (`Collatz/Known/TerrasDensity.lean`, November 2026) proves the theorem in Lean's core language without Mathlib. It bounds the bad residues with integer inequalities in the style of Chernoff.
+- [lean-pool](https://github.com/LeanPool/lean-pool) (`LeanPool/Collatz/Terras.lean`, December 2026) proves it with Mathlib and goes further. Its `Korec.lean` proves Korec's theorem (1994): for every ${c} > log 3/log 4 ≈ 0.79$, almost every ${n}$ eventually reaches a value below ${n}^({c})$.
+
+The proof here differs mainly in the tail bound, with its single weight $√3$.
+
 ## How far this goes
 
 Terras's theorem says nothing about any particular number, and it allows a set of density zero to misbehave, which is where every counterexample would have to live. Later work strengthened it a great deal. Tao (2022) showed that, for any function ${f}$ that tends to infinity however slowly, almost every orbit goes below ${f}({n})$, in the sense of logarithmic density. The same parity-vector counting is the starting point for the [stopping-time study of other maps](../variants/#stopping-times). There, changing 3 to 5 is enough to break the theorem.

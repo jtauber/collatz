@@ -68,3 +68,8 @@ The script expects checkouts of Euleri and Sauvignon beside this repository. Eve
 - R. Steiner, *A theorem on the Syracuse problem*, Proc. 7th Manitoba Conference on Numerical Mathematics (1977).
 - T. Tao, *Almost all orbits of the Collatz map attain almost bounded values*, Forum Math. Pi 10 (2022).
 - R. Terras, *A stopping time problem on the positive integers*, Acta Arith. 30 (1976).
+
+Other Lean formalizations, found after this work was done:
+
+- [bohemian-miser/solve-collatz](https://github.com/bohemian-miser/solve-collatz): among much else, Terras's theorem (`Collatz/Known/TerrasDensity.lean`) and Eliahou's bound for a verified range (`Collatz/Known/BarinaCycleBounds.lean`), in Lean 4 core.
+- [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool): among much else, Terras's and Korec's theorems (`LeanPool/Collatz/Terras.lean`, `Korec.lean`), and cycle results that avoid Baker's theorem (`Circuit.lean`, `MCycle.lean`, `CycleBound.lean`).

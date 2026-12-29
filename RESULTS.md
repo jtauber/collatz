@@ -102,6 +102,16 @@ Rigour of the computations:
   count and a hash over every accepted case agree, which the tests check.
 - The roadmap thresholds are float estimates; the starred rows were confirmed rigorously.
 
+Other formal work, found after this was done (on GitHub; descriptions from their source, not
+built here):
+- Terras's theorem had already been proved in Lean twice, about a month before `terras/`:
+  [bohemian-miser/solve-collatz](https://github.com/bohemian-miser/solve-collatz) `Collatz/Known/TerrasDensity.lean` (27 Nov 2026,
+  Lean 4 core) and [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool) `LeanPool/Collatz/Terras.lean` (1 Dec 2026,
+  Mathlib; the same project's `Korec.lean` proves Korec's theorem).
+- Eliahou's bound with the verified range as a hypothesis is in Lean in solve-collatz
+  (`Collatz/Known/BarinaCycleBounds.lean`, 29 Nov 2026). At 2⁶⁸, and so at 2⁷¹, it gives the
+  K ≥ 72,057,431,991 and N ≥ 114,208,327,604 of §1.
+
 ## 5. Independent proof of Corollary 29 at 2⁷¹
 
 **Claim.** With X₀ = 2⁷¹ − 1 (Barina), every nontrivial cycle satisfies

@@ -38,3 +38,21 @@ lake build
 ```
 
 Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (see `lean-toolchain`, `lake-manifest.json`).
+
+## Related Lean work
+
+This proof was written without knowing of two earlier ones, found in a search afterwards. Both
+are on GitHub, and their files were first committed about a month before this one:
+
+- [bohemian-miser/solve-collatz](https://github.com/bohemian-miser/solve-collatz), `Collatz/Known/TerrasDensity.lean` (27 November
+  2026): `terras_natural_density_one`, in Lean 4 core without Mathlib. It bounds the bad
+  residues with integer Chernoff-style inequalities, such as
+  `badCount (5 * m) * 108 ^ m ≤ 3125 ^ m`.
+- [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool), `LeanPool/Collatz/Terras.lean` (1 December 2026), by Vis
+  Virial: `almost_all_descend`, with the bad residues bounded through a `(121/128)^j` weight
+  argument. The same project's `Korec.lean` proves Korec's strengthening (1994): for every
+  c > log 3 / log 4, almost every n reaches a value below n^c.
+
+The proof here differs mainly in the tail bound: the single weight √3, giving
+ρ = (1+√3)/(2√2). It states the result as a limit of densities with Mathlib's `Tendsto`. We have
+not built those projects; these descriptions come from their source files.
