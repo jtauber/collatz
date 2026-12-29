@@ -146,6 +146,38 @@ class Hercher(unittest.TestCase):
         self.assertTrue(Prover(BARINA_X0, Fraction(3, 4)).prove())
 
 
+class LeanMeasure(unittest.TestCase):
+    """Rhin's bound can be replaced by bounds proved in Lean (mmusson/collatz):
+    K1 changes, but K2 and the whole m-cycle search at 2^71 do not."""
+
+    def test_K1_changes(self):
+        self.assertTrue(2.610e21 < sdw.K1(91, BARINA_X0, "rhin") < 2.612e21)
+        self.assertTrue(1.205e22 < sdw.K1(91, BARINA_X0, "lean59") < 1.206e22)
+        self.assertTrue(4.754e20 < sdw.K1(91, BARINA_X0, "leangap") < 4.756e20)
+
+    def test_same_search_at_2_71(self):
+        def key(r):
+            return r.Kmax, [(c.K, c.L, c.alive) for c in r.candidates]
+
+        for m in (40, 68, 87, 91, 92):
+            ref = key(search(m, BARINA_X0))
+            for measure in ("lean59", "leangap"):
+                self.assertEqual(key(search(m, BARINA_X0, measure=measure)), ref, (m, measure))
+
+    def test_boundaries_at_2_71(self):
+        self.assertTrue(search(91, BARINA_X0, measure="leangap").excluded)
+        q43 = convergents()[43][1]
+        self.assertEqual([c.K for c in search(92, BARINA_X0, measure="leangap").survivors], [q43])
+        # Simons-de Weger's own tests reach m <= 82
+        self.assertTrue(search(82, BARINA_X0, TESTS_SDW, measure="leangap").excluded)
+        self.assertFalse(search(83, BARINA_X0, TESTS_SDW, measure="leangap").excluded)
+
+    def test_leangap_range(self):
+        sdw.K1(230, BARINA_X0, "leangap")
+        with self.assertRaises(ValueError):
+            sdw.K1(240, BARINA_X0, "leangap")
+
+
 class BlockProver(unittest.TestCase):
     """cycles/tsum.py (reference) and tsum-rs (port): sum T(n_i) <= c K / X0."""
 

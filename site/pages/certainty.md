@@ -47,7 +47,7 @@ The cycle bound needs a computation: a case tree at ${c} = 3/4$, and the split o
 
 Taken as inputs and not re-proved:
 
-- **Rhin's bound** for linear forms in $ln 2$ and $ln 3$, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the [m-cycle](../m-cycles/) results and Steiner's theorem use it.
+- **Rhin's bound** for linear forms in $ln 2$ and $ln 3$, used as Lemma 12 of Simons–de Weger. This is the one input from transcendence theory, and only the [m-cycle](../m-cycles/) results and Steiner's theorem use it. The m-cycle results do not actually need it: weaker bounds proved in Lean give the same search ([details](../m-cycles/#the-lower-bound-transcendence)).
 - **The verification bounds** ${X}₀$: Barina's $2^(71)$, and the older bounds used to check Eliahou and Hercher.
 - **The statements** of Hercher's Theorems 16, 21 (with its corrigendum) and 27 and his Lemma 9, and of Simons and de Weger's Lemmas 4–16. The code implements these statements exactly. It does not re-prove them, except that Theorem 27 is also re-proved by the case search at ${X}₀ = 2^(71) − 1$, and Lemma 9 and the window that Theorem 27 gives there are proved in [Lean](../lean-cycles/).
 
@@ -63,4 +63,4 @@ Reproducing Simons and de Weger's tables turned up three small discrepancies. No
 
 ## Tests
 
-`python3 -m unittest discover -s tests -v` runs 37 tests in about 20 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to ${K} = 1000$, for instance, and Eliahou's length formula to $2·10^(8)$). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.
+`python3 -m unittest discover -s tests -v` runs 41 tests in about 40 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to ${K} = 1000$, for instance, and Eliahou's length formula to $2·10^(8)$). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.

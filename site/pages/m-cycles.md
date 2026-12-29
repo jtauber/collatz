@@ -43,6 +43,13 @@ This is the one input from transcendence theory. Like the other published lemmas
 
 The exponential upper bound and this polynomial lower bound cannot both hold once ${K}$ is large. So every ${m}$-cycle has ${K} < {K}₁({m})$. That bound is astronomically large, but it is finite. Simons and de Weger then cut it down with the continued fraction of $log₂ 3$, to ${K} < {K}₂({m}) = {k}₂({m}) · {m} · (log₂ 3)^({m})$ (their Lemma 16). The code reproduces their constants, for example ${k}₂(91) = 1.4784$.
 
+So Rhin's bound is needed only to make ${K}₁$ finite. After that only the continued fraction matters, and a weaker lower bound does just as well. Two such bounds have been proved in Lean, in [another project](../references/#the-papers-in-lean):
+
+- $Λ ≥ 2^(−172) {K}^(−58)$ for every ${K}$, from an irrationality measure of $log₂ 3$ with exponent 59;
+- $Λ ≥ 2^(−170)$ for every ${K} < 3.15 · 10^(50)$, from a continued-fraction certificate, with the first bound to rule out larger ${K}$.
+
+With either one in place of Rhin's, ${K}₁(91)$ at $2^(71)$ moves, to $1.2 · 10^(22)$ or $4.8 · 10^(20)$ from $2.6 · 10^(21)$. But ${K}₂(91)$ stays the same, and the search below finds exactly the same candidates for every ${m} ≤ 107$. So the results on this page need no transcendence theory beyond what Lean already has. `run_mcycles --measure lean59` (or `leangap`) reruns them that way. A Lean proof of ${m} ≤ 91$ at $2^(71)$ would still need the elementary lemmas and the search: Simons and de Weger's own tests reach ${m} ≤ 82$ there, and Hercher's Corollary 17 and Theorem 21 do the rest.
+
 ## Steiner's theorem: the only 1-cycle
 
 For ${m} = 1$ everything is explicit. A 1-cycle is a single climb from ${x} = {a}2^({K}) − 1$ and a single fall back. Its chain equation, derived on [the map](../map/#climbs-and-falls), is

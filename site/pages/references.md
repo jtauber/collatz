@@ -13,10 +13,11 @@ The code, the results and the source of these pages are in the repository [jtaub
 python3 -m unittest discover -s tests -v
 ```
 
-That runs 37 tests in about 20 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:
+That runs 41 tests in about 40 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:
 
 ```bash
 python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
+python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 92 --measure leangap
 python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
 cargo build --release --manifest-path tsum-rs/Cargo.toml
 tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
@@ -42,7 +43,7 @@ See [Terras's theorem](../terras/#the-lean-development) and [the cycle bound in 
 | `cycles/all_cycles.py` | Eliahou's bound for every cycle; the staircase | [Eliahou](../eliahou/) |
 | `cycles/chain.py` | exact chain equations of m-cycles | [the map](../map/) |
 | `cycles/steiner.py` | Steiner's theorem, from Rhin's bound to the exhaustive search | [m-cycles](../m-cycles/) |
-| `cycles/sdw.py` | Simons–de Weger: Lemma 7, K₁, K₂, Lemma 10 | [m-cycles](../m-cycles/) |
+| `cycles/sdw.py` | Simons–de Weger: Lemma 7, K₁ (from Rhin's bound or a Lean-proved one), K₂, Lemma 10 | [m-cycles](../m-cycles/) |
 | `cycles/mcycles.py` | lattice candidates, Hercher's tests, the bootstrap, the roadmap | [m-cycles](../m-cycles/) |
 | `cycles/tsum.py`, `tsum-rs/` | the case-tree prover, in Python and in Rust | [the prover](../prover/) |
 | `cycles/variants.py` | the census, 1-circuits and stopping times for an ± 1 | [other maps](../variants/) |
@@ -92,9 +93,9 @@ Which of these results have been proved in Lean, as of December 2026. Besides th
 | Simons and de Weger (2005) | In part. mmusson/collatz (`MRuns.lean`) runs their ${m}$-cycle method with the verified range $2^(24)$: a nontrivial cycle has at least 18 odd runs or at least 225,644,606 odd steps. lean-pool (`MCycle.lean`) proves a lower bound on the odd steps of a short ${m}$-cycle. ${m} ≤ 68$ is not in Lean. |
 | Hercher (2023) | In part. His Lemma 9 is in mmusson/collatz (`Merge.lean`, as the merge lemma) and [here](../lean-cycles/), along with the window that Theorem 27 gives at $2^(71)$. Neither ${m} ≤ 91$ nor Corollary 29 is in Lean. |
 | Tao (2022) | Pieces. lean-pool (`TaoSyracuseValuation.lean`) proves Lemmas 2.1 and 6.2 and the count in Proposition 1.9. solve-collatz (`TaoBridge.lean`) proves the main theorem only from an assumed hypothesis. |
-| Rhin (1987) | Not his bound, but a weaker one of the same kind. mmusson/collatz (`PadeCheb.lean`) proves $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$ for ${q} ≥ 2^(167)$, from Hata–Rhin-type Padé approximants. |
+| Rhin (1987) | Not his bound, but a weaker one of the same kind. mmusson/collatz (`PadeCheb.lean`) proves $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$ for ${q} ≥ 2^(167)$, from Hata–Rhin-type Padé approximants. For the ${m}$-cycle results it works as well as Rhin's ([m-cycles](../m-cycles/#the-lower-bound-transcendence)). |
 | Barina (2025), Angeltveit (2026) | No. Every Lean proof takes the verification as a hypothesis. The largest range checked in Lean is every ${n} < 293,601,280$, a little above $2^(28)$, in mmusson/collatz (`Sieve29.lean`); solve-collatz checks every ${n} < 2^(28)$ (`Range.lean`). |
 
-Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's ${m} ≤ 68$ and Hercher's ${m} ≤ 91$ use Rhin's bound for long cycles (Lemma 12 of Simons and de Weger) and a large verified range, and Lean has neither. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel ([why](../lean-cycles/#the-step-out-of-reach)).
+Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's ${m} ≤ 68$ and Hercher's ${m} ≤ 91$ use Rhin's bound (Lemma 12 of Simons and de Weger), but the Lean-proved bounds give exactly the same search there. What Lean lacks for them is their elementary lemmas, the finite search, and a verified range large enough, which could be taken as a hypothesis. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel ([why](../lean-cycles/#the-step-out-of-reach)).
 
 lean-pool also proves Korec's theorem (1994), and mmusson/collatz proves results of Crandall (1978) and Halbeisen and Hungerbühler (1997). These pages do not use them.

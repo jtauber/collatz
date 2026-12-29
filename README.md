@@ -14,9 +14,10 @@ cycles/cf.py           continued fraction of delta, smallest-denominator search,
 cycles/all_cycles.py   Eliahou-type bounds for every cycle; threshold staircase
 cycles/chain.py        exact chain equation for m-cycles; 1-cycle solver
 cycles/steiner.py      Steiner's theorem end to end (Rhin bound + exhaustive search)
-cycles/sdw.py          Simons–de Weger: c_m, Lemma 7, K1, J2, K2, Lemma 10
+cycles/sdw.py          Simons–de Weger: c_m, Lemma 7, K1 (from Rhin's bound or a Lean-proved one), J2, K2, Lemma 10
 cycles/mcycles.py      candidate search + Hercher Thm 21/17/27 tests; bootstrap; verification roadmap
 cycles/run_mcycles.py  CLI: python3 -m cycles.run_mcycles --x0 "2**71-1" --mmax 100
+                       (--measure lean59 or leangap: a Lean-proved bound in place of Rhin's)
 cycles/tsum.py         automated case-tree proof of  sum T(n_i) <= c K / X0  (Hercher Thm 27 / Cor 29 style);
                        the readable reference implementation
 tsum-rs/               the same prover in Rust (bit-for-bit identical decisions), multithreaded:

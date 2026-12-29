@@ -1,7 +1,7 @@
 # Cycle-length bounds for the Collatz problem, reproduced
 
 Status as of 2026-12-29. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
-(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (37 tests, about 20 s).
+(Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (41 tests, about 40 s).
 
 Map: T(n) = n/2 (n even), (3n+1)/2 (n odd). A cycle has **K odd** and **L even**
 members, so its length is K+L (in the plain 3n+1 map it is 2K+L). δ = log₂3.
@@ -67,6 +67,25 @@ Angeltveit (arXiv 2602.10466, 2026) estimates that 2⁷⁷ is reachable with res
 Barina's. That would give **no m-cycles for m ≤ 101** with no new theory. The next wall is at
 about 2⁸¹.
 
+**m-cycles without Rhin's bound.** Rhin's bound (SdW Lemma 12) is used only to get the first
+upper bound K₁(m) (Lemma 14). Lemma 16 then cuts it down to K₂(m) with the continued fraction of
+log₂3, and the search uses only K₂. Two bounds proved in Lean in
+[mmusson/collatz](https://github.com/mmusson/collatz) (`papers-lean/`, read at commit f4f7e3d, not
+built here) can replace Rhin's (`run_mcycles --measure`, `sdw.MEASURES`):
+- `lean59`: 2^(K+L) ≤ 2^172·K^58·(2^(K+L) − 3^K) for every K (`gap_all59`). Behind it is the
+  irrationality measure |log₂3 − p/q| ≥ q^(−59) for q ≥ 2^167 (`irrMeasHyp_59`).
+- `leangap`: 2^(K+L) ≤ 2^170·(2^(K+L) − 3^K) for K < 3.15·10^50 (`gapBelow_K1big`), with
+  `linFormHyp_58` to rule out K ≥ 2^167. It applies for m up to about 230.
+
+At X₀ = 2⁷¹ − 1 and m = 91, K₁ is 2.61·10²¹ with Rhin, 1.21·10²² with `lean59` and 4.75·10²⁰ with
+`leangap`. All three reach the same partial quotient (A = 55) and the same K₂ = 2.14·10²⁰. For
+every m ≤ 107 the candidates and survivors are identical; K₂ differs only at m = 10–14, where there
+are no candidates. SdW's m ≤ 68 at 5·2⁶⁰ and Hercher's m ≤ 91 at 695·2⁶⁰ also come out the same.
+So the m-cycle bounds need no transcendence theory beyond what is already proved in Lean. A Lean
+proof of m ≤ 91 at 2⁷¹, with Barina's verification as a hypothesis, would need only elementary
+lemmas and a finite search: SdW's own tests (Cor. 5, Lemma 7) reach m ≤ 82, the strip of Hercher's
+Cor. 17 is empty for 83 ≤ m ≤ 86, and his Thm 21 removes the candidates for 87 ≤ m ≤ 91.
+
 ## 3. Discrepancies found in the literature (minor)
 
 1. **SdW Lemma 18 counts only primitive lattice points**, i.e. gcd(K, K+L) = 1. Nothing appears
@@ -86,6 +105,7 @@ about 2⁸¹.
 
 Taken as inputs (not re-proved):
 - Rhin's linear-forms bound Λ ≥ H^(−13.3), used as SdW Lemma 12. This is the transcendence input.
+  The m-cycle results do not depend on it: bounds proved in Lean give the same search (§2).
 - The verification bounds X₀ (Barina; Oliveira e Silva).
 - The statements of Hercher's Thms 14, 21 (with corrigendum), 27 and Lemma 9, and of SdW's
   Lemmas 4–16. The code implements their statements and does not re-prove them. (Lemma 9, and

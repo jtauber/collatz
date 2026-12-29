@@ -167,10 +167,11 @@ class MResult:
         return not self.survivors
 
 
-def search(m: int, X0: int, tests=TESTS_ALL, Kmax: int | None = None) -> MResult:
-    """Enumerate and test every lattice candidate for an m-cycle."""
+def search(m: int, X0: int, tests=TESTS_ALL, Kmax: int | None = None, measure: str = "rhin") -> MResult:
+    """Enumerate and test every lattice candidate for an m-cycle.  ``measure``
+    is the lower bound for Lambda behind K2 (see sdw.MEASURES)."""
     if Kmax is None:
-        Kmax = sdw.K2(m, X0)
+        Kmax = sdw.K2(m, X0, measure)
     # strip width: the weakest X0-only bound among the selected tests, in units
     # of (K+L) - K delta = Lambda / log 2.
     if "h17" in tests:
@@ -218,13 +219,13 @@ def kill_threshold_log2(m: int, K: int, three_lam: float) -> float:
     return best
 
 
-def threshold_for_m(m: int, X0_base: int) -> tuple[float, Candidate | None]:
+def threshold_for_m(m: int, X0_base: int, measure: str = "rhin") -> tuple[float, Candidate | None]:
     """log2 of the smallest X0 (>= X0_base) for which our tests exclude all
     m-cycles, and the hardest candidate.  Candidates are enumerated at X0_base
     (a superset of those at any larger X0)."""
     from .cf import delta_fixed_point
 
-    Kmax = sdw.K2(m, X0_base)
+    Kmax = sdw.K2(m, X0_base, measure)
     eta = I(Fraction(97 * m, 54 * 3 * X0_base)) / LN2()
     ln2 = math.log(2)
     worst, worst_c = math.log2(X0_base), None
