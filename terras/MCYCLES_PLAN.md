@@ -1,6 +1,6 @@
 # Plan: no m-cycles with m ≤ 82, in Lean
 
-Status: plan only, no Lean written yet. The numbers below come from
+Status: stage A is done (`Cycles/Runs.lean`: S1–S3, below). The numbers below come from
 `python3 -m cycles.lean_mcycle_sizes --mmax 83` (repository root) and from reading the source of
 mmusson/collatz at commit f4f7e3d (not built here).
 
@@ -13,8 +13,8 @@ odd steps; Simons and de Weger's m, the number of local minima), assuming Barina
     hcyc   : T^[p] x = x,  0 < x,  0 < p,  hnt : ∀ a, T^[a] x ≠ 1
     ⊢ 83 ≤ runs p x
 
-with `runs p x` the number of `i < p` such that `T^[i] x` is odd and the member before it in the
-cycle is even. The final theorem should have Barina's verification as its only hypothesis and only
+with `runs p x` the number of `i < p` such that `T^[i] x` is even and `T^[i+1] x` is odd: the
+steps that enter a run (`Cycles.runs`). The final theorem should have Barina's verification as its only hypothesis and only
 Lean's standard axioms. The closest result in Lean now is mmusson/collatz's `MRuns.lean`: from a
 verified range of 2²⁴, at least 18 runs or at least 225,644,606 odd steps.
 
@@ -144,7 +144,13 @@ there, as in `Bound.lean`, with logarithms to about 105 places.
 ## Stages
 
 1. **A. Runs (new mathematics):** the `runs` definition, S1, S2 and S3, in `Cycles/Runs.lean`.
-   This is the bulk of the real proof work.
+   **Done**, in about 400 lines:
+   - `cor5` (S2) for any lower bound N on the members, not only x₀. It needs no list of run
+     starts: one inequality per step (`cor5_step`), multiplied around the cycle.
+   - `lemma7` (S3, in real logarithms, for any ρ with log 3 ≤ ρ log 2); `lemma7_nat` in ℕ for
+     ρ = P/Q; `lemma7_65_41`. S1 is used inside `run_log` and `run_segment`, which peel off one
+     run at a time by strong induction, so the run starts are never listed either.
+   - `runs_rotate`, `exists_least`, `least_odd`, `one_le_runs`.
 2. **B. K bound:** `MeasureHyp` and S5.
 3. **C. Certificates:**
    - S6 (logs to 45 places) and the generic strip lemma for S7;
@@ -159,9 +165,8 @@ there, as in `Bound.lean`, with logarithms to about 105 places.
 
 ## Risks
 
-- **The `runs` bookkeeping.** Run starts around a cycle, the rotation to x₀, and the cyclic
-  `x_{m} = x₀`. Our `Window.lean` already rotates cycles (`D_rotate`). lean-pool's
-  `oddBlocks`, and mmusson's `oddRuns`/`RunsWindow`, are models to follow.
+- ~~**The `runs` bookkeeping.**~~ Resolved in stage A: neither proof needs the run starts
+  listed.
 - **Porting effort for the Padé files.** Integrals, `Polynomial` and `intervalIntegral` APIs may
   have moved between Mathlib v4.34 and v4.38. This is unmeasured until stage E starts.
 - **Kernel time** for `FareyBigChain` and for the 76-term log series: neither is measured yet.

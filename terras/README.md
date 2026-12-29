@@ -93,6 +93,7 @@ is the result. `#print axioms Cycles.window_three_quarters` reports only `propex
 | `Cycles/Run.lean` | `window_three_quarters` |
 | `Cycles/Logs.lean` | log 2 and log 3 to 30 decimals, from `log 2 = -log(8/9) - 2 log(3/4)`, `log 3 = -2 log(8/9) - 3 log(3/4)` and Mathlib's bound on the Taylor series of `log(1 - x)` |
 | `Cycles/Bound.lean` | `farey` and `cycle_bound` |
+| `Cycles/Runs.lean` | `runs`, the number of runs of a cycle; Simons and de Weger's Corollary 5 (`cor5`) and Lemma 7 (`lemma7`, `lemma7_65_41`) |
 | `Cycles/C066.lean`, `Cycles/C066/` | `Cycles.C066.window`, the window at c = 0.66 from a split check (generated; not in the default build) |
 | `split/` | the planner and generator for split checks (not trusted) |
 
@@ -182,3 +183,29 @@ already in Lean in [solve-collatz](https://github.com/bohemian-miser/solve-colla
 (`BarinaCycleBounds.lean`).
 What is new here is the route: through a verified case-tree checker that, run at
 `c ≤ 0.541743…`, would give K ≥ 137,528,045,312.
+
+### Runs: toward m ≤ 82
+
+`Cycles/Runs.lean` is stage A of [MCYCLES_PLAN.md](MCYCLES_PLAN.md), a plan to prove in Lean
+that a nontrivial cycle has at least 83 runs (maximal blocks of odd steps; Simons and de Weger's
+m). `runs p x` counts the steps of the cycle that enter a run.
+
+```lean
+theorem cor5 {x p N : ℕ} (hx : 0 < x) (hper : T^[p] x = x) (hN : ∀ i, N ≤ T^[i] x) :
+    N ^ runs p x * 2 ^ p ≤ (N + 1) ^ runs p x * 3 ^ oddCount p x
+
+theorem lemma7_65_41 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hper : T^[p] x = x)
+    (hmin : ∀ i, x ≤ T^[i] x) :
+    2 ^ (oddCount p x * 41 ^ (runs p x - 1)) ≤ (x + 1) ^ E 65 41 (runs p x)
+```
+
+`cor5` is Simons and de Weger's Corollary 5 (Λ < m/X0) in product form: every step gives one
+inequality, `2 a(T z) ≤ 3 a(z)` at an odd step and `2 a(T z) ≤ a(z)` at an even one, with
+`a(z) = z + 1` for odd z and z for even z, and a factor (N + 1)/N at each step that enters a
+run. `lemma7` is their Lemma 7 for the least member x and any ρ with log 3 ≤ ρ log 2:
+K log 2 ≤ log(x + 1)(1 + ρ + ⋯ + ρ^(m−1)). A run of k odd steps from x_j has 2^k ∣ x_j + 1,
+so its top (3/2)^k (x_j + 1) − 1 is at most (x_j + 1)^ρ − 1, and the next run starts below the
+top. `lemma7_65_41` is the same in ℕ for ρ = 65/41 (3⁴¹ < 2⁶⁵), with
+E 65 41 m = Σ_{j<m} 65^j 41^(m−1−j). Neither proof lists the run starts: `cor5` multiplies
+around the cycle, and `run_segment` peels off one run at a time.
+`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for both.
