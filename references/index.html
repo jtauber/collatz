@@ -162,11 +162,56 @@ lake build Cycles.C066   # the split check at c = 0.66: 6 min on 18 cores
 <li>T. Tao, <em>Almost all orbits of the Collatz map attain almost bounded values</em>, Forum Math. Pi 10 (2022).</li>
 <li>R. Terras, <em>A stopping time problem on the positive integers</em>, Acta Arith. 30 (1976).</li>
 </ul>
-<p>Other Lean formalizations, found after this work was done:</p>
-<ul>
-<li><a href="https://github.com/bohemian-miser/solve-collatz">bohemian-miser/solve-collatz</a>: among much else, Terras's theorem (<code>Collatz/Known/TerrasDensity.lean</code>) and Eliahou's bound for a verified range (<code>Collatz/Known/BarinaCycleBounds.lean</code>), in Lean 4 core.</li>
-<li><a href="https://github.com/LeanPool/lean-pool">LeanPool/lean-pool</a>: among much else, Terras's and Korec's theorems (<code>LeanPool/Collatz/Terras.lean</code>, <code>Korec.lean</code>), and cycle results that avoid Baker's theorem (<code>Circuit.lean</code>, <code>MCycle.lean</code>, <code>CycleBound.lean</code>).</li>
-</ul>
+<h2 id="the-papers-in-lean">The papers in Lean</h2>
+<p>Which of these results have been proved in Lean, as of December 2026. Besides this repository there are three Lean projects with Collatz results, all found after this work was done: <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>, in Lean 4 core; <a href="https://github.com/LeanPool/lean-pool">lean-pool</a>, with Mathlib; and <a href="https://github.com/mmusson/collatz">mmusson/collatz</a>, with Mathlib, whose <code>papers-lean/</code> folder is organized by paper. Their entries come from reading their source files. They were not built here.</p>
+<table>
+<thead>
+<tr>
+<th>paper</th>
+<th>in Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terras (1976), Everett (1977)</td>
+<td>Yes, three times: <a href="../terras/">here</a>, in solve-collatz (<code>TerrasDensity.lean</code>) and in lean-pool (<code>Terras.lean</code>). mmusson/collatz has Terras's stopping-time bound and periodicity (<code>StoppingTime.lean</code>).</td>
+</tr>
+<tr>
+<td>Böhm and Sontacchi (1978)</td>
+<td>The cycle equation, in all four: here (<code>affine</code>), in solve-collatz (<code>CycleLengthBounds.lean</code>), in lean-pool (<code>Cycle.lean</code>) and in mmusson/collatz (<code>CycleWord.lean</code>).</td>
+</tr>
+<tr>
+<td>Steiner (1977)</td>
+<td>Yes, in mmusson/collatz (<code>FewRunsUncond.lean</code>): a cycle with at most two odd runs is trivial, with no hypothesis. That covers Simons's theorem on 2-cycles too. Baker's theory is replaced by an irrationality measure for <span class="m"><span class="nw short">log₂ 3</span></span> proved in the same project. solve-collatz and lean-pool prove the 1-cycle case below 10,781,274 and 1,636 odd steps.</td>
+</tr>
+<tr>
+<td>Eliahou (1993)</td>
+<td>Yes, with the verified range as a hypothesis: <a href="../lean-cycles/">here</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, in solve-collatz (<code>BarinaCycleBounds.lean</code>) at <span class="m"><span class="nw short">2<sup>68</sup></span></span>, and in mmusson/collatz as a general Farey lemma (<code>FareyBridge.lean</code>).</td>
+</tr>
+<tr>
+<td>Simons and de Weger (2005)</td>
+<td>In part. mmusson/collatz (<code>MRuns.lean</code>) runs their <span class="m"><span class="nw short"><var>m</var></span></span>-cycle method with the verified range <span class="m"><span class="nw short">2<sup>24</sup></span></span>: a nontrivial cycle has at least 18 odd runs or at least 225,644,606 odd steps. lean-pool (<code>MCycle.lean</code>) proves a lower bound on the odd steps of a short <span class="m"><span class="nw short"><var>m</var></span></span>-cycle. <span class="m"><span class="nw short"><var>m</var> ≤ 68</span></span> is not in Lean.</td>
+</tr>
+<tr>
+<td>Hercher (2023)</td>
+<td>In part. His Lemma 9 is in mmusson/collatz (<code>Merge.lean</code>, as the merge lemma) and <a href="../lean-cycles/">here</a>, along with the window that Theorem 27 gives at <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Neither <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> nor Corollary 29 is in Lean.</td>
+</tr>
+<tr>
+<td>Tao (2022)</td>
+<td>Pieces. lean-pool (<code>TaoSyracuseValuation.lean</code>) proves Lemmas 2.1 and 6.2 and the count in Proposition 1.9. solve-collatz (<code>TaoBridge.lean</code>) proves the main theorem only from an assumed hypothesis.</td>
+</tr>
+<tr>
+<td>Rhin (1987)</td>
+<td>Not his bound, but a weaker one of the same kind. mmusson/collatz (<code>PadeCheb.lean</code>) proves <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span> for <span class="m"><span class="nw short"><var>q</var> ≥ 2<sup>167</sup></span></span>, from Hata–Rhin-type Padé approximants.</td>
+</tr>
+<tr>
+<td>Barina (2025), Angeltveit (2026)</td>
+<td>No. Every Lean proof takes the verification as a hypothesis. The largest range checked in Lean is every <span class="m"><span class="nw"><var>n</var> &lt; 293,601,280</span></span>, a little above <span class="m"><span class="nw short">2<sup>28</sup></span></span>, in mmusson/collatz (<code>Sieve29.lean</code>); solve-collatz checks every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>28</sup></span></span> (<code>Range.lean</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Rhin's bound itself is not in Lean, and neither is Baker's general theory. Steiner's theorem turned out not to need them: the weaker measure is enough when a cycle has one or two odd runs. Simons and de Weger's <span class="m"><span class="nw short"><var>m</var> ≤ 68</span></span> and Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> use Rhin's bound for long cycles (Lemma 12 of Simons and de Weger) and a large verified range, and Lean has neither. Hercher's Corollary 29 needs no transcendence theory, but its case tree is too big for Lean's kernel (<a href="../lean-cycles/#the-step-out-of-reach">why</a>).</p>
+<p>lean-pool also proves Korec's theorem (1994), and mmusson/collatz proves results of Crandall (1978) and Halbeisen and Hungerbühler (1997). These pages do not use them.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/variants/"><span>Previous</span>Other maps</a>
   
