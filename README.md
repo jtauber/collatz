@@ -5,6 +5,9 @@ Computational reproduction of the known lower bounds on nontrivial Collatz cycle
 Standard-library Python 3 only, plus one optional dependency-free Rust program
 for the large case-tree proof. See [RESULTS.md](RESULTS.md) for findings.
 
+**Documentation:** [jtauber.github.io/collatz](https://jtauber.github.io/collatz/) explains
+the theory behind every result, with diagrams and step-by-step derivations.
+
 ```
 cycles/numbers.py      interval arithmetic on Decimal (certified comparisons), delta = log2 3
 cycles/cf.py           continued fraction of delta, smallest-denominator search, lattice strip enumeration
@@ -35,7 +38,7 @@ Lean proof, with diagrams and step-by-step derivations. It is built with
 Euleri (maths typesetting, animated derivations and outline pages). Euleri and
 Sauvignon are read from checkouts beside this repository (`../euleri`, `../sauvignon`).
 
-The published copy is at https://jtauber.github.io/collatz/.
+The published copy is at [jtauber.github.io/collatz](https://jtauber.github.io/collatz/).
 
 ```
 uv run site/build.py                                     # writes site/output/
