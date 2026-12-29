@@ -52,6 +52,7 @@ DIAGRAMS_DIR = SITE_DIR / "diagrams"
 DERIVATIONS_DIR = SITE_DIR / "derivations"
 OUTLINES_DIR = SITE_DIR / "outlines"
 PANTRY_DIR = SITE_DIR / "pantry"
+SOURCE_URL = "https://github.com/jtauber/collatz"
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
 parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
@@ -215,6 +216,7 @@ def main() -> None:
             {"template_name": get_context("frontmatter.template_name", "page.html")},
         ))
     pages.sort(key=lambda p: p["frontmatter"].get("order", 99))
+    ryland.set_global("source_url", SOURCE_URL)
     ryland.set_global("nav", [{"url": p["url"], "title": p["frontmatter"].get("nav", p["frontmatter"]["title"])} for p in pages])
     for context in ryland.paginated(pages, fields=["url", "frontmatter"]):
         ryland.render(context)

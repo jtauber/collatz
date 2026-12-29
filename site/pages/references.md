@@ -7,7 +7,7 @@ order: 9
 
 ## Reproducing the results
 
-Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.
+The code, the results and the source of these pages are in the repository [jtauber/collatz](https://github.com/jtauber/collatz) on GitHub. Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.
 
 ```bash
 python3 -m unittest discover -s tests -v
