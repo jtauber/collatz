@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycles with few climbs · Collatz cycles</title>
+<meta name="description" content="Steiner's theorem, the Simons–de Weger lattice search and Hercher's bootstrap. They show that no nontrivial cycle climbs and falls 91 times or fewer.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/" aria-current="page">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>Cycles with few climbs</h1>
+  <p class="lede">Steiner's theorem, the Simons–de Weger lattice search and Hercher's bootstrap. They show that no nontrivial cycle climbs and falls 91 times or fewer.</p>
+</header>
+<p>Eliahou's bound treats every cycle alike. A finer question is how often a cycle climbs. An <strong><span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle</strong> has <span class="m"><span class="nw short"><var class="in">m</var></span></span> local minima: it climbs and falls <span class="m"><span class="nw short"><var class="in">m</var></span></span> times on each trip round (see <a href="../map/#climbs-and-falls">the map</a>). The trivial cycle is a 1-cycle. This page explains why there are no other <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 91</span></span>. The code is in <code>cycles/steiner.py</code>, <code>sdw.py</code> and <code>mcycles.py</code>.</p>
+<h2 id="the-quantity">The quantity Λ</h2>
+<p>All the arguments here are about the linear form</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ = <var>N</var> ln 2 − <var>K</var> ln 3 = ∑ ln(1 + 1/(3<var>n</var>ᵢ))</span></span></span></div>
+<p>where the sum is over the odd members. It is positive, and it measures how close <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> is to <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>. Everything comes from squeezing <span class="m"><span class="nw short"><var>Λ</var></span></span> between an upper bound and a lower bound.</p>
+<h2 id="the-upper-bound-one-climb-contributes-less-than-1x">The upper bound: one climb contributes less than 1/x</h2>
+<p>Group the odd members by the climb they belong to. Over one climb, the factors of the product formula telescope, and only the two ends of the climb survive:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"An odd step sends <span class=\"m\"><var>n</var></span> to <span class=\"m\"><span class=\"nw short\">(3<var>n</var> + 1)/2</span></span>, so <span class=\"m\"><span class=\"nw short\">3 + 1/<var>n</var></span></span> is twice the next number divided by <span class=\"m\"><var>n</var></span>.","stages":[{"layout":["lines",[["",[0,1,["over",2,["lines",[["",[3]]]],["lines",[["",[4]]]]],5,["over",6,["lines",[["",[7,8]]]],["lines",[["",[9]]]]]]]]],"pieces":[{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var>n</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>C</var>(<var>n</var>)</span>"},{"html":"<span class=\"m\"><var>n</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Over a climb from the minimum <span class=\"m\"><var class=\"in\">x</var></span> to the top <span class=\"m\"><var>y</var></span>, the quotients cancel in a chain, and only the ends are left.","stages":[{"layout":["lines",[["",[0,1,2,["over",3,["lines",[["",[4]]]],["lines",[["",[5]]]]],6,7,["over",8,["lines",[["",[9,["power",[10]],11]]]],["lines",[["",[12]]]]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var>n</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var>y</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">x</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,2,0,1],[2,3,0,1],[3,4,0,1],[4,5,0,1],[5,7,0,1],[6,8,0,1],[7,9,0,1]]}]},{"says":"Divide by <span class=\"m\"><span class=\"nw short\">3<sup><var>k</var></sup></span></span>, one <span class=\"m\">3</span> for each factor.","stages":[{"layout":["lines",[["",[0,1,2,["over",3,["lines",[["",[4]]]],["lines",[["",[5]]]]],6,7,8,["over",9,["lines",[["",[10]]]],["lines",[["",[11]]]]],12,["power",[13]],["over",14,["lines",[["",[15]]]],["lines",[["",[16]]]]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var>n</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">3</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>k</var></span>"},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>y</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">x</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[6,6,0,1],[7,7,0,1],[8,14,0,1],[9,15,0,0],[10,16,1,0]]}]},{"says":"Put in <span class=\"m\"><span class=\"nw\"><var class=\"in\">x</var> = <var>a</var>2<sup><var>k</var></sup> − 1</span></span> and <span class=\"m\"><span class=\"nw\"><var>y</var> = <var>a</var>3<sup><var>k</var></sup> − 1</span></span>.","stages":[{"layout":["lines",[["",[0,1,2,["over",3,["lines",[["",[4]]]],["lines",[["",[5]]]]],6,7,["over",8,["lines",[["",[9,10,["power",[11]],12,13,["over",14,["lines",[["",[15]]]],["lines",[["",[16]]]]],17,["power",[18]]]]]],["lines",[["",[19,20,["power",[21]],22,23]]]]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var>n</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>a</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">3</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var>a</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,1],[6,6,0,1],[7,7,0,1],[8,13,1,1],[9,14,1,1],[10,15,1,1],[11,16,1,1],[12,17,1,1],[13,18,1,1],[14,8,0,1],[15,9,0,0],[16,10,1,0]]}]},{"says":"That is <span class=\"m\">1</span> and a little more.","stages":[{"layout":["lines",[["",[0,1,2,["over",3,["lines",[["",[4]]]],["lines",[["",[5]]]]],6,7,8,9,["over",10,["lines",[["",[11,12,13,["over",14,["lines",[["",[15]]]],["lines",[["",[16]]]]],17,["power",[18]]]]]],["lines",[["",[19]]]]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var>n</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">3</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">x</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,1],[6,6,0,1],[7,7,0,1],[8,10,0,1],[9,11,0,0],[10,12,0,0],[11,13,1,0],[13,15,1,0],[14,14,0,1],[15,17,1,0],[16,18,1,0],[17,19,1,0]]}]},{"says":"And the little more is less than <span class=\"m\"><span class=\"nw short\">1/<var class=\"in\">x</var></span></span>.","stages":[{"layout":["lines",[["",[0,1,2,["over",3,["lines",[["",[4]]]],["lines",[["",[5]]]]],6,7,8,9,["over",10,["lines",[["",[11]]]],["lines",[["",[12]]]]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var>n</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">&lt;</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var class=\"in\">x</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,1],[6,6,0,1],[8,8,0,1],[9,9,0,1],[10,10,0,1],[11,11,0,1],[12,12,1,0]]}]}]}),
+"One climb adds less than 1/x to Λ");
+</script></div>
+<p>So a climb that starts at the minimum <span class="m"><span class="nw short"><var>x</var>ᵢ</span></span> adds less than <span class="m"><span class="nw long">ln(1 + 1/<var>x</var>ᵢ) &lt; 1/<var>x</var>ᵢ</span></span> to <span class="m"><span class="nw short"><var>Λ</var></span></span>, however long it is. With <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs and every minimum above <span class="m"><span class="nw short"><var>X</var>₀</span></span>,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ &lt; <var class="in">m</var>/<var>X</var>₀</span></span></span></div>
+<p>This is Corollary 5 of Simons and de Weger. Unlike Eliahou's bound, it does not grow with <span class="m"><span class="nw short"><var>K</var></span></span>. A cycle with many odd steps but few climbs must have <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> and <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span> extraordinarily close together.</p>
+<p>There is a second upper bound, Lemma 7 of Simons and de Weger. With <span class="m"><span class="nw short"><var>K</var></span></span> odd steps shared among only <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs, some climbs must be long. A climb of <span class="m"><span class="nw short"><var>k</var></span></span> steps starts at a minimum of at least <span class="m"><span class="nw short">2<sup><var>k</var></sup> − 1</span></span>. Following the chain equations round the cycle, this forces <span class="m"><span class="nw short"><var>Λ</var></span></span> to be exponentially small in <span class="m"><span class="nw short"><var>K</var></span></span>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ &lt; <var class="in">m</var> <var>c</var>ₘ 2<sup>−<var>K</var>/<var>D</var>ₘ</sup></span></span></span></div>
+<p>where <span class="m"><span class="nw short"><var>c</var>ₘ</span></span> is an explicit constant and <span class="m"><span class="nw long"><var>D</var>ₘ = 1 + log₂ 3 + (log₂ 3)<sup>2</sup> + … + (log₂ 3)<sup><var class="in">m</var> − 1</sup></span></span>.</p>
+<h2 id="the-lower-bound-transcendence">The lower bound: transcendence</h2>
+<p>How close can <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> be to <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>? Rhin (1987) proved an explicit lower bound for linear forms in <span class="m"><span class="nw short">ln 2</span></span> and <span class="m"><span class="nw short">ln 3</span></span>, of the kind that goes back to Baker's work on transcendental numbers:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ ≥ exp(−13.3 (0.46057 + ln <var>K</var>))</span></span></span></div>
+<p>This is the one input from transcendence theory. Like the other published lemmas used on this page, it is taken as stated, not re-proved (see <a href="../certainty/#what-is-proved-here-and-what-is-taken-from-the-literature">certainty</a>). It is used exactly as Simons and de Weger use it, as their Lemma 12.</p>
+<p>The exponential upper bound and this polynomial lower bound cannot both hold once <span class="m"><span class="nw short"><var>K</var></span></span> is large. So every <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle has <span class="m"><span class="nw"><var>K</var> &lt; <var>K</var>₁(<var class="in">m</var>)</span></span>. That bound is astronomically large, but it is finite. Simons and de Weger then cut it down with the continued fraction of <span class="m"><span class="nw short">log₂ 3</span></span>, to <span class="m"><span class="nw long"><var>K</var> &lt; <var>K</var>₂(<var class="in">m</var>) = <var>k</var>₂(<var class="in">m</var>) · <var class="in">m</var> · (log₂ 3)<sup><var class="in">m</var></sup></span></span> (their Lemma 16). The code reproduces their constants, for example <span class="m"><span class="nw"><var>k</var>₂(91) = 1.4784</span></span>.</p>
+<h2 id="steiners-theorem-the-only-1-cycle">Steiner's theorem: the only 1-cycle</h2>
+<p>For <span class="m"><span class="nw short"><var class="in">m</var> = 1</span></span> everything is explicit. A 1-cycle is a single climb from <span class="m"><span class="nw"><var>x</var> = <var>a</var>2<sup><var>K</var></sup> − 1</span></span> and a single fall back. Its chain equation, derived on <a href="../map/#climbs-and-falls">the map</a>, is</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>a</var> (2<sup><var>K</var> + <var>L</var></sup> − 3<sup><var>K</var></sup>) = 2<sup><var>L</var></sup> − 1</span></span></span></div>
+<p>The climb starts at <span class="m"><span class="nw short"><var>x</var> ≥ 2<sup><var>K</var></sup> − 1</span></span>, so <span class="m"><span class="nw"><var>Λ</var> &lt; 1/(2<sup><var>K</var></sup> − 1)</span></span>. Rhin's bound says <span class="m"><span class="nw"><var>Λ</var> ≥ (<var>K</var> + <var>L</var>)<sup>−13.3</sup></span></span>, and <span class="m"><span class="nw long"><var>K</var> + <var>L</var> &lt; <var>K</var> log₂ 3 + 1</span></span>. Together these give <span class="m"><span class="nw long">2<sup><var>K</var></sup> − 1 &lt; (<var>K</var> log₂ 3 + 1)<sup>13.3</sup></span></span>, which fails for every <span class="m"><span class="nw short"><var>K</var> &gt; 96</span></span>. The code then solves the chain equation exactly, in integers, for every <span class="m"><span class="nw short"><var>K</var></span></span> up to 5000, which is far more than needed. Only <span class="m"><span class="nw short"><var>K</var> = <var>L</var> = 1</span></span>, <span class="m"><span class="nw short"><var>a</var> = 1</span></span> survives, which is the cycle <span class="m"><span class="nw short">1 → 2 → 1</span></span>. This is Steiner's theorem (1977). No verification bound is used anywhere.</p>
+<h2 id="the-lattice-search">The lattice search</h2>
+<p>For larger <span class="m"><span class="nw short"><var class="in">m</var></span></span> there are too many shapes to solve one by one. Instead, note that every <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle gives a lattice point <span class="m"><span class="nw short">(<var>K</var>, <var>N</var>)</span></span> with</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">0 &lt; <var>N</var> − <var>K</var> log₂ 3 &lt; <var>η</var></span></span></span></div>
+<p>and <span class="m"><span class="nw"><var>K</var> &lt; <var>K</var>₂(<var class="in">m</var>)</span></span>, where <span class="m"><span class="nw short"><var>η</var></span></span> comes from the upper bounds on <span class="m"><span class="nw short"><var>Λ</var></span></span>. There are very few such points, and <code>strip_points</code> lists <strong>all</strong> of them exactly, walking the continued fraction of <span class="m"><span class="nw short">log₂ 3</span></span> (see <a href="../fractions/">fractions</a>). Each candidate is then tested against five published inequalities, with <a href="../certainty/">certified arithmetic</a>:</p>
+<table>
+<thead>
+<tr>
+<th>test</th>
+<th>inequality</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sdw5</td>
+<td><span class="m"><span class="nw short">Λ &lt; <var class="in">m</var>/<var>X</var>₀</span></span></td>
+<td>Simons–de Weger, Corollary 5</td>
+</tr>
+<tr>
+<td>sdw7</td>
+<td>the exponential bound above</td>
+<td>Simons–de Weger, Lemma 7</td>
+</tr>
+<tr>
+<td>h17</td>
+<td><span class="m"><span class="nw long">3Λ &lt; (97/54) <var class="in">m</var>/<var>X</var>₀</span></span></td>
+<td>Hercher, Corollary 17</td>
+</tr>
+<tr>
+<td>h21</td>
+<td><span class="m"><span class="nw long">3Λ &lt; <var>B</var>₂₁(<var class="in">m</var>, <var class="in">m</var>₂, <var>K</var>, <var>X</var>₀)</span></span></td>
+<td>Hercher, Theorem 21 (with corrigendum)</td>
+</tr>
+<tr>
+<td>h27</td>
+<td><span class="m"><span class="nw">3Λ &lt; (3/4) <var>K</var>/<var>X</var>₀</span></span></td>
+<td>Hercher, Theorem 27</td>
+</tr>
+</tbody>
+</table>
+<p>A candidate that certainly breaks any one of them is not a cycle. If no candidate survives, there is no <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle.</p>
+<p>At <span class="m"><span class="nw"><var>X</var>₀ = 2<sup>71</sup> − 1</span></span> the strip is empty for every <span class="m"><span class="nw short"><var class="in">m</var> ≤ 86</span></span>, so there is nothing to test. Candidates appear from <span class="m"><span class="nw short"><var class="in">m</var> = 87</span></span> on, and Theorem 21 removes them all up to 91:</p>
+<table>
+<thead>
+<tr>
+<th>m</th>
+<th>K₂(m)</th>
+<th>lattice candidates</th>
+<th>removed</th>
+<th>survivors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>8.6·10¹¹</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1.2·10¹⁸</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>87</td>
+<td>3.3·10¹⁹</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>90</td>
+<td>1.3·10²⁰</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>91</td>
+<td>2.1·10²⁰</td>
+<td>7</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>92</td>
+<td>3.4·10²⁰</td>
+<td>11</td>
+<td>10</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>1.46·10²²</td>
+<td>536</td>
+<td>518</td>
+<td>18</td>
+</tr>
+</tbody>
+</table>
+<h2 id="herchers-bootstrap">Hercher's bootstrap</h2>
+<p>Theorem 21 is the heart of Hercher's 2023 result. It bounds <span class="m"><span class="nw short">∑ 1/<var>n</var>ᵢ</span></span> for an <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle by something that hardly depends on <span class="m"><span class="nw short"><var>K</var></span></span>. It uses a parameter <span class="m"><span class="nw short"><var class="in">m</var>₂</span></span>, and a larger <span class="m"><span class="nw short"><var>K</var></span></span> allows a larger <span class="m"><span class="nw short"><var class="in">m</var>₂</span></span> and gives a tighter bound. That makes a loop:</p>
+<ol>
+<li>Start from a known lower bound on <span class="m"><span class="nw short"><var>K</var></span></span>.</li>
+<li>Choose the largest <span class="m"><span class="nw short"><var class="in">m</var>₂</span></span> that this <span class="m"><span class="nw short"><var>K</var></span></span> allows, and get a window for <span class="m"><span class="nw short"><var>N</var>/<var>K</var></span></span> from Theorem 21.</li>
+<li>The smallest denominator in that window is a new, larger lower bound on <span class="m"><span class="nw short"><var>K</var></span></span>. Go back to step 2.</li>
+</ol>
+<p>For <span class="m"><span class="nw short"><var class="in">m</var> = 91</span></span> the loop chooses <span class="m"><span class="nw long"><var class="in">m</var>₂ = 47, 67, 77, 82, 86, 88, 91</span></span> in turn and ends at <span class="m"><span class="nw"><var>K</var> ≥ 7.942·10<sup>21</sup></span></span>. That is more than <span class="m"><span class="nw long"><var>K</var>₂(91) = 2.14·10<sup>20</sup></span></span>, so there is no 91-cycle. The code (<code>hercher_bootstrap</code>) reproduces this sequence step for step. It also re-derives the whole exclusion independently with the lattice search above. At Hercher's <span class="m"><span class="nw"><var>X</var>₀ = 695·2<sup>60</sup></span></span>, every <span class="m"><span class="nw short"><var class="in">m</var> ≤ 91</span></span> is excluded and <span class="m"><span class="nw short"><var class="in">m</var> = 92</span></span> is the first with survivors, exactly his boundary.</p>
+<h2 id="what-271-does-and-doesnt-change">What 2⁷¹ does and doesn't change</h2>
+<p>Barina's newer verification bound does <strong>not</strong> extend the result to <span class="m"><span class="nw short"><var class="in">m</var> = 92</span></span>. Exactly one candidate survives:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>K</var> = 205,632,218,873,398,596,256,</span> <span class="nw"><var>L</var> = 120,287,136,981,023,372,109</span></span></span></div>
+<p>This <span class="m"><span class="nw short"><var>K</var></span></span> is the denominator of the 43rd convergent of <span class="m"><span class="nw short">log₂ 3</span></span>, so <span class="m"><span class="nw short">2<sup><var>K</var> + <var>L</var></sup></span></span> is exceptionally close to <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>: <span class="m"><span class="nw"><var>Λ</var> ≈ 8.9·10<sup>−23</sup></span></span>. A cycle with these <span class="m"><span class="nw short"><var>K</var></span></span> and <span class="m"><span class="nw short"><var>L</var></span></span> would need <span class="m"><span class="nw">∑ 1/<var>n</var>ᵢ ≥ 0.63/<var>X</var>₀</span></span>. That is consistent with every published inequality, for instance a cycle with one local minimum just above <span class="m"><span class="nw short"><var>X</var>₀</span></span> that then grows almost as fast as it can. Only more verification, or a new idea, removes it.</p>
+<p>The code also estimates how much verification each further step would need, using only the published lemmas. The starred rows were confirmed by the full certified search:</p>
+<table>
+<thead>
+<tr>
+<th>verified up to X₀</th>
+<th>m-cycles excluded for</th>
+<th>hardest candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2⁷¹ (Barina 2025)</td>
+<td>m ≤ 91</td>
+<td>K = q₄₃ ≈ 2.06·10²⁰</td>
+</tr>
+<tr>
+<td>2^73.87 ★</td>
+<td>m ≤ 92</td>
+<td>q₄₃</td>
+</tr>
+<tr>
+<td>2^76.07 ★</td>
+<td>m ≤ 101</td>
+<td>q₄₃</td>
+</tr>
+<tr>
+<td>2^81.05</td>
+<td>m ≤ 102</td>
+<td>K ≈ 3.115·10²²</td>
+</tr>
+</tbody>
+</table>
+<p>Angeltveit (2026) estimates that <span class="m"><span class="nw short">2<sup>77</sup></span></span> is within reach of resources like Barina's. That would give <strong>no <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 101</span></span></strong> with no new theory.</p>
+<h2 id="small-corrections-to-the-literature">Small corrections to the literature</h2>
+<p>Reproducing Simons and de Weger's tables turned up three minor discrepancies. None of them changes any conclusion. They are described on <a href="../certainty/#discrepancies-found-in-the-literature">the certainty page</a>.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/eliahou/"><span>Previous</span>Eliahou's bound</a>
+  <a class="next" href="/collatz/prover/"><span>Next</span>The case-tree prover</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

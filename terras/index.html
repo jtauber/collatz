@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terras's theorem in Lean · Collatz cycles</title>
+<meta name="description" content="Why almost every positive integer eventually drops below itself, and how the proof was checked line by line in Lean 4.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/" aria-current="page">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>Terras's theorem in Lean</h1>
+  <p class="lede">Why almost every positive integer eventually drops below itself, and how the proof was checked line by line in Lean 4.</p>
+</header>
+<p>The cycle bounds say that a counterexample would have to be enormous. Terras's theorem (1976) comes from the other direction. It says that, in a precise sense, <strong>almost every</strong> starting number behaves. This repository proves it in Lean 4, with every step checked by machine. The proof is in <code>terras/</code>.</p>
+<h2 id="the-statement">The statement</h2>
+<p>The <strong>stopping time</strong> of <span class="m"><span class="nw short"><var>n</var></span></span> is the first <span class="m"><span class="nw short"><var>j</var> ≥ 1</span></span> with <span class="m"><span class="nw"><var>T</var><sup><var>j</var></sup>(<var>n</var>) &lt; <var>n</var></span></span>, if there is one. If every <span class="m"><span class="nw short"><var>n</var> &gt; 1</span></span> had a finite stopping time, the conjecture would follow by induction. Terras proved the next best thing: the numbers with a finite stopping time have <strong>natural density 1</strong>. That is, the fraction of <span class="m"><span class="nw short"><var>n</var> &lt; <var>N</var></span></span> that eventually drop below themselves tends to 1 as <span class="m"><span class="nw short"><var>N</var></span></span> grows. In Lean:</p>
+<pre><code class="language-lean">def Drops (n : ℕ) : Prop := ∃ j, 0 &lt; j ∧ T^[j] n &lt; n
+
+noncomputable def dropCount (N : ℕ) : ℕ := #{n ∈ range N | Drops n}
+
+theorem terras : Tendsto (fun N : ℕ =&gt; (dropCount N : ℝ) / N) atTop (𝓝 1)
+</code></pre>
+<a class="outline-card" href="/collatz/explore/why-almost-all-drop.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why almost every number eventually drops</span><span class="blurb">Terras&#x27;s theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<h2 id="parity-vectors">Parity vectors</h2>
+<p>The proof rests on one fact: <strong>the first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps of <span class="m"><span class="nw short"><var>n</var></span></span> depend only on <span class="m"><span class="nw short"><var>n</var></span></span> modulo <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span></strong>. Adding a multiple of <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span> changes neither the parities of the first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps nor how much the number grows along the way. It only adds a predictable amount at the end. This is the <strong>shift lemma</strong> (Terras 1976, Everett 1977):</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"Start with one step. If <span class=\"m\"><var>r</var></span> is even, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var class=\"in\">m</var></span></span>, and halving halves both parts.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3]]]],["lines",[["",[4]]]]],5,["over",6,["lines",[["",[7]]]],["lines",[["",[8]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"If <span class=\"m\"><var>r</var></span> is odd, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var class=\"in\">m</var></span></span>, and the odd step multiplies the extra <span class=\"m\"><span class=\"nw short\">2<var class=\"in\">m</var></span></span> by <span class=\"m\"><span class=\"nw short\">3/2</span></span>.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4,5]]]],["lines",[["",[6]]]]],7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3<var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3<var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[2,2,0,1],[4,6,0,1],[5,7,0,1],[6,8,0,1],[8,12,0,1],[9,13,0,1],[10,14,0,0]]}]},{"says":"Either way one step adds <span class=\"m\"><span class=\"nw short\">3<sup><var>e</var></sup><var class=\"in\">m</var></span></span>, where <span class=\"m\"><var>e</var></span> is <span class=\"m\">1</span> for an odd step and <span class=\"m\">0</span> for an even one.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,6,["power",[7]],8]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var>(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[2,1,1,1],[3,2,1,1],[7,3,0,1],[13,5,0,1],[14,8,0,0]]}]},{"says":"Now take <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<sup><var>k</var></sup><var class=\"in\">m</var></span></span>, which is <span class=\"m\"><span class=\"nw\"><var>r</var> + 2 × 2<sup><var>k</var> − 1</sup><var class=\"in\">m</var></span></span>. One step leaves the same shape with <span class=\"m\"><var>k</var></span> one smaller.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3]],4,5,6,7,8,["power",[9,10,11]],12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var>(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[6,12,0,1],[7,13,0,1],[8,14,0,1]]}]},{"says":"Repeat <span class=\"m\"><var>k</var></span> times. Every odd step on the way puts in a <span class=\"m\">3</span>, and the <span class=\"m\">2</span>s are used up.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,8,["power",[9]],10,11,12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[2,4,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[9,9,0,1],[12,12,0,1],[14,14,0,1]]}]}]}),
+"The shift lemma");
+</script></div>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>T</var><sup><var class="in">k</var></sup>(<var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var>) = <var>T</var><sup><var class="in">k</var></sup>(<var>r</var>) + 3<sup><var>o</var></sup><var>m</var></span></span></span></div>
+<p>where <span class="m"><span class="nw short"><var>o</var></span></span> is the number of odd steps among the first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps of <span class="m"><span class="nw short"><var>r</var></span></span>. In Lean this is <code>iterate_shift</code>, in <code>Terras/Basic.lean</code>.</p>
+<h2 id="good-residues-drop">Good residues drop</h2>
+<p>Call a residue <span class="m"><span class="nw short"><var>r</var> &lt; 2<sup><var class="in">k</var></sup></span></span> <strong>good</strong> if <span class="m"><span class="nw">3<sup><var>o</var></sup> &lt; 2<sup><var class="in">k</var></sup></span></span>: its first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps shrink numbers overall. Then for <span class="m"><span class="nw"><var>n</var> = <var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var></span></span>,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>T</var><sup><var class="in">k</var></sup>(<var>n</var>) = <var>T</var><sup><var class="in">k</var></sup>(<var>r</var>) + 3<sup><var>o</var></sup><var>m</var> &lt; <var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var> = <var>n</var></span></span></span></div>
+<p>as soon as <span class="m"><span class="nw"><var>m</var> &gt; <var>T</var><sup><var class="in">k</var></sup>(<var>r</var>)</span></span>. So in a good residue class, every member except the first few drops within <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps (<code>drops_of_good</code>). The only question left is how many residues are good.</p>
+<h2 id="counting-parity-vectors">Counting parity vectors</h2>
+<p>The residues <span class="m"><span class="nw short"><var>r</var></span></span> and <span class="m"><span class="nw short"><var>r</var> + 2<sup><var class="in">k</var></sup></span></span> agree for <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps, by the shift lemma. After those <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps they differ by <span class="m"><span class="nw short">3<sup><var>o</var></sup></span></span>, which is odd, so exactly one of them takes an odd step next. In terms of the number of odd steps, this pairing says</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">∑ <var>x</var><sup><var>o</var>ₖ₊₁(<var>r</var>)</sup> = (1 + <var>x</var>) ∑ <var>x</var><sup><var>o</var>ₖ(<var>r</var>)</sup></span></span></span></div>
+<p>where <span class="m"><span class="nw short"><var>o</var>ₖ(<var>r</var>)</span></span> is the number of odd steps among the first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps of <span class="m"><span class="nw short"><var>r</var></span></span>, and the sums are over residues below <span class="m"><span class="nw short">2<sup><var class="in">k</var> + 1</sup></span></span> and <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>. Starting from 1 at <span class="m"><span class="nw short"><var class="in">k</var> = 0</span></span>,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">∑ <var>x</var><sup><var>o</var>ₖ(<var>r</var>)</sup> = (1 + <var>x</var>)<sup><var class="in">k</var></sup></span></span></span></div>
+<p>which is <code>sum_pow_oddCount</code>. Reading off coefficients, exactly <span class="m"><span class="nw short">C(<var class="in">k</var>, <var>j</var>)</span></span> residues below <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span> take <span class="m"><span class="nw short"><var>j</var></span></span> odd steps (<code>card_oddCount_eq</code>). The shift lemma gives even more, that every pattern of <span class="m"><span class="nw short"><var class="in">k</var></span></span> parities occurs exactly once, but the counts are all the proof needs. A random <span class="m"><span class="nw short"><var>n</var></span></span>'s steps behave exactly like fair coin flips, as far as <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps go.</p>
+<h2 id="few-residues-are-bad">Few residues are bad</h2>
+<p>A residue is bad when <span class="m"><span class="nw long"><var>o</var> ≥ <var class="in">k</var> log₃ 2 ≈ 0.631 <var class="in">k</var></span></span>, far above the typical <span class="m"><span class="nw short"><var class="in">k</var>/2</span></span>. The usual way to bound such a tail uses estimates of binomial coefficients. The Lean proof avoids them with one choice of weight. Weight each residue by <span class="m"><span class="nw short">(√3)<sup><var>o</var></sup></span></span> and evaluate the generating function at <span class="m"><span class="nw short"><var>x</var> = √3</span></span>:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"A residue <span class=\"m\"><var>r</var></span> below <span class=\"m\"><span class=\"nw short\">2<sup><var>k</var></sup></span></span> is bad when its first <span class=\"m\"><var>k</var></span> steps don’t shrink it: <span class=\"m\"><span class=\"nw short\">3<sup><var>o</var></sup> ≥ 2<sup><var>k</var></sup></span></span>, where <span class=\"m\"><var>o</var></span> counts its odd steps.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,["power",[4]]]]]],"pieces":[{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Take square roots.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,["power",[4]]]]]],"pieces":[{"html":"<span class=\"m\">(√3)</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">(√2)</span>"},{"html":"<span class=\"m\"><var>k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,0],[1,1,0,1],[2,2,0,1],[3,3,0,0],[4,4,0,1]]}]},{"says":"Give every residue the weight <span class=\"m\"><span class=\"nw short\">(√3)<sup><var>o</var></sup></span></span>. Each of the <span class=\"m\"><var class=\"in\">B</var></span> bad ones weighs at least <span class=\"m\"><span class=\"nw short\">(√2)<sup><var>k</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,["power",[2]],3,["under",4,["lines",[["",[5]]]],["lines",[["",[6]]]]],7,["power",[8]]]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">B</var></span>"},{"html":"<span class=\"m\">(√2)</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">≤</span>","sign":1},{"kind":"nothing","html":"under"},{"html":"bad"},{"html":"∑"},{"html":"<span class=\"m\">(√3)</span>"},{"html":"<span class=\"m\"><var>o</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[1,8,0,1],[3,1,0,1],[4,2,0,1]]}]},{"says":"Adding the good residues too only makes the sum bigger, and the sum over all of them is <span class=\"m\"><span class=\"nw short\">(1 + √3)<sup><var>k</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,["power",[2]],3,4,5,6,["power",[7]]]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">B</var></span>"},{"html":"<span class=\"m\">(√2)</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">≤</span>","sign":1},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">√3</span>)"},{"html":"<span class=\"m\"><var>k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[7,6,0,0],[8,7,0,0]]}]},{"says":"Divide by <span class=\"m\"><span class=\"nw short\">(√2)<sup><var>k</var></sup></span></span> and by <span class=\"m\"><span class=\"nw short\">2<sup><var>k</var></sup></span></span>, the number of residues.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1]]]],["lines",[["",[2,["power",[3]]]]]]],4,5,["over",6,["lines",[["",[7,8,9]]]],["lines",[["",[10]]]]],11,["power",[12]]]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var class=\"in\">B</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">≤</span>","sign":1},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">√3</span>"},{"html":"<span class=\"m\">2√2</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,1,1,1],[2,3,1,1],[3,4,0,1],[5,8,1,1],[6,11,0,0],[7,12,0,1]]}]},{"says":"The fraction in the brackets is about <span class=\"m\">0.966</span>, so its powers shrink to <span class=\"m\">0</span>.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1]]]],["lines",[["",[2,["power",[3]]]]]]],4,5,["power",[6]]]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var class=\"in\">B</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">≤</span>","sign":1},{"html":"<span class=\"m\">0.966</span>"},{"html":"<span class=\"m\"><var>k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[11,5,0,0],[12,6,0,1]]}]}]}),
+"Why bad residues are rare");
+</script></div>
+<p>So the fraction of bad residues is at most <span class="m"><span class="nw short"><var>ρ</var><sup><var class="in">k</var></sup></span></span>, with <span class="m"><span class="nw long"><var>ρ</var> = (1 + √3)/(2√2) ≈ 0.9659</span></span> (<code>badCount_div_le</code>, in <code>Terras/Tail.lean</code>). The weight <span class="m"><span class="nw short">√3</span></span> is not arbitrary. It is the weight that makes each bad residue count exactly <span class="m"><span class="nw short">(√2)<sup><var class="in">k</var></sup></span></span> at the threshold. The best possible weight, 1.7095, gives a decay rate of 0.034688 per step against 0.034668 for <span class="m"><span class="nw short">√3</span></span>. That is within 0.06%, and <span class="m"><span class="nw short">√3</span></span> keeps the Lean proof short.</p>
+<h2 id="putting-it-together">Putting it together</h2>
+<p>Fix <span class="m"><span class="nw short"><var class="in">k</var></span></span>. Let <span class="m"><span class="nw short"><var>G</var></span></span> be the number of good residues below <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>, and <span class="m"><span class="nw short"><var>M</var></span></span> a bound for <span class="m"><span class="nw short"><var>T</var><sup><var class="in">k</var></sup>(<var>r</var>)</span></span> over all of them. Among the numbers below <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup><var>Q</var></span></span>, every good class contributes all but at most <span class="m"><span class="nw short"><var>M</var></span></span> of its <span class="m"><span class="nw short"><var>Q</var></span></span> members (<code>dropCount_lower</code>). So at least</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(<var>Q</var> − <var>M</var>) <var>G</var></span></span></span></div>
+<p>of them drop. Dividing by <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup><var>Q</var></span></span> and letting <span class="m"><span class="nw short"><var>Q</var> → ∞</span></span>, the lower density of dropping numbers is at least <span class="m"><span class="nw short">1 − <var>ρ</var><sup><var class="in">k</var></sup></span></span>. This holds for every <span class="m"><span class="nw short"><var class="in">k</var></span></span>, and <span class="m"><span class="nw short"><var>ρ</var><sup><var class="in">k</var></sup> → 0</span></span>, so the density is 1. The Lean file also handles <span class="m"><span class="nw short"><var>N</var></span></span> that are not multiples of <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>, using that <code>dropCount</code> is monotone.</p>
+<h2 id="the-lean-development">The Lean development</h2>
+<figure class="diagram" role="img" aria-label="The four files of the Lean proof and the theorem each one ends with. An arrow points from a file to a file that uses it."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-ed64f005" width="360.5" height="357" viewBox="0 0 360.5 357">
+<style>
+<![CDATA[
+  .sv-d-ed64f005 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-ed64f005 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-ed64f005 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-ed64f005 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-ed64f005 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-ed64f005 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-ed64f005 .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .sv-d-ed64f005 .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-ed64f005" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+    <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
+  </marker>
+</defs>
+  <path d="M 201.53 68.2 L 167.19 106.2" class="sv-edge" marker-end="url(#sauv-arrow-ed64f005)"/>
+  <path d="M 139 168.6 L 139 206.6" class="sv-edge" marker-end="url(#sauv-arrow-ed64f005)"/>
+  <path d="M 161.18 250.8 L 199.32 288.8" class="sv-edge" marker-end="url(#sauv-arrow-ed64f005)"/>
+  <path d="M 221.5 68.2 L 221.5 73.2 Q 221.5 78.2 226.1 80.15 L 255.71 92.69 Q 264 96.2 264 105.2 L 264 251.8 Q 264 260.8 255.71 264.31 L 226.1 276.85 Q 221.5 278.8 221.5 283.8 L 221.5 288.8" class="sv-edge" marker-end="url(#sauv-arrow-ed64f005)"/>
+  <rect x="106.5" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="24" y="106.2" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
+  <rect x="24" y="206.6" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="106.5" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <text x="221.5" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Basic.lean: the shift</text>
+  <text x="221.5" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">lemma, iterate_shift</text>
+  <text x="139" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Counting.lean: (1 + x)ᵏ</text>
+  <text x="139" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">and C(k, j),</text>
+  <text x="139" y="155.6" text-anchor="middle" dominant-baseline="central" class="sv-label">sum_pow_oddCount</text>
+  <text x="139" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Tail.lean: few residues</text>
+  <text x="139" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">are bad, badCount_div_le</text>
+  <text x="221.5" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Density.lean: the</text>
+  <text x="221.5" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">theorem, terras</text>
+</svg>
+<figcaption>The four files of the Lean proof and the theorem each one ends with. An arrow points from a file to a file that uses it.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>lines</th>
+<th>main result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Terras/Basic.lean</code></td>
+<td>81</td>
+<td><code>iterate_shift</code>: the shift lemma, and that <span class="m"><span class="nw short"><var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var></span></span> has the same first <span class="m"><span class="nw short"><var class="in">k</var></span></span> parities as <span class="m"><span class="nw short"><var>r</var></span></span></td>
+</tr>
+<tr>
+<td><code>Terras/Counting.lean</code></td>
+<td>54</td>
+<td><code>sum_pow_oddCount</code>: the generating function is <span class="m"><span class="nw short">(1 + <var>x</var>)<sup><var class="in">k</var></sup></span></span>; <code>card_oddCount_eq</code>: <span class="m"><span class="nw short">C(<var class="in">k</var>, <var>j</var>)</span></span> residues have <span class="m"><span class="nw short"><var>j</var></span></span> odd steps</td>
+</tr>
+<tr>
+<td><code>Terras/Tail.lean</code></td>
+<td>59</td>
+<td><code>badCount_div_le</code>: at most <span class="m"><span class="nw short"><var>ρ</var><sup><var class="in">k</var></sup></span></span> of residues are bad</td>
+</tr>
+<tr>
+<td><code>Terras/Density.lean</code></td>
+<td>143</td>
+<td><code>terras</code>: density 1</td>
+</tr>
+</tbody>
+</table>
+<p>There is no <code>sorry</code>. <code>#print axioms Terras.terras</code> lists only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, Lean's standard axioms. It builds with Lean <code>v4.38.0-rc2</code> and the matching Mathlib:</p>
+<pre><code class="language-bash">cd terras
+lake exe cache get
+lake build
+</code></pre>
+<h2 id="how-far-this-goes">How far this goes</h2>
+<p>Terras's theorem says nothing about any particular number, and it allows a set of density zero to misbehave, which is where every counterexample would have to live. Later work strengthened it a great deal. Tao (2022) showed that, for any function <span class="m"><span class="nw short"><var class="f">f</var></span></span> that tends to infinity however slowly, almost every orbit goes below <span class="m"><span class="nw short"><var class="f">f</var>(<var>n</var>)</span></span>, in the sense of logarithmic density. The same parity-vector counting is the starting point for the <a href="../variants/#stopping-times">stopping-time study of other maps</a>. There, changing 3 to 5 is enough to break the theorem.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/certainty/"><span>Previous</span>Certainty</a>
+  <a class="next" href="/collatz/variants/"><span>Next</span>Other maps</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

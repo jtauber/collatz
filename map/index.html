@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The map and its cycles · Collatz cycles</title>
+<meta name="description" content="The shortcut map, what a cycle is made of, and the one exact equation that every cycle has to satisfy.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/" aria-current="page">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>The map and its cycles</h1>
+  <p class="lede">The shortcut map, what a cycle is made of, and the one exact equation that every cycle has to satisfy.</p>
+</header>
+<h2 id="the-shortcut-map">The shortcut map</h2>
+<p>When <span class="m"><span class="nw short"><var class="in">n</var></span></span> is odd, <span class="m"><span class="nw short">3<var class="in">n</var> + 1</span></span> is even, so the next step always halves it. Doing both at once gives the <strong>shortcut map</strong> <span class="m"><span class="nw short"><var>T</var></span></span>, which sends an even <span class="m"><span class="nw short"><var class="in">n</var></span></span> to <span class="m"><span class="nw short"><var class="in">n</var>/2</span></span> and an odd <span class="m"><span class="nw short"><var class="in">n</var></span></span> to <span class="m"><span class="nw short">(3<var class="in">n</var> + 1)/2</span></span>.</p>
+<p>Everything here uses <span class="m"><span class="nw short"><var>T</var></span></span>, as most of the literature does. A trajectory of <span class="m"><span class="nw short"><var>T</var></span></span> visits the same numbers as the original map, minus some of the even ones, so the two maps have the same cycles. A cycle of length <span class="m"><span class="nw short"><var>N</var></span></span> under <span class="m"><span class="nw short"><var>T</var></span></span> with <span class="m"><span class="nw short"><var>K</var></span></span> odd members has <span class="m"><span class="nw short">2<var>K</var> + <var>L</var></span></span> members under <span class="m"><span class="nw short">3<var class="in">n</var> + 1</span></span>, where <span class="m"><span class="nw short"><var>L</var> = <var>N</var> − <var>K</var></span></span> counts the even ones.</p>
+<p>The record of which steps were odd is the trajectory's <strong>parity vector</strong>. For example, 7 goes <span class="m"><span class="nw long">7 → 11 → 17 → 26 → 13 → 20 → 10 → 5</span></span>, with parity vector 1110100.</p>
+<h2 id="cycles">Cycles</h2>
+<p>A cycle has <span class="m"><span class="nw short"><var>K</var></span></span> odd members, which are followed by a step that multiplies by about 3/2, and <span class="m"><span class="nw short"><var>L</var></span></span> even members, which are followed by a step that halves. The only cycle known among positive integers is <span class="m"><span class="nw short">1 → 2 → 1</span></span>, with <span class="m"><span class="nw short"><var>K</var> = <var>L</var> = 1</span></span>. We call any other a <strong>nontrivial cycle</strong>. The question is whether one exists, and if one does, how long it must be.</p>
+<h2 id="the-product-formula">The product formula</h2>
+<p>Going once round a cycle brings every member back to itself. So if we multiply the ratio <span class="m"><span class="nw short"><var>T</var>(<var class="in">n</var>)/<var class="in">n</var></span></span> over all the members, the answer is exactly 1. Writing this out gives an identity that everything else on this site builds on.</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"Going once round a cycle brings every member back to itself, so the ratios <span class=\"m\"><span class=\"nw short\"><var>T</var>(<var class=\"in\">n</var>)/<var class=\"in\">n</var></span></span> multiply to <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,5]]]],"pieces":[{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\"><var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"An even member is halved. An odd member becomes <span class=\"m\"><span class=\"nw short\">(3<var class=\"in\">n</var> + 1)/2</span></span>, which is <span class=\"m\"><var class=\"in\">n</var></span> times <span class=\"m\"><span class=\"nw short\">(3 + 1/<var class=\"in\">n</var>)/2</span></span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,["power",[5]],6,7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">×</span>","sign":1},{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[1,8,0,1],[2,9,0,0],[3,10,1,0],[4,13,0,1],[5,14,0,1]]}]},{"says":"There are <span class=\"m\"><var>L</var></span> even members and <span class=\"m\"><var>K</var></span> odd ones, so a <span class=\"m\">2</span> turns up <span class=\"m\"><span class=\"nw short\"><var>K</var> + <var>L</var></span></span> times underneath.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4]]]],["lines",[["",[5,["power",[6,7,8]]]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,0,1],[7,1,1,1],[10,3,0,1],[12,5,0,1],[13,9,0,1],[14,10,0,1]]}]},{"says":"Multiply both sides by <span class=\"m\"><span class=\"nw short\">2<sup><var>K</var> + <var>L</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,["power",[6,7,8]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,1,1],[2,1,1,1],[3,2,1,1],[4,3,1,1],[5,5,1,1],[6,6,1,1],[7,7,1,1],[8,8,1,1],[9,4,0,1]]}]},{"says":"Take a <span class=\"m\">3</span> out of every factor, and turn the equation round.","stages":[{"layout":["lines",[["",[0,["power",[1,2,3]],4,5,["power",[6]],7,8,9,["over",10,["lines",[["",[11]]]],["lines",[["",[12]]]]],13]]]],"pieces":[{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>ᵢ"},{"html":")","bracket":")"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[3,13,0,0],[4,4,0,1],[5,0,0,1],[6,1,0,1],[7,2,0,1],[8,3,0,1]]}]}]}),
+"The product formula for a cycle");
+</script></div>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>K</var> + <var>L</var></sup> = 3<sup><var>K</var></sup> ∏ (1 + 1/(3<var class="in">n</var>ᵢ))</span></span></span></div>
+<p>The product runs over the <span class="m"><span class="nw short"><var>K</var></span></span> odd members <span class="m"><span class="nw short"><var class="in">n</var>ᵢ</span></span>. Every factor is a little more than 1, and the bigger the members, the closer it is to 1. So <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> is a little more than <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span>, and the ratio <span class="m"><span class="nw short"><var>N</var>/<var>K</var></span></span> is a little more than <span class="m"><span class="nw long">log₂ 3 = 1.5849625…</span></span>. Pages 2 and 3 turn that observation into a lower bound on <span class="m"><span class="nw short"><var>K</var></span></span>.</p>
+<p>The formula also explains why no cycle can be made only of halvings or only of odd steps. With no odd members the product is empty, and <span class="m"><span class="nw short">2<sup><var>L</var></sup> = 1</span></span> forces <span class="m"><span class="nw short"><var>L</var> = 0</span></span>. With no even members, <span class="m"><span class="nw">2<sup><var>K</var></sup> &gt; 3<sup><var>K</var></sup></span></span> is impossible.</p>
+<h2 id="climbs-and-falls">Climbs and falls</h2>
+<p>Read along a cycle, the members rise through a run of odd steps and then fall through a run of halvings. Each rise starts at a <strong>local minimum</strong> and ends at a <strong>local maximum</strong>. Here is a real cycle, of the map <span class="m"><span class="nw short">3<var class="in">n</var> − 1</span></span> (see <a href="../variants/">other maps</a>), which climbs and falls twice.</p>
+<figure class="diagram" role="img" aria-label="A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-92e59ac5" width="608" height="298" viewBox="0 0 608 298">
+<style>
+<![CDATA[
+  .sv-d-92e59ac5 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-92e59ac5 .sv-point { fill: var(--sv-mark); stroke: none; }
+  .sv-d-92e59ac5 .sv-line { fill: none; stroke: var(--sv-mark); stroke-width: 2; }
+  .sv-d-92e59ac5 .sv-grid { fill: none; stroke: var(--sv-grid); stroke-width: 1; }
+  .sv-d-92e59ac5 .sv-axisline { fill: none; stroke: var(--sv-edge); stroke-width: 1; }
+  .sv-d-92e59ac5 .sv-axis { font-family: var(--sv-font); font-size: 11px; fill: var(--sv-muted); }
+  .sv-d-92e59ac5 .sv-axistitle { font-family: var(--sv-font); font-size: 20px; fill: var(--sv-text); }
+  .sv-d-92e59ac5 .sv-pointlabel { font-family: var(--sv-font); font-size: 12px; fill: var(--sv-text); paint-order: stroke; stroke: var(--sv-halo); stroke-width: 3; }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-92e59ac5 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+]]>
+</style>
+<defs>
+</defs>
+  <g transform="translate(24 24)">
+    <polyline points="61.14,18 61.14,198 548,198" class="sv-axisline"/>
+    <polyline points="61.14,198 548,198" class="sv-grid"/>
+    <polyline points="61.14,153 548,153" class="sv-grid"/>
+    <polyline points="61.14,108 548,108" class="sv-grid"/>
+    <polyline points="61.14,63 548,63" class="sv-grid"/>
+    <polyline points="61.14,18 548,18" class="sv-grid"/>
+    <polyline points="61.14,182.7 105.4,175.5 149.66,164.7 193.92,148.5 238.18,124.2 282.44,161.1 326.7,143.1 370.96,116.1 415.22,75.6 459.48,136.8 503.74,167.4 548,182.7" class="sv-line"/>
+    <ellipse cx="61.14" cy="182.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="61.14" y="170.7" text-anchor="start" dominant-baseline="central" class="sv-pointlabel">17</text>
+    <ellipse cx="105.4" cy="175.5" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="105.4" y="163.5" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">25</text>
+    <ellipse cx="149.66" cy="164.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="149.66" y="152.7" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">37</text>
+    <ellipse cx="193.92" cy="148.5" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="193.92" y="136.5" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">55</text>
+    <ellipse cx="238.18" cy="124.2" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="238.18" y="112.2" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">82</text>
+    <ellipse cx="282.44" cy="161.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="282.44" y="149.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">41</text>
+    <ellipse cx="326.7" cy="143.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="326.7" y="131.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">61</text>
+    <ellipse cx="370.96" cy="116.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="370.96" y="104.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">91</text>
+    <ellipse cx="415.22" cy="75.6" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="415.22" y="63.6" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">136</text>
+    <ellipse cx="459.48" cy="136.8" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="459.48" y="124.8" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">68</text>
+    <ellipse cx="503.74" cy="167.4" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="503.74" y="155.4" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">34</text>
+    <ellipse cx="548" cy="182.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="548" y="170.7" text-anchor="end" dominant-baseline="central" class="sv-pointlabel">17</text>
+    <text x="54.14" y="198" text-anchor="end" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="54.14" y="153" text-anchor="end" dominant-baseline="central" class="sv-axis">50</text>
+    <text x="54.14" y="108" text-anchor="end" dominant-baseline="central" class="sv-axis">100</text>
+    <text x="54.14" y="63" text-anchor="end" dominant-baseline="central" class="sv-axis">150</text>
+    <text x="54.14" y="18" text-anchor="end" dominant-baseline="central" class="sv-axis">200</text>
+    <text x="61.14" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="149.66" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">2</text>
+    <text x="238.18" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">4</text>
+    <text x="326.7" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">6</text>
+    <text x="415.22" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">8</text>
+    <text x="503.74" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">10</text>
+    <text x="304.57" y="237" text-anchor="middle" dominant-baseline="central" class="sv-axistitle">step of T(n) = n/2 or (3n − 1)/2</text>
+    <text x="13" y="108" text-anchor="middle" dominant-baseline="central" transform="rotate(270 13 108)" class="sv-axistitle">n</text>
+  </g>
+</svg>
+<figcaption>A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7.</figcaption></figure>
+<p>A climb has a simple closed form. An odd step multiplies <span class="m"><span class="nw short"><var class="in">n</var> + 1</span></span> by exactly 3/2:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"An odd step takes <span class=\"m\"><var class=\"in\">n</var></span> to <span class=\"m\"><span class=\"nw short\">(3<var class=\"in\">n</var> + 1)/2</span></span>.","stages":[{"layout":["lines",[["",[0,1,["over",2,["lines",[["",[3,4,5]]]],["lines",[["",[6]]]]]]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Add <span class=\"m\">1</span> to both sides.","stages":[{"layout":["lines",[["",[0,1,2,3,["over",4,["lines",[["",[5,6,7]]]],["lines",[["",[8]]]]],9,10]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,3,0,1],[2,4,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[6,8,0,1]]}]},{"says":"Write the second <span class=\"m\">1</span> as <span class=\"m\"><span class=\"nw short\">2/2</span></span> and add the fractions.","stages":[{"layout":["lines",[["",[0,1,2,3,["over",4,["lines",[["",[5,6,7]]]],["lines",[["",[8]]]]]]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">2</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,1],[6,6,0,1],[7,7,0,0],[8,8,0,1]]}]},{"says":"Take out the <span class=\"m\">3</span>.","stages":[{"layout":["lines",[["",[0,1,2,3,["over",4,["lines",[["",[5]]]],["lines",[["",[6]]]]],7,8,9]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"(<span class=\"m\"><var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>)"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,0],[6,6,1,0]]}]},{"says":"So <span class=\"m\"><var>k</var></span> odd steps in a row multiply <span class=\"m\"><span class=\"nw short\"><var class=\"in\">n</var> + 1</span></span> by <span class=\"m\"><span class=\"nw short\">(3/2)<sup><var>k</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,5,6,["over",7,["lines",[["",[8]]]],["lines",[["",[9]]]]],10,["power",[11]],12,13,14]]]],"pieces":[{"html":"<span class=\"m\"><var>C</var></span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">2</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"(<span class=\"m\"><var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>)"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[2,4,0,1],[3,5,0,1],[4,7,0,1],[5,11,1,0],[6,9,0,1],[7,12,0,1],[8,13,0,1],[9,14,0,1]]}]}]}),
+"A climb multiplies n + 1 by 3/2 at each step");
+</script></div>
+<p>So a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps can start at <span class="m"><span class="nw short"><var>x</var></span></span> only if <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short"><var>x</var> + 1</span></span>. Write <span class="m"><span class="nw"><var>x</var> = <var>a</var> 2<sup><var>k</var></sup> − 1</span></span>; then the climb ends at <span class="m"><span class="nw"><var>y</var> = <var>a</var> 3<sup><var>k</var></sup> − 1</span></span>. The number <span class="m"><span class="nw short"><var>a</var></span></span> must be odd, or the climb would go on for another step. This is Lemma 8 of Hercher (2023). In the code (<code>cycles/chain.py</code>) a cycle is described by its runs <span class="m"><span class="nw short">(<var>k</var>ᵢ, <var>l</var>ᵢ)</span></span>: <span class="m"><span class="nw short"><var>k</var>ᵢ</span></span> odd steps up from the minimum <span class="m"><span class="nw short"><var>x</var>ᵢ</span></span>, then <span class="m"><span class="nw short"><var>l</var>ᵢ</span></span> halvings down to <span class="m"><span class="nw short"><var>x</var>ᵢ₊₁</span></span>.</p>
+<p>A cycle with <span class="m"><span class="nw short"><var>m</var></span></span> climbs is an <strong><span class="m"><span class="nw short"><var>m</var></span></span>-cycle</strong>, in the language of Simons and de Weger. Chaining the runs gives one linear equation per run. Going once round shows that a given pattern of runs has <strong>at most one</strong> candidate cycle, and it is a real cycle exactly when every <span class="m"><span class="nw short"><var>a</var>ᵢ</span></span> comes out a positive odd integer. For <span class="m"><span class="nw short"><var>m</var> = 1</span></span> the equation is short enough to derive here:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"A climb of <span class=\"m\"><var>K</var></span> odd steps multiplies <span class=\"m\"><span class=\"nw short\"><var>x</var> + 1</span></span> by <span class=\"m\"><span class=\"nw short\">(3/2)<sup><var>K</var></sup></span></span>, so <span class=\"m\"><span class=\"nw short\"><var>x</var> + 1</span></span> must be divisible by <span class=\"m\"><span class=\"nw short\">2<sup><var>K</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,2,3,["power",[4]],5,6]]]],"pieces":[{"html":"<span class=\"m\"><var>x</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"At the top of the climb the <span class=\"m\">2</span>s have all turned into <span class=\"m\">3</span>s.","stages":[{"layout":["lines",[["",[0,1,2,3,["power",[4]],5,6]]]],"pieces":[{"html":"<span class=\"m\"><var>y</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,1,0,1],[2,2,0,1],[4,4,0,1],[5,5,0,1],[6,6,0,1]]}]},{"says":"The fall halves <span class=\"m\"><var>L</var></span> times and must land back on <span class=\"m\"><var>x</var></span>.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1]]]],["lines",[["",[2,["power",[3]]]]]]],4,5]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>y</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>x</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,1,1,1],[1,4,0,1]]}]},{"says":"Put in what <span class=\"m\"><var>x</var></span> and <span class=\"m\"><var>y</var></span> are.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,["power",[3]],4,5]]]],["lines",[["",[6,["power",[7]]]]]]],8,9,10,["power",[11]],12,13]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[2,6,0,1],[3,7,0,1],[4,8,0,1]]}]},{"says":"Multiply both sides by <span class=\"m\"><span class=\"nw short\">2<sup><var>L</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,["power",[2]],3,4,5,6,7,["power",[8,9,10]],11,12,["power",[13]]]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>L</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,1,1],[2,1,1,1],[3,2,1,1],[4,3,1,1],[5,4,1,1],[6,12,1,1],[7,13,1,1],[8,5,0,1],[9,6,0,1],[10,7,0,1],[11,8,0,1],[12,11,0,1]]}]},{"says":"Gather what has <span class=\"m\"><var class=\"in\">a</var></span> in it on one side.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3,4,5]],6,7,["power",[8]],9,10,11,["power",[12]],13,14]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">a</var></span>"},{"html":"(","bracket":"("},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,1,1],[1,7,0,1],[2,8,0,1],[3,6,0,1],[4,14,0,1],[5,10,0,1],[6,0,1,0],[7,2,0,1],[8,3,0,1],[9,4,0,1],[10,5,0,1],[11,13,0,1],[12,11,0,1],[13,12,0,1]]}]}]}),
+"The equation of a 1-cycle");
+</script></div>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>a</var> (2<sup><var>K</var> + <var>L</var></sup> − 3<sup><var>K</var></sup>) = 2<sup><var>L</var></sup> − 1</span></span></span></div>
+<p>The right-hand side is less than <span class="m"><span class="nw short">2<sup><var>L</var></sup></span></span>. So <span class="m"><span class="nw short">2<sup><var>K</var> + <var>L</var></sup></span></span> and <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span> must be very close for <span class="m"><span class="nw short"><var>a</var></span></span> to be a whole number. <a href="../m-cycles/">Cycles with few climbs</a> shows how close, and why that rules out every 1-cycle but 1 → 2 → 1.</p>
+<h2 id="a-cycle-is-fixed-by-its-parity-vector">A cycle is fixed by its parity vector</h2>
+<p>More generally, Böhm and Sontacchi (1978) observed that a cycle's members are determined by its parity vector. If the parity vector has <span class="m"><span class="nw short"><var>K</var></span></span> ones and length <span class="m"><span class="nw short"><var>N</var></span></span>, the starting member is a sum of terms <span class="m"><span class="nw short">3<sup><var>i</var></sup> 2<sup><var>j</var></sup></span></span> divided by <span class="m"><span class="nw short">2<sup><var>N</var></sup> − 3<sup><var>K</var></sup></span></span>. A cycle exists exactly when that quotient is a whole number whose trajectory really has that parity vector. The test suite (<code>tests/test_reproduction.py</code>) uses this as an independent check. For each of the four maps on <a href="../variants/">other maps</a> it solves for the starting point of every parity vector of length at most 14, keeps those that are whole numbers with the right parity vector, and checks that the census finds exactly those cycles.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/index.html"><span>Previous</span>Collatz cycles, theory and results</a>
+  <a class="next" href="/collatz/fractions/"><span>Next</span>Fractions near log₂ 3</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

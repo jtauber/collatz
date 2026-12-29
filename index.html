@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collatz cycles, theory and results · Collatz cycles</title>
+<meta name="description" content="What this repository computed and proved about the 3n + 1 problem, and the mathematics that makes each result work.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html" aria-current="page">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>Collatz cycles, theory and results</h1>
+  <p class="lede">What this repository computed and proved about the 3n + 1 problem, and the mathematics that makes each result work.</p>
+</header>
+<p>Take a positive integer. If it is even, halve it; if it is odd, multiply by 3 and add 1. The Collatz conjecture says that, wherever you start, you eventually reach 1. It has been checked for every starting number below <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it is still unproved.</p>
+<p>There are only two ways it could fail. Some number could climb forever, or some numbers could form a <strong>cycle</strong> other than <span class="m"><span class="nw">1 → 4 → 2 → 1</span></span>. This repository works on both, by computation and by proof, and these pages explain the mathematics behind every result: what is computed, why it proves what it claims, and how sure we are.</p>
+<h2 id="what-was-done">What was done</h2>
+<ul class="facts">
+<li><b>Every other cycle is enormous</b>Any nontrivial cycle has at least 137,528,045,312 odd members and 217,976,794,617 steps of the shortcut map. This is an independent proof of Hercher's computer-assisted bound, at today's verification limit of <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</li>
+<li><b>No cycle with few climbs</b>No nontrivial cycle climbs and falls 91 times or fewer. The lattice search and Hercher's bootstrap were reproduced exactly, and one candidate survives for 92 climbs.</li>
+<li><b>Almost every number drops</b>Terras's 1976 theorem, that almost every number eventually goes below itself, is proved in Lean 4 with no gaps.</li>
+<li><b>The bounds are sharp</b>On the maps <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> + 1</span></span>, which have nontrivial cycles, the same bound is exactly attained by the cycles that exist.</li>
+</ul>
+
+<figure class="diagram" role="img" aria-label="How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-cd591781" width="844" height="698.6" viewBox="0 0 844 698.6">
+<style>
+<![CDATA[
+  .sv-d-cd591781 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-cd591781 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-cd591781 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-cd591781 .sv-panel { fill: var(--sv-panel-fill); stroke: var(--sv-panel-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-cd591781 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-cd591781 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  .sv-d-cd591781 .sv-title { font-family: var(--sv-font); font-size: 13px; font-weight: 600; fill: var(--sv-title); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-cd591781 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-cd591781 .idea { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
+    .sv-d-cd591781 .result { fill: none; stroke: var(--rose); font-weight: 600; }
+    .sv-d-cd591781 .input { fill: none; stroke: rgb(var(--tint) / .9); stroke-dasharray: 4 3; }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-cd591781" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+    <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
+  </marker>
+</defs>
+  <rect x="24" y="24" width="796" height="363.6" rx="12" class="sv-panel sv-rect"/>
+  <rect x="71.9" y="417.6" width="266.2" height="257" rx="12" class="sv-panel sv-rect"/>
+  <rect x="368.1" y="417.6" width="404" height="181" rx="12" class="sv-panel sv-rect"/>
+  <path d="M 151.61 115.9 L 225.54 185.1" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 476 125 L 357.54 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 321.47 115.9 L 316.08 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 305.11 207.2 L 289.43 248.3" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 276.67 286.3 L 264.75 327.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 520 125 L 520 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 672 115.9 L 564 163" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 520 207.2 L 520 245.2" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 716 115.9 L 716 166.1" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 175.9 494.2 L 175.9 532.2" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 175.9 576.4 L 175.9 614.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 498.45 500.4 L 543.75 538.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <path d="M 645.45 497.3 L 596.45 538.4" class="sv-edge" marker-end="url(#sauv-arrow-cd591781)"/>
+  <rect x="40" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="432" y="62.6" width="176" height="62.4" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="236" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect input"/>
+  <rect x="628" y="71.7" width="176" height="44.2" rx="6" class="sv-node sv-rect input"/>
+  <rect x="225.54" y="163" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="194.18" y="248.3" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="432" y="163" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="170.35" y="327.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="432" y="245.2" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="628" y="166.1" width="176" height="38" rx="6" class="sv-node sv-rect result"/>
+  <rect x="87.9" y="456.2" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="87.9" y="532.2" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="87.9" y="614.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <rect x="384.1" y="456.2" width="176" height="44.2" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="580.1" y="459.3" width="176" height="38" rx="6" class="sv-node sv-rect idea"/>
+  <rect x="482.1" y="538.4" width="176" height="44.2" rx="6" class="sv-node sv-rect result"/>
+  <text x="40" y="40.1" text-anchor="start" dominant-baseline="central" class="sv-title">Cycles: how long must one be?</text>
+  <text x="128" y="84.7" text-anchor="middle" dominant-baseline="central" class="sv-label">The product</text>
+  <text x="128" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">formula</text>
+  <text x="520" y="75.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Continued</text>
+  <text x="520" y="93.8" text-anchor="middle" dominant-baseline="central" class="sv-label">fractions of log₂</text>
+  <text x="520" y="112" text-anchor="middle" dominant-baseline="central" class="sv-label">3</text>
+  <text x="324" y="84.7" text-anchor="middle" dominant-baseline="central" class="sv-label">All n &lt; 2⁷¹ reach</text>
+  <text x="324" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">1 (Barina)</text>
+  <text x="716" y="84.7" text-anchor="middle" dominant-baseline="central" class="sv-label">Rhin's bound on N</text>
+  <text x="716" y="102.9" text-anchor="middle" dominant-baseline="central" class="sv-label">log 2 − K log 3</text>
+  <text x="313.54" y="176" text-anchor="middle" dominant-baseline="central" class="sv-label">Eliahou's interval</text>
+  <text x="313.54" y="194.2" text-anchor="middle" dominant-baseline="central" class="sv-label">for N/K</text>
+  <text x="282.18" y="267.3" text-anchor="middle" dominant-baseline="central" class="sv-label">Case-tree prover</text>
+  <text x="520" y="176" text-anchor="middle" dominant-baseline="central" class="sv-label">Lattice search for</text>
+  <text x="520" y="194.2" text-anchor="middle" dominant-baseline="central" class="sv-label">(K, N)</text>
+  <text x="258.35" y="340.4" text-anchor="middle" dominant-baseline="central" class="sv-label">K ≥</text>
+  <text x="258.35" y="358.6" text-anchor="middle" dominant-baseline="central" class="sv-label">137,528,045,312</text>
+  <text x="520" y="258.2" text-anchor="middle" dominant-baseline="central" class="sv-label">No m-cycles for m</text>
+  <text x="520" y="276.4" text-anchor="middle" dominant-baseline="central" class="sv-label">≤ 91</text>
+  <text x="716" y="185.1" text-anchor="middle" dominant-baseline="central" class="sv-label">Only one 1-cycle</text>
+  <text x="87.9" y="433.7" text-anchor="start" dominant-baseline="central" class="sv-title">Density: do most numbers fall?</text>
+  <text x="175.9" y="475.2" text-anchor="middle" dominant-baseline="central" class="sv-label">The shift lemma</text>
+  <text x="175.9" y="545.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Counting parity</text>
+  <text x="175.9" y="563.4" text-anchor="middle" dominant-baseline="central" class="sv-label">vectors</text>
+  <text x="175.9" y="627.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Terras's theorem,</text>
+  <text x="175.9" y="645.6" text-anchor="middle" dominant-baseline="central" class="sv-label">in Lean</text>
+  <text x="384.1" y="433.7" text-anchor="start" dominant-baseline="central" class="sv-title">Other maps: 3n − 1, 5n ± 1</text>
+  <text x="472.1" y="469.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Census of small</text>
+  <text x="472.1" y="487.4" text-anchor="middle" dominant-baseline="central" class="sv-label">cycles</text>
+  <text x="668.1" y="478.3" text-anchor="middle" dominant-baseline="central" class="sv-label">Stopping times</text>
+  <text x="570.1" y="551.4" text-anchor="middle" dominant-baseline="central" class="sv-label">The bounds are</text>
+  <text x="570.1" y="569.6" text-anchor="middle" dominant-baseline="central" class="sv-label">sharp there</text>
+</svg>
+<figcaption>How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results.</figcaption></figure>
+<h2 id="how-to-read-these-pages">How to read these pages</h2>
+<p>The pages follow the diagram from the top. Each one explains an idea and then says what the code computed with it. Where an argument is a short chain of algebra, it is drawn as a <strong>derivation</strong> that you can step through. Press <em>Next</em> to see each move.</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"Going once round a cycle brings every member back to itself, so the ratios <span class=\"m\"><span class=\"nw short\"><var>T</var>(<var class=\"in\">n</var>)/<var class=\"in\">n</var></span></span> multiply to <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,5]]]],"pieces":[{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\"><var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"An even member is halved. An odd member becomes <span class=\"m\"><span class=\"nw short\">(3<var class=\"in\">n</var> + 1)/2</span></span>, which is <span class=\"m\"><var class=\"in\">n</var></span> times <span class=\"m\"><span class=\"nw short\">(3 + 1/<var class=\"in\">n</var>)/2</span></span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,["power",[5]],6,7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">×</span>","sign":1},{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[1,8,0,1],[2,9,0,0],[3,10,1,0],[4,13,0,1],[5,14,0,1]]}]},{"says":"There are <span class=\"m\"><var>L</var></span> even members and <span class=\"m\"><var>K</var></span> odd ones, so a <span class=\"m\">2</span> turns up <span class=\"m\"><span class=\"nw short\"><var>K</var> + <var>L</var></span></span> times underneath.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4]]]],["lines",[["",[5,["power",[6,7,8]]]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,0,1],[7,1,1,1],[10,3,0,1],[12,5,0,1],[13,9,0,1],[14,10,0,1]]}]},{"says":"Multiply both sides by <span class=\"m\"><span class=\"nw short\">2<sup><var>K</var> + <var>L</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,["power",[6,7,8]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,1,1],[2,1,1,1],[3,2,1,1],[4,3,1,1],[5,5,1,1],[6,6,1,1],[7,7,1,1],[8,8,1,1],[9,4,0,1]]}]},{"says":"Take a <span class=\"m\">3</span> out of every factor, and turn the equation round.","stages":[{"layout":["lines",[["",[0,["power",[1,2,3]],4,5,["power",[6]],7,8,9,["over",10,["lines",[["",[11]]]],["lines",[["",[12]]]]],13]]]],"pieces":[{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>ᵢ"},{"html":")","bracket":")"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[3,13,0,0],[4,4,0,1],[5,0,0,1],[6,1,0,1],[7,2,0,1],[8,3,0,1]]}]}]}),
+"The product formula for a cycle");
+</script></div>
+<p>Three <strong>outlines</strong> tell the main stories as nested sentences. Each sentence opens into the reasons for it, so you can stop at whatever depth suits you.</p>
+<a class="outline-card" href="/collatz/explore/why-cycles-are-long.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why a Collatz cycle would have to be enormous</span><span class="blurb">The argument that any cycle other than 1, 2, 1, … has more than 137 billion odd members, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<a class="outline-card" href="/collatz/explore/why-almost-all-drop.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why almost every number eventually drops</span><span class="blurb">Terras&#x27;s theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<a class="outline-card" href="/collatz/explore/why-3n-plus-1-is-special.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">What other maps say about 3n + 1</span><span class="blurb">What changes when 3n + 1 becomes 3n − 1 or 5n ± 1, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<h2 id="the-pages">The pages</h2>
+<ol>
+<li><a href="map/">The map and its cycles</a>: the shortcut map, climbs and falls, and the product formula that every cycle obeys.</li>
+<li><a href="fractions/">Fractions near log₂ 3</a>: continued fractions, the Stern–Brocot tree, and how to find the simplest fraction in a window.</li>
+<li><a href="eliahou/">Eliahou's bound</a>: from the product formula to <span class="m"><span class="nw"><var class="in">K</var> ≥ 72,057,431,991</span></span>.</li>
+<li><a href="m-cycles/">Cycles with few climbs</a>: Steiner's theorem, the Simons–de Weger lattice search, Hercher's bootstrap, and <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span>.</li>
+<li><a href="prover/">The case-tree prover</a>: Hercher's sum bound, proved at <span class="m"><span class="nw short">2<sup>71</sup></span></span> by a search through a tree of 61.8 billion patterns.</li>
+<li><a href="certainty/">Certainty</a>: interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.</li>
+<li><a href="terras/">Terras's theorem in Lean</a>: parity vectors, the shift lemma, and why almost every number drops.</li>
+<li><a href="variants/">Other maps</a>: <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> ± 1</span></span>, where the bounds meet real cycles, and where numbers drift upward.</li>
+<li><a href="references/">Running it, and references</a>.</li>
+</ol>
+<footer class="pager">
+  <span></span>
+  <a class="next" href="/collatz/map/"><span>Next</span>The map and its cycles</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

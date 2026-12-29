@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The case-tree prover · Collatz cycles</title>
+<meta name="description" content="How a search over 61.8 billion patterns of climbs and falls proves that every nontrivial cycle has at least 137,528,045,312 odd members.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/" aria-current="page">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>The case-tree prover</h1>
+  <p class="lede">How a search over 61.8 billion patterns of climbs and falls proves that every nontrivial cycle has at least 137,528,045,312 odd members.</p>
+</header>
+<p><a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw"><var>X</var>₀ = 2<sup>71</sup> − 1</span></span> gives <span class="m"><span class="nw"><var>K</var> ≥ 72,057,431,991</span></span>. It uses one fact about a cycle's members: each one is bigger than <span class="m"><span class="nw short"><var>X</var>₀</span></span>. This page proves something stronger about them, enough to reach the next step of the staircase:</p>
+<blockquote>
+<p>Every nontrivial cycle has <strong><span class="m"><span class="nw long"><var>K</var> ≥ 137,528,045,312</span></span></strong> odd members and <strong><span class="m"><span class="nw long"><var>N</var> ≥ 217,976,794,617</span></span></strong> members in all, which is at least 355,504,839,929 steps of the original <span class="m"><span class="nw short">3<var>n</var> + 1</span></span> map.</p>
+</blockquote>
+<p>This is Hercher's computer-assisted Corollary 29, proved again independently. Hercher's own program was never published. Ours is written from his description, in Python (<code>cycles/tsum.py</code>) and in Rust (<code>tsum-rs/</code>).</p>
+<h2 id="what-has-to-be-proved">What has to be proved</h2>
+<p>Theorem 16 of Hercher, from the <a href="../eliahou/#a-sharper-form-of-the-window">Eliahou page</a>, says</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>N</var>/<var>K</var> − log₂ 3 &lt; (∑ 1/<var>n</var>ᵢ)/(3 <var>K</var> ln 2)</span></span></span></div>
+<p>where the sum is over the odd members. So it is enough to show that the average of <span class="m"><span class="nw short">1/<var>n</var></span></span> over the odd members is at most <span class="m"><span class="nw short"><var class="in">c</var>/<var>X</var>₀</span></span> for some constant <span class="m"><span class="nw short"><var class="in">c</var> &lt; 1</span></span>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">∑ 1/<var>n</var>ᵢ ≤ <var class="in">c</var> <var>K</var>/<var>X</var>₀</span></span></span></div>
+<p>The window for <span class="m"><span class="nw short"><var>N</var>/<var>K</var></span></span> then has width <span class="m"><span class="nw"><var class="in">c</var>/(3 <var>X</var>₀ ln 2)</span></span>. For the smallest denominator in it to pass 137,528,045,312, the constant must be below <span class="m"><span class="nw"><var class="in">c</var> = 0.5417437…</span></span>. The proof uses <span class="m"><span class="nw long"><var class="in">c</var> = 0.54174 = 27087/50000</span></span>.</p>
+<p>Hercher groups the sum by climbs. For a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps from the minimum <span class="m"><span class="nw short"><var>n</var>ᵢ</span></span>, the <strong>run sum</strong> is the sum of <span class="m"><span class="nw short">1/<var>n</var></span></span> over its odd members:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">T(<var>n</var>ᵢ) = 1/<var>n</var>ᵢ + 1/C(<var>n</var>ᵢ) + … + 1/C<sup><var>k</var>ᵢ − 1</sup>(<var>n</var>ᵢ)</span></span></span></div>
+<p>Here <span class="m"><span class="nw short">C</span></span> is the shortcut map and <span class="m"><span class="nw short">T</span></span> is Hercher's name for the sum, not the map. The goal is <span class="m"><span class="nw">∑ T(<var>n</var>ᵢ) ≤ <var class="in">c</var><var>K</var>/<var>X</var>₀</span></span>.</p>
+<h2 id="why-it-should-be-true">Why it should be true</h2>
+<p>Each odd step multiplies a number by about 3/2, so along a climb the terms of the run sum shrink geometrically:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">T(<var>n</var>) ≤ A(<var>k</var>)/<var>n</var>,</span> <span class="nw">A(<var>k</var>) = 1 + 2/3 + (2/3)<sup>2</sup> + … &lt; 3</span></span></span></div>
+<p>Only the first few members of a long climb are near its bottom. The worst case would be many climbs of one step each, every one starting just above <span class="m"><span class="nw short"><var>X</var>₀</span></span>. But a cycle cannot do that for long. A climb of 1 followed by a fall of 1 goes from <span class="m"><span class="nw short"><var>n</var></span></span> to <span class="m"><span class="nw short">(3<var>n</var> + 1)/4</span></span>, which is smaller than <span class="m"><span class="nw short"><var>n</var></span></span>. A run of such short climbs soon drops below <span class="m"><span class="nw short"><var>X</var>₀</span></span>, and that contradicts the verification. Hercher's Theorem 27 makes this precise for <span class="m"><span class="nw short"><var class="in">c</var> = 3/4</span></span> by hand. Getting down to 0.54174 needs a computer.</p>
+<h2 id="three-facts-about-a-cycles-minima">Three facts about a cycle's minima</h2>
+<p>The search uses only these:</p>
+<ul>
+<li><strong>(F1)</strong> Every local minimum is bigger than <span class="m"><span class="nw short"><var>X</var>₀</span></span>, by verification. This includes the minimum after the last run considered.</li>
+<li><strong>(F2)</strong> If a fall has at least two halvings, the minimum <span class="m"><span class="nw short"><var>n</var></span></span> at the start of that run is at least <span class="m"><span class="nw short">2<var>X</var>₀ + 3</span></span>. Hercher's Lemma 9 shows that <span class="m"><span class="nw short">(<var>n</var> − 1)/2</span></span> then runs into the same cycle, so it too must exceed <span class="m"><span class="nw short"><var>X</var>₀</span></span>.</li>
+<li><strong>(F3)</strong> A pattern of climbs and falls of total length <span class="m"><span class="nw short"><var>N</var></span></span> fixes the starting minimum modulo <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span>, because the first <span class="m"><span class="nw short"><var>N</var></span></span> parities of a number depend only on its residue mod <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> (see <a href="../terras/#parity-vectors">Terras</a>). So once a pattern is long, the starting minimum is the least number above <span class="m"><span class="nw short"><var>X</var>₀</span></span> in one residue class, which can be much bigger than <span class="m"><span class="nw short"><var>X</var>₀</span></span>.</li>
+</ul>
+<h2 id="good-blocks">Good blocks</h2>
+<p>Rather than bound a whole cycle at once, the search proves a local statement: <strong>starting from any local minimum, some leading block of runs is good</strong>. Good means</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">∑ T(<var>n</var>ᵣ) ≤ <var class="in">c</var> ∑ <var>k</var>ᵣ/<var>X</var>₀</span></span></span></div>
+<p>over the runs <span class="m"><span class="nw short"><var>r</var></span></span> of the block. If that holds, go round the cycle many times and cut the path greedily into good blocks, with a bounded remainder. Adding the blocks up gives the bound for the whole cycle (this is Hercher's argument for Corollary 17 and Theorem 27).</p>
+<p>Each test is made <strong>scale-free</strong>. Inside a block, every minimum is at least a known multiple <span class="m"><span class="nw short"><var>α</var>ᵣ</span></span> of the first one, <span class="m"><span class="nw short"><var>n</var>₀</span></span>. So the block is good as soon as</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>S</var>ⱼ/<var>K</var>ⱼ ≤ <var class="in">c</var> <var>n</var>₀/<var>X</var>₀,</span> <span class="nw"><var>S</var>ⱼ = ∑ A(<var>k</var>ᵣ)/<var>α</var>ᵣ,</span> <span class="nw"><var>K</var>ⱼ = ∑ <var>k</var>ᵣ</span></span></span></div>
+<p>The right side grows with <span class="m"><span class="nw short"><var>n</var>₀</span></span>, so it is enough to check the smallest <span class="m"><span class="nw short"><var>n</var>₀</span></span> that facts (F1)–(F3) allow.</p>
+<h2 id="the-case-tree">The case tree</h2>
+<p><code>cover(prefix)</code> proves that every continuation of a given pattern of runs has a good leading block. It splits on the next run:</p>
+<figure class="diagram" role="img" aria-label="The shape of the case search. Every node is a pattern of climbs and falls that starts at a local minimum. A leaf is a pattern for which some leading block of runs already satisfies Σ T(nᵣ) ≤ c Σ kᵣ / X₀; a pattern that is not yet good is split further."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-8370c969" width="616.18" height="414" viewBox="0 0 616.18 414">
+<style>
+<![CDATA[
+  .sv-d-8370c969 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-8370c969 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8370c969 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8370c969 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-8370c969 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-8370c969 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-8370c969 .good { fill: rgb(var(--tint) / .22); stroke: var(--teal); }
+    .sv-d-8370c969 .open { fill: none; stroke: var(--amber); }
+    .sv-d-8370c969 .node { fill: rgb(var(--tint) / .1); stroke: rgb(var(--tint) / .9); }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-8370c969" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+    <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
+  </marker>
+</defs>
+  <path d="M 252.16 62 L 145.53 106" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 276.95 62 L 240.08 106" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 301.73 62 L 322.26 106" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 340.62 62 L 452.38 106" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 233.1 144 L 253.79 188" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 232.77 226 L 163.4 270" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 266.96 226 L 276.77 270" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 351.87 207 L 398.31 270" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <path d="M 133.44 308 L 133.44 352" class="sv-edge" marker-end="url(#sauv-arrow-8370c969)"/>
+  <rect x="98.17" y="24" width="389.4" height="38" rx="6" class="sv-node sv-rect node"/>
+  <rect x="60.54" y="106" width="113.32" height="38" rx="6" class="sv-node sv-rect good"/>
+  <rect x="191.86" y="106" width="64.6" height="38" rx="6" class="sv-node sv-rect node"/>
+  <rect x="274.46" y="106" width="113.32" height="38" rx="6" class="sv-node sv-rect node"/>
+  <rect x="405.78" y="106" width="186.4" height="38" rx="6" class="sv-node sv-rect good"/>
+  <rect x="173.59" y="188" width="178.28" height="38" rx="6" class="sv-node sv-rect open"/>
+  <rect x="60.54" y="270" width="145.8" height="38" rx="6" class="sv-node sv-rect open"/>
+  <rect x="224.34" y="270" width="113.32" height="38" rx="6" class="sv-node sv-rect good"/>
+  <rect x="355.66" y="270" width="113.32" height="38" rx="6" class="sv-node sv-rect good"/>
+  <rect x="24" y="352" width="218.88" height="38" rx="6" class="sv-node sv-rect node"/>
+  <text x="292.87" y="43" text-anchor="middle" dominant-baseline="central" class="sv-label">prefix (k₀,l₀) … (kᵣ₋₁,lᵣ₋₁), then a next run</text>
+  <text x="117.2" y="125" text-anchor="middle" dominant-baseline="central" class="sv-label">k = 1: good</text>
+  <text x="224.16" y="125" text-anchor="middle" dominant-baseline="central" class="sv-label">k = 2</text>
+  <text x="331.12" y="125" text-anchor="middle" dominant-baseline="central" class="sv-label">k = 3, 4, …</text>
+  <text x="498.98" y="125" text-anchor="middle" dominant-baseline="central" class="sv-label">k ≥ k*: good at once</text>
+  <text x="262.73" y="207" text-anchor="middle" dominant-baseline="central" class="sv-label">any l: not yet good</text>
+  <text x="133.44" y="289" text-anchor="middle" dominant-baseline="central" class="sv-label">l = 1: not good</text>
+  <text x="281" y="289" text-anchor="middle" dominant-baseline="central" class="sv-label">l = 2: good</text>
+  <text x="412.32" y="289" text-anchor="middle" dominant-baseline="central" class="sv-label">l ≥ 3: good</text>
+  <text x="133.44" y="371" text-anchor="middle" dominant-baseline="central" class="sv-label">recurse: prefix + (2, 1)</text>
+</svg>
+<figcaption>The shape of the case search. Every node is a pattern of climbs and falls that starts at a local minimum. A leaf is a pattern for which some leading block of runs already satisfies Σ T(nᵣ) ≤ c Σ kᵣ / X₀; a pattern that is not yet good is split further.</figcaption></figure>
+<ul>
+<li>It tries <span class="m"><span class="nw"><var>k</var> = 1, 2, 3, …</span></span> until "<span class="m"><span class="nw short"><var>k</var></span></span> or more odd steps" can be accepted all at once. That needs the block to be good and also every further odd step to add less than its share, so that more odd steps cannot hurt.</li>
+<li>For each exact <span class="m"><span class="nw short"><var>k</var></span></span> it first tries "any <span class="m"><span class="nw short"><var>l</var></span></span>". If that fails, it tries <span class="m"><span class="nw short"><var>l</var> = 1, 2, …</span></span> until "<span class="m"><span class="nw short"><var>l</var></span></span> or more" is good.</li>
+<li>An exact <span class="m"><span class="nw short">(<var>k</var>, <var>l</var>)</span></span> that is not good yet becomes a longer prefix, and the search recurses.</li>
+</ul>
+<p>Every test uses everything known so far: the residue of <span class="m"><span class="nw short"><var>n</var>₀</span></span>, and the lower bounds from every minimum, including the one after the newest run. It also tests <strong>every</strong> leading block again whenever a deeper run fixes the residue more precisely. That is the pruning idea in Hercher's proof of Corollary 29.</p>
+<p>Past 112 bits of residue the search changes method. It follows the actual trajectory of the residue's smallest representative <span class="m"><span class="nw short"><var>r</var></span></span>. A parity that differs from that trajectory forces <span class="m"><span class="nw"><var>n</var>₀ ≥ <var>r</var> + 2<sup><var>N</var></sup></span></span>. This is exact, and it is tested to make the same decisions as refining the residue further would.</p>
+<h2 id="the-run">The run</h2>
+<p>At <span class="m"><span class="nw"><var>X</var>₀ = 2<sup>71</sup> − 1</span></span>, on 18 threads of a loaded Mac:</p>
+<table>
+<thead>
+<tr>
+<th>c</th>
+<th>result</th>
+<th>nodes</th>
+<th>time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.75 (Hercher's Theorem 27)</td>
+<td>proved</td>
+<td>6</td>
+<td>instant</td>
+</tr>
+<tr>
+<td>0.66</td>
+<td>proved</td>
+<td>1.09·10⁶</td>
+<td>0.3 s</td>
+</tr>
+<tr>
+<td>0.62</td>
+<td>proved</td>
+<td>7.77·10⁷</td>
+<td>2.3 s</td>
+</tr>
+<tr>
+<td>0.58</td>
+<td>proved</td>
+<td>2.90·10⁹</td>
+<td>162 s</td>
+</tr>
+<tr>
+<td><strong>0.54174</strong></td>
+<td><strong>proved</strong></td>
+<td><strong>6.18·10¹⁰</strong></td>
+<td><strong>29 min</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The tree grows very fast as <span class="m"><span class="nw short"><var class="in">c</var></span></span> approaches its limit. The final run made <span class="m"><span class="nw short">4.78·10<sup>11</sup></span></span> tests and accepted <span class="m"><span class="nw short">2.08·10<sup>11</sup></span></span> cases. Its deepest case has 48 runs. 80% of its nodes lie at 60 to 69 parity bits. These are long sequences of short climbs that keep the minima just above <span class="m"><span class="nw short"><var>X</var>₀</span></span>, and only the residue argument at about <span class="m"><span class="nw">log₂(<var>X</var>₀/<var class="in">c</var>) ≈ 72</span></span> bits closes them. The largest accepted ratio is 0.5417399995, just inside the margin.</p>
+<h2 id="two-implementations-that-must-agree">Two implementations that must agree</h2>
+<p>The Python module is the reference. The Rust port performs the same floating-point operations in the same order. The two are required to make <strong>bit-identical decisions</strong>: the same node count, the same evaluation count, and the same hash over every accepted case. They agreed for every <span class="m"><span class="nw short"><var class="in">c</var></span></span> compared, with and without the residue cap. The test suite repeats the comparison for <span class="m"><span class="nw short"><var class="in">c</var> = 7/10</span></span> and <span class="m"><span class="nw short">17/25</span></span>, the second also with a lowered cap, whenever the Rust binary has been built. The hash for the final run is <code>0x43a03603285829fb</code>, and any rerun must reproduce it. Only the Rust version is fast enough for the final run, so that run has no Python twin. Its trust rests on the agreement at smaller <span class="m"><span class="nw short"><var class="in">c</var></span></span> and on the floating-point argument. Why floating point is safe here is explained on <a href="../certainty/#floating-point-with-margins">the certainty page</a>.</p>
+<p>For comparison, Hercher needed five weeks on 8 cores for <span class="m"><span class="nw short"><var class="in">c</var> ≈ 0.406</span></span> at <span class="m"><span class="nw"><var>X</var>₀ = 1536·2<sup>60</sup></span></span>. His smaller <span class="m"><span class="nw short"><var>X</var>₀</span></span> makes his tree much bigger.</p>
+<h2 id="the-next-step-is-far-away">The next step is far away</h2>
+<p>The next denominator on the staircase is 890,638,885,193. Reaching it at <span class="m"><span class="nw short">2<sup>71</sup></span></span> would need <span class="m"><span class="nw short"><var class="in">c</var> ≈ 0.046</span></span>, about twelve times smaller than this proof achieves. Pushing <span class="m"><span class="nw short"><var class="in">c</var></span></span> down is not enough to get there. It would take much more verification, or a different idea.</p>
+<footer class="pager">
+  <a class="prev" href="/collatz/m-cycles/"><span>Previous</span>Cycles with few climbs</a>
+  <a class="next" href="/collatz/certainty/"><span>Next</span>Certainty</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

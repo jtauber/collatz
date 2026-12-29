@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why almost every number eventually drops</title>
+<meta name="description" content="Terras’s theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef8;--soft:rgba(246,238,248,.8);--rose:#ff8fa3;--amber:#f4be7a;--teal:#5cbeba;--green:#68ce82;--maths-ink:#a9cbff;--dusk:#a08bb9;--tint:143 122 168;--deep:#935e22;--box:#7fe0db;--done:.66;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231a0f1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --line:rgb(var(--tint) / .3);--pad:.9rem;--open:1.75rem;--ok:2rem;interpolate-size:allow-keywords}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf8fc;--ink:#2b1a35;--soft:rgba(43,26,53,.86);--rose:#c42450;--amber:#b26a08;--teal:#00827e;--green:#1c8443;--maths-ink:#1d52b8;--dusk:#6f5a8a;--tint:111 84 144;--deep:#d29a50;--box:#044f4c;--done:.8;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html{font-size:112.5%} /* every size below is in rem, so this one number scales the page */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.55 Inter,system-ui,sans-serif}
+main{position:relative;overflow-x:clip;max-width:50rem;margin:0 auto;padding:clamp(48px,11vh,120px) clamp(16px,4vw,40px) 96px}
+h1{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6.3vw,3.75rem);margin-bottom:12px}
+p{margin:0;text-wrap:pretty}
+sup{font-size:.8em;line-height:0;white-space:nowrap;margin-right:.09em}
+sup sup{font-size:.9em}
+/* Maths has its own typeface and colour, so it never looks like the words round it. STIX is drawn smaller than Inter, so it is scaled up to match. */
+:root{--maths:"STIX Two Text","STIX Two Math","Cambria Math",Cambria,Georgia,serif}
+.m{font-family:var(--maths);font-size:1.12em;line-height:1;color:var(--maths-ink)}
+var{font-style:italic;font-weight:500}
+var.in{color:var(--rose)}
+var.f{padding:0 .16em 0 .1em} /* an italic f leans out over its neighbours */
+.nw{white-space:nowrap}
+.eq{display:block;margin:.2em 0 0;font-weight:500;line-height:1.45}
+button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid rgb(var(--tint) / .4);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button:hover{background:rgb(var(--tint) / .2)}
+button:disabled{opacity:.45;cursor:default;background:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* A sentence is a row: a + if it opens, its number, its words, and a tick. The numbers are nested counters: 1, 1.3, 1.3.4.
+   The first sentence, .root, is the whole story in one, so it has no number. */
+ol{list-style:none;margin:0;padding:0;--no:2.3rem;counter-reset:s;font-size:1.25rem}
+li{counter-increment:s}
+li,.top{position:relative;border-radius:8px}
+li>p,summary{display:grid;grid-template-columns:var(--open) var(--no) minmax(0,1fr);padding:11px calc(var(--pad) + var(--ok)) 11px var(--pad);border-radius:8px}
+li>p{display:block;padding-left:calc(var(--pad) + var(--open) + var(--no));position:relative}
+li>p::before,summary::before{content:counters(s,".");color:var(--dusk);font-size:.8em;line-height:calc(1.55em / .8);font-variant-numeric:tabular-nums}
+li>p::before{position:absolute;left:calc(var(--pad) + var(--open))}
+summary{cursor:pointer;list-style:none;text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+/* The + is drawn in a box, so that beside a number it can't be read as a sign. */
+summary::after{content:"";order:-1;--h:1.55em;--box:1.1rem;width:var(--box);height:var(--box);margin-top:calc((var(--h) - var(--box)) / 2);border:1px solid rgb(var(--tint) / .6);border-radius:4px;forced-color-adjust:none;
+  background:linear-gradient(var(--rose) 0 0) center/.55rem 2px no-repeat,linear-gradient(var(--rose) 0 0) center/2px .55rem no-repeat}
+[open]>summary::after{background-size:.55rem 2px,0 0}
+summary:hover{background:rgb(var(--tint) / .12)}
+.top{margin:20px calc(-1 * var(--pad)) 0}
+.root>summary{grid-template-columns:calc(var(--open) + .1rem) minmax(0,1fr);text-wrap:balance;font-size:clamp(1.375rem,3.04vw,1.75rem);line-height:1.35;margin-bottom:14px}
+.root>summary::before{content:none}
+.root>summary::after{--h:1.35em}
+ol ol{--no:2.7rem;margin:2px 0 12px calc(var(--pad) + .55rem);padding-left:.9rem;border-left:1px solid var(--line);font-size:1.125rem}
+ol ol ol{--no:3.2rem;padding-left:.5rem;font-size:1.0312rem;color:var(--soft)}
+ol ol ol ol{--no:3.9rem;font-size:1rem}
+ol ol ol ol ol{--no:4.7rem}
+ol ol ol ol ol ol{--no:5.5rem}
+ol ol ol ol ol ol ol{--no:6.3rem}
+/* The instructions fold away under the same +, but have no number or tick. Reset stays out at the end of their line, away from the buttons you use all the time; on wide screens the script moves it to the far end of the bar. */
+.help{position:relative;margin:0 calc(-1 * var(--pad));color:var(--soft)}
+.help summary{grid-template-columns:var(--open) auto;width:fit-content;padding-block:8px;padding-right:var(--pad)}
+.help summary::before{content:none}
+.help p{max-width:36rem;padding:2px var(--pad) 8px calc(var(--pad) + var(--open))}
+.help>#reset{position:absolute;top:7.5px;right:var(--pad);min-height:32px;padding:0 13px}
+/* Light or dark: both choices are always showing, with the one in use filled in. It sits at the top right corner, or on wide screens beside Reset. */
+.theme{position:absolute;top:clamp(6px,2vh,16px);right:clamp(16px,4vw,40px);display:flex;padding:3px;border:1px solid rgb(var(--tint) / .4);border-radius:999px;font-size:.875rem;font-weight:500}
+.theme label{position:relative;display:grid;place-items:center;min-height:28px;padding:0 12px;border-radius:999px;color:var(--dusk)}
+.theme label:hover{color:var(--ink)}
+.theme label:has(:checked){background:rgb(var(--tint) / .35);color:var(--ink)}
+.theme input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:pointer}
+@media (forced-colors:active){.theme label:has(:checked){outline:2px solid;outline-offset:-2px}}
+/* The tick at the end of each row, put there by the script. It fills the corner of the row, so it is easy to hit. */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px calc(-1 * var(--pad)) 0;padding:10px var(--pad);position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 6px 10px var(--bg)}
+html{scroll-padding-top:4.75rem}
+#count{margin-left:8px;font-size:.875rem;color:var(--dusk);font-variant-numeric:tabular-nums}
+.ok{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;right:0;width:calc(var(--pad) + var(--ok));height:calc(1.55em + 22px);margin:0;font:inherit;display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.ok::before{content:"";width:1.3rem;height:1.3rem;border:1.5px solid var(--dusk);border-radius:50%}
+.ok:hover::before{border-color:var(--green);background:color-mix(in srgb,var(--green) 20%,transparent)}
+.ok:checked::before{border-color:var(--green);background:var(--green) var(--mark) center/85% no-repeat}
+/* not ticked itself, but every sentence directly under it is */
+.ok.ready::before{border:2.5px solid var(--green);background:color-mix(in srgb,var(--green) 22%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 30%,transparent),0 0 12px color-mix(in srgb,var(--green) 60%,transparent)}
+/* not ticked itself, but something under it is, at any depth */
+.ok.some::before{background-image:radial-gradient(circle,var(--green) .24rem,transparent .28rem)}
+.ok:focus-visible{outline-offset:-4px}
+.ok:checked~p>span,.ok:checked~details>summary>span{opacity:var(--done)}
+.top>.ok{font-size:clamp(1.375rem,3.04vw,1.75rem);height:calc(1.35em + 22px)}
+@media (forced-colors:active){.ok{appearance:auto;-webkit-appearance:auto}}
+/* A number is a link that shows its sentence on its own: .here is that sentence, and .path the ones it is inside, which are hidden. */
+.hoist{position:absolute;z-index:1;top:0;left:calc(var(--pad) + var(--open));width:var(--no);height:calc(1.55em + 22px);border-radius:8px}
+.hoist:focus-visible{outline-offset:-4px}
+.hoist~details>summary::before{text-decoration:underline dotted 1px;text-underline-offset:.3em}
+.hoist:hover~details>summary::before{color:var(--ink);text-decoration-style:solid}
+.path>:is(.ok,.hoist),.path>details>:is(summary,figure),.path>details>ol>li:not(.path,.here),.here>.hoist{display:none}
+.path>details>ol{margin:0;padding:0;border:0}
+.here{font-size:1.25rem;color:var(--ink)}
+.here>details>summary{grid-template-columns:var(--open) auto minmax(0,1fr)}
+.here>details>summary::before{margin-right:.9rem;text-decoration:none}
+.here>details>figure{margin-left:calc(var(--pad) + var(--open))}
+.here>p{display:grid;grid-template-columns:auto minmax(0,1fr);padding-left:calc(var(--pad) + var(--open))} /* one with nothing under it lines up with the rest */
+.here>p::before{position:static;margin-right:.9rem}
+.where{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font-size:.875rem;color:var(--dusk);font-variant-numeric:tabular-nums}
+.where[hidden]{display:none}
+#crumbs a{color:var(--ink);text-underline-offset:.25em;text-decoration-color:rgb(var(--tint) / .8);display:inline-block;padding:3px 0}
+/* The sentences before and after this one. The end nearest the edge stays put, so you can go on clicking in the same place. */
+#pager{display:flex;align-items:center;gap:12px;margin-left:auto;white-space:nowrap}
+#pager a{display:flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid rgb(var(--tint) / .4);border-radius:999px;color:var(--ink);font-weight:500;text-decoration:none}
+#pager a:hover{background:rgb(var(--tint) / .2)}
+#pager span:empty{display:none}
+html:has(.here){scroll-padding-top:calc(var(--bar,5.75rem) + .75rem)} /* --bar is the height of the bar, from the script */
+.path.top{min-height:calc(100vh - var(--bar,5.75rem) - .75rem)} /* tall enough to bring even a short one to the top of the window */
+/* Going to one sentence or back again, each row glides from its old place to its new one, under the bar. The script names what moves.
+   Old turns into new early in the move, so the words are sharp for the rest of it. Everything else fades out before the rows cross it, or in after. */
+.bar{view-transition-name:bar}
+:root{--glide:.5s cubic-bezier(.4,0,.1,1)}
+::view-transition{background:var(--bg)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+::view-transition-old(*),::view-transition-new(*){width:auto;animation-duration:.22s;animation-timing-function:linear}
+::view-transition-old(root){animation-duration:.16s}
+::view-transition-new(root){animation-duration:.25s;animation-delay:.25s}
+::view-transition-old(.figure),::view-transition-new(.figure){width:100%}
+::view-transition-old(.tick),::view-transition-new(.tick){height:100%;object-fit:none}
+/* The sentence itself changes size as well: --grow is how many times bigger its letters become. */
+::view-transition-image-pair(words){transform-origin:0 0;animation:grow var(--glide) both}
+::view-transition-old(words),::view-transition-new(words){transform-origin:0 0}
+::view-transition-new(words){scale:calc(1 / var(--grow,1))}
+@keyframes grow{to{scale:var(--grow,1)}}
+/* Diagrams, drawn in a 360-wide box. A mark is a line in its colour, or with .f a filled shape. */
+figure{margin:4px calc(var(--pad) + var(--ok)) 16px calc(var(--pad) + var(--open) + var(--no));max-width:27rem}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg *{vector-effect:non-scaling-stroke}
+svg :is(line,path,circle,rect){fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg text{font:500 13px Inter,system-ui,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;font-variant-numeric:tabular-nums}
+svg .sm{font-size:11.5px;fill:var(--dusk)}
+svg .m{font-family:var(--maths);font-size:1.12em}
+svg text:not(.sm) .m{fill:var(--maths-ink)}
+svg .v{font-style:italic}
+svg text:not(.sm) .in{fill:var(--rose)}
+svg .up{font-size:.82em}
+.am{stroke:var(--amber);--c:var(--amber)}.ro{stroke:var(--rose);--c:var(--rose)}.te{stroke:var(--teal);--c:var(--teal)}.du{stroke:var(--dusk);--c:var(--dusk)}.ink{stroke:var(--ink);--c:var(--ink)}
+svg .ax{stroke:rgb(var(--tint) / .55);stroke-width:1}
+svg .thin{stroke-width:1.5}
+svg .w3{stroke-width:3}
+svg .dash{stroke-width:1.5;stroke-dasharray:4 5}
+svg .f{fill:var(--c);stroke:none}
+svg .cut{stroke:var(--bg);stroke-width:1.5}
+/* a box drawn over bars: teal and amber are about equally light, so the bars move nearer the background and the box further from it */
+svg .deep{--c:var(--deep)}
+svg .box{stroke:var(--box);stroke-width:2.5}
+svg .faint{opacity:.13}
+svg .faint2{opacity:.25}
+svg .wash{fill:var(--c);fill-opacity:.1;stroke-width:1.5}
+svg .hole{fill:var(--bg)}
+svg .band{stroke:rgb(var(--tint) / .25);stroke-width:106px;vector-effect:none}
+svg .hatched{fill:url(#hatch)}
+svg .o1{opacity:.4}svg .o2{opacity:.5}svg .o3{opacity:.6}svg .o4{opacity:.7}svg .o5{opacity:.85}
+figcaption{font-size:.875rem;line-height:1.45;color:var(--dusk);margin-top:8px;text-wrap:pretty}
+/* On wide screens the title and instructions have a column to the left. They and the bar stay put, and only the sentences scroll. */
+@media (min-width:1180px){
+  :root{--edge:clamp(20px,5vh,48px)}
+  html{scroll-padding-top:calc(var(--bar,5.75rem) + .75rem)}
+  main{display:grid;grid-template-columns:19rem minmax(0,1fr);column-gap:3.25rem;max-width:calc(67.75rem + 80px);padding-top:0}
+  .side{align-self:start;position:sticky;top:0;max-height:100vh;overflow-y:auto;margin:0 calc(-1 * var(--pad));padding:var(--edge) var(--pad) 1rem;view-transition-name:side}
+  h1{font-size:2.5rem}
+  .help{font-size:1rem}
+  .bar{margin-top:0;padding-top:calc(var(--edge) + 5px)} /* the buttons are level with the first line of the title */
+  .bar>.theme{position:static;margin-left:auto}
+  .bar>.theme label{min-height:32px}
+  .top{margin-top:.75rem}
+  .path.top{min-height:0}
+}
+@media (min-width:1180px) and (max-width:1239px){.wide{display:none}} /* so that a long count doesn't push Reset onto a second line */
+@media (max-width:640px){
+  html{font-size:106.25%}
+  figure{margin-inline:var(--pad)}
+  svg text{font-size:15px}
+  svg .sm{font-size:13.5px}
+  :root{--pad:.55rem;--open:1.45rem;--ok:1.8rem}
+  summary::after{--box:1rem}
+  body{font-size:1.0625rem}
+  ol{--no:1.7rem;font-size:1.1562rem}
+  ol ol{--no:2.2rem;margin-left:calc(var(--pad) + .2rem);padding-left:.3rem;font-size:1.0625rem}
+  ol ol ol{--no:2.8rem;margin-left:var(--pad);padding-left:.15rem;font-size:1rem}
+  ol ol ol ol{--no:3.3rem;padding-left:.1rem;font-size:.9688rem}
+  ol ol ol ol ol{--no:4.1rem}
+  ol ol ol ol ol ol{--no:4.8rem}
+  ol ol ol ol ol ol ol{--no:5.3rem}
+  .root>summary .eq{font-size:.86em}
+  .bar{gap:8px}
+  .help>#reset{top:5.5px}
+  button{padding:0 13px}
+  #pager{flex-basis:100%;justify-content:space-between}
+  #pager span:empty{display:block;width:4rem} /* keeps the count near the middle */
+  .wide{display:none}
+}
+@media (max-width:440px){ol ol ol ol ol .long,ol ol ol ol ol ol ol .nw:not(.short),.longest{white-space:normal}} /* on phones a long sum can wrap where the column is narrowest, */
+@media (max-width:389px){li .nw:not(.short){white-space:normal}} /* and anywhere on the smallest ones */
+@media (prefers-reduced-motion:no-preference){
+  details::details-content{height:0;overflow:clip;transition:height .25s,content-visibility .25s allow-discrete}
+  [open]::details-content{height:auto}
+  .still details::details-content{transition:none}
+}
+</style>
+<style>
+/* For the derivations that animate.js plays. */
+figure.moving{max-width:33rem}
+.stage{position:relative;margin:0 auto;font-size:0;user-select:none;-webkit-user-select:none}
+.t{position:absolute;left:0;top:0;white-space:pre;line-height:1;font-family:var(--maths);color:var(--maths-ink)}
+.t .m{font-size:1em}
+.t sup{font-size:.72em;margin:0 0 0 .04em}
+.t.hot,.t.hot *{color:var(--amber)}
+.t.dim,.t.dim *{color:var(--dusk)}
+.t u{position:absolute;right:calc(100% + .22em);text-decoration:none} /* a sign hangs to the left of its term */
+.t u~i{left:-1.02em}
+.t i{position:absolute;left:-.06em;right:-.06em;top:50%;height:2px;border-radius:2px;background:var(--amber);transform-origin:0 50%}
+.t hr{height:1px;margin:0;border:0;background:rgb(var(--tint) / .8)}
+.t hr.down{width:1px;height:100%}
+.t hr.brace{box-sizing:border-box;border:.045em solid;border-bottom:0;border-radius:.12em .12em 0 0;opacity:.8;background:none}
+.t hr.over{height:2px;background:var(--teal)}
+.t hr.area{height:100%;color:inherit;background:currentColor;opacity:.2}
+.t .words{font:500 .54em/1 Inter,system-ui,sans-serif}
+.says{min-height:3.1em;margin:.7rem 0 .5rem;font-size:1rem;color:var(--ink)}
+.play{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.play button{min-width:4.8rem}
+.play button:last-child{background:rgb(var(--tint) / .35)}
+.track{position:relative}
+.track input{appearance:none;-webkit-appearance:none;position:relative;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.track input::-webkit-slider-runnable-track{height:2px;background:rgb(var(--tint) / .6)}
+.track input::-moz-range-track{height:2px;background:rgb(var(--tint) / .6)}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border:0;border-radius:50%;background:var(--amber)}
+.track input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--amber)}
+.track b{position:absolute;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--dusk)}
+@media (max-width:640px){.play{gap:8px}.play button{min-width:4.2rem}}
+</style>
+</head>
+<body>
+<main>
+<a href="/collatz/index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);color:var(--dusk);font-size:.875rem;font-weight:500;text-decoration:none">← Collatz cycles: theory and results</a>
+<div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+<div class="side">
+<h1>Why almost every number eventually drops</h1>
+<div class="help"><details open><summary>How to use this page</summary><p>Open any sentence with a + to break it down further, sometimes with an animation. Click its number to see it on its own. Tick the ones you understand. This browser remembers your ticks and what you have open. Reset clears both, and you can undo it.</p></details><button type="button" id="reset">Reset</button></div>
+</div>
+<div class="outline">
+<div class="bar"><button type="button" id="all">Expand all</button><button type="button" id="next" title="Go to the first sentence you haven’t ticked">First unticked</button><span id="count" role="status"></span><div class="where" hidden><nav id="crumbs" aria-label="Where you are"></nav><nav id="pager" aria-label="Before and after"></nav></div></div>
+
+<div class="top" data-id="8b3e0ec2"><details class="root" open><summary><span>Almost every positive integer eventually reaches a number smaller than itself.</span></summary>
+<ol role="list">
+  <li data-id="e3d0aa04"><details><summary><span>“Almost every” means that the fraction of numbers below <span class="m"><var>N</var></span> that drop goes to 1 as <span class="m"><var>N</var></span> grows.</span></summary>
+    <ol role="list">
+      <li data-id="bfd98eee"><p><span>It doesn’t say every number drops: that would prove there are no cycles and no runaway numbers, which is the Collatz conjecture.</span></p></li>
+      <li data-id="d86f7b5f"><p><span>The first time the trajectory of <span class="m"><var>n</var></span> goes below <span class="m"><var>n</var></span> is called its stopping time.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="0efcde6b"><details><summary><span>The first <span class="m"><var class="in">k</var></span> steps of <span class="m"><var>n</var></span> depend only on <span class="m"><var>n</var></span> modulo <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>.</span></summary>
+    <figure class="moving" hidden></figure>
+    <ol role="list">
+      <li data-id="0cecd0bb"><p><span>Adding <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup><var>m</var></span></span> to <span class="m"><var>r</var></span> doesn’t change whether the first <span class="m"><var class="in">k</var></span> steps are odd or even.</span></p></li>
+      <li data-id="7882604c"><p><span>After <span class="m"><var class="in">k</var></span> steps the extra <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup><var>m</var></span></span> has become <span class="m"><span class="nw short">3<sup><var>o</var></sup><var>m</var></span></span>, where <span class="m"><var>o</var></span> counts the odd steps.</span></p></li>
+      <li data-id="835f21bd"><p><span>Every pattern of <span class="m"><var class="in">k</var></span> odd and even steps happens for exactly one residue below <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="a0a547eb"><details><summary><span>So a big number <span class="m"><var>n</var></span> with <span class="m"><span class="nw">3<sup><var>o</var></sup> &lt; 2<sup><var class="in">k</var></sup></span></span> shrinks within <span class="m"><var class="in">k</var></span> steps.</span></summary>
+    <ol role="list">
+      <li data-id="0d425f2d"><p><span>Write <span class="m"><span class="nw"><var>n</var> = <var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var></span></span> with <span class="m"><span class="nw short"><var>r</var> &lt; 2<sup><var class="in">k</var></sup></span></span>: after <span class="m"><var class="in">k</var></span> steps it is <span class="m"><span class="nw"><var>T</var><sup><var class="in">k</var></sup>(<var>r</var>) + 3<sup><var>o</var></sup><var>m</var></span></span>.</span></p></li>
+      <li data-id="0f7ef052"><p><span>That is about <span class="m"><span class="nw short">3<sup><var>o</var></sup>/2<sup><var class="in">k</var></sup></span></span> times <span class="m"><var>n</var></span>, which is less than <span class="m"><var>n</var></span> once <span class="m"><var>m</var></span> is large enough.</span></p></li>
+      <li data-id="1fd33ab6"><p><span>Call a residue good when <span class="m"><span class="nw">3<sup><var>o</var></sup> &lt; 2<sup><var class="in">k</var></sup></span></span> and bad otherwise.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="d9d061df"><details><summary><span>Most residues are good, because a typical pattern has about half its steps odd.</span></summary>
+    <figure class="moving" hidden></figure>
+    <ol role="list">
+      <li data-id="58a4ccf1"><details><summary><span>Exactly <span class="m"><span class="nw short">C(<var class="in">k</var>, <var>j</var>)</span></span> of the <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span> residues have <span class="m"><var>j</var></span> odd steps.</span></summary>
+        <ol role="list">
+          <li data-id="93f3f0af"><p><span>The residues <span class="m"><var>r</var></span> and <span class="m"><span class="nw short"><var>r</var> + 2<sup><var class="in">k</var></sup></span></span> agree for <span class="m"><var class="in">k</var></span> steps and then differ by an odd number, so exactly one of them takes an odd step next.</span></p></li>
+          <li data-id="010bbf99"><p><span>That pairing gives <span class="m"><span class="nw">∑ <var>x</var><sup><var>o</var></sup> = (1 + <var>x</var>)<sup><var class="in">k</var></sup></span></span>, summing over the residues below <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>.</span></p></li>
+        </ol>
+      </details></li>
+      <li data-id="70fe06e7"><p><span>A bad residue needs <span class="m"><span class="nw long"><var>o</var> ≥ <var class="in">k</var> log₃ 2 ≈ 0.63 <var class="in">k</var></span></span>, far more odd steps than the <span class="m"><span class="nw short"><var class="in">k</var>/2</span></span> a typical one has.</span></p></li>
+      <li data-id="a56c56ec"><p><span>So the fraction of bad residues is at most <span class="m"><span class="nw short">0.966<sup><var class="in">k</var></sup></span></span>, which goes to 0.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="5a22b80e"><details><summary><span>Letting <span class="m"><var class="in">k</var></span> grow, the numbers that don’t drop have density 0.</span></summary>
+    <ol role="list">
+      <li data-id="9e2b73c6"><p><span>For each <span class="m"><var class="in">k</var></span>, all but a fraction <span class="m"><span class="nw short">0.966<sup><var class="in">k</var></sup></span></span> of residue classes drop, apart from finitely many small members.</span></p></li>
+      <li data-id="049d975b"><p><span>So at least <span class="m"><span class="nw short">1 − 0.966<sup><var class="in">k</var></sup></span></span> of the numbers below <span class="m"><var>N</var></span> drop, once <span class="m"><var>N</var></span> is large.</span></p></li>
+      <li data-id="5e55b069"><p><span>Since <span class="m"><var class="in">k</var></span> can be as large as we like, the fraction that drops goes to 1.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="a842579a"><details><summary><span>The proof has been checked by Lean, a program that checks every step of a proof.</span></summary>
+    <ol role="list">
+      <li data-id="f8733b51"><p><span>It is 337 lines in four files, with no gaps, and it relies only on Lean’s three standard axioms.</span></p></li>
+    </ol>
+  </details></li>
+</ol>
+</details></div>
+
+</div>
+</main>
+<script>
+/* One button opens every sentence that is showing, or closes them all once they are open. */
+const all = document.getElementById('all'), ds = [...document.querySelectorAll('[data-id] > details')];
+let here = null; // the sentence being shown on its own, if there is one
+const shown = () => here ? ds.filter(d => here.contains(d)) : ds;
+const label = () => { const some = shown(); all.disabled = !some.length; all.textContent = some.length && some.every(d => d.open) ? 'Collapse all' : 'Expand all'; };
+all.addEventListener('click', () => { const open = !shown().every(d => d.open); shown().forEach(d => { d.open = open; }); label(); });
+
+/* Two things are kept in localStorage, each as a list of sentence ids: the sentences that are open, and the ones you have ticked. (Reset, below, keeps a copy of both.)
+   An id is made from the sentence's own words, so it stays with its sentence when the numbers change, and is dropped when the
+   sentence is rewritten. */
+const read = key => { try { return new Set(JSON.parse(localStorage.getItem(key)) ?? undefined); } catch { return new Set(); } };
+const write = (key, ids) => { try { localStorage.setItem(key, JSON.stringify([...ids])); return true; } catch { return false; } };
+
+/* Open what was open last time, at once and without the animation, so the browser can go back to where you had scrolled to. */
+const OPEN = 'why-almost-all-drop-sentences-open', root = document.documentElement, id = d => d.parentElement.dataset.id;
+const wasOpen = read(OPEN);
+root.classList.add('still');
+if (wasOpen.size) ds.forEach(d => { d.open = wasOpen.has(id(d)); });
+const HELP = 'why-almost-all-drop-sentences-help', help = document.querySelector('.help > details'); // the instructions stay closed once you close them
+try { help.open = localStorage.getItem(HELP) !== 'closed'; } catch {}
+help.addEventListener('toggle', () => { try { localStorage.setItem(HELP, help.open ? 'open' : 'closed'); } catch {} });
+label();
+addEventListener('load', () => setTimeout(() => root.classList.remove('still'), 100));
+ds.forEach(d => d.addEventListener('toggle', () => { label(); write(OPEN, ['saved', ...ds.filter(d => d.open).map(id)]); })); // 'saved' tells all closed from never saved
+
+/* A tick for each sentence you understand. */
+const KEY = 'why-almost-all-drop-sentences-understood', count = document.getElementById('count');
+const number = li => { const n = []; for (let e = li; e; e = e.parentElement.closest('li')) n.unshift([...e.parentElement.children].indexOf(e) + 1); return n.join('.'); };
+// Light the whole sentence up as it closes, hold that a moment, then fade to how it normally looks.
+const glow = (el, prop, value) => el.animate([{ [prop]: value, offset: 0 }, { [prop]: value, offset: .3 }], { duration: 1800, easing: 'ease-out' });
+
+/* The first sentence still to tick. The pieces come before the sentence they explain, and a ticked sentence is finished with, whatever is under it. */
+const next = document.getElementById('next'), whole = document.querySelector('.top');
+const first = row => {
+  if (row.querySelector(':scope > .ok').checked) return null;
+  for (const kid of row.querySelectorAll(':scope > details > ol > li')) { const found = first(kid); if (found) return found; }
+  return row;
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const instantly = change => { root.classList.add('still'); change(); setTimeout(() => root.classList.remove('still'), 100); }; // open things without the animation, so a scroll knows where to stop
+const goTo = (row, behavior) => {
+  instantly(() => { for (let d = row.parentElement.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
+  (row.querySelector(':scope > details > summary') ?? row).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : behavior });
+  row.querySelector(':scope > .ok').focus({ preventScroll: true });
+  row.getAnimations().forEach(a => a.cancel());
+  glow(row, 'backgroundColor', 'color-mix(in srgb, var(--dusk) 35%, transparent)');
+};
+next.addEventListener('click', () => { // if the sentence on its own is finished, go back to the whole list for the next one
+  const row = here && first(here) || first(whole);
+  if (here && !here.contains(row)) { history.pushState(null, '', '#'); morph(here, () => { hoist(); goTo(row, 'auto'); }); }
+  else goTo(row, 'smooth');
+});
+
+/* Show one sentence on its own, with everything under it. The address says which, as in #1.2.2, so the Back button and a reload both work. */
+const crumbs = document.getElementById('crumbs'), pager = document.getElementById('pager'), where = crumbs.parentElement, bar = where.parentElement;
+const measure = () => root.style.setProperty('--bar', bar.offsetHeight + 'px'); // taller when the trail takes two lines
+addEventListener('resize', measure);
+const find = no => /^[0-9]+([.][0-9]+)*$/.test(no) ? no.split('.').reduce((row, i) => row?.querySelector(':scope > details > ol')?.children[i - 1], whole) : null;
+const asked = () => find(location.hash.slice(1)) ?? null;
+/* The sentence that comes straight after everything on this page, or straight before it. At the end of a group that is the one after the
+   sentence it belongs to: after 1.2.8 comes 1.3. So going on from page to page misses nothing and repeats nothing. */
+const beside = (row, side) => { for (; row && row !== whole; row = row.parentElement.closest('[data-id]')) if (row[side]) return row[side]; return null; };
+const page = (row, rel) => {
+  if (!row) return '<span></span>';
+  const no = number(row);
+  return rel === 'prev' ? `<a href="#${no}" rel="prev" aria-label="Previous, ${no}">←&nbsp;${no}</a>` : `<a href="#${no}" rel="next" aria-label="Next, ${no}">${no}&nbsp;→</a>`;
+};
+const hoist = () => {
+  document.querySelectorAll('.path > details > ol').forEach(ol => { ol.style.counterReset = ''; });
+  document.querySelectorAll('.path, .here').forEach(row => row.classList.remove('path', 'here'));
+  here = asked();
+  const links = [];
+  if (here) instantly(() => {
+    here.classList.add('here');
+    const own = here.querySelector(':scope > details');
+    if (own) own.open = true;
+    for (let row = here, up; (up = row.parentElement.closest('[data-id]')); row = up) {
+      up.classList.add('path');
+      up.querySelector(':scope > details').open = true;
+      row.parentElement.style.counterReset = `s ${[...row.parentElement.children].indexOf(row)}`; // hidden sentences don't count themselves
+      if (up !== whole) links.unshift(`<a href="#${number(up)}">${number(up)}</a>`);
+    }
+  });
+  where.hidden = !here;
+  crumbs.innerHTML = here ? ['<a href="#">All sentences</a>', ...links, number(here)].join(' › ') : '';
+  const group = here && [...here.parentElement.children];
+  pager.innerHTML = here ? page(beside(here, 'previousElementSibling'), 'prev') + `<span>${group.indexOf(here) + 1} of ${group.length}</span>` + page(beside(here, 'nextElementSibling'), 'next') : '';
+  measure();
+  label();
+};
+/* Make a change to the page look like a move. The browser takes a picture of each named row before and after, and slides one into the other.
+   Browsers that can't do that, and people who have asked for less motion, get the change at once. */
+let move, named = [];
+const morph = (row, change) => {
+  if (!row || calm.matches || !document.startViewTransition) return change();
+  const words = row.querySelector(':scope > details > summary > span, :scope > p > span'), size = () => parseFloat(getComputedStyle(words).fontSize);
+  const call = (el, name, kind = '') => { if (el) { el.style.viewTransitionName = name; el.style.viewTransitionClass = kind; named.push(el); } };
+  const unname = () => { named.forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; }); named = []; };
+  const name = () => {
+    call(words, 'words');
+    [row, ...row.querySelectorAll('li')].filter(r => r.checkVisibility()).slice(0, 30).forEach(r => { // more than fit in most windows; any others move with the row they are in
+      call(r, 'row' + r.dataset.id);
+      call(r.querySelector(':scope > .ok'), 'tick' + r.dataset.id, 'tick');
+      call(r.querySelector(':scope > details[open] > figure'), 'figure' + r.dataset.id, 'figure');
+    });
+  };
+  unname();
+  name();
+  const mine = move = document.startViewTransition(() => {
+    const was = size();
+    change();
+    root.style.setProperty('--grow', size() / was);
+    name();
+  });
+  mine.ready.catch(() => {}); // cut short by the next one
+  mine.finished.finally(() => { if (move === mine) unname(); });
+};
+let from = null; // where the page was scrolled to before the browser followed the link or went back, which can scroll it
+addEventListener('popstate', () => { from = scrollY; });
+addEventListener('hashchange', () => {
+  const to = asked(), row = here && (!to || to.contains(here)) ? here : to;
+  if (row && from !== null) scrollTo(0, from);
+  from = null;
+  const change = () => {
+    const was = here;
+    hoist();
+    if (was && was !== here && (!here || here.contains(was))) goTo(was, 'auto'); // coming back out: show where it was
+    else if (here) { whole.scrollIntoView(); here.querySelector(':scope > .ok').focus({ preventScroll: true }); }
+  };
+  if (!here || !to || to.contains(here) || here.contains(to)) return morph(row, change);
+  /* From one page to another. The new one slides in, from the right going on and from the left going back. It isn't done with a picture, as a move is, because the page takes no clicks during those, and you may be clicking through. */
+  const back = here.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_PRECEDING;
+  change();
+  if (!calm.matches) here.animate([{ opacity: 0, translate: back ? '-2.5rem' : '2.5rem' }, { opacity: 1, translate: '0' }], { duration: 300, easing: 'cubic-bezier(0,0,.1,1)' });
+});
+let known = read(KEY), saved = true;
+const ticks = [...document.querySelectorAll('[data-id]')].map(row => {
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', className: 'ok' });
+  box.setAttribute('aria-label', 'I understand ' + (row.matches('li') ? number(row) : 'the first sentence'));
+  box.addEventListener('change', () => {
+    known[box.checked ? 'add' : 'delete'](row.dataset.id);
+    const d = row.querySelector(':scope > details');
+    row.getAnimations().forEach(a => a.cancel());
+    if (box.checked && d?.open) { // understood, so put it away; unticking leaves it as it is
+      d.open = false;
+      glow(row, 'backgroundColor', 'color-mix(in srgb, var(--green) 32%, transparent)');
+      glow(d.querySelector('summary > span'), 'opacity', 1);
+    }
+    saved = write(KEY, known);
+    if (before) keep(null); // too late to undo a reset once you've ticked something new
+    show();
+  });
+  if (row.matches('li') && row.querySelector(':scope > details')) {
+    const link = Object.assign(document.createElement('a'), { className: 'hoist', href: '#' + number(row), title: `Show ${number(row)} on its own` });
+    link.setAttribute('aria-label', link.title);
+    row.prepend(link);
+  }
+  row.prepend(box);
+  return [box, row.dataset.id, row];
+});
+const under = ticks.map(([box, , row]) => ({ box, // the ticks one level down, and all the ticks further down as well
+  kids: [...row.querySelectorAll(':scope > details > ol > li > .ok')], all: [...row.querySelectorAll('.ok')].filter(b => b !== box) }));
+const show = () => {
+  ticks.forEach(([box, id]) => { box.checked = known.has(id); });
+  under.forEach(({ box, kids, all }) => {
+    const some = !box.checked && all.some(b => b.checked), ready = some && kids.every(b => b.checked);
+    box.classList.toggle('some', some);
+    box.classList.toggle('ready', ready);
+    box.title = ready ? 'You’ve ticked everything directly under this' : some ? 'You’ve ticked something under this' : 'I understand this';
+  });
+  count.innerHTML = `${ticks.filter(([box]) => box.checked).length} of ${ticks.length}<span class="wide"> understood</span>` + (saved ? '' : ' (this browser won’t save them)');
+  next.disabled = !first(whole);
+  offer();
+};
+
+/* Reset clears every tick, closes everything and goes back to the whole list. The same button then puts it all back,
+   until you tick something or use it. What it would put back is saved too, so a reload doesn't lose it. */
+const BEFORE = 'why-almost-all-drop-sentences-before-reset', reset = document.getElementById('reset');
+const recall = () => { try { const b = JSON.parse(localStorage.getItem(BEFORE)); return Array.isArray(b?.ticks) && Array.isArray(b.open) ? b : null; } catch { return null; } };
+let before = recall();
+const keep = b => { before = b; try { if (b) localStorage.setItem(BEFORE, JSON.stringify(b)); else localStorage.removeItem(BEFORE); } catch {} offer(); };
+const offer = () => {
+  reset.textContent = before ? 'Undo reset' : 'Reset';
+  reset.title = before ? 'Put back your ticks and what you had open' : 'Clear every tick and close everything';
+  reset.disabled = !before && !ticks.some(([box]) => box.checked) && ds.every(d => d.open === (d.parentElement === whole));
+};
+ds.forEach(d => d.addEventListener('toggle', offer));
+/* Light or dark. It is dark until you choose light, and the choice holds for every page made this way. The script at the top of the page puts it in place before anything is drawn. */
+const THEME = 'sentences-theme', theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+const paint = name => {
+  if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+  theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+  edge.content = getComputedStyle(root).getPropertyValue('--bg').trim(); // the browser's own bar, on phones
+};
+theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem(THEME, e.target.value); } catch {} });
+paint(root.dataset.theme);
+const wide = matchMedia('(min-width:1180px)'), place = () => { if (wide.matches) where.before(theme, reset); else { document.querySelector('main').prepend(theme); help.after(reset); } }; // the same width as in the styles
+wide.addEventListener('change', place);
+place();
+reset.addEventListener('click', () => {
+  const now = { ticks: [...known], open: ds.filter(d => d.open).map(id), at: location.hash };
+  const to = before ?? { ticks: [], open: [whole.dataset.id], at: '' };
+  known = new Set(to.ticks);
+  saved = write(KEY, known);
+  if (location.hash !== to.at) history.pushState(null, '', to.at || '#');
+  const undo = before ? null : now;
+  morph(here ?? asked(), () => {
+    instantly(() => ds.forEach(d => { d.open = to.open.includes(id(d)); }));
+    hoist();
+    keep(undo);
+    show();
+  });
+});
+show();
+hoist();
+addEventListener('storage', e => { if ([THEME, null].includes(e.key)) paint(localStorage.getItem(THEME)); if ([KEY, BEFORE, null].includes(e.key)) { known = read(KEY); before = recall(); show(); } }); // ticked in another tab
+</script>
+<script>
+/* Plays a derivation: its terms slide, multiply and cancel on a stage, one step at a time. This goes into a page once, and each
+   derivation is a plan. Most are made by derive.js from a text file that says what the maths looks like after each step, as derive.py
+   explains. One that needs more can be written as a plan itself, in a file of its own.
+
+   Everything on the stage is worked out from one number, the time, so it can run forwards, backwards or under your finger.
+
+   A plan is a function. It is given these tools:
+     piece(html, where, cut)   puts something on the stage. where() says how it is now: { x, y, show, size, hot, dim, cut }, where x is
+                               its left edge, y its middle, both in units of the type size, and show, size and cut go from 0 to 1.
+                               hot is amber, dim is grey. stretch makes something that many times taller.
+                               A rule, '<hr>', also needs wide, and '<hr class="down">' needs tall as well. Only a piece made with cut = true can be struck out.
+                               The line through it is nearly flat, unless rise says how far up it goes.
+     sign(html)                a + or − that hangs to the left of its term, so that terms line up by their letters
+     during(step, from, to)    how far it is, from 0 to 1, between two moments of a step, in seconds, starting and ending gently
+     busy(step, from, to)      whether it is between those moments
+     mix(a, b, p)              the number that is p of the way from a to b
+   and gives back:
+     steps                     for each step, how long it takes and what it says; the first is how things start, and takes no time unless it has more to show
+     high                      the height of the stage, once things have been laid out
+     lay(long)                 works out where things go, and returns the width; long(html) is how wide something is */
+const moving = (() => {
+  const clamp = x => Math.max(0, Math.min(1, x)), ease = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, mix = (a, b, p) => a + (b - a) * p;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), tiny = 1e-6, LARGEST = 38;
+
+  return (figure, plan) => {
+    figure.innerHTML = '<div class="room"><div class="stage" aria-hidden="true"></div></div><p class="says" aria-live="polite"></p><div class="play"><button type="button">Back</button><div class="track"><input type="range" min="0" step=".02" value="0" aria-label="Drag through the steps"></div><button type="button">Next</button></div>';
+    figure.setAttribute('role', 'group'); figure.setAttribute('aria-label', 'The same thing, one step at a time'); figure.hidden = false;
+    const [room, says] = figure.children, stage = room.firstChild, slider = figure.querySelector('input'), [back, next] = figure.querySelectorAll('button');
+    let now = 0, target = null, before = 0, said = -1, size = 0;
+
+    const ends = [], pieces = [];
+    const since = step => now - (ends[step - 1] ?? 0); // the first step has none before it
+    const script = plan({ mix, sign: x => `<u>${x}</u>`,
+      during: (step, from, to) => ease(clamp((since(step) - from) / (to - from))),
+      busy: (step, from, to) => since(step) > from && since(step) < to,
+      piece(html, where, cut) {
+        const e = Object.assign(document.createElement('span'), { className: 't', innerHTML: html + (cut ? '<i></i>' : '') });
+        stage.append(e); pieces.push([e, where, cut && e.lastChild, 24]);
+      } });
+    const { steps, lay } = script;
+    steps.reduce((sum, [seconds]) => (ends.push(sum + seconds), sum + seconds), 0);
+    const total = ends.at(-1);
+
+    const draw = () => {
+      for (const [e, where, line, slope] of pieces) {
+        const { x, y, show = 1, size: k = 1, stretch = 1, hot = false, dim = false, cut = 0, wide, tall, rise } = where();
+        if (wide !== undefined) e.style.width = wide * size + 'px';
+        if (tall !== undefined) e.style.height = tall * size + 'px';
+        e.style.opacity = show; e.style.visibility = show > .004 ? '' : 'hidden';
+        e.style.transform = `translate(${x * size}px,${y * size}px) translate(0,-50%) scale(${k},${k * stretch})`;
+        e.classList.toggle('hot', hot); e.classList.toggle('dim', dim && !hot);
+        if (line) line.style.transform = `rotate(${-slope}deg) scaleX(${cut * (rise ? 1 / Math.cos(slope * Math.PI / 180) : 1)})`;
+      }
+      const step = ends.findIndex(e => now <= e + tiny);
+      if (step !== said) { said = step; says.innerHTML = steps[step][1]; }
+      slider.value = now; slider.setAttribute('aria-valuetext', `Step ${step} of ${steps.length - 1}`);
+      back.disabled = now <= 0; next.textContent = now >= total - tiny ? 'Again' : 'Next';
+    };
+    const fit = () => { // the letters are measured in the page's own type, so this waits until they are showing
+      if (!room.clientWidth) return;
+      const probe = Object.assign(document.createElement('span'), { className: 't' });
+      probe.style.fontSize = '100px'; stage.append(probe);
+      const wide = lay(html => { probe.innerHTML = html; return probe.offsetWidth / 100; });
+      probe.remove();
+      size = Math.min(LARGEST, room.clientWidth / wide);
+      Object.assign(stage.style, { width: wide * size + 'px', height: script.high * size + 'px', fontSize: size + 'px' });
+      draw();
+      for (const p of pieces) if (p[2] && (!p[0].querySelector('u') || p[0].offsetWidth > 1.2 * size)) { // the line through something wide is flatter, so that it stays off the lines above and below
+        const long = p[2].offsetWidth / size, rise = p[1]().rise ?? Math.min(.8, long / 2);
+        p[3] = Math.atan2(rise, long) * 180 / Math.PI; p[2].style.top = `calc(50% + ${rise / 2}em)`;
+      }
+      draw();
+    };
+
+    const run = t => {
+      if (target === null) return;
+      const gap = Math.min(.05, Math.max(0, t - before) / 1000); before = t;
+      now = target > now ? Math.min(target, now + gap) : Math.max(target, now - gap * 2.5); // going back is quicker
+      if (now === target) target = null; else requestAnimationFrame(run);
+      draw();
+    };
+    const go = to => { // a second press the same way finishes the move, and a press the other way turns it round
+      if (calm.matches) { target = null; now = to; return draw(); }
+      if (now === to) return;
+      if (target !== null) { if (target > now === to > now) { now = target; target = null; draw(); } else target = to; return; }
+      target = to; before = performance.now(); requestAnimationFrame(run);
+    };
+    next.onclick = () => { if (now >= total - tiny) { target = null; now = 0; draw(); } else go(ends.find(e => e > now + tiny)); };
+    back.onclick = () => go(ends.findLast(e => e < now - tiny) ?? 0);
+    slider.max = total; slider.oninput = () => { target = null; now = total - slider.value < .02 ? total : +slider.value; draw(); };
+    figure.addEventListener('keydown', e => { const button = { ArrowRight: next, ArrowLeft: back }[e.key]; if (button) { e.preventDefault(); button.click(); } });
+    for (const e of new Set([0, ...ends])) { const dot = document.createElement('b'); dot.style.left = `calc(10px + (100% - 20px) * ${e / total})`; slider.before(dot); }
+    says.innerHTML = steps[0][1];
+    let width = 0; // the height changes too, but only because fit() sets it
+    new ResizeObserver(() => { if (room.clientWidth !== width) { width = room.clientWidth; requestAnimationFrame(fit); } }).observe(room);
+    document.fonts.addEventListener('loadingdone', fit);
+    return { ends, pieces, stage, at: t => { target = null; now = t; draw(); }, time: () => now }; // for testing
+  };
+})();
+/* Turns a derivation that derive.py has read into a plan for animate.js: it lays out each stage, and works out how to get from one to the next. */
+const derivation = ({ size: big, lines: align, steps }) => ({ piece, during, busy, mix }) => {
+  const TALL = .58, CLEAR = .1, GAP = .2, LEAD = .3; // half the height of a letter; between a fraction's line and what is above or below it; on each side of a sign; between lines
+  const SMALL = .72, RAISED = .273, NOTE = .72, FAINT = .42; // the size of a power and how far up its middle is; the size of a note; how much a faint piece shows
+  const HOLD = .7, READ = 1.2; // in seconds, how long what is struck out stays before it goes, and how long there is to read one stage before the next in the same step
+  const stages = steps.flatMap(({ stages }, step) => stages.map(stage => ({ ...stage, step }))), last = stages.length - 1;
+  const alike = (a, b) => a.html === b.html && a.kind === b.kind, sum = list => list.reduce((x, y) => x + y, 0);
+
+  /* WHO IS ON THE STAGE. Each actor is one piece, for as long as it looks the same. A link is the number of a piece before a stage, the number it has
+     after it, whether it is lit, and whether it is the same piece all along. Otherwise a piece turns into another (into), or comes out of one (from),
+     or is made by several that come to it. A piece that stays where it is but also goes into another sends a visitor. */
+  const actors = [], playing = stages.map(() => []), visits = stages.map(() => []);
+  stages.forEach((stage, k) => stage.pieces.forEach((it, j) => {
+    if (it.kind === 'nothing' || it.hidden) return;
+    const coming = stage.links.filter(link => link[1] === j), same = coming.find(link => link[3]);
+    let actor = same && playing[k - 1][same[0]];
+    if (!actor) actors.push(actor = { it, born: k, places: [], lit: [], fades: new Set() }); else if (same[2]) actor.lit.push(k);
+    actor.places.push(j); playing[k][j] = actor;
+    const others = coming.filter(link => link !== same);
+    for (const [i] of others) {
+      const old = playing[k - 1][i], stays = stage.links.some(link => link[0] === i && link[3]), only = others.length === 1 && !same;
+      if (!stays && old.into === undefined) { old.into = j; if (only) actor.from = i; }
+      else if (only) { actor.from = i; actor.close = !alike(old.it, it); } // something else that comes out of it
+      else { const visitor = { it: old.it, visitor: true, born: k, from: i, into: j, places: [], lit: [], fades: new Set() }; actors.push(visitor); visits[k].push(visitor); }
+    }
+    actor.made ??= !same && others.length > 0 && actor.from === undefined;
+  }));
+  for (const actor of actors) actor.gone = actor.visitor ? actor.born : actor.born + actor.places.length; // the stage at which it goes
+
+  stages.forEach((stage, k) => { stage.cancel = stage.cancel.map(group => group.filter(i => playing[k - 1][i])); }); // a group's name is also on things that are never seen
+
+  /* WHEN. A stage strikes things out, takes away what goes, moves what stays, and then brings in what is new. Things that go in turn do all that one after another. */
+  const line = (k, j) => { const find = (row, n) => Array.isArray(row) ? row.some(x => find(x, n)) : row === n; return stages[k].layout.slice(1).findIndex(row => find(row, j)); };
+  const starts = []; let now = 0;
+  const times = stages.map((stage, k) => {
+    if (!k || stage.step !== stages[k - 1].step) now = 0;
+    starts.push(now);
+    if (!k) return { long: 0 };
+    let t = .1; const { turns } = stage;
+    const strike = stage.cancel.map(group => {
+      const apart = new Set(group.map(i => line(k - 1, i))).size > 1, from = t;
+      t += apart ? .7 + HOLD : .45;
+      return apart ? { meet: [from, from + .4], cut: [from + .4, from + .7], gone: [from + .7 + HOLD, from + 1.1 + HOLD] } : { cut: [from, from + .35] };
+    });
+    if (strike.some(s => s.meet)) t += .4;
+    if (strike.length && !strike.at(-1).meet) t += HOLD - .1;
+    const here = actors.filter(a => a.born === k || a.gone === k), goes = here.some(a => a.gone === k && a.into === undefined && !a.visitor), comes = here.some(a => a.born === k && a.from === undefined && !a.made), made = here.some(a => a.made && a.born === k);
+    const leave = [t, t + .35]; if (goes) t += .3;
+    const move = [t, t + (made ? .8 : .7)]; if (here.length || turns.length) t = move[1] - .1;
+    const enter = [t, t + .4]; if (comes) t += .4; else if (made) t += .2;
+    const wait = made ? [1, .85, .7, .6] : [.45], late = [0]; turns.forEach((_, g) => late.push(late[g] + (wait[g] ?? wait.at(-1)))); // later ones are a little quicker
+    const fresh = stage.each ? actors.filter(a => a.born === k && a.from === undefined && !a.made && !a.visitor) : [], order = new Map(); let n = -1;
+    fresh.forEach((a, m) => { if (!(m && fresh[m - 1].it.sign && !fresh[m - 1].it.kind)) n++; order.set(a, n); }); const apart = Math.min(.35, 2.4 / Math.max(1, n)); // the time between one and the next
+    for (const [a, m] of order) order.set(a, m * apart); // a sign comes in with what follows it
+    const ends = t + (turns.length ? late[turns.length - 1] : 0) + Math.max(0, n) * apart, nothing = !here.length && !turns.length && !strike.length;
+    const long = nothing ? 1.4 : Math.ceil(ends * 10 + (k < last && stages[k + 1].step === stage.step ? READ * 10 : 7)) / 10; now += long; // in tenths, so that the slider can reach the end
+    return { strike, leave, move, enter, long, late, order };
+  });
+  const says = steps.map(({ says }, n) => [Math.round(10 * sum(times.filter((_, k) => stages[k].step === n).map(t => t.long))) / 10, says]);
+  const turnOf = (k, i, j) => { const { turns } = stages[k]; return turns.findIndex(([before, after]) => i !== undefined && before.includes(i) || j !== undefined && after.includes(j)); };
+  const wait = (k, g, comes, kind) => g >= 0 ? times[k].late[g] : comes && !kind && stages[k].turns.length ? times[k].late[stages[k].turns.length - 1] : 0; // what is new and has no turn comes in with the last one, but a line that is drawn comes first
+  const go = (k, [from, to], late = 0) => during(stages[k].step, starts[k] + from + late, starts[k] + to + late);
+  const isOn = (k, from, to) => k > 0 && k <= last && busy(stages[k].step, starts[k] + from, starts[k] + to);
+
+  let places; // for each stage, where each piece is: its middle, its size, how wide it is before it is made that size, and how tall if it is a line
+  for (const actor of actors) {
+    const { it, born, gone, visitor } = actor, final = actor.places.at(-1), bornTurn = born ? turnOf(born, visitor ? actor.from : undefined, visitor ? actor.into : actor.places[0]) : -1, goneTurn = gone <= last && !visitor ? turnOf(gone, final, actor.into) : bornTurn;
+    const group = gone <= last && !visitor ? stages[gone].cancel.findIndex(group => group.includes(final)) : -1, struck = group < 0 ? null : times[gone].strike[group];
+    const copy = !visitor && actor.from !== undefined && alike(stages[born - 1].pieces[actor.from], it);
+    const place = (k, j) => places[k][j], between = (a, b, p) => Object.fromEntries(Object.keys(b).map(key => [key, typeof b[key] === 'number' ? mix(a[key] ?? b[key], b[key], p) : b[key]]));
+    const kind = { across: '<hr>', down: '<hr class="down">', brace: '<hr class="brace">', overline: '<hr class="over">', area: '<hr class="area">' }[it.kind];
+
+    piece(kind ?? it.html, () => {
+      let here, show = 1, hot = false;
+      if (visitor) { // it comes to what it helps to make, and turns into it
+        const { move } = times[born], late = wait(born, bornTurn), p = go(born, move, late);
+        here = between(actor.near ?? place(born - 1, actor.from), actor.slot, p);
+        show = (actor.near ? go(born, [move[0], move[0] + .25], late) : +isOn(born, move[0] + late, 1e9)) * (1 - go(born, [move[1] - .15, move[1] + .1], late)); hot = true;
+      } else {
+        here = place(born, actor.places[0]); show = stages[born].pieces[actor.places[0]].faint ? FAINT : 1;
+        if (born) { // how it comes
+          const { move, enter, order } = times[born], late = wait(born, bornTurn, true, kind) + (order.get(actor) ?? 0);
+          if (actor.from !== undefined && !actor.still) { here = between(actor.start ?? actor.cut?.[born] ?? place(born - 1, actor.from), here, go(born, move, late)); show *= copy ? +isOn(born, move[0] + late, 1e9) : go(born, [move[0] + (actor.close ? .15 : .35), move[1]], late); }
+          else if (actor.from !== undefined) show *= go(born, [move[1] - .35, move[1] + .05], late);
+          else if (actor.made) { const p = go(born, [move[1] - .15, move[1] + .15], late); show *= p; if (!kind) here = { ...here, size: here.size * (1 + .16 * Math.sin(Math.PI * p)) }; }
+          else show *= go(born, enter, late);
+          if (bornTurn >= 0 ? isOn(born, late, late + 1.2) : isOn(born, 0, times[born].long - .2)) hot = true;
+        }
+        actor.places.slice(1).forEach((j, n) => { // how it moves while it is there
+          const k = born + n + 1, turn = turnOf(k, actor.places[n], j), late = wait(k, turn), { move } = times[k], next = place(k, j), was = stages[k - 1].pieces[actor.places[n]].faint ? FAINT : 1, is = stages[k].pieces[j].faint ? FAINT : 1, p = go(k, move, late);
+          if (was !== is) show *= mix(1, is / was, p);
+          if (actor.fades.has(k)) { show *= 1 - go(k, [move[0], move[0] + .3], late) + go(k, [move[1] - .3, move[1]], late); if (isOn(k, (move[0] + move[1]) / 2 + late, 1e9)) here = next; }
+          else here = between(p > 0 && actor.cut?.[k] || here, next, p);
+          if (actor.lit.includes(k) && (turn >= 0 ? isOn(k, late, late + 1.2) : isOn(k, 0, times[k].long - .2))) hot = true;
+        });
+        if (gone <= last) { // how it goes
+          const { move, leave } = times[gone], late = wait(gone, goneTurn);
+          if (struck) {
+            hot ||= isOn(gone, struck.meet?.[0] ?? 0, 1e9);
+            if (struck.meet) { here = between(here, { ...here, ...actor.meet }, go(gone, struck.meet)); const p = go(gone, struck.gone); show *= 1 - p; here = { ...here, size: here.size * (1 - .25 * p) }; }
+          } else hot ||= goneTurn >= 0 ? isOn(gone, late, 1e9) : isOn(gone, 0, 1e9);
+          if (!struck?.meet) {
+            if (actor.into !== undefined && !actor.stuck) { here = between(here, actor.slot, go(gone, move, late)); show *= 1 - (actor.slot.shared ? go(gone, [move[1] - .15, move[1] + .1], late) : go(gone, [move[0], move[1] - .3], late)); }
+            else show *= 1 - go(gone, actor.into === undefined ? leave : [move[0], move[0] + .35], late);
+          }
+        }
+      }
+      if (it.kind === 'area') hot = false; // a shape is only lit when it is asked for
+      actor.places.forEach((j, n) => { const k = born + n; if (stages[k].light.includes(j) && isOn(k, 0, times[k].long - (k < last && stages[k + 1].step === stages[k].step ? 0 : .2))) hot = true; });
+      let at = 0; actor.places.forEach((_, n) => { if (n && isOn(born + n, .3, 1e9)) at = n; });
+      return { x: here.x - here.wide / 2, y: here.y, show, hot: hot && (!kind || it.kind === 'area'), dim: !visitor && !!stages[born + at].pieces[actor.places[at]].label, ...(kind ? { wide: here.wide, tall: here.tall } : { size: here.size, stretch: here.stretch }) };
+    });
+  }
+
+  /* What is side by side. A fraction or a power is beside its neighbours if all of it is struck out. If only some of it is, each of its rows is looked at by itself,
+     because the top of a fraction isn't beside the bottom. A note is never beside what it is on. A line that goes across something as tall as a fraction would miss
+     either its top or its bottom, so a whole fraction has a line of its own that goes up through both, and so has a pair of brackets with a fraction in it. */
+  const flat = cells => cells.flatMap(([, items, rule]) => rule === undefined ? items : [...items, rule]).flatMap(item => item[0] === 'lines' && item.length === 2 ? flat(item[1]) : [item]);
+  const rows = item => item[0] === 'pair' ? [item[1]] : item[0] === 'power' ? [flat([['', item[1]]])] : item[0] === 'lines' ? item.slice(1).filter(Array.isArray).map(flat) : Array.isArray(item) ? item.filter(part => part[0] === 'lines').flatMap(rows) : [];
+  const within = item => typeof item === 'number' ? [item] : [...(typeof item[1] === 'number' ? [item[1]] : []), ...rows(item).flat().flatMap(within)];
+  const tall = (item, k) => within(item).some(i => stages[k].pieces[i].kind === 'across');
+  const paired = (row, k, group) => { // brackets that are struck out with a fraction in them, and a power on them, become one item
+    const out = [], open = [];
+    for (const item of row) {
+      const bracket = typeof item === 'number' && stages[k].pieces[item].bracket;
+      if (item[0] === 'power' && out.at(-1)?.[0] === 'pair' && within(item).every(i => group.includes(i))) { out.at(-1)[1].push(item); continue; }
+      if (bracket === '(') open.push(out.length);
+      out.push(item);
+      if (bracket === ')' && open.length) { const inside = out.slice(open.at(-1)); if (inside.some(item => tall(item, k)) && inside.flatMap(within).every(i => group.includes(i) || !playing[k][i])) out.splice(open.at(-1), inside.length, ['pair', inside]); open.pop(); }
+    }
+    return out;
+  };
+  const beside = (item, k, group) => rows(item).flatMap(row => {
+    const runs = []; let run;
+    for (const item of paired(row, k, group)) if (item[0] !== 'gap') {
+      const seen = within(item).filter(i => playing[k][i]);
+      if (!seen.length || ['above', 'under', 'bracing'].includes(item[0]) || seen.some(i => !group.includes(i))) { runs.push(...beside(item, k, group)); run = null; }
+      else if (tall(item, k)) { const [above, below] = item[0] === 'over' ? rows(item).map(row => row.flatMap(within).filter(i => playing[k][i])) : []; runs.push(Object.assign(seen, { up: { above: above?.length ? above : seen, below: below?.length ? below : seen } })); run = null; }
+      else if (run) run.push(...seen);
+      else { runs.push(seen); run = item[0] === 'power' ? null : seen; } // what comes after a power is beside what the power is on
+    }
+    return runs;
+  });
+  const left = p => p.x - p.wide * p.size / 2, right = p => p.x + p.wide * p.size / 2, reach = at => at.ready ? 0 : .36 * at.size * (at.stretch ?? 1); // how far a piece goes above and below its middle
+  stages.forEach((stage, k) => stage.cancel.forEach((group, g) => { // one line goes through things that are struck out side by side
+    const { meet, cut, gone } = times[k].strike[g], { leave } = times[k];
+    for (const run of beside(stages[k - 1].layout, k - 1, group)) piece('', () => {
+      const find = list => list.map(i => places[k - 1][i]), at = find(run), size = Math.max(...at.filter(p => !run.up || !p.ready).map(p => p.size)), p = gone ? go(k, gone) : 0;
+      const from = Math.min(...find(run.up?.below ?? run).map(left)), to = Math.max(...find(run.up?.above ?? run).map(right)), low = Math.max(...at.map(p => p.y + reach(p))), high = Math.min(...at.map(p => p.y - reach(p))); // up through a fraction, from the left of the bottom to the right of the top
+      let x = (from + to) / 2, y = run.up ? (low + high) / 2 : sum(at.map(p => p.y)) / at.length;
+      if (meet) { const to = playing[k - 1][run[0]].meet, q = go(k, meet); x += (to.x - at[0].x) * q; y += (to.y - at[0].y) * q; }
+      const scale = size * (1 - .25 * p), wide = (to - from) / size;
+      return { x: x - wide / 2, y, wide, size: scale, show: isOn(k, 0, 1e9) ? 1 - (gone ? p : go(k, leave)) : 0, cut: go(k, cut), ...(run.up ? { rise: (low - high) / size } : {}) };
+    }, true);
+  }));
+
+  /* WHERE. Everything is measured in letters. A box says how wide something is, how far it goes above and below the height of a sign, and how to put it somewhere at some size. */
+  const layout = (stage, wide) => {
+    const { pieces } = stage, out = [];
+    const letters = (j, size = 1, stretch = 1, drop = 0) => ({ wide: wide[pieces[j].html] * size, up: TALL * size * stretch - drop, down: TALL * size * stretch + drop, put: (x, y, s) => { out[j] = { x: x + wide[pieces[j].html] * size * s / 2, y: y + drop * s, size: size * s, stretch, wide: wide[pieces[j].html] }; } });
+    const draw = (j, x, y, wide, tall) => { out[j] = { x: (x + wide / 2) * big, y: y * big, size: 1, wide: wide * big, tall: tall === undefined ? undefined : tall * big, ready: true }; };
+
+    const area = item => Array.isArray(item) && item[0] === 'area', shaded = row => row.cells.some(cell => cell.items.some(area));
+    const groups = {
+      over: ([, rule, above, below]) => { const a = lines(above), b = lines(below), w = Math.max(a.wide, b.wide) + .16; return { wide: w, up: a.up + a.down + CLEAR, down: b.up + b.down + CLEAR, side: .06, put: (x, y, s) => { draw(rule, x, y, w * s); a.put(x + (w - a.wide) * s / 2, y - (CLEAR + a.down) * s, s); b.put(x + (w - b.wide) * s / 2, y + (CLEAR + b.up) * s, s); } }; },
+      note: ([where, rule, first, second], row) => {
+        const note = lines(first), thing = { ...lines(second) }, side = where === 'under' ? 'down' : 'up', level = row.filter(item => item[0] === where).map(item => lines(item[3])[side]); // notes on the same line are level
+        thing[side] = Math.max(...level, where === 'bracing' ? RAISED + TALL * SMALL : 0); const small = pieces.some((it, j) => it.words && inside(first, j)) ? 1 : NOTE, w = thing.wide, brace = where === 'bracing' ? .3 : 0, below = where === 'under', far = (below ? thing.down + note.up * small : thing.up + brace + note.down * small) - (brace ? .05 : 0);
+        return { wide: w, over: Math.max(0, (note.wide * small - w) / 2), up: below ? thing.up : far + note.up * small, down: below ? far + note.down * small : thing.down, put: (x, y, s) => {
+          thing.put(x + (w - thing.wide) * s / 2, y, s); note.put(x + (w - note.wide * small) * s / 2, y + (below ? far : -far) * s, small * s);
+          if (brace) draw(rule, x + (w - thing.wide) * s / 2, y - (thing.up + .12) * s, thing.wide * s, .2 * s);
+        } };
+      },
+      overline: ([, rule, thing]) => { const a = lines(thing); return { wide: a.wide, up: a.up + .2, down: a.down, put: (x, y, s) => { a.put(x, y, s); draw(rule, x, y - (a.up + .02) * s, a.wide * s); } }; },
+      area: ([, box, w, h, thing]) => { const a = thing.length > 1 ? lines(thing) : { wide: 0, up: 0, down: 0, put() {} }, small = Math.min(.85, w * .86 / Math.max(a.wide, .1)); return { wide: w, up: h / 2, down: h / 2, put: (x, y, s) => { draw(box, x, y, w * s, h * s); a.put(x + (w - a.wide * small) * s / 2, y + (a.up - a.down) / 2 * small * s, small * s); } }; },
+      lines: group => lines(group, true)
+    };
+    groups.above = groups.under = groups.bracing = groups.note;
+    const inside = (row, j) => Array.isArray(row) ? row.some(x => inside(x, j)) : row === j;
+
+    const tip = (item, end) => Array.isArray(item) && item[0] === 'lines' && item.length === 2 ? tip(item[1].at(end)[1].at(end), end) : item; // what a row that is a group of its own starts (0) or ends (-1) with
+    const sign = item => typeof item === 'number' && !pieces[item].kind ? pieces[item].sign : 0, bracket = item => typeof item === 'number' ? pieces[item].bracket : undefined;
+    const line = (row, later) => { // later is for a cell after the first, where a sign in front has something before it
+      const parts = [], open = []; let x = 0, up = TALL, down = TALL;
+      row.forEach((item, n) => {
+        const before = row[n - 1], after = row[n + 1];
+        if (item[0] === 'gap') { x += .16; return; }
+        if (item[0] === 'power') {
+          const [, power, raised] = item, a = line(power), base = parts.at(-1), size = raised ? 1 : SMALL, lift = (raised ? 0 : RAISED) + (base ? Math.max(0, base.box.up - TALL) : 0); x += raised ? 0 : .04; // ² is small and raised as it is
+          parts.push({ x, size, lift, box: a }); x += a.wide * size + (raised ? 0 : .02); up = Math.max(up, lift + a.up * size); return;
+        }
+        const mark = sign(item), unary = mark === 2 && (n ? sign(before) || bracket(before) === '(' : !later && row.length > 1), room = mark && !unary ? GAP : 0, lead = pieces[item]?.func && n && !sign(before) && !['(', '|'].includes(bracket(before)) && before[0] !== 'gap' ? .17 : 0;
+        const box = Array.isArray(item) ? groups[item[0]](item, row) : letters(item), side = box.side ?? 0; if (!n) x += box.over ?? 0;
+        x += (n ? room : 0) + lead + (n && !sign(before) && before[0] !== 'gap' ? side : 0);
+        parts.push({ x, size: 1, lift: 0, box, item }); x += box.wide + (after === undefined ? box.over ?? 0 : room + (sign(after) ? 0 : side) + (pieces[item]?.func === 1 && after !== undefined && bracket(after) !== '(' ? .17 : 0));
+        if (bracket(item) === '(') open.push(parts.length - 1);
+        if (bracket(item) === ')' && open.length) { // brackets are as tall as what is in them
+          const first = open.pop(), within = parts.slice(first + 1, -1), high = Math.max(TALL, ...within.map(p => p.box.up * p.size + p.lift)), low = Math.max(TALL, ...within.map(p => p.box.down * p.size - p.lift)), tall = (high + low) / 2 / TALL;
+          if (tall > 1.25) {
+            const size = Math.min(1.3, 1 + .2 * (tall - 1)), // most of the height comes from stretching, because a bracket that is only made larger gets thicker as well
+               closing = parts.at(-1), more = box.wide * (size - 1), ahead = row[row.indexOf(parts[first].item) - 1],
+               clear = ahead === undefined || ahead[0] === 'gap' || sign(ahead) || bracket(ahead) ? 0 : .17, // it bulges towards what is in front of it
+               lean = within.at(-1)?.lift > RAISED ? .12 : 0; // the other one leans in at the top, where a power on something tall is
+            parts[first].box = letters(parts[first].item, size, tall / size, (low - high) / 2); closing.box = letters(item, size, tall / size, (low - high) / 2);
+            parts[first].x += clear; for (const p of parts.slice(first + 1)) p.x += clear + more; closing.x += lean; x += clear + 2 * more + lean;
+          }
+        }
+        up = Math.max(up, parts.at(-1).box.up); down = Math.max(down, parts.at(-1).box.down);
+      });
+      return { wide: x, up, down, put: (x0, y, s) => parts.forEach(p => p.box.put(x0 + p.x * s, y - p.lift * s, p.size * s)) };
+    };
+
+    function lines([, ...rows], nested) {
+      const laid = rows.map(row => typeof row === 'number' ? { rule: row, up: .06, down: .06, cells: [] } : { cells: row.map(([mark, items, rule], c) => { const before = row[c - 1]?.[1].at(-1), later = c > 0 && (before === undefined || !sign(before) && !pieces[before]?.words); return { mark, items, rule, later, box: line(items, later) }; }) });
+      const marked = laid.some(row => row.cells.length > 1), columns = Math.max(...laid.map(row => row.cells.length)), at = [0], room = [];
+      for (let c = 0; c < columns; c++) {
+        room[c] = Math.max(0, ...laid.map(({ cells }) => cells[c]?.mark === ':' ? cells[c].box.wide : 0)); // how wide a column with things in the middle of it is
+        const snug = laid.some(({ cells }) => cells.length > c + 1 && cells[c].items.some(area) && cells[c + 1].items.some(area)); // the parts of a shape that has been cut up are close together
+        if (c + 1 < columns) at[c + 1] = Math.max(...laid.filter(row => row.cells.length > c + 1).map(({ cells }) => {
+          const a = cells[c].items, b = cells[c + 1].items, end = tip(a.at(-1), -1), start = tip(b[0], 0);
+          const gap = snug ? .08 : cells[c + 1].mark === '||' ? .7 : !a.length ? .02 : !b.length && cells[c + 2] && !sign(end) ? .14 : bracket(end) === '(' || bracket(start) === ')' ? .03 : bracket(start) === '(' ? .08 : sign(end) || sign(start) && cells[c + 1].later ? GAP : .55;
+          return at[c] + Math.max(cells[c].box.wide, room[c]) + gap;
+        }));
+      }
+      for (const row of laid) if (row.rule === undefined) {
+        const filled = row.cells.filter(cell => cell.items.length).map(cell => cell.box);
+        const blank = row.cells.every(cell => cell.items.every(item => item[0] === 'gap')); // a line with only a gap in it is a gap between lines
+        row.up = blank ? .08 : Math.max(...filled.map(box => box.up)); row.down = blank ? .08 : Math.max(...filled.map(box => box.down));
+        row.cells.forEach((cell, c) => { cell.x = at[c] + (cell.mark === ':' ? (room[c] - cell.box.wide) / 2 : 0); }); row.wide = Math.max(...row.cells.map(cell => cell.x + cell.box.wide));
+      }
+      const w = Math.max(...laid.map(row => row.wide ?? 0)); let y = 0;
+      laid.forEach((row, n) => { if (n) y += laid[n - 1].down + row.up + LEAD * (shaded(laid[n - 1]) && shaded(row) ? .27 : laid[n - 1].rule === undefined && row.rule === undefined ? 1 : .6); row.y = y; });
+      const top = laid[0].up, bottom = laid.at(-1).y + laid.at(-1).down, middle = nested && laid.length > 1 ? (bottom - top) / 2 : 0;
+      return { wide: w, up: top + middle, down: bottom - middle, put: (x, y, s) => {
+        for (const row of laid) {
+          const height = y + (row.y - middle) * s;
+          if (row.rule !== undefined) { draw(row.rule, x, height, w * s); continue; }
+          const inset = marked || align === 'left' ? 0 : (w - row.wide) / 2;
+          for (const cell of row.cells) if (cell.items.length) cell.box.put(x + (cell.x + inset) * s, height, s);
+        }
+        laid.forEach((row, n) => row.cells.forEach((cell, c) => { if (cell.mark === '||') { // each line has its own piece of the line that is drawn down
+          const from = !n ? -top : laid[n - 1].rule === undefined ? (laid[n - 1].y + laid[n - 1].down + row.y - row.up) / 2 : laid[n - 1].y, to = n === laid.length - 1 ? bottom : laid[n + 1].rule === undefined ? (row.y + row.down + laid[n + 1].y - laid[n + 1].up) / 2 : laid[n + 1].y;
+          draw(cell.rule, x + (at[c] - .35) * s, y + ((from + to) / 2 - middle) * s, .03, (to - from) * s);
+        } }));
+      } };
+    }
+    const box = lines(stage.layout);
+    return { ...box, out, set: (x, y) => { box.put(x, y, 1); for (const at of out) if (at && !at.ready) { at.x *= big; at.y *= big; at.size *= big; } return out; } };
+  };
+
+  /* Would two things that move run into each other on the way? A piece that would is marked, so that it fades instead of sliding. */
+  const half = at => at.ready ? null : [at.wide * at.size / 2, .36 * at.size * (at.stretch ?? 1)];
+  const collide = (a, b, c, d, pace) => { // a goes to b while c goes to d
+    const A = half(b), C = half(d); if (!A || !C) return false;
+    for (let p = 0; p <= 1.001; p += .05) {
+      const q = pace(p), x = Math.abs(mix(a.x, b.x, p) - mix(c.x, d.x, q)), y = Math.abs(mix(a.y, b.y, p) - mix(c.y, d.y, q));
+      if (A[0] + C[0] - x > .14 * big && A[1] + C[1] - y > .12 * big) return true;
+    }
+    return false;
+  };
+  const choose = () => stages.forEach((stage, k) => {
+    if (!k) return;
+    const staying = actors.filter(a => a.born < k && a.gone > k).map(actor => { const i = actor.places[k - 1 - actor.born], j = actor.places[k - actor.born]; return { actor, i, j, a: places[k - 1][i], b: places[k][j], late: Math.max(0, turnOf(k, i, j)) }; });
+    const pace = (one, other) => one.late === other.late ? p => p : one.late > other.late ? () => 1 : () => 0;
+    const hits = new Map(staying.map(one => [one, new Set()]));
+    staying.forEach((one, n) => { one.actor.fades.delete(k); staying.slice(n + 1).forEach(two => { if (collide(one.a, one.b, two.a, two.b, pace(one, two))) { hits.get(one).add(two); hits.get(two).add(one); } }); });
+    const far = one => Math.hypot(one.a.x - one.b.x, one.a.y - one.b.y);
+    for (;;) {
+      const worst = [...hits.keys()].reduce((x, y) => hits.get(y).size > hits.get(x).size || hits.get(y).size === hits.get(x).size && far(y) > far(x) ? y : x, staying[0]);
+      if (!worst || !hits.get(worst).size) break;
+      worst.actor.fades.add(k); for (const other of hits.get(worst)) hits.get(other).delete(worst); hits.get(worst).clear();
+    }
+    const within = (group, j) => Array.isArray(group) ? group.some(x => within(x, j)) : group === j;
+    const find = (row, rule) => { if (!Array.isArray(row)) return; if (row[1] === rule && typeof row[0] === 'string') return row; for (const x of row) { const found = find(x, rule); if (found) return found; } };
+    for (const rule of staying) if (rule.actor.it.kind) { // the parts of a fraction that go the same way as each other all slide or all fade
+      const group = find(stage.layout, rule.j), whole = group ? staying.filter(s => s === rule || !s.actor.it.kind && within(group, s.j) && Math.hypot(s.b.x - s.a.x - rule.b.x + rule.a.x, s.b.y - s.a.y - rule.b.y + rule.a.y) < .3 * big) : [];
+      if (whole.length > 1 && far(rule) > .05 * big && whole.some(s => s.actor.fades.has(k))) whole.forEach(s => s.actor.fades.add(k));
+    }
+
+    // things that come together sit side by side when they get there
+    const teams = []; // pieces that go the same way as each other, such as the parts of a fraction. If one of them has something in its way, none of them slides
+    const join = (a, b, i, j, done) => { const dx = b.x - a.x, dy = b.y - a.y, one = { a, b, i, j, done }, team = teams.find(team => Math.hypot(team.dx - dx, team.dy - dy) < .12 * big); if (team) team.push(one); else teams.push(Object.assign([one], { dx, dy })); };
+    const guests = {};
+    for (const actor of actors) if (actor.gone === k && actor.into !== undefined) { const i = actor.visitor ? actor.from : actor.places.at(-1); (guests[actor.into] ??= []).push({ actor, i, a: places[k - 1][i] }); }
+    for (const [target, list] of Object.entries(guests)) {
+      const j = +target, there = places[k][j], shared = list.length > 1 || list[0].actor.visitor, size = there.size, W = one => one.a.ready ? 0 : one.a.wide * size, joining = !playing[k][j].made;
+      list.sort((p, q) => p.a.x - q.a.x); let x = there.x - sum(list.map(W)) / 2;
+      for (const one of list) {
+        const w = W(one), slot = { ...one.a, x: joining || list.length === 1 || list.every(one => one.actor.it.html === stage.pieces[j].html) ? there.x : x + w / 2, y: there.y, shared }; if (!one.a.ready) slot.size = size; else { slot.wide = there.wide; if (there.tall !== undefined) slot.tall = there.tall; }
+        x += w; one.actor.slot = slot;
+        const d = Math.hypot(one.a.x - slot.x, one.a.y - slot.y) || 1, near = Math.min(1, .75 * big / d);
+        join(one.a, slot, one.i, j, free => { if (one.actor.visitor) one.actor.near = free ? undefined : { ...slot, x: mix(slot.x, one.a.x, near), y: mix(slot.y, one.a.y, near) }; else one.actor.stuck = !free; });
+      }
+    }
+    for (const actor of actors) if (actor.close && actor.born === k) { // it only comes a little way, because it doesn't look like what it comes out of
+      const from = places[k - 1][actor.from], to = places[k][actor.places[0]], near = Math.min(1, .75 * big / (Math.hypot(from.x - to.x, from.y - to.y) || 1)); actor.start = { ...to, x: mix(to.x, from.x, near), y: mix(to.y, from.y, near) };
+    }
+    for (const actor of actors) if (actor.born === k && !actor.visitor && actor.from !== undefined) join(actor.start ?? places[k - 1][actor.from], places[k][actor.places[0]], actor.from, actor.places[0], free => { actor.still = !free; });
+    for (const team of teams) {
+      const from = new Set(team.map(one => one.i)), to = new Set(team.map(one => one.j));
+      const free = stage.far || !team.some(({ a, b, i, j }) => staying.some(one => !from.has(one.i) && !to.has(one.j) && !one.actor.fades.has(k) && collide(a, b, one.a, one.b, pace({ late: Math.max(0, turnOf(k, i, j)) }, one))));
+      team.forEach(one => one.done(free));
+    }
+    for (const i of new Set(stage.links.map(link => link[0]))) if (stages[k - 1].pieces[i].kind === 'area') { // a shape that is cut up starts as its parts, where they are in the whole
+      const parts = stage.links.filter(link => link[0] === i).map(link => link[1]), whole = places[k - 1][i]; if (parts.length < 2) continue;
+      const all = parts.map(j => places[k][j]), low = (at, size) => Math.min(...all.map(p => p[at] - p[size] / 2)), high = (at, size) => Math.max(...all.map(p => p[at] + p[size] / 2)), wide = whole.wide / (high('x', 'wide') - low('x', 'wide')), tall = whole.tall / (high('y', 'tall') - low('y', 'tall'));
+      for (const j of parts) { const p = places[k][j]; (playing[k][j].cut ??= {})[k] = { ...p, x: whole.x - whole.wide / 2 + (p.x - low('x', 'wide')) * wide, y: whole.y - whole.tall / 2 + (p.y - low('y', 'tall')) * tall, wide: p.wide * wide, tall: p.tall * tall }; }
+    }
+    stage.cancel.forEach((group, g) => { if (!times[k].strike[g].meet) return; // two that cancel come together, one over the other
+      const rows = {}; for (const i of group) (rows[line(k - 1, i)] ??= []).push(places[k - 1][i]);
+      const all = Object.values(rows).map(row => { const xs = row.flatMap(p => [p.x - p.wide * p.size / 2, p.x + p.wide * p.size / 2]); return { row, x: (Math.min(...xs) + Math.max(...xs)) / 2, y: sum(row.map(p => p.y)) / row.length }; }).sort((p, q) => p.y - q.y);
+      const x = sum(all.map(p => p.x)) / all.length, y = sum(all.map(p => p.y)) / all.length;
+      for (const i of group) { const p = places[k - 1][i], n = all.findIndex(({ row }) => row.includes(p)); playing[k - 1][i].meet = { x: p.x + x - all[n].x, y: p.y + y - all[n].y + (n - (all.length - 1) / 2) * big }; } });
+  });
+
+  const plan = { steps: says, high: 0, lay(long) {
+    const wide = {}; for (const { pieces } of stages) for (const it of pieces) if (!it.kind) wide[it.html] ??= long(it.html);
+    const boxes = stages.map(stage => layout(stage, wide)), W = Math.max(...boxes.map(box => box.wide)) + .04, up = Math.max(...boxes.map(box => box.up)) + .05, down = Math.max(...boxes.map(box => box.down));
+    plan.high = (up + down) * big;
+    places = boxes.map(box => box.set(align === 'left' ? 0 : (W - box.wide) / 2, up)); choose();
+    return W * big;
+  } };
+  return plan;
+};
+const plans = [
+derivation({"size":1,"lines":"middle","steps":[{"says":"Start with one step. If <span class=\"m\"><var>r</var></span> is even, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var>m</var></span></span>, and halving halves both parts.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3]]]],["lines",[["",[4]]]]],5,["over",6,["lines",[["",[7]]]],["lines",[["",[8]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"2<span class=\"m\"><var>m</var></span>"},{"html":"2"},{"html":"=","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"2"},{"html":"+","sign":1},{"html":"<span class=\"m\"><var>m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"If <span class=\"m\"><var>r</var></span> is odd, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var>m</var></span></span>, and the odd step multiplies the extra <span class=\"m\"><span class=\"nw short\">2<var>m</var></span></span> by <span class=\"m\"><span class=\"nw short\">3/2</span></span>.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4,5]]]],["lines",[["",[6]]]]],7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"kind":"across","html":"over"},{"html":"3(<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"2<span class=\"m\"><var>m</var></span>)"},{"html":"+","sign":1},{"html":"1"},{"html":"2"},{"html":"=","sign":1},{"kind":"across","html":"over"},{"html":"3<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"1"},{"html":"2"},{"html":"+","sign":1},{"html":"3<span class=\"m\"><var>m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[2,2,0,1],[4,6,0,1],[5,7,0,1],[6,8,0,1],[8,12,0,1],[9,13,0,1],[10,14,0,0]]}]},{"says":"Either way one step adds <span class=\"m\"><span class=\"nw short\">3<sup><var>e</var></sup><var>m</var></span></span>, where <span class=\"m\"><var>e</var></span> is 1 for an odd step and 0 for an even one.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,6,["power",[7]],8]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"2<span class=\"m\"><var>m</var></span>)"},{"html":"=","sign":1},{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>)"},{"html":"+","sign":1},{"html":"3"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var>m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[2,1,1,1],[3,2,1,1],[7,3,0,1],[13,5,0,1],[14,8,0,0]]}]},{"says":"Now take <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<sup><var class=\"in\">k</var></sup><var>m</var></span></span>, which is <span class=\"m\"><span class=\"nw\"><var>r</var> + 2 × 2<sup><var class=\"in\">k</var> − 1</sup><var>m</var></span></span>. One step leaves the same shape with <span class=\"m\"><var class=\"in\">k</var></span> one smaller.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3]],4,5,6,7,8,["power",[9,10,11]],12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"<span class=\"m\"><var>m</var></span>)"},{"html":"=","sign":1},{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>)"},{"html":"+","sign":1},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"−","sign":2},{"html":"1"},{"html":"3"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var>m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[6,12,0,1],[7,13,0,1],[8,14,0,1]]}]},{"says":"Repeat <span class=\"m\"><var class=\"in\">k</var></span> times. Every odd step on the way puts in a 3, and the 2s are used up.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,8,["power",[9]],10,11,12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"+","sign":1},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"<span class=\"m\"><var>m</var></span>)"},{"html":"=","sign":1},{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>)"},{"html":"+","sign":1},{"html":"3"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var>m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[2,4,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[9,9,0,1],[12,12,0,1],[14,14,0,1]]}]}]}),
+
+derivation({"size":1,"lines":"middle","steps":[{"says":"A residue <span class=\"m\"><var>r</var></span> below <span class=\"m\"><span class=\"nw short\">2<sup><var class=\"in\">k</var></sup></span></span> is bad when its first <span class=\"m\"><var class=\"in\">k</var></span> steps don’t shrink it: <span class=\"m\"><span class=\"nw short\">3<sup><var>o</var></sup> ≥ 2<sup><var class=\"in\">k</var></sup></span></span>, where <span class=\"m\"><var>o</var></span> counts its odd steps.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,["power",[4]]]]]],"pieces":[{"html":"3"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"≥","sign":1},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Take square roots.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,["power",[4]]]]]],"pieces":[{"html":"(√3)"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"≥","sign":1},{"html":"(√2)"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,0],[1,1,0,1],[2,2,0,1],[3,3,0,0],[4,4,0,1]]}]},{"says":"Give every residue the weight <span class=\"m\"><span class=\"nw short\">(√3)<sup><var>o</var></sup></span></span>. Each of the <span class=\"m\"><var>B</var></span> bad ones weighs at least <span class=\"m\"><span class=\"nw short\">(√2)<sup><var class=\"in\">k</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,["power",[2]],3,["under",4,["lines",[["",[5]]]],["lines",[["",[6]]]]],7,["power",[8]]]]]],"pieces":[{"html":"<span class=\"m\"><var>B</var></span>"},{"html":"(√2)"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"≤","sign":1},{"kind":"nothing","html":"under"},{"html":"bad"},{"html":"∑"},{"html":"(√3)"},{"html":"<span class=\"m\"><var>o</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[1,8,0,1],[3,1,0,1],[4,2,0,1]]}]},{"says":"Adding the good residues too only makes the sum bigger, and the sum over all of them is <span class=\"m\"><span class=\"nw short\">(1 + √3)<sup><var class=\"in\">k</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,["power",[2]],3,4,5,6,["power",[7]]]]]],"pieces":[{"html":"<span class=\"m\"><var>B</var></span>"},{"html":"(√2)"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"≤","sign":1},{"html":"(1"},{"html":"+","sign":1},{"html":"√3)"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[7,6,0,0],[8,7,0,0]]}]},{"says":"Divide by <span class=\"m\"><span class=\"nw short\">(√2)<sup><var class=\"in\">k</var></sup></span></span> and by <span class=\"m\"><span class=\"nw short\">2<sup><var class=\"in\">k</var></sup></span></span>, the number of residues.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1]]]],["lines",[["",[2,["power",[3]]]]]]],4,5,["over",6,["lines",[["",[7,8,9]]]],["lines",[["",[10]]]]],11,["power",[12]]]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>B</var></span>"},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"≤","sign":1},{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"1"},{"html":"+","sign":1},{"html":"√3"},{"html":"2√2"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,1,1,1],[2,3,1,1],[3,4,0,1],[5,8,1,1],[6,11,0,0],[7,12,0,1]]}]},{"says":"The fraction in the brackets is about 0.966, so its powers shrink to 0.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1]]]],["lines",[["",[2,["power",[3]]]]]]],4,5,["power",[6]]]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>B</var></span>"},{"html":"2"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"},{"html":"≤","sign":1},{"html":"0.966"},{"html":"<span class=\"m\"><var class=\"in\">k</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[11,5,0,0],[12,6,0,1]]}]}]})];
+const played = [...document.querySelectorAll('figure.moving')].map((figure, i) => moving(figure, plans[i]));
+</script>
+</body>
+</html>

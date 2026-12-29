@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running it, and references · Collatz cycles</title>
+<meta name="description" content="How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?62225dfc7192e81992dfbb22027266b1">
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">Certainty</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/references/" aria-current="page">Running it, and references</a></li>
+  </ol>
+</nav>
+<main>
+
+<article>
+<header class="page-head">
+  <h1>Running it, and references</h1>
+  <p class="lede">How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.</p>
+</header>
+<h2 id="reproducing-the-results">Reproducing the results</h2>
+<p>Everything except the Lean proof and the Rust prover needs only the Python 3 standard library.</p>
+<pre><code class="language-bash">python3 -m unittest discover -s tests -v
+</code></pre>
+<p>That runs 37 tests in about 20 seconds and checks the reproduced numbers, some at smaller sizes than the full runs. The larger runs:</p>
+<pre><code class="language-bash">python3 -m cycles.run_mcycles --x0 &quot;2**71-1&quot; --mmax 100
+python3 -m cycles.run_variants --json results/variants.json --txt results/variants.txt
+cargo build --release --manifest-path tsum-rs/Cargo.toml
+tsum-rs/target/release/tsum --x0 2361183241434822606847 --c 27087/50000
+</code></pre>
+<p>The last one is the 29-minute proof of <span class="m"><span class="nw short"><var>c</var> = 0.54174</span></span> at <span class="m"><span class="nw short">2<sup>71</sup> − 1</span></span>. Its hash over accepted cases must come out as <code>0x43a03603285829fb</code>. The Lean proof builds with <code>lake build</code> in <code>terras/</code> (see <a href="../terras/#the-lean-development">Terras's theorem</a>).</p>
+<h2 id="where-things-are">Where things are</h2>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>what it does</th>
+<th>explained on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cycles/numbers.py</code></td>
+<td>interval arithmetic with certified comparisons</td>
+<td><a href="../certainty/">certainty</a></td>
+</tr>
+<tr>
+<td><code>cycles/cf.py</code></td>
+<td>continued fraction of log₂ 3, simplest fraction in a window, lattice strips</td>
+<td><a href="../fractions/">fractions</a></td>
+</tr>
+<tr>
+<td><code>cycles/all_cycles.py</code></td>
+<td>Eliahou's bound for every cycle; the staircase</td>
+<td><a href="../eliahou/">Eliahou</a></td>
+</tr>
+<tr>
+<td><code>cycles/chain.py</code></td>
+<td>exact chain equations of m-cycles</td>
+<td><a href="../map/">the map</a></td>
+</tr>
+<tr>
+<td><code>cycles/steiner.py</code></td>
+<td>Steiner's theorem, from Rhin's bound to the exhaustive search</td>
+<td><a href="../m-cycles/">m-cycles</a></td>
+</tr>
+<tr>
+<td><code>cycles/sdw.py</code></td>
+<td>Simons–de Weger: Lemma 7, K₁, K₂, Lemma 10</td>
+<td><a href="../m-cycles/">m-cycles</a></td>
+</tr>
+<tr>
+<td><code>cycles/mcycles.py</code></td>
+<td>lattice candidates, Hercher's tests, the bootstrap, the roadmap</td>
+<td><a href="../m-cycles/">m-cycles</a></td>
+</tr>
+<tr>
+<td><code>cycles/tsum.py</code>, <code>tsum-rs/</code></td>
+<td>the case-tree prover, in Python and in Rust</td>
+<td><a href="../prover/">the prover</a></td>
+</tr>
+<tr>
+<td><code>cycles/variants.py</code></td>
+<td>the census, 1-circuits and stopping times for an ± 1</td>
+<td><a href="../variants/">other maps</a></td>
+</tr>
+<tr>
+<td><code>terras/</code></td>
+<td>Terras's theorem in Lean 4</td>
+<td><a href="../terras/">Terras</a></td>
+</tr>
+<tr>
+<td><code>results/</code></td>
+<td>the output of every long run, as JSON and text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>RESULTS.md</code></td>
+<td>the findings, in one document</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="this-site">This site</h2>
+<p>These pages are built from <code>site/</code> by a short Python script that uses three libraries:</p>
+<ul>
+<li><strong>Ryland</strong> turns the Markdown pages in <code>site/pages/</code> into HTML.</li>
+<li><strong>Sauvignon</strong> compiles the diagrams in <code>site/diagrams/</code> from XML to SVG.</li>
+<li><strong>Euleri</strong> typesets the maths, plays the derivations in <code>site/derivations/</code>, and builds the outlines in <code>site/outlines/</code>.</li>
+</ul>
+<pre><code class="language-bash">uv run site/build.py
+</code></pre>
+<p>The script expects checkouts of Euleri and Sauvignon beside this repository. Every diagram, derivation and outline is compiled during the build, so a broken one stops the build.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>C. Böhm and G. Sontacchi, <em>On the existence of cycles of given length in integer sequences like x(n+1) = x(n)/2 if x(n) even, and x(n+1) = 3x(n) + 1 otherwise</em>, Atti Accad. Naz. Lincei 64 (1978).</li>
+<li>D. Barina, <em>Improved verification limit for the convergence of the Collatz conjecture</em>, J. Supercomputing (2025). <a href="https://link.springer.com/article/10.1007/s11227-025-07337-0">link.springer.com/article/10.1007/s11227-025-07337-0</a></li>
+<li>V. Angeltveit, <em>An improved algorithm for checking the Collatz conjecture for all n &lt; 2^N</em>, arXiv:2602.10466 (2026).</li>
+<li>S. Eliahou, <em>The 3x+1 problem: new lower bounds on nontrivial cycle lengths</em>, Discrete Math. 118 (1993).</li>
+<li>C. J. Everett, <em>Iteration of the number-theoretic function f(2n) = n, f(2n + 1) = 3n + 2</em>, Advances in Math. 25 (1977).</li>
+<li>C. Hercher, <em>There are no Collatz m-cycles with m ≤ 91</em>, J. Integer Seq. 26 (2023), Article 23.3.5, and its corrigendum. <a href="https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html">cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html</a></li>
+<li>G. Rhin, <em>Approximants de Padé et mesures effectives d'irrationalité</em>, Progr. Math. 71 (1987).</li>
+<li>J. Simons and B. de Weger, <em>Theoretical and computational bounds for m-cycles of the 3n+1 problem</em>, Acta Arith. 117 (2005); revised version 1.44 (2010).</li>
+<li>R. Steiner, <em>A theorem on the Syracuse problem</em>, Proc. 7th Manitoba Conference on Numerical Mathematics (1977).</li>
+<li>T. Tao, <em>Almost all orbits of the Collatz map attain almost bounded values</em>, Forum Math. Pi 10 (2022).</li>
+<li>R. Terras, <em>A stopping time problem on the positive integers</em>, Acta Arith. 30 (1976).</li>
+</ul>
+<footer class="pager">
+  <a class="prev" href="/collatz/variants/"><span>Previous</span>Other maps</a>
+  
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

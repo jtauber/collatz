@@ -1,0 +1,115 @@
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef8;--soft:rgba(246,238,248,.8);--rose:#ff8fa3;--amber:#f4be7a;--teal:#5cbeba;--green:#68ce82;--maths-ink:#a9cbff;--dusk:#a08bb9;--tint:143 122 168;--deep:#935e22;--box:#7fe0db;--done:.66;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231a0f1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --line:rgb(var(--tint) / .3);--pad:.9rem;--open:1.75rem;--ok:2rem;interpolate-size:allow-keywords}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf8fc;--ink:#2b1a35;--soft:rgba(43,26,53,.86);--rose:#c42450;--amber:#b26a08;--teal:#00827e;--green:#1c8443;--maths-ink:#1d52b8;--dusk:#6f5a8a;--tint:111 84 144;--deep:#d29a50;--box:#044f4c;--done:.8;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+p{margin:0;text-wrap:pretty}
+sup{font-size:.8em;line-height:0;white-space:nowrap;margin-right:.09em}
+sup sup{font-size:.9em}
+/* Maths has its own typeface and colour, so it never looks like the words round it. STIX is drawn smaller than Inter, so it is scaled up to match. */
+:root{--maths:"STIX Two Text","STIX Two Math","Cambria Math",Cambria,Georgia,serif}
+.m{font-family:var(--maths);font-size:1.12em;line-height:1;color:var(--maths-ink)}
+var{font-style:italic;font-weight:500}
+var.in{color:var(--rose)}
+var.f{padding:0 .16em 0 .1em} /* an italic f leans out over its neighbours */
+.nw{white-space:nowrap}
+.eq{display:block;margin:.2em 0 0;font-weight:500;line-height:1.45}
+button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid rgb(var(--tint) / .4);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button:hover{background:rgb(var(--tint) / .2)}
+button:disabled{opacity:.45;cursor:default;background:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+/* Above: Euleri's palette and its styles for maths (build.py puts them there). Below: the site. */
+html{font-size:106.25%;scroll-padding-top:1rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
+
+/* the bar along the top */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;max-width:84rem;margin:0 auto;padding:16px clamp(16px,4vw,40px);font-size:.875rem}
+.name{font-size:1.35rem;font-weight:300;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none}
+.name span{margin-left:.5rem;font-size:.95rem;color:var(--dusk)}
+.theme{display:flex;padding:3px;border:1px solid rgb(var(--tint) / .4);border-radius:999px;font-weight:500}
+.theme label{position:relative;display:grid;place-items:center;min-height:28px;padding:0 12px;border-radius:999px;color:var(--dusk)}
+.theme label:hover{color:var(--ink)}
+.theme label:has(:checked){background:rgb(var(--tint) / .35);color:var(--ink)}
+.theme input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:pointer}
+
+/* navigation beside the page on wide screens, above it on narrow ones */
+.frame{display:grid;gap:0 3rem;max-width:84rem;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (min-width:980px){.frame{grid-template-columns:15rem minmax(0,1fr)}.toc{position:sticky;top:1rem;align-self:start}}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:page -1}
+.toc li{counter-increment:page}
+.toc a{display:block;padding:.38rem .7rem;border-left:2px solid rgb(var(--tint) / .25);color:var(--dusk);font-size:.9rem;line-height:1.35;text-decoration:none}
+.toc a::before{content:counter(page) ". ";color:rgb(var(--tint) / .9)}
+.toc li:first-child a::before{content:""}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current]{color:var(--ink);border-color:var(--rose)}
+@media (max-width:979px){.toc ol{display:flex;flex-wrap:wrap;gap:.1rem .4rem;margin-bottom:1rem}.toc a{border-left:0;border-bottom:2px solid transparent;padding:.3rem .4rem}.toc a[aria-current]{border-color:var(--rose)}}
+
+/* the page */
+main{padding-bottom:96px}
+article{max-width:46rem}
+.page-head{margin:clamp(12px,3vh,32px) 0 2rem}
+h1,h2,h3{font-weight:300;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 .8rem}
+h2{font-size:1.6rem;margin:3.2rem 0 .8rem;padding-top:.4rem}
+h3{font-size:1.15rem;font-weight:500;margin:2.2rem 0 .5rem}
+.lede{font-size:1.15rem;color:var(--soft);margin:0}
+p,ul,ol{margin:.8rem 0}
+ul,ol{padding-left:1.3rem}
+li+li{margin-top:.35rem}
+article a{color:inherit;text-underline-offset:.22em;text-decoration-color:rgb(var(--tint) / .9)}
+article a:hover{text-decoration-color:var(--rose)}
+strong{font-weight:600}
+blockquote{margin:1.4rem 0;padding:.9rem 1.2rem;border-left:3px solid var(--teal);background:rgb(var(--tint) / .09);border-radius:0 8px 8px 0}
+blockquote p{margin:.3rem 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.86em}
+:not(pre)>code{padding:.1em .34em;border-radius:5px;background:rgb(var(--tint) / .17);overflow-wrap:break-word}
+pre{margin:1.2rem 0;padding:.95rem 1.1rem;border-radius:10px;background:rgb(var(--tint) / .13);font-size:.8125rem;line-height:1.6;overflow-x:auto}
+hr{border:0;border-top:1px solid rgb(var(--tint) / .3);margin:2.5rem 0}
+
+/* tables */
+table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.92rem;display:block;overflow-x:auto}
+th{font-weight:500;font-size:.85rem;color:var(--dusk);text-align:left}
+th,td{padding:.45rem 1.2rem .45rem 0;border-bottom:1px solid rgb(var(--tint) / .25);vertical-align:baseline}
+td:last-child,th:last-child{padding-right:0}
+td:first-child{white-space:nowrap}
+
+/* maths: Euleri's own spans; a displayed formula sits on a line of its own */
+.display{margin:1.1rem 0;text-align:center;font-size:1.08rem;overflow-x:auto}
+.display .eq{display:inline-block}
+
+/* Sauvignon's diagrams, in the page's colours */
+figure{margin:1.8rem 0}
+figure.diagram{display:grid;justify-items:center;gap:.6rem;overflow-x:auto}
+figure.diagram svg{max-width:100%;height:auto;
+  --sv-bg:transparent;--sv-node-fill:rgb(var(--tint) / .14);--sv-node-stroke:rgb(var(--tint) / .95);
+  --sv-panel-fill:rgb(var(--tint) / .07);--sv-panel-stroke:rgb(var(--tint) / .55);
+  --sv-edge:var(--soft);--sv-text:var(--ink);--sv-title:var(--soft);--sv-muted:var(--dusk);
+  --sv-halo:var(--bg);--sv-mark:var(--teal);--sv-region-fill:rgb(var(--tint) / .2);--sv-grid:rgb(var(--tint) / .25);
+  --sv-font:Inter,system-ui,sans-serif}
+figcaption{max-width:38rem;color:var(--dusk);font-size:.875rem;text-align:center}
+
+/* an Euleri derivation, played in the page */
+.derivation{margin:1.8rem 0;padding:1rem 1.2rem;border:1px solid rgb(var(--tint) / .3);border-radius:12px}
+euleri-derivation{margin:0}
+
+/* a link to an Euleri outline */
+.outline-card{display:grid;gap:.25rem;margin:1.6rem 0;padding:1rem 1.2rem;border-radius:12px;background:rgb(var(--tint) / .12);text-decoration:none!important;border:1px solid transparent}
+.outline-card:hover{border-color:var(--rose)}
+.outline-card .kicker{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.outline-card .headline{font-size:1.15rem;font-weight:500}
+.outline-card .blurb{color:var(--soft);font-size:.92rem}
+
+/* a short summary of the facts a page proves */
+.facts{display:grid;gap:.8rem;margin:1.4rem 0;padding:0;list-style:none}
+@media (min-width:700px){.facts{grid-template-columns:1fr 1fr}}
+.facts li{margin:0;padding:.8rem 1rem;border-radius:10px;background:rgb(var(--tint) / .1)}
+.facts b{display:block;font-weight:500;color:var(--teal)}
+
+/* previous and next */
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid rgb(var(--tint) / .3)}
+.pager a{display:grid;gap:.1rem;max-width:48%;color:var(--ink);text-decoration:none}
+.pager a span{font-size:.8rem;color:var(--dusk)}
+.pager .next{text-align:right;margin-left:auto}
+.pager a:hover{color:var(--rose)}
