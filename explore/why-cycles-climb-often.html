@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a Collatz cycle would have to climb and fall many times</title>
+<meta name="description" content="The argument that any cycle other than 1, 2, 1, … climbs and falls at least 92 times, as a list of short sentences. Open a sentence to see why it is true.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef8;--soft:rgba(246,238,248,.8);--rose:#ff8fa3;--amber:#f4be7a;--teal:#5cbeba;--green:#68ce82;--maths-ink:#a9cbff;--dusk:#a08bb9;--tint:143 122 168;--deep:#935e22;--box:#7fe0db;--done:.66;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231a0f1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --line:rgb(var(--tint) / .3);--pad:.9rem;--open:1.75rem;--ok:2rem;interpolate-size:allow-keywords}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf8fc;--ink:#2b1a35;--soft:rgba(43,26,53,.86);--rose:#c42450;--amber:#b26a08;--teal:#00827e;--green:#1c8443;--maths-ink:#1d52b8;--dusk:#6f5a8a;--tint:111 84 144;--deep:#d29a50;--box:#044f4c;--done:.8;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html{font-size:112.5%} /* every size below is in rem, so this one number scales the page */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.55 Inter,system-ui,sans-serif}
+main{position:relative;overflow-x:clip;max-width:50rem;margin:0 auto;padding:clamp(48px,11vh,120px) clamp(16px,4vw,40px) 96px}
+h1{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6.3vw,3.75rem);margin-bottom:12px}
+p{margin:0;text-wrap:pretty}
+sup{font-size:.8em;line-height:0;white-space:nowrap;margin-right:.09em}
+sup sup{font-size:.9em}
+/* Maths has its own typeface and colour, so it never looks like the words round it. STIX is drawn smaller than Inter, so it is scaled up to match. */
+:root{--maths:"STIX Two Text","STIX Two Math","Cambria Math",Cambria,Georgia,serif}
+.m{font-family:var(--maths);font-size:1.12em;line-height:1;color:var(--maths-ink)}
+var{font-style:italic;font-weight:500}
+var.in{color:var(--rose)}
+var.f{padding:0 .16em 0 .1em} /* an italic f leans out over its neighbours */
+.nw{white-space:nowrap}
+.eq{display:block;margin:.2em 0 0;font-weight:500;line-height:1.45}
+button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid rgb(var(--tint) / .4);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button:hover{background:rgb(var(--tint) / .2)}
+button:disabled{opacity:.45;cursor:default;background:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* A sentence is a row: a + if it opens, its number, its words, and a tick. The numbers are nested counters: 1, 1.3, 1.3.4.
+   The first sentence, .root, is the whole story in one, so it has no number. */
+ol{list-style:none;margin:0;padding:0;--no:2.3rem;counter-reset:s;font-size:1.25rem}
+li{counter-increment:s}
+li,.top{position:relative;border-radius:8px}
+li>p,summary{display:grid;grid-template-columns:var(--open) var(--no) minmax(0,1fr);padding:11px calc(var(--pad) + var(--ok)) 11px var(--pad);border-radius:8px}
+li>p{display:block;padding-left:calc(var(--pad) + var(--open) + var(--no));position:relative}
+li>p::before,summary::before{content:counters(s,".");color:var(--dusk);font-size:.8em;line-height:calc(1.55em / .8);font-variant-numeric:tabular-nums}
+li>p::before{position:absolute;left:calc(var(--pad) + var(--open))}
+summary{cursor:pointer;list-style:none;text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+/* The + is drawn in a box, so that beside a number it can't be read as a sign. */
+summary::after{content:"";order:-1;--h:1.55em;--box:1.1rem;width:var(--box);height:var(--box);margin-top:calc((var(--h) - var(--box)) / 2);border:1px solid rgb(var(--tint) / .6);border-radius:4px;forced-color-adjust:none;
+  background:linear-gradient(var(--rose) 0 0) center/.55rem 2px no-repeat,linear-gradient(var(--rose) 0 0) center/2px .55rem no-repeat}
+[open]>summary::after{background-size:.55rem 2px,0 0}
+summary:hover{background:rgb(var(--tint) / .12)}
+.top{margin:20px calc(-1 * var(--pad)) 0}
+.root>summary{grid-template-columns:calc(var(--open) + .1rem) minmax(0,1fr);text-wrap:balance;font-size:clamp(1.375rem,3.04vw,1.75rem);line-height:1.35;margin-bottom:14px}
+.root>summary::before{content:none}
+.root>summary::after{--h:1.35em}
+ol ol{--no:2.7rem;margin:2px 0 12px calc(var(--pad) + .55rem);padding-left:.9rem;border-left:1px solid var(--line);font-size:1.125rem}
+ol ol ol{--no:3.2rem;padding-left:.5rem;font-size:1.0312rem;color:var(--soft)}
+ol ol ol ol{--no:3.9rem;font-size:1rem}
+ol ol ol ol ol{--no:4.7rem}
+ol ol ol ol ol ol{--no:5.5rem}
+ol ol ol ol ol ol ol{--no:6.3rem}
+/* The instructions fold away under the same +, but have no number or tick. Reset stays out at the end of their line, away from the buttons you use all the time; on wide screens the script moves it to the far end of the bar. */
+.help{position:relative;margin:0 calc(-1 * var(--pad));color:var(--soft)}
+.help summary{grid-template-columns:var(--open) auto;width:fit-content;padding-block:8px;padding-right:var(--pad)}
+.help summary::before{content:none}
+.help p{max-width:36rem;padding:2px var(--pad) 8px calc(var(--pad) + var(--open))}
+.help>#reset{position:absolute;top:7.5px;right:var(--pad);min-height:32px;padding:0 13px}
+/* Light or dark: both choices are always showing, with the one in use filled in. It sits at the top right corner, or on wide screens beside Reset. */
+.theme{position:absolute;top:clamp(6px,2vh,16px);right:clamp(16px,4vw,40px);display:flex;padding:3px;border:1px solid rgb(var(--tint) / .4);border-radius:999px;font-size:.875rem;font-weight:500}
+.theme label{position:relative;display:grid;place-items:center;min-height:28px;padding:0 12px;border-radius:999px;color:var(--dusk)}
+.theme label:hover{color:var(--ink)}
+.theme label:has(:checked){background:rgb(var(--tint) / .35);color:var(--ink)}
+.theme input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:pointer}
+@media (forced-colors:active){.theme label:has(:checked){outline:2px solid;outline-offset:-2px}}
+/* The tick at the end of each row, put there by the script. It fills the corner of the row, so it is easy to hit. */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px calc(-1 * var(--pad)) 0;padding:10px var(--pad);position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 6px 10px var(--bg)}
+html{scroll-padding-top:4.75rem}
+#count{margin-left:8px;font-size:.875rem;color:var(--dusk);font-variant-numeric:tabular-nums}
+.ok{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;right:0;width:calc(var(--pad) + var(--ok));height:calc(1.55em + 22px);margin:0;font:inherit;display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.ok::before{content:"";width:1.3rem;height:1.3rem;border:1.5px solid var(--dusk);border-radius:50%}
+.ok:hover::before{border-color:var(--green);background:color-mix(in srgb,var(--green) 20%,transparent)}
+.ok:checked::before{border-color:var(--green);background:var(--green) var(--mark) center/85% no-repeat}
+/* not ticked itself, but every sentence directly under it is */
+.ok.ready::before{border:2.5px solid var(--green);background:color-mix(in srgb,var(--green) 22%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 30%,transparent),0 0 12px color-mix(in srgb,var(--green) 60%,transparent)}
+/* not ticked itself, but something under it is, at any depth */
+.ok.some::before{background-image:radial-gradient(circle,var(--green) .24rem,transparent .28rem)}
+.ok:focus-visible{outline-offset:-4px}
+.ok:checked~p>span,.ok:checked~details>summary>span{opacity:var(--done)}
+.top>.ok{font-size:clamp(1.375rem,3.04vw,1.75rem);height:calc(1.35em + 22px)}
+@media (forced-colors:active){.ok{appearance:auto;-webkit-appearance:auto}}
+/* A number is a link that shows its sentence on its own: .here is that sentence, and .path the ones it is inside, which are hidden. */
+.hoist{position:absolute;z-index:1;top:0;left:calc(var(--pad) + var(--open));width:var(--no);height:calc(1.55em + 22px);border-radius:8px}
+.hoist:focus-visible{outline-offset:-4px}
+.hoist~details>summary::before{text-decoration:underline dotted 1px;text-underline-offset:.3em}
+.hoist:hover~details>summary::before{color:var(--ink);text-decoration-style:solid}
+.path>:is(.ok,.hoist),.path>details>:is(summary,figure),.path>details>ol>li:not(.path,.here),.here>.hoist{display:none}
+.path>details>ol{margin:0;padding:0;border:0}
+.here{font-size:1.25rem;color:var(--ink)}
+.here>details>summary{grid-template-columns:var(--open) auto minmax(0,1fr)}
+.here>details>summary::before{margin-right:.9rem;text-decoration:none}
+.here>details>figure{margin-left:calc(var(--pad) + var(--open))}
+.here>p{display:grid;grid-template-columns:auto minmax(0,1fr);padding-left:calc(var(--pad) + var(--open))} /* one with nothing under it lines up with the rest */
+.here>p::before{position:static;margin-right:.9rem}
+.where{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font-size:.875rem;color:var(--dusk);font-variant-numeric:tabular-nums}
+.where[hidden]{display:none}
+#crumbs a{color:var(--ink);text-underline-offset:.25em;text-decoration-color:rgb(var(--tint) / .8);display:inline-block;padding:3px 0}
+/* The sentences before and after this one. The end nearest the edge stays put, so you can go on clicking in the same place. */
+#pager{display:flex;align-items:center;gap:12px;margin-left:auto;white-space:nowrap}
+#pager a{display:flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid rgb(var(--tint) / .4);border-radius:999px;color:var(--ink);font-weight:500;text-decoration:none}
+#pager a:hover{background:rgb(var(--tint) / .2)}
+#pager span:empty{display:none}
+html:has(.here){scroll-padding-top:calc(var(--bar,5.75rem) + .75rem)} /* --bar is the height of the bar, from the script */
+.path.top{min-height:calc(100vh - var(--bar,5.75rem) - .75rem)} /* tall enough to bring even a short one to the top of the window */
+/* Going to one sentence or back again, each row glides from its old place to its new one, under the bar. The script names what moves.
+   Old turns into new early in the move, so the words are sharp for the rest of it. Everything else fades out before the rows cross it, or in after. */
+.bar{view-transition-name:bar}
+:root{--glide:.5s cubic-bezier(.4,0,.1,1)}
+::view-transition{background:var(--bg)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+::view-transition-old(*),::view-transition-new(*){width:auto;animation-duration:.22s;animation-timing-function:linear}
+::view-transition-old(root){animation-duration:.16s}
+::view-transition-new(root){animation-duration:.25s;animation-delay:.25s}
+::view-transition-old(.figure),::view-transition-new(.figure){width:100%}
+::view-transition-old(.tick),::view-transition-new(.tick){height:100%;object-fit:none}
+/* The sentence itself changes size as well: --grow is how many times bigger its letters become. */
+::view-transition-image-pair(words){transform-origin:0 0;animation:grow var(--glide) both}
+::view-transition-old(words),::view-transition-new(words){transform-origin:0 0}
+::view-transition-new(words){scale:calc(1 / var(--grow,1))}
+@keyframes grow{to{scale:var(--grow,1)}}
+/* Diagrams, drawn in a 360-wide box. A mark is a line in its colour, or with .f a filled shape. */
+figure{margin:4px calc(var(--pad) + var(--ok)) 16px calc(var(--pad) + var(--open) + var(--no));max-width:27rem}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg *{vector-effect:non-scaling-stroke}
+svg :is(line,path,circle,rect){fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg text{font:500 13px Inter,system-ui,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;font-variant-numeric:tabular-nums}
+svg .sm{font-size:11.5px;fill:var(--dusk)}
+svg .m{font-family:var(--maths);font-size:1.12em}
+svg text:not(.sm) .m{fill:var(--maths-ink)}
+svg .v{font-style:italic}
+svg text:not(.sm) .in{fill:var(--rose)}
+svg .up{font-size:.82em}
+.am{stroke:var(--amber);--c:var(--amber)}.ro{stroke:var(--rose);--c:var(--rose)}.te{stroke:var(--teal);--c:var(--teal)}.du{stroke:var(--dusk);--c:var(--dusk)}.ink{stroke:var(--ink);--c:var(--ink)}
+svg .ax{stroke:rgb(var(--tint) / .55);stroke-width:1}
+svg .thin{stroke-width:1.5}
+svg .w3{stroke-width:3}
+svg .dash{stroke-width:1.5;stroke-dasharray:4 5}
+svg .f{fill:var(--c);stroke:none}
+svg .cut{stroke:var(--bg);stroke-width:1.5}
+/* a box drawn over bars: teal and amber are about equally light, so the bars move nearer the background and the box further from it */
+svg .deep{--c:var(--deep)}
+svg .box{stroke:var(--box);stroke-width:2.5}
+svg .faint{opacity:.13}
+svg .faint2{opacity:.25}
+svg .wash{fill:var(--c);fill-opacity:.1;stroke-width:1.5}
+svg .hole{fill:var(--bg)}
+svg .band{stroke:rgb(var(--tint) / .25);stroke-width:106px;vector-effect:none}
+svg .hatched{fill:url(#hatch)}
+svg .o1{opacity:.4}svg .o2{opacity:.5}svg .o3{opacity:.6}svg .o4{opacity:.7}svg .o5{opacity:.85}
+figcaption{font-size:.875rem;line-height:1.45;color:var(--dusk);margin-top:8px;text-wrap:pretty}
+/* On wide screens the title and instructions have a column to the left. They and the bar stay put, and only the sentences scroll. */
+@media (min-width:1180px){
+  :root{--edge:clamp(20px,5vh,48px)}
+  html{scroll-padding-top:calc(var(--bar,5.75rem) + .75rem)}
+  main{display:grid;grid-template-columns:19rem minmax(0,1fr);column-gap:3.25rem;max-width:calc(67.75rem + 80px);padding-top:0}
+  .side{align-self:start;position:sticky;top:0;max-height:100vh;overflow-y:auto;margin:0 calc(-1 * var(--pad));padding:var(--edge) var(--pad) 1rem;view-transition-name:side}
+  h1{font-size:2.5rem}
+  .help{font-size:1rem}
+  .bar{margin-top:0;padding-top:calc(var(--edge) + 5px)} /* the buttons are level with the first line of the title */
+  .bar>.theme{position:static;margin-left:auto}
+  .bar>.theme label{min-height:32px}
+  .top{margin-top:.75rem}
+  .path.top{min-height:0}
+}
+@media (min-width:1180px) and (max-width:1239px){.wide{display:none}} /* so that a long count doesn't push Reset onto a second line */
+@media (max-width:640px){
+  html{font-size:106.25%}
+  figure{margin-inline:var(--pad)}
+  svg text{font-size:15px}
+  svg .sm{font-size:13.5px}
+  :root{--pad:.55rem;--open:1.45rem;--ok:1.8rem}
+  summary::after{--box:1rem}
+  body{font-size:1.0625rem}
+  ol{--no:1.7rem;font-size:1.1562rem}
+  ol ol{--no:2.2rem;margin-left:calc(var(--pad) + .2rem);padding-left:.3rem;font-size:1.0625rem}
+  ol ol ol{--no:2.8rem;margin-left:var(--pad);padding-left:.15rem;font-size:1rem}
+  ol ol ol ol{--no:3.3rem;padding-left:.1rem;font-size:.9688rem}
+  ol ol ol ol ol{--no:4.1rem}
+  ol ol ol ol ol ol{--no:4.8rem}
+  ol ol ol ol ol ol ol{--no:5.3rem}
+  .root>summary .eq{font-size:.86em}
+  .bar{gap:8px}
+  .help>#reset{top:5.5px}
+  button{padding:0 13px}
+  #pager{flex-basis:100%;justify-content:space-between}
+  #pager span:empty{display:block;width:4rem} /* keeps the count near the middle */
+  .wide{display:none}
+}
+@media (max-width:440px){ol ol ol ol ol .long,ol ol ol ol ol ol ol .nw:not(.short),.longest{white-space:normal}} /* on phones a long sum can wrap where the column is narrowest, */
+@media (max-width:389px){li .nw:not(.short){white-space:normal}} /* and anywhere on the smallest ones */
+@media (prefers-reduced-motion:no-preference){
+  details::details-content{height:0;overflow:clip;transition:height .25s,content-visibility .25s allow-discrete}
+  [open]::details-content{height:auto}
+  .still details::details-content{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+<a href="/collatz/index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);color:var(--dusk);font-size:.875rem;font-weight:500;text-decoration:none">← Collatz cycles: theory and results</a>
+<div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+<div class="side">
+<h1>Why a Collatz cycle would have to climb and fall many times</h1>
+<div class="help"><details open><summary>How to use this page</summary><p>Open any sentence with a + to break it down further. Click its number to see it on its own. Tick the ones you understand. This browser remembers your ticks and what you have open. Reset clears both, and you can undo it.</p></details><button type="button" id="reset">Reset</button></div>
+</div>
+<div class="outline">
+<div class="bar"><button type="button" id="all">Expand all</button><button type="button" id="next" title="Go to the first sentence you haven’t ticked">First unticked</button><span id="count" role="status"></span><div class="where" hidden><nav id="crumbs" aria-label="Where you are"></nav><nav id="pager" aria-label="Before and after"></nav></div></div>
+
+<div class="top" data-id="fb0d312d"><details class="root" open><summary><span>Any cycle other than 1 → 2 → 1 would have to climb and fall at least 92 times.</span></summary>
+<ol role="list">
+  <li data-id="5104673a"><details><summary><span>A climb is a run of odd steps, and a fall is the run of halvings after it.</span></summary>
+    <ol role="list">
+      <li data-id="682cd896"><p><span>An odd <span class="m"><var>n</var></span> goes to (3<span class="m"><var>n</var></span> + 1)/2, which is bigger, and an even <span class="m"><var>n</var></span> goes to <span class="m"><var>n</var></span>/2.</span></p></li>
+      <li data-id="5c299570"><p><span>A cycle that climbs and falls <span class="m"><var class="in">m</var></span> times is called an <span class="m"><var class="in">m</var></span>-cycle.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="e65b02cd"><details><summary><span>Each climb has its own version of the cycle equation.</span></summary>
+    <ol role="list">
+      <li data-id="5c139ce9"><p><span>A climb of <span class="m"><var>k</var></span> odd steps from <span class="m"><var>s</var></span> multiplies <span class="m"><span class="nw short"><var>s</var> + 1</span></span> by exactly <span class="m"><span class="nw short">(3/2)<sup><var>k</var></sup></span></span>.</span></p></li>
+      <li data-id="018b9ca7"><p><span>Going round the cycle a climb at a time gives <span class="m"><span class="nw long"><var>p</var> log 2 − <var>K</var> log 3 ≤ ∑ 1/<var>s</var>ᵢ</span></span>, with one term for each climb start <span class="m"><var>s</var></span>ᵢ.</span></p></li>
+      <li data-id="a8d4ed45"><p><span>The left side, <span class="m"><span class="nw short"><var>Λ</var></span></span>, is positive and tiny, and it depends only on the number of odd members <span class="m"><var>K</var></span> and the length <span class="m"><var>p</var></span>.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="63b5ec6a"><details><summary><span>A cycle with few climbs must have very many odd members, but not too many.</span></summary>
+    <ol role="list">
+      <li data-id="3dbc6784"><p><span>A long climb needs a big start: <span class="m"><span class="nw short"><var>s</var> + 1</span></span> is divisible by <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>, so <span class="m"><span class="nw"><var>k</var> ≤ log₂(<var>s</var> + 1)</span></span>.</span></p></li>
+      <li data-id="ea2fa3ba"><p><span>With few climbs and <span class="m"><var>K</var></span> odd steps, some climbs are long, so some climb starts are enormous, and <span class="m"><span class="nw short"><var>Λ</var></span></span> has to be tiny.</span></p></li>
+      <li data-id="60037379"><details><summary><span>An irrationality measure for <span class="m"><span class="nw short">log₂ 3</span></span> says how tiny <span class="m"><span class="nw short"><var>Λ</var></span></span> can be, and that caps <span class="m"><var>K</var></span>: for <span class="m"><var class="in">m</var></span> ≤ 91, <span class="m"><span class="nw"><var>K</var> &lt; 1.26·10<sup>22</sup></span></span>.</span></summary>
+        <ol role="list">
+          <li data-id="0edc9fe8"><p><span>The measure, <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span> for large <span class="m"><var>q</var></span>, is proved in Lean in mmusson/collatz.</span></p></li>
+        </ol>
+      </details></li>
+    </ol>
+  </details></li>
+  <li data-id="3b6c56f5"><details><summary><span>Between those limits, only 707 pairs (<span class="m"><var>K</var></span>, <span class="m"><var>p</var></span>) make <span class="m"><span class="nw short"><var>Λ</var></span></span> small enough.</span></summary>
+    <ol role="list">
+      <li data-id="4f06d590"><p><span>They are the lattice points of a thin strip, found exactly with two consecutive convergents of <span class="m"><span class="nw short">log₂ 3</span></span>.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="11a7702a"><details><summary><span>Each of the 707 fails because the climb starts can’t all be small.</span></summary>
+    <ol role="list">
+      <li data-id="4a5da2ed"><details><summary><span>A climb can make a number at most about <span class="m"><span class="nw short"><var>s</var><sup>log₂ 3</sup></span></span>, so each climb start is at most a fixed power of the one before.</span></summary>
+        <ol role="list">
+          <li data-id="f90f8ca3"><p><span><span class="m"><span class="nw long">log(<var>s</var>ᵢ₊₁ + 1) ≤ ρ log(<var>s</var>ᵢ + 1)</span></span>, with <span class="m"><span class="nw short">ρ = 485/306</span></span>, just above <span class="m"><span class="nw short">log₂ 3</span></span>.</span></p></li>
+        </ol>
+      </details></li>
+      <li data-id="c22e0e21"><p><span>The logs of the climb starts add up to at least <span class="m"><span class="nw short"><var>K</var> log 2</span></span>, which is huge.</span></p></li>
+      <li data-id="6cc9b03c"><details><summary><span>So the stretch of climbs with the largest total has every start above one floor, and all but one above a higher floor.</span></summary>
+        <ol role="list">
+          <li data-id="f9bedfdd"><p><span>This is Hercher’s Theorem 21, with the window from its corrigendum and a new lemma for the two floors.</span></p></li>
+        </ol>
+      </details></li>
+      <li data-id="ab8e32f3"><p><span>The climbs outside that stretch start above <span class="m"><span class="nw short">2<sup>71</sup></span></span>, since every number below that reaches 1.</span></p></li>
+      <li data-id="1214e5e0"><p><span>For each of the 707 pairs, the floors make <span class="m"><span class="nw short">∑ 1/<var>s</var>ᵢ</span></span> smaller than <span class="m"><span class="nw short"><var>Λ</var></span></span>, which is impossible.</span></p></li>
+      <li data-id="b1b662b4"><p><span>Lean’s kernel checks all 707 in about two seconds.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="7586eca5"><details><summary><span>At 92 climbs one pair survives, with <span class="m"><span class="nw long"><var>K</var> = 205,632,218,873,398,596,256</span></span>.</span></summary>
+    <ol role="list">
+      <li data-id="a66d5a81"><p><span>This <span class="m"><var>K</var></span> is a convergent denominator of <span class="m"><span class="nw short">log₂ 3</span></span>, so <span class="m"><span class="nw"><var>Λ</var> ≈ 2<sup>−73.25</sup></span></span> is exceptionally small.</span></p></li>
+      <li data-id="eebc228f"><p><span>One climb start just above <span class="m"><span class="nw short">2<sup>71</sup></span></span> would contribute <span class="m"><span class="nw short">2<sup>−71</sup></span></span>, more than <span class="m"><span class="nw short"><var>Λ</var></span></span> itself.</span></p></li>
+      <li data-id="1a8b8773"><p><span>A verification up to <span class="m"><span class="nw short">2<sup>73.84</sup></span></span> would rule it out, by the argument proved in Lean, with the climbs charged two at a time.</span></p></li>
+      <li data-id="d24c3d55"><p><span>If every number below <span class="m"><span class="nw short">2<sup>77</sup></span></span> is ever checked, Lean already proves that every cycle climbs and falls at least 102 times.</span></p></li>
+    </ol>
+  </details></li>
+  <li data-id="6bc1ec1b"><details><summary><span>With no verification at all beyond what Lean’s kernel does itself, the bound is 31 climbs, or 44 with a longer check.</span></summary>
+    <ol role="list">
+      <li data-id="0cde8b47"><details><summary><span>The kernel checks that every number below <span class="m"><span class="nw short">2<sup>28</sup></span></span> reaches 1.</span></summary>
+        <ol role="list">
+          <li data-id="193212b2"><p><span>Residue classes that are sure to drop are set aside whole, so only about 1 number in 76 is run on its own.</span></p></li>
+          <li data-id="5c7bc33c"><p><span>Those numbers jump eight steps at a time, from a table of 256 entries that the kernel checks.</span></p></li>
+          <li data-id="2adefc6b"><p><span>The check takes about 290 seconds of computing, split over 16 files that run in parallel.</span></p></li>
+        </ol>
+      </details></li>
+      <li data-id="86109089"><details><summary><span>The same argument then rules out 30 climbs or fewer, with a strip of 583 points.</span></summary>
+        <ol role="list">
+          <li data-id="bc31a375"><p><span>It needs one refinement: the climbs outside the window are charged two at a time.</span></p></li>
+          <li data-id="0d9f5c17"><p><span>If a climb’s fall halves twice or more, the climb started above twice the checked range.</span></p></li>
+          <li data-id="1229854e"><p><span>If it halves only once, either the climb had one odd step and costs at most half as much, or the next climb starts higher.</span></p></li>
+          <li data-id="0d488de2"><p><span>Either way the two together cost at most one and a half times one alone.</span></p></li>
+        </ol>
+      </details></li>
+      <li data-id="d7727e16"><p><span>Ruling out 31 climbs as well would need every number below about <span class="m"><span class="nw short">2<sup>28.2</sup></span></span>.</span></p></li>
+      <li data-id="a2ab1978"><details><summary><span>Longer checks rule out more: to <span class="m"><span class="nw short">2<sup>31</sup></span></span>, 34 climbs or fewer; to <span class="m"><span class="nw short">2<sup>36</sup></span></span>, 40; to <span class="m"><span class="nw short">2<sup>38</sup></span></span>, 43.</span></summary>
+        <ol role="list">
+          <li data-id="a52b11f6"><p><span>The work grows by about 1.8 with each doubling, so the check to <span class="m"><span class="nw short">2<sup>38</sup></span></span> takes about 38 hours of computing.</span></p></li>
+        </ol>
+      </details></li>
+    </ol>
+  </details></li>
+</ol>
+</details></div>
+
+</div>
+</main>
+<script>
+/* One button opens every sentence that is showing, or closes them all once they are open. */
+const all = document.getElementById('all'), ds = [...document.querySelectorAll('[data-id] > details')];
+let here = null; // the sentence being shown on its own, if there is one
+const shown = () => here ? ds.filter(d => here.contains(d)) : ds;
+const label = () => { const some = shown(); all.disabled = !some.length; all.textContent = some.length && some.every(d => d.open) ? 'Collapse all' : 'Expand all'; };
+all.addEventListener('click', () => { const open = !shown().every(d => d.open); shown().forEach(d => { d.open = open; }); label(); });
+
+/* Two things are kept in localStorage, each as a list of sentence ids: the sentences that are open, and the ones you have ticked. (Reset, below, keeps a copy of both.)
+   An id is made from the sentence's own words, so it stays with its sentence when the numbers change, and is dropped when the
+   sentence is rewritten. */
+const read = key => { try { return new Set(JSON.parse(localStorage.getItem(key)) ?? undefined); } catch { return new Set(); } };
+const write = (key, ids) => { try { localStorage.setItem(key, JSON.stringify([...ids])); return true; } catch { return false; } };
+
+/* Open what was open last time, at once and without the animation, so the browser can go back to where you had scrolled to. */
+const OPEN = 'why-cycles-climb-often-sentences-open', root = document.documentElement, id = d => d.parentElement.dataset.id;
+const wasOpen = read(OPEN);
+root.classList.add('still');
+if (wasOpen.size) ds.forEach(d => { d.open = wasOpen.has(id(d)); });
+const HELP = 'why-cycles-climb-often-sentences-help', help = document.querySelector('.help > details'); // the instructions stay closed once you close them
+try { help.open = localStorage.getItem(HELP) !== 'closed'; } catch {}
+help.addEventListener('toggle', () => { try { localStorage.setItem(HELP, help.open ? 'open' : 'closed'); } catch {} });
+label();
+addEventListener('load', () => setTimeout(() => root.classList.remove('still'), 100));
+ds.forEach(d => d.addEventListener('toggle', () => { label(); write(OPEN, ['saved', ...ds.filter(d => d.open).map(id)]); })); // 'saved' tells all closed from never saved
+
+/* A tick for each sentence you understand. */
+const KEY = 'why-cycles-climb-often-sentences-understood', count = document.getElementById('count');
+const number = li => { const n = []; for (let e = li; e; e = e.parentElement.closest('li')) n.unshift([...e.parentElement.children].indexOf(e) + 1); return n.join('.'); };
+// Light the whole sentence up as it closes, hold that a moment, then fade to how it normally looks.
+const glow = (el, prop, value) => el.animate([{ [prop]: value, offset: 0 }, { [prop]: value, offset: .3 }], { duration: 1800, easing: 'ease-out' });
+
+/* The first sentence still to tick. The pieces come before the sentence they explain, and a ticked sentence is finished with, whatever is under it. */
+const next = document.getElementById('next'), whole = document.querySelector('.top');
+const first = row => {
+  if (row.querySelector(':scope > .ok').checked) return null;
+  for (const kid of row.querySelectorAll(':scope > details > ol > li')) { const found = first(kid); if (found) return found; }
+  return row;
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const instantly = change => { root.classList.add('still'); change(); setTimeout(() => root.classList.remove('still'), 100); }; // open things without the animation, so a scroll knows where to stop
+const goTo = (row, behavior) => {
+  instantly(() => { for (let d = row.parentElement.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
+  (row.querySelector(':scope > details > summary') ?? row).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : behavior });
+  row.querySelector(':scope > .ok').focus({ preventScroll: true });
+  row.getAnimations().forEach(a => a.cancel());
+  glow(row, 'backgroundColor', 'color-mix(in srgb, var(--dusk) 35%, transparent)');
+};
+next.addEventListener('click', () => { // if the sentence on its own is finished, go back to the whole list for the next one
+  const row = here && first(here) || first(whole);
+  if (here && !here.contains(row)) { history.pushState(null, '', '#'); morph(here, () => { hoist(); goTo(row, 'auto'); }); }
+  else goTo(row, 'smooth');
+});
+
+/* Show one sentence on its own, with everything under it. The address says which, as in #1.2.2, so the Back button and a reload both work. */
+const crumbs = document.getElementById('crumbs'), pager = document.getElementById('pager'), where = crumbs.parentElement, bar = where.parentElement;
+const measure = () => root.style.setProperty('--bar', bar.offsetHeight + 'px'); // taller when the trail takes two lines
+addEventListener('resize', measure);
+const find = no => /^[0-9]+([.][0-9]+)*$/.test(no) ? no.split('.').reduce((row, i) => row?.querySelector(':scope > details > ol')?.children[i - 1], whole) : null;
+const asked = () => find(location.hash.slice(1)) ?? null;
+/* The sentence that comes straight after everything on this page, or straight before it. At the end of a group that is the one after the
+   sentence it belongs to: after 1.2.8 comes 1.3. So going on from page to page misses nothing and repeats nothing. */
+const beside = (row, side) => { for (; row && row !== whole; row = row.parentElement.closest('[data-id]')) if (row[side]) return row[side]; return null; };
+const page = (row, rel) => {
+  if (!row) return '<span></span>';
+  const no = number(row);
+  return rel === 'prev' ? `<a href="#${no}" rel="prev" aria-label="Previous, ${no}">←&nbsp;${no}</a>` : `<a href="#${no}" rel="next" aria-label="Next, ${no}">${no}&nbsp;→</a>`;
+};
+const hoist = () => {
+  document.querySelectorAll('.path > details > ol').forEach(ol => { ol.style.counterReset = ''; });
+  document.querySelectorAll('.path, .here').forEach(row => row.classList.remove('path', 'here'));
+  here = asked();
+  const links = [];
+  if (here) instantly(() => {
+    here.classList.add('here');
+    const own = here.querySelector(':scope > details');
+    if (own) own.open = true;
+    for (let row = here, up; (up = row.parentElement.closest('[data-id]')); row = up) {
+      up.classList.add('path');
+      up.querySelector(':scope > details').open = true;
+      row.parentElement.style.counterReset = `s ${[...row.parentElement.children].indexOf(row)}`; // hidden sentences don't count themselves
+      if (up !== whole) links.unshift(`<a href="#${number(up)}">${number(up)}</a>`);
+    }
+  });
+  where.hidden = !here;
+  crumbs.innerHTML = here ? ['<a href="#">All sentences</a>', ...links, number(here)].join(' › ') : '';
+  const group = here && [...here.parentElement.children];
+  pager.innerHTML = here ? page(beside(here, 'previousElementSibling'), 'prev') + `<span>${group.indexOf(here) + 1} of ${group.length}</span>` + page(beside(here, 'nextElementSibling'), 'next') : '';
+  measure();
+  label();
+};
+/* Make a change to the page look like a move. The browser takes a picture of each named row before and after, and slides one into the other.
+   Browsers that can't do that, and people who have asked for less motion, get the change at once. */
+let move, named = [];
+const morph = (row, change) => {
+  if (!row || calm.matches || !document.startViewTransition) return change();
+  const words = row.querySelector(':scope > details > summary > span, :scope > p > span'), size = () => parseFloat(getComputedStyle(words).fontSize);
+  const call = (el, name, kind = '') => { if (el) { el.style.viewTransitionName = name; el.style.viewTransitionClass = kind; named.push(el); } };
+  const unname = () => { named.forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; }); named = []; };
+  const name = () => {
+    call(words, 'words');
+    [row, ...row.querySelectorAll('li')].filter(r => r.checkVisibility()).slice(0, 30).forEach(r => { // more than fit in most windows; any others move with the row they are in
+      call(r, 'row' + r.dataset.id);
+      call(r.querySelector(':scope > .ok'), 'tick' + r.dataset.id, 'tick');
+      call(r.querySelector(':scope > details[open] > figure'), 'figure' + r.dataset.id, 'figure');
+    });
+  };
+  unname();
+  name();
+  const mine = move = document.startViewTransition(() => {
+    const was = size();
+    change();
+    root.style.setProperty('--grow', size() / was);
+    name();
+  });
+  mine.ready.catch(() => {}); // cut short by the next one
+  mine.finished.finally(() => { if (move === mine) unname(); });
+};
+let from = null; // where the page was scrolled to before the browser followed the link or went back, which can scroll it
+addEventListener('popstate', () => { from = scrollY; });
+addEventListener('hashchange', () => {
+  const to = asked(), row = here && (!to || to.contains(here)) ? here : to;
+  if (row && from !== null) scrollTo(0, from);
+  from = null;
+  const change = () => {
+    const was = here;
+    hoist();
+    if (was && was !== here && (!here || here.contains(was))) goTo(was, 'auto'); // coming back out: show where it was
+    else if (here) { whole.scrollIntoView(); here.querySelector(':scope > .ok').focus({ preventScroll: true }); }
+  };
+  if (!here || !to || to.contains(here) || here.contains(to)) return morph(row, change);
+  /* From one page to another. The new one slides in, from the right going on and from the left going back. It isn't done with a picture, as a move is, because the page takes no clicks during those, and you may be clicking through. */
+  const back = here.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_PRECEDING;
+  change();
+  if (!calm.matches) here.animate([{ opacity: 0, translate: back ? '-2.5rem' : '2.5rem' }, { opacity: 1, translate: '0' }], { duration: 300, easing: 'cubic-bezier(0,0,.1,1)' });
+});
+let known = read(KEY), saved = true;
+const ticks = [...document.querySelectorAll('[data-id]')].map(row => {
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', className: 'ok' });
+  box.setAttribute('aria-label', 'I understand ' + (row.matches('li') ? number(row) : 'the first sentence'));
+  box.addEventListener('change', () => {
+    known[box.checked ? 'add' : 'delete'](row.dataset.id);
+    const d = row.querySelector(':scope > details');
+    row.getAnimations().forEach(a => a.cancel());
+    if (box.checked && d?.open) { // understood, so put it away; unticking leaves it as it is
+      d.open = false;
+      glow(row, 'backgroundColor', 'color-mix(in srgb, var(--green) 32%, transparent)');
+      glow(d.querySelector('summary > span'), 'opacity', 1);
+    }
+    saved = write(KEY, known);
+    if (before) keep(null); // too late to undo a reset once you've ticked something new
+    show();
+  });
+  if (row.matches('li') && row.querySelector(':scope > details')) {
+    const link = Object.assign(document.createElement('a'), { className: 'hoist', href: '#' + number(row), title: `Show ${number(row)} on its own` });
+    link.setAttribute('aria-label', link.title);
+    row.prepend(link);
+  }
+  row.prepend(box);
+  return [box, row.dataset.id, row];
+});
+const under = ticks.map(([box, , row]) => ({ box, // the ticks one level down, and all the ticks further down as well
+  kids: [...row.querySelectorAll(':scope > details > ol > li > .ok')], all: [...row.querySelectorAll('.ok')].filter(b => b !== box) }));
+const show = () => {
+  ticks.forEach(([box, id]) => { box.checked = known.has(id); });
+  under.forEach(({ box, kids, all }) => {
+    const some = !box.checked && all.some(b => b.checked), ready = some && kids.every(b => b.checked);
+    box.classList.toggle('some', some);
+    box.classList.toggle('ready', ready);
+    box.title = ready ? 'You’ve ticked everything directly under this' : some ? 'You’ve ticked something under this' : 'I understand this';
+  });
+  count.innerHTML = `${ticks.filter(([box]) => box.checked).length} of ${ticks.length}<span class="wide"> understood</span>` + (saved ? '' : ' (this browser won’t save them)');
+  next.disabled = !first(whole);
+  offer();
+};
+
+/* Reset clears every tick, closes everything and goes back to the whole list. The same button then puts it all back,
+   until you tick something or use it. What it would put back is saved too, so a reload doesn't lose it. */
+const BEFORE = 'why-cycles-climb-often-sentences-before-reset', reset = document.getElementById('reset');
+const recall = () => { try { const b = JSON.parse(localStorage.getItem(BEFORE)); return Array.isArray(b?.ticks) && Array.isArray(b.open) ? b : null; } catch { return null; } };
+let before = recall();
+const keep = b => { before = b; try { if (b) localStorage.setItem(BEFORE, JSON.stringify(b)); else localStorage.removeItem(BEFORE); } catch {} offer(); };
+const offer = () => {
+  reset.textContent = before ? 'Undo reset' : 'Reset';
+  reset.title = before ? 'Put back your ticks and what you had open' : 'Clear every tick and close everything';
+  reset.disabled = !before && !ticks.some(([box]) => box.checked) && ds.every(d => d.open === (d.parentElement === whole));
+};
+ds.forEach(d => d.addEventListener('toggle', offer));
+/* Light or dark. It is dark until you choose light, and the choice holds for every page made this way. The script at the top of the page puts it in place before anything is drawn. */
+const THEME = 'sentences-theme', theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+const paint = name => {
+  if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+  theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+  edge.content = getComputedStyle(root).getPropertyValue('--bg').trim(); // the browser's own bar, on phones
+};
+theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem(THEME, e.target.value); } catch {} });
+paint(root.dataset.theme);
+const wide = matchMedia('(min-width:1180px)'), place = () => { if (wide.matches) where.before(theme, reset); else { document.querySelector('main').prepend(theme); help.after(reset); } }; // the same width as in the styles
+wide.addEventListener('change', place);
+place();
+reset.addEventListener('click', () => {
+  const now = { ticks: [...known], open: ds.filter(d => d.open).map(id), at: location.hash };
+  const to = before ?? { ticks: [], open: [whole.dataset.id], at: '' };
+  known = new Set(to.ticks);
+  saved = write(KEY, known);
+  if (location.hash !== to.at) history.pushState(null, '', to.at || '#');
+  const undo = before ? null : now;
+  morph(here ?? asked(), () => {
+    instantly(() => ds.forEach(d => { d.open = to.open.includes(id(d)); }));
+    hoist();
+    keep(undo);
+    show();
+  });
+});
+show();
+hoist();
+addEventListener('storage', e => { if ([THEME, null].includes(e.key)) paint(localStorage.getItem(THEME)); if ([KEY, BEFORE, null].includes(e.key)) { known = read(KEY); before = recall(); show(); } }); // ticked in another tab
+</script>
+</body>
+</html>

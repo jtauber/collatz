@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The cycle bound in Lean · Collatz cycles</title>
-<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 82 times or fewer.">
+<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2^36, 40 times or fewer with no hypothesis at all.">
 <meta name="theme-color" content="#1a0f1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
 <article>
 <header class="page-head">
   <h1>The cycle bound in Lean</h1>
-  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 82 times or fewer.</p>
+  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2^36, 40 times or fewer with no hypothesis at all.</p>
 </header>
 <p><a href="../prover/">The case-tree prover</a> works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error (<a href="../certainty/#floating-point-with-margins">certainty</a>). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in <code>terras/Cycles/</code>, beside <a href="../terras/">Terras's theorem</a>.</p>
 <blockquote>
@@ -53,7 +53,7 @@
     72057431991 ≤ oddCount p x ∧ 114208327604 ≤ p
 </code></pre>
 <p>Here <code>T</code> is the shortcut map, <code>x</code> is a member of the cycle, <code>p</code> is its length <span class="m"><span class="nw short"><var>N</var></span></span> and <code>oddCount p x</code> is its number of odd members <span class="m"><span class="nw short"><var class="in">K</var></span></span>. Barina's verification enters as the hypothesis <code>hreach</code>. It is a computation from 2025 that Lean does not repeat. <code>#print axioms Cycles.cycle_bound</code> lists only Lean's three standard axioms.</p>
-<p>This is <a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it was already in Lean, in <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>. What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span>. <a href="#the-step-out-of-reach">A later section</a> explains why that computation is out of reach for now. The last one proves a second bound, on how often a cycle climbs: <a href="#few-climbs-no-m-cycles-with-m-82">no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 82</span></span></a>.</p>
+<p>This is <a href="../eliahou/">Eliahou's bound</a> at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, and it was already in Lean, in <a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a>. What is new is the route. It goes through the case-tree checker, so the same proof with a bigger computation would give the prover's <span class="m"><span class="nw long"><var class="in">K</var> ≥ 137,528,045,312</span></span>. <a href="#the-step-out-of-reach">A later section</a> explains why that computation is out of reach for now. The next two prove a second bound, on how often a cycle climbs: <a href="#few-climbs-no-m-cycles-with-m-82">no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 82</span></span></a>, then <a href="#more-climbs-no-m-cycles-with-m-91">with <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span></a>. The last does without the hypothesis: Lean's kernel <a href="#with-no-hypothesis">checks a range itself</a>.</p>
 <h2 id="good-segments-exactly">Good segments, exactly</h2>
 <p>The prover adds up run sums of <span class="m"><span class="nw short">1/<var>n</var></span></span> with floating-point bounds. The Lean version uses the affine form of a trajectory instead. After <span class="m"><span class="nw short"><var>t</var></span></span> steps from <span class="m"><span class="nw short"><var>n</var></span></span>, <span class="m"><span class="nw short"><var>o</var></span></span> of them odd,</p>
 <div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>t</var></sup> <var>T</var><sup><var>t</var></sup>(<var>n</var>) = 3<sup><var>o</var></sup> <var>n</var> + <var>g</var></span></span></span></div>
@@ -69,7 +69,7 @@
 <div class="display"><span class="m"><span class="eq"><span class="nw"><var>N</var> log 2 ≤ <var class="in">K</var> (log 3 + <var>c</var>/(3 <var>X</var>₀))</span></span></span></div>
 <p>This is the window of <a href="../eliahou/#a-sharper-form-of-the-window">the Eliahou page</a>, with <span class="m"><span class="nw short"><var>c</var>/<var>X</var>₀</span></span> in place of the average of <span class="m"><span class="nw short">1/<var>n</var>ᵢ</span></span>.</p>
 <h2 id="the-farey-step">The Farey step</h2>
-<p>The other side of the window is exact. In a cycle <span class="m"><span class="nw">2<sup><var>N</var></sup> <var>x</var> = 3<sup><var class="in">K</var></sup> <var>x</var> + <var>g</var></span></span> with <span class="m"><span class="nw short"><var>g</var> ≥ <var class="in">K</var> ≥ 1</span></span>, so <span class="m"><span class="nw">3<sup><var class="in">K</var></sup> &lt; 2<sup><var>N</var></sup></span></span>. With Barina's bound and <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, the two sides put <span class="m"><span class="nw short"><var>N</var>/<var class="in">K</var></span></span> strictly between two neighbouring fractions of the <a href="../fractions/#the-stern-brocot-tree">Stern–Brocot tree</a>:</p>
+<p>The other side of the window is exact. In a cycle <span class="m"><span class="nw">2<sup><var>N</var></sup> <var>x</var> = 3<sup><var class="in">K</var></sup> <var>x</var> + <var>g</var></span></span> with <span class="m"><span class="nw short"><var>g</var> ≥ <var class="in">K</var> ≥ 1</span></span>, so <span class="m"><span class="nw">3<sup><var class="in">K</var></sup> &lt; 2<sup><var>N</var></sup></span></span>. With Barina's bound and <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, the two sides put <span class="m"><span class="nw short"><var>N</var>/<var class="in">K</var></span></span> strictly between two neighbouring fractions of the <a href="../fractions/#the-sternbrocot-tree">Stern–Brocot tree</a>:</p>
 <div class="display"><span class="m"><span class="eq"><span class="nw">103768467013/65470613321 &lt; <var>N</var>/<var class="in">K</var> &lt; 10439860591/6586818670</span></span></span></div>
 <p>Their cross difference is <span class="m"><span class="nw long">65470613321 × 10439860591 − 103768467013 × 6586818670 = 1</span></span>. Any fraction strictly between two neighbours has a large denominator:</p>
 <div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"The fractions <span class=\"m\"><span class=\"nw short\"><var>p</var>/<var>q</var></span></span> and <span class=\"nw short\"><span class=\"m\"><var>p</var></span>′<span class=\"m\">/<var>q</var></span>′</span> are neighbours in the Stern–Brocot tree: their cross difference is <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]]],"pieces":[{"html":"<span class=\"m\"><var>q</var><var>p</var></span>′"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var>q</var></span>′"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"Suppose <span class=\"m\"><span class=\"nw short\"><var>N</var>/<var class=\"in\">K</var></span></span> lies strictly between them. Cross-multiplying turns each inequality into a positive whole number.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]],[["",[5,6,7,8,9]]]],"pieces":[{"html":"<span class=\"m\"><var>q</var><var>N</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var>p</var></span>′<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>q</var></span>′<span class=\"m\"><var>N</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,1,0,1],[4,4,0,1]]}]},{"says":"Multiply <span class=\"m\"><var class=\"in\">K</var></span> by the cross difference, which is <span class=\"m\">1</span>, and regroup the four terms.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,6,7,8]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>(<span class=\"m\"><var>p</var></span>′<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>q</var></span>′<span class=\"m\"><var>N</var></span>)"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>′(<span class=\"m\"><var>q</var><var>N</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\"><var>p</var><var class=\"in\">K</var></span>)"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[6,7,0,1]]}]},{"says":"Each bracket is at least <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4]]]],"pieces":[{"html":"<span class=\"m\"><var class=\"in\">K</var></span>"},{"html":"<span class=\"m\">≥</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>q</var></span>′"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[5,3,0,1]]}]}]}),
@@ -137,7 +137,7 @@
     (hreach : ∀ n, 1 ≤ n → n ≤ 2 ^ 71 - 1 → ∃ i, T^[i] n = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
     83 ≤ runs p x
 </code></pre>
-<p><code>runs p x</code> counts the steps round the cycle from an even member to an odd one, where the climbs start. This is Simons and de Weger's own method at Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> needs two more of his results, his Corollary 17 and Theorem 21, which are not in Lean yet. <code>#print axioms Cycles.mcycle_bound</code> again lists only the three standard axioms.</p>
+<p><code>runs p x</code> counts the steps round the cycle from an even member to an odd one, where the climbs start. This is Simons and de Weger's own method at Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span>. <a href="#more-climbs-no-m-cycles-with-m-91">The next section</a> takes it to Hercher's <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span>. <code>#print axioms Cycles.mcycle_bound</code> again lists only the three standard axioms.</p>
 <p>The proof follows <a href="../m-cycles/#the-lattice-search">the lattice search</a>, with four changes that turn it into a finite check of whole numbers:</p>
 <ul>
 <li><strong>Corollary 5 as a product.</strong> If every member is at least <span class="m"><span class="nw short"><var>X</var></span></span>, the climbs give <span class="m"><span class="nw long"><var>X</var><sup><var>m</var></sup> 2<sup><var>N</var></sup> ≤ (<var>X</var> + 1)<sup><var>m</var></sup> 3<sup><var class="in">K</var></sup></span></span> (<code>cor5</code>). Logarithms are left to the end.</li>
@@ -147,11 +147,151 @@
 </ul>
 <p>With <span class="m"><span class="nw short"><var>X</var> = 2<sup>71</sup></span></span>, Corollary 5 puts every cycle in the strip <span class="m"><span class="nw">0 &lt; <var>Λ</var> ≤ 82/2<sup>71</sup></span></span>, about <span class="m"><span class="nw">3.5 · 10<sup>−20</sup></span></span> wide. With log 2 and log 3 to 45 places, <code>linarith</code> and <code>interval_cases</code> prove that the strip holds only 10 lattice points below <span class="m"><span class="nw short"><var class="in">K</var>₁</span></span>. At each of them <span class="m"><span class="nw short"><var>Λ</var></span></span> exceeds <span class="m"><span class="nw short">82/2<sup><var>s</var></sup></span></span>, with <span class="m"><span class="nw short"><var>s</var></span></span> from 72 to 75. Corollary 5 with the least member as the floor then puts that member below <span class="m"><span class="nw short">2<sup><var>s</var></sup></span></span>, while Lemma 7 needs it far larger (<code>kill</code>). The kernel checks the 10 kills with <code>decide</code>. The list is written by <code>cycles/lean_mcert.py</code> (<code>MCert82.lean</code>). At <span class="m"><span class="nw short"><var>m</var> = 83</span></span> the strip holds 16 points and one survives, which is where Simons and de Weger's tests stop.</p>
 <p>The measure comes from <a href="https://github.com/mmusson/collatz">mmusson/collatz</a>, whose Lean proofs follow the papers on Collatz cycles one by one. <code>gap_all59</code> has two halves. Below <span class="m"><span class="nw"><var class="in">K</var> ≈ 3.15 · 10<sup>50</sup></span></span> it follows the continued fraction of <span class="m"><span class="nw short">log₂ 3</span></span> for 102 steps with certified brackets. From <span class="m"><span class="nw short"><var class="in">K</var> = 2<sup>167</sup></span></span> on, it uses Padé approximants of the kind Hata and Rhin use, which give <span class="m"><span class="nw long">|log₂ 3 − <var>p</var>/<var>q</var>| ≥ <var>q</var><sup>−59</sup></span></span>. Those files, about 4,500 lines under the Apache License, are copied into <code>terras/Musson/</code>, with their results about cycles cut away. Porting them to our Mathlib took two small edits.</p>
-<h2 id="the-lean-development">The Lean development</h2>
-<figure class="diagram" role="img" aria-label="The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-a2201e42" width="848" height="1014.6" viewBox="0 0 848 1014.6">
+<h2 id="more-climbs-no-m-cycles-with-m-91">More climbs: no m-cycles with m ≤ 91</h2>
+<p>Hercher's <a href="../m-cycles/">Theorem 21</a> takes the bound to 91, and it is in Lean too.</p>
+<blockquote>
+<p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>71</sup> − 1</span></span> reaches 1, then every nontrivial cycle climbs and falls at least <strong>92</strong> times.</p>
+</blockquote>
+<pre><code class="language-lean">theorem mcycle_bound_91 {x p : ℕ} (hx : 0 &lt; x) (hp : 0 &lt; p) (hcyc : T^[p] x = x)
+    (hreach : ∀ n, 1 ≤ n → n ≤ 2 ^ 71 - 1 → ∃ i, T^[i] n = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    92 ≤ runs p x
+</code></pre>
+<p>Simons and de Weger's tests use one number from the cycle, its least member. Hercher's use the start of every climb. The proof here takes his Theorem 21 with the window from its corrigendum, which repairs an error in the original proof found by Xinjun Wang. It skips the rest of his route, his Theorem 14, his Corollary 17 and the bootstrap.</p>
+<ul>
+<li><strong>Corollary 5, climb by climb.</strong> With each climb's own start <span class="m"><span class="nw short"><var>s</var>ⱼ</span></span> in place of the least member, <span class="m"><span class="nw short"><var>Λ</var> ≤ ∑ 1/<var>s</var>ⱼ</span></span> (<code>lam_le_sum_inv</code>). The climb starts form a sequence that repeats round the cycle (<code>start_period</code>).</li>
+<li><strong>Lemma 20.</strong> With <span class="m"><span class="nw"><var>x</var>ⱼ = log(<var>s</var>ⱼ + 1)</span></span>, <span class="m"><span class="nw short"><var>x</var>ⱼ₊₁ ≤ <var>ρ</var> <var>x</var>ⱼ</span></span> for any <span class="m"><span class="nw short"><var>ρ</var> ≥ log₂ 3</span></span>, and <span class="m"><span class="nw">∑ <var>x</var>ⱼ ≥ <var class="in">K</var> log 2</span></span> (<code>start_log</code>, <code>sum_log_start</code>).</li>
+<li><strong>The window.</strong> Of the stretches of <span class="m"><span class="nw short"><var>m</var>₂</span></span> climbs in a row, the one with the largest <span class="m"><span class="nw short">∑ <var>x</var></span></span> carries at least <span class="m"><span class="nw short"><var>m</var>₂/<var>m</var></span></span> of the total. The climb just before it is no larger than its last, so the chain closes up round the window (<code>max_window</code>).</li>
+<li><strong>Two floors.</strong> In a chain that closes up, if <span class="m"><span class="nw long">∑ <var>y</var>ⱼ ≥ <var>v</var> (1 + <var>ρ</var> + ⋯ + <var>ρ</var><sup><var>r</var>−1</sup>)</span></span>, then every <span class="m"><span class="nw short"><var>y</var>ⱼ ≥ <var>v</var></span></span> and all but one <span class="m"><span class="nw"><var>y</var>ⱼ ≥ (1 + <var>ρ</var>) <var>v</var>/2</span></span> (<code>two_floors</code>). This takes the place of the corrigendum's convexity argument. Outside the window, every climb start is at least <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</li>
+</ul>
+<p>With <span class="m"><span class="nw short"><var>ρ</var> = 485/306</span></span> (as <span class="m"><span class="nw">3<sup>306</sup> &lt; 2<sup>485</sup></span></span>) this gives <span class="m"><span class="nw long"><var>Λ</var> ≤ (91 − <var>m</var>₂)/2<sup>71</sup> + 1/(2<sup><var>a</var>₁</sup> − 1) + (<var>m</var>₂ − 1)/(2<sup><var>a</var>₂</sup> − 1)</span></span>, with whole numbers <span class="m"><span class="nw short"><var>a</var>₁</span></span> and <span class="m"><span class="nw short"><var>a</var>₂</span></span> below the two floors (<code>thm21</code>). The 45-place logs bound <span class="m"><span class="nw short"><var>Λ</var></span></span> from below. As before, one strip, at <span class="m"><span class="nw short"><var>m</var> = 91</span></span> with <span class="m"><span class="nw long"><var class="in">K</var> &lt; 1.26 · 10<sup>22</sup></span></span>, serves every <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span>. It holds 707 points in 13 rows. For each point, the kernel tries window sizes from 91 down until one rules the point out (<code>hsearch</code>, proved sound once). 697 points fall to the whole cycle as the window, and the other 10 to window sizes from 82 to 90. The tightest has one bit to spare. Each row is one <code>decide</code>, written by <code>cycles/lean_hcert.py</code> (<code>HCert91.lean</code>), and the 13 take about 2 seconds. At <span class="m"><span class="nw short"><var>m</var> = 92</span></span> the same check leaves one point, <span class="m"><span class="nw long"><var class="in">K</var> = 205,632,218,873,398,596,256</span></span>, the <a href="../m-cycles/">candidate</a> that Hercher's own tests leave there too.</p>
+<h3 id="from-the-authors-own-hypotheses">From the authors' own hypotheses</h3>
+<p>Each paper assumed the verification known when it was written, all of it below Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span>. The same proofs run from those smaller floors, so Lean proves each paper's theorem from the paper's own hypothesis (<code>Classic.lean</code>, and <code>mcycle_bound_91_hercher</code> in <code>Hercher.lean</code>):</p>
+<table>
+<thead>
+<tr>
+<th>paper</th>
+<th>assumed: every <span class="m"><span class="nw short"><var>n</var></span></span> below</th>
+<th>its result</th>
+<th>Lean, from the same hypothesis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../eliahou/">Eliahou</a> 1993</td>
+<td><span class="m"><span class="nw short">2<sup>40</sup></span></span></td>
+<td>length ≥ 17,087,915, of the form <span class="m"><span class="nw long">301994<var>a</var> + 17087915<var>b</var> + 85137581<var>c</var></span></span></td>
+<td><span class="m"><span class="nw"><var class="in">K</var> ≥ 10,781,274</span></span> and length ≥ 17,087,915, of that form</td>
+</tr>
+<tr>
+<td>Simons and de Weger, revised 2010</td>
+<td><span class="m"><span class="nw short">5 · 2<sup>60</sup></span></span></td>
+<td>no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 75</span></span></td>
+<td>at least 78 climbs</td>
+</tr>
+<tr>
+<td>Hercher 2023</td>
+<td><span class="m"><span class="nw short">695 · 2<sup>60</sup></span></span></td>
+<td><span class="m"><span class="nw long"><var class="in">K</var> &gt; 7.20 · 10<sup>10</sup></span></span>; no <span class="m"><span class="nw short"><var>m</var></span></span>-cycles with <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span></td>
+<td><span class="m"><span class="nw"><var class="in">K</var> ≥ 72,057,431,991</span></span>; at least 92 climbs</td>
+</tr>
+</tbody>
+</table>
+<p>The <span class="m"><span class="nw short"><var class="in">K</var></span></span> bounds take the three-quarters window at the lower floor and the Farey step; Eliahou's needs the neighbours <span class="m"><span class="nw">16785921/10590737</span></span> and <span class="m"><span class="nw">301994/190537</span></span>. His form of the lengths, with <span class="m"><span class="nw short"><var>b</var> ≥ 1</span></span> and <span class="m"><span class="nw short"><var>a</var><var>c</var> = 0</span></span>, comes from the same window: it puts the pair (length, <span class="m"><span class="nw short"><var class="in">K</var></span></span>) strictly between the rays through <span class="m"><span class="nw long">(85137581, 53715833)</span></span> and <span class="m"><span class="nw">(301994, 190537)</span></span>, and the ray through <span class="m"><span class="nw long">(17087915, 10781274)</span></span> cuts that wedge into two wedges whose corner vectors have determinant 1, so the coordinates are whole numbers (<code>eliahou_lengths</code>). The climb bounds take the Theorem 21 route above. Hercher's floor, about <span class="m"><span class="nw short">2<sup>69.44</sup></span></span>, is just above the <span class="m"><span class="nw short">2<sup>69.41</sup></span></span> that the route needs for 92 climbs, and the strip there holds 2,071 points. From Simons and de Weger's floor the route goes two climbs past their own tests, which give at least 76 there (their 2005 version proved 69, from a smaller verification): the strip for at most 77 climbs holds 334 points, and at 78 one point survives.</p>
+<h3 id="ready-for-277">Ready for 2⁷⁷</h3>
+<p>The kill takes the floor <span class="m"><span class="nw short">2<sup><var>e</var></sup></span></span> and the precision of the logs as parameters, so the same proof runs at any verification bound. Nobody has checked the conjecture up to <span class="m"><span class="nw short">2<sup>77</sup></span></span> yet, but <a href="../m-cycles/#what-271-does-and-doesnt-change">Angeltveit</a> estimates that it is within reach. Lean already proves what it would give:</p>
+<blockquote>
+<p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>77</sup> − 1</span></span> reaches 1, then every nontrivial cycle climbs and falls at least <strong>102</strong> times.</p>
+</blockquote>
+<pre><code class="language-lean">theorem mcycle_bound_101_at_77 {x p : ℕ} (hx : 0 &lt; x) (hp : 0 &lt; p) (hcyc : T^[p] x = x)
+    (hreach : ∀ n, 1 ≤ n → n ≤ 2 ^ 77 - 1 → ∃ i, T^[i] n = 1) (hnt : ∀ a, T^[a] x ≠ 1) :
+    102 ≤ runs p x
+</code></pre>
+<p>The strip at <span class="m"><span class="nw short"><var>m</var> = 101</span></span>, with <span class="m"><span class="nw long"><var class="in">K</var> &lt; 1.38 · 10<sup>24</sup></span></span>, holds 1,329 points in 31 rows, checked in about 4 seconds (<code>HCert101At77.lean</code>). The logs need 55 places here, not 45: at <span class="m"><span class="nw short"><var class="in">K</var></span></span> near the convergent denominator <span class="m"><span class="nw"><var>q</var>₄₅ ≈ 3.1 · 10<sup>22</sup></span></span>, <span class="m"><span class="nw short"><var>Λ</var></span></span> is about <span class="m"><span class="nw short">4 · 10<sup>−25</sup></span></span>, below what 45 places can resolve. At <span class="m"><span class="nw short"><var>m</var> = 102</span></span> the check leaves <span class="m"><span class="nw short"><var>q</var>₄₅</span></span> itself, as Hercher's tests do.</p>
+<p>Nothing here needs the verification bound to be a power of 2: <code>hkill</code> and <code>no_mcycles_of</code> take any floor <span class="m"><span class="nw short"><var>N</var></span></span>. A verification to <span class="m"><span class="nw short">2<sup>74.3</sup></span></span>, for instance, would give <span class="m"><span class="nw short"><var>m</var> ≤ 92</span></span> by this route, and one to <span class="m"><span class="nw short">2<sup>73.84</sup></span></span> with <a href="#two-climbs-at-a-time">two climbs at a time</a>. A trial certificate at that floor, 118 points, checks in a few seconds.</p>
+<p>The bound on <span class="m"><span class="nw short"><var class="in">K</var></span></span> moves too, and much more cheaply. At <span class="m"><span class="nw short">2<sup>77</sup></span></span> the window at <span class="m"><span class="nw short"><var>c</var> = 3/4</span></span>, a few nodes in the kernel again, already reaches the <a href="../prover/#the-next-step-is-far-away">next step</a> of the staircase (<code>cycle_bound_at_77</code>):</p>
+<blockquote>
+<p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>77</sup> − 1</span></span> reaches 1, then every nontrivial cycle has at least 890,638,885,193 odd members and length at least 1,411,629,234,715.</p>
+</blockquote>
+<h3 id="two-climbs-at-a-time">Two climbs at a time</h3>
+<p>Outside the window, each climb is charged <span class="m"><span class="nw short">1/<var>N</var></span></span>, the bound Corollary 5 gives for its start. Kept whole, Corollary 5 is exact: a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps from <span class="m"><span class="nw short"><var>s</var></span></span> adds <span class="m"><span class="nw long">log(1 + (1 − (2/3)<sup><var>k</var></sup>)/<var>s</var>)</span></span> to <span class="m"><span class="nw short"><var>Λ</var></span></span> (<code>lam_le_sum_g</code> in <code>Pairs.lean</code>). Two climbs in a row then cost at most <span class="m"><span class="nw short">3/(2<var>N</var>)</span></span> when every number below <span class="m"><span class="nw short"><var>N</var></span></span> is verified (<code>pair_le</code>):</p>
+<ul>
+<li>If the fall after the first climb halves twice or more, the climb started at <span class="m"><span class="nw short">2<var>N</var> + 1</span></span> or above. By Hercher's Lemma 9, <span class="m"><span class="nw short">(<var>s</var> − 1)/2</span></span> joins the cycle one step sooner, so it is not verified either.</li>
+<li>If the fall halves once, the next start <span class="m"><span class="nw short"><var>s</var>′</span></span> has <span class="m"><span class="nw long">2<var>s</var>′ + 1 = (3/2)<sup><var>k</var></sup>(<var>s</var> + 1)</span></span>. For <span class="m"><span class="nw short"><var>k</var> = 1</span></span> the first climb costs <span class="m"><span class="nw">1/(3<var>s</var>) ≤ 1/(2<var>N</var>)</span></span>. For <span class="m"><span class="nw short"><var>k</var> ≥ 2</span></span> the next start is at least <span class="m"><span class="nw"><var>s</var>/(2 (2/3)<sup><var>k</var></sup>)</span></span>, and the two cost at most <span class="m"><span class="nw short">(13/9)/<var>N</var></span></span>.</li>
+</ul>
+<p>So <span class="m"><span class="nw short"><var>R</var></span></span> climbs in a row cost at most <span class="m"><span class="nw long">(3⌊<var>R</var>/2⌋ + 2 (<var>R</var> mod 2))/(2<var>N</var>)</span></span> (<code>arc_le</code>, <code>thm21_pairs</code>). Hercher's Theorem 14 charges <span class="m"><span class="nw">(97<var>R</var> + 73)/(162<var>N</var>)</span></span>: less from three climbs on, more for two. With this charge the route needs 0.31 bits less verification on average, and for ten values of <span class="m"><span class="nw short"><var>m</var></span></span> less than Hercher's full method, for instance <span class="m"><span class="nw short">2<sup>73.84</sup></span></span> against <span class="m"><span class="nw short">2<sup>73.87</sup></span></span> for <span class="m"><span class="nw short"><var>m</var> ≤ 92</span></span>. At the kernel's own floors pairs gain a climb, at <span class="m"><span class="nw short">2<sup>28</sup></span></span> and at <span class="m"><span class="nw short">2<sup>38</sup></span></span>.</p>
+<p>Four climbs in a row cost at most <span class="m"><span class="nw short">11/(4<var>N</var>)</span></span> (<code>quad_le</code> in <code>Quads.lean</code>), less than two pairs and less than Theorem 14's <span class="m"><span class="nw short">2.85/<var>N</var></span></span>. Write <span class="m"><span class="nw short"><var>a</var> = 1/<var>s</var></span></span> and <span class="m"><span class="nw short"><var>u</var> = (2/3)<sup><var>k</var></sup></span></span>. The proof uses only that each climb's fall halves twice or more, so <span class="m"><span class="nw short"><var>a</var> ≤ 1/(2<var>N</var>)</span></span>, or once, so the next start has <span class="m"><span class="nw short"><var>a</var>′ ≤ 2<var>u</var><var>a</var></span></span>. Two climbs then cost at most <span class="m"><span class="nw short">3/(2<var>N</var>)</span></span>, or <span class="m"><span class="nw short">5/(4<var>N</var>)</span></span> if the second starts at <span class="m"><span class="nw short">2<var>N</var></span></span> or above, and three after a single halving at most <span class="m"><span class="nw short"><var>a</var> + 5/(4<var>N</var>)</span></span>; four cost at most <span class="m"><span class="nw short">11/(4<var>N</var>)</span></span> however the second one falls. The worst four come close, at about <span class="m"><span class="nw short">2.698/<var>N</var></span></span>. In general Theorem 14 is nearly tight: a search over climb patterns puts the worst <span class="m"><span class="nw short"><var>R</var></span></span> climbs at <span class="m"><span class="nw">(97<var>R</var> + 65)/(162<var>N</var>)</span></span> or <span class="m"><span class="nw">(97<var>R</var> + 49)/(162<var>N</var>)</span></span> for odd or even <span class="m"><span class="nw short"><var>R</var></span></span>, against its <span class="m"><span class="nw">(97<var>R</var> + 73)/(162<var>N</var>)</span></span>. Four at a time save another 0.06 bits on average, and at <span class="m"><span class="nw short">2<sup>38</sup></span></span> they give one more climb than the full method. A sharper charge saves another 0.1 bits on average, but no charge gains a climb. The candidate cycles that block 32 climbs at <span class="m"><span class="nw short">2<sup>28</sup></span></span> and 45 at <span class="m"><span class="nw short">2<sup>38</sup></span></span> come closest with a window that has five climbs outside it, with <span class="m"><span class="nw short">3.245/<var>N</var></span></span> and <span class="m"><span class="nw short">2.783/<var>N</var></span></span> to spare, where the worst five climbs cost about <span class="m"><span class="nw short">3.395/<var>N</var></span></span>. Beyond 44 climbs, this route needs a longer check.</p>
+<h2 id="with-no-hypothesis">With no hypothesis</h2>
+<p>Everything above assumes a verification that Lean does not check. The kernel can do a smaller one itself. <code>reach_28</code> says that every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>28</sup></span></span> reaches 1. By strong induction it is enough that every <span class="m"><span class="nw short"><var>n</var> ≥ 2</span></span> below <span class="m"><span class="nw short">2<sup>28</sup></span></span> drops below itself. Even numbers drop in one step and <span class="m"><span class="nw short"><var>n</var> = 4<var>k</var> + 1</span></span> in two. The rest, <span class="m"><span class="nw short"><var>n</var> = 4<var>k</var> + 3</span></span>, are sorted into a tree of residue classes.</p>
+<p>A class <span class="m"><span class="nw short"><var>r</var></span></span> mod <span class="m"><span class="nw short">2<sup><var>j</var></sup></span></span> goes into the tree with the first <span class="m"><span class="nw short"><var>j</var></span></span> steps of its members, which are affine by the <a href="../terras/#parity-vectors">shift lemma</a>: <span class="m"><span class="nw long">T<sup><var>j</var></sup>(<var>r</var> + 2<sup><var>j</var></sup><var>m</var>) = <var>v</var> + 3<sup><var>o</var></sup><var>m</var></span></span>, where <span class="m"><span class="nw short"><var>o</var></span></span> counts the odd steps. If <span class="m"><span class="nw short"><var>v</var> &lt; <var>r</var></span></span> and <span class="m"><span class="nw short">3<sup><var>o</var></sup> ≤ 2<sup><var>j</var></sup></span></span>, every member of the class drops at step <span class="m"><span class="nw short"><var>j</var></span></span>, and the class is done. Otherwise it splits into two classes mod <span class="m"><span class="nw short">2<sup><var>j</var> + 1</sup></span></span>, each one step further:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"By the shift lemma, the first <span class=\"m\"><var>j</var></span> steps of every member of the class <span class=\"nw short\"><span class=\"m\"><var>r</var></span> mod <span class=\"m\">2<sup><var>j</var></sup></span></span> are affine in <span class=\"m\"><var class=\"in\">m</var></span>.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,8,9,10,["power",[11]],12]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>v</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"If <span class=\"m\"><span class=\"nw short\"><var>v</var> &lt; <var>r</var></span></span>, the part without <span class=\"m\"><var class=\"in\">m</var></span> has dropped.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3]],4,5,6,7,8,["power",[9]],10]]]],"pieces":[{"html":"<span class=\"m\"><var>v</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"},{"html":"<span class=\"m\">&lt;</span>","sign":1},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[8,0,0,1],[9,1,0,1],[10,2,0,1],[11,3,0,1],[12,10,0,1]]}]},{"says":"If also <span class=\"m\"><span class=\"nw short\">3<sup><var>o</var></sup> ≤ 2<sup><var>j</var></sup></span></span>, the part with <span class=\"m\"><var class=\"in\">m</var></span> has not grown.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3]],4,5,6,7,8,["power",[9]],10]]]],"pieces":[{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"},{"html":"<span class=\"m\">≤</span>","sign":1},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[6,6,0,1],[7,7,0,1],[10,10,0,1]]}]},{"says":"So every member, whatever <span class=\"m\"><var class=\"in\">m</var></span> is, is below itself after <span class=\"m\"><var>j</var></span> steps.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,8,9,10,["power",[11]],12]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">&lt;</span>","sign":1},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[6,8,0,1],[7,9,0,1],[8,10,0,1],[9,11,0,1],[10,12,0,1]]}]},{"says":"Otherwise the class splits by the parity of <span class=\"m\"><var class=\"in\">m</var></span>. The even <span class=\"m\"><var class=\"in\">m</var></span> give <span class=\"nw\"><span class=\"m\"><var>r</var></span> mod <span class=\"m\">2<sup><var>j</var> + 1</sup></span></span>, which keeps <span class=\"m\"><var>v</var></span>; the odd <span class=\"m\"><var class=\"in\">m</var></span> give <span class=\"nw long\"><span class=\"m\"><var>r</var> + 2<sup><var>j</var></sup></span> mod <span class=\"m\">2<sup><var>j</var> + 1</sup></span></span>, which starts from <span class=\"m\"><span class=\"nw short\"><var>v</var> + 3<sup><var>o</var></sup></span></span>. In each half the value after <span class=\"m\"><var>j</var></span> steps has a fixed parity, so the half stays affine for one more step.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,["power",[8,9,10]],11,12,13,14,15,["power",[16]],17,18,["power",[19]],20]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>j</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>v</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[2,2,0,1],[3,3,0,1],[4,4,0,1],[5,5,0,1],[9,6,0,1],[10,7,0,1],[11,8,0,1],[12,20,0,0]]}]}]}),
+"A whole class drops at once");
+</script></div>
+<p>Lean proves the tree sound once, so the kernel only has to run it. Below <span class="m"><span class="nw short">2<sup>28</sup></span></span>, only 3,524,586 of the <span class="m"><span class="nw short">2<sup>26</sup></span></span> classes get down to single numbers. Each of those runs on until it drops, at most 367 more steps, eight steps at a time: <span class="m"><span class="nw long">T<sup>8</sup>(<var>a</var> + 256<var>m</var>) = T<sup>8</sup>(<var>a</var>) + 3<sup><var>o</var></sup><var>m</var></span></span>, so a table of 256 entries, which the kernel checks, gives each jump.</p>
+<p>The tree is written for the kernel, with its own operations on natural numbers in place of Lean's decidability machinery. Below <span class="m"><span class="nw short">2<sup>20</sup></span></span> it takes under a second, where running every number takes 50 seconds. The check below <span class="m"><span class="nw short">2<sup>28</sup></span></span> is split into 16 files of about equal work, which <code>lake build</code> checks in parallel: about 290 seconds of computing, or half a minute on 18 cores.</p>
+<p>With <code>reach_28</code> in place of Barina's verification, the proofs above go through, with <a href="#two-climbs-at-a-time">two climbs at a time</a> for the climb bound (<code>Uncond.lean</code>):</p>
+<blockquote>
+<p>Every nontrivial cycle climbs and falls at least <strong>31</strong> times, has at least 47,468 odd members, and has length at least 75,235. No hypothesis.</p>
+</blockquote>
+<p>The first is the frame of the <span class="m"><span class="nw short"><var>m</var> ≤ 91</span></span> proof with a strip of 583 points at <span class="m"><span class="nw short"><var>m</var> = 30</span></span>. The second is the 3/4 window at <span class="m"><span class="nw short">2<sup>28</sup> − 1</span></span>. Both rest only on Lean's three standard axioms. For 32 climbs the check would have to reach about <span class="m"><span class="nw short">2<sup>28.2</sup></span></span>.</p>
+<p>Longer checks are not in the default build. They give more:</p>
+<table>
+<thead>
+<tr>
+<th>check below</th>
+<th>computing</th>
+<th>on 18 cores</th>
+<th>climbs at least</th>
+<th>odd members at least</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>28</sup></span></span></td>
+<td>5 minutes</td>
+<td>half a minute</td>
+<td>31</td>
+<td>47,468</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>31</sup></span></span></td>
+<td>half an hour</td>
+<td>2 minutes</td>
+<td>35</td>
+<td>79,335</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>33</sup></span></span></td>
+<td>an hour and a half</td>
+<td>6 minutes</td>
+<td>35</td>
+<td>190,537</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>36</sup></span></span></td>
+<td>about 12 hours</td>
+<td>41 minutes</td>
+<td>41</td>
+<td>190,537</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>38</sup></span></span></td>
+<td>about 38 hours</td>
+<td>2 hours 14 minutes</td>
+<td>44</td>
+<td>190,537</td>
+</tr>
+</tbody>
+</table>
+<p>With the longest, <code>lake build Cycles.Uncond38</code>:</p>
+<blockquote>
+<p>Every nontrivial cycle climbs and falls at least <strong>44</strong> times, has at least 190,537 odd members, and has length at least 301,994. No hypothesis.</p>
+</blockquote>
+<p>The work grows by about 1.8 with each doubling of the range. Below <span class="m"><span class="nw short">2<sup>38</sup></span></span> the tree has about 4.2 billion nodes, and 1,934,757,182 numbers run on to the end. For 45 climbs the check would have to reach about <span class="m"><span class="nw short">2<sup>38.4</sup></span></span>; a check to <span class="m"><span class="nw short">2<sup>39</sup></span></span>, about 70 hours of computing, would give 47. The bound on <span class="m"><span class="nw short"><var class="in">K</var></span></span> next rises at <span class="m"><span class="nw short">2<sup>39.4</sup></span></span>, to 10,781,274.</p>
+<p>Each further climb costs more verification. By the route proved in Lean, and by Hercher's full method run in Python, from the kernel's own checks up to Barina's <span class="m"><span class="nw short">2<sup>71</sup></span></span> (92 climbs) and <span class="m"><span class="nw short">2<sup>77</sup></span></span> (102):</p>
+<figure class="diagram" role="img" aria-label="The fewest climbs (runs) that a nontrivial cycle can have, against the verification bound X₀ (log scale): by the route proved in Lean (Hercher&#x27;s Theorem 21 in our form, with the climbs outside its window charged four at a time, on the strip of lattice points), and by Hercher&#x27;s full method (every published test, his Theorem 14 included, run in Python with the measure proved in Lean). The thin lines mark where Lean proves it: from the kernel&#x27;s own checks, to 2²⁸ (31 climbs), 2³¹ (35), 2³⁶ (41) and 2³⁸ (44), and assuming a verification, at Simons and de Weger&#x27;s 5·2⁶⁰ (78), Hercher&#x27;s 695·2⁶⁰ (92), Barina&#x27;s 2⁷¹ (92) and 2⁷⁷ (102), which nobody has reached yet. Elsewhere the lines show what the same methods would give. Neither line is always lower: the Lean line charges a few climbs outside the window more tightly than Hercher&#x27;s Theorem 14, while his sharper floors inside the window, and his charge for long stretches, win elsewhere. The long flat stretches end where a fraction N/K very close to log₂ 3 has to be ruled out, since a cycle with those N and K would have 2^N and 3^K unusually close: for example K = 397,573,379 at 2^33.6, K = 6,586,818,670 at 2^37.1, K = 130,441,933,147,714,940 at 2^59.0, and the denominators of the 43rd and 45th convergents at 2^73.8 and 2^81.1. Each step is at the least multiple of 0.01 bits that suffices, computed by cycles/lean_hcert.py with quads (Lean) and cycles/run_mcycles.py (Hercher); RESULTS.md gives the commands."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-7f6bee2e" width="588" height="318" viewBox="0 0 588 318">
 <style>
 <![CDATA[
-  .sv-d-a2201e42 {
+  .sv-d-7f6bee2e {
     --sv-bg: #ffffff;
     --sv-node-fill: #ffffff;
     --sv-node-stroke: #333333;
@@ -168,12 +308,15 @@
     --sv-grid: #e5e7eb;
     --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  .sv-d-a2201e42 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
-  .sv-d-a2201e42 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
-  .sv-d-a2201e42 .sv-arrowhead { fill: context-stroke; }
-  .sv-d-a2201e42 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  .sv-d-7f6bee2e .sv-line { fill: none; stroke: var(--sv-mark); stroke-width: 2; }
+  .sv-d-7f6bee2e .sv-grid { fill: none; stroke: var(--sv-grid); stroke-width: 1; }
+  .sv-d-7f6bee2e .sv-axisline { fill: none; stroke: var(--sv-edge); stroke-width: 1; }
+  .sv-d-7f6bee2e .sv-axis { font-family: var(--sv-font); font-size: 11px; fill: var(--sv-muted); }
+  .sv-d-7f6bee2e .sv-legend { font-family: var(--sv-font); font-size: 12px; fill: var(--sv-text); }
+  .sv-d-7f6bee2e .sv-axistitle { font-family: var(--sv-font); font-size: 20px; fill: var(--sv-text); }
+  .sv-d-7f6bee2e .sv-rule { fill: none; stroke: var(--sv-muted); stroke-width: 1; }
   @media (prefers-color-scheme: dark) {
-    .sv-d-a2201e42 {
+    .sv-d-7f6bee2e {
       --sv-bg: #12151d;
       --sv-node-fill: #1b2030;
       --sv-node-stroke: #3b4256;
@@ -189,83 +332,239 @@
       --sv-grid: #2b3242;
     }
   }
-.sv-d-a2201e42 .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
-    .sv-d-a2201e42 .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
 ]]>
 </style>
 <defs>
-  <marker id="sauv-arrow-a2201e42" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+</defs>
+  <g transform="translate(24 24)">
+    <polyline points="61.14,12 61.14,218 449.28,218" class="sv-axisline"/>
+    <polyline points="61.14,218 449.28,218" class="sv-grid"/>
+    <polyline points="61.14,180.55 449.28,180.55" class="sv-grid"/>
+    <polyline points="61.14,143.09 449.28,143.09" class="sv-grid"/>
+    <polyline points="61.14,105.64 449.28,105.64" class="sv-grid"/>
+    <polyline points="61.14,68.18 449.28,68.18" class="sv-grid"/>
+    <polyline points="61.14,30.73 449.28,30.73" class="sv-grid"/>
+    <polyline points="87.91,218 87.91,159.95" class="sv-rule"/>
+    <polyline points="107.98,218 107.98,152.45" class="sv-rule"/>
+    <polyline points="141.44,218 141.44,141.22" class="sv-rule"/>
+    <polyline points="154.83,218 154.83,135.6" class="sv-rule"/>
+    <polyline points="317.58,218 317.58,71.93" class="sv-rule"/>
+    <polyline points="365.23,218 365.23,45.71" class="sv-rule"/>
+    <polyline points="375.67,218 375.67,45.71" class="sv-rule"/>
+    <polyline points="415.82,218 415.82,26.98" class="sv-rule"/>
+    <polyline points="63.15,180.55 68.23,180.55 68.23,180.55 69.24,180.55 69.24,178.67 70.17,178.67 70.17,176.8 70.51,176.8 70.51,176.8 72.38,176.8 72.38,176.8 73.19,176.8 73.19,174.93 73.92,174.93 73.92,174.93 74.39,174.93 74.39,173.05 75.26,173.05 75.26,173.05 76.46,173.05 76.46,171.18 76.53,171.18 76.53,171.18 77,171.18 77,169.31 77.74,169.31 77.74,169.31 78.81,169.31 78.81,167.44 79.01,167.44 79.01,167.44 80.41,167.44 80.41,165.56 80.81,165.56 80.81,163.69 81.28,163.69 81.28,163.69 84.29,163.69 84.29,163.69 85.37,163.69 85.37,161.82 86.3,161.82 86.3,159.95 86.64,159.95 86.64,159.95 88.51,159.95 88.51,159.95 89.31,159.95 89.31,158.07 90.12,158.07 90.12,158.07 90.65,158.07 90.65,156.2 95,156.2 95,156.2 95.07,156.2 95.07,154.33 98.95,154.33 98.95,152.45 99.89,152.45 99.89,152.45 124.05,152.45 124.05,152.45 125.52,152.45 125.52,150.58 130.14,150.58 130.14,150.58 131.14,150.58 131.14,148.71 132.08,148.71 132.08,146.84 132.41,146.84 132.41,146.84 134.28,146.84 134.28,146.84 135.09,146.84 135.09,144.96 135.82,144.96 135.82,144.96 136.29,144.96 136.29,143.09 137.16,143.09 137.16,143.09 138.3,143.09 138.3,141.22 148.87,141.22 148.87,139.35 149.81,139.35 149.81,139.35 152.82,139.35 152.82,139.35 153.83,139.35 153.83,137.47 154.76,137.47 154.76,135.6 155.1,135.6 155.1,135.6 156.9,135.6 156.9,135.6 157.77,135.6 157.77,133.73 158.44,133.73 158.44,133.73 158.98,133.73 158.98,131.85 159.78,131.85 159.78,131.85 160.99,131.85 160.99,129.98 168.35,129.98 168.35,129.98 168.41,129.98 168.41,128.11 172.3,128.11 172.3,126.24 173.23,126.24 173.23,126.24 176.24,126.24 176.24,126.24 177.31,126.24 177.31,124.36 178.25,124.36 178.25,122.49 178.59,122.49 178.59,122.49 180.53,122.49 180.53,122.49 181.46,122.49 181.46,120.62 182.2,120.62 182.2,120.62 182.94,120.62 182.94,118.75 183.81,118.75 183.81,118.75 184.81,118.75 184.81,116.87 185.41,116.87 185.41,116.87 186.15,116.87 186.15,115 193.84,115 193.84,113.13 209.3,113.13 209.3,111.25 213.25,111.25 213.25,109.38 214.19,109.38 214.19,109.38 217.13,109.38 217.13,109.38 218.2,109.38 218.2,107.51 219.07,107.51 219.07,105.64 219.41,105.64 219.41,105.64 221.28,105.64 221.28,105.64 222.08,105.64 222.08,103.76 222.82,103.76 222.82,103.76 223.29,103.76 223.29,101.89 224.16,101.89 224.16,101.89 225.3,101.89 225.3,101.89 225.36,101.89 225.36,100.02 225.76,100.02 225.76,98.15 231.25,98.15 231.25,96.27 235.13,96.27 235.13,94.4 236.07,94.4 236.07,94.4 239.08,94.4 239.08,94.4 240.09,94.4 240.09,92.53 241.02,92.53 241.02,90.65 241.36,90.65 241.36,90.65 243.23,90.65 243.23,90.65 244.03,90.65 244.03,88.78 248.72,88.78 248.72,88.78 255.68,88.78 255.68,86.91 259.56,86.91 259.56,85.04 260.5,85.04 260.5,85.04 263.44,85.04 263.44,85.04 264.51,85.04 264.51,83.16 265.45,83.16 265.45,81.29 265.78,81.29 265.78,81.29 267.59,81.29 267.59,81.29 268.39,81.29 268.39,79.42 269.13,79.42 269.13,79.42 269.6,79.42 269.6,77.55 270.47,77.55 270.47,77.55 271.67,77.55 271.67,75.67 295.09,75.67 295.09,73.8 298.98,73.8 298.98,71.93 299.91,71.93 299.91,71.93 318.92,71.93 318.92,70.05 322.87,70.05 322.87,68.18 323.74,68.18 323.74,68.18 326.75,68.18 326.75,68.18 327.75,68.18 327.75,66.31 328.69,66.31 328.69,64.44 329.02,64.44 329.02,64.44 330.83,64.44 330.83,64.44 331.7,64.44 331.7,62.56 332.44,62.56 332.44,62.56 332.9,62.56 332.9,60.69 338.12,60.69 338.12,60.69 338.39,60.69 338.39,58.82 343.41,58.82 343.41,58.82 344.42,58.82 344.42,56.95 345.35,56.95 345.35,55.07 345.69,55.07 345.69,55.07 347.56,55.07 347.56,55.07 348.36,55.07 348.36,53.2 349.57,53.2 349.57,51.33 349.9,51.33 349.9,51.33 352.85,51.33 352.85,51.33 353.92,51.33 353.92,49.45 356.93,49.45 356.93,49.45 358.33,49.45 358.33,47.58 362.28,47.58 362.28,45.71 362.82,45.71 362.82,45.71 394.67,45.71 394.67,43.84 394.87,43.84 394.87,43.84 398.55,43.84 398.55,43.84 399.62,43.84 399.62,41.96 400.49,41.96 400.49,40.09 400.83,40.09 400.83,40.09 402.7,40.09 402.7,40.09 403.51,40.09 403.51,38.22 404.24,38.22 404.24,38.22 404.71,38.22 404.71,36.35 405.58,36.35 405.58,36.35 406.79,36.35 406.79,34.47 407.19,34.47 407.19,32.6 407.79,32.6 407.79,32.6 408.73,32.6 408.73,32.6 408.86,32.6 408.86,30.73 409.53,30.73 409.53,28.85 409.6,28.85 409.6,28.85 410.87,28.85 410.87,26.98 442.99,26.98 442.99,25.11 449.28,25.11" class="sv-line" style="stroke: #4c78a8"/>
+    <polyline points="63.15,180.55 68.23,180.55 68.23,178.67 69.24,178.67 69.24,178.67 70.17,178.67 70.17,178.67 70.51,178.67 70.51,176.8 72.38,176.8 72.38,174.93 73.19,174.93 73.19,174.93 73.92,174.93 73.92,173.05 74.39,173.05 74.39,173.05 75.26,173.05 75.26,171.18 76.46,171.18 76.46,171.18 76.53,171.18 76.53,169.31 77,169.31 77,169.31 77.74,169.31 77.74,167.44 78.81,167.44 78.81,167.44 79.01,167.44 79.01,165.56 80.41,165.56 80.41,165.56 80.81,165.56 80.81,165.56 81.28,165.56 81.28,163.69 84.29,163.69 84.29,161.82 85.37,161.82 85.37,161.82 86.3,161.82 86.3,161.82 86.64,161.82 86.64,159.95 88.51,159.95 88.51,158.07 89.31,158.07 89.31,158.07 90.12,158.07 90.12,156.2 90.65,156.2 90.65,156.2 95,156.2 95,154.33 95.07,154.33 95.07,154.33 98.95,154.33 98.95,154.33 99.89,154.33 99.89,152.45 124.05,152.45 124.05,150.58 125.52,150.58 125.52,150.58 130.14,150.58 130.14,148.71 131.14,148.71 131.14,148.71 132.08,148.71 132.08,148.71 132.41,148.71 132.41,146.84 134.28,146.84 134.28,144.96 135.09,144.96 135.09,144.96 135.82,144.96 135.82,143.09 136.29,143.09 136.29,143.09 137.16,143.09 137.16,141.22 138.3,141.22 138.3,141.22 148.87,141.22 148.87,141.22 149.81,141.22 149.81,139.35 152.82,139.35 152.82,137.47 153.83,137.47 153.83,137.47 154.76,137.47 154.76,137.47 155.1,137.47 155.1,135.6 156.9,135.6 156.9,133.73 157.77,133.73 157.77,133.73 158.44,133.73 158.44,131.85 158.98,131.85 158.98,131.85 159.78,131.85 159.78,129.98 160.99,129.98 160.99,129.98 168.35,129.98 168.35,128.11 168.41,128.11 168.41,128.11 172.3,128.11 172.3,128.11 173.23,128.11 173.23,126.24 176.24,126.24 176.24,124.36 177.31,124.36 177.31,124.36 178.25,124.36 178.25,124.36 178.59,124.36 178.59,122.49 180.53,122.49 180.53,120.62 181.46,120.62 181.46,120.62 182.2,120.62 182.2,118.75 182.94,118.75 182.94,118.75 183.81,118.75 183.81,116.87 184.81,116.87 184.81,116.87 185.41,116.87 185.41,115 186.15,115 186.15,115 193.84,115 193.84,113.13 209.3,113.13 209.3,111.25 213.25,111.25 213.25,111.25 214.19,111.25 214.19,109.38 217.13,109.38 217.13,107.51 218.2,107.51 218.2,107.51 219.07,107.51 219.07,107.51 219.41,107.51 219.41,105.64 221.28,105.64 221.28,103.76 222.08,103.76 222.08,103.76 222.82,103.76 222.82,101.89 223.29,101.89 223.29,101.89 224.16,101.89 224.16,100.02 225.3,100.02 225.3,98.15 225.36,98.15 225.36,98.15 225.76,98.15 225.76,98.15 231.25,98.15 231.25,96.27 235.13,96.27 235.13,96.27 236.07,96.27 236.07,94.4 239.08,94.4 239.08,92.53 240.09,92.53 240.09,92.53 241.02,92.53 241.02,92.53 241.36,92.53 241.36,90.65 243.23,90.65 243.23,88.78 244.03,88.78 244.03,88.78 248.72,88.78 248.72,86.91 255.68,86.91 255.68,86.91 259.56,86.91 259.56,86.91 260.5,86.91 260.5,85.04 263.44,85.04 263.44,83.16 264.51,83.16 264.51,83.16 265.45,83.16 265.45,83.16 265.78,83.16 265.78,81.29 267.59,81.29 267.59,79.42 268.39,79.42 268.39,79.42 269.13,79.42 269.13,77.55 269.6,77.55 269.6,77.55 270.47,77.55 270.47,75.67 271.67,75.67 271.67,75.67 295.09,75.67 295.09,73.8 298.98,73.8 298.98,73.8 299.91,73.8 299.91,71.93 318.92,71.93 318.92,70.05 322.87,70.05 322.87,70.05 323.74,70.05 323.74,68.18 326.75,68.18 326.75,66.31 327.75,66.31 327.75,66.31 328.69,66.31 328.69,66.31 329.02,66.31 329.02,64.44 330.83,64.44 330.83,62.56 331.7,62.56 331.7,62.56 332.44,62.56 332.44,60.69 332.9,60.69 332.9,60.69 338.12,60.69 338.12,58.82 338.39,58.82 338.39,58.82 343.41,58.82 343.41,56.95 344.42,56.95 344.42,56.95 345.35,56.95 345.35,56.95 345.69,56.95 345.69,55.07 347.56,55.07 347.56,53.2 348.36,53.2 348.36,53.2 349.57,53.2 349.57,53.2 349.9,53.2 349.9,51.33 352.85,51.33 352.85,49.45 353.92,49.45 353.92,49.45 356.93,49.45 356.93,47.58 358.33,47.58 358.33,47.58 362.28,47.58 362.28,47.58 362.82,47.58 362.82,45.71 394.67,45.71 394.67,45.71 394.87,45.71 394.87,43.84 398.55,43.84 398.55,41.96 399.62,41.96 399.62,41.96 400.49,41.96 400.49,41.96 400.83,41.96 400.83,40.09 402.7,40.09 402.7,38.22 403.51,38.22 403.51,38.22 404.24,38.22 404.24,36.35 404.71,36.35 404.71,36.35 405.58,36.35 405.58,34.47 406.79,34.47 406.79,32.6 407.19,32.6 407.19,32.6 407.79,32.6 407.79,30.73 408.73,30.73 408.73,28.85 408.86,28.85 408.86,28.85 409.53,28.85 409.53,28.85 409.6,28.85 409.6,26.98 410.87,26.98 410.87,26.98 442.99,26.98 442.99,25.11 449.28,25.11" class="sv-line" style="stroke: #f58518"/>
+    <text x="54.14" y="218" text-anchor="end" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="54.14" y="180.55" text-anchor="end" dominant-baseline="central" class="sv-axis">20</text>
+    <text x="54.14" y="143.09" text-anchor="end" dominant-baseline="central" class="sv-axis">40</text>
+    <text x="54.14" y="105.64" text-anchor="end" dominant-baseline="central" class="sv-axis">60</text>
+    <text x="54.14" y="68.18" text-anchor="end" dominant-baseline="central" class="sv-axis">80</text>
+    <text x="54.14" y="30.73" text-anchor="end" dominant-baseline="central" class="sv-axis">100</text>
+    <text x="101.29" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">30</text>
+    <text x="168.21" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">40</text>
+    <text x="235.13" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">50</text>
+    <text x="302.05" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">60</text>
+    <text x="368.98" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">70</text>
+    <text x="435.9" y="231" text-anchor="middle" dominant-baseline="central" class="sv-axis">80</text>
+    <text x="255.21" y="257" text-anchor="middle" dominant-baseline="central" class="sv-axistitle">log₂ X₀ (every n ≤ X₀ is known to reach 1)</text>
+    <text x="13" y="115" text-anchor="middle" dominant-baseline="central" transform="rotate(270 13 115)" class="sv-axistitle">fewest possible climbs</text>
+    <rect x="465.28" y="14" width="12" height="12" rx="2" class="sv-rect sv-swatch" style="fill: #4c78a8"/>
+    <text x="483.28" y="20" text-anchor="start" dominant-baseline="central" class="sv-legend">Lean</text>
+    <rect x="465.28" y="34" width="12" height="12" rx="2" class="sv-rect sv-swatch" style="fill: #f58518"/>
+    <text x="483.28" y="40" text-anchor="start" dominant-baseline="central" class="sv-legend">Hercher</text>
+  </g>
+</svg>
+<figcaption>The fewest climbs (runs) that a nontrivial cycle can have, against the verification bound X₀ (log scale): by the route proved in Lean (Hercher&#x27;s Theorem 21 in our form, with the climbs outside its window charged four at a time, on the strip of lattice points), and by Hercher&#x27;s full method (every published test, his Theorem 14 included, run in Python with the measure proved in Lean). The thin lines mark where Lean proves it: from the kernel&#x27;s own checks, to 2²⁸ (31 climbs), 2³¹ (35), 2³⁶ (41) and 2³⁸ (44), and assuming a verification, at Simons and de Weger&#x27;s 5·2⁶⁰ (78), Hercher&#x27;s 695·2⁶⁰ (92), Barina&#x27;s 2⁷¹ (92) and 2⁷⁷ (102), which nobody has reached yet. Elsewhere the lines show what the same methods would give. Neither line is always lower: the Lean line charges a few climbs outside the window more tightly than Hercher&#x27;s Theorem 14, while his sharper floors inside the window, and his charge for long stretches, win elsewhere. The long flat stretches end where a fraction N/K very close to log₂ 3 has to be ruled out, since a cycle with those N and K would have 2^N and 3^K unusually close: for example K = 397,573,379 at 2^33.6, K = 6,586,818,670 at 2^37.1, K = 130,441,933,147,714,940 at 2^59.0, and the denominators of the 43rd and 45th convergents at 2^73.8 and 2^81.1. Each step is at the least multiple of 0.01 bits that suffices, computed by cycles/lean_hcert.py with quads (Lean) and cycles/run_mcycles.py (Hercher); RESULTS.md gives the commands.</figcaption></figure>
+<p>mmusson/collatz checks every <span class="m"><span class="nw"><var>n</var> &lt; 293,601,280</span></span> in the kernel, a little beyond <span class="m"><span class="nw short">2<sup>28</sup></span></span>, with a residue sieve of its own. From that it proves the same <span class="m"><span class="nw short"><var class="in">K</var> ≥ 47,468</span></span> with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at <span class="m"><span class="nw short">2<sup>24</sup></span></span>, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, <code>mcycle_bound_uncond</code> is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.</p>
+<h2 id="the-lean-development">The Lean development</h2>
+<figure class="diagram" role="img" aria-label="The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel&#x27;s own check below 2²⁸ (or 2³¹, 2³³, 2³⁶, 2³⁸) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher&#x27;s window two at a time, for one more climb at 2²⁸, and Quads four at a time, for two more at 2³⁸. Musson is copied from mmusson/collatz."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-ffc8cfc4" width="1058" height="1343.4" viewBox="0 0 1058 1343.4">
+<style>
+<![CDATA[
+  .sv-d-ffc8cfc4 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-ffc8cfc4 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-ffc8cfc4 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-ffc8cfc4 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-ffc8cfc4 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-ffc8cfc4 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-ffc8cfc4 .file { fill: rgb(var(--tint) / .14); stroke: var(--teal); }
+    .sv-d-ffc8cfc4 .main { fill: rgb(var(--tint) / .14); stroke: var(--rose); font-weight: 600; }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-ffc8cfc4" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
     <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
   </marker>
 </defs>
-  <path d="M 162.01 68.2 L 172.08 106.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 187.36 150.4 L 203.57 188.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 235.32 250.8 L 257.8 288.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 290.56 333 L 324.41 371" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 358.85 415.2 L 384.24 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 288.95 415.2 L 194.14 453.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 383 497.4 L 355.5 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 409.27 68.2 L 409.27 73.2 Q 409.27 78.2 410.72 82.98 L 517.47 434 Q 520.08 442.61 520.08 451.61 L 520.08 497.81 Q 520.08 506.81 511.13 507.73 L 343.91 524.89 Q 338.94 525.4 338.94 530.4 L 338.94 535.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 459.09 393.1 L 594 469.7" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 594 480.9 L 444.12 639.7" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 336.71 579.6 L 331.91 617.6" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 334.55 661.8 L 343.9 699.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 420.39 68.2 L 420.39 73.2 Q 420.39 78.2 421.82 82.99 L 527.39 435.17 Q 529.97 443.8 529.97 452.8 L 529.97 499 Q 529.97 508 526.45 516.28 L 463.61 664.11 Q 460.09 672.4 451.21 673.9 L 362.66 688.96 Q 357.73 689.8 357.73 694.8 L 357.73 699.8" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 322.69 744 L 276.87 782" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 226.39 826.2 L 185.4 864.2" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 181.03 908.4 L 214.5 946.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <path d="M 692.44 68.2 L 692.44 73.2 Q 692.44 78.2 690.9 82.96 L 477.1 745.44 Q 474.33 754 467.29 759.61 L 249.14 933.29 Q 245.23 936.4 245.23 941.4 L 245.23 946.4" class="sv-edge" marker-end="url(#sauv-arrow-a2201e42)"/>
-  <rect x="41.16" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="62.94" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="101.87" y="188.4" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
-  <rect x="155.87" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="229.09" y="371" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="24" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
-  <rect x="284" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="301.72" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="224.5" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
-  <rect x="594" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="588.69" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="214.12" y="617.6" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="234.33" y="699.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="135.23" y="782" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="46.56" y="864.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
-  <rect x="118.97" y="946.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
-  <text x="156.16" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Trajectory.lean: 2ᵗ Tᵗ(n)</text>
-  <text x="156.16" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">= 3ᵒ n + g, affine</text>
-  <text x="177.94" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Floor.lean: facts F1 and</text>
-  <text x="177.94" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">F2, merge</text>
-  <text x="216.87" y="201.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Checker.lean: the</text>
-  <text x="216.87" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">checker, cover and</text>
-  <text x="216.87" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">coverWith</text>
-  <text x="270.87" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Sound.lean: check_sound</text>
-  <text x="270.87" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">and split_sound</text>
-  <text x="344.09" y="384" text-anchor="middle" dominant-baseline="central" class="sv-label">Window.lean: pigeonhole</text>
-  <text x="344.09" y="402.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and logs, window</text>
-  <text x="139" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">C066: split kernel check,</text>
-  <text x="139" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">the window at 0.66</text>
-  <text x="399" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Run.lean: the kernel run</text>
-  <text x="399" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">at 3/4</text>
-  <text x="416.72" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Logs.lean: log 2 and log</text>
-  <text x="416.72" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">3 to 30 and 45 places</text>
-  <text x="339.5" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Bound.lean: Farey step,</text>
-  <text x="339.5" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycle_bound</text>
-  <text x="709" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Runs.lean: runs,</text>
-  <text x="709" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Corollary 5, Lemma 7</text>
-  <text x="703.69" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Musson: the measure</text>
-  <text x="703.69" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">gap_all59</text>
-  <text x="329.12" y="630.6" text-anchor="middle" dominant-baseline="central" class="sv-label">KBound.lean: K below K₁,</text>
-  <text x="329.12" y="648.8" text-anchor="middle" dominant-baseline="central" class="sv-label">from the measure</text>
-  <text x="349.33" y="712.8" text-anchor="middle" dominant-baseline="central" class="sv-label">MStrip.lean: the strip</text>
-  <text x="349.33" y="731" text-anchor="middle" dominant-baseline="central" class="sv-label">and the kill</text>
-  <text x="250.23" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">MCert82.lean: 10 points,</text>
-  <text x="250.23" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">kernel-checked</text>
-  <text x="161.56" y="877.2" text-anchor="middle" dominant-baseline="central" class="sv-label">MCycles.lean:</text>
-  <text x="161.56" y="895.4" text-anchor="middle" dominant-baseline="central" class="sv-label">no_small_mcycles</text>
-  <text x="233.97" y="959.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Measure.lean:</text>
-  <text x="233.97" y="977.6" text-anchor="middle" dominant-baseline="central" class="sv-label">mcycle_bound, m ≥ 83</text>
+  <path d="M 342.54 68.2 L 245.46 106.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 213.21 150.4 L 254.83 188.4" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 311.21 250.8 L 338.27 288.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 380.21 333 L 425.29 371" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 407.81 415.2 L 332.69 453.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 477.71 415.2 L 522.79 453.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 289 497.4 L 289 535.4" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 254 44.03 L 259 44.03 Q 264 44.03 259.14 45.19 L 60.9 92.27 Q 52.14 94.35 52.14 103.35 L 52.14 149.55 Q 52.14 158.55 54.58 167.21 L 162.64 551.01 Q 164 555.82 169 555.82 L 174 555.82" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 566.5 393.1 L 744 475.3" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 829.87 497.4 L 829.87 502.4 Q 829.87 507.4 824.88 507.7 L 535.48 524.87 Q 526.5 525.4 518.89 530.21 L 400.73 604.93 Q 396.5 607.6 396.5 612.6 L 396.5 617.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 341.44 579.6 L 325.56 617.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 357.82 661.8 L 438.13 699.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 147.83 68.2 L 147.83 73.2 Q 147.83 78.2 142.94 79.25 L 72.8 94.31 Q 64 96.2 64 105.2 L 64 151.4 Q 64 160.4 66.04 169.17 L 161.96 580.83 Q 164 589.6 168.68 597.29 L 209.32 664.11 Q 214 671.8 222.95 672.77 L 374.9 689.26 Q 379.87 689.8 379.87 694.8 L 379.87 699.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 452.7 744 L 547.92 782" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 555.91 826.2 L 481.82 864.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 441.37 908.4 L 445.91 946.4" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 907.73 68.2 L 907.73 73.2 Q 907.73 78.2 905.58 82.71 L 737.87 435.07 Q 734 443.2 734 452.2 L 734 498.4 Q 734 507.4 742.29 510.91 L 768.21 521.89 Q 776.5 525.4 776.5 534.4 L 776.5 580.6 Q 776.5 589.6 774.63 598.4 L 725.87 827.4 Q 724 836.2 715.99 840.31 L 571.74 914.29 Q 563.73 918.4 554.86 919.94 L 464.75 935.55 Q 459.82 936.4 459.82 941.4 L 459.82 946.4" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 888.13 497.4 L 707.29 535.4" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 637.39 579.6 L 599 617.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 652.71 68.2 L 652.71 73.2 Q 652.71 78.2 657.66 78.93 L 762.82 94.49 Q 771.73 95.8 775.94 103.76 L 815.85 179.15 Q 820.06 187.1 820.06 196.1 L 820.06 242.3 Q 820.06 251.3 816.23 259.45 L 733.89 434.66 Q 730.06 442.8 730.06 451.8 L 730.06 498 Q 730.06 507 738.35 510.51 L 764.27 521.49 Q 772.56 525 772.56 534 L 772.56 580.2 Q 772.56 589.2 763.65 590.46 L 647.65 606.9 Q 642.7 607.6 642.7 612.6 L 642.7 617.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 136.28 68.2 L 136.28 73.2 Q 136.28 78.2 131.45 79.52 L 69.65 96.37 Q 60.96 98.74 60.96 107.74 L 60.96 153.94 Q 60.96 162.94 67 169.62 L 219.93 338.86 Q 225.96 345.54 232.84 351.34 L 316.58 421.94 Q 323.46 427.74 332.28 429.56 L 402.15 443.93 Q 410.96 445.74 412.35 454.63 L 419.58 501.05 Q 420.96 509.94 427.98 515.57 L 516.44 586.51 Q 523.46 592.14 531.56 596.07 L 550.8 605.42 Q 555.3 607.6 555.3 612.6 L 555.3 617.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 564.05 661.8 L 564.05 666.8 Q 564.05 671.8 562.33 676.5 L 537.09 745.55 Q 534 754 525.06 755.01 L 378.92 771.44 Q 373.95 772 373.95 777 L 373.95 782" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 409 744 L 357.82 782" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 350.93 826.2 L 350.93 831.2 Q 350.93 836.2 346.43 838.38 L 321.83 850.28 Q 313.73 854.2 314.33 863.18 L 322.95 991.62 Q 323.55 1000.6 332.42 1002.12 L 423.47 1017.75 Q 428.39 1018.6 428.39 1023.6 L 428.39 1028.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 640.67 661.8 L 867.33 782" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 524 732.95 L 794 793.05" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 869.84 826.2 L 515.79 1028.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 454.88 990.6 L 472.09 1028.6" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 236.56 579.6 L 236.56 584.6 Q 236.56 589.6 232.07 591.81 L 210.12 602.59 Q 202.05 606.56 202.05 615.56 L 202.05 761.96 Q 202.05 770.96 202.79 779.93 L 229 1095.82 Q 229.42 1100.8 229.42 1105.8 L 229.42 1110.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 428.39 1072.8 L 354 1132.9" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 435.74 68.2 L 535.67 128.3" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 196.92 150.4 L 196.92 155.4 Q 196.92 160.4 192.53 162.8 L 171.9 174.08 Q 164 178.4 164 187.4 L 164 580.6 Q 164 589.6 165.79 598.42 L 212.21 827.38 Q 214 836.2 218.27 844.12 L 342.82 1074.88 Q 347.09 1082.8 356.06 1083.63 L 536.1 1100.34 Q 541.08 1100.8 541.08 1105.8 L 541.08 1110.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 515.79 1072.8 L 528.32 1110.8" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 434 1132.9 L 304 1215.1" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 562.44 1155 L 585.56 1193" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 365.3 744 L 365.3 749 Q 365.3 754 360.34 754.59 L 222.94 770.94 Q 214 772 211.38 780.61 L 116.62 1092.19 Q 114 1100.8 114 1109.8 L 114 1156 Q 114 1165 122.8 1166.87 L 193.97 1181.96 Q 198.86 1183 198.86 1188 L 198.86 1193" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 662.37 150.4 L 687.3 197.5" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 584 220.91 L 579 220.91 Q 574 220.91 576.5 225.24 L 735.37 500.85 Q 739.87 508.65 748.16 512.16 L 774.08 523.14 Q 782.37 526.65 782.37 535.65 L 782.37 581.85 Q 782.37 590.85 780.5 599.65 L 731.74 828.64 Q 729.87 837.45 725.75 845.45 L 607.08 1076.04 Q 602.96 1084.05 594.01 1084.98 L 438.82 1101.11 Q 429.87 1102.05 427.11 1110.61 L 366.78 1298.14 Q 365.25 1302.9 360.25 1302.9 L 355.25 1302.9" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 202.78 1237.2 L 226.47 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 357.09 1050.7 L 352.09 1050.7 Q 347.09 1050.7 347.83 1055.65 L 362.68 1156.1 Q 364 1165 364.09 1174 L 365.2 1286.7 Q 365.25 1291.7 360.25 1291.7 L 355.25 1291.7" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 271.52 579.6 L 271.52 584.6 Q 271.52 589.6 266.75 591.09 L 222.59 604.91 Q 214 607.6 214 616.6 L 214 827.2 Q 214 836.2 218.44 844.03 L 359.56 1092.97 Q 364 1100.8 364 1109.8 L 364 1156 Q 364 1165 359.32 1172.69 L 318.68 1239.51 Q 314 1247.2 305.27 1249.37 L 246.56 1263.99 Q 241.71 1265.2 241.71 1270.2 L 241.71 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 650.66 150.4 L 650.66 155.4 Q 650.66 160.4 645.94 162.07 L 582.49 184.5 Q 574 187.5 574 196.5 L 574 242.7 Q 574 251.7 578.77 259.33 L 729.23 499.77 Q 734 507.4 742.29 510.91 L 768.21 521.89 Q 776.5 525.4 775.85 534.38 L 724.65 1238.22 Q 724 1247.2 717.12 1253.01 L 706.51 1261.97 Q 702.69 1265.2 702.69 1270.2 L 702.69 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 306.48 579.6 L 306.48 584.6 Q 306.48 589.6 301.58 590.61 L 219.26 607.53 Q 210.44 609.34 210.44 618.34 L 210.44 828.94 Q 210.44 837.94 214.88 845.77 L 356 1094.71 Q 360.44 1102.54 365.85 1109.73 L 465.04 1241.74 Q 470.44 1248.94 479.37 1250.08 L 592.85 1264.57 Q 597.81 1265.2 597.81 1270.2 L 597.81 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 472.09 1072.8 L 472.09 1077.8 Q 472.09 1082.8 467.41 1084.55 L 432.43 1097.65 Q 424 1100.8 424 1109.8 L 424 1156 Q 424 1165 428.68 1172.69 L 469.32 1239.51 Q 474 1247.2 482.94 1248.21 L 627.8 1264.64 Q 632.77 1265.2 632.77 1270.2 L 632.77 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <path d="M 612.78 1237.2 L 667.73 1275.2" class="sv-edge" marker-end="url(#sauv-arrow-ffc8cfc4)"/>
+  <rect x="284" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="74" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="174" y="188.4" width="230" height="62.4" rx="6" class="sv-node sv-rect file"/>
+  <rect x="239" y="288.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="336.5" y="371" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="434" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="174" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="24" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="174" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="744" y="453.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="804" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="224" y="617.6" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="294" y="699.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="484" y="782" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="323.73" y="864.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="333.55" y="946.4" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="536.5" y="535.4" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="544" y="24" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="484" y="617.6" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="224" y="782" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="794" y="782" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="357.09" y="1028.6" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="124" y="1110.8" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="535.67" y="106.2" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="584" y="197.5" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="434" y="1110.8" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="484" y="1193" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="74" y="1193" width="230" height="44.2" rx="6" class="sv-node sv-rect file"/>
+  <rect x="125.25" y="1275.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <rect x="535.25" y="1275.2" width="230" height="44.2" rx="6" class="sv-node sv-rect main"/>
+  <text x="399" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Trajectory.lean: 2ᵗ Tᵗ(n)</text>
+  <text x="399" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">= 3ᵒ n + g, affine</text>
+  <text x="189" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Floor.lean: facts F1 and</text>
+  <text x="189" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">F2, merge</text>
+  <text x="289" y="201.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Checker.lean: the</text>
+  <text x="289" y="219.6" text-anchor="middle" dominant-baseline="central" class="sv-label">checker, cover and</text>
+  <text x="289" y="237.8" text-anchor="middle" dominant-baseline="central" class="sv-label">coverWith</text>
+  <text x="354" y="301.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Sound.lean: check_sound</text>
+  <text x="354" y="320" text-anchor="middle" dominant-baseline="central" class="sv-label">and split_sound</text>
+  <text x="451.5" y="384" text-anchor="middle" dominant-baseline="central" class="sv-label">Window.lean: pigeonhole</text>
+  <text x="451.5" y="402.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and logs, window</text>
+  <text x="549" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">C066: split kernel check,</text>
+  <text x="549" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">the window at 0.66</text>
+  <text x="289" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Run.lean: the kernel run</text>
+  <text x="289" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">at 3/4</text>
+  <text x="139" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Logs.lean: log 2 and log</text>
+  <text x="139" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">3 to 30, 45, 55 places</text>
+  <text x="289" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Bound.lean: Farey step,</text>
+  <text x="289" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">cycle_bound</text>
+  <text x="859" y="466.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Runs.lean: runs,</text>
+  <text x="859" y="484.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Corollary 5, Lemma 7</text>
+  <text x="919" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Musson: the measure</text>
+  <text x="919" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">gap_all59</text>
+  <text x="339" y="630.6" text-anchor="middle" dominant-baseline="central" class="sv-label">KBound.lean: K below K₁,</text>
+  <text x="339" y="648.8" text-anchor="middle" dominant-baseline="central" class="sv-label">from the measure</text>
+  <text x="409" y="712.8" text-anchor="middle" dominant-baseline="central" class="sv-label">MStrip.lean: the strip</text>
+  <text x="409" y="731" text-anchor="middle" dominant-baseline="central" class="sv-label">and the kill</text>
+  <text x="599" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">MCert82.lean: 10 points,</text>
+  <text x="599" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">kernel-checked</text>
+  <text x="438.73" y="877.2" text-anchor="middle" dominant-baseline="central" class="sv-label">MCycles.lean:</text>
+  <text x="438.73" y="895.4" text-anchor="middle" dominant-baseline="central" class="sv-label">no_small_mcycles</text>
+  <text x="448.55" y="959.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Measure.lean:</text>
+  <text x="448.55" y="977.6" text-anchor="middle" dominant-baseline="central" class="sv-label">mcycle_bound, m ≥ 83</text>
+  <text x="651.5" y="548.4" text-anchor="middle" dominant-baseline="central" class="sv-label">Climbs.lean: run starts,</text>
+  <text x="651.5" y="566.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Corollary 5 per climb</text>
+  <text x="659" y="37" text-anchor="middle" dominant-baseline="central" class="sv-label">Block.lean: the window</text>
+  <text x="659" y="55.2" text-anchor="middle" dominant-baseline="central" class="sv-label">and two floors</text>
+  <text x="599" y="630.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Thm21.lean: Theorem 21,</text>
+  <text x="599" y="648.8" text-anchor="middle" dominant-baseline="central" class="sv-label">hkill, hsearch</text>
+  <text x="339" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">HCert91.lean: 707 points,</text>
+  <text x="339" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">kernel-checked</text>
+  <text x="909" y="795" text-anchor="middle" dominant-baseline="central" class="sv-label">HCert101At77.lean: 1,329</text>
+  <text x="909" y="813.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2⁷⁷</text>
+  <text x="472.09" y="1041.6" text-anchor="middle" dominant-baseline="central" class="sv-label">Hercher.lean: m ≥ 92; m ≥</text>
+  <text x="472.09" y="1059.8" text-anchor="middle" dominant-baseline="central" class="sv-label">102 at 2⁷⁷</text>
+  <text x="239" y="1123.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Classic.lean: each paper</text>
+  <text x="239" y="1142" text-anchor="middle" dominant-baseline="central" class="sv-label">from its own floor</text>
+  <text x="650.67" y="119.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Reach.lean: the residue</text>
+  <text x="650.67" y="137.4" text-anchor="middle" dominant-baseline="central" class="sv-label">tree, made sound</text>
+  <text x="699" y="210.5" text-anchor="middle" dominant-baseline="central" class="sv-label">Reach28 and Sieve28:</text>
+  <text x="699" y="228.7" text-anchor="middle" dominant-baseline="central" class="sv-label">every n &lt; 2²⁸ reaches 1</text>
+  <text x="549" y="1123.8" text-anchor="middle" dominant-baseline="central" class="sv-label">Pairs.lean: two climbs at</text>
+  <text x="549" y="1142" text-anchor="middle" dominant-baseline="central" class="sv-label">a time</text>
+  <text x="599" y="1206" text-anchor="middle" dominant-baseline="central" class="sv-label">Quads.lean: four climbs</text>
+  <text x="599" y="1224.2" text-anchor="middle" dominant-baseline="central" class="sv-label">at a time</text>
+  <text x="189" y="1206" text-anchor="middle" dominant-baseline="central" class="sv-label">PCert30At28.lean: 583</text>
+  <text x="189" y="1224.2" text-anchor="middle" dominant-baseline="central" class="sv-label">points at 2²⁸</text>
+  <text x="240.25" y="1288.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Uncond.lean: m ≥ 31, K ≥</text>
+  <text x="240.25" y="1306.4" text-anchor="middle" dominant-baseline="central" class="sv-label">47,468, no hypothesis</text>
+  <text x="650.25" y="1288.2" text-anchor="middle" dominant-baseline="central" class="sv-label">Uncond36 and 38,</text>
+  <text x="650.25" y="1306.4" text-anchor="middle" dominant-baseline="central" class="sv-label">optional: m ≥ 44 at 2³⁸</text>
 </svg>
-<figcaption>The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems. Musson is copied from mmusson/collatz.</figcaption></figure>
+<figcaption>The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel&#x27;s own check below 2²⁸ (or 2³¹, 2³³, 2³⁶, 2³⁸) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher&#x27;s window two at a time, for one more climb at 2²⁸, and Quads four at a time, for two more at 2³⁸. Musson is copied from mmusson/collatz.</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -307,13 +606,13 @@
 </tr>
 <tr>
 <td><code>Cycles/Logs.lean</code></td>
-<td>64</td>
-<td>log 2 and log 3 to 30 and to 45 decimal places</td>
+<td>80</td>
+<td>log 2 and log 3 to 30, 45 and 55 decimal places</td>
 </tr>
 <tr>
 <td><code>Cycles/Bound.lean</code></td>
-<td>89</td>
-<td><code>farey</code> and <code>cycle_bound</code></td>
+<td>124</td>
+<td><code>farey</code>, <code>bound_of_window</code>, <code>cycle_bound</code>; <code>cycle_bound_at_77</code></td>
 </tr>
 <tr>
 <td><code>Cycles/C066.lean</code>, <code>Cycles/C066/</code></td>
@@ -332,8 +631,8 @@
 </tr>
 <tr>
 <td><code>Cycles/MStrip.lean</code></td>
-<td>153</td>
-<td><code>strip_ineqs</code>, <code>A_mono</code> and <code>kill</code></td>
+<td>187</td>
+<td><code>strip_ineqs</code> (<code>strip_ineqs_gen</code> for any floor), <code>A_mono</code> and <code>kill</code></td>
 </tr>
 <tr>
 <td><code>Cycles/MCert82.lean</code></td>
@@ -351,13 +650,113 @@
 <td><code>mcycle_bound</code></td>
 </tr>
 <tr>
+<td><code>Cycles/Climbs.lean</code></td>
+<td>328</td>
+<td>the climb starts as a sequence; Corollary 5 climb by climb (<code>lam_le_sum_inv</code>)</td>
+</tr>
+<tr>
+<td><code>Cycles/Block.lean</code></td>
+<td>271</td>
+<td><code>max_window</code> and <code>two_floors</code>, on real sequences</td>
+</tr>
+<tr>
+<td><code>Cycles/Thm21.lean</code></td>
+<td>376</td>
+<td><code>thm21</code>, Hercher's Theorem 21 in our form; <code>hkill</code> and <code>hsearch</code>, for any floor</td>
+</tr>
+<tr>
+<td><code>Cycles/HCert91.lean</code></td>
+<td>generated</td>
+<td>the 707 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 91</span></span>, a row at a time</td>
+</tr>
+<tr>
+<td><code>Cycles/HCert101At77.lean</code></td>
+<td>generated</td>
+<td>the 1,329 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 101</span></span>, at <span class="m"><span class="nw short">2<sup>77</sup></span></span></td>
+</tr>
+<tr>
+<td><code>Cycles/HCert91Floor.lean</code></td>
+<td>generated</td>
+<td>the 2,071 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 91</span></span>, at <span class="m"><span class="nw short">695 · 2<sup>60</sup></span></span></td>
+</tr>
+<tr>
+<td><code>Cycles/Hercher.lean</code></td>
+<td>141</td>
+<td><code>no_mcycles_of</code>, the frame for any verification bound; <code>mcycle_bound_91</code>; <code>mcycle_bound_91_hercher</code>; <code>mcycle_bound_101_at_77</code></td>
+</tr>
+<tr>
+<td><code>Cycles/HCert77Floor.lean</code></td>
+<td>generated</td>
+<td>the 334 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 77</span></span>, at <span class="m"><span class="nw short">5 · 2<sup>60</sup></span></span></td>
+</tr>
+<tr>
+<td><code>Cycles/Classic.lean</code></td>
+<td>144</td>
+<td><code>cycle_bound_eliahou</code>, <code>eliahou_lengths</code>, <code>cycle_bound_hercher</code> and <code>mcycle_bound_sdw</code>: the classic bounds from their own hypotheses</td>
+</tr>
+<tr>
+<td><code>Cycles/Reach.lean</code></td>
+<td>323</td>
+<td>the residue tree, the jump table and their soundness (<code>treeK_sound</code>, <code>treeK_of_subK</code>)</td>
+</tr>
+<tr>
+<td><code>Cycles/Sieve28/</code></td>
+<td>generated</td>
+<td>16 files, each checking a range of the tree's 256 subtrees at depth 8</td>
+</tr>
+<tr>
+<td><code>Cycles/Reach28.lean</code></td>
+<td>generated</td>
+<td><code>reach_28</code>: every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>28</sup></span></span> reaches 1, by the kernel</td>
+</tr>
+<tr>
+<td><code>Cycles/Pairs.lean</code></td>
+<td>574</td>
+<td><code>lam_le_sum_g</code>, Corollary 5 exactly; <code>pair_le</code> and <code>arc_le</code>, two climbs at a time; <code>thm21_pairs</code>, <code>hsearchP</code> and <code>no_mcycles_of_pairs</code></td>
+</tr>
+<tr>
+<td><code>Cycles/Quads.lean</code></td>
+<td>455</td>
+<td><code>quad_le</code> and <code>arc4_le</code>, four climbs at a time; <code>thm21_quads</code> and <code>hsearchQ</code></td>
+</tr>
+<tr>
+<td><code>Cycles/PCert30At28.lean</code></td>
+<td>generated</td>
+<td>the 583 points of the strip at <span class="m"><span class="nw short"><var>m</var> = 30</span></span>, at <span class="m"><span class="nw short">2<sup>28</sup></span></span>, checked with pairs</td>
+</tr>
+<tr>
+<td><code>Cycles/Uncond.lean</code></td>
+<td>56</td>
+<td><code>cycle_bound_uncond</code> and <code>mcycle_bound_uncond</code>, with no hypothesis</td>
+</tr>
+<tr>
+<td><code>Cycles/Uncond31.lean</code></td>
+<td>52</td>
+<td>the same from the check to <span class="m"><span class="nw short">2<sup>31</sup></span></span> (<code>Sieve31/</code>, <code>Reach31.lean</code>, <code>HCert34At31.lean</code>), not in the default build</td>
+</tr>
+<tr>
+<td><code>Cycles/Uncond33.lean</code></td>
+<td>37</td>
+<td><span class="m"><span class="nw short"><var class="in">K</var> ≥ 190,537</span></span> from the check to <span class="m"><span class="nw short">2<sup>33</sup></span></span> (<code>Sieve33/</code>, <code>Reach33.lean</code>), not in the default build</td>
+</tr>
+<tr>
+<td><code>Cycles/Uncond38.lean</code></td>
+<td>53</td>
+<td>44 climbs and <span class="m"><span class="nw short"><var class="in">K</var> ≥ 190,537</span></span> from the check to <span class="m"><span class="nw short">2<sup>38</sup></span></span> (<code>Sieve38/</code>, <code>Reach38.lean</code>, <code>QCert43At38.lean</code>), not in the default build</td>
+</tr>
+<tr>
+<td><code>Cycles/Uncond36.lean</code></td>
+<td>51</td>
+<td>41 climbs and <span class="m"><span class="nw short"><var class="in">K</var> ≥ 190,537</span></span> from the check to <span class="m"><span class="nw short">2<sup>36</sup></span></span> (<code>Sieve36/</code>, <code>Reach36.lean</code>, <code>HCert40At36.lean</code>), not in the default build</td>
+</tr>
+<tr>
 <td><code>Musson/</code></td>
 <td>about 4,500</td>
 <td><code>gap_all59</code>, copied from mmusson/collatz</td>
 </tr>
 </tbody>
 </table>
-<p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 is not in the default build. It needs <code>lake build Cycles.C066</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
+<p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 and the checks to <span class="m"><span class="nw short">2<sup>31</sup></span></span>, <span class="m"><span class="nw short">2<sup>33</sup></span></span>, <span class="m"><span class="nw short">2<sup>36</sup></span></span> and <span class="m"><span class="nw short">2<sup>38</sup></span></span> are not in the default build. They need <code>lake build Cycles.C066</code>, <code>Cycles.Uncond31</code>, <code>Cycles.Uncond33</code>, <code>Cycles.Uncond36</code> and <code>Cycles.Uncond38</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/terras/"><span>Previous</span>Terras's theorem in Lean</a>
   <a class="next" href="/collatz/variants/"><span>Next</span>Other maps</a>

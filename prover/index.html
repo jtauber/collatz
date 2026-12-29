@@ -217,7 +217,51 @@
 <p>A third version, in Lean, uses exact integers in place of floating point and builds the same tree: 5,701, 82,663 and 1,092,945 nodes at <span class="m"><span class="nw short"><var class="in">c</var></span></span> = 7/10, 17/25 and 0.66. Lean proves it sound, and Lean's kernel runs it at <span class="m"><span class="nw short"><var class="in">c</var> = 3/4</span></span> and 0.66. The kernel is far too slow for the final run, so the Lean proof stops at Eliahou's bound (see <a href="../lean-cycles/">the cycle bound in Lean</a>).</p>
 <p>For comparison, Hercher needed five weeks on 8 cores for <span class="m"><span class="nw short"><var class="in">c</var> ≈ 0.406</span></span> at <span class="m"><span class="nw"><var>X</var>₀ = 1536·2<sup>60</sup></span></span>. His smaller <span class="m"><span class="nw short"><var>X</var>₀</span></span> makes his tree much bigger.</p>
 <h2 id="the-next-step-is-far-away">The next step is far away</h2>
-<p>The next denominator on the staircase is 890,638,885,193. Reaching it at <span class="m"><span class="nw short">2<sup>71</sup></span></span> would need <span class="m"><span class="nw short"><var class="in">c</var> ≈ 0.046</span></span>, about twelve times smaller than this proof achieves. Pushing <span class="m"><span class="nw short"><var class="in">c</var></span></span> down is not enough to get there. It would take much more verification, or a different idea.</p>
+<p>The next denominator on the staircase is 890,638,885,193. Reaching it at <span class="m"><span class="nw short">2<sup>71</sup></span></span> would need <span class="m"><span class="nw short"><var class="in">c</var> ≈ 0.046</span></span>, about twelve times smaller than this proof achieves. Pushing <span class="m"><span class="nw short"><var class="in">c</var></span></span> down that far is out of reach. More verification would do it instead: at <span class="m"><span class="nw short"><var class="in">c</var> = 3/4</span></span> the step needs <span class="m"><span class="nw"><var>X</var>₀ ≥ 2<sup>75.02</sup></span></span>, and at <span class="m"><span class="nw short">2<sup>77</sup></span></span> <a href="../lean-cycles/#ready-for-277">Lean already proves it</a>, conditionally on that verification.</p>
+<p>Since the window is <span class="m"><span class="nw short"><var class="in">c</var>/(3<var>X</var>₀)</span></span>, halving <span class="m"><span class="nw short"><var class="in">c</var></span></span> is worth exactly one bit of verification. That makes the staircase cheap to climb from the other side:</p>
+<table>
+<thead>
+<tr>
+<th><span class="m"><span class="nw short"><var>K</var></span></span> ≥</th>
+<th><span class="m"><span class="nw short"><var class="in">c</var> = 1</span></span> (Eliahou)</th>
+<th><span class="m"><span class="nw short"><var class="in">c</var> = 3/4</span></span> (three nodes)</th>
+<th><span class="m"><span class="nw short"><var class="in">c</var> = 0.54174</span></span> (this prover)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>72,057,431,991</td>
+<td><span class="m"><span class="nw short">2<sup>67.56</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>67.14</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>66.67</sup></span></span></td>
+</tr>
+<tr>
+<td>137,528,045,312</td>
+<td><span class="m"><span class="nw short">2<sup>71.88</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>71.47</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>71.00</sup></span></span></td>
+</tr>
+<tr>
+<td>890,638,885,193</td>
+<td><span class="m"><span class="nw short">2<sup>75.43</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>75.02</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>74.55</sup></span></span></td>
+</tr>
+<tr>
+<td>1,643,749,725,074</td>
+<td><span class="m"><span class="nw short">2<sup>78.33</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>77.92</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>77.45</sup></span></span></td>
+</tr>
+<tr>
+<td>2,396,860,564,955</td>
+<td><span class="m"><span class="nw short">2<sup>79.46</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>79.04</sup></span></span></td>
+<td><span class="m"><span class="nw short">2<sup>78.57</sup></span></span></td>
+</tr>
+</tbody>
+</table>
+<p>A verification only 0.47 bits beyond Barina's would make this prover's bound a three-node check.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/m-cycles/"><span>Previous</span>Cycles with few climbs</a>
   <a class="next" href="/collatz/certainty/"><span>Next</span>Certainty</a>
