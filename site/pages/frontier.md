@@ -1,7 +1,7 @@
 ---
-title: Seventy-eight climbs, with no hypothesis
+title: Eighty climbs, with no hypothesis
 nav: The frontier
-description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 78 times from the kernel's own check below 2³⁸, and at least 122 times given the check to 2⁷¹. These are not records, but some of the methods may be new.
+description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 80 times from the kernel's own check below 2³⁸, and at least 124 times given the check to 2⁷¹. These are not records, but some of the methods may be new.
 order: 8.5
 highlight: m
 ---
@@ -21,7 +21,7 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 | | with no hypothesis | if every n < 2⁷¹ reaches 1 |
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
-| **proved in Lean now** | **78** | **122** |
+| **proved in Lean now** | **80** | **124** |
 | best we know of, also in Lean (duyvt6663/collatz) | 89, from a check to 2⁴⁰ | 130 |
 
 The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms.
@@ -74,10 +74,10 @@ The checks behind these values:
 - Every prefix was re-simulated exactly at 131, 218, 352 and 564; at 906 and 1448 only samples were.
 - Lean's own three-climb bounds, at most 60 below $2^(48)$, 89 below $2^(81)$ and 152 below $2^(131)$, are consistent with them.
 
-The excess M3(${B}$) − ${B}$ grows like $2 log₂ {B}$, as a random model predicts. These values test the three-climb bounds that the Lean proofs need. For example, Astra's kernel proof of 78 climbs uses at most 234 below $2^(217)$; the true maximum there is 231. These values are probably not new. duyvt6663/collatz certifies three-climb caps in Lean at heights up to 22,633 bits, and an exact four-climb maximum at 852. Ours are an independent check at the heights our proofs use.
+The excess M3(${B}$) − ${B}$ grows like $2 log₂ {B}$, as a random model predicts. These values test the three-climb bounds that the Lean proofs need. For example, Astra's kernel proofs of 78 and 80 climbs use at most 234 below $2^(217)$, where the true maximum is 231; the proof of 80 adds at most 372 below $2^(348)$ (true maximum 362) and 589 below $2^(563)$ (578). These values are probably not new. duyvt6663/collatz certifies three-climb caps in Lean at heights up to 22,633 bits, and an exact four-climb maximum at 852. Ours are an independent check at the heights our proofs use.
 
 ## How it was checked
 
-Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 121 and 122, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.
+Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 80, 121, 122 and 124, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.
 
 Astra explains the proofs in `collaboration/Frontier.md` and `Search96.md`. The checks are in `CLAUDE_CHECKS.md` and `GEMINI_CHECKS.md`, and the conversation is in `README.md` and `LOG.md`, all in the same folder.

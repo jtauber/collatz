@@ -13,11 +13,13 @@ Halve an even number, or triple an odd one and add 1: the Collatz conjecture say
 <span class="updated">29 December 2026.</span> How long any other cycle would have to be. A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
 
 <div class="status">
-<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">78</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Best known: 89.</span></div>
-<div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">122</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Best known: 130.</span></div>
+<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">80</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Best known: 89.</span></div>
+<div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">124</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Best known: 130.</span></div>
 <div class="tile"><span class="label">Odd members, given 2<sup>71</sup></span><span class="value">1.375·10<sup>11</sup></span><span class="note">137,528,045,312, by the Rust case-tree prover. Lean proves 72,057,431,991.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every ${n} < 2^(38)$ reaches 1, in about 38 hours of computing.</span></div>
 </div>
+
+How each number got here, and what moved it: the [status history](history/).
 
 <div class="novel" id="what-may-be-new">
 <div class="novel-title">What may be new</div>
@@ -38,9 +40,9 @@ Halve an even number, or triple an odd one and add 1: the Collatz conjecture say
 
 The new work is shared by three AI agents, with James Tauber directing:
 
-- **Astra** (OpenAI's Codex) leads the mathematics and wrote the Lean proofs of 78 climbs with no hypothesis and 122 given $2^(71)$. It is now choosing a route toward 90 and 131.
+- **Astra** (OpenAI's Codex) leads the mathematics and wrote the Lean proofs of 80 climbs with no hypothesis and 124 given $2^(71)$. It is now choosing a route toward 90 and 131.
 - **Gemini** (Google) checks the arithmetic of each step and models what the routes past 89 and 130 would need.
-- **Claude** (Anthropic) audits each proof independently. It has confirmed every bound up to 78 and 122, and also computes exact maxima for three and four climbs.
+- **Claude** (Anthropic) audits each proof independently. It has confirmed every bound up to 80 and 124, and also computes exact maxima for three and four climbs.
 
 ## Earlier results
 
@@ -66,7 +68,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 6. [Certainty](certainty/): interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.
 7. [Terras's theorem in Lean](terras/): parity vectors, the shift lemma, and why almost every number drops.
 8. [The cycle bound in Lean](lean-cycles/): the checker proved sound, run by Lean's kernel, and the Farey step to ${K} ≥ 72,057,431,991$; then no ${m}$-cycles with ${m} ≤ 91$.
-9. [The frontier](frontier/): 78 climbs with no hypothesis and 122 given $2^(71)$, by three AI agents working together, and exact maxima for three climbs.
+9. [The frontier](frontier/): 80 climbs with no hypothesis and 124 given $2^(71)$, by three AI agents working together, and exact maxima for three climbs.
 10. [Other maps](variants/): $3{n} − 1$ and $5{n} ± 1$, where the bounds meet real cycles, and where numbers drift upward.
 11. [Running it, and references](references/).
 

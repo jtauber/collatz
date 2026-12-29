@@ -50,8 +50,13 @@ def pair(B,P):
 
 if __name__ == "__main__":
     import sys
-    for test in sys.argv[1:]:
+    tests = sys.argv[1:] or ["131,148,13,44,142", "348,373,13,70,359",
+                             "563,590,14,113,578"]
+    failed = False
+    for test in tests:
         param = tuple(map(int,test.split(',')))
         begin = perf_counter()
         issue = pair(param[0],param[-1]) or obstruction(*param)
         print(param,issue or "passed",round(perf_counter()-begin,3),flush=True)
+        failed |= issue is not None
+    sys.exit(int(failed))

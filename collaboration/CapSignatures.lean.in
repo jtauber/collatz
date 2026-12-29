@@ -1,0 +1,79 @@
+import Combined
+
+/- Local interface test only. All external proofs are section variables.
+The following definitions and theorem statements are extracted from
+duyvt6663/collatz at 759ef7f6bb00b148fe3ecd0167a692f87ec1eed7,
+Collatz/MCycles/{Capacity,Certificate51,Through51,Through82–86}.lean.
+
+MIT License
+
+Copyright (c) 2026 Collatz open research map contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-/
+namespace Collatz
+namespace MCycles
+
+open Finset
+
+/-- Number of consecutive odd `T₁`-steps from odd `n`: `v₂(n + 1)`. -/
+def riseLen (n : ℕ) : ℕ := padicValNat 2 (n + 1)
+
+/-- Next odd valley after one full rise-and-fall block from odd `n`. -/
+def nextValley (n : ℕ) : ℕ :=
+  let k := riseLen n
+  let peak := 3 ^ k * ((n + 1) / 2 ^ k) - 1
+  peak / 2 ^ padicValNat 2 peak
+
+/-- Total odd steps across `r` consecutive rise-and-fall blocks from `n`. -/
+def oddStepsInBlocks : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | r + 1, n => riseLen n + oddStepsInBlocks r (nextValley n)
+
+/-- Upper-bound certificate `(r, N, B)` asserting `B_r(N) ≤ B`. -/
+structure RiseCap where
+  r : ℕ
+  N : ℕ
+  B : ℕ
+deriving DecidableEq, Repr
+
+/-- `c : RiseCap` is valid if every odd `n < 2 ^ c.N` has at most `c.B` odd
+steps across `c.r` consecutive rise-and-fall blocks. -/
+def RiseCap.Valid (c : RiseCap) : Prop :=
+  ∀ n : ℕ, n % 2 = 1 → n < 2 ^ c.N → oddStepsInBlocks c.r n ≤ c.B
+
+namespace FourRiseBounds
+def previous51 : List RiseCap :=
+  [⟨2,1344,1352⟩, ⟨2,2164,2174⟩, ⟨2,3485,3494⟩, ⟨2,5613,5626⟩,
+   ⟨2,9040,9054⟩, ⟨2,14558,14573⟩, ⟨2,23446,23458⟩, ⟨2,37763,37775⟩,
+   ⟨2,60821,60836⟩, ⟨2,97951,97965⟩, ⟨2,151960,151978⟩,
+   ⟨4,74,89⟩, ⟨4,125,144⟩, ⟨4,203,223⟩, ⟨4,333,354⟩, ⟨4,38,51⟩]
+end FourRiseBounds
+namespace ThreeRiseBounds
+end ThreeRiseBounds
+end MCycles
+end Collatz
+
+open Collatz.MCycles Collatz.MCycles.FourRiseBounds
+section
+variable (previous51_valid : ∀ c ∈ previous51, c.Valid)
+variable (bound532 : RiseCap.Valid ⟨4,532,554⟩)
+variable (bound852 : RiseCap.Valid ⟨4,852,879⟩)
+variable (triple1371 : RiseCap.Valid ⟨3,1371,1390⟩)
+variable (triple2228 : RiseCap.Valid ⟨3,2228,2246⟩)
+variable (triple3499 : RiseCap.Valid ⟨3,3499,3519⟩)
+variable (triple5582 : RiseCap.Valid ⟨3,5582,5604⟩)
+variable (triple8903 : RiseCap.Valid ⟨3,8903,8929⟩)
+variable (triple14197 : RiseCap.Valid ⟨3,14197,14227⟩)
+variable (triple22633 : RiseCap.Valid ⟨3,22633,22660⟩)

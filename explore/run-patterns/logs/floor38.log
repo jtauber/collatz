@@ -1,0 +1,12 @@
+e = 38, n = 45: 1 points survive Hercher's route (quads)
+  K = 6586818670, p = 10439860591: s1 in 2^[34.94, 39.81]: nodes 70796870 depth 6 checked 13371871 survivors [] unresolved 0 (11.4 s, 31759 tasks) [11.4 s]
+e = 38, n = 46: 1 points survive Hercher's route (quads)
+  K = 6586818670, p = 10439860591: s1 in 2^[34.94, 40.22]: nodes 472542987 depth 7 checked 88502160 survivors [] unresolved 0 (89.2 s, 31759 tasks) [89.3 s]
+e = 38, n = 47: 3 points survive Hercher's route (quads)
+  K = 6586818670, p = 10439860591: s1 in 2^[34.94, 40.43]: nodes 1508827436 depth 8 checked 432922873 survivors [] unresolved 0 (303.7 s, 35403 tasks) [303.9 s]
+  K = 72057431991, p = 114208327604: s1 in 2^[35.82, 39.00]: nodes 13138 depth 3 checked 1244 survivors [] unresolved 0 (0.0 s, 12744 tasks) [0.0 s]
+  K = 137528045312, p = 217976794617: s1 in 2^[38.43, 40.02]: nodes 7 depth 2 checked 2 survivors [] unresolved 0 (0.0 s, 0 tasks) [0.0 s]
+e = 38, n = 48: 3 points survive Hercher's route (quads)
+  K = 6586818670, p = 10439860591: s1 in 2^[34.94, 40.61]: nodes 3357105679 depth 9 checked 1415211636 survivors [] unresolved 0 (831.8 s, 35403 tasks) [832.9 s]
+  K = 72057431991, p = 114208327604: s1 in 2^[35.82, 39.74]: nodes 405570 depth 4 checked 42548 survivors [] unresolved 0 (0.0 s, 31759 tasks) [0.1 s]
+  K = 137528045312, p = 217976794617: s1 in 2^[38.43, 41.60]: nodes 6380 depth 3 checked 640 survivors [] unresolved 0 (0.0 s, 5919 tasks) [0.0 s]

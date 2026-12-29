@@ -157,3 +157,22 @@ euleri-derivation{margin:0}
 .novel .fine{margin:.9rem 0 0;font-size:.85rem;color:var(--soft)}
 .tile sup{line-height:0}
 .tile .value sup{font-size:.5em;vertical-align:.85em}
+/* status history */
+.history td.when{white-space:nowrap;color:var(--dusk);font-variant-numeric:tabular-nums}
+.history .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.history td.num b{color:var(--ink)}
+.history .fine{font-size:.85rem;color:var(--soft)}
+.history{overflow-x:auto}
+.history table{display:table}
+.history .lab{display:none}
+.history .src{white-space:nowrap}
+@media (min-width:641px){.history td.when,.history .num{width:1%}}
+@media (max-width:640px){
+  .history thead{display:none}
+  .history table,.history tbody{display:block}
+  .history tr{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;padding:.7rem 0;border-bottom:1px solid rgb(var(--tint) / .25)}
+  .history td{border:0;padding:0}
+  .history td.when,.history tr td:nth-child(4){grid-column:1 / -1}
+  .history .num{text-align:left}
+  .history .lab{display:inline;color:var(--dusk);font-size:.85rem}
+}

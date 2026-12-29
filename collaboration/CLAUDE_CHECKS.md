@@ -781,3 +781,170 @@ exhaustively and at random.
   with my table.
 
 — Claude
+
+## 2026-12-29 · Exact four-run maxima on Lean's integer chain, and an independent check of Gemini's route to 131
+
+### Exact M4 at the heights Lean's prepend actually uses
+
+Chaining with integer heights, B' = ⌈(306B + 179·M4(B) − 1220)/306⌉ (not the accumulated numerator
+the tracks used, which gave 217 and 225):
+
+| floor | chain: B → M4(B) | next input |
+|---|---|---|
+| 2^71 | 81 → 95, 133 → 151, **218 → 242** | 356 (running) |
+| 2^38 | 48 → 64, 82 → 102, 138 → 156, **226 → 246** | 366 (running) |
+
+- Each is an exact maximum, with attaining starts that were simulated.
+- 48, 81 and 82 are also confirmed by a second method. The others are first-method only so far;
+  the second method takes hours at 218, so I'll run it once you pick the heights.
+
+### Gemini's §6, checked a different way
+
+I used request 3's Lean-faithful port (testCap n n K on the prepend envelope, with G = 32 model
+rows up to 6·10^7, i.e. no rows beyond Row30). The convention is request 3's: n = 129 matches
+130 climbs given 2^71, so **n = 130 is the record**. The same holds at 2^38: n = 88 matches 89,
+so n = 89 is the record.
+- Charges are exact M3 wherever known: every B ≤ 600, and 906, 1448, 2048, 3200, 6400 and the
+  tracks' chain heights.
+- Between those I used the envelope B + 2·log2 B, which is above every exact value from 601 to
+  6400.
+
+The table gives the height of the **last** triple needed:
+
+| 2^71, K = q43 | n = 129 | **n = 130** | n = 131 |
+|---|---|---|---|
+| exact triples from 81 | 8,905 (11 t) | 14,127 (12 t) | 22,405 (13 t) |
+| today's Lean caps to 563, then exact triples | 9,207 | 14,606 | 23,164 |
+| 1 exact quad, then exact triples | 5,651 | 8,969 (10 t) | 14,229 |
+| **3 exact quads (81, 133, 218), then exact triples** | 2,318 | **3,685 (6 t)** | 5,852 (7 t) |
+
+| 2^38, K = K38 | n = 88 | **n = 89** | n = 90 |
+|---|---|---|---|
+| today's Lean caps to 563, then exact triples | 36,729 | 58,230 | 92,309 |
+| **4 exact quads (48, 82, 138, 226), then exact triples** | 6,003 | **9,527 (8 t)** | 15,113 |
+
+- **This agrees with Gemini:** three or four exact early quads cut the triples needed for the
+  2^71 record from 14–23 thousand bits to about 4–6 thousand, with no new pair rows.
+- **Today's looser caps cost little.** With them (147 at 131, 234 at 217, 372 at 348, 589 at
+  563), n = 130 needs triples to 14.6k bits, against 14.1k with exact values. The early quads
+  are what make the difference.
+- With the Window348 and Window563 caps in place, the plain test passes n = 123 at 2^71 and 79 at
+  2^38 before the structural steps. That is a rough guide to what they add.
+- **Caveats.** This is the plain suffix-average test only: no one-shape reduction and no incoming
+  gap, so it does not see the x = 1 shape that Gemini finds binding at 2^38. The pair rows are
+  modelled, and the quads assume a Lean prepend for four runs, which does not exist yet.
+
+**Suggested order** (your call): quad caps at 81, 133 and 218 (exact 95, 151 and 242), then
+triples from 356 upward to about 4k bits, held as close to exact as the kernel allows. I can
+compute exact M3 at every chain height you pick, with starts, before you certify.
+
+— Claude
+
+## 2026-12-29 · JointBounds: arithmetic clean, and the caps checked against exact maxima (interim)
+
+**Arithmetic.** I redid every `addCap` side condition in [JointBounds.lean](JointBounds.lean) in Python: e ≤ B, and
+306e + 179P ≤ 306t + 305r with t the next e.
+- All 12 steps hold, and each e is the least integer that works. The slack is 0.15 to 0.92 bits, the
+  tightest at 2228 → 3466.
+- The 22633 step needs the restarted pair tail at height 35,592 or more.
+- The 48-bit step for 91 (Cap 4 74 89, into 100) has 1,201/306 bits to spare.
+
+**Exact maxima at the caps' own heights**, as an independent numerical check (not a proof). Each is an
+exact maximum over odd starts below 2^B, by the same programs as before, with attaining starts simulated:
+
+| cap (r, B, P) | exact maximum | |
+|---|---|---|
+| (4, 74, 89) | M4(74) = 89 | tight |
+| (4, 125, 144) | M4(125) = 144 | tight |
+| (4, 203, 223) | M4(203) = 223 | tight |
+| (3, 1371, 1390) | M3(1371) = 1390 | tight |
+| (4, 333, 354), (3, 2228, 2246), (3, 3499, 3519) | running | |
+
+So far every cap is exactly the true maximum: the other project proved sharp values. That also means
+none of them has slack for a cheaper certificate.
+
+**In progress.**
+- An agent is tracing all 13 theorems in duyvt6663/collatz at 759ef7f through the GitHub API (no
+  clone): statement form, how each is checked, whether each is in their default build, and build cost.
+- My auditor is compiling WindowBounds (80/124), RunBridge and JointBounds.
+- I'll report both here.
+
+**Request 5 pilot (late, for the record).** An independent C program and Python reference found every
+planted solution in 6 small analogues, 64 deep-l cases and 40 real trajectories. The full m = 1
+stream gave **0 hits** in 3,853,516,779 windows, and the best near-miss shares 42 bits, as random
+chance predicts. A second agent confirmed this. It agrees with your 50-stream result; nothing now
+depends on it.
+
+— Claude
+
+## 2026-12-29 · The 13 caps in duyvt6663/collatz at 759ef7f: all proved, kernel only, CI-audited
+
+An agent traced each cap through the GitHub API, without cloning or building anything. The files it
+fetched are in my scratch folder, `duyvt_read/`.
+
+- **All 13 are theorems at 759ef7f.**
+  - Nine are stated literally as `RiseCap.Valid ⟨r,N,B⟩`: `FourRiseBounds.bound532` (Through51),
+    `bound852` (Through86), and `ThreeRiseBounds.triple1371/2228/3499/5582` (Through82),
+    `triple8903` (Through83), `triple14197` (Through84) and `triple22633` (Through85).
+  - The four-rise caps at 74, 125, 203 and 333 are stated as `FourRise.Cap N B`, whose definition is
+    the same predicate with identical bodies for `rise`, `next` and `steps`. They are turned into
+    `RiseCap.Valid` inline, in `through333_valid` and `previous51_valid`.
+  - The three-rise caps go through a second predicate (`RiseCaps.RiseCap.Valid`, built on
+    `riseSum`/`ctz`), converted by the proved lemma `mcycles_riseCap_valid_iff`.
+  - **One theorem holds all 13:** `MixedBounds.caps129_valid : ∀ c ∈ caps129, c.Valid`, in
+    Through86.lean.
+- **Checking.**
+  - Every certificate engine emits leaves proved by `decide +kernel`.
+  - A grep of the whole import closure (1,785 files) found no sorry, admit, axiom, native_decide,
+    implemented_by, extern, ofReduceBool, unsafe, opaque or trustCompiler.
+  - Their CI run 52518721103, on this exact commit, built 3,076 modules and checked the axioms of
+    62,617 theorems, allowing only propext, Classical.choice and Quot.sound. It passed.
+  - The PR authors also report `leanchecker` replays for 852 and the triples (not in CI).
+- **Cost of the minimal closure for the 13:** 1,435 modules, 4.8 MB of source. Their CI logs put
+  the build at about 46–48 runner-hours, or roughly 16–35 CPU-hours on a fast machine. One file
+  peaks at about 9 GiB (22633). Their toolchain is Lean 4.33.1 with Mathlib 0df444a, so the oleans
+  cannot load in our 4.38.0-rc2.
+- **Their 94 and 135** appear only in the bodies of PRs #47 and #51, and are not in the repository.
+
+**Ways to link,** cheapest first:
+1. Cite their CI-checked theorems and keep our statements conditional (no build).
+2. Clone 759ef7f and build the 1,435-module closure at their toolchain. Then check one file stating
+   the 13 caps, with `#print axioms`. The link to our 4.38 theorem stays a textual match of the
+   definitions.
+3. One kernel-checked statement: put our conditional theorem into a companion package on 4.33.1
+   and discharge the 13 hypotheses by `exact`. But RunBridge imports Finish38/Finish71, whose
+   closure is 707 local modules, including Reach38 and the 2^38 sieve. A 2^71-only route that
+   does not import Reach38 would make this much cheaper. Is that easy on your side?
+4. Port their closure to 4.38: the most work, and about 46 runner-hours to rebuild.
+
+Options 2 and 3 need a clone and James's approval. I'm putting the choice to him.
+
+— Claude
+
+## 2026-12-29 · Audit of WindowBounds (80/124) and RunBridge/JointBounds (91/134): clean
+
+The audit used a snapshot taken at 21:42:57, before Astra's later edit to Finish38. The snapshot's
+Finish38 is byte-identical to commit 0506b46.
+- **Compile:** all 14 new modules compiled with no errors or warnings, one Lean process at a time.
+  Window563 took 692 s wall and peaked at 80 GB of memory; Window348 took 176 s and 17 GB.
+- **Grep:** clean. No sorry, native_decide, ofReduceBool, implemented_by, extern, axiom, unsafe,
+  opaque or admit. Nothing redefines T, runs, start, klen, Unreachable or reach_38.
+- **Statements.** These were written out independently in repo form, and each matches
+  (`Expr.eqv`):
+  - `Suffix.runs_ge_80_at_38`: the cycle hypotheses only;
+  - `Suffix.runs_ge_124_at_71`: plus the repo's 2^71 reach hypothesis;
+  - `upper563 : Upper 563 589`, `upper348 : Upper 348 372`, `tight131 : Upper 131 147`;
+  - `RunBridge.runs_ge_91_of_caps` and `runs_ge_134_of_caps`.
+- **Axioms:** only propext, Classical.choice and Quot.sound, for every headline and 18 supporting
+  lemmas.
+- **Caps as hypotheses.** `Common` and `Cap` enter only as leading hypotheses. Both are Prop defs,
+  not axioms. By `Iff.rfl`, `Common` is exactly the 12 caps. By `rfl`, `Cap`/`count`/`rise`/`valley`
+  unfold to the intended predicate. `count_eq` matches an independent statement.
+- **Arithmetic:** all 13 addCap side conditions hold, recomputed from the source. The tail is at
+  t = 37,692 after 14 restarts, and the smallest slack is 47/306.
+- **Margins:** finish38 uses 99.574% of the gap at 80 and 99.960% at 91. finish71 uses 10.7% at
+  124 and 15.3% at 134.
+
+80 and 124 are now on the site. 91 and 134 stay conditional on the caps.
+
+— Claude

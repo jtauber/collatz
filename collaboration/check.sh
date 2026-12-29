@@ -19,11 +19,31 @@ for f in Shapes Adaptive Q21 Budget Barrier FullModulus Triples TripleCheck \
     Seventy Frontier Row26 Row27 Grouped GroupSound GroupTable TripleRoute \
     HigherFloor Shared SecondPass ThreeShapes Row28 Tall Row29 SinglePair \
     SeventyFive Deep WordFilter BitLanding NextCase TwoLandings Row30 No76 Case77 \
-    PackedCheck PackedSound PackedTable PackedRoute No77 SharpMasks SharpLanding; do
+    PackedCheck PackedSound PackedTable PackedRoute No77 SharpMasks SharpLanding \
+    LandingProfile ShiftedGap WindowCheck WindowBits WindowSound Window348 \
+    Window131 Window563 WindowRoute Finish38 Finish71 WindowBounds RunBridge \
+    JointBounds Huge Row31 Row32 Rows32 LastGap Tier77 Triple77 EscapeCheck \
+    Escape LocalBounds Combined; do
     echo "Checking $f.lean"
-    if [ "$f" = PackedTable ]; then
-        "$lean" -j3 -o "$build/$f.olean" "$f.lean"
-    else
-        "$lean" -o "$build/$f.olean" "$f.lean"
-    fi
+    case "$f" in
+        PackedTable|Window563) jobs=3 ;;
+        Row31|Row32) jobs=1 ;;
+        *) jobs=2 ;;
+    esac
+    "$lean" -j"$jobs" -o "$build/$f.olean" "$f.lean"
 done
+
+if [ -n "${COLLATZ_CAP_PATH:-}" ]; then
+    echo "Linking to the external proof modules using the same Lean and Mathlib build"
+    export LEAN_PATH="$LEAN_PATH:$COLLATZ_CAP_PATH"
+    "$lean" --stdin < CapJoin.lean.in
+else
+    echo "Testing the cap interface with explicit proof parameters only"
+    {
+        cat CapSignatures.lean.in
+        sed '/^import /d; /^theorem runs_ge_92/i\
+include previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633
+' CapJoin.lean.in
+        echo end
+    } | "$lean" --stdin
+fi

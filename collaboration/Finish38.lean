@@ -17,7 +17,7 @@ def Pass38 (n : ℕ) (f g : ℕ → ℕ) : Prop :=
   49 + f (n-4-1) + (49 + f (n/2-1)) < 6586818670
 
 theorem finish38 {x p n : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
-    (hnt : ∀ i, T^[i] x ≠ 1) (lo : 16 ≤ n) (hi : n ≤ 90)
+    (hnt : ∀ i, T^[i] x ≠ 1) (lo : 16 ≤ n) (hi : n ≤ 91)
     (build : ∀ y : ℕ, y%2=1 → Unreachable (2^38-1) y →
       ∃ f g, Envelope y 48 f ∧ Envelope y 81 g ∧ Pass38 n f g) : n+1 ≤ runs p x := by
   by_contra! h
@@ -62,7 +62,7 @@ theorem finish38 {x p n : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
     · unfold gap
       push_cast
       linarith only [hu2,hl3]
-    rw [show arcCharge (90-60) = 5918 by decide +kernel] at h0
+    rw [show arcCharge (91-60) = 6144 by decide +kernel] at h0
     unfold gap
     norm_num at h0 ⊢
     linarith only [hl,hh,h0]
@@ -76,7 +76,7 @@ theorem finish38 {x p n : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
         (sub_pos.mpr hg) ?_
       rw [show n-2-(n-16)=14 by omega,show n-(n-2)=2 by omega,
         show arcCharge 2 = 486 by decide +kernel] at hgap
-      have nb : (↑(n-16:ℕ) : ℝ) ≤ 74 := by exact_mod_cast (show n-16 ≤ 74 by omega)
+      have nb : (↑(n-16:ℕ) : ℝ) ≤ 75 := by exact_mod_cast (show n-16 ≤ 75 by omega)
       norm_num at hgap ⊢
       linarith only [hgap,hl,hh,nb]
     have k2 := sharpen hy hp hc he hN hu hn k1 F
@@ -94,7 +94,7 @@ theorem finish38 {x p n : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
         exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.add_le_add_right
           (Nat.mul_le_mul_right _ hi) _)) (by decide +kernel))
     have k4 := advance hy hp hc he hN hu hr k3 r2
-      90 550543198726409845420360681 347354084702895683704606156 828567267217721441067369971 522767741723052913024237917
+      91 550543198726409845420360681 347354084702895683704606156 828567267217721441067369971 522767741723052913024237917
       (by decide +kernel) (by decide +kernel)
     have hyN : 2^38 ≤ y := by
       have := hu.floor 0
@@ -120,14 +120,14 @@ theorem finish38 {x p n : ℕ} (hx : 0 < x) (hp : 0 < p) (hcyc : T^[p] x = x)
       have hd := shifted_gap (d:=n-4) (q:=1) (C:=49) hy hp hc he (by omega : 16 ≤ 2^38)
         hu hn (by omega) back F (by rw [ek]; exact ca)
       rw [ek,ep,show n-(n-4)=4 by omega,show arcCharge 4 = 874 by decide +kernel] at hd
-      have nb : (↑(n-4:ℕ) : ℝ) ≤ 86 := by exact_mod_cast (show n-4 ≤ 86 by omega)
+      have nb : (↑(n-4:ℕ) : ℝ) ≤ 87 := by exact_mod_cast (show n-4 ≤ 87 by omega)
       norm_num at hd
       linarith only [hd,hl,hh,nb]
     have hk : 2*6586818670 ≤ oddCount p y := by omega
     have ha := sharp_gap (d:=n-8) hy hp hc he (by omega : 16 ≤ 2^38) hu
       (Nat.two_pow_pos 48) hm hn hk (cap F ct)
     rw [ek,ep,show n-(n-8)=8 by omega,show arcCharge 8 = 1650 by decide +kernel] at ha
-    have nb : (↑(n-8:ℕ) : ℝ) ≤ 82 := by exact_mod_cast (show n-8 ≤ 82 by omega)
+    have nb : (↑(n-8:ℕ) : ℝ) ≤ 83 := by exact_mod_cast (show n-8 ≤ 83 by omega)
     have hr' : r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 := by omega
     rcases hr' with rfl | rfl | rfl | rfl | rfl <;> norm_num at ha <;>
       linarith only [hl,hh,ha,nb]

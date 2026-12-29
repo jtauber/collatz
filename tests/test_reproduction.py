@@ -719,7 +719,8 @@ class BlockProver(unittest.TestCase):
         path = os.path.join(ROOT, "results", "tsum_X0_2_71_c_0.54174.json")
         if not os.path.exists(path) or os.path.getsize(path) == 0:
             self.skipTest("full run not present")
-        d = json.load(open(path))
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
         self.assertEqual((d["x0"], d["c"]), (str(BARINA_X0), "27087/50000"))
         self.assertTrue(d["proved"])
         self.assertLessEqual(d["worst"], float(C_TARGET))

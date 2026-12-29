@@ -66,7 +66,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -194,6 +194,52 @@ def chart(name: str) -> str:
             f'<script type="application/json">{blob}</script></figure>')
 
 
+def history(name: str) -> str:
+    """The status history: every change to the headline numbers, newest first.
+
+    It reads the same charts/name.json as the chart, so the two cannot disagree."""
+    path = CHARTS_DIR / f"{name}.json"
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        series = data["series"]
+        rows = [{**r, "source": f'<a href="{SOURCE_URL}/commit/{r["commit"]}"><code>{r["commit"]}</code></a>'}
+                for r in data["earlier"]]
+        for r in data["milestones"]:
+            if "commit" in r:
+                source = f'<a href="{SOURCE_URL}/commit/{r["commit"]}"><code>{r["commit"]}</code></a>'
+            else:
+                source = ", ".join(f'<a href="{SOURCE_URL}/blob/main/collaboration/{f.strip()}"><code>{f.strip()}</code></a>'
+                                   for f in r["file"].split(","))
+            rows.append({**r, "source": source})
+        rows.sort(key=lambda r: r["when"])
+        last = {s["key"]: None for s in series}
+        lines = []
+        for r in rows:
+            day, clock = r["when"].split()
+            _, month, date = day.split("-")
+            cells = ""
+            for s in series:
+                value = r.get(s["key"])
+                if value is None:
+                    value = last[s["key"]]
+                changed = value is not None and value != last[s["key"]]
+                last[s["key"]] = value
+                text = "—" if value is None else str(value)
+                cells += (f'<td class="num"><span class="lab">{sup(s["name"])}: </span>'
+                          f'{"<b>" + text + "</b>" if changed else text}</td>')
+            checked = "" if r.get("checked", "yes") == "yes" else ' <span class="muted">(independent check in progress)</span>'
+            lines.append(f'<tr><td class="when">{int(date)} {months[int(month) - 1]} {clock}</td>{cells}'
+                         f'<td>{sup(r["note"][0].upper() + r["note"][1:])}.{checked} <span class="src">{r["source"]}</span></td></tr>')
+        head = "".join(f'<th class="num">{sup(s["name"])}</th>' for s in series)
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name} (history): {problem}")
+    return (f'<div class="history"><table><thead><tr><th>When</th>{head}<th>What changed, and the proof</th></tr></thead>'
+            f'<tbody>{"".join(reversed(lines))}</tbody></table>'
+            f'<p class="fine">{sup(data["history_note"])} A bold number is one that changed in that row; '
+            f'a dash means Lean had no bound of that kind yet.</p></div>')
+
+
 OUTLINES: dict[str, dict] = {}
 
 
@@ -211,7 +257,7 @@ def directives(ryland: Ryland, context: dict) -> dict:
     def expand(m: re.Match) -> str:
         kind, name = m[1], m[2]
         uses.add(kind)
-        return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart}[kind](name)
+        return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "needs_player": "derivation" in uses, "needs_chart": "chart" in uses}

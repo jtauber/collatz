@@ -26,7 +26,9 @@
       "none": 44,
       "given71": 92,
       "checked": "yes",
-      "note": "the bounds proved in this repository before the collaboration (Hercher's method)"
+      "note": "Hercher's no m-cycle with m ≤ 91 in Lean, and 44 with no hypothesis once Lean's kernel had checked every n below 2³⁸",
+      "when": "2026-12-29 16:20",
+      "commit": "3520d2f"
     },
     {
       "label": "RunBounds",
@@ -34,7 +36,8 @@
       "none": 62,
       "given71": 108,
       "checked": "yes",
-      "note": "climbs charged in pairs, with a suffix average"
+      "note": "climbs charged in pairs, with a suffix average",
+      "when": "2026-12-29 18:09"
     },
     {
       "label": "Adaptive",
@@ -42,7 +45,8 @@
       "none": 64,
       "given71": 112,
       "checked": "yes",
-      "note": "pair tables with adaptive intervals"
+      "note": "pair tables with adaptive intervals",
+      "when": "2026-12-29 18:10"
     },
     {
       "label": "Mixed",
@@ -50,7 +54,8 @@
       "none": 67,
       "given71": 113,
       "checked": "yes",
-      "note": "three-climb caps and a sharper charge"
+      "note": "three-climb caps and a sharper charge",
+      "when": "2026-12-29 19:11"
     },
     {
       "label": "Reverse",
@@ -58,7 +63,8 @@
       "none": 68,
       "given71": 113,
       "checked": "yes",
-      "note": "the backward bound on a climb that lands low"
+      "note": "the backward bound on a climb that lands low",
+      "when": "2026-12-29 19:26"
     },
     {
       "label": "Seventy",
@@ -66,7 +72,8 @@
       "none": 70,
       "given71": 113,
       "checked": "yes",
-      "note": "the shifted low-start test"
+      "note": "the shifted low-start test",
+      "when": "2026-12-29 19:33"
     },
     {
       "label": "Frontier",
@@ -74,7 +81,8 @@
       "none": 71,
       "given71": 113,
       "checked": "yes",
-      "note": "taller rows, after the kernel's logarithm was removed"
+      "note": "taller rows, after the kernel's logarithm was removed",
+      "when": "2026-12-29 19:34"
     },
     {
       "label": "Shared",
@@ -82,7 +90,8 @@
       "none": 74,
       "given71": 119,
       "checked": "yes",
-      "note": "one table shared by both floors, and a second pass"
+      "note": "one table shared by both floors, and a second pass",
+      "when": "2026-12-29 19:40"
     },
     {
       "label": "Deep",
@@ -90,7 +99,8 @@
       "none": 76,
       "given71": 120,
       "checked": "yes",
-      "note": "all candidates through 75 climbs reduced to one shape"
+      "note": "all candidates through 75 climbs reduced to one shape",
+      "when": "2026-12-29 19:47"
     },
     {
       "label": "No76",
@@ -98,7 +108,8 @@
       "none": 77,
       "given71": 121,
       "checked": "yes",
-      "note": "76 excluded with one more table row"
+      "note": "76 excluded with one more table row",
+      "when": "2026-12-29 20:35"
     },
     {
       "label": "No77",
@@ -106,7 +117,17 @@
       "none": 78,
       "given71": 122,
       "checked": "yes",
-      "note": "77 excluded with a fourth three-climb cap"
+      "note": "77 excluded with a fourth three-climb cap",
+      "when": "2026-12-29 20:56"
+    },
+    {
+      "label": "Windows",
+      "file": "WindowBounds.lean, Window348.lean, Window563.lean",
+      "none": 80,
+      "given71": 124,
+      "checked": "yes",
+      "note": "three-climb caps at 348 and 563 bits, checked in the kernel bit window by bit window",
+      "when": "2026-12-29 21:35"
     }
   ],
   "records": [
@@ -131,5 +152,29 @@
       "value": 89,
       "note": "from a kernel check to 2⁴⁰"
     }
-  ]
+  ],
+  "earlier": [
+    {
+      "when": "2026-12-28 23:22",
+      "commit": "8da4254",
+      "none": null,
+      "given71": null,
+      "note": "the Rust case-tree prover reproduces Hercher's bound: given 2⁷¹, a cycle has at least 137,528,045,312 odd members (computed, not in Lean)"
+    },
+    {
+      "when": "2026-12-29 04:15",
+      "commit": "faa6a36",
+      "none": null,
+      "given71": null,
+      "note": "Lean proves the prover's checker sound, and with it at least 72,057,431,991 odd members given 2⁷¹"
+    },
+    {
+      "when": "2026-12-29 07:14",
+      "commit": "c332d4a",
+      "none": null,
+      "given71": 83,
+      "note": "no m-cycle with m ≤ 82 in Lean, given 2⁷¹"
+    }
+  ],
+  "history_note": "Times are Central European. Before the collaboration they are commit times; after it, the time each milestone's Lean file was first written, which is shortly before Lean accepted it."
 }

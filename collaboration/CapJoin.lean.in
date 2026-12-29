@@ -1,0 +1,53 @@
+import Combined
+import Collatz.MCycles.Through86
+
+/- This is the live adapter. Run check.sh with COLLATZ_CAP_PATH to use
+the actual external proofs. Its default run tests the same body against
+the signatures with the external proofs as explicit section variables. -/
+namespace CapJoin
+open Collatz.MCycles Collatz.MCycles.FourRiseBounds Collatz.MCycles.ThreeRiseBounds
+open Terras Cycles
+
+theorem same (r n : ℕ) : RunBridge.count r n = oddStepsInBlocks r n := by
+  induction r generalizing n with
+  | zero => rfl
+  | succ r ih => rw [RunBridge.count, oddStepsInBlocks, ih]; rfl
+
+theorem transfer {r b h : ℕ} (ht : RiseCap.Valid ⟨r,b,h⟩) : RunBridge.Cap r b h := by
+  intro x hx hs
+  exact (same _ _).trans_le (ht x hx hs)
+
+theorem common
+    (previous51_valid : ∀ c ∈ previous51, c.Valid)
+    (bound532 : RiseCap.Valid ⟨4,532,554⟩)
+    (bound852 : RiseCap.Valid ⟨4,852,879⟩)
+    (triple1371 : RiseCap.Valid ⟨3,1371,1390⟩)
+    (triple2228 : RiseCap.Valid ⟨3,2228,2246⟩)
+    (triple3499 : RiseCap.Valid ⟨3,3499,3519⟩)
+    (triple5582 : RiseCap.Valid ⟨3,5582,5604⟩)
+    (triple8903 : RiseCap.Valid ⟨3,8903,8929⟩)
+    (triple14197 : RiseCap.Valid ⟨3,14197,14227⟩)
+    (triple22633 : RiseCap.Valid ⟨3,22633,22660⟩) : RunBridge.Common :=
+  ⟨transfer (previous51_valid ⟨4,125,144⟩ (by decide)),
+   transfer (previous51_valid ⟨4,203,223⟩ (by decide)),
+   transfer (previous51_valid ⟨4,333,354⟩ (by decide)),
+   transfer bound532, transfer bound852,
+   transfer triple1371, transfer triple2228, transfer triple3499,
+   transfer triple5582, transfer triple8903, transfer triple14197, transfer triple22633⟩
+
+theorem runs_ge_92 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 92 ≤ runs p x :=
+  RunBridge.runs_ge_92_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633) hx hp hc hnt
+
+theorem runs_ge_138 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 138 ≤ runs p x :=
+  RunBridge.runs_ge_138_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633) hx hp hc hreach hnt
+
+#check runs_ge_92
+#check runs_ge_138
+#print axioms runs_ge_92
+#print axioms runs_ge_138
+end CapJoin
