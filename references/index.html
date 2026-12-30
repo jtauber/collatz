@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?5c2dcae6972b242e75039c39dc5cb165">
+<link rel="stylesheet" href="/collatz/site.css?1070b200acc6f75fd9d317144e75a16a">
 
 
 </head>
@@ -24,6 +24,8 @@
 </header>
 <div class="frame">
 <nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Running it, and references</span><span class="all">All pages</span></summary>
   <ol>
   <li><a href="/collatz/index.html">Overview</a></li>
   <li><a href="/collatz/map/">The map and its cycles</a></li>
@@ -39,7 +41,9 @@
   <li><a href="/collatz/variants/">Other maps</a></li>
   <li><a href="/collatz/references/" aria-current="page">Running it, and references</a></li>
   </ol>
+</details>
 </nav>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
 <main>
 
 <article>
