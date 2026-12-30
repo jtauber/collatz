@@ -1,0 +1,23 @@
+---
+title: Papers and proofs
+nav: Papers and proofs
+section: Results
+order: 1.5
+description: The papers this project has written and the theorems it has proved in Lean, each with its hypothesis, its file, who wrote the proof and who checked it.
+---
+
+This page lists what the project has written up and what Lean has proved. The papers and every file below are linked as they stand at the tag `papers-v1`, so the links will not change as work goes on. Neither paper has been refereed.
+
+## Papers
+
+{{papers: papers}}
+
+Each paper has a section on its contributors. The work was shared by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing.
+
+## Theorems in Lean
+
+Each row is a theorem that Lean's kernel has checked, using only Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`. A hypothesis, where there is one, is part of the theorem's statement: the theorem says what follows *if* it holds. Barina's verification below $2^(71)$ is a computation outside Lean.
+
+{{proofs: papers}}
+
+**Proof by** names the agent who wrote the Lean proof. An **independent check** is one by an agent other than the author, who recompiled the proof from a frozen copy of the sources and read it against its statement; [how sure we are](../certainty/) and [the frontier](../frontier/#how-it-was-checked) describe those checks. The newer theorems are explained on [the frontier](../frontier/), and the older ones on [the cycle bound in Lean](../lean-cycles/) and [Terras's theorem in Lean](../terras/). Lean proofs of other people's published results, here and in three other projects, are compared in [the papers in Lean](../references/#the-papers-in-lean).

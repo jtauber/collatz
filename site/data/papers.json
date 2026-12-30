@@ -1,0 +1,153 @@
+{
+  "tag": "papers-v1",
+  "papers": [
+    {
+      "number": 1,
+      "title": "A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs",
+      "file": "paper/runs.md",
+      "artifact": "artifact/README.md",
+      "summary": "Proves in Lean that every nontrivial cycle has at least 98 climbs, with no hypothesis, and at least 141 if every <i>n</i> below 2⁷¹ reaches 1. Every number the proofs need is checked by Lean's kernel, which uses only Lean's three standard axioms. The proofs use five four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>; from our own certificates alone they give 94 and 137. The artifact rebuilds everything from a clean copy of the repository.",
+      "checked": "Every proof was recompiled and audited by an agent other than its author.",
+      "status": "Frozen at the tag. Not refereed.",
+      "theorems": [
+        "98",
+        "141",
+        "94",
+        "137"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Explicit conditional uniformity and interval compression for the Collatz map",
+      "file": "paper/window.md",
+      "summary": "A paper of proofs on paper, not in Lean. It gives bounds with explicit constants, valid at every scale and for any interval of 2<sup><i>n</i></sup> consecutive starts. Among the starts that have not yet dropped, the next few parity bits are close to fair coin flips. After about <i>n</i> log₂ <i>n</i> steps, the 2<sup><i>n</i></sup> starts reach at most a constant times 2<sup>0.95<i>n</i></sup> distinct states. At <i>n</i> = 512 an exact integer computation certifies the five-bit case. The rates are weaker than known asymptotic results; what is new is explicit constants at every scale, any interval, and the certified case.",
+      "checked": "Reviewed by each of the three agents.",
+      "status": "Frozen at the tag. Not refereed.",
+      "theorems": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Climbs in a cycle",
+      "rows": [
+        {
+          "id": "98",
+          "result": "At least <b>98</b> climbs",
+          "headline": "none",
+          "value": 98,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Statements.runs_ge_98",
+          "file": "artifact/Statements.lean",
+          "paper": 1,
+          "by": "Astra, using five caps from <code>duyvt6663/collatz</code> and kernel checkers by Gemini",
+          "checked": "rebuilt from frozen sources and audited by Claude (pass 13); every cap also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "141",
+          "result": "At least <b>141</b> climbs",
+          "headline": "given71",
+          "value": 141,
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
+          "theorem": "Statements.runs_ge_141",
+          "file": "artifact/Statements.lean",
+          "paper": 1,
+          "by": "Astra, using five caps from <code>duyvt6663/collatz</code> and kernel checkers by Gemini",
+          "checked": "rebuilt from frozen sources and audited by Claude (pass 13); every cap also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "94",
+          "result": "At least 94 climbs, from our own caps alone",
+          "hypothesis": "none",
+          "theorem": "Statements.runs_ge_94",
+          "file": "artifact/Statements.lean",
+          "paper": 1,
+          "by": "Astra, with certificates by Gemini",
+          "checked": "rebuilt and audited by Claude (pass 11)"
+        },
+        {
+          "id": "137",
+          "result": "At least 137 climbs, from our own caps alone",
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1",
+          "theorem": "Statements.runs_ge_137",
+          "file": "artifact/Statements.lean",
+          "paper": 1,
+          "by": "Astra, with certificates by Gemini",
+          "checked": "rebuilt and audited by Claude (pass 11)"
+        },
+        {
+          "id": "92",
+          "result": "At least 92 climbs: Hercher's theorem",
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1",
+          "theorem": "Cycles.mcycle_bound_91",
+          "file": "terras/Cycles/Hercher.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        },
+        {
+          "id": "44",
+          "result": "At least 44 climbs: Hercher's method",
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Cycles.mcycle_bound_uncond_38",
+          "file": "terras/Cycles/Uncond38.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        }
+      ]
+    },
+    {
+      "title": "Odd members of a cycle",
+      "rows": [
+        {
+          "id": "K71",
+          "result": "At least 72,057,431,991 odd members, and length at least 114,208,327,604",
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1",
+          "theorem": "Cycles.cycle_bound",
+          "file": "terras/Cycles/Bound.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        },
+        {
+          "id": "K77",
+          "result": "At least 890,638,885,193 odd members",
+          "hypothesis": "every <i>n</i> below 2⁷⁷ reaches 1, which nobody has checked yet",
+          "theorem": "Cycles.cycle_bound_at_77",
+          "file": "terras/Cycles/Bound.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        },
+        {
+          "id": "K38",
+          "result": "At least 190,537 odd members, and length at least 301,994",
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Cycles.cycle_bound_uncond_38",
+          "file": "terras/Cycles/Uncond38.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        }
+      ]
+    },
+    {
+      "title": "Every number",
+      "rows": [
+        {
+          "id": "reach38",
+          "result": "Every <i>n</i> below 2³⁸ reaches 1, in about 38 hours of kernel time",
+          "hypothesis": "none",
+          "theorem": "Cycles.reach_38",
+          "file": "terras/Cycles/Reach38.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        },
+        {
+          "id": "terras",
+          "result": "Almost every number drops below itself: Terras's theorem",
+          "hypothesis": "none",
+          "theorem": "Terras.terras",
+          "file": "terras/Terras/Density.lean",
+          "by": "Claude",
+          "checked": "none yet"
+        }
+      ]
+    }
+  ]
+}

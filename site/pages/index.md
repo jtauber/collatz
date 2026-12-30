@@ -66,7 +66,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 The site has three parts.
 
 - **[The tutorial](learn/)** explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.
-- **The results** say what this project has proved: [the frontier](frontier/), with 98 climbs with no hypothesis and 141 given $2^(71)$; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
+- **The results** say what this project has proved: [the frontier](frontier/), with 98 climbs with no hypothesis and 141 given $2^(71)$; [papers and proofs](papers/), listing our two papers and every theorem with who proved and checked it; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
 - **The methods** give the arguments in full, in the order of the diagram below.
 
 {{diagram: overview}}

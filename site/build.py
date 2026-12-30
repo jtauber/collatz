@@ -30,6 +30,9 @@ shows in pink). Beyond Markdown, a page can contain
 
     {{widget: name}}      a "try a number" box, run by pantry/learn.js: trajectory
                           (the 3n + 1 rule) or shortcut (the shortcut map, with parities)
+    {{papers: name}}      the papers listed in data/name.json
+    {{proofs: name}}      the Lean theorems listed in data/name.json, as a table; its
+                          headline bounds must match the last row of charts/race.json
 
 Every diagram, derivation and outline is compiled during the build, so one that
 is broken stops the build instead of shipping.
@@ -37,6 +40,10 @@ is broken stops the build instead of shipping.
 The navigation is grouped by each page's section (frontmatter `section`, in the order
 of SECTIONS); a page with no section comes first. The tutorial lessons are in
 pages/learn/, served under /learn/, and are numbered in the navigation by their order.
+
+A page with `draft: true` in its frontmatter is left out of the build, and so out of
+deploy.sh, unless --drafts is given.
+The overview's tiles must show the last values in charts/race.json, or the build stops.
 
 Every page carries link-preview tags (Open Graph) that point to pantry/card.png, the
 social card. card.py draws it; rerun that when the headline numbers change.
@@ -66,6 +73,7 @@ DIAGRAMS_DIR = SITE_DIR / "diagrams"
 DERIVATIONS_DIR = SITE_DIR / "derivations"
 OUTLINES_DIR = SITE_DIR / "outlines"
 CHARTS_DIR = SITE_DIR / "charts"
+DATA_DIR = SITE_DIR / "data"
 PANTRY_DIR = SITE_DIR / "pantry"
 LEARN_DIR = PAGES_DIR / "learn"
 SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
@@ -78,7 +86,9 @@ CARD_ALT = ("The 3n + 1 problem: cycles, stopping times and machine-checked proo
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
 parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
-URL_ROOT = "/" + parser.parse_args().url_root.strip("/") + "/"
+parser.add_argument("--drafts", action="store_true", help="also build pages marked draft: true (never for deploys)")
+ARGS = parser.parse_args()
+URL_ROOT = "/" + ARGS.url_root.strip("/") + "/"
 URL_ROOT = URL_ROOT.replace("//", "/")
 
 ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code", "tables", "toc", "attr_list"])
@@ -86,7 +96,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -317,6 +327,82 @@ def history(name: str) -> str:
             f'a dash means Lean had no bound of that kind yet.</p></div>')
 
 
+def latest_bounds() -> dict[str, int]:
+    """The headline climb bounds now: the last milestone in charts/race.json, one value per series."""
+    data = json.loads((CHARTS_DIR / "race.json").read_text(encoding="utf-8"))
+    return {s["key"]: data["milestones"][-1][s["key"]] for s in data["series"]}
+
+
+def at_tag(data: dict, file: str) -> str:
+    """A link to a file of the repository as it is at the papers' tag."""
+    return f'<a href="{SOURCE_URL}/blob/{data["tag"]}/{file}"><code>{html.escape(file)}</code></a>'
+
+
+def papers(name: str) -> str:
+    """Our papers, one card each, from data/name.json. Its text is HTML; the superscripts pass after
+    the directives turns Unicode superscript digits into <sup>."""
+    path = DATA_DIR / f"{name}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        cards = []
+        for p in data["papers"]:
+            links = [f'Read it: {at_tag(data, p["file"])}']
+            if "artifact" in p:
+                links.append(f'Check it: {at_tag(data, p["artifact"])}')
+            if p["theorems"]:
+                links.append(f'<a href="#paper-{p["number"]}-theorems">Its theorems in Lean</a>')
+            cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="kicker">Paper {p["number"]}</span>'
+                         f'<b>{p["title"]}</b><p>{p["summary"]}</p>'
+                         f'<p class="sure">{p["checked"]} {p["status"]}</p>'
+                         f'<p class="links">{" · ".join(links)}</p></li>')
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name} (papers): {problem}")
+    return f'<ol class="papers">{"".join(cards)}</ol>'
+
+
+def proofs(name: str) -> str:
+    """The Lean theorems in data/name.json, as one table.
+
+    A row marked with a headline series must carry the value that charts/race.json ends on,
+    so this table, the chart, the status history and the overview cannot disagree."""
+    path = DATA_DIR / f"{name}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        latest = latest_bounds()
+        seen = set()
+        body = ""
+        for group in data["groups"]:
+            body += f'<tr class="group"><th colspan="2">{group["title"]}</th></tr>'
+            for r in group["rows"]:
+                if "headline" in r:
+                    seen.add(r["headline"])
+                    if r["value"] != latest[r["headline"]]:
+                        raise ValueError(f'row {r["id"]} says {r["value"]}, but race.json ends on {latest[r["headline"]]}')
+                paper = (f'<span class="src"><a href="#paper-{r["paper"]}">Paper {r["paper"]}</a></span>'
+                         if "paper" in r else "")
+                anchor = f' id="paper-{r["paper"]}-theorems"' if "paper" in r and f'paper-{r["paper"]}' not in seen else ""
+                if "paper" in r:
+                    seen.add(f'paper-{r["paper"]}')
+                body += (f'<tr{anchor}><td><span class="what">{r["result"]}</span>'
+                         f'<span class="hyp">Hypothesis: {r["hypothesis"]}</span>{paper}</td>'
+                         f'<td><code>{html.escape(r["theorem"])}</code> in {at_tag(data, r["file"])}'
+                         f'<span class="who">Proof by {r["by"]}. Independent check: {r["checked"]}.</span></td></tr>')
+        if missing := set(latest) - seen:
+            raise ValueError(f"no row for the headline series {', '.join(sorted(missing))}")
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name} (proofs): {problem}")
+    return ('<div class="proofs"><table><thead><tr><th>What is proved</th><th>The Lean theorem, its proof and its check</th>'
+            f'</tr></thead><tbody>{body}</tbody></table></div>')
+
+
+def check_tiles(pages: list[dict]) -> None:
+    """Stop the build if the overview's tiles do not show the headline bounds in charts/race.json."""
+    overview = next(p for p in pages if p["url"] == "/index.html")
+    for key, value in latest_bounds().items():
+        if f'<span class="value">{value}</span>' not in overview["content"]:
+            raise SystemExit(f"Not built. The overview has no tile showing {value} ({key}), the last value in race.json.")
+
+
 OUTLINES: dict[str, dict] = {}
 
 
@@ -340,7 +426,8 @@ def widget(name: str) -> str:
 
 
 INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
-          "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js")}
+          "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js"),
+          "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json")}
 
 
 def directives(ryland: Ryland, context: dict) -> dict:
@@ -351,8 +438,10 @@ def directives(ryland: Ryland, context: dict) -> dict:
         uses.add(kind)
         folder, suffix = INPUTS[kind]
         inputs.append(folder / (f"learn{suffix}" if kind == "widget" else f"{name}{suffix}"))
+        if kind == "proofs":
+            inputs.append(CHARTS_DIR / "race.json")
         return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history,
-                "widget": widget}[kind](name)
+                "widget": widget, "papers": papers, "proofs": proofs}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "inputs": inputs,
@@ -506,6 +595,8 @@ def main() -> None:
             {"url": get_context("frontmatter.url", url)},
             {"template_name": get_context("frontmatter.template_name", "page.html")},
         ))
+    pages = [p for p in pages if ARGS.drafts or not p["frontmatter"].get("draft")]
+    check_tiles(pages)
     pages.sort(key=place)
     lessons = [p for p in pages if p["frontmatter"].get("lesson")]
     for i, page in enumerate(lessons, 1):
