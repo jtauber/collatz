@@ -34,7 +34,7 @@
   {% for item in group["items"] %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{% if item.lesson %}<span class="num">{{ item.lesson }}</span>{% endif %}{{ item.title }}</a></li>
   {% endfor %}</ol>
   </div>{% endfor %}
-  <p class="updated">Page updated {{ updated | stamp }}<br>Site updated {{ site_updated | stamp }}</p>
+  <p class="updated"><span>Page updated {{ updated | stamp }}</span><span>Site updated {{ site_updated | stamp }}</span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
