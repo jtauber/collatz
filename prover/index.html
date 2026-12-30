@@ -41,9 +41,16 @@
   <li><a href="/collatz/variants/">Other maps</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
-  <p class="updated">Page updated <time datetime="2026-12-29">29 Dec 2026</time><br>Site updated <time datetime="2026-12-30">30 Dec 2026</time></p>
+  <p class="updated">Page updated <time datetime="2026-12-29T15:20:28Z">29 Dec 2026, 15:20 UTC</time><br>Site updated <time datetime="2026-12-30T09:37:17Z">30 Dec 2026, 09:37 UTC</time></p>
 </details>
 </nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
 <script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
 <main>
 
