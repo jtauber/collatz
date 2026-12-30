@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collatz cycles, theory and results · Collatz cycles</title>
-<meta name="description" content="Where this project stands on the cycles of the 3n + 1 problem, what is new here, and the mathematics behind every result.">
+<title>The 3n + 1 problem</title>
+<meta name="description" content="What is known about the cycles of the 3n + 1 problem, which bounds a machine has checked, what is new here, and a gentle tutorial on the mathematics behind it all.">
 <meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="The 3n + 1 problem">
+<meta property="og:description" content="What is known about the cycles of the 3n + 1 problem, which bounds a machine has checked, what is new here, and a gentle tutorial on the mathematics behind it all.">
+<meta property="og:url" content="https://jtauber.github.io/collatz/">
+<meta property="og:image" content="https://jtauber.github.io/collatz/card.png?8367bdb1fced125521bb2c25d82061cf">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 98 times, proved in Lean with no hypothesis, and 141 times if every n below 2⁷¹ reaches 1.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
@@ -17,7 +27,7 @@
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <a class="name" href="/collatz/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
   <div class="tools">
     <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -75,7 +85,7 @@
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:21:18Z">30 Dec 2026, 18:21 UTC</time><br>Site updated <time datetime="2026-12-30T18:21:18Z">30 Dec 2026, 18:21 UTC</time></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -91,8 +101,8 @@
 <article>
 <header class="page-head">
   
-  <h1>Collatz cycles, theory and results</h1>
-  <p class="lede">Where this project stands on the cycles of the 3n + 1 problem, what is new here, and the mathematics behind every result.</p>
+  <h1>The 3n + 1 problem</h1>
+  <p class="lede">What is known about the cycles of the 3n + 1 problem, which bounds a machine has checked, what is new here, and a gentle tutorial on the mathematics behind it all.</p>
 </header>
 <p>Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below <span class="m"><span class="nw short">2<sup>71</sup></span></span>. If it fails, some number climbs forever or some numbers form a <strong>cycle</strong> other than <span class="m"><span class="nw">1 → 4 → 2 → 1</span></span>. This project works on the cycles, by computation and by proof in Lean 4.</p>
 <p><a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a></p>
