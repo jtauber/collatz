@@ -24,10 +24,14 @@
 </header>
 <div class="frame">
 <nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">{% for item in nav %}{% if item.url == url %}{{ item.title }}{% endif %}{% endfor %}</span><span class="all">All pages</span></summary>
   <ol>
   {% for item in nav %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
   {% endfor %}</ol>
+</details>
 </nav>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
 <main>
 {% block main %}{% endblock %}
 </main>

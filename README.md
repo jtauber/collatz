@@ -19,7 +19,9 @@ steps, and a cycle with m climbs is an m-cycle.
 | At least 133 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
 | The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
 
-None of these is a record. The strongest Lean results we know of are in
+None of these is a record: computer-assisted proofs that no machine has checked claim more,
+up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 90 and 133 are the
+strongest bounds whose proofs a machine has checked completely. The next best in Lean are in
 [duyvt6663/collatz](https://github.com/duyvt6663/collatz): 89 climbs from a kernel check to 2⁴⁰,
 and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
 new here, and [RESULTS.md](RESULTS.md) has the full findings, including three minor

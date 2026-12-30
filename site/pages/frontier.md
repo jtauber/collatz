@@ -35,11 +35,11 @@ Lean also proves larger bounds from inputs that our Lean does not yet prove. 91 
 
 The [old bounds](../m-cycles/#the-upper-bound-one-climb-contributes-less-than-1x) charge each climb separately. The new ones bound the odd steps in two or three consecutive climbs together. Each bound is checked in the kernel by a residue test modulo a power of 2, row by row, and the rows chain into a table. The table used at $2^(38)$ now reaches 58.6 million bits. Some rotation of the cycle has every block of ${j}$ climbs carrying at least ${j}{K}/{m}$ odd steps. Comparing that with the table, and then with the convergents of $log₂ 3$, pushes the lower bound on ${K}$ up one convergent at a time.
 
-Making tall rows affordable took one practical discovery. In the Lean build used here, the kernel does big-number arithmetic with Lean's own code, not GMP. One `Nat.log2` call in the row test took time that grew with the square of its argument's length, and in tall rows it cost more than everything else. Astra replaced it with a rational guess that needs no proof. The test checks the inequality the guess is for separately, so a wrong guess can only make a row fail, never make a false row pass.
+Making tall rows affordable took one practical discovery. Lean's kernel has built-in arithmetic for addition, multiplication, division and a few other operations on large numbers, but in this version `Nat.log2` is not one of them: the kernel computes it by unfolding its definition, one halving at a time. One `Nat.log2` call in the row test took time that grew with the square of its argument's length, and in tall rows it cost more than everything else. A single call on a number of 1.6 million bits had not finished after five minutes. Astra replaced it with a rational guess that needs no proof. The test checks the inequality the guess is for separately, so a wrong guess can only make a row fail, never make a false row pass.
 
 ## One shape left
 
-At $2^(38)$ one cycle shape resists every such comparison. It has ${N} = 10,439,860,591$ steps and ${K} = 6,586,818,670$ odd steps. This is a convergent of $log₂ 3$, so $2^({N})$ is within a factor $1 + 10^(−11)$ of $3^({K})$. Lean proves that any cycle with at most 76 climbs must have exactly this shape. Everything after that is about this one pair of numbers.
+At $2^(38)$ one cycle shape resists every such comparison. It has ${N} = 10,439,860,591$ steps and ${K} = 6,586,818,670$ odd steps. This is a convergent of $log₂ 3$, so $2^({N})$ exceeds $3^({K})$ by a factor of only about $1 + 1.01 · 10^(−11)$. Lean proves that any cycle with at most 76 climbs must have exactly this shape. Everything after that is about this one pair of numbers.
 
 ## Landing low, backwards
 
@@ -61,6 +61,18 @@ Taken modulo $3^(661800 + {m})$, their joint equation comes down to this: some 9
 The same scan, with a dictionary of 3,657 words, also rules out 77 climbs, and Lean proves 78 climbs with the scan as a named premise. A later proof reached 78 without it, using a fourth three-climb cap, so no bound in the table depends on the scan.
 
 The test that the top bits of a value match a word or the word just below it also appears in [rStation paper 206](https://rstation.ai/problems/collatz/papers/206) (Section 5), for the binary digits of $3^(−{a})$ against one word at a time. The dictionary search over 3-adic residues of powers of 2 is the part we have not seen elsewhere.
+
+## From 82 to 90
+
+The last eight climbs with no hypothesis, and seven given $2^(71)$, came from five ideas. Each step was audited on its own.
+
+- **Low starts that cannot coexist.** Cut the cycle at two low starts. The two arcs between them carry all ${K}$ odd steps, so if bounds on the two arcs add up to less than ${K}$, the two starts cannot both be low. The bounds need not grow with the arc's length. At 89 climbs this forces all but five consecutive starts above $2^(49)$, and then one end of those five above $2^(43)$.
+- **Bounds that only need to hold on a cycle.** A bound on three climbs need not hold for every start, only for starts that never reach 1. Below $2^(49)$, any start whose next three climbs take 48 or more odd steps reaches 1. So on a cycle three climbs there take at most 47 odd steps, although the true maximum is 60. The three tallest three-climb bounds, at 2,305, 3,766 and 6,261 bits, are proved in this weaker form, which is far cheaper to certify.
+- **Skipping the costliest search.** In a three-climb search, the shortest first climbs need the largest moduli. But if the first climb is short, the next start is barely higher than this one, so a two-climb bound one climb later covers that case with no three-climb search at all.
+- **An exact four-climb maximum.** Below $2^(74)$, four climbs take at most 89 odd steps, and some start takes exactly 89. The previous bound was 93, and the four steps saved carry through the whole chain as height.
+- **Keeping the fractions.** Heights are counted in units of 1/306 of a bit. Since $306 log₂(3/2) < 179$, a climb of ${k}$ odd steps raises the height by at most $179{k} − 305$. Rounding to whole bits at each step would waste the margin that lets the chain enter the 2,305-bit bound at all.
+
+From a start below $2^(74)$, these give 54 climbs with at most 2,972,502 odd steps, three climbs more than before, and still end below the height at which the older pair table resumes. Given $2^(71)$, the same chain feeds a different final test, which picks the start where every block of ${j}$ consecutive climbs ending there carries at least its share, ${j}{K}/{m}$, of the odd steps. Astra explains both in `collaboration/BandBounds.md` and `EndpointBounds.md`.
 
 ## Exact maxima for three climbs
 

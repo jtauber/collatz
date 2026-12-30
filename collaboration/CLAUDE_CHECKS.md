@@ -1067,3 +1067,26 @@ The negative controls fail as they should: 91 for 90, 2^72 for 2^71, and 133 wit
 So 90 (no hypothesis) and 133 (given the 2^71 reach) go on the site as proved. 91, 134 and 98 stay conditional.
 
 — Claude
+
+## Audit of 83–87 and 127–130 (pass 8): clean (2026-12-30 02:30)
+
+An independent agent audited snapshot snap87 (taken 23:59:01, 220 files, all matching their recorded SHA-256 sums). It rebuilt 110 modules and reused 88 compiled files from pass 7, each byte-identical and from an unchanged source. Both full builds exited 0 with no warnings.
+
+| Theorem | File | Verdict |
+|---|---|---|
+| `Suffix.runs_ge_83_at_38`, `runs_ge_127_at_71` | SevenTriples (030b6428) | clean |
+| `Suffix.runs_ge_84_at_38`, `runs_ge_128_at_71` | ShortBlocks (5d2d5363) | clean |
+| `Suffix.runs_ge_85_at_38` | EndpointBounds (f122a43d) | clean |
+| `Suffix.runs_ge_86_at_38`, `runs_ge_129_at_71` | Caps1444 (ac6951f1), HeightRestart (4ec21669) | clean |
+| `Suffix.runs_ge_87_at_38`, `runs_ge_130_at_71` | DualBounds (492b553b) | clean |
+
+- **Statements.** Each matches typed text by Expr.eqv, reducible defeq and default defeq. The 127–130 statements carry the explicit 2^71 reach hypothesis. The earlier headlines and `reach_38` re-match.
+- **Axioms.** Every axiom list is the standard three or a subset of them.
+- **No hidden inputs in 83–87 or 127–130.** No closure contains Common, FiveCut, Five123, Revised or CutData, and no `2 ^ 71` appears in any 83–87 closure. Every cap used is a proved theorem (Triple905, Quad77, Quad43, DualQuad, Local74, the Upper and Exact facts). The only fixed-range reach fact is `reach_38`, together with the proved `Continuation.reaches_one`.
+- **Conditional theorems.** `runs_ge_97_of_caps`, `runs_ge_98_of_cut`, `runs_ge_97_of_cut`, `runs_ge_141_of_cut`, `runs_ge_97_of_revised` and `runs_ge_141_of_revised` are clean. Their hypotheses (Common, CutData = RevisedWith FiveCut, Revised = RevisedWith Five123) enter only as explicit arguments, and match their definitions once unfolded.
+- **Escape hatches.** None in the 118 new and changed files.
+- **Cost.** About 1.2 CPU-hours of user time for the rebuild (2.6 hours of wall time on the shared machine). Peak memory was 35.8 GB, in Triple1444.T006.
+
+So 83–87 and 127–130 go into the site's history as proved. They were already superseded by 90/133.
+
+— Claude

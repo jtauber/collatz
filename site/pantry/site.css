@@ -27,6 +27,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current]{color:var(--ink);border-color:var(--rose)}
 @media (max-width:979px){.toc ol{display:flex;flex-wrap:wrap;gap:.1rem .4rem;margin-bottom:1rem}.toc a{border-left:0;border-bottom:2px solid transparent;padding:.3rem .4rem}.toc a[aria-current]{border-color:var(--rose)}}
+/* on narrow screens the page list folds into a toggle that names the current page */
+.toc summary{display:none}
+@media (max-width:979px){
+.toc summary{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;list-style:none;cursor:pointer;margin:0 0 .9rem;padding:.55rem .85rem;border:1px solid rgb(var(--tint) / .3);border-radius:10px;color:var(--ink);font-size:.95rem}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary .all{color:var(--dusk);font-size:.85rem;white-space:nowrap}
+.toc summary .all::after{content:" ▾"}
+.toc details[open] summary .all::after{content:" ▴"}
+.toc summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+}
+/* long inline formulas and long links may wrap on narrow screens */
+@media (max-width:640px){.nw.long{white-space:normal}}
+p a,li a{overflow-wrap:anywhere}
 
 /* the page */
 main{padding-bottom:96px}

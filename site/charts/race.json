@@ -148,6 +148,51 @@
       "when": "2026-12-29 22:27"
     },
     {
+      "label": "SevenTriples",
+      "file": "SevenTriples.lean",
+      "none": 83,
+      "given71": 127,
+      "checked": "yes",
+      "note": "a seventh three-climb cap, 934 below 2⁹⁰⁵, replaces a pair row",
+      "when": "2026-12-29 22:49"
+    },
+    {
+      "label": "ShortBlocks",
+      "file": "ShortBlocks.lean, Quad77.lean",
+      "none": 84,
+      "given71": 128,
+      "checked": "yes",
+      "note": "a four-climb cap of 97 below 2⁷⁷, and three climbs below 2⁴⁹ that would have to reach 1 discarded",
+      "when": "2026-12-29 23:24"
+    },
+    {
+      "label": "Endpoints",
+      "file": "EndpointBounds.lean, EndpointGap.lean",
+      "none": 85,
+      "given71": 128,
+      "checked": "yes",
+      "note": "two low starts four climbs apart cannot both occur",
+      "when": "2026-12-29 23:28"
+    },
+    {
+      "label": "Caps1444",
+      "file": "Caps1444.lean, HeightRestart.lean",
+      "none": 86,
+      "given71": 129,
+      "checked": "yes",
+      "note": "keeping fractional heights admits a three-climb cap of 1,481 below 2¹⁴⁴⁴",
+      "when": "2026-12-29 23:35"
+    },
+    {
+      "label": "Dual",
+      "file": "DualBounds.lean, DualRoutes.lean",
+      "none": 87,
+      "given71": 130,
+      "checked": "yes",
+      "note": "four-climb caps of 93 below 2⁷⁴ and 153 below 2¹²⁵, both proved here",
+      "when": "2026-12-29 23:51"
+    },
+    {
       "label": "Bands",
       "file": "BandBounds.lean, BandCore.lean",
       "none": 90,
