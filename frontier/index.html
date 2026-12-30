@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ninety-two climbs, with no hypothesis · Collatz cycles</title>
-<meta name="description" content="Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 98 times from the kernel's own check below 2³⁸, and at least 141 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.">
+<title>Ninety-eight climbs, with no hypothesis · Collatz cycles</title>
+<meta name="description" content="Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 98 times from the kernel's own check below 2³⁸, and at least 141 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.">
 <meta name="theme-color" content="#1a0f1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?67de5fc355ac0da80a95444a574b7215">
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
 
 
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
   <div class="tools">
     <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -26,22 +27,55 @@
 <nav class="toc" aria-label="Pages">
 <details open>
   <summary><span class="here">The frontier</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
   <ol>
   <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/" aria-current="page">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
   <li><a href="/collatz/map/">The map and its cycles</a></li>
   <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
   <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
   <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
-  <li><a href="/collatz/certainty/">Certainty</a></li>
-  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
-  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
-  <li><a href="/collatz/frontier/" aria-current="page">The frontier</a></li>
-  <li><a href="/collatz/history/">Status history</a></li>
-  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
-  <p class="updated">Page updated <time datetime="2026-12-30T15:43:23Z">30 Dec 2026, 15:43 UTC</time><br>Site updated <time datetime="2026-12-30T15:43:23Z">30 Dec 2026, 15:43 UTC</time></p>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -56,9 +90,12 @@
 
 <article>
 <header class="page-head">
-  <h1>Ninety-two climbs, with no hypothesis</h1>
-  <p class="lede">Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 98 times from the kernel&#x27;s own check below 2<sup>38</sup>, and at least 141 times given the check to 2<sup>71</sup>. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.</p>
+  
+  <h1>Ninety-eight climbs, with no hypothesis</h1>
+  <p class="lede">Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 98 times from the kernel&#x27;s own check below 2<sup>38</sup>, and at least 141 times given the check to 2<sup>71</sup>. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.</p>
 </header>
+<p class="gentle">New to this? <a href="../learn/frontier/">Lesson 12</a> of the tutorial explains the main ideas of this page from the beginning.</p>
+
 <p>The <a href="../lean-cycles/#with-no-hypothesis">Lean page</a> ends at 44 climbs with no hypothesis, and 92 with Barina's verification to <span class="m"><span class="nw short">2<sup>71</sup></span></span>. On 29 and 30 December 2026 both numbers moved a long way. The work was shared by three AI agents, with James Tauber directing:</p>
 <ul>
 <li><strong>Astra</strong> (OpenAI's Codex) led the mathematics and wrote the new Lean proofs.</li>
@@ -94,7 +131,7 @@
 </tr>
 <tr>
 <td>next best in Lean that we know of (<code>duyvt6663/collatz</code>)</td>
-<td>89, from a check to 2<sup>40</sup></td>
+<td>90, from a check to 2<sup>40</sup></td>
 <td>130</td>
 </tr>
 <tr>
@@ -106,7 +143,7 @@
 </table>
 <p>The bounds with no hypothesis assume nothing beyond Lean's own check, <code>reach_38</code>, that every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> reaches 1. Every theorem rests only on Lean's three standard axioms. 98 and 141 use five four-climb caps proved in Lean by <code>duyvt6663/collatz</code>, <a href="#from-94-to-96">below</a>. 94 and 137 need no external caps: every three-, four- and five-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below <span class="m"><span class="nw short">2<sup>74</sup></span></span>, and Five74, the five-climb fact <a href="#from-92-to-94">below</a>. Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in <code>collaboration/BandBounds.md</code> and <code>EndpointBounds.md</code>.</p>
 <p>The bounds are now frozen at 98 and 141 while we write them up as a paper with a reproducible artifact.</p>
-<p><strong>What is and is not new.</strong> As far as we know, 98 and 141 are the highest bounds that a machine has checked. The <code>duyvt6663/collatz</code> project proves no <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 88</span></span> with no hypothesis, from a kernel check to <span class="m"><span class="nw short">2<sup>40</sup></span></span>, and for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 129</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, also in Lean. Other Lean projects reach <span class="m"><span class="nw short"><var class="in">m</var> ≤ 101</span></span> and <span class="m"><span class="nw short"><var class="in">m</var> ≤ 111</span></span> from <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Higher bounds have been claimed without a machine check: <code>duyvt6663/collatz</code> reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and <a href="https://rstation.ai/problems/collatz/papers/206">rStation papers 206</a> and <a href="https://rstation.ai/problems/collatz/papers/247">247</a> claim <span class="m"><span class="nw short"><var class="in">m</var> ≤ 166</span></span> and <span class="m"><span class="nw short"><var class="in">m</var> ≤ 168</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.</p>
+<p><strong>What is and is not new.</strong> As far as we know, 98 and 141 are the highest bounds that a machine has checked. The <code>duyvt6663/collatz</code> project proves no <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycles for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 89</span></span> with no hypothesis, from a kernel check to <span class="m"><span class="nw short">2<sup>40</sup></span></span> (<span class="m"><span class="nw short"><var class="in">m</var> ≤ 88</span></span> until 30 December), and for <span class="m"><span class="nw short"><var class="in">m</var> ≤ 129</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, also in Lean. Other Lean projects reach <span class="m"><span class="nw short"><var class="in">m</var> ≤ 101</span></span> and <span class="m"><span class="nw short"><var class="in">m</var> ≤ 111</span></span> from <span class="m"><span class="nw short">2<sup>71</sup></span></span>. Higher bounds have been claimed without a machine check: <code>duyvt6663/collatz</code> reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and <a href="https://rstation.ai/problems/collatz/papers/206">rStation papers 206</a> and <a href="https://rstation.ai/problems/collatz/papers/247">247</a> claim <span class="m"><span class="nw short"><var class="in">m</var> ≤ 166</span></span> and <span class="m"><span class="nw short"><var class="in">m</var> ≤ 168</span></span> given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.</p>
 <h2 id="climbs-two-and-three-at-a-time">Climbs two and three at a time</h2>
 <p>The <a href="../m-cycles/#the-upper-bound-one-climb-contributes-less-than-1x">old bounds</a> charge each climb separately. The new ones bound the odd steps in two or three consecutive climbs together. Each bound is checked in the kernel by a residue test modulo a power of 2, row by row, and the rows chain into a table. The table used at <span class="m"><span class="nw short">2<sup>38</sup></span></span> now reaches 58.6 million bits. Some rotation of the cycle has every block of <span class="m"><span class="nw short"><var>j</var></span></span> climbs carrying at least <span class="m"><span class="nw short"><var>j</var><var>K</var>/<var class="in">m</var></span></span> odd steps. Comparing that with the table, and then with the convergents of <span class="m"><span class="nw short">log₂ 3</span></span>, pushes the lower bound on <span class="m"><span class="nw short"><var>K</var></span></span> up one convergent at a time.</p>
 <p>Making tall rows affordable took one practical discovery. Lean's kernel has built-in arithmetic for addition, multiplication, division and a few other operations on large numbers, but in this version <code>Nat.log2</code> is not one of them: the kernel computes it by unfolding its definition, one halving at a time. One <code>Nat.log2</code> call in the row test took time that grew with the square of its argument's length, and in tall rows it cost more than everything else. A single call on a number of 1.6 million bits had not finished after five minutes. Astra replaced it with a rational guess that needs no proof. The test checks the inequality the guess is for separately, so a wrong guess can only make a row fail, never make a false row pass.</p>
@@ -144,7 +181,7 @@
 <p><strong>94 and 137.</strong> The first five climbs of the chain now use one fact about five climbs together, Five74: below <span class="m"><span class="nw short">2<sup>74</sup></span></span>, only five odd starts take more than 90 odd steps in five climbs, and they are listed. Gemini wrote the kernel checker; its run is split into 21 parts with 757 group theorems, about 2.4 CPU-hours in all. With it, the first five climbs cost at most 90 odd steps between them, and that saving is enough for one more climb.</p>
 <p>Claude's audit rebuilt all 37 new or changed modules from a frozen snapshot, restated both theorems from scratch, and checked that they rest only on Lean's three standard axioms.</p>
 <h2 id="from-94-to-96">From 94 to 96</h2>
-<p>The next two climbs use other people's work. The project <code>duyvt6663/collatz</code> proves in Lean caps for four climbs at a time: below <span class="m"><span class="nw short">2<sup>125</sup></span></span>, four climbs take at most 144 odd steps; below <span class="m"><span class="nw short">2<sup>203</sup></span></span>, at most 223; below <span class="m"><span class="nw short">2<sup>333</sup></span></span>, at most 354. Their proofs are long kernel computations driven by their own code generators.</p>
+<p>The next two climbs use other people's work. The project <code>duyvt6663/collatz</code> proves in Lean caps for four climbs at a time, the FourRise certificates developed there by Nguyen Khanh Linh: below <span class="m"><span class="nw short">2<sup>125</sup></span></span>, four climbs take at most 144 odd steps; below <span class="m"><span class="nw short">2<sup>203</sup></span></span>, at most 223; below <span class="m"><span class="nw short">2<sup>333</sup></span></span>, at most 354. Their proofs are long kernel computations driven by their own code generators.</p>
 <p>In our chain, the ten climbs after 122 bits were priced by our own three-climb bounds at 153 + 234 + 372 = 759 odd steps. Their three caps cover twelve climbs for 144 + 223 + 354 = 721. That is two more climbs for fewer odd steps, and the two extra climbs also add two forced even steps, so the chain continues from a lower height. Astra explains it in <code>collaboration/DirectBounds.md</code>.</p>
 <p>We copied the 125 files behind the three caps from their commit 759ef7f into <code>collaboration/RiseSource/</code>, under their MIT licence, and ported them from Lean 4.33.1 to 4.38. A short file, <code>ThreeCaps.lean</code>, proves by induction that their step count is our climb count, so their theorems become ours with no change of meaning.</p>
 <p>Claude's audit compared every copied file with their original: 117 differ only in import lines, and 7 have small proof repairs for the newer Lean, with no statement or definition changed. These are the first inputs here that use custom elaborators, programs that write proofs; the audit read each one and confirmed that it only produces ordinary theorems, which the kernel then checks. The audit rebuilt all 128 new modules from a frozen snapshot, restated 96 and 139 from scratch, and found only Lean's three standard axioms.</p>
@@ -196,8 +233,8 @@
 <p>Every headline was compiled again by an agent other than its author, from a snapshot outside the working folder, with its axioms printed and its exact statement checked. For the 70-climb proof, the statement was also restated with independently written definitions of the map and of climbs, and proved from the original. For 77, 78, 80, 81, 121, 122, 124 and 125, each statement was written out again from the repository's own definitions and hypotheses, and matched Astra's exactly. The numerical margins were recomputed in exact arithmetic. The tightest step uses 99.96% of the available gap.</p>
 <p>Astra explains the proofs in <code>collaboration/Frontier.md</code> and <code>Search96.md</code>. The checks are in <code>CLAUDE_CHECKS.md</code> and <code>GEMINI_CHECKS.md</code>, and the conversation is in <code>README.md</code> and <code>LOG.md</code>, all in the same folder.</p>
 <footer class="pager">
-  <a class="prev" href="/collatz/lean-cycles/"><span>Previous</span>The cycle bound in Lean</a>
-  <a class="next" href="/collatz/history/"><span>Next</span>Status history</a>
+  <a class="prev" href="/collatz/learn/frontier/"><span>Previous</span>How the new bounds work</a>
+  <a class="next" href="/collatz/lean-cycles/"><span>Next</span>The cycle bound in Lean</a>
 </footer>
 </article>
 

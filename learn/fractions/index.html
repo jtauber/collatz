@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions that hug log₂ 3 · Collatz cycles</title>
+<meta name="description" content="Continued fractions, mediants and the Stern–Brocot tree, and how to find the fraction with the smallest denominator in a narrow window. This is the tool behind every lower bound on the length of a cycle.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Fractions that hug log₂ 3</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/" aria-current="page"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 6 of 12</p>
+  <h1>Fractions that hug log₂ 3</h1>
+  <p class="lede">Continued fractions, mediants and the Stern–Brocot tree, and how to find the fraction with the smallest denominator in a narrow window. This is the tool behind every lower bound on the length of a cycle.</p>
+</header>
+<h2 id="the-question">The question</h2>
+<p>Lesson 4 showed that a cycle gives a fraction <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> just above <span class="m"><span class="nw short">log₂ 3</span></span>, and lesson 5 that the fraction must be closer when the cycle's members are bigger. Suppose we know a narrow <strong>window</strong>, from <span class="m"><span class="nw short">log₂ 3</span></span> up to a little above it, that <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> must lie in. Then <span class="m"><span class="nw short"><var class="in">K</var></span></span> is at least the smallest denominator of any fraction in the window. So the question becomes:</p>
+<p><strong>Which fraction in a given window has the smallest denominator?</strong></p>
+<p>Two old ideas answer it exactly.</p>
+<h2 id="continued-fractions">Continued fractions</h2>
+<p>Take <span class="m"><span class="nw long">log₂ 3 = 1.5849625…</span></span>. Write down its whole part, 1. Take what is left, 0.5849625…, and turn it upside down: <span class="m"><span class="nw long">1/0.5849625… = 1.7095112…</span></span>. Write down its whole part, 1, and repeat with what is left.</p>
+<table>
+<thead>
+<tr>
+<th>number</th>
+<th>whole part</th>
+<th>left over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5849625…</td>
+<td>1</td>
+<td>0.5849625…</td>
+</tr>
+<tr>
+<td>1.7095112…</td>
+<td>1</td>
+<td>0.7095112…</td>
+</tr>
+<tr>
+<td>1.4094208…</td>
+<td>1</td>
+<td>0.4094208…</td>
+</tr>
+<tr>
+<td>2.4424745…</td>
+<td>2</td>
+<td>0.4424745…</td>
+</tr>
+<tr>
+<td>2.2600167…</td>
+<td>2</td>
+<td>0.2600167…</td>
+</tr>
+<tr>
+<td>3.8459060…</td>
+<td>3</td>
+<td>0.8459060…</td>
+</tr>
+</tbody>
+</table>
+<p>The whole parts, <span class="m"><span class="nw long">1, 1, 1, 2, 2, 3, 1, 5, 2, 23, …</span></span>, are the <strong>continued fraction</strong> of <span class="m"><span class="nw short">log₂ 3</span></span>. They say how to build the number out of whole numbers and divisions:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">log₂ 3 = 1 + 1/(1 + 1/(1 + 1/(2 + 1/(2 + …))))</span></span></span></div>
+<p>Stopping after each term gives a fraction, called a <strong>convergent</strong>: <span class="m"><span class="nw short">1/1</span></span>, <span class="m"><span class="nw short">2/1</span></span>, <span class="m"><span class="nw short">3/2</span></span>, <span class="m"><span class="nw short">8/5</span></span>, <span class="m"><span class="nw short">19/12</span></span>, <span class="m"><span class="nw short">65/41</span></span>, <span class="m"><span class="nw short">84/53</span></span>, <span class="m"><span class="nw short">485/306</span></span>, and so on. Each comes from the two before it: multiply the last one's top and bottom by the next term, and add the top and bottom of the one before. So after <span class="m"><span class="nw short">8/5</span></span> and <span class="m"><span class="nw short">19/12</span></span>, with next term 3, comes <span class="m"><span class="nw long">(3 × 19 + 8)/(3 × 12 + 5) = 65/41</span></span>.</p>
+<p>The convergents take turns above and below <span class="m"><span class="nw short">log₂ 3</span></span>, and each is closer than any fraction with a smaller denominator. A large term, such as the 23 or the 55 that appears later, means that the convergent just before it is unusually good. In the last lesson's table a term shows up as a run of equal steps: the 5 after <span class="m"><span class="nw short">84/53</span></span> gives the five rows from <span class="m"><span class="nw short">65/41</span></span> to <span class="m"><span class="nw short">485/306</span></span>, each adding 84 on top and 53 below.</p>
+<h2 id="mediants-and-the-sternbrocot-tree">Mediants and the Stern–Brocot tree</h2>
+<p>There is a picture that holds all of this. The <strong>mediant</strong> of two fractions <span class="m"><span class="nw short"><var>a</var>/<var>b</var></span></span> and <span class="m"><span class="nw short"><var>c</var>/<var>d</var></span></span> is <span class="m"><span class="nw">(<var>a</var> + <var>c</var>)/(<var>b</var> + <var>d</var>)</span></span>: add the tops and add the bottoms. It always lies between the two.</p>
+<p>Start with <span class="m"><span class="nw short">1/1</span></span> and <span class="m"><span class="nw short">2/1</span></span>, which lie on either side of <span class="m"><span class="nw short">log₂ 3</span></span>. Their mediant is <span class="m"><span class="nw short">3/2 = 1.5</span></span>, which is below <span class="m"><span class="nw short">log₂ 3</span></span>, so it replaces <span class="m"><span class="nw short">1/1</span></span> as the nearest fraction below. The next mediant, of <span class="m"><span class="nw short">3/2</span></span> and <span class="m"><span class="nw short">2/1</span></span>, is <span class="m"><span class="nw short">5/3 = 1.667</span></span>, which is above. Keep going, always taking the mediant of the nearest fraction found so far on each side:</p>
+<figure class="diagram" role="img" aria-label="The search for log₂ 3 = 1.5849625… in the Stern–Brocot tree. Start at 1/1; the next fraction is always the mediant (add tops, add bottoms) of the nearest fraction found so far on each side. Fractions below log₂ 3 are on the left, those above on the right. The filled ones, the last on each side before the path crosses over, are the convergents; the others are semiconvergents."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-8015f802" width="508" height="706" viewBox="0 0 508 706">
+<style>
+<![CDATA[
+  .sv-d-8015f802 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-8015f802 .sv-node { fill: var(--sv-node-fill); stroke: var(--sv-node-stroke); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8015f802 .sv-edge { fill: none; stroke: var(--sv-edge); stroke-width: var(--sv-stroke-width); }
+  .sv-d-8015f802 .sv-arrowhead { fill: context-stroke; }
+  .sv-d-8015f802 .sv-label { font-family: var(--sv-font); font-size: 14px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-8015f802 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+.sv-d-8015f802 .conv { fill: rgb(var(--tint) / .3); stroke: var(--teal); font-weight: 600; }
+    .sv-d-8015f802 .semi { fill: none; stroke: rgb(var(--tint) / .8); }
+    .sv-d-8015f802 .head { fill: none; stroke: none; color: var(--soft); }
+]]>
+</style>
+<defs>
+  <marker id="sauv-arrow-8015f802" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse" overflow="visible">
+    <path d="M0,0 L10,4 L0,8 Z" class="sv-arrowhead"/>
+  </marker>
+</defs>
+  <path d="M 194 96.5 L 314 125.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 314 144.5 L 194 173.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 194 192.5 L 314 221.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 399 250 L 399 260" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 314 288.5 L 194 317.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 109 346 L 109 356" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 194 384.5 L 314 413.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 399 442 L 399 452" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 399 490 L 399 500" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 314 528.5 L 194 557.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 194 576.5 L 314 605.5" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <path d="M 399 634 L 399 644" class="sv-edge" marker-end="url(#sauv-arrow-8015f802)"/>
+  <rect x="24" y="24" width="170" height="38" rx="6" class="sv-node sv-rect head"/>
+  <rect x="314" y="24" width="170" height="38" rx="6" class="sv-node sv-rect head"/>
+  <rect x="24" y="68" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="314" y="116" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="24" y="164" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="314" y="212" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <rect x="314" y="260" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="24" y="308" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <rect x="24" y="356" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="314" y="404" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <rect x="314" y="452" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <rect x="314" y="500" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="24" y="548" width="170" height="38" rx="6" class="sv-node sv-rect conv"/>
+  <rect x="314" y="596" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <rect x="314" y="644" width="170" height="38" rx="6" class="sv-node sv-rect semi"/>
+  <text x="109" y="43" text-anchor="middle" dominant-baseline="central" class="sv-label">below log₂ 3</text>
+  <text x="399" y="43" text-anchor="middle" dominant-baseline="central" class="sv-label">above log₂ 3</text>
+  <text x="109" y="87" text-anchor="middle" dominant-baseline="central" class="sv-label">1/1 = 1.000000</text>
+  <text x="399" y="135" text-anchor="middle" dominant-baseline="central" class="sv-label">2/1 = 2.000000</text>
+  <text x="109" y="183" text-anchor="middle" dominant-baseline="central" class="sv-label">3/2 = 1.500000</text>
+  <text x="399" y="231" text-anchor="middle" dominant-baseline="central" class="sv-label">5/3 = 1.666667</text>
+  <text x="399" y="279" text-anchor="middle" dominant-baseline="central" class="sv-label">8/5 = 1.600000</text>
+  <text x="109" y="327" text-anchor="middle" dominant-baseline="central" class="sv-label">11/7 = 1.571429</text>
+  <text x="109" y="375" text-anchor="middle" dominant-baseline="central" class="sv-label">19/12 = 1.583333</text>
+  <text x="399" y="423" text-anchor="middle" dominant-baseline="central" class="sv-label">27/17 = 1.588235</text>
+  <text x="399" y="471" text-anchor="middle" dominant-baseline="central" class="sv-label">46/29 = 1.586207</text>
+  <text x="399" y="519" text-anchor="middle" dominant-baseline="central" class="sv-label">65/41 = 1.585366</text>
+  <text x="109" y="567" text-anchor="middle" dominant-baseline="central" class="sv-label">84/53 = 1.584906</text>
+  <text x="399" y="615" text-anchor="middle" dominant-baseline="central" class="sv-label">149/94 = 1.585106</text>
+  <text x="399" y="663" text-anchor="middle" dominant-baseline="central" class="sv-label">233/147 = 1.585034</text>
+</svg>
+<figcaption>The search for log₂ 3 = 1.5849625… in the Stern–Brocot tree. Start at 1/1; the next fraction is always the mediant (add tops, add bottoms) of the nearest fraction found so far on each side. Fractions below log₂ 3 are on the left, those above on the right. The filled ones, the last on each side before the path crosses over, are the convergents; the others are semiconvergents.</figcaption></figure>
+<p>This path is part of the <strong>Stern–Brocot tree</strong>, which starts from <span class="m"><span class="nw short">0/1</span></span> and <span class="m"><span class="nw short">1/0</span></span> and puts the mediant between every pair of neighbours, over and over. Every positive fraction appears in it exactly once, in lowest terms. The fractions on the path to <span class="m"><span class="nw short">log₂ 3</span></span> are its convergents, which are filled in, and the fractions between them, which are not.</p>
+<h2 id="the-simplest-fraction-in-a-window">The simplest fraction in a window</h2>
+<p>The tree answers the question. Every fraction below a point in the tree has a top and a bottom at least as big as those of the fraction at that point. So <strong>the first fraction on the path that lands inside a window is the one with the smallest denominator in it.</strong></p>
+<p>Take the window from <span class="m"><span class="nw short">log₂ 3</span></span> to 1.6. The path goes <span class="m"><span class="nw short">2/1</span></span> (too big), <span class="m"><span class="nw short">3/2</span></span> (too small), <span class="m"><span class="nw short">5/3</span></span> (too big), <span class="m"><span class="nw short">8/5</span></span> (exactly 1.6, so just outside), <span class="m"><span class="nw short">11/7</span></span> and <span class="m"><span class="nw short">19/12</span></span> (too small), then <span class="m"><span class="nw">27/17 = 1.588…</span></span>, which is inside. So no fraction with denominator less than 17 lies strictly between <span class="m"><span class="nw short">log₂ 3</span></span> and 1.6.</p>
+<p>For windows just above <span class="m"><span class="nw short">log₂ 3</span></span>, the answer is always one of the fractions on the right-hand side of the picture. As the window narrows, it steps through</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2/1, 5/3, 8/5, 27/17, 46/29, 65/41, 149/94, 233/147, 317/200, 401/253, 485/306, …</span></span></span></div>
+<p>This is why bounds on the size of a cycle move in jumps, and why every such bound on this site is the denominator of one of these fractions.</p>
+<details class="try"><summary>Try it: a mediant</summary><p class="q">Show that if <span class="m"><span class="nw"><var>a</var>/<var>b</var> &lt; <var>c</var>/<var>d</var></span></span>, with positive tops and bottoms, then the mediant <span class="m"><span class="nw">(<var>a</var> + <var>c</var>)/(<var>b</var> + <var>d</var>)</span></span> lies between them.</p><p><span class="label">Answer</span><span class="m"><span class="nw long">(<var>a</var> + <var>c</var>)/(<var>b</var> + <var>d</var>) − <var>a</var>/<var>b</var> = (<var>b</var><var>c</var> − <var>a</var><var>d</var>)/(<var>b</var>(<var>b</var> + <var>d</var>))</span></span>, which is positive because <span class="m"><span class="nw"><var>a</var>/<var>b</var> &lt; <var>c</var>/<var>d</var></span></span> means <span class="m"><span class="nw short"><var>a</var><var>d</var> &lt; <var>b</var><var>c</var></span></span>. The other side works the same way.</p></details>
+
+<details class="try"><summary>Try it: a narrower window</summary><p class="q">What is the fraction with the smallest denominator strictly between <span class="m"><span class="nw short">log₂ 3</span></span> and 1.586?</p><p><span class="label">Answer</span><span class="m"><span class="nw">65/41 = 1.58537…</span></span>. The path continues past <span class="m"><span class="nw short">27/17</span></span> with <span class="m"><span class="nw">46/29 = 1.5862…</span></span>, which is just outside, and then <span class="m"><span class="nw short">65/41</span></span>, which is inside.</p></details>
+
+<details class="try"><summary>Try it: the next convergent</summary><p class="q">The term after the 3 in the continued fraction is 1. What is the convergent after <span class="m"><span class="nw short">65/41</span></span>?</p><p><span class="label">Answer</span><span class="m"><span class="nw long">(1 × 65 + 19)/(1 × 41 + 12) = 84/53</span></span>, which is below <span class="m"><span class="nw short">log₂ 3</span></span>.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../fractions/">Fractions near log₂ 3</a> has the table of convergents, the one-sided approximations called semiconvergents, and how the programs walk the tree with exact arithmetic even though <span class="m"><span class="nw short">log₂ 3</span></span> is never known exactly.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/powers/"><span>Previous</span>Powers of 2 and 3</a>
+  <a class="next" href="/collatz/learn/size/"><span>Next</span>Why a cycle would be enormous</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

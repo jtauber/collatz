@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd and even steps · Collatz cycles</title>
+<meta name="description" content="A shortcut that halves after every odd step, the record of which steps were odd, and why the first few steps depend only on the last few binary digits.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+<script src="/collatz/learn.js?a645296521db51d99f26a2da13a2933e" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Odd and even steps</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/" aria-current="page"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 2 of 12</p>
+  <h1>Odd and even steps</h1>
+  <p class="lede">A shortcut that halves after every odd step, the record of which steps were odd, and why the first few steps depend only on the last few binary digits.</p>
+</header>
+<h2 id="a-shortcut">A shortcut</h2>
+<p>The last exercise showed that an odd step is always followed by a halving. So we lose nothing by doing both at once. The <strong>shortcut map</strong> <span class="m"><span class="nw short"><var>T</var></span></span> does exactly that:</p>
+<ul>
+<li>if <span class="m"><span class="nw short"><var class="in">n</var></span></span> is even, <span class="m"><span class="nw short"><var>T</var>(<var class="in">n</var>) = <var class="in">n</var>/2</span></span>;</li>
+<li>if <span class="m"><span class="nw short"><var class="in">n</var></span></span> is odd, <span class="m"><span class="nw"><var>T</var>(<var class="in">n</var>) = (3<var class="in">n</var> + 1)/2</span></span>.</li>
+</ul>
+<p>Under <span class="m"><span class="nw short"><var>T</var></span></span>, 7 goes</p>
+<p class="chain">7 → 11 → 17 → 26 → 13 → 20 → 10 → 5 → 8 → 4 → 2 → 1</p>
+
+<p>in 11 steps instead of 16. It visits the same numbers as before, except the even numbers that come straight after an odd step. So it reaches 1 exactly when the original rule does, and it has the same cycles, minus those even numbers. Under <span class="m"><span class="nw short"><var>T</var></span></span> the loop at the bottom is <span class="m"><span class="nw short">1 → 2 → 1</span></span>.</p>
+<p>Almost all the research on cycles uses <span class="m"><span class="nw short"><var>T</var></span></span>, and so does the rest of this tutorial. From now on, a <strong>step</strong> means a step of <span class="m"><span class="nw short"><var>T</var></span></span>.</p>
+<h2 id="bigger-or-smaller">Bigger or smaller</h2>
+<p>Each step changes the size of the number by a fairly predictable factor.</p>
+<ul>
+<li>An even step multiplies by exactly 1/2.</li>
+<li>An odd step gives <span class="m"><span class="nw long">(3<var class="in">n</var> + 1)/2 = (3/2)<var class="in">n</var> + 1/2</span></span>, so it multiplies by a little more than 3/2.</li>
+</ul>
+<p>Suppose that odd and even steps came in equal numbers, like heads and tails. Then each pair of steps would multiply the number by about <span class="m"><span class="nw long">(3/2) × (1/2) = 3/4</span></span>, so on average the number would shrink. That is the simplest reason to believe the conjecture. It is not a proof, because nothing forces the steps to behave like coin tosses. But <a href="../density/">lesson 10</a> shows that, in a precise sense, they almost always do.</p>
+<h2 id="parity-vectors">Parity vectors</h2>
+<p>Write 1 for each odd step and 0 for each even one. The resulting string is the trajectory's <strong>parity vector</strong>. For 7 it is</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">1 1 1 0 1 0 0 1 0 0 0</span></span></span></div>
+<p>because 7, 11 and 17 are odd, 26 is even, 13 is odd, and so on. The box shows the parity vector of any start you choose.</p>
+<form class="widget" data-widget="shortcut" aria-label="Try a number with the shortcut map"><label>Start at <input name="n" inputmode="numeric" autocomplete="off" value="7"></label><button>Follow it</button><div class="widget-out" aria-live="polite"></div><noscript><p class="fine">This box needs JavaScript.</p></noscript></form>
+<h2 id="the-last-digits-decide">The last digits decide</h2>
+<p>Here is a surprise. Take the first three steps of every number from 8 to 23, and write down only their parities.</p>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first three parities</td>
+<td>000</td>
+<td>101</td>
+<td>010</td>
+<td>110</td>
+<td>001</td>
+<td>100</td>
+<td>011</td>
+<td>111</td>
+</tr>
+<tr>
+<td><strong>start</strong></td>
+<td><strong>16</strong></td>
+<td><strong>17</strong></td>
+<td><strong>18</strong></td>
+<td><strong>19</strong></td>
+<td><strong>20</strong></td>
+<td><strong>21</strong></td>
+<td><strong>22</strong></td>
+<td><strong>23</strong></td>
+</tr>
+<tr>
+<td>first three parities</td>
+<td>000</td>
+<td>101</td>
+<td>010</td>
+<td>110</td>
+<td>001</td>
+<td>100</td>
+<td>011</td>
+<td>111</td>
+</tr>
+</tbody>
+</table>
+<p>The two rows agree. Starts that differ by 8 have the same first three parities. And each of the eight possible patterns turns up exactly once in each row.</p>
+<p>That is true in general. <strong>The first <span class="m"><span class="nw short"><var>k</var></span></span> parities of <span class="m"><span class="nw short"><var class="in">n</var></span></span> depend only on the remainder when <span class="m"><span class="nw short"><var class="in">n</var></span></span> is divided by <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span></strong>, and each of the <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> possible patterns belongs to exactly one remainder. Riho Terras and C. J. Everett found this in the 1970s.</p>
+<p>Here is why the first part holds. Compare <span class="m"><span class="nw short"><var class="in">n</var></span></span> with <span class="m"><span class="nw short"><var class="in">n</var> + 2<sup><var>k</var></sup><var>m</var></span></span>. Since <span class="m"><span class="nw short">2<sup><var>k</var></sup><var>m</var></span></span> is even, both numbers have the same parity, so they take the same kind of step. After an even step the difference between them is halved, to <span class="m"><span class="nw short">2<sup><var>k</var> − 1</sup><var>m</var></span></span>. After an odd step it is multiplied by 3/2, to <span class="m"><span class="nw">3 · 2<sup><var>k</var> − 1</sup><var>m</var></span></span>. Either way the difference is still a multiple of <span class="m"><span class="nw short">2<sup><var>k</var> − 1</sup></span></span>, which is even if <span class="m"><span class="nw short"><var>k</var> ≥ 2</span></span>, so the next step has the same parity again. The difference keeps one factor of 2 fewer at each step, which is enough for <span class="m"><span class="nw short"><var>k</var></span></span> steps.</p>
+<p>So the numbers behave like coin tosses after all, at least for a while. Among the remainders modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>, every pattern of <span class="m"><span class="nw short"><var>k</var></span></span> heads and tails occurs exactly once.</p>
+<details class="try"><summary>Try it: three odd steps</summary><p class="q">Without working out any trajectories, which of 40, 41 and 47 starts with three odd steps?</p><p><span class="label">Answer</span>47, because 47 leaves remainder 7 when divided by 8, and 15 and 23 in the table show that remainder 7 gives 111. Indeed <span class="m"><span class="nw long">47 → 71 → 107 → 161</span></span>: 47, 71 and 107 are all odd.</p></details>
+
+<details class="try"><summary>Try it: four odd steps</summary><p class="q">What is the smallest start whose first four steps are all odd?</p><p><span class="label">Answer</span>15: <span class="m"><span class="nw long">15 → 23 → 35 → 53 → 80</span></span>. In general the smallest start with <span class="m"><span class="nw short"><var>k</var></span></span> odd steps first is <span class="m"><span class="nw short">2<sup><var>k</var></sup> − 1</span></span>, whose binary digits are <span class="m"><span class="nw short"><var>k</var></span></span> ones. [Lesson 8](../climbs/) explains why.</p></details>
+
+<details class="try"><summary>Try it: an unusual start</summary><p class="q">Use the box to find the parity vector of 27. What fraction of its steps are odd?</p><p><span class="label">Answer</span>41 of its 70 steps, about 59%. That is far more than half, which is why 27 climbs so high before it comes down.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../map/">The map and its cycles</a> sets out the shortcut map and parity vectors as the research uses them. The fact about remainders is the starting point of <a href="../../terras/#parity-vectors">Terras's theorem in Lean</a>.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/game/"><span>Previous</span>The 3n + 1 game</a>
+  <a class="next" href="/collatz/learn/cycles/"><span>Next</span>What a cycle would look like</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going round a cycle · Collatz cycles</title>
+<meta name="description" content="Multiplying the step-by-step growth round a cycle gives one exact equation, and logarithms turn it into a statement about the number log₂ 3.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Going round a cycle</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/" aria-current="page"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 4 of 12</p>
+  <h1>Going round a cycle</h1>
+  <p class="lede">Multiplying the step-by-step growth round a cycle gives one exact equation, and logarithms turn it into a statement about the number log₂ 3.</p>
+</header>
+<h2 id="growth-factors">Growth factors</h2>
+<p>Each step multiplies the current number by some factor: the next number divided by this one, <span class="m"><span class="nw short"><var>T</var>(<var>n</var>)/<var>n</var></span></span>.</p>
+<ul>
+<li>For an even <span class="m"><span class="nw short"><var>n</var></span></span>, the factor is exactly 1/2.</li>
+<li>For an odd <span class="m"><span class="nw short"><var>n</var></span></span>, the factor is <span class="m"><span class="nw">(3<var>n</var> + 1)/(2<var>n</var>)</span></span>. That is 3/2 times <span class="m"><span class="nw short">1 + 1/(3<var>n</var>)</span></span>, a number a little bigger than 1.</li>
+</ul>
+<p>Go once round a cycle, multiplying all the factors together. Every member is divided by itself once and multiplied by itself once, so everything cancels and the answer is exactly 1. For instance, round the <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> cycle <span class="m"><span class="nw">5 → 7 → 10 → 5</span></span>,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">7/5 × 10/7 × 5/10 = 1</span></span></span></div>
+<h2 id="the-equation-every-cycle-satisfies">The equation every cycle satisfies</h2>
+<p>Now write each factor out. There are <span class="m"><span class="nw short"><var>L</var></span></span> factors of 1/2, and <span class="m"><span class="nw short"><var class="in">K</var></span></span> factors of 3/2 times <span class="m"><span class="nw short">1 + 1/(3<var>n</var>)</span></span>, one for each odd member <span class="m"><span class="nw short"><var>n</var></span></span>. Multiply them all, set the result equal to 1, and tidy up:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"Going once round a cycle brings every member back to itself, so the ratios <span class=\"m\"><span class=\"nw short\"><var>T</var>(<var class=\"in\">n</var>)/<var class=\"in\">n</var></span></span> multiply to <span class=\"m\">1</span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,5]]]],"pieces":[{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>T</var>(<var class=\"in\">n</var>)</span>"},{"html":"<span class=\"m\"><var class=\"in\">n</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"An even member is halved. An odd member becomes <span class=\"m\"><span class=\"nw short\">(3<var class=\"in\">n</var> + 1)/2</span></span>, which is <span class=\"m\"><var class=\"in\">n</var></span> times <span class=\"m\"><span class=\"nw short\">(3 + 1/<var class=\"in\">n</var>)/2</span></span>.","stages":[{"layout":["lines",[["",[0,["over",1,["lines",[["",[2]]]],["lines",[["",[3]]]]],4,["power",[5]],6,7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"html":"(","bracket":"("},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":")","bracket":")"},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">×</span>","sign":1},{"html":"∏"},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[1,8,0,1],[2,9,0,0],[3,10,1,0],[4,13,0,1],[5,14,0,1]]}]},{"says":"There are <span class=\"m\"><var>L</var></span> even members and <span class=\"m\"><var>K</var></span> odd ones, so a <span class=\"m\">2</span> turns up <span class=\"m\"><span class=\"nw short\"><var>K</var> + <var>L</var></span></span> times underneath.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4]]]],["lines",[["",[5,["power",[6,7,8]]]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">1</span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,0,1],[7,1,1,1],[10,3,0,1],[12,5,0,1],[13,9,0,1],[14,10,0,1]]}]},{"says":"Multiply both sides by <span class=\"m\"><span class=\"nw short\">2<sup><var>K</var> + <var>L</var></sup></span></span>.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,["power",[6,7,8]]]]]],"pieces":[{"html":"∏"},{"html":"(<span class=\"m\">3</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1/<var class=\"in\">n</var></span>ᵢ)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,0,1,1],[2,1,1,1],[3,2,1,1],[4,3,1,1],[5,5,1,1],[6,6,1,1],[7,7,1,1],[8,8,1,1],[9,4,0,1]]}]},{"says":"Take a <span class=\"m\">3</span> out of every factor, and turn the equation round.","stages":[{"layout":["lines",[["",[0,["power",[1,2,3]],4,5,["power",[6]],7,8,9,["over",10,["lines",[["",[11]]]],["lines",[["",[12]]]]],13]]]],"pieces":[{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var>L</var></span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>K</var></span>"},{"html":"∏"},{"html":"(<span class=\"m\">1</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3<var class=\"in\">n</var></span>ᵢ"},{"html":")","bracket":")"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,7,0,1],[3,13,0,0],[4,4,0,1],[5,0,0,1],[6,1,0,1],[7,2,0,1],[8,3,0,1]]}]}]}),
+"The product formula for a cycle");
+</script></div>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var class="in">N</var></sup> = 3<sup><var class="in">K</var></sup> ∏ (1 + 1/(3<var>n</var>ᵢ))</span></span></span></div>
+<p>The symbol ∏ means "multiply together", here over all the odd members <span class="m"><span class="nw short"><var>n</var>ᵢ</span></span> of the cycle. This <strong>product formula</strong> is the starting point of almost everything that follows.</p>
+<p>Check it on <span class="m"><span class="nw short">1 → 2 → 1</span></span>. There <span class="m"><span class="nw short"><var class="in">K</var> = 1</span></span>, <span class="m"><span class="nw short"><var class="in">N</var> = 2</span></span>, and the odd member is 1. The right-hand side is <span class="m"><span class="nw">3 × (1 + 1/3) = 4</span></span>, which is <span class="m"><span class="nw short">2<sup>2</sup></span></span>, as it should be.</p>
+<h2 id="what-it-says">What it says</h2>
+<p>Every factor <span class="m"><span class="nw short">1 + 1/(3<var>n</var>)</span></span> is a little more than 1. So <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup></span></span> is a little more than <span class="m"><span class="nw short">3<sup><var class="in">K</var></sup></span></span>. And the bigger the members, the closer each factor is to 1, so the closer <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup></span></span> must be to <span class="m"><span class="nw short">3<sup><var class="in">K</var></sup></span></span>. A cycle whose members are all huge needs a power of 2 that only just beats a power of 3.</p>
+<p>The formula also shows again that a cycle needs both kinds of step. With no odd members the product is empty and <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup> = 1</span></span>, so <span class="m"><span class="nw short"><var class="in">N</var> = 0</span></span>. With no even members <span class="m"><span class="nw short"><var class="in">N</var> = <var class="in">K</var></span></span>, and <span class="m"><span class="nw short">2<sup><var class="in">K</var></sup></span></span> would have to be more than <span class="m"><span class="nw short">3<sup><var class="in">K</var></sup></span></span>, which is impossible.</p>
+<h2 id="logarithms">Logarithms</h2>
+<p>The <strong>logarithm to base 2</strong> of a number <span class="m"><span class="nw short"><var>x</var></span></span>, written <span class="m"><span class="nw short">log₂ <var>x</var></span></span>, is the power you must raise 2 to in order to get <span class="m"><span class="nw short"><var>x</var></span></span>. So <span class="m"><span class="nw short">log₂ 8 = 3</span></span>, because <span class="m"><span class="nw short">2<sup>3</sup> = 8</span></span>, and <span class="m"><span class="nw short">log₂ 3</span></span> is about 1.585, because <span class="m"><span class="nw short">2<sup>1.585</sup></span></span> is about 3.</p>
+<p>Logarithms turn multiplication into addition, and powers into multiples: <span class="m"><span class="nw long">log₂ 3<sup><var class="in">K</var></sup> = <var class="in">K</var> log₂ 3</span></span>. Taking <span class="m"><span class="nw short">log₂</span></span> of both sides of the product formula gives</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var class="in">N</var> = <var class="in">K</var> log₂ 3 + (something small and positive)</span></span></span></div>
+<p>Divide by <span class="m"><span class="nw short"><var class="in">K</var></span></span>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var class="in">N</var>/<var class="in">K</var> = log₂ 3 + (something smaller still)</span></span></span></div>
+<p><strong>So every cycle gives a fraction <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> just above <span class="m"><span class="nw long">log₂ 3 = 1.5849625…</span></span></strong>, and the bigger the cycle's members, the closer the fraction. That turns a question about cycles into a question about fractions. The next three lessons answer it.</p>
+<details class="try"><summary>Try it: a cycle of 3n − 1</summary><p class="q">For <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> the factor of an odd step is 3/2 times <span class="m"><span class="nw short">1 − 1/(3<var>n</var>)</span></span>, so the product formula becomes <span class="m"><span class="nw long">2<sup><var class="in">N</var></sup> = 3<sup><var class="in">K</var></sup> ∏ (1 − 1/(3<var>n</var>ᵢ))</span></span>. Check it on <span class="m"><span class="nw">5 → 7 → 10 → 5</span></span>.</p><p><span class="label">Answer</span><span class="m"><span class="nw short"><var class="in">K</var> = 2</span></span>, <span class="m"><span class="nw short"><var class="in">N</var> = 3</span></span>, and the odd members are 5 and 7. The right-hand side is <span class="m"><span class="nw long">9 × 14/15 × 20/21 = 8 = 2<sup>3</sup></span></span>. For this map <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> comes out just *below* <span class="m"><span class="nw short">log₂ 3</span></span>: here it is 3/2.</p></details>
+
+<details class="try"><summary>Try it: a cycle of 5n + 1</summary><p class="q">What does the product formula say for the <span class="m"><span class="nw short">5<var>n</var> + 1</span></span> map? Check it against the cycle from 13, which has <span class="m"><span class="nw short"><var class="in">K</var> = 3</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 7</span></span>.</p><p><span class="label">Answer</span>The odd factor is 5/2 times <span class="m"><span class="nw short">1 + 1/(5<var>n</var>)</span></span>, so <span class="m"><span class="nw long">2<sup><var class="in">N</var></sup> = 5<sup><var class="in">K</var></sup> ∏ (1 + 1/(5<var>n</var>ᵢ))</span></span>, and <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> is just above <span class="m"><span class="nw">log₂ 5 ≈ 2.3219</span></span>. Here <span class="m"><span class="nw short">2<sup>7</sup> = 128</span></span> is just above <span class="m"><span class="nw short">5<sup>3</sup> = 125</span></span>, and <span class="m"><span class="nw short">7/3 ≈ 2.333</span></span>.</p></details>
+
+<details class="try"><summary>Try it: a logarithm</summary><p class="q">Between which two whole numbers does <span class="m"><span class="nw short">log₂ 100</span></span> lie?</p><p><span class="label">Answer</span>Between 6 and 7, because <span class="m"><span class="nw short">2<sup>6</sup> = 64</span></span> and <span class="m"><span class="nw short">2<sup>7</sup> = 128</span></span>.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../map/#the-product-formula">The product formula</a> on the research pages, and the sentence-by-sentence argument <a href="../../explore/why-cycles-are-long.html">why a Collatz cycle would have to be enormous</a>, which starts from it.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/cycles/"><span>Previous</span>What a cycle would look like</a>
+  <a class="next" href="/collatz/learn/powers/"><span>Next</span>Powers of 2 and 3</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

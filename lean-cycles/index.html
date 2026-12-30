@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The cycle bound in Lean · Collatz cycles</title>
-<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2^36, 40 times or fewer with no hypothesis at all.">
+<meta name="description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2³⁶, 40 times or fewer with no hypothesis at all.">
 <meta name="theme-color" content="#1a0f1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?67de5fc355ac0da80a95444a574b7215">
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
 <script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+
 
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
   <div class="tools">
     <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -26,22 +27,55 @@
 <nav class="toc" aria-label="Pages">
 <details open>
   <summary><span class="here">The cycle bound in Lean</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
   <ol>
   <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/" aria-current="page">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
   <li><a href="/collatz/map/">The map and its cycles</a></li>
   <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
   <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
   <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
-  <li><a href="/collatz/certainty/">Certainty</a></li>
-  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
-  <li><a href="/collatz/lean-cycles/" aria-current="page">The cycle bound in Lean</a></li>
-  <li><a href="/collatz/frontier/">The frontier</a></li>
-  <li><a href="/collatz/history/">Status history</a></li>
-  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
-  <p class="updated">Page updated <time datetime="2026-12-30T12:59:29Z">30 Dec 2026, 12:59 UTC</time><br>Site updated <time datetime="2026-12-30T15:43:23Z">30 Dec 2026, 15:43 UTC</time></p>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -56,9 +90,12 @@
 
 <article>
 <header class="page-head">
+  
   <h1>The cycle bound in Lean</h1>
-  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean&#x27;s kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel&#x27;s own check of every number below 2^36, 40 times or fewer with no hypothesis at all.</p>
+  <p class="lede">The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean&#x27;s kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel&#x27;s own check of every number below 2<sup>36</sup>, 40 times or fewer with no hypothesis at all.</p>
 </header>
+<p class="gentle">New to this? <a href="../learn/lean/">Lesson 11</a> of the tutorial explains the main ideas of this page from the beginning.</p>
+
 <p><a href="../prover/">The case-tree prover</a> works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error (<a href="../certainty/#floating-point-with-margins">certainty</a>). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in <code>terras/Cycles/</code>, beside <a href="../terras/">Terras's theorem</a>.</p>
 <blockquote>
 <p>If every <span class="m"><span class="nw"><var>n</var> ≤ 2<sup>71</sup> − 1</span></span> reaches 1, then every nontrivial cycle has at least <strong>72,057,431,991</strong> odd members and at least <strong>114,208,327,604</strong> members.</p>
@@ -774,8 +811,8 @@
 </table>
 <p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 and the checks to <span class="m"><span class="nw short">2<sup>31</sup></span></span>, <span class="m"><span class="nw short">2<sup>33</sup></span></span>, <span class="m"><span class="nw short">2<sup>36</sup></span></span> and <span class="m"><span class="nw short">2<sup>38</sup></span></span> are not in the default build. They need <code>lake build Cycles.C066</code>, <code>Cycles.Uncond31</code>, <code>Cycles.Uncond33</code>, <code>Cycles.Uncond36</code> and <code>Cycles.Uncond38</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
 <footer class="pager">
-  <a class="prev" href="/collatz/terras/"><span>Previous</span>Terras's theorem in Lean</a>
-  <a class="next" href="/collatz/frontier/"><span>Next</span>Ninety-two climbs, with no hypothesis</a>
+  <a class="prev" href="/collatz/frontier/"><span>Previous</span>Ninety-eight climbs, with no hypothesis</a>
+  <a class="next" href="/collatz/terras/"><span>Next</span>Terras's theorem in Lean</a>
 </footer>
 </article>
 

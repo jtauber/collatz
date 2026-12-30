@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost every number drops · Collatz cycles</title>
+<meta name="description" content="Terras's theorem of 1976 comes at the problem from the other direction. Counting patterns of parities proves that almost every start eventually falls below itself.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+<script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Almost every number drops</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/" aria-current="page"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 10 of 12</p>
+  <h1>Almost every number drops</h1>
+  <p class="lede">Terras&#x27;s theorem of 1976 comes at the problem from the other direction. Counting patterns of parities proves that almost every start eventually falls below itself.</p>
+</header>
+<h2 id="stopping-time">Stopping time</h2>
+<p>The cycle bounds say that a counterexample would have to be enormous. Riho Terras's theorem, from 1976, says something about <em>typical</em> numbers instead.</p>
+<p>The <strong>stopping time</strong> of <span class="m"><span class="nw short"><var>n</var></span></span> is the first step at which its trajectory falls below <span class="m"><span class="nw short"><var>n</var></span></span>. For example, 7 goes <span class="m"><span class="nw long">7 → 11 → 17 → 26 → 13 → 20 → 10 → 5</span></span>, so its stopping time is 7.</p>
+<p>If every number above 1 had a stopping time, the conjecture would follow. Every number would fall to a smaller one, that one to a smaller one still, and so on down to 1. Terras proved the next best thing: <strong>almost every number has a stopping time.</strong> Precisely, among the numbers below <span class="m"><span class="nw short"><var>X</var></span></span>, the fraction that have one tends to 1 as <span class="m"><span class="nw short"><var>X</var></span></span> grows. Mathematicians say these numbers have <strong>density</strong> 1.</p>
+<h2 id="good-remainders">Good remainders</h2>
+<p><a href="../parity/">Lesson 2</a> showed that the first <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps of <span class="m"><span class="nw short"><var>n</var></span></span> depend only on its remainder when divided by <span class="m"><span class="nw short">2<sup><var class="in">k</var></sup></span></span>. In fact more is true. If <span class="m"><span class="nw"><var>n</var> = <var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var></span></span>, with <span class="m"><span class="nw short"><var>r</var></span></span> the remainder, then after <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>T</var><sup><var class="in">k</var></sup>(<var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var>) = <var>T</var><sup><var class="in">k</var></sup>(<var>r</var>) + 3<sup><var class="in">o</var></sup><var>m</var></span></span></span></div>
+<p>where <span class="m"><span class="nw short"><var class="in">o</var></span></span> is the number of odd steps among the first <span class="m"><span class="nw short"><var class="in">k</var></span></span>. This is the <strong>shift lemma</strong>:</p>
+<div class="derivation"><script>embed(derivation({"size":1,"lines":"middle","steps":[{"says":"Start with one step. If <span class=\"m\"><var>r</var></span> is even, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var class=\"in\">m</var></span></span>, and halving halves both parts.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3]]]],["lines",[["",[4]]]]],5,["over",6,["lines",[["",[7]]]],["lines",[["",[8]]]]],9,10]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[]}]},{"says":"If <span class=\"m\"><var>r</var></span> is odd, so is <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<var class=\"in\">m</var></span></span>, and the odd step multiplies the extra <span class=\"m\"><span class=\"nw short\">2<var class=\"in\">m</var></span></span> by <span class=\"m\"><span class=\"nw short\">3/2</span></span>.","stages":[{"layout":["lines",[["",[["over",0,["lines",[["",[1,2,3,4,5]]]],["lines",[["",[6]]]]],7,["over",8,["lines",[["",[9,10,11]]]],["lines",[["",[12]]]]],13,14]]]],"pieces":[{"kind":"across","html":"over"},{"html":"<span class=\"m\">3</span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">=</span>","sign":1},{"kind":"across","html":"over"},{"html":"<span class=\"m\">3<var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3<var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[2,2,0,1],[4,6,0,1],[5,7,0,1],[6,8,0,1],[8,12,0,1],[9,13,0,1],[10,14,0,0]]}]},{"says":"Either way one step adds <span class=\"m\"><span class=\"nw short\">3<sup><var>e</var></sup><var class=\"in\">m</var></span></span>, where <span class=\"m\"><var>e</var></span> is <span class=\"m\">1</span> for an odd step and <span class=\"m\">0</span> for an even one.","stages":[{"layout":["lines",[["",[0,1,2,3,4,5,6,["power",[7]],8]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2<var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var>(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[2,1,1,1],[3,2,1,1],[7,3,0,1],[13,5,0,1],[14,8,0,0]]}]},{"says":"Now take <span class=\"m\"><span class=\"nw short\"><var>r</var> + 2<sup><var>k</var></sup><var class=\"in\">m</var></span></span>, which is <span class=\"m\"><span class=\"nw\"><var>r</var> + 2 × 2<sup><var>k</var> − 1</sup><var class=\"in\">m</var></span></span>. One step leaves the same shape with <span class=\"m\"><var>k</var></span> one smaller.","stages":[{"layout":["lines",[["",[0,1,2,["power",[3]],4,5,6,7,8,["power",[9,10,11]],12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var>(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">−</span>","sign":2},{"html":"<span class=\"m\">1</span>"},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>e</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[0,0,0,1],[1,1,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[6,12,0,1],[7,13,0,1],[8,14,0,1]]}]},{"says":"Repeat <span class=\"m\"><var>k</var></span> times. Every odd step on the way puts in a <span class=\"m\">3</span>, and the <span class=\"m\">2</span>s are used up.","stages":[{"layout":["lines",[["",[0,["power",[1]],2,3,4,["power",[5]],6,7,8,["power",[9]],10,11,12,["power",[13]],14]]]],"pieces":[{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"(<span class=\"m\"><var>r</var></span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">2</span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>)"},{"html":"<span class=\"m\">=</span>","sign":1},{"html":"<span class=\"m\"><var>T</var></span>"},{"html":"<span class=\"m\"><var>k</var></span>"},{"html":"<span class=\"m\">(<var>r</var>)</span>"},{"html":"<span class=\"m\">+</span>","sign":1},{"html":"<span class=\"m\">3</span>"},{"html":"<span class=\"m\"><var>o</var></span>"},{"html":"<span class=\"m\"><var class=\"in\">m</var></span>"}],"cancel":[],"turns":[],"light":[],"each":0,"far":0,"links":[[1,3,0,1],[2,4,0,1],[3,5,0,1],[4,6,0,1],[5,7,0,1],[9,9,0,1],[12,12,0,1],[14,14,0,1]]}]}]}),
+"The shift lemma");
+</script></div>
+<p>Over those <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps, <span class="m"><span class="nw short"><var>n</var></span></span> was multiplied by 3/2 (roughly) <span class="m"><span class="nw short"><var class="in">o</var></span></span> times and by 1/2 the other <span class="m"><span class="nw short"><var class="in">k</var> − <var class="in">o</var></span></span> times: roughly by <span class="m"><span class="nw short">3<sup><var class="in">o</var></sup>/2<sup><var class="in">k</var></sup></span></span> in all. Call the remainder <strong>good</strong> if <span class="m"><span class="nw">3<sup><var class="in">o</var></sup> &lt; 2<sup><var class="in">k</var></sup></span></span>, so that the steps shrink numbers overall. The shift lemma makes this exact. When <span class="m"><span class="nw short"><var>r</var></span></span> is good,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>T</var><sup><var class="in">k</var></sup>(<var>n</var>) = <var>T</var><sup><var class="in">k</var></sup>(<var>r</var>) + 3<sup><var class="in">o</var></sup><var>m</var> &lt; <var>r</var> + 2<sup><var class="in">k</var></sup><var>m</var> = <var>n</var></span></span></span></div>
+<p>as soon as <span class="m"><span class="nw short"><var>m</var></span></span> is bigger than <span class="m"><span class="nw short"><var>T</var><sup><var class="in">k</var></sup>(<var>r</var>)</span></span>. So in a good class, every number except the first few falls below itself within <span class="m"><span class="nw short"><var class="in">k</var></span></span> steps.</p>
+<h2 id="counting-the-bad-ones">Counting the bad ones</h2>
+<p>A remainder is bad when <span class="m"><span class="nw short">3<sup><var class="in">o</var></sup> ≥ 2<sup><var class="in">k</var></sup></span></span>, which means <span class="m"><span class="nw short"><var class="in">o</var></span></span> is at least <span class="m"><span class="nw short">0.631<var class="in">k</var></span></span>. How many remainders is that?</p>
+<p>Lesson 2 showed that each pattern of <span class="m"><span class="nw short"><var class="in">k</var></span></span> parities belongs to exactly one remainder. So counting remainders with <span class="m"><span class="nw short"><var class="in">o</var></span></span> odd steps is the same as counting patterns of <span class="m"><span class="nw short"><var class="in">k</var></span></span> coin tosses with <span class="m"><span class="nw short"><var class="in">o</var></span></span> heads. A typical pattern has about <span class="m"><span class="nw short"><var class="in">k</var>/2</span></span> heads, and patterns with more than 63% heads become rare as <span class="m"><span class="nw short"><var class="in">k</var></span></span> grows.</p>
+<table>
+<thead>
+<tr>
+<th>steps <span class="m"><span class="nw short"><var class="in">k</var></span></span></th>
+<th>10</th>
+<th>20</th>
+<th>50</th>
+<th>100</th>
+<th>200</th>
+<th>1000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bad remainders</td>
+<td>17.2%</td>
+<td>13.2%</td>
+<td>3.2%</td>
+<td>0.33%</td>
+<td>0.008%</td>
+<td><span class="m"><span class="nw short">5 × 10<sup>−15</sup></span></span> %</td>
+</tr>
+</tbody>
+</table>
+<p>For <span class="m"><span class="nw short"><var class="in">k</var> = 10</span></span>, for instance, a remainder is bad when <span class="m"><span class="nw short">3<sup><var class="in">o</var></sup> ≥ 1024</span></span>, which needs <span class="m"><span class="nw short"><var class="in">o</var> ≥ 7</span></span>. The number of patterns of 10 tosses with at least 7 heads is <span class="m"><span class="nw long">120 + 45 + 10 + 1 = 176</span></span>, out of 1,024.</p>
+<p>The bad fraction tends to 0. So the good classes cover almost everything, and almost every number drops. The proof in Lean bounds the bad fraction by <span class="m"><span class="nw short">0.966<sup><var class="in">k</var></sup></span></span>, using one well-chosen weight instead of estimates of binomial coefficients.</p>
+<p>The same argument run on other maps shows where things change. For <span class="m"><span class="nw short">3<var>n</var> ± 1</span></span> the chance of dropping tends to 1. For <span class="m"><span class="nw short">5<var>n</var> ± 1</span></span> and <span class="m"><span class="nw short">7<var>n</var> ± 1</span></span>, where an average step grows the number, it does not:</p>
+<figure class="diagram" role="img" aria-label="The probability that a random large starting number has dropped below itself within j steps, computed exactly by counting parity vectors. The lines are for the maps an ± 1 with a = three, five and seven. For three the probability tends to 1. For five it tends only to 0.8240, and for seven to 0.6992, because there the average step multiplies by more than 1."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-92929d98" width="588" height="308" viewBox="0 0 588 308">
+<style>
+<![CDATA[
+  .sv-d-92929d98 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-92929d98 .sv-line { fill: none; stroke: var(--sv-mark); stroke-width: 2; }
+  .sv-d-92929d98 .sv-grid { fill: none; stroke: var(--sv-grid); stroke-width: 1; }
+  .sv-d-92929d98 .sv-axisline { fill: none; stroke: var(--sv-edge); stroke-width: 1; }
+  .sv-d-92929d98 .sv-axis { font-family: var(--sv-font); font-size: 11px; fill: var(--sv-muted); }
+  .sv-d-92929d98 .sv-legend { font-family: var(--sv-font); font-size: 12px; fill: var(--sv-text); }
+  .sv-d-92929d98 .sv-axistitle { font-family: var(--sv-font); font-size: 20px; fill: var(--sv-text); }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-92929d98 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+]]>
+</style>
+<defs>
+</defs>
+  <g transform="translate(24 24)">
+    <polyline points="61.14,12 61.14,208 463.2,208" class="sv-axisline"/>
+    <polyline points="61.14,208 463.2,208" class="sv-grid"/>
+    <polyline points="61.14,168.8 463.2,168.8" class="sv-grid"/>
+    <polyline points="61.14,129.6 463.2,129.6" class="sv-grid"/>
+    <polyline points="61.14,90.4 463.2,90.4" class="sv-grid"/>
+    <polyline points="61.14,51.2 463.2,51.2" class="sv-grid"/>
+    <polyline points="61.14,12 463.2,12" class="sv-grid"/>
+    <polyline points="61.14,208 74.54,110 87.94,61 101.35,61 114.75,48.75 128.15,36.5 141.55,36.5 154.95,31.91 168.36,26.55 181.76,26.55 195.16,24.25 208.56,24.25 221.96,22.81 235.37,20.78 248.77,20.78 262.17,19.75 275.57,18.32 288.97,18.32 302.38,17.6 315.78,17.6 329.18,17.11 342.58,16.36 355.98,16.36 369.39,15.94 382.79,15.35 396.19,15.35 409.59,15.03 422.99,14.57 436.4,14.57 449.8,14.33 463.2,14.33" class="sv-line" style="stroke: #4c78a8"/>
+    <polyline points="61.14,208 74.54,110 87.94,110 101.35,85.5 114.75,85.5 128.15,73.25 141.55,73.25 154.95,65.59 168.36,65.59 181.76,65.59 195.16,62.91 208.56,62.91 221.96,60.23 235.37,60.23 248.77,57.82 262.17,57.82 275.57,57.82 288.97,56.75 302.38,56.75 315.78,55.54 329.18,55.54 342.58,54.33 355.98,54.33 369.39,54.33 382.79,53.75 396.19,53.75 409.59,53.05 422.99,53.05 436.4,52.32 449.8,52.32 463.2,52.32" class="sv-line" style="stroke: #f58518"/>
+    <polyline points="61.14,208 74.54,110 87.94,110 101.35,85.5 114.75,85.5 128.15,85.5 141.55,79.38 154.95,79.38 168.36,79.38 181.76,76.7 195.16,76.7 208.56,76.7 221.96,75.26 235.37,75.26 248.77,75.26 262.17,74.4 275.57,74.4 288.97,73.32 302.38,73.32 315.78,73.32 329.18,72.73 342.58,72.73 355.98,72.73 369.39,72.35 382.79,72.35 396.19,72.35 409.59,72.1 422.99,72.1 436.4,72.1 449.8,71.93 463.2,71.93" class="sv-line" style="stroke: #e45756"/>
+    <text x="54.14" y="208" text-anchor="end" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="54.14" y="168.8" text-anchor="end" dominant-baseline="central" class="sv-axis">0.2</text>
+    <text x="54.14" y="129.6" text-anchor="end" dominant-baseline="central" class="sv-axis">0.4</text>
+    <text x="54.14" y="90.4" text-anchor="end" dominant-baseline="central" class="sv-axis">0.6</text>
+    <text x="54.14" y="51.2" text-anchor="end" dominant-baseline="central" class="sv-axis">0.8</text>
+    <text x="54.14" y="12" text-anchor="end" dominant-baseline="central" class="sv-axis">1</text>
+    <text x="61.14" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="128.15" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">5</text>
+    <text x="195.16" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">10</text>
+    <text x="262.17" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">15</text>
+    <text x="329.18" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">20</text>
+    <text x="396.19" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">25</text>
+    <text x="463.2" y="221" text-anchor="middle" dominant-baseline="central" class="sv-axis">30</text>
+    <text x="262.17" y="247" text-anchor="middle" dominant-baseline="central" class="sv-axistitle">steps j</text>
+    <text x="13" y="110" text-anchor="middle" dominant-baseline="central" transform="rotate(270 13 110)" class="sv-axistitle">P(dropped by step j)</text>
+    <rect x="479.2" y="14" width="12" height="12" rx="2" class="sv-rect sv-swatch" style="fill: #4c78a8"/>
+    <text x="497.2" y="20" text-anchor="start" dominant-baseline="central" class="sv-legend">three</text>
+    <rect x="479.2" y="34" width="12" height="12" rx="2" class="sv-rect sv-swatch" style="fill: #f58518"/>
+    <text x="497.2" y="40" text-anchor="start" dominant-baseline="central" class="sv-legend">five</text>
+    <rect x="479.2" y="54" width="12" height="12" rx="2" class="sv-rect sv-swatch" style="fill: #e45756"/>
+    <text x="497.2" y="60" text-anchor="start" dominant-baseline="central" class="sv-legend">seven</text>
+  </g>
+</svg>
+<figcaption>The probability that a random large starting number has dropped below itself within j steps, computed exactly by counting parity vectors. The lines are for the maps an ± 1 with a = three, five and seven. For three the probability tends to 1. For five it tends only to 0.8240, and for seven to 0.6992, because there the average step multiplies by more than 1.</figcaption></figure>
+<h2 id="what-it-does-not-say">What it does not say</h2>
+<p>"Almost every" is not "every". A cycle has only finitely many members, and any finite set of numbers has density 0, so Terras's theorem cannot rule one out. Nor can it rule out a single trajectory that climbs for ever. The two directions, typical numbers and cycles, need different tools, which is why this site has both.</p>
+<a class="outline-card" href="/collatz/explore/why-almost-all-drop.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why almost every number eventually drops</span><span class="blurb">Terras&#x27;s theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<details class="try"><summary>Try it: good remainders</summary><p class="q">Using the table in lesson 2, which remainders modulo 8 are good for <span class="m"><span class="nw short"><var class="in">k</var> = 3</span></span>?</p><p><span class="label">Answer</span>Good means <span class="m"><span class="nw short">3<sup><var class="in">o</var></sup> &lt; 8</span></span>, so at most one odd step in three. The patterns 000, 010, 001 and 100 belong to the remainders 0, 2, 4 and 5. That is half of them.</p></details>
+
+<details class="try"><summary>Try it: the shift lemma</summary><p class="q">5 goes <span class="m"><span class="nw">5 → 8 → 4 → 2</span></span> in three steps, with one odd step. Use the shift lemma to find <span class="m"><span class="nw short"><var>T</var><sup>3</sup>(13)</span></span> and <span class="m"><span class="nw short"><var>T</var><sup>3</sup>(21)</span></span>, and check them.</p><p><span class="label">Answer</span><span class="m"><span class="nw">13 = 5 + 8 × 1</span></span>, so <span class="m"><span class="nw long"><var>T</var><sup>3</sup>(13) = 2 + 3 × 1 = 5</span></span>: indeed <span class="m"><span class="nw">13 → 20 → 10 → 5</span></span>. And <span class="m"><span class="nw">21 = 5 + 8 × 2</span></span>, so <span class="m"><span class="nw long"><var>T</var><sup>3</sup>(21) = 2 + 3 × 2 = 8</span></span>: indeed <span class="m"><span class="nw">21 → 32 → 16 → 8</span></span>. Both dropped below their start.</p></details>
+
+<details class="try"><summary>Try it: why not cycles?</summary><p class="q">Why can't Terras's theorem rule out a nontrivial cycle?</p><p><span class="label">Answer</span>A cycle has finitely many members. Among the numbers below <span class="m"><span class="nw short"><var>X</var></span></span>, a fixed finite set is a fraction that tends to 0, so it fits inside the "almost" of "almost every".</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../terras/">Terras's theorem in Lean</a> gives the whole proof, including the weight that avoids binomial estimates, and how it was checked by machine.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/few-climbs/"><span>Previous</span>Cycles that climb only a few times</a>
+  <a class="next" href="/collatz/learn/lean/"><span>Next</span>Proofs a computer checks</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?67de5fc355ac0da80a95444a574b7215">
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
 
 
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
   <div class="tools">
     <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -25,23 +26,56 @@
 <div class="frame">
 <nav class="toc" aria-label="Pages">
 <details open>
-  <summary><span class="here">Certainty</span><span class="all">All pages</span></summary>
+  <summary><span class="here">How sure we are</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
   <ol>
   <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
   <li><a href="/collatz/map/">The map and its cycles</a></li>
   <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
   <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
   <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
-  <li><a href="/collatz/certainty/" aria-current="page">Certainty</a></li>
-  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
-  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
-  <li><a href="/collatz/frontier/">The frontier</a></li>
-  <li><a href="/collatz/history/">Status history</a></li>
-  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/certainty/" aria-current="page">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
-  <p class="updated">Page updated <time datetime="2026-12-30T02:13:48Z">30 Dec 2026, 02:13 UTC</time><br>Site updated <time datetime="2026-12-30T15:43:23Z">30 Dec 2026, 15:43 UTC</time></p>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -56,9 +90,12 @@
 
 <article>
 <header class="page-head">
+  
   <h1>Certainty</h1>
   <p class="lede">How the computations are made rigorous, what is proved here and what is taken from the literature, and the small errors in the literature that reproducing it turned up.</p>
 </header>
+<p class="gentle">New to this? <a href="../learn/lean/">Lesson 11</a> of the tutorial explains the main ideas of this page from the beginning.</p>
+
 <p>A computer proof is only as good as its arithmetic. The bounds on these pages depend on comparisons such as "this fraction lies inside that window" or "this inequality holds with room to spare", and some of the numbers involved have more than twenty digits. This page explains how each kind of computation is made trustworthy.</p>
 <h2 id="interval-arithmetic">Interval arithmetic</h2>
 <p><code>cycles/numbers.py</code> never computes a real number as a single value. It computes a closed interval <span class="m"><span class="nw short">[<var>a</var>, <var>b</var></span></span>] with decimal endpoints that is <strong>guaranteed</strong> to contain the true value. A comparison such as <code>a.certainly_lt(b)</code> returns true only if every point of <span class="m"><span class="nw short"><var>a</var></span></span> is below every point of <span class="m"><span class="nw short"><var>b</var></span></span>. If the intervals overlap, the answer is "not certain", and the code raises the precision or reports the case. It never guesses.</p>
@@ -104,7 +141,7 @@
 <p><code>python3 -m unittest discover -s tests -v</code> runs 71 tests in about 40 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to <span class="m"><span class="nw short"><var>K</var> = 1000</span></span>, for instance, and Eliahou's length formula to <span class="m"><span class="nw short">2·10<sup>8</sup></span></span>). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.</p>
 <footer class="pager">
   <a class="prev" href="/collatz/prover/"><span>Previous</span>The case-tree prover</a>
-  <a class="next" href="/collatz/terras/"><span>Next</span>Terras's theorem in Lean</a>
+  <a class="next" href="/collatz/learn/glossary/"><span>Next</span>Glossary</a>
 </footer>
 </article>
 

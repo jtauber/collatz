@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A gentle tutorial · Collatz cycles</title>
+<meta name="description" content="The mathematics behind every result on this site, from the rule itself to proofs checked by computer, in twelve short lessons that need only school algebra.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Start here</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/" aria-current="page">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  
+  <h1>A gentle tutorial</h1>
+  <p class="lede">The mathematics behind every result on this site, from the rule itself to proofs checked by computer, in twelve short lessons that need only school algebra.</p>
+</header>
+<p>The 3n + 1 problem is easy to state and very hard to solve. Most of what is known about it can still be explained with school mathematics. This tutorial does that for one part of the problem: <strong>cycles</strong>, the loops a counterexample might fall into. It starts from the rule itself and ends with the ideas behind the newest bounds on this site.</p>
+<p>Each lesson is short and builds on the one before. Each has a few exercises, with answers you can open, and ends with a pointer to the research pages where the same idea is used in full.</p>
+<h2 id="what-you-need">What you need</h2>
+<p>You need school algebra: powers, fractions, and rearranging an equation. Logarithms are explained when they first appear, in lesson 4. Nothing else is assumed. Readers who already know the background can skip to <a href="../frontier/">the results</a> or to <a href="../map/">the methods</a> behind them.</p>
+<h2 id="the-lessons">The lessons</h2>
+<ol class="lessons">
+<li><a href="game/">The 3n + 1 game</a><span class="what">The rule, what it does to a few numbers, and the two ways the conjecture could fail.</span></li>
+<li><a href="parity/">Odd and even steps</a><span class="what">A shortcut that halves after every odd step, and why the first few steps depend only on the last few binary digits.</span></li>
+<li><a href="cycles/">What a cycle would look like</a><span class="what">Loops that really exist for close relatives of the rule, and the numbers used to describe them.</span></li>
+<li><a href="product/">Going round a cycle</a><span class="what">One exact equation that every cycle must satisfy, and what logarithms make of it.</span></li>
+<li><a href="powers/">Powers of 2 and 3</a><span class="what">They never meet, but some come close. Musicians met the same near misses long ago.</span></li>
+<li><a href="fractions/">Fractions that hug log₂ 3</a><span class="what">Continued fractions, the Stern–Brocot tree, and the simplest fraction in a narrow window.</span></li>
+<li><a href="size/">Why a cycle would be enormous</a><span class="what">A computer check of every start below 2<sup>71</sup> turns lessons 4 to 6 into a bound of 72 billion odd members.</span></li>
+<li><a href="climbs/">Climbs and falls</a><span class="what">A run of odd steps has a neat formula, which settles cycles with one climb.</span></li>
+<li><a href="few-climbs/">Cycles that climb only a few times</a><span class="what">A deep theorem about logarithms, and a finite search, rule out cycles with few climbs.</span></li>
+<li><a href="density/">Almost every number drops</a><span class="what">Counting patterns of parities proves that almost every start falls below itself.</span></li>
+<li><a href="lean/">Proofs a computer checks</a><span class="what">What Lean is, what its kernel checks, and how a computation becomes part of a proof.</span></li>
+<li><a href="frontier/">How the new bounds work</a><span class="what">Caps on blocks of climbs, a fair-share argument, and how they give 98 and 141 climbs.</span></li>
+</ol>
+
+<p>The <a href="glossary/">glossary</a> collects the terms in one place.</p>
+<h2 id="symbols">Symbols</h2>
+<p>Every symbol is explained where it is first used, but here they are together.</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>read it as</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><span class="nw short"><var class="in">n</var></span></span>, <span class="m"><span class="nw short"><var>x</var></span></span></td>
+<td>a whole number, usually a start or a member of a cycle</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short"><var>T</var>(<var class="in">n</var>)</span></span></td>
+<td>one step of the shortcut map (<a href="parity/">lesson 2</a>)</td>
+<td><span class="m"><span class="nw short"><var>T</var>(7) = 11</span></span></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>71</sup></span></span></td>
+<td>2 multiplied by itself 71 times</td>
+<td>about <span class="m"><span class="nw short">2.4 × 10<sup>21</sup></span></span></td>
+</tr>
+<tr>
+<td>∑</td>
+<td>add up</td>
+<td>the sum of 1, 2 and 3 is 6</td>
+</tr>
+<tr>
+<td>∏</td>
+<td>multiply together</td>
+<td>the product of 1, 2 and 3 is 6</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">log₂ 3</span></span></td>
+<td>the power of 2 that gives 3 (<a href="product/">lesson 4</a>)</td>
+<td>about 1.585</td>
+</tr>
+<tr>
+<td>ln</td>
+<td>the natural logarithm, with base <span class="m"><span class="nw short"><var>e</var> ≈ 2.718</span></span> (<a href="few-climbs/">lesson 9</a>)</td>
+<td>ln 2 ≈ 0.693</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short"><var>a</var> mod <var>m</var></span></span></td>
+<td>the remainder when <span class="m"><span class="nw short"><var>a</var></span></span> is divided by <span class="m"><span class="nw short"><var>m</var></span></span></td>
+<td><span class="m"><span class="nw">13 mod 8 = 5</span></span></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short"><var>K</var></span></span>, <span class="m"><span class="nw short"><var>L</var></span></span>, <span class="m"><span class="nw short"><var>N</var></span></span></td>
+<td>the numbers of odd, even and all members of a cycle (<a href="cycles/">lesson 3</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short"><var>m</var></span></span></td>
+<td>the number of climbs in a cycle (<a href="cycles/">lesson 3</a>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="another-way-in">Another way in</h2>
+<p>Three of the main arguments are also told as short lists of sentences, each of which opens to show why it is true.</p>
+<a class="outline-card" href="/collatz/explore/why-cycles-are-long.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why a Collatz cycle would have to be enormous</span><span class="blurb">The argument that any cycle other than 1, 2, 1, … has more than 137 billion odd members, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<a class="outline-card" href="/collatz/explore/why-cycles-climb-often.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why a Collatz cycle would have to climb and fall many times</span><span class="blurb">The argument that any cycle other than 1, 2, 1, … climbs and falls at least 92 times, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<a class="outline-card" href="/collatz/explore/why-almost-all-drop.html"><span class="kicker">Explore, one sentence at a time</span><span class="headline">Why almost every number eventually drops</span><span class="blurb">Terras&#x27;s theorem from 1976, proved again in Lean, as a list of short sentences. Open a sentence to see why it is true.</span></a>
+<footer class="pager">
+  <a class="prev" href="/collatz/index.html"><span>Previous</span>Collatz cycles, theory and results</a>
+  <a class="next" href="/collatz/learn/game/"><span>Next</span>The 3n + 1 game</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

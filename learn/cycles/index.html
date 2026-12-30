@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a cycle would look like · Collatz cycles</title>
+<meta name="description" content="Loops that really exist for close relatives of the rule, what a loop is made of, and the numbers K, L, N and m used everywhere on this site.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">What a cycle would look like</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/" aria-current="page"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 3 of 12</p>
+  <h1>What a cycle would look like</h1>
+  <p class="lede">Loops that really exist for close relatives of the rule, what a loop is made of, and the numbers K, L, N and m used everywhere on this site.</p>
+</header>
+<h2 id="cycles">Cycles</h2>
+<p>A <strong>cycle</strong> is a start whose trajectory comes back to it. Under the shortcut map, <span class="m"><span class="nw short">1 → 2 → 1</span></span> is a cycle. Any other cycle is called a <strong>nontrivial cycle</strong>. The question this tutorial is about is whether one exists among the positive whole numbers.</p>
+<h2 id="close-relatives-have-them">Close relatives have them</h2>
+<p>It helps to know that nothing about the <em>shape</em> of the rule rules cycles out. Change the rule slightly and cycles appear.</p>
+<p>Take the map that halves even numbers and sends an odd <span class="m"><span class="nw short"><var>n</var></span></span> to <span class="m"><span class="nw short">(3<var>n</var> − 1)/2</span></span> instead. Then</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">5 → 7 → 10 → 5</span></span></span></div>
+<p>is a cycle, and so is</p>
+<p class="chain">17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17</p>
+
+<p>Or send an odd <span class="m"><span class="nw short"><var>n</var></span></span> to <span class="m"><span class="nw short">(5<var>n</var> + 1)/2</span></span>. Then <span class="m"><span class="nw long">13 → 33 → 83 → 208 → 104 → 52 → 26 → 13</span></span> is a cycle, and so is <span class="m"><span class="nw long">17 → 43 → 108 → 54 → 27 → 68 → 34 → 17</span></span>.</p>
+<div class="aside"><p>The <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> map is the <span class="m"><span class="nw short">3<var>n</var> + 1</span></span> map in disguise, run on negative numbers. Under the shortcut map <span class="m"><span class="nw short"><var>T</var></span></span> of lesson 2, <span class="m"><span class="nw">−5 → −7 → −10 → −5</span></span>. So the 3n + 1 problem does have other cycles, just not among the positive numbers, as far as anyone knows.</p></div>
+
+<p>So if <span class="m"><span class="nw short">3<var>n</var> + 1</span></span> has no nontrivial cycle, the reason must be subtle, because <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> uses the same numbers 3 and 2 and does have cycles. <a href="../powers/">Lesson 5</a> shows the property of 3 and 2 that every known bound rests on.</p>
+<h2 id="counting-a-cycle">Counting a cycle</h2>
+<p>Three numbers describe the size of a cycle:</p>
+<ul>
+<li><span class="m"><span class="nw short"><var class="in">K</var></span></span>, the number of <strong>odd</strong> members;</li>
+<li><span class="m"><span class="nw short"><var class="in">L</var></span></span>, the number of <strong>even</strong> members;</li>
+<li><span class="m"><span class="nw short"><var class="in">N</var> = <var class="in">K</var> + <var class="in">L</var></span></span>, the number of members in all, which is also the number of steps round the cycle.</li>
+</ul>
+<p>For <span class="m"><span class="nw">5 → 7 → 10 → 5</span></span>, <span class="m"><span class="nw short"><var class="in">K</var> = 2</span></span>, <span class="m"><span class="nw short"><var class="in">L</var> = 1</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 3</span></span>. For <span class="m"><span class="nw short">1 → 2 → 1</span></span>, <span class="m"><span class="nw short"><var class="in">K</var> = <var class="in">L</var> = 1</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 2</span></span>.</p>
+<h2 id="climbs-and-falls">Climbs and falls</h2>
+<p>Read round a cycle, the members rise through a run of odd steps, then fall through a run of halvings, then rise again. A run of odd steps is a <strong>climb</strong> and a run of halvings is a <strong>fall</strong>. Each climb starts at a low point and ends at a high point.</p>
+<p>The second <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> cycle climbs four times from 17 to 82, falls once to 41, climbs three times to 136, and falls three times back to 17:</p>
+<figure class="diagram" role="img" aria-label="A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-92e59ac5" width="608" height="298" viewBox="0 0 608 298">
+<style>
+<![CDATA[
+  .sv-d-92e59ac5 {
+    --sv-bg: #ffffff;
+    --sv-node-fill: #ffffff;
+    --sv-node-stroke: #333333;
+    --sv-panel-fill: #f7f8fa;
+    --sv-panel-stroke: #c9ced6;
+    --sv-edge: #333333;
+    --sv-stroke-width: 1.5;
+    --sv-text: #111111;
+    --sv-title: #4a4f57;
+    --sv-muted: #555555;
+    --sv-halo: #ffffff;
+    --sv-mark: #4c78a8;
+    --sv-region-fill: #cfe0f2;
+    --sv-grid: #e5e7eb;
+    --sv-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .sv-d-92e59ac5 .sv-point { fill: var(--sv-mark); stroke: none; }
+  .sv-d-92e59ac5 .sv-line { fill: none; stroke: var(--sv-mark); stroke-width: 2; }
+  .sv-d-92e59ac5 .sv-grid { fill: none; stroke: var(--sv-grid); stroke-width: 1; }
+  .sv-d-92e59ac5 .sv-axisline { fill: none; stroke: var(--sv-edge); stroke-width: 1; }
+  .sv-d-92e59ac5 .sv-axis { font-family: var(--sv-font); font-size: 11px; fill: var(--sv-muted); }
+  .sv-d-92e59ac5 .sv-axistitle { font-family: var(--sv-font); font-size: 20px; fill: var(--sv-text); }
+  .sv-d-92e59ac5 .sv-pointlabel { font-family: var(--sv-font); font-size: 12px; fill: var(--sv-text); paint-order: stroke; stroke: var(--sv-halo); stroke-width: 3; }
+  @media (prefers-color-scheme: dark) {
+    .sv-d-92e59ac5 {
+      --sv-bg: #12151d;
+      --sv-node-fill: #1b2030;
+      --sv-node-stroke: #3b4256;
+      --sv-panel-fill: #161b26;
+      --sv-panel-stroke: #2b3242;
+      --sv-edge: #7b8494;
+      --sv-text: #e7ebf3;
+      --sv-title: #aab2c5;
+      --sv-muted: #c3ccdb;
+      --sv-halo: #0f1117;
+      --sv-mark: #6ea8dc;
+      --sv-region-fill: #31445c;
+      --sv-grid: #2b3242;
+    }
+  }
+]]>
+</style>
+<defs>
+</defs>
+  <g transform="translate(24 24)">
+    <polyline points="61.14,18 61.14,198 548,198" class="sv-axisline"/>
+    <polyline points="61.14,198 548,198" class="sv-grid"/>
+    <polyline points="61.14,153 548,153" class="sv-grid"/>
+    <polyline points="61.14,108 548,108" class="sv-grid"/>
+    <polyline points="61.14,63 548,63" class="sv-grid"/>
+    <polyline points="61.14,18 548,18" class="sv-grid"/>
+    <polyline points="61.14,182.7 105.4,175.5 149.66,164.7 193.92,148.5 238.18,124.2 282.44,161.1 326.7,143.1 370.96,116.1 415.22,75.6 459.48,136.8 503.74,167.4 548,182.7" class="sv-line"/>
+    <ellipse cx="61.14" cy="182.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="61.14" y="170.7" text-anchor="start" dominant-baseline="central" class="sv-pointlabel">17</text>
+    <ellipse cx="105.4" cy="175.5" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="105.4" y="163.5" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">25</text>
+    <ellipse cx="149.66" cy="164.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="149.66" y="152.7" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">37</text>
+    <ellipse cx="193.92" cy="148.5" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="193.92" y="136.5" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">55</text>
+    <ellipse cx="238.18" cy="124.2" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="238.18" y="112.2" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">82</text>
+    <ellipse cx="282.44" cy="161.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="282.44" y="149.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">41</text>
+    <ellipse cx="326.7" cy="143.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="326.7" y="131.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">61</text>
+    <ellipse cx="370.96" cy="116.1" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="370.96" y="104.1" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">91</text>
+    <ellipse cx="415.22" cy="75.6" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="415.22" y="63.6" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">136</text>
+    <ellipse cx="459.48" cy="136.8" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="459.48" y="124.8" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">68</text>
+    <ellipse cx="503.74" cy="167.4" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="503.74" y="155.4" text-anchor="middle" dominant-baseline="central" class="sv-pointlabel">34</text>
+    <ellipse cx="548" cy="182.7" rx="4" ry="4" class="sv-circle sv-point"/>
+    <text x="548" y="170.7" text-anchor="end" dominant-baseline="central" class="sv-pointlabel">17</text>
+    <text x="54.14" y="198" text-anchor="end" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="54.14" y="153" text-anchor="end" dominant-baseline="central" class="sv-axis">50</text>
+    <text x="54.14" y="108" text-anchor="end" dominant-baseline="central" class="sv-axis">100</text>
+    <text x="54.14" y="63" text-anchor="end" dominant-baseline="central" class="sv-axis">150</text>
+    <text x="54.14" y="18" text-anchor="end" dominant-baseline="central" class="sv-axis">200</text>
+    <text x="61.14" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">0</text>
+    <text x="149.66" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">2</text>
+    <text x="238.18" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">4</text>
+    <text x="326.7" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">6</text>
+    <text x="415.22" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">8</text>
+    <text x="503.74" y="211" text-anchor="middle" dominant-baseline="central" class="sv-axis">10</text>
+    <text x="304.57" y="237" text-anchor="middle" dominant-baseline="central" class="sv-axistitle">step of T(n) = n/2 or (3n − 1)/2</text>
+    <text x="13" y="108" text-anchor="middle" dominant-baseline="central" transform="rotate(270 13 108)" class="sv-axistitle">n</text>
+  </g>
+</svg>
+<figcaption>A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7.</figcaption></figure>
+<p>A cycle with <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs is an <strong><span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle</strong>, so that one is a 2-cycle, with <span class="m"><span class="nw short"><var class="in">K</var> = 7</span></span> and <span class="m"><span class="nw short"><var class="in">L</var> = 4</span></span>. The number of climbs turns out to be the most useful measure of a cycle's complexity. It is the measure in this site's headline results: any nontrivial cycle of the 3n + 1 map has at least 98 climbs, and at least 141 if every start below <span class="m"><span class="nw short">2<sup>71</sup></span></span> reaches 1, as computers have checked. <a href="../frontier/">Lesson 12</a> explains how.</p>
+<details class="try"><summary>Try it: count a cycle</summary><p class="q">Find <span class="m"><span class="nw short"><var class="in">K</var></span></span>, <span class="m"><span class="nw short"><var class="in">L</var></span></span> and <span class="m"><span class="nw short"><var class="in">N</var></span></span> for the cycle <span class="m"><span class="nw long">13 → 33 → 83 → 208 → 104 → 52 → 26 → 13</span></span> of the <span class="m"><span class="nw short">5<var>n</var> + 1</span></span> map. How many climbs does it have?</p><p><span class="label">Answer</span>13, 33 and 83 are odd, so <span class="m"><span class="nw short"><var class="in">K</var> = 3</span></span>. 208, 104, 52 and 26 are even, so <span class="m"><span class="nw short"><var class="in">L</var> = 4</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 7</span></span>. It climbs once, from 13 to 208, and falls once, so it is a 1-cycle.</p></details>
+
+<details class="try"><summary>Try it: the lowest member</summary><p class="q">Show that the smallest member of any cycle of <span class="m"><span class="nw short"><var>T</var></span></span> is odd.</p><p><span class="label">Answer</span>If the smallest member were even, the next member would be half of it, which is smaller still. So it is odd, and it is where a climb starts.</p></details>
+
+<details class="try"><summary>Try it: all one kind</summary><p class="q">Explain why a cycle cannot consist only of odd steps, or only of even ones.</p><p><span class="label">Answer</span>An odd step always makes the number bigger, since <span class="m"><span class="nw">(3<var>n</var> + 1)/2 &gt; <var>n</var></span></span>, and an even step always makes it smaller. A trajectory that only rises, or only falls, never comes back to where it started. The next lesson gets the same answer from a formula.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../variants/">Other maps</a> lists every cycle of <span class="m"><span class="nw short">3<var>n</var> − 1</span></span> and <span class="m"><span class="nw short">5<var>n</var> ± 1</span></span> that the programs here find, and shows that the bounds of this site are exactly right for them. <a href="../../map/#climbs-and-falls">The map and its cycles</a> describes climbs and falls as the research uses them.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/parity/"><span>Previous</span>Odd and even steps</a>
+  <a class="next" href="/collatz/learn/product/"><span>Next</span>Going round a cycle</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

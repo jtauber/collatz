@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the new bounds work · Collatz cycles</title>
+<meta name="description" content="How this project's Lean proofs show that any other cycle climbs at least 98 times, or 141 given the check to 2⁷¹. Caps on blocks of climbs meet a fair-share argument, and each one sharpens the other.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">How the new bounds work</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/" aria-current="page"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 12 of 12</p>
+  <h1>How the new bounds work</h1>
+  <p class="lede">How this project&#x27;s Lean proofs show that any other cycle climbs at least 98 times, or 141 given the check to 2<sup>71</sup>. Caps on blocks of climbs meet a fair-share argument, and each one sharpens the other.</p>
+</header>
+<h2 id="the-goal">The goal</h2>
+<p>Lesson 9 ended at 91 climbs: the classical methods show that a nontrivial cycle climbs at least 92 times, given the computer check to <span class="m"><span class="nw short">2<sup>71</sup></span></span>. This project's Lean proofs go further:</p>
+<ul>
+<li><strong>with no hypothesis</strong>, any nontrivial cycle has at least <strong>98</strong> climbs. The only computer check used is Lean's own, <code>reach_38</code>, of every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span>;</li>
+<li><strong>given that every start below <span class="m"><span class="nw short">2<sup>71</sup></span></span> reaches 1</strong>, it has at least <strong>141</strong>.</li>
+</ul>
+<p>This lesson explains the main ideas. Everything in it has been proved in Lean and checked by its kernel.</p>
+<h2 id="two-facts-pulling-against-each-other">Two facts pulling against each other</h2>
+<p>The proofs play two facts from earlier lessons against each other.</p>
+<ol>
+<li><strong>High starts make Λ tiny.</strong> Each climb adds less than <span class="m"><span class="nw short">1/<var>x</var></span></span> to Λ, where <span class="m"><span class="nw short"><var>x</var></span></span> is where it starts (<a href="../climbs/">lesson 8</a>). If most climbs start very high, Λ is very small.</li>
+<li><strong>Tiny Λ needs a huge cycle.</strong> If Λ is tiny, <span class="m"><span class="nw short"><var>N</var>/<var class="in">K</var></span></span> is extremely close to <span class="m"><span class="nw short">log₂ 3</span></span>, so <span class="m"><span class="nw short"><var class="in">K</var></span></span> must be at least the denominator of a very good fraction (<a href="../size/">lessons 6 and 7</a>).</li>
+</ol>
+<p>What connects them is a third kind of fact: bounds on how many odd steps a few consecutive climbs can contain.</p>
+<h2 id="caps">Caps</h2>
+<p>A <strong>cap</strong> says: every odd start below <span class="m"><span class="nw short">2<sup><var class="in">B</var></sup></span></span> has at most <span class="m"><span class="nw short"><var>P</var></span></span> odd steps in its next <span class="m"><span class="nw short"><var>r</var></span></span> climbs. For example, below <span class="m"><span class="nw short">2<sup>74</sup></span></span>, four consecutive climbs contain at most 89 odd steps, and some start reaches exactly 89.</p>
+<p>Why should caps exist? A climb of <span class="m"><span class="nw short"><var>k</var></span></span> steps needs a start of at least <span class="m"><span class="nw short">2<sup><var>k</var></sup> − 1</span></span> (<a href="../climbs/">lesson 8</a>), so from a start below <span class="m"><span class="nw short">2<sup><var class="in">B</var></sup></span></span> the first climb has at most <span class="m"><span class="nw short"><var class="in">B</var></span></span> steps. After a long climb the number is bigger, and the next climb may be longer, but every climb is followed by at least one halving, and long climbs need rare patterns of binary digits. So over a few climbs the total can exceed <span class="m"><span class="nw short"><var class="in">B</var></span></span>, but not by much.</p>
+<p>Caps are proved with the idea of <a href="../parity/">lesson 2</a>: the parities of the first several steps depend only on the start's remainder modulo a power of 2. A block of climbs with too many odd steps has a long, very particular pattern of parities, and that pattern pins down the remainder. So only a limited list of remainder classes has to be followed. The kernel checks every one. Some of the caps used here are about blocks of two climbs from starts more than a billion bits long.</p>
+<h2 id="heights">Heights</h2>
+<p>Caps can be chained. Measure the size of a number by its <strong>height</strong>, in units of <span class="m"><span class="nw short">1/306</span></span> of a bit. Each odd step multiplies the number by about 3/2, which adds <span class="m"><span class="nw long">306 log₂(3/2) = 178.998…</span></span> units, just under 179. The halving that must follow a climb takes off 306. So a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps raises the height by at most <span class="m"><span class="nw short">179<var>k</var> − 305</span></span>, with one unit kept back for rounding.</p>
+<p>That turns caps into a chain. If a block of <span class="m"><span class="nw short"><var>r</var></span></span> climbs starts below height <span class="m"><span class="nw short"><var>e</var></span></span> and has at most <span class="m"><span class="nw short"><var>P</var></span></span> odd steps, the next block starts below height <span class="m"><span class="nw"><var>e</var> + 179<var>P</var> − 305<var>r</var></span></span>, so the next cap applies if its range reaches that high. Starting low and adding caps one after another gives a bound on the odd steps in any number of consecutive climbs. The order of the blocks does not matter, only whether the heights fit, and the margins are tight: in one step of the proof of 98, the chain enters a cap's range with 35 units, about a ninth of a bit, to spare.</p>
+<h2 id="a-fair-share">A fair share</h2>
+<p>A cycle with <span class="m"><span class="nw short"><var class="in">K</var></span></span> odd steps and <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs has <span class="m"><span class="nw short"><var class="in">K</var>/<var class="in">m</var></span></span> odd steps per climb on average. There is always a point in the cycle where every run of climbs ending there has at least its fair share: <span class="m"><span class="nw short"><var>j</var></span></span> consecutive climbs ending there contain at least <span class="m"><span class="nw short"><var>j</var><var class="in">K</var>/<var class="in">m</var></span></span> odd steps, for every <span class="m"><span class="nw short"><var>j</var></span></span>. (To find it, walk round the cycle keeping a running total of each climb's odd steps minus <span class="m"><span class="nw short"><var class="in">K</var>/<var class="in">m</var></span></span>, and stop where the total is highest.)</p>
+<p>Now <a href="../size/">lesson 7</a> says <span class="m"><span class="nw short"><var class="in">K</var></span></span> is enormous, so the fair share <span class="m"><span class="nw short"><var class="in">K</var>/<var class="in">m</var></span></span> is enormous too when <span class="m"><span class="nw short"><var class="in">m</var></span></span> is small. Compare it with the chained caps. If the climbs before that point started low, below <span class="m"><span class="nw short">2<sup><var class="in">B</var></sup></span></span>, the caps would allow fewer odd steps than their fair share. So <strong>those climbs must start high</strong>, above <span class="m"><span class="nw short">2<sup><var class="in">B</var></sup></span></span>, and each of them adds less than <span class="m"><span class="nw short">2<sup>−<var class="in">B</var></sup></span></span> to Λ.</p>
+<h2 id="round-and-round">Round and round</h2>
+<p>The two facts now feed each other. More high starts make Λ smaller. A smaller Λ needs a larger <span class="m"><span class="nw short"><var class="in">K</var></span></span>. A larger <span class="m"><span class="nw short"><var class="in">K</var></span></span> raises the fair share, which forces still more starts high. The lower bound on <span class="m"><span class="nw short"><var class="in">K</var></span></span> climbs and climbs.</p>
+<p>It cannot climb for ever. <a href="../few-climbs/">Lesson 9</a>'s lower bound on Λ, the one proved in Lean, also gives an <em>upper</em> bound on <span class="m"><span class="nw short"><var class="in">K</var></span></span>: for instance, a cycle with at most 140 climbs has fewer than <span class="m"><span class="nw short">2<sup>107</sup></span></span> odd members. For a cycle with few enough climbs, the rising lower bound passes this upper bound, which is a contradiction. The proofs show that this happens for every <span class="m"><span class="nw short"><var class="in">m</var></span></span> up to 97, and up to 140 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</p>
+<p>With only the check below <span class="m"><span class="nw short">2<sup>38</sup></span></span>, one fraction gets in the way: <span class="m"><span class="nw long">10,439,860,591/6,586,818,670</span></span>, a convergent of <span class="m"><span class="nw short">log₂ 3</span></span> so good that a cycle of exactly that shape slips past the simplest version of the argument. The proofs show that a cycle with few climbs would have to have exactly this shape, or a small multiple of it, and then rule that out with sharper estimates of Λ.</p>
+<h2 id="whose-work-this-is">Whose work this is</h2>
+<p>The work was shared by three AI agents, with James Tauber directing. Astra (OpenAI's Codex) led the mathematics and wrote the Lean proofs, Gemini (Google) wrote kernel checkers for caps, and Claude (Anthropic) audited each proof independently. Five of the four-climb caps come from the Lean project <code>duyvt6663/collatz</code>, where they were developed by Nguyen Khanh Linh. With only this project's own caps, Lean gives 94 and 137 climbs.</p>
+<p>As far as we know these are the highest bounds on cycles that a machine has checked. The next best in Lean that we know of, also from <code>duyvt6663/collatz</code>, are 90 and 130. Proofs that no machine has checked claim more, so these are not records overall.</p>
+<details class="try"><summary>Try it: a fair share</summary><p class="q">A cycle has six climbs with 5, 1, 1, 9, 2 and 6 odd steps, so <span class="m"><span class="nw short"><var class="in">K</var> = 24</span></span> and the fair share is 4 per climb. Find a point where every run of climbs ending there has at least its share.</p><p><span class="label">Answer</span>The running totals of (odd steps − 4) are 1, −2, −5, 0, −2, 0. The highest is after the first climb. Ending there, the runs of climbs have 5, 6 + 5 = 11, 13, 22, 23 and 24 odd steps, against shares of 4, 8, 12, 16, 20 and 24. Every one is at least its share.</p></details>
+
+<details class="try"><summary>Try it: a first climb</summary><p class="q">An odd start is below <span class="m"><span class="nw short">2<sup>10</sup> = 1024</span></span>. At most how many odd steps can its first climb have? Which start achieves it?</p><p><span class="label">Answer</span>At most 10, because <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> must divide <span class="m"><span class="nw"><var>x</var> + 1 ≤ 1024</span></span>. The start 1023, which is ten ones in binary, climbs exactly 10 times.</p></details>
+
+<details class="try"><summary>Try it: height</summary><p class="q">Why is the height rule <span class="m"><span class="nw short">179<var>k</var> − 305</span></span> and not <span class="m"><span class="nw short">179<var>k</var> − 306</span></span>?</p><p><span class="label">Answer</span>Height is measured from <span class="m"><span class="nw short"><var>s</var> + 1</span></span>, where <span class="m"><span class="nw short"><var>s</var></span></span> is the start. A climb multiplies <span class="m"><span class="nw short"><var>s</var> + 1</span></span> by exactly <span class="m"><span class="nw short">(3/2)<sup><var>k</var></sup></span></span>, so its top <span class="m"><span class="nw short"><var>y</var></span></span> has <span class="m"><span class="nw long"><var>y</var> + 1 = (3/2)<sup><var>k</var></sup>(<var>s</var> + 1)</span></span>. The next start is at most <span class="m"><span class="nw short"><var>y</var>/2</span></span>, and its height is measured from <span class="m"><span class="nw short"><var>y</var>/2 + 1</span></span>, not <span class="m"><span class="nw short">(<var>y</var> + 1)/2</span></span>, which is a little less. For starts above 1024 the difference is less than one unit, so one unit is kept back to cover it.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../frontier/">The frontier</a> tells how each bound from 76 to 98 climbs was reached and checked. The paper that sets out the proofs of 98 and 141 in full is <code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/lean/"><span>Previous</span>Proofs a computer checks</a>
+  <a class="next" href="/collatz/frontier/"><span>Next</span>Ninety-eight climbs, with no hypothesis</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

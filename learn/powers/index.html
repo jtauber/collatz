@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers of 2 and 3 · Collatz cycles</title>
+<meta name="description" content="No power of 2 equals a power of 3, but some come close, and how close they can come decides how long a cycle must be. Musicians met the same near misses long ago.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Powers of 2 and 3</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/" aria-current="page"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 5 of 12</p>
+  <h1>Powers of 2 and 3</h1>
+  <p class="lede">No power of 2 equals a power of 3, but some come close, and how close they can come decides how long a cycle must be. Musicians met the same near misses long ago.</p>
+</header>
+<h2 id="they-never-meet">They never meet</h2>
+<p>A power of 2 is even and a power of 3 is odd, so <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup> = 3<sup><var class="in">K</var></sup></span></span> is impossible for any positive <span class="m"><span class="nw short"><var class="in">N</var></span></span> and <span class="m"><span class="nw short"><var class="in">K</var></span></span>.</p>
+<p>That has a consequence for <span class="m"><span class="nw short">log₂ 3</span></span>. If it were a fraction <span class="m"><span class="nw short"><var>p</var>/<var>q</var></span></span>, then <span class="m"><span class="nw short">2<sup><var>p</var>/<var>q</var></sup> = 3</span></span>, and raising both sides to the power <span class="m"><span class="nw short"><var>q</var></span></span> would give <span class="m"><span class="nw short">2<sup><var>p</var></sup> = 3<sup><var>q</var></sup></span></span>. So <span class="m"><span class="nw short">log₂ 3</span></span> is not a fraction: it is <strong>irrational</strong>. Its decimal digits, 1.5849625007…, go on for ever without repeating.</p>
+<h2 id="near-misses">Near misses</h2>
+<p>Powers of 2 and 3 can still come close. The product formula of the last lesson needs <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup></span></span> to be just <em>above</em> <span class="m"><span class="nw short">3<sup><var class="in">K</var></sup></span></span>, so here are the powers of 2 that come closest to a power of 3 from above, each the best for any <span class="m"><span class="nw short"><var class="in">K</var></span></span> up to that size.</p>
+<table>
+<thead>
+<tr>
+<th><span class="m"><span class="nw short"><var class="in">N</var></span></span></th>
+<th><span class="m"><span class="nw short"><var class="in">K</var></span></span></th>
+<th><span class="m"><span class="nw short">2<sup><var class="in">N</var></sup>/3<sup><var class="in">K</var></sup></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1.333</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>1.185</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5</td>
+<td>1.053</td>
+</tr>
+<tr>
+<td>27</td>
+<td>17</td>
+<td>1.039</td>
+</tr>
+<tr>
+<td>46</td>
+<td>29</td>
+<td>1.025</td>
+</tr>
+<tr>
+<td>65</td>
+<td>41</td>
+<td>1.0115</td>
+</tr>
+<tr>
+<td>149</td>
+<td>94</td>
+<td>1.0094</td>
+</tr>
+<tr>
+<td>233</td>
+<td>147</td>
+<td>1.0073</td>
+</tr>
+<tr>
+<td>317</td>
+<td>200</td>
+<td>1.0052</td>
+</tr>
+<tr>
+<td>401</td>
+<td>253</td>
+<td>1.0031</td>
+</tr>
+<tr>
+<td>485</td>
+<td>306</td>
+<td>1.0010</td>
+</tr>
+</tbody>
+</table>
+<p>The ratios creep towards 1, but slowly and unevenly: sometimes they fall in a few big jumps, and sometimes in a run of small, even steps, as from 65 to 485. By <span class="m"><span class="nw short">2<sup>485</sup></span></span> they are within about a tenth of a percent of <span class="m"><span class="nw short">3<sup>306</sup></span></span>. Exactly when those jumps happen is the subject of the next lesson.</p>
+<h2 id="an-old-story-from-music">An old story from music</h2>
+<p>Musicians have known these near misses for more than two thousand years. Raising a note by an <strong>octave</strong> doubles its frequency. Raising it by a <strong>perfect fifth</strong> multiplies the frequency by 3/2. Go up twelve fifths and you almost, but not quite, arrive seven octaves up:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(3/2)<sup>12</sup> ≈ 129.75, but 2<sup>7</sup> = 128</span></span></span></div>
+<p>Multiplying out, <span class="m"><span class="nw">3<sup>12</sup> = 531,441</span></span> is just above <span class="m"><span class="nw">2<sup>19</sup> = 524,288</span></span>. The gap between them, a ratio of about 1.0136, is called the <strong>Pythagorean comma</strong>, and it is the reason a piano has twelve notes to the octave: <span class="m"><span class="nw">19/12 = 1.5833</span></span> is very close to <span class="m"><span class="nw short">log₂ 3</span></span>. Tuning systems with 41 and 53 notes to the octave have been proposed for the same reason, since <span class="m"><span class="nw short">65/41</span></span> and <span class="m"><span class="nw short">84/53</span></span> are closer still.</p>
+<p>That near miss has 3 on top: <span class="m"><span class="nw short">2<sup>19</sup></span></span> is just <em>below</em> <span class="m"><span class="nw short">3<sup>12</sup></span></span>. For a cycle, it is no use. A cycle needs <span class="m"><span class="nw short"><var class="in">N</var>/<var class="in">K</var></span></span> above <span class="m"><span class="nw short">log₂ 3</span></span>, and the best power of 2 above <span class="m"><span class="nw short">3<sup>12</sup></span></span> is <span class="m"><span class="nw short">2<sup>20</sup></span></span>, nearly twice as big. Near misses from below and from above take turns, and only those from above matter here.</p>
+<h2 id="why-this-decides-the-size-of-a-cycle">Why this decides the size of a cycle</h2>
+<p>Put this together with the product formula. Suppose every odd member of a cycle is bigger than some number <span class="m"><span class="nw short"><var>X</var></span></span>. Then every factor <span class="m"><span class="nw short">1 + 1/(3<var>n</var>ᵢ)</span></span> is less than <span class="m"><span class="nw short">1 + 1/(3<var>X</var>)</span></span>, and the ratio <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup>/3<sup><var class="in">K</var></sup></span></span>, which is their product, is squeezed between 1 and <span class="m"><span class="nw">(1 + 1/(3<var>X</var>))<sup><var class="in">K</var></sup></span></span>.</p>
+<p>If <span class="m"><span class="nw short"><var>X</var></span></span> is huge, that is an incredibly narrow squeeze. The table shows that for small <span class="m"><span class="nw short"><var class="in">K</var></span></span>, no power of 2 fits: the best ones miss by far too much. Only a power of 3 with a large exponent can have a power of 2 that close above it. So <strong>a cycle whose members are all large must have many odd members.</strong> <a href="../size/">Lesson 7</a> puts in the numbers, after the next lesson finds the right tool.</p>
+<details class="try"><summary>Try it: never equal</summary><p class="q">Can <span class="m"><span class="nw short">2<sup><var class="in">N</var></sup></span></span> ever equal <span class="m"><span class="nw short">3<sup><var class="in">K</var></sup> × 5</span></span>? What about <span class="m"><span class="nw">2<sup><var class="in">N</var></sup> = 3<sup><var class="in">K</var></sup> × 4</span></span>?</p><p><span class="label">Answer</span>The first is impossible for any <span class="m"><span class="nw short"><var class="in">N</var> ≥ 1</span></span>: the right side is odd. The second happens exactly when <span class="m"><span class="nw short"><var class="in">K</var> = 0</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 2</span></span>: the left side has no factor 3, so <span class="m"><span class="nw short"><var class="in">K</var></span></span> must be 0.</p></details>
+
+<details class="try"><summary>Try it: which is bigger?</summary><p class="q">Which is bigger, <span class="m"><span class="nw short">2<sup>8</sup></span></span> or <span class="m"><span class="nw short">3<sup>5</sup></span></span>? And by what ratio?</p><p><span class="label">Answer</span><span class="m"><span class="nw short">2<sup>8</sup> = 256</span></span> and <span class="m"><span class="nw short">3<sup>5</sup> = 243</span></span>, a ratio of about 1.053. That is the third row of the table. Musicians call it the Pythagorean limma.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../fractions/#log2-3-is-irrational">Fractions near log₂ 3</a> starts from the same two facts: <span class="m"><span class="nw short">log₂ 3</span></span> is irrational, and its best approximations decide everything.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/product/"><span>Previous</span>Going round a cycle</a>
+  <a class="next" href="/collatz/learn/fractions/"><span>Next</span>Fractions that hug log₂ 3</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

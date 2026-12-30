@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofs a computer checks · Collatz cycles</title>
+<meta name="description" content="What a proof assistant is, what Lean's kernel checks, and how a long computation can become part of a proof that anyone can check again.">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Proofs a computer checks</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/" aria-current="page"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/collatz/map/">The map and its cycles</a></li>
+  <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/collatz/prover/">The case-tree prover</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
+  <li><a href="/collatz/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Tutorial · lesson 11 of 12</p>
+  <h1>Proofs a computer checks</h1>
+  <p class="lede">What a proof assistant is, what Lean&#x27;s kernel checks, and how a long computation can become part of a proof that anyone can check again.</p>
+</header>
+<h2 id="why-check-by-computer">Why check by computer?</h2>
+<p>The arguments in this tutorial lean on computation. Eliahou's bound needs a fraction found by walking a tree. The case-tree prover searches billions of patterns. The newer bounds need kernel computations over millions of cases, with numbers more than a billion bits long. Nobody can check work like that by reading it, and published computations do sometimes contain mistakes: reproducing one well-known paper's tables for this site turned up three small ones.</p>
+<p>A <strong>proof assistant</strong> is a program that checks proofs. You write definitions and theorems in its language, and it accepts a theorem only if every step of its proof follows from the rules. This project uses <strong>Lean 4</strong>.</p>
+<h2 id="a-first-taste">A first taste</h2>
+<p>Here is the shortcut map in Lean, exactly as it is defined in this project:</p>
+<pre><code class="language-lean">def T (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+</code></pre>
+<p>Read it as: <span class="m"><span class="nw short"><var>T</var></span></span> takes a natural number <span class="m"><span class="nw short"><var class="in">n</var></span></span> and returns <span class="m"><span class="nw short"><var class="in">n</var>/2</span></span> if <span class="m"><span class="nw short"><var class="in">n</var></span></span> leaves remainder 0 on division by 2, and <span class="m"><span class="nw short">(3<var class="in">n</var> + 1)/2</span></span> otherwise. A statement about it can be checked by computation:</p>
+<pre><code class="language-lean">example : T 7 = 11 := by decide
+</code></pre>
+<p>Here <code>decide</code> asks Lean to evaluate both sides and confirm they agree. Statements about every number need real proofs, built from lemmas such as the shift lemma of lesson 10. Lean checks each one.</p>
+<h2 id="the-kernel">The kernel</h2>
+<p>At the bottom of Lean is a small program called the <strong>kernel</strong>. Everything else, including the clever tools that help write proofs, only produces proofs for the kernel to check. So to trust a Lean theorem you need to trust the kernel, which is small and has been examined by many people, and not the thousands of lines of tools above it.</p>
+<p>The kernel can also do arithmetic, and that lets a computation become part of a proof. This project's theorem <code>reach_38</code> says that every start from 1 to <span class="m"><span class="nw short">2<sup>38</sup> − 1</span></span> reaches 1:</p>
+<pre><code class="language-lean">theorem reach_38 : ∀ n, 1 ≤ n → n ≤ 2 ^ 38 - 1 → ∃ i, T^[i] n = 1
+</code></pre>
+<p>The kernel checks it by doing the computation itself, which takes about 38 hours of computing. Once it has, the theorem can be used like any other.</p>
+<h2 id="certificates">Certificates</h2>
+<p>A search is often far bigger than its answer. So a common pattern is to run the search outside Lean, write down a <strong>certificate</strong> that records why the answer is right, and have the kernel check the certificate. Checking is much cheaper than searching. For example, the bounds of lesson 12 are tables of claims like "every odd start below <span class="m"><span class="nw short">2<sup>74</sup></span></span> has at most 89 odd steps in its next four climbs". Each claim comes with a list of remainder classes, and the kernel checks that the list covers every case and that each class obeys the claim.</p>
+<h2 id="what-you-have-to-trust">What you have to trust</h2>
+<p>A Lean theorem is only as good as three things.</p>
+<ul>
+<li><strong>The statement.</strong> It must say what we mean. A theorem about the wrong definition of a climb proves nothing about cycles. So the statements are written out again, independently, and compared.</li>
+<li><strong>The axioms.</strong> Every proof starts from some basic assumptions. Lean lists the ones a theorem uses. This project's theorems use only Lean's three standard axioms, which ordinary mathematics takes for granted.</li>
+<li><strong>The hypotheses.</strong> A theorem may assume something it does not prove. The bounds "given <span class="m"><span class="nw short">2<sup>71</sup></span></span>" assume, as an explicit hypothesis, that every start below <span class="m"><span class="nw short">2<sup>71</sup></span></span> reaches 1. Computers have checked that, but not in Lean. The bounds "with no hypothesis" use <code>reach_38</code> instead, which the kernel did check.</li>
+</ul>
+<p>Each of the newest headline bounds was also recompiled from a frozen snapshot by a different AI agent from the one that wrote it, with its statement and axioms checked again.</p>
+<details class="try"><summary>Try it: what decide does</summary><p class="q">What would Lean say to <code>example : T 6 = 3 := by decide</code>? And to <code>example : T 6 = 4 := by decide</code>?</p><p><span class="label">Answer</span>The first is accepted, since 6 is even and <span class="m"><span class="nw short"><var>T</var>(6) = 3</span></span>. The second is rejected, with an error saying the statement is false.</p></details>
+
+<details class="try"><summary>Try it: a program's word</summary><p class="q">Why is "a program searched every case and found nothing" weaker than a Lean proof of the same thing?</p><p><span class="label">Answer</span>The program might have a bug that makes it skip cases or misjudge them, and nobody can read every case it checked. In Lean, the claim and every step of its proof are checked by the kernel, so only the kernel and the statement need to be trusted.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../certainty/">How sure we are</a> explains exact arithmetic, interval arithmetic and what is taken from the literature. <a href="../../lean-cycles/">The cycle bound in Lean</a> and <a href="../../terras/">Terras's theorem in Lean</a> describe the Lean developments themselves.</p></div>
+<footer class="pager">
+  <a class="prev" href="/collatz/learn/density/"><span>Previous</span>Almost every number drops</a>
+  <a class="next" href="/collatz/learn/frontier/"><span>Next</span>How the new bounds work</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

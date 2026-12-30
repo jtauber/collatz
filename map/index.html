@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?67de5fc355ac0da80a95444a574b7215">
+<link rel="stylesheet" href="/collatz/site.css?92f28b79ae60700325ee711209477e93">
 <script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
+
 
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="/collatz/">Collatz cycles <span>theory and results</span></a>
+  <a class="name" href="/collatz/">Collatz cycles <span>a tutorial and results</span></a>
   <div class="tools">
     <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -26,22 +27,55 @@
 <nav class="toc" aria-label="Pages">
 <details open>
   <summary><span class="here">The map and its cycles</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
   <ol>
   <li><a href="/collatz/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/collatz/learn/">Start here</a></li>
+  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
   <li><a href="/collatz/map/" aria-current="page">The map and its cycles</a></li>
   <li><a href="/collatz/fractions/">Fractions near log₂ 3</a></li>
   <li><a href="/collatz/eliahou/">Eliahou's bound</a></li>
   <li><a href="/collatz/m-cycles/">Cycles with few climbs</a></li>
   <li><a href="/collatz/prover/">The case-tree prover</a></li>
-  <li><a href="/collatz/certainty/">Certainty</a></li>
-  <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
-  <li><a href="/collatz/lean-cycles/">The cycle bound in Lean</a></li>
-  <li><a href="/collatz/frontier/">The frontier</a></li>
-  <li><a href="/collatz/history/">Status history</a></li>
-  <li><a href="/collatz/variants/">Other maps</a></li>
+  <li><a href="/collatz/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/collatz/learn/glossary/">Glossary</a></li>
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
-  <p class="updated">Page updated <time datetime="2026-12-29T00:01:16Z">29 Dec 2026, 00:01 UTC</time><br>Site updated <time datetime="2026-12-30T15:43:23Z">30 Dec 2026, 15:43 UTC</time></p>
+  </div>
+  <p class="updated">Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time><br>Site updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -56,9 +90,12 @@
 
 <article>
 <header class="page-head">
+  
   <h1>The map and its cycles</h1>
   <p class="lede">The shortcut map, what a cycle is made of, and the one exact equation that every cycle has to satisfy.</p>
 </header>
+<p class="gentle">New to this? <a href="../learn/parity/">Lessons 2 to 4</a> of the tutorial explain the main ideas of this page from the beginning.</p>
+
 <h2 id="the-shortcut-map">The shortcut map</h2>
 <p>When <span class="m"><span class="nw short"><var class="in">n</var></span></span> is odd, <span class="m"><span class="nw short">3<var class="in">n</var> + 1</span></span> is even, so the next step always halves it. Doing both at once gives the <strong>shortcut map</strong> <span class="m"><span class="nw short"><var>T</var></span></span>, which sends an even <span class="m"><span class="nw short"><var class="in">n</var></span></span> to <span class="m"><span class="nw short"><var class="in">n</var>/2</span></span> and an odd <span class="m"><span class="nw short"><var class="in">n</var></span></span> to <span class="m"><span class="nw short">(3<var class="in">n</var> + 1)/2</span></span>.</p>
 <p>Everything here uses <span class="m"><span class="nw short"><var>T</var></span></span>, as most of the literature does. A trajectory of <span class="m"><span class="nw short"><var>T</var></span></span> visits the same numbers as the original map, minus some of the even ones, so the two maps have the same cycles. A cycle of length <span class="m"><span class="nw short"><var>N</var></span></span> under <span class="m"><span class="nw short"><var>T</var></span></span> with <span class="m"><span class="nw short"><var>K</var></span></span> odd members has <span class="m"><span class="nw short">2<var>K</var> + <var>L</var></span></span> members under <span class="m"><span class="nw short">3<var class="in">n</var> + 1</span></span>, where <span class="m"><span class="nw short"><var>L</var> = <var>N</var> − <var>K</var></span></span> counts the even ones.</p>
@@ -185,7 +222,7 @@
 <h2 id="a-cycle-is-fixed-by-its-parity-vector">A cycle is fixed by its parity vector</h2>
 <p>More generally, Böhm and Sontacchi (1978) observed that a cycle's members are determined by its parity vector. If the parity vector has <span class="m"><span class="nw short"><var>K</var></span></span> ones and length <span class="m"><span class="nw short"><var>N</var></span></span>, the starting member is a sum of terms <span class="m"><span class="nw short">3<sup><var>i</var></sup> 2<sup><var>j</var></sup></span></span> divided by <span class="m"><span class="nw short">2<sup><var>N</var></sup> − 3<sup><var>K</var></sup></span></span>. A cycle exists exactly when that quotient is a whole number whose trajectory really has that parity vector. The test suite (<code>tests/test_reproduction.py</code>) uses this as an independent check. For each of the four maps on <a href="../variants/">other maps</a> it solves for the starting point of every parity vector of length at most 14, keeps those that are whole numbers with the right parity vector, and checks that the census finds exactly those cycles.</p>
 <footer class="pager">
-  <a class="prev" href="/collatz/index.html"><span>Previous</span>Collatz cycles, theory and results</a>
+  <a class="prev" href="/collatz/history/"><span>Previous</span>Status history</a>
   <a class="next" href="/collatz/fractions/"><span>Next</span>Fractions near log₂ 3</a>
 </footer>
 </article>
