@@ -40,10 +40,11 @@ import json
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 
 from euleri.build import SETTINGS, Embed, Mistake, Page, Writer, near, player
+from markupsafe import Markup
 from ryland import Ryland
 from ryland.helpers import get_context
 from ryland.tubes import load, markdown
@@ -336,36 +337,39 @@ def git(*args: str) -> str:
     return subprocess.run(["git", "-C", str(SITE_DIR), *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def changed(path: Path) -> date:
+def changed(path: Path) -> datetime:
     """When a file last changed: its last commit, or its own modification time while it
     has changes not yet committed. Committed files go by git because a fresh clone
     resets modification times."""
-    committed = git("log", "-1", "--format=%cs", "--", str(path))
+    committed = git("log", "-1", "--format=%cI", "--", str(path))
     if committed and not git("status", "--porcelain", "--", str(path)):
-        return date.fromisoformat(committed)
-    return date.fromtimestamp(path.stat().st_mtime)
+        return datetime.fromisoformat(committed)
+    return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
 
 
-def site_changed() -> date:
+def site_changed() -> datetime:
     """When anything under site/ last changed, by the same rule as changed()."""
-    dates = [date.fromisoformat(git("log", "-1", "--format=%cs", "--", str(SITE_DIR)))]
+    times = [datetime.fromisoformat(git("log", "-1", "--format=%cI", "--", str(SITE_DIR)))]
     for line in git("status", "--porcelain", "--untracked-files=all", "--", str(SITE_DIR)).splitlines():
         path = SITE_DIR.parent / line[3:].split(" -> ")[-1].strip('"')
         if path.is_file():
-            dates.append(date.fromtimestamp(path.stat().st_mtime))
-    return max(dates)
+            times.append(datetime.fromtimestamp(path.stat().st_mtime, timezone.utc))
+    return max(times)
 
 
 def dated(ryland: Ryland, context: dict) -> dict:
-    """The page's own date: the latest change to its source or to anything it embeds."""
+    """The page's own time: the latest change to its source or to anything it embeds."""
     return {**context, "updated": max(changed(p) for p in context["inputs"])}
 
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-def day(d: date) -> str:
-    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+def stamp(t: datetime) -> Markup:
+    """A <time> in UTC, which a script on the page turns into the reader's own time zone."""
+    u = t.astimezone(timezone.utc)
+    return Markup(f'<time datetime="{u.isoformat(timespec="seconds").replace("+00:00", "Z")}">'
+                  f'{u.day} {MONTHS[u.month - 1]} {u.year}, {u:%H:%M} UTC</time>')
 
 
 BACK = ('<a href="{root}index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);'
@@ -432,7 +436,7 @@ def main() -> None:
         ))
     pages.sort(key=lambda p: p["frontmatter"].get("order", 99))
     ryland.add_filter("sup", sup)
-    ryland.add_filter("day", day)
+    ryland.add_filter("stamp", stamp)
     ryland.set_global("site_updated", site_changed())
     ryland.set_global("source_url", SOURCE_URL)
     ryland.set_global("nav", [{"url": p["url"], "title": p["frontmatter"].get("nav", p["frontmatter"]["title"])} for p in pages])
