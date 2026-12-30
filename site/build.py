@@ -38,7 +38,9 @@ import argparse
 import html
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 from euleri.build import SETTINGS, Embed, Mistake, Page, Writer, near, player
@@ -256,7 +258,7 @@ def history(name: str) -> str:
 
     It reads the same charts/name.json as the chart, so the two cannot disagree."""
     path = CHARTS_DIR / f"{name}.json"
-    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    months = MONTHS
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         series = data["series"]
@@ -308,16 +310,62 @@ def outline(name: str) -> str:
             f'<span class="blurb">{html.escape(o["description"])}</span></a>')
 
 
+INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
+          "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json")}
+
+
 def directives(ryland: Ryland, context: dict) -> dict:
-    uses = set()
+    uses, inputs = set(), [Path(context["source_path"])]
 
     def expand(m: re.Match) -> str:
         kind, name = m[1], m[2]
         uses.add(kind)
+        folder, suffix = INPUTS[kind]
+        inputs.append(folder / f"{name}{suffix}")
         return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
-    return {**context, "content": content, "needs_player": "derivation" in uses, "needs_chart": "chart" in uses}
+    return {**context, "content": content, "inputs": inputs,
+            "needs_player": "derivation" in uses, "needs_chart": "chart" in uses}
+
+
+# --- last updated ------------------------------------------------------------------
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(SITE_DIR), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def changed(path: Path) -> date:
+    """When a file last changed: its last commit, or its own modification time while it
+    has changes not yet committed. Committed files go by git because a fresh clone
+    resets modification times."""
+    committed = git("log", "-1", "--format=%cs", "--", str(path))
+    if committed and not git("status", "--porcelain", "--", str(path)):
+        return date.fromisoformat(committed)
+    return date.fromtimestamp(path.stat().st_mtime)
+
+
+def site_changed() -> date:
+    """When anything under site/ last changed, by the same rule as changed()."""
+    dates = [date.fromisoformat(git("log", "-1", "--format=%cs", "--", str(SITE_DIR)))]
+    for line in git("status", "--porcelain", "--untracked-files=all", "--", str(SITE_DIR)).splitlines():
+        path = SITE_DIR.parent / line[3:].split(" -> ")[-1].strip('"')
+        if path.is_file():
+            dates.append(date.fromtimestamp(path.stat().st_mtime))
+    return max(dates)
+
+
+def dated(ryland: Ryland, context: dict) -> dict:
+    """The page's own date: the latest change to its source or to anything it embeds."""
+    return {**context, "updated": max(changed(p) for p in context["inputs"])}
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def day(d: date) -> str:
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
 BACK = ('<a href="{root}index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);'
@@ -377,12 +425,15 @@ def main() -> None:
             markdown(frontmatter=True),
             render_maths,
             directives,
+            dated,
             superscripts,
             {"url": get_context("frontmatter.url", "/index.html" if page_file.stem == "index" else f"/{page_file.stem}/")},
             {"template_name": get_context("frontmatter.template_name", "page.html")},
         ))
     pages.sort(key=lambda p: p["frontmatter"].get("order", 99))
     ryland.add_filter("sup", sup)
+    ryland.add_filter("day", day)
+    ryland.set_global("site_updated", site_changed())
     ryland.set_global("source_url", SOURCE_URL)
     ryland.set_global("nav", [{"url": p["url"], "title": p["frontmatter"].get("nav", p["frontmatter"]["title"])} for p in pages])
     for context in ryland.paginated(pages, fields=["url", "frontmatter"]):

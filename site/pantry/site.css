@@ -26,6 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-
 .toc li:first-child a::before{content:""}
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current]{color:var(--ink);border-color:var(--rose)}
+.toc .updated{margin:1.1rem 0 0;padding:0 .7rem;color:var(--dusk);font-size:.8rem;line-height:1.6}
 @media (max-width:979px){.toc ol{display:flex;flex-wrap:wrap;gap:.1rem .4rem;margin-bottom:1rem}.toc a{border-left:0;border-bottom:2px solid transparent;padding:.3rem .4rem}.toc a[aria-current]{border-color:var(--rose)}}
 /* on narrow screens the page list folds into a toggle that names the current page */
 .toc summary{display:none}

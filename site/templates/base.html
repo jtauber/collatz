@@ -29,6 +29,7 @@
   <ol>
   {% for item in nav %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
   {% endfor %}</ol>
+  <p class="updated">Page updated <time datetime="{{ updated.isoformat() }}">{{ updated | day }}</time><br>Site updated <time datetime="{{ site_updated.isoformat() }}">{{ site_updated | day }}</time></p>
 </details>
 </nav>
 <script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
