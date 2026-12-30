@@ -86,7 +86,9 @@
     for (const r of data.records) {
       el("line", { x1: m.left, x2: m.left + w, y1: y(r.value), y2: y(r.value), class: "ref" }, svg);
       const series = data.series.find(s => s.key === r.series);
-      if (!narrow) text(svg, m.left + w, y(r.value) - 5, `${r.who}, ${series.name.toLowerCase()} · ${r.value}`, "ref-label", "end");
+      // keep clear of the end-point dot when a series ends just above or below the line
+      const crowded = ends.some(v => Math.abs(y(v) - y(r.value)) < 14);
+      if (!narrow) text(svg, m.left + w - (crowded ? 12 : 0), y(r.value) - 5, `${r.who}, ${series.name.toLowerCase()} · ${r.value}`, "ref-label", "end");
       else if (ends.every(v => Math.abs(y(v) - y(r.value)) >= 14)) text(svg, m.left + w + 9, y(r.value) + 4, String(r.value), "ref-label");
     }
 
