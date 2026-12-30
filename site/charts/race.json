@@ -227,6 +227,15 @@
       "checked": "yes",
       "note": "below 2⁷⁴ only five odd starts take more than 90 odd steps in five climbs, checked by the kernel in 21 parts",
       "when": "2026-12-30 02:40"
+    },
+    {
+      "label": "DirectBounds",
+      "file": "DirectBounds.lean, ThreeCaps.lean, LongEntry.lean, RiseSource/",
+      "none": 96,
+      "given71": 139,
+      "checked": "yes",
+      "note": "three four-climb caps proved in Lean by duyvt6663/collatz cover twelve climbs for fewer odd steps than our own bounds gave for ten",
+      "when": "2026-12-30 09:02"
     }
   ],
   "records": [
