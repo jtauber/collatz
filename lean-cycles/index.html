@@ -63,6 +63,7 @@
   <p class="group-title">Results</p>
   <ol>
   <li><a href="/collatz/frontier/">The frontier</a></li>
+  <li><a href="/collatz/papers/">Papers and proofs</a></li>
   <li><a href="/collatz/lean-cycles/" aria-current="page">The cycle bound in Lean</a></li>
   <li><a href="/collatz/terras/">Terras's theorem in Lean</a></li>
   <li><a href="/collatz/variants/">Other maps</a></li>
@@ -85,7 +86,7 @@
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-30T21:56:35Z">30 Dec 2026, 21:56 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-30T23:13:49Z">30 Dec 2026, 23:13 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -821,7 +822,7 @@
 </table>
 <p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 and the checks to <span class="m"><span class="nw short">2<sup>31</sup></span></span>, <span class="m"><span class="nw short">2<sup>33</sup></span></span>, <span class="m"><span class="nw short">2<sup>36</sup></span></span> and <span class="m"><span class="nw short">2<sup>38</sup></span></span> are not in the default build. They need <code>lake build Cycles.C066</code>, <code>Cycles.Uncond31</code>, <code>Cycles.Uncond33</code>, <code>Cycles.Uncond36</code> and <code>Cycles.Uncond38</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
 <footer class="pager">
-  <a class="prev" href="/collatz/frontier/"><span>Previous</span>Ninety-eight climbs, with no hypothesis</a>
+  <a class="prev" href="/collatz/papers/"><span>Previous</span>Papers and proofs</a>
   <a class="next" href="/collatz/terras/"><span>Next</span>Terras's theorem in Lean</a>
 </footer>
 </article>
