@@ -1,6 +1,6 @@
 # Four-rise estimates
 
-This directory contains a source subset of [duyvt6663/collatz at 759ef7f](https://github.com/duyvt6663/collatz/tree/759ef7f6bb00b148fe3ecd0167a692f87ec1eed7/Collatz/FourRise), copyright 2026 Collatz open research map contributors. See [LICENSE](LICENSE) for the MIT licence.
+This directory contains a source subset of [duyvt6663/collatz at 759ef7f](https://github.com/duyvt6663/collatz/tree/759ef7f6bb00b148fe3ecd0167a692f87ec1eed7/Collatz/FourRise), copyright 2026 Collatz open research map contributors. The FourRise certificates were developed by Nguyen Khanh Linh. See [LICENSE](LICENSE) for the MIT licence.
 
 The 703 Lean sources form the local dependency closure of five four-run estimates. The first 125 files support `Cap125`, `Cap203` and `Size333.Complete`. A further 139 support `Size532.Complete` and 439 support `Size852.Complete`. The respective odd-step allowances are 144, 223, 354, 554 and 879. The combination with the cycle argument lives outside this directory.
 

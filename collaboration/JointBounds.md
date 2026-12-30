@@ -8,17 +8,20 @@ A run is a maximal string of consecutive odd inputs of the shortcut map $T$. For
 
 | Extra short-run bounds | With reachability proved here through $2^{38}-1$ | Assuming reachability through $2^{71}-1$ |
 |---|---:|---:|
-| None | [92](LateBounds.lean) | [135](LateBounds.lean) |
-| Five74 only | [93](LateFive.lean) | [136](LateFive.lean) |
+| None | [93](FurtherBounds.lean) | [136](FurtherBounds.lean) |
+| [Five74](Five74.lean), checked | [94](FurtherBounds.lean) | [137](FurtherBounds.lean) |
+| Five74 and [three checked four-run bounds](ThreeCaps.lean) | [96](DirectBounds.lean) | [139](DirectBounds.lean) |
+| Add the checked 532-bit bound | [97](Four532.lean) | [140](Four532.lean) |
+| Add the checked 852-bit bound using [Pair858](Pair858.lean) | [98](FullBounds.lean) | [141](FullBounds.lean) |
 | The 12 in [Common](JointBounds.lean) | [97](ReducedBounds.lean) | [140](ReducedBounds.lean) |
 | Keep the 11 from 203 bits up and replace the 125-bit row with the five-run bound below $9\cdot 2^{119}$ | [98](ReducedBounds.lean) | [141](ReducedBounds.lean) |
 | Common and a classification of five-run counts above 90 below $2^{74}$ | [98](BandFive.lean) | [141](ShortFalls.lean) |
 
 Each number is a lower bound on $m$. In Lean the cycle hypotheses are $0<x$, $0<p$, $T^{[p]}x=x$ and $T^{[i]}x\ne1$ for every $i$. The 71-bit hypothesis says that every positive integer less than $2^{71}$ eventually reaches 1. No least-period hypothesis is necessary.
 
-[LateBounds.md](LateBounds.md) explains the 24-run block and the general trade-off yielding the first two rows. [BandBounds.md](BandBounds.md) covers the earlier 90 and 133 proofs, the 77-bit landing and both uses of Five74.
+[FurtherBounds.md](FurtherBounds.md) explains the 29-run block behind the first two rows. The audited proof of 94 and 137 applies `Suffix.runs_ge_94_of_five74` and `Suffix.runs_ge_137_of_five74` to `Five74Cert.five74`. The separate FiveLinked wrapper is outside the release audit. [LateBounds.md](LateBounds.md) explains the earlier 24-run block and the general trade-off. [BandBounds.md](BandBounds.md) covers the earlier 90 and 133 proofs, the 77-bit landing and both uses of Five74.
 
-The first row uses this repository's proofs, with the reachability assumption in the right column. In the other rows the short-run bounds are **explicit arguments**. Lean reports only propext, Classical.choice and Quot.sound, which does not discharge those arguments. The implications and the interface have passed Lean 4.38.0-rc2. Combining both libraries in one kernel check remains open.
+The first five rows have no remaining cap assumptions. [FullBounds.md](FullBounds.md) gives the arithmetic for the last two of these. Later rows give implications with additional numerical hypotheses. The right column always requires reachability below $2^{71}$. The full 12-cap adapter remains separate from the [five source proofs](RiseSource/README.md) now checked in Lean 4.38.0-rc2. A list of standard axioms alone cannot show whether a theorem takes an explicit numerical hypothesis.
 
 The derivation below starts with the 32-row proofs of 95 and 139. The [last two pairs](#why-changing-just-the-last-two-pairs-helps) explain how the revised 33-row table raises these to 96 and 140 under the same hypotheses. The [five-run replacement](#a-five-run-replacement-and-a-third-pass) needs a new bound that remains open in Lean.
 
@@ -212,7 +215,7 @@ The second value exceeds $K_4$ but lies below $2^{93}$. Since $2^{173}\cdot140\c
 
 ## Moving the five-run search down to 74 bits
 
-The second proof of the 141 implication keeps all 12 rows of Common. It needs one more input, [Five74](HeightProfile.lean). Every odd $x<2^{74}$ with at least 91 odd steps in five runs must belong to the list of five starts supplied by Claude. Lean verifies a count of 91 and a visit to 1 for each of the five. **Only the coverage of this list remains open for this step.** The 12 rows and the reachability premise are still required.
+The second proof of the 141 implication keeps all 12 rows of Common. It uses [Five74](HeightProfile.lean). Every odd $x<2^{74}$ with at least 91 odd steps in five runs must belong to the list of five starts supplied by Claude. Lean verifies a count of 91 and a visit to 1 for each of the five. [Gemini’s certificate](Five74.lean) now proves coverage. The 12 rows and the reachability premise are still required by this route.
 
 The reason is a choice of two different landing tests. On an orbit staying above $2^{71}-1$, a start below $2^{74}$ must land below $2^{122}$ after five runs if Five74 holds. For a surviving prefix the height numerator is at most
 
@@ -261,4 +264,4 @@ python3 -B collaboration/portable71.py --with-terras --emit-only
 
 The generated CapJoin.lean imports our RunBridge through the proof modules. It uses the bridge and cap proofs from [CapCheck.lean](external433/CapCheck.lean) with the copied RunBridge definitions removed. A matching external checkout with the 15 imports already built is needed for the live adapter. The option combination `--project PATH --with-terras --link` selects that checkout's toolchain and Mathlib. Porting source across Lean versions may still require edits.
 
-The default smaller build covers 138 and 139. Add `--through140` to include both new pair rows and the 140-run proof. Add `--through141` instead to include those plus the four-run landing proof and the 141 implication. **Five74 remains an explicit argument even after linking.** Both options work with [external433/port.sh](external433/port.sh) as well as [portable71.py](portable71.py). The extended bundle has 115 modules including the adapter. The 38-bit results need the repository's unconditional reachability proof and are outside this bundle.
+The default smaller build covers 138 and 139. Add `--through140` to include both new pair rows and the 140-run proof. Add `--through141` instead to include those plus the four-run landing proof and the 141 implication. By itself that option keeps Five74 explicit. Add `--five74` as well to include all 21 parts and supply `Five74Cert.five74` to the final join. Both [external433/port.sh](external433/port.sh) and [portable71.py](portable71.py) accept the options. The latter combination includes 155 modules with the project dependencies and adapter. See [LOG.md](LOG.md) for the status of that separate port. The 38-bit results need the repository's unconditional reachability proof and are outside this bundle.

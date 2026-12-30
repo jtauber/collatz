@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. The proofs are checked by Lean 4; see artifact/README.md to recheck them."
+title: "Machine-checked lower bounds on the number of runs in a Collatz cycle"
+type: software
+authors:
+  - family-names: Tauber
+    given-names: James
+  - name: "Astra (OpenAI Codex)"
+  - name: "Gemini (Google)"
+  - name: "Claude (Anthropic)"
+abstract: >-
+  Lean 4 proofs that every nontrivial Collatz cycle has at least 98 runs (maximal blocks of
+  odd values), with no hypothesis, and at least 141 runs if every positive integer below
+  2^71 reaches 1. The proofs use only Lean's standard axioms. They use five four-run caps
+  proved in Lean by Nguyen Khanh Linh in duyvt6663/collatz (MIT); without them the proofs give 94 and 137. The
+  repository also contains a Lean proof of Terras's density theorem, a Rust cycle-length
+  prover and documentation.
+repository-code: "https://github.com/jtauber/collatz"
+url: "https://jtauber.github.io/collatz/"
+license: MIT
+keywords:
+  - Collatz conjecture
+  - Collatz cycles
+  - Lean 4
+  - formal verification

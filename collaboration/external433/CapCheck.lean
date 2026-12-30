@@ -34,11 +34,11 @@ def valley (x : ℕ) :=
   let z := 3^k * ((x+1)/2^k) - 1
   z / 2^padicValNat 2 z
 
-def count : ℕ → ℕ → ℕ
+def «count» : ℕ → ℕ → ℕ
   | 0, _ => 0
-  | r+1, x => rise x + count r (valley x)
+  | r+1, x => rise x + «count» r (valley x)
 
-def Cap (r B P : ℕ) := ∀ x : ℕ, x%2=1 → x < 2^B → count r x ≤ P
+def Cap (r B P : ℕ) := ∀ x : ℕ, x%2=1 → x < 2^B → «count» r x ≤ P
 
 def Common : Prop :=
   Cap 4 125 144 ∧
@@ -138,19 +138,19 @@ end CapCheck.Bridge
 namespace CapCheck
 open RunBridge
 
-theorem count_eq_steps (r n : ℕ) : count r n = Collatz.FourRise.steps r n := by
+theorem count_eq_steps (r n : ℕ) : «count» r n = Collatz.FourRise.steps r n := by
   induction r generalizing n with
   | zero => rfl
   | succ r ih =>
-    simp only [count, Collatz.FourRise.steps]
+    simp only [«count», Collatz.FourRise.steps]
     rw [ih]
     rfl
 
-theorem count_eq_odd (r n : ℕ) : count r n = Collatz.MCycles.oddStepsInBlocks r n := by
+theorem count_eq_odd (r n : ℕ) : «count» r n = Collatz.MCycles.oddStepsInBlocks r n := by
   induction r generalizing n with
   | zero => rfl
   | succ r ih =>
-    simp only [count, Collatz.MCycles.oddStepsInBlocks]
+    simp only [«count», Collatz.MCycles.oddStepsInBlocks]
     rw [ih]
     rfl
 

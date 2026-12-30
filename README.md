@@ -25,7 +25,7 @@ None of these is a record: computer-assisted proofs that no machine has checked 
 up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 98 and 141 are the
 strongest bounds whose proofs a machine has checked completely. Each was recompiled from a
 frozen snapshot and audited by an agent other than its author. The next best in Lean are in
-[duyvt6663/collatz](https://github.com/duyvt6663/collatz): 89 climbs from a kernel check to 2⁴⁰,
+[duyvt6663/collatz](https://github.com/duyvt6663/collatz): 90 climbs from a kernel check to 2⁴⁰,
 and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
 new here, and [RESULTS.md](RESULTS.md) has the full findings, including three minor
 discrepancies in the literature.
@@ -40,7 +40,7 @@ Every Lean theorem rests only on Lean's three standard axioms (`propext`, `Class
 | `cycles/` | Python, standard library only: interval arithmetic, continued fractions of log₂ 3, the bounds of Eliahou, Steiner, Simons and de Weger, and Hercher, the m-cycle search, and the generators of the Lean certificates |
 | `tsum-rs/` | the case-tree prover in Rust, multithreaded, with the same decisions as `cycles/tsum.py` |
 | `terras/` | the Lean 4 and Mathlib library: Terras's theorem, the cycle prover proved sound, the bounds on K and m, and the kernel's own checks below 2²⁸ and 2³⁸; see [terras/README.md](terras/README.md) |
-| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 92 and 135 climbs, and the log of who did and checked what |
+| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 98 and 141 climbs (and 94 and 137 from our own certificates), and the log of who did and checked what |
 | `results/` | output of the m-cycle runs |
 | `tests/` | unit tests for `cycles/` |
 | `site/` | the documentation site |
@@ -93,5 +93,6 @@ Our own work is MIT; see [LICENSE](LICENSE). Code from other projects keeps its 
   the Apache License 2.0, with its LICENSE file and a note of the changes made here.
 - `collaboration/CapSignatures.lean.in` reproduces statements from
   [duyvt6663/collatz](https://github.com/duyvt6663/collatz) with that project's MIT notice.
-- `collaboration/RiseSource/` holds 703 Lean files from duyvt6663/collatz at commit 759ef7f,
+- `collaboration/RiseSource/` holds 703 Lean files from duyvt6663/collatz at commit 759ef7f, the FourRise
+  certificates developed by Nguyen Khanh Linh,
   ported to our Lean version, under that project's MIT licence; its README lists the changes.

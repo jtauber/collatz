@@ -5,7 +5,9 @@ Run from anywhere: python3 collaboration/external433/verify_copy.py
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-check = (here / "CapCheck.lean").read_text()
+# CapCheck.lean writes «count» because the other project makes `count` a token. The guillemets
+# only quote the identifier: the constant is still RunBridge.count.
+check = (here / "CapCheck.lean").read_text().replace("«count»", "count")
 
 
 def block(name, start, end, include_end=False):

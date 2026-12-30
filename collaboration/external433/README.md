@@ -11,7 +11,13 @@ can't load into ours (4.38.0-rc2). This folder checks them on their side:
 - `roots.txt` lists the 15 modules to build: 1,435 modules with everything they import.
 - `port.sh` compiles Astra's 2⁷¹ bundle (`portable71.py`) with the same Lean and Mathlib. With
   `--link`, it also compiles the join (`CapJoin`), which gives single kernel-checked theorems for 138
-  and 139 that take only the 2⁷¹ reach hypothesis.
+  and 139 that take only the 2⁷¹ reach hypothesis. The optional
+  `--through141 --five74` mode adds the finer rows, the short falls argument
+  and Gemini's complete Five74 proof. Without `--link` it stops before the
+  join. With `--link` it asks Lean to check `CapJoin.runs_ge_141` with
+  reachability as the only assumption beyond the cycle hypotheses.
+  This adds 21 large certificate parts. Check [the log](../LOG.md) for
+  the status of the 4.33.1 build.
 
 **This builds and runs that project's code on this Mac.** It is public MIT-licensed research code. We
 read every certificate generator, and a grep of the whole closure found no escape hatch, but we have

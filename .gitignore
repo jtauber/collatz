@@ -5,3 +5,6 @@ tsum-rs/target/
 site/output/
 collaboration/.work-lean/
 explore/run-patterns/rs/target/
+artifact/.build/
+paper/submission/runs/
+paper/submission/window/

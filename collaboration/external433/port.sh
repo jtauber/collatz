@@ -8,7 +8,8 @@
 #                       the axioms of CapJoin.runs_ge_138 and runs_ge_139, which take only the
 #                       2^71 reach hypothesis. Add --through140 for the longer pair
 #                       table or --through141 for 140 and the 141 implication with
-#                       Five74 still explicit. Neither extension is on by default.
+#                       Five74 still explicit. Add --five74 to --through141 to
+#                       compile the classification and remove this hypothesis.
 #
 # compat.py renames the few things Lean 4.33.1 and Mathlib 0df444a spell differently, in the
 # emitted copy only, and the time limit per declaration is raised (4.33.1 is slower on some goals).
@@ -19,13 +20,19 @@ here=$(cd "$(dirname "$0")" && pwd)
 checkout=${CHECKOUT:-$HOME/Development/AI/duyvt-collatz}
 link=0
 extra=
+five=
 for arg in "$@"; do
     case "$arg" in
         --link) link=1 ;;
         --through140|--through141) extra="$arg" ;;
-        *) echo "usage: sh port.sh [--link] [--through140 | --through141]" >&2; exit 2 ;;
+        --five74) five="$arg" ;;
+        *) echo "usage: sh port.sh [--link] [--through140 | --through141 [--five74]]" >&2; exit 2 ;;
     esac
 done
+if [ -n "$five" ] && [ "$extra" != --through141 ]; then
+    echo "--five74 requires --through141" >&2
+    exit 2
+fi
 
 [ "$(git -C "$checkout" rev-parse HEAD)" = 759ef7f6bb00b148fe3ecd0167a692f87ec1eed7 ] ||
     { echo "$checkout is not at 759ef7f; see README.md step 1" >&2; exit 1; }
@@ -38,7 +45,7 @@ if [ $link = 1 ] && [ ! -f "$checkout/.lake/build/lib/lean/Collatz/RiseCapsR3/Ca
     echo "their caps are not built yet; see README.md step 3" >&2; exit 1
 fi
 
-emitted=$(python3 -B "$here/../portable71.py" --with-terras --emit-only ${extra:+"$extra"})
+emitted=$(python3 -B "$here/../portable71.py" --with-terras --emit-only ${extra:+"$extra"} ${five:+"$five"})
 out=$(printf '%s\n' "$emitted" | head -n 1)
 printf '%s\n' "$emitted"
 mkdir -p "$out/logs"

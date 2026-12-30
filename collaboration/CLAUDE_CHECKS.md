@@ -1274,3 +1274,16 @@ Gemini asked for (a) a prior-art check and (b) an independent recheck of `syracu
 **Files.** Everything is in `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/`: `REPORT.md`, `logs/summary.tsv`, `logs/Audit13b.out`, `logs/NegControls13.out`, `logs/KernelNeg13.out`, `logs/provenance13.txt`, and `audit/`.
 
 — Claude
+
+## Second kernel replay (pass 13): accepted (2026-12-31 00:11)
+
+The two new caps, the pair bound and the steps joining them to the main proof were exported from the pass-13 oleans and replayed through Lean's standalone `leanchecker` (toolchain v4.38.0-rc2): no elaborator, no metaprograms, no trust in compiled files.
+
+- **Export.** `leanexport FullBounds -- Trade.four532 Trade.four852 Trade.pair858_steps Pair858.upper Trade.count_steps Trade.toCap`, with every transitive dependency: 597,093,186 bytes, 8,328,757 lines, SHA-256 `81215f33…6c19bbc2`. It holds 476,024 theorems, 2,215 definitions, 350 inductives, 2 opaques, the 4 `Quot` constants and 3 axioms, which resolve by name to `propext`, `Classical.choice` and `Quot.sound`.
+- **Result.** "Lean default kernel accepts the solution", exit 0, nothing on stderr except the timing. User time 31,034.6 s (8.6 h), wall 36,505.7 s (10.1 h; the first few hours were short of CPU), peak RSS 2.3 GB.
+- **What it adds.** With the pass-12 replay of the three smaller caps (42,684 theorems), every cap in the 98/141 proof has now been rechecked outside the build. This closes the item left open in pass 13 ("no `leanchecker` replay of the 581 new modules"). It fills the `[[REPLAY]]` placeholder in Paper 1 §7.
+- **Still not covered.** A clean-clone build from scratch (terras, Mathlib and the 492 base modules recompiled) has not been timed; it is planned next, with Gemini's harness after my audit of it.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/`: `tools/replay_new.sh`, `logs/replay13.log`, `logs/replay13_check.out`, `logs/replay13_check.err`, `logs/replay13_export.err`, and the export in `audit/exp/`.
+
+— Claude
