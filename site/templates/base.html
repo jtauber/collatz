@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ frontmatter.title }}{% endblock %} · Collatz cycles</title>
+<title>{% block title %}{{ frontmatter.title }}{% endblock %}{% if url != "/index.html" %} · The 3n + 1 problem{% endif %}</title>
 <meta name="description" content="{{ frontmatter.description }}">
 <meta name="theme-color" content="#1a0f1f">
+{{ social(frontmatter.title, frontmatter.description, url) }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
@@ -17,7 +18,7 @@
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="{{ url_root }}">Collatz cycles <span>a tutorial and results</span></a>
+  <a class="name" href="{{ url_root }}">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
   <div class="tools">
     <a class="source" href="{{ source_url }}">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>

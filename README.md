@@ -1,8 +1,9 @@
-# Collatz cycles: theory and results
+# The 3n + 1 problem: cycles, stopping times and machine-checked proofs
 
 Lower bounds on the size of a nontrivial cycle of the Collatz map, computed in Python and
 Rust and proved in Lean 4. **The site at [jtauber.github.io/collatz](https://jtauber.github.io/collatz/)
-explains the mathematics behind every result**, with diagrams and step-by-step derivations.
+explains the mathematics behind every result**, with a twelve-lesson tutorial, diagrams and
+step-by-step derivations.
 
 The map is T(n) = n/2 for even n and (3n + 1)/2 for odd n. A **climb** is a maximal run of odd
 steps, and a cycle with m climbs is an m-cycle.

@@ -37,6 +37,9 @@ is broken stops the build instead of shipping.
 The navigation is grouped by each page's section (frontmatter `section`, in the order
 of SECTIONS); a page with no section comes first. The tutorial lessons are in
 pages/learn/, served under /learn/, and are numbered in the navigation by their order.
+
+Every page carries link-preview tags (Open Graph) that point to pantry/card.png, the
+social card. card.py draws it; rerun that when the headline numbers change.
 """
 
 from __future__ import annotations
@@ -68,6 +71,10 @@ LEARN_DIR = PAGES_DIR / "learn"
 SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
 WIDGETS = {"trajectory": "27", "shortcut": "7"}  # each widget and the start it shows first
 SOURCE_URL = "https://github.com/jtauber/collatz"
+SITE_NAME = "The 3n + 1 problem"
+ORIGIN = "https://jtauber.github.io"  # where deploy.sh publishes; link previews need full addresses
+CARD_ALT = ("The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle "
+            "climbs at least 98 times, proved in Lean with no hypothesis, and 141 times if every n below 2⁷¹ reaches 1.")
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
 parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
@@ -395,7 +402,7 @@ def stamp(t: datetime) -> Markup:
 
 
 BACK = ('<a href="{root}index.html" style="display:inline-block;margin-top:clamp(6px,2vh,16px);'
-        'color:var(--dusk);font-size:.875rem;font-weight:500;text-decoration:none">← Collatz cycles: theory and results</a>')
+        'color:var(--dusk);font-size:.875rem;font-weight:500;text-decoration:none">← The 3n + 1 problem</a>')
 
 
 def build_outlines() -> None:
@@ -420,6 +427,10 @@ def build_outlines() -> None:
         if written.count(side) != 1:
             raise SystemExit(f"Not built. {page.out.name}: expected one {side.strip()} to hold the link home.")
         written = code_repos(written.replace(side, side + BACK.format(root=ryland.url_root) + "\n", 1))
+        if written.count("</head>") != 1:
+            raise SystemExit(f"Not built. {page.out.name}: expected one </head> to hold the link-preview tags.")
+        tags = social(page.settings["title"], page.settings["description"], f"/explore/{path.stem}.html")
+        written = written.replace("</head>", tags + "\n</head>", 1)
         page.out.write_text(written, encoding="utf-8")
         OUTLINES[path.stem] = {"title": page.settings["title"], "description": page.settings["description"]}
 
@@ -431,6 +442,16 @@ def site_css() -> str:
     """Euleri's palette (dark, and light on request) and its styles for maths, then ours."""
     palette = "".join(re.findall(r"^:root(?:\[data-theme=light\])?\{color-scheme.*?\}\n", near("template.html"), re.S | re.M))
     return palette + near("words.css") + (PANTRY_DIR / "site.css").read_text(encoding="utf-8")
+
+
+def social(title: str, description: str, url: str) -> Markup:
+    """Open Graph and Twitter tags: what a link preview shows, with the card that card.py draws."""
+    address = ORIGIN + ryland.url_root + ("" if url == "/index.html" else url.lstrip("/"))
+    tags = {"og:type": "website", "og:site_name": SITE_NAME, "og:title": title, "og:description": description,
+            "og:url": address, "og:image": ORIGIN + ryland.calc_url("card.png"),
+            "og:image:width": "1200", "og:image:height": "630", "og:image:alt": CARD_ALT}
+    lines = [f'<meta property="{key}" content="{html.escape(value)}">' for key, value in tags.items()]
+    return Markup("\n".join(lines + ['<meta name="twitter:card" content="summary_large_image">']))
 
 
 def place(page: dict) -> tuple:
@@ -461,6 +482,8 @@ def main() -> None:
     ryland.add_hash("player.js")
     ryland.write_output("charts.js", (PANTRY_DIR / "charts.js").read_text(encoding="utf-8"))
     ryland.add_hash("charts.js")
+    ryland.copy_to_output(PANTRY_DIR / "card.png")
+    ryland.add_hash("card.png")
     build_outlines()
 
     ryland.write_output("learn.js", (PANTRY_DIR / "learn.js").read_text(encoding="utf-8"))
@@ -490,6 +513,7 @@ def main() -> None:
         page["lesson"] = i
     ryland.add_filter("sup", sup)
     ryland.add_filter("stamp", stamp)
+    ryland.add_template_global("social", social)
     ryland.set_global("site_updated", site_changed())
     ryland.set_global("source_url", SOURCE_URL)
     ryland.set_global("nav", navigation(pages))

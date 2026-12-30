@@ -1,7 +1,7 @@
 ---
-title: Collatz cycles, theory and results
+title: The 3n + 1 problem
 nav: Overview
-description: Where this project stands on the cycles of the 3n + 1 problem, what is new here, and the mathematics behind every result.
+description: What is known about the cycles of the 3n + 1 problem, which bounds a machine has checked, what is new here, and a gentle tutorial on the mathematics behind it all.
 order: 0
 highlight: K
 ---
