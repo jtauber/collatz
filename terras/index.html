@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?1070b200acc6f75fd9d317144e75a16a">
+<link rel="stylesheet" href="/collatz/site.css?9c64c48de0c3742d32d607bf5a14ba24">
 <script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
 
 </head>
@@ -198,7 +198,7 @@ lake build
 <p>This proof was written without knowing of two earlier ones, which turned up in a search afterwards. Both are on GitHub, and both predate it by about a month:</p>
 <ul>
 <li><a href="https://github.com/bohemian-miser/solve-collatz">solve-collatz</a> (<code>Collatz/Known/TerrasDensity.lean</code>, November 2026) proves the theorem in Lean's core language without Mathlib. It bounds the bad residues with integer inequalities in the style of Chernoff.</li>
-<li><a href="https://github.com/LeanPool/lean-pool">lean-pool</a> (<code>LeanPool/Collatz/Terras.lean</code>, December 2026) proves it with Mathlib and goes further. Its <code>Korec.lean</code> proves Korec's theorem (1994): for every <span class="m"><span class="nw long"><var>c</var> &gt; log 3/log 4 ≈ 0.79</span></span>, almost every <span class="m"><span class="nw short"><var>n</var></span></span> eventually reaches a value below <span class="m"><span class="nw short"><var>n</var><sup><var>c</var></sup></span></span>.</li>
+<li><a href="https://github.com/LeanPool/lean-pool"><code>lean-pool</code></a> (<code>LeanPool/Collatz/Terras.lean</code>, December 2026) proves it with Mathlib and goes further. Its <code>Korec.lean</code> proves Korec's theorem (1994): for every <span class="m"><span class="nw long"><var>c</var> &gt; log 3/log 4 ≈ 0.79</span></span>, almost every <span class="m"><span class="nw short"><var>n</var></span></span> eventually reaches a value below <span class="m"><span class="nw short"><var>n</var><sup><var>c</var></sup></span></span>.</li>
 </ul>
 <p>The proof here differs mainly in the tail bound, with its single weight <span class="m"><span class="nw short">√3</span></span>.</p>
 <h2 id="how-far-this-goes">How far this goes</h2>

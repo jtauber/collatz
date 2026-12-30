@@ -88,7 +88,37 @@
       const series = data.series.find(s => s.key === r.series);
       // keep clear of the end-point dot when a series ends just above or below the line
       const crowded = ends.some(v => Math.abs(y(v) - y(r.value)) < 14);
-      if (!narrow) text(svg, m.left + w - (crowded ? 12 : 0), y(r.value) - 5, `${r.who}, ${series.name.toLowerCase()} · ${r.value}`, "ref-label", "end");
+      if (!narrow) {
+        const label = text(svg, m.left + w - (crowded ? 12 : 0), y(r.value) - 5, `${r.who}, ${series.name.toLowerCase()} · ${r.value}`, "ref-label", "end");
+        // a repository name (owner/repo) is set in monospace, as in the text
+        const first = label.firstChild;
+        if (r.who.includes("/") && first && first.textContent.startsWith(r.who)) {
+          const rest = el("tspan", {}, label);
+          rest.textContent = first.textContent.slice(r.who.length);
+          label.insertBefore(rest, first.nextSibling);
+          first.textContent = r.who;
+          first.setAttribute("class", "mono");
+        }
+        // keep the label off the series: try above the line, then below, sliding left until no step crosses it
+        const len = (label.getComputedTextLength() || 6.6 * label.textContent.length) + 4, yr = y(r.value);
+        const hits = (lo, hi, top, bottom) => data.series.some(s => data.milestones.some((d, i) => {
+          const yi = y(d[s.key]);
+          if ((i + 1 < n ? x(i + 1) : x(i)) >= lo && x(i) <= hi && yi > top && yi < bottom) return true; // flat part
+          if (i === 0 || x(i) < lo || x(i) > hi) return false;
+          const yp = y(data.milestones[i - 1][s.key]);                                           // rise at x(i)
+          return Math.min(yp, yi) < bottom && Math.max(yp, yi) > top;
+        }));
+        const start = m.left + w - (crowded ? 12 : 0);
+        search: for (let shift = 0; shift <= w / 2; shift += 8) {
+          for (const below of [false, true]) {
+            const right = start - shift;
+            if (hits(right - len, right, below ? yr + 1 : yr - 16, below ? yr + 16 : yr - 1)) continue;
+            label.setAttribute("x", right);
+            label.setAttribute("y", below ? yr + 13 : yr - 5);
+            break search;
+          }
+        }
+      }
       else if (ends.every(v => Math.abs(y(v) - y(r.value)) >= 14)) text(svg, m.left + w + 9, y(r.value) + 4, String(r.value), "ref-label");
     }
 

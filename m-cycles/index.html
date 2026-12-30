@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?1070b200acc6f75fd9d317144e75a16a">
+<link rel="stylesheet" href="/collatz/site.css?9c64c48de0c3742d32d607bf5a14ba24">
 <script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
 
 </head>
@@ -73,7 +73,7 @@
 <div class="display"><span class="m"><span class="eq"><span class="nw">Λ ≥ exp(−13.3 (0.46057 + ln <var>K</var>))</span></span></span></div>
 <p>This is the one input from transcendence theory. Like the other published lemmas used on this page, it is taken as stated, not re-proved (see <a href="../certainty/#what-is-proved-here-and-what-is-taken-from-the-literature">certainty</a>). It is used exactly as Simons and de Weger use it, as their Lemma 12.</p>
 <p>The exponential upper bound and this polynomial lower bound cannot both hold once <span class="m"><span class="nw short"><var>K</var></span></span> is large. So every <span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle has <span class="m"><span class="nw"><var>K</var> &lt; <var>K</var>₁(<var class="in">m</var>)</span></span>. That bound is astronomically large, but it is finite. Simons and de Weger then cut it down with the continued fraction of <span class="m"><span class="nw short">log₂ 3</span></span>, to <span class="m"><span class="nw long"><var>K</var> &lt; <var>K</var>₂(<var class="in">m</var>) = <var>k</var>₂(<var class="in">m</var>) · <var class="in">m</var> · (log₂ 3)<sup><var class="in">m</var></sup></span></span> (their Lemma 16). The code reproduces their constants, for example <span class="m"><span class="nw"><var>k</var>₂(91) = 1.4784</span></span>.</p>
-<p>So Rhin's bound is needed only to make <span class="m"><span class="nw short"><var>K</var>₁</span></span> finite. After that only the continued fraction matters, and a weaker lower bound does just as well. Two such bounds have been proved in Lean, in <a href="../references/#the-papers-in-lean">mmusson/collatz</a>:</p>
+<p>So Rhin's bound is needed only to make <span class="m"><span class="nw short"><var>K</var>₁</span></span> finite. After that only the continued fraction matters, and a weaker lower bound does just as well. Two such bounds have been proved in Lean, in <a href="../references/#the-papers-in-lean"><code>mmusson/collatz</code></a>:</p>
 <ul>
 <li><span class="m"><span class="nw">Λ ≥ 2<sup>−172</sup> <var>K</var><sup>−58</sup></span></span> for every <span class="m"><span class="nw short"><var>K</var></span></span>, from an irrationality measure of <span class="m"><span class="nw short">log₂ 3</span></span> with exponent 59;</li>
 <li><span class="m"><span class="nw short">Λ ≥ 2<sup>−170</sup></span></span> for every <span class="m"><span class="nw long"><var>K</var> &lt; 3.15 · 10<sup>50</sup></span></span>, from a continued-fraction certificate, with the first bound to rule out larger <span class="m"><span class="nw short"><var>K</var></span></span>.</li>
