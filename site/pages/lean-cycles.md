@@ -110,7 +110,7 @@ The proof follows [the lattice search](../m-cycles/#the-lattice-search), with fo
 
 With ${X} = 2^(71)$, Corollary 5 puts every cycle in the strip $0 < {Λ} ≤ 82/2^(71)$, about $3.5 · 10^(−20)$ wide. With log 2 and log 3 to 45 places, `linarith` and `interval_cases` prove that the strip holds only 10 lattice points below ${K}₁$. At each of them ${Λ}$ exceeds $82/2^({s})$, with ${s}$ from 72 to 75. Corollary 5 with the least member as the floor then puts that member below $2^({s})$, while Lemma 7 needs it far larger (`kill`). The kernel checks the 10 kills with `decide`. The list is written by `cycles/lean_mcert.py` (`MCert82.lean`). At ${m} = 83$ the strip holds 16 points and one survives, which is where Simons and de Weger's tests stop.
 
-The measure comes from [mmusson/collatz](https://github.com/mmusson/collatz), whose Lean proofs follow the papers on Collatz cycles one by one. `gap_all59` has two halves. Below ${K} ≈ 3.15 · 10^(50)$ it follows the continued fraction of $log₂ 3$ for 102 steps with certified brackets. From ${K} = 2^(167)$ on, it uses Padé approximants of the kind Hata and Rhin use, which give $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$. Those files, about 4,500 lines under the Apache License, are copied into `terras/Musson/`, with their results about cycles cut away. Porting them to our Mathlib took two small edits.
+The measure comes from [`mmusson/collatz`](https://github.com/mmusson/collatz), whose Lean proofs follow the papers on Collatz cycles one by one. `gap_all59` has two halves. Below ${K} ≈ 3.15 · 10^(50)$ it follows the continued fraction of $log₂ 3$ for 102 steps with certified brackets. From ${K} = 2^(167)$ on, it uses Padé approximants of the kind Hata and Rhin use, which give $|log₂ 3 − {p}/{q}| ≥ {q}^(−59)$. Those files, about 4,500 lines under the Apache License, are copied into `terras/Musson/`, with their results about cycles cut away. Porting them to our Mathlib took two small edits.
 
 ## More climbs: no m-cycles with m ≤ 91
 
@@ -213,7 +213,7 @@ Each further climb costs more verification. By the route proved in Lean, and by 
 
 {{diagram: climbs}}
 
-mmusson/collatz checks every ${n} < 293,601,280$ in the kernel, a little beyond $2^(28)$, with a residue sieve of its own. From that it proves the same ${K} ≥ 47,468$ with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at $2^(24)$, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, `mcycle_bound_uncond` is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.
+`mmusson/collatz` checks every ${n} < 293,601,280$ in the kernel, a little beyond $2^(28)$, with a residue sieve of its own. From that it proves the same ${K} ≥ 47,468$ with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at $2^(24)$, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, `mcycle_bound_uncond` is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.
 
 Since then, climbs charged two and three at a time have taken the same check to $2^(38)$ much further: Lean now proves at least 92 climbs with no hypothesis, and 135 given $2^(71)$. That work is on [the frontier](../frontier/).
 
@@ -258,6 +258,6 @@ Since then, climbs charged two and three at a time have taken the same check to 
 | `Cycles/Uncond33.lean` | 37 | ${K} ≥ 190,537$ from the check to $2^(33)$ (`Sieve33/`, `Reach33.lean`), not in the default build |
 | `Cycles/Uncond38.lean` | 53 | 44 climbs and ${K} ≥ 190,537$ from the check to $2^(38)$ (`Sieve38/`, `Reach38.lean`, `QCert43At38.lean`), not in the default build |
 | `Cycles/Uncond36.lean` | 51 | 41 climbs and ${K} ≥ 190,537$ from the check to $2^(36)$ (`Sieve36/`, `Reach36.lean`, `HCert40At36.lean`), not in the default build |
-| `Musson/` | about 4,500 | `gap_all59`, copied from mmusson/collatz |
+| `Musson/` | about 4,500 | `gap_all59`, copied from `mmusson/collatz` |
 
 `lake build` in `terras/` builds this library, the copied measure and Terras's theorem. The split check at 0.66 and the checks to $2^(31)$, $2^(33)$, $2^(36)$ and $2^(38)$ are not in the default build. They need `lake build Cycles.C066`, `Cycles.Uncond31`, `Cycles.Uncond33`, `Cycles.Uncond36` and `Cycles.Uncond38`. The cut points come from `terras/split/`, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.

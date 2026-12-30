@@ -91,7 +91,7 @@ lake build
 This proof was written without knowing of two earlier ones, which turned up in a search afterwards. Both are on GitHub, and both predate it by about a month:
 
 - [solve-collatz](https://github.com/bohemian-miser/solve-collatz) (`Collatz/Known/TerrasDensity.lean`, November 2026) proves the theorem in Lean's core language without Mathlib. It bounds the bad residues with integer inequalities in the style of Chernoff.
-- [lean-pool](https://github.com/LeanPool/lean-pool) (`LeanPool/Collatz/Terras.lean`, December 2026) proves it with Mathlib and goes further. Its `Korec.lean` proves Korec's theorem (1994): for every ${c} > log 3/log 4 ≈ 0.79$, almost every ${n}$ eventually reaches a value below ${n}^({c})$.
+- [`lean-pool`](https://github.com/LeanPool/lean-pool) (`LeanPool/Collatz/Terras.lean`, December 2026) proves it with Mathlib and goes further. Its `Korec.lean` proves Korec's theorem (1994): for every ${c} > log 3/log 4 ≈ 0.79$, almost every ${n}$ eventually reaches a value below ${n}^({c})$.
 
 The proof here differs mainly in the tail bound, with its single weight $√3$.
 

@@ -116,6 +116,27 @@ def render_maths(ryland: Ryland, context: dict) -> dict:
 # --- diagrams, derivations and outlines ----------------------------------------------
 
 
+# Repository names cited in the text are set in monospace. Pages use Markdown backticks;
+# outlines and diagram captions have no code markup, so code_repos wraps them after the build.
+REPOS = re.compile(r"(?<![\w/.-])(?:duyvt6663/collatz|mmusson/collatz|jtauber/collatz"
+                   r"|LeanPool/lean-pool|bohemian-miser/solve-collatz)(?![\w/-])")
+
+
+def code_repos(markup: str) -> str:
+    """Wrap each repository name in <code>, in text only: never inside a tag, a script, a style or code."""
+    out, skip = [], 0
+    for part in re.split(r"(<[^>]+>)", markup):
+        if part.startswith("<"):
+            if re.match(r"<(code|script|style)\b", part):
+                skip += 1
+            elif re.match(r"</(code|script|style)\b", part):
+                skip -= 1
+            out.append(part)
+        else:
+            out.append(part if skip else REPOS.sub(lambda m: f"<code>{m[0]}</code>", part))
+    return "".join(out)
+
+
 def caption(source: str) -> str:
     m = re.search(r"<!--(.*?)-->", source, re.S)
     return " ".join(m[1].split()) if m else ""
@@ -130,7 +151,7 @@ def diagram(name: str) -> str:
         raise SystemExit(f"Not built. {path.name}: {e}")
     svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
     words = caption(source)
-    cap = f"<figcaption>{html.escape(words)}</figcaption>" if words else ""
+    cap = f"<figcaption>{code_repos(html.escape(words))}</figcaption>" if words else ""
     return f'<figure class="diagram" role="img" aria-label="{html.escape(words)}">{svg}{cap}</figure>'
 
 
@@ -203,7 +224,8 @@ def chart(name: str) -> str:
         named: dict[str, list[str]] = {}
         for r in data["records"]:
             named.setdefault(r["who"], []).append(str(r["value"]))
-        best = ", ".join(f"{e(who)} {' and '.join(values)}" for who, values in named.items())
+        who_html = lambda who: f"<code>{e(who)}</code>" if "/" in who else e(who)  # repositories in monospace
+        best = ", ".join(f"{who_html(who)} {' and '.join(values)}" for who, values in named.items())
         legend += (f'<li><span class="key ref"></span>Best in Lean elsewhere: {best}</li>'
                    + ('' if rows[-1]["checked"] == "yes" else
                       '<li><span class="key open"></span>Hollow end: independent check in progress</li>'))
@@ -213,7 +235,7 @@ def chart(name: str) -> str:
             + "".join(f"<td>{r[s['key']]}</td>" for s in series)
             + f"<td>{e(r['checked'])}</td></tr>" for r in rows)
         refs = "".join(
-            f"<tr><td>{e(r['who'])}</td><td>{e(r.get('note', ''))}</td>"
+            f"<tr><td>{who_html(r['who'])}</td><td>{e(r.get('note', ''))}</td>"
             + "".join(f"<td>{r['value'] if r['series'] == s['key'] else ''}</td>" for s in series)
             + "<td></td></tr>" for r in data["records"])
     except (OSError, ValueError, KeyError) as problem:
@@ -323,7 +345,8 @@ def build_outlines() -> None:
         side = '<div class="side">\n'
         if written.count(side) != 1:
             raise SystemExit(f"Not built. {page.out.name}: expected one {side.strip()} to hold the link home.")
-        page.out.write_text(written.replace(side, side + BACK.format(root=ryland.url_root) + "\n", 1), encoding="utf-8")
+        written = code_repos(written.replace(side, side + BACK.format(root=ryland.url_root) + "\n", 1))
+        page.out.write_text(written, encoding="utf-8")
         OUTLINES[path.stem] = {"title": page.settings["title"], "description": page.settings["description"]}
 
 

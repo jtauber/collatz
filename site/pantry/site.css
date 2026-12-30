@@ -141,6 +141,7 @@ euleri-derivation{margin:0}
 .plot .tick{fill:var(--dusk);font-size:12px;font-variant-numeric:tabular-nums}
 .plot .ref{stroke:var(--dusk);stroke-width:1.5;stroke-dasharray:6 4}
 .plot .ref-label{fill:var(--dusk);font-size:12px}
+.plot .ref-label .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
 .plot .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .plot .line.s1{stroke:var(--series-1)}
 .plot .line.s2{stroke:var(--series-2)}

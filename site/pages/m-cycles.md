@@ -45,7 +45,7 @@ This is the one input from transcendence theory. Like the other published lemmas
 
 The exponential upper bound and this polynomial lower bound cannot both hold once ${K}$ is large. So every ${m}$-cycle has ${K} < {K}₁({m})$. That bound is astronomically large, but it is finite. Simons and de Weger then cut it down with the continued fraction of $log₂ 3$, to ${K} < {K}₂({m}) = {k}₂({m}) · {m} · (log₂ 3)^({m})$ (their Lemma 16). The code reproduces their constants, for example ${k}₂(91) = 1.4784$.
 
-So Rhin's bound is needed only to make ${K}₁$ finite. After that only the continued fraction matters, and a weaker lower bound does just as well. Two such bounds have been proved in Lean, in [mmusson/collatz](../references/#the-papers-in-lean):
+So Rhin's bound is needed only to make ${K}₁$ finite. After that only the continued fraction matters, and a weaker lower bound does just as well. Two such bounds have been proved in Lean, in [`mmusson/collatz`](../references/#the-papers-in-lean):
 
 - $Λ ≥ 2^(−172) {K}^(−58)$ for every ${K}$, from an irrationality measure of $log₂ 3$ with exponent 59;
 - $Λ ≥ 2^(−170)$ for every ${K} < 3.15 · 10^(50)$, from a continued-fraction certificate, with the first bound to rule out larger ${K}$.
