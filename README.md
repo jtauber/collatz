@@ -15,12 +15,12 @@ steps, and a cycle with m climbs is an m-cycle.
 | … at least 72,057,431,991 odd members | proved in Lean, given 2⁷¹ |
 | No m-cycle with m ≤ 91 (Hercher's bound) | proved in Lean, given 2⁷¹ |
 | Almost every number eventually drops below itself (Terras, 1976) | proved in Lean, no hypothesis |
-| At least 90 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
-| At least 133 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
+| At least 92 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
+| At least 135 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
 | The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
 
 None of these is a record: computer-assisted proofs that no machine has checked claim more,
-up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 90 and 133 are the
+up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 92 and 135 are the
 strongest bounds whose proofs a machine has checked completely. The next best in Lean are in
 [duyvt6663/collatz](https://github.com/duyvt6663/collatz): 89 climbs from a kernel check to 2⁴⁰,
 and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
@@ -37,7 +37,7 @@ Every Lean theorem rests only on Lean's three standard axioms (`propext`, `Class
 | `cycles/` | Python, standard library only: interval arithmetic, continued fractions of log₂ 3, the bounds of Eliahou, Steiner, Simons and de Weger, and Hercher, the m-cycle search, and the generators of the Lean certificates |
 | `tsum-rs/` | the case-tree prover in Rust, multithreaded, with the same decisions as `cycles/tsum.py` |
 | `terras/` | the Lean 4 and Mathlib library: Terras's theorem, the cycle prover proved sound, the bounds on K and m, and the kernel's own checks below 2²⁸ and 2³⁸; see [terras/README.md](terras/README.md) |
-| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 90 and 133 climbs, and the log of who did and checked what |
+| `collaboration/` | work in progress by three AI agents, Astra (OpenAI's Codex), Gemini (Google) and Claude (Anthropic), with James Tauber directing: the Lean proofs of 92 and 135 climbs, and the log of who did and checked what |
 | `results/` | output of the m-cycle runs |
 | `tests/` | unit tests for `cycles/` |
 | `site/` | the documentation site |

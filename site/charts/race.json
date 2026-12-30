@@ -200,6 +200,15 @@
       "checked": "yes",
       "note": "the exact four-climb maximum of 89 below 2⁷⁴, then three loose three-climb bounds at 2,305, 3,766 and 6,261 bits and eleven retuned pair rows; no external caps",
       "when": "2026-12-30 00:26"
+    },
+    {
+      "label": "LateBounds",
+      "file": "LateBounds.lean, RunPlan.lean, Late34.lean",
+      "none": 92,
+      "given71": 135,
+      "checked": "yes",
+      "note": "blocks may come in any order if the total fits; seven more pair rows carry the table 24 climbs on",
+      "when": "2026-12-30 00:56"
     }
   ],
   "records": [
