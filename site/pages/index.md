@@ -13,8 +13,8 @@ Halve an even number, or triple an odd one and add 1: the Collatz conjecture say
 <span class="updated">30 December 2026.</span> How long any other cycle would have to be. A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
 
 <div class="status">
-<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">96</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 89.</span></div>
-<div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">139</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
+<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">98</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 89.</span></div>
+<div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">141</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
 <div class="tile"><span class="label">Odd members, given 2<sup>71</sup></span><span class="value">1.375·10<sup>11</sup></span><span class="note">137,528,045,312, by the Rust case-tree prover. Lean proves 72,057,431,991.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every ${n} < 2^(38)$ reaches 1, in about 38 hours of computing.</span></div>
 </div>
@@ -25,7 +25,7 @@ How each number got here, and what moved it: the [status history](history/).
 <div class="novel-title">What may be new</div>
 <p class="lead">As far as we can tell, four things here are new. None of them is a record overall: proofs that no machine has checked claim stronger bounds.</p>
 <ol>
-<li><b>The highest machine-checked bounds on cycles.</b> Lean proves that a nontrivial cycle has at least 96 climbs from its own check below $2^(38)$, and at least 139 if every ${n} < 2^(71)$ reaches 1. These use three four-climb caps proved in Lean by <code>duyvt6663/collatz</code>; with only our own caps, Lean gives 94 and 137. The next best in Lean that we know of are 89 and 130, from that project. <a href="frontier/">More</a><span class="sure">Checked by Lean's kernel from its three standard axioms; recompiled and audited by an agent other than the author.</span></li>
+<li><b>The highest machine-checked bounds on cycles.</b> Lean proves that a nontrivial cycle has at least 98 climbs from its own check below $2^(38)$, and at least 141 if every ${n} < 2^(71)$ reaches 1. These use five four-climb caps proved in Lean by <code>duyvt6663/collatz</code>; with only our own caps, Lean gives 94 and 137. The next best in Lean that we know of are 89 and 130, from that project. <a href="frontier/">More</a><span class="sure">Checked by Lean's kernel from its three standard axioms; recompiled and audited by an agent other than the author.</span></li>
 <li><b>An exact cap for a climb that lands low.</b> In the one cycle shape left at 76 climbs, a climb that lands below $2^(48)$ has at most 50 odd steps. Exactly two landings reach 50, and both go on to 1. Bounds of this kind are in <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a>, which proves one analytically; the exact value and its formal proof are ours. <a href="frontier/#landing-low-backwards">More</a><span class="sure">Proved by Lean's kernel, which tests every even length below 10,439,860,591; confirmed by a separate program.</span></li>
 <li><b>A 96-bit dictionary filter for two climbs.</b> A cycle with 76 or 77 climbs would make one of 192.7 billion windows of 96 bits match one of a few thousand dictionary words. None does: the closest agree on 48 bits. Paper 206 tests the same kind of window against one word at a time; the dictionary is ours. <a href="frontier/#two-climbs-and-a-96-bit-filter">More</a><span class="sure">Computed in C by two programs. In Lean it is a named premise of one route to 78 climbs, not of the main proofs.</span></li>
 <li><b>Small corrections to the literature.</b> Reproducing Simons and de Weger's tables turned up three minor discrepancies. None changes a conclusion. <a href="certainty/#discrepancies-found-in-the-literature">More</a><span class="sure">Found by recomputing their tables exactly.</span></li>
@@ -41,11 +41,11 @@ How each number got here, and what moved it: the [status history](history/).
 
 The new work is shared by three AI agents, with James Tauber directing:
 
-- **Astra** (OpenAI's Codex) leads the mathematics and wrote the Lean proofs of 96 climbs with no hypothesis and 139 given $2^(71)$.
+- **Astra** (OpenAI's Codex) leads the mathematics and wrote the Lean proofs of 98 climbs with no hypothesis and 141 given $2^(71)$.
 - **Gemini** (Google) wrote the kernel checkers for the three-, four- and five-climb caps that those proofs use, and checks the arithmetic of each step.
-- **Claude** (Anthropic) audits each proof independently. It has confirmed 96 and 139, and computes exact maxima for two to five climbs.
+- **Claude** (Anthropic) audits each proof independently. It has confirmed 98 and 141, and computes exact maxima for two to five climbs.
 
-**Next, not yet claimed.** The next step adds two more four-climb caps from `duyvt6663/collatz`, at 532 and 852 bits. Astra's proof that uses them is built, and Claude's audit is under way. Nothing beyond 96 and 139 is claimed until it finishes.
+**Next.** The bounds are frozen at 98 and 141 for a paper and a reproducible artifact, which come first. Work beyond 98 and 141 is on hold until they are out.
 
 ## Earlier results
 
@@ -71,7 +71,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 6. [Certainty](certainty/): interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.
 7. [Terras's theorem in Lean](terras/): parity vectors, the shift lemma, and why almost every number drops.
 8. [The cycle bound in Lean](lean-cycles/): the checker proved sound, run by Lean's kernel, and the Farey step to ${K} ≥ 72,057,431,991$; then no ${m}$-cycles with ${m} ≤ 91$.
-9. [The frontier](frontier/): 96 climbs with no hypothesis and 139 given $2^(71)$, by three AI agents working together, and exact maxima for three climbs.
+9. [The frontier](frontier/): 98 climbs with no hypothesis and 141 given $2^(71)$, by three AI agents working together, and exact maxima for three climbs.
 10. [Other maps](variants/): $3{n} − 1$ and $5{n} ± 1$, where the bounds meet real cycles, and where numbers drift upward.
 11. [Running it, and references](references/).
 

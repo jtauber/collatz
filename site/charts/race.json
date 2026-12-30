@@ -3,7 +3,7 @@
   "subtitle": "The fewest climbs a nontrivial cycle could have, as proved in Lean at each milestone on 29 and 30 December 2026, against the best Lean results elsewhere.",
   "y": {
     "min": 40,
-    "max": 140,
+    "max": 150,
     "step": 20,
     "label": "climbs"
   },
@@ -236,6 +236,24 @@
       "checked": "yes",
       "note": "three four-climb caps proved in Lean by duyvt6663/collatz cover twelve climbs for fewer odd steps than our own bounds gave for ten",
       "when": "2026-12-30 09:02"
+    },
+    {
+      "label": "Four532",
+      "file": "Four532.lean, RiseSource/Size532/",
+      "none": 97,
+      "given71": 140,
+      "checked": "yes",
+      "note": "a fourth cap from duyvt6663/collatz, four climbs below 2⁵³² in at most 554 odd steps, adds a climb",
+      "when": "2026-12-30 09:29"
+    },
+    {
+      "label": "FullBounds",
+      "file": "FullBounds.lean, Pair858.lean, RiseSource/Size852/",
+      "none": 98,
+      "given71": 141,
+      "checked": "yes",
+      "note": "their 852-bit cap, with our own two-climb bound at 858 bits as its premise, covers eight climbs where six cost more before",
+      "when": "2026-12-30 09:29"
     }
   ],
   "records": [
