@@ -94,7 +94,7 @@ def groupTopHeader (B H L G P i : ℕ) : Bool :=
 
 /-- Check one contiguous `m`-slice `[mStart, mStart + len)` inside group `i`.
 Used to keep Peak RSS bounded for tall triples (`B ≥ 3,000`). -/
-def groupTopSlice (B H L G P i mStart len : ℕ) : Bool :=
+def groupTopSlice (B H L G i mStart len : ℕ) : Bool :=
   let a := i * B / G + 1
   let b := (i + 1) * B / G
   if b < a then true

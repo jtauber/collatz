@@ -6,15 +6,26 @@
 #                       against Mathlib alone. It runs no Lake and none of that project's code.
 #   sh port.sh --link   after step 3: also CapJoin, which imports their 13 built caps. It prints
 #                       the axioms of CapJoin.runs_ge_138 and runs_ge_139, which take only the
-#                       2^71 reach hypothesis.
+#                       2^71 reach hypothesis. Add --through140 for the longer pair
+#                       table or --through141 for 140 and the 141 implication with
+#                       Five74 still explicit. Neither extension is on by default.
 #
+# compat.py renames the few things Lean 4.33.1 and Mathlib 0df444a spell differently, in the
+# emitted copy only, and the time limit per declaration is raised (4.33.1 is slower on some goals).
 # The bundle goes to a fresh directory under collaboration/.work-lean, with one log per module.
 # The run stops at the first module that fails and prints the end of its log.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 checkout=${CHECKOUT:-$HOME/Development/AI/duyvt-collatz}
 link=0
-[ "${1:-}" = "--link" ] && link=1
+extra=
+for arg in "$@"; do
+    case "$arg" in
+        --link) link=1 ;;
+        --through140|--through141) extra="$arg" ;;
+        *) echo "usage: sh port.sh [--link] [--through140 | --through141]" >&2; exit 2 ;;
+    esac
+done
 
 [ "$(git -C "$checkout" rev-parse HEAD)" = 759ef7f6bb00b148fe3ecd0167a692f87ec1eed7 ] ||
     { echo "$checkout is not at 759ef7f; see README.md step 1" >&2; exit 1; }
@@ -27,10 +38,13 @@ if [ $link = 1 ] && [ ! -f "$checkout/.lake/build/lib/lean/Collatz/RiseCapsR3/Ca
     echo "their caps are not built yet; see README.md step 3" >&2; exit 1
 fi
 
-emitted=$(python3 -B "$here/../portable71.py" --with-terras --emit-only)
+emitted=$(python3 -B "$here/../portable71.py" --with-terras --emit-only ${extra:+"$extra"})
 out=$(printf '%s\n' "$emitted" | head -n 1)
 printf '%s\n' "$emitted"
 mkdir -p "$out/logs"
+# Rename what Lean 4.38 has and 4.33.1 lacks, in this copy only; every change is printed.
+python3 -B "$here/compat.py" "$out" > "$out/logs/compat.log"
+cat "$out/logs/compat.log"
 
 LEAN_PATH="$out"
 for d in "$checkout"/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$d"; done
@@ -44,7 +58,7 @@ while read -r name; do
     fi
     file=$(printf '%s' "$name" | tr . /)
     t=$(date +%s)
-    if (cd "$out" && "$lean" -j4 -o "$file.olean" "$file.lean") > "$out/logs/$name.log" 2>&1; then
+    if (cd "$out" && "$lean" -j4 -D maxHeartbeats=1000000 -o "$file.olean" "$file.lean") > "$out/logs/$name.log" 2>&1; then
         echo "ok   $name ($(( $(date +%s) - t )) s)"
     else
         echo "FAIL $name; the end of $out/logs/$name.log:"

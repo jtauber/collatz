@@ -30,7 +30,7 @@ private lemma two_pow_mod_three (p : ℕ) :
       have h' : ((p + 1) % 2 == 0) = false := by simp; omega
       simp [h']
 
-theorem stepC_sound {p a m c : ℕ} (hm : m < p) (hc : c < 2 ^ p)
+theorem stepC_sound {p a m c : ℕ} (hm : m < p)
     (hdv : 2 ^ m ∣ c) (hmod : 3 ^ (a + m) * c ≡ 2 ^ m [MOD 2 ^ p]) :
     let c' := stepC p (2 ^ p - 1) (p % 2 == 0) c
     c' < 2 ^ p ∧ 2 ^ (m + 1) ∣ c' ∧ 3 ^ (a + (m + 1)) * c' ≡ 2 ^ (m + 1) [MOD 2 ^ p] := by
@@ -46,7 +46,7 @@ theorem stepC_sound {p a m c : ℕ} (hm : m < p) (hc : c < 2 ^ p)
     rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, Nat.mul_mod, h2]
     cases hp : (p % 2 == 0) <;>
       (rcases hr3 with h0 | h1 | h2'
-       · simp [k, hp, show c % 3 = r from rfl, h0]
+       · simp [k, show c % 3 = r from rfl, h0]
        · simp [k, hp, show c % 3 = r from rfl, h1]
        · simp [k, hp, show c % 3 = r from rfl, h2'])
   have hq_eq : 3 * q = c + k * 2 ^ p := by
@@ -98,33 +98,21 @@ private lemma xor_and_add (a b : ℕ) : (a ^^^ (a &&& b)) + (a &&& b) = a := by
       have hdiv_xor : (a ^^^ (a &&& b)) / 2 = (a / 2) ^^^ ((a / 2) &&& (b / 2)) := by
         apply Nat.eq_of_testBit_eq; intro i
         simp only [Nat.testBit_div_two, Nat.testBit_xor, Nat.testBit_and]
-      have hmod_and : (a &&& b) % 2 = (a % 2) &&& (b % 2) := by
-        have h := congrArg (fun t => t.testBit 0) (rfl : (a &&& b) = (a &&& b))
-        simp only [Nat.testBit_and, Nat.testBit_zero] at h
-        have h1 : a % 2 < 2 := Nat.mod_lt _ (by decide)
-        have h2 : b % 2 < 2 := Nat.mod_lt _ (by decide)
-        have h3 : (a &&& b) % 2 < 2 := Nat.mod_lt _ (by decide)
-        have : ((a &&& b) % 2 == 1) = ((a % 2 == 1) && (b % 2 == 1)) := by
-          simpa [Nat.testBit_zero] using Nat.testBit_and a b 0
-        interval_cases (a % 2) <;> interval_cases (b % 2) <;> simp at this ⊢ <;> omega
-      have hmod_xor : (a ^^^ (a &&& b)) % 2 = (a % 2) ^^^ ((a % 2) &&& (b % 2)) := by
-        have : ((a ^^^ (a &&& b)) % 2 == 1) =
-            ((a % 2 == 1) ^^ ((a % 2 == 1) && (b % 2 == 1))) := by
-          simpa [Nat.testBit_zero, Nat.testBit_and] using Nat.testBit_xor a (a &&& b) 0
-        have h1 : a % 2 < 2 := Nat.mod_lt _ (by decide)
-        have h2 : b % 2 < 2 := Nat.mod_lt _ (by decide)
-        have h3 : (a ^^^ (a &&& b)) % 2 < 2 := Nat.mod_lt _ (by decide)
-        interval_cases (a % 2) <;> interval_cases (b % 2) <;> simp at this ⊢ <;> omega
+      have htb1 := Nat.testBit_and a b 0
+      have htb2 := Nat.testBit_xor a (a &&& b) 0
+      rw [Nat.testBit_zero, Nat.testBit_zero, Nat.testBit_zero] at htb1 htb2
+      have hmod_sum : (a ^^^ (a &&& b)) % 2 + (a &&& b) % 2 = a % 2 := by
+        rcases (show a % 2 = 0 ∨ a % 2 = 1 by omega) with ha0 | ha1 <;>
+        rcases (show b % 2 = 0 ∨ b % 2 = 1 by omega) with hb0 | hb1 <;>
+        rcases (show (a &&& b) % 2 = 0 ∨ (a &&& b) % 2 = 1 by omega) with hc0 | hc1 <;>
+        rcases (show (a ^^^ (a &&& b)) % 2 = 0 ∨ (a ^^^ (a &&& b)) % 2 = 1 by omega) with hd0 | hd1 <;>
+        simp_all
       have hih := ih (a / 2) (by omega) (b / 2)
-      have ha1 : a % 2 < 2 := Nat.mod_lt _ (by decide)
-      have hb1 : b % 2 < 2 := Nat.mod_lt _ (by decide)
-      have hmod_sum : (a % 2) ^^^ ((a % 2) &&& (b % 2)) + ((a % 2) &&& (b % 2)) = a % 2 := by
-        interval_cases (a % 2) <;> interval_cases (b % 2) <;> decide
       have h1 := Nat.div_add_mod (a ^^^ (a &&& b)) 2
       have h2 := Nat.div_add_mod (a &&& b) 2
       have h3 := Nat.div_add_mod a 2
-      rw [hdiv_xor, hmod_xor] at h1
-      rw [hdiv_and, hmod_and] at h2
+      rw [hdiv_xor] at h1
+      rw [hdiv_and] at h2
       omega
 
 private lemma testBit_sub_and {a b k : ℕ} (ha : a.testBit k = true) (hb : b.testBit k = false) :
@@ -247,11 +235,8 @@ private lemma readBit_shifted {p n w x c j l i : ℕ}
     have hex := PackedTriple.extract ha he hb
     simpa only [mask, lanes, copies_eq, zero_mul, mul_zero, add_zero, Nat.testBit_two_pow_sub_one] using hex
   rw [Nat.testBit_shiftRight, Nat.testBit_mod_two_pow, decide_eq_true hdi, Bool.true_and]
-  rw [show z.testBit (s * j + (p - l) + i) =
-      (decide (w ≤ s * j + (p - l) + i) &&
-        ((copies s x n + copies (s + 1) (c <<< 1) n) &&& mask).testBit (s * j + (p - l) + i - w)) from
-      Nat.testBit_shiftLeft _ _ _]
-  rw [Nat.testBit_shiftLeft]
+  dsimp only [z]
+  rw [Nat.testBit_shiftLeft, Nat.testBit_shiftLeft]
   by_cases h : l ≤ p - w + i
   · have hge : w ≤ s * j + (p - l) + i := by omega
     rw [decide_eq_true hge, decide_eq_true h, Bool.true_and, Bool.true_and]
@@ -274,7 +259,7 @@ private lemma readBit_shifted {p n w x c j l i : ℕ}
 
 private lemma missTop {p m T w aTop kDiff aShared needA1 u c j l z : ℕ}
     (hu : u < 2 ^ p) (hc : c < 2 ^ p)
-    (hw0 : 0 < w) (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
+    (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
     (hT : T < 2 ^ (p - w)) (haEq : aTop = u >>> (p - w))
     (hs1 : aTop >>> kDiff = aShared) (hs2 : (aTop - 1) >>> kDiff = aShared)
     (hneed : needA1 = 0 → T ≤ u % 2 ^ (p - w))
@@ -343,7 +328,7 @@ private lemma zero_term {p m c d : ℕ} (hc : 2 ^ m ∣ c) (hd : p ≤ m + d) :
 
 private lemma clearTop_reject {p m T w aTop kDiff aShared needA1 u c l d z : ℕ}
     (hu : u < 2 ^ p) (hc : c < 2 ^ p) (hdv : 2 ^ m ∣ c)
-    (hw0 : 0 < w) (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
+    (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
     (hT : T < 2 ^ (p - w)) (haEq : aTop = u >>> (p - w))
     (hs1 : aTop >>> kDiff = aShared) (hs2 : (aTop - 1) >>> kDiff = aShared)
     (hneed : needA1 = 0 → T ≤ u % 2 ^ (p - w))
@@ -363,7 +348,7 @@ private lemma clearTop_reject {p m T w aTop kDiff aShared needA1 u c l d z : ℕ
       · rw [min_eq_left hs]
       · rw [min_eq_right hs]
         exact (zero_term hdv (by omega)).trans (zero_term hdv (by omega)).symm
-    exact missTop hu hc hw0 hw haTop hk hT haEq hs1 hs2 hneed (by omega : j < p - m) hl hlm hcl hz
+    exact missTop hu hc hw haTop hk hT haEq hs1 hs2 hneed (by omega : j < p - m) hl hlm hcl hz
       ((((e.add_left (u + 2 ^ p - c)).mul_right (2 ^ l)).add_left z).trans eq)
   · have hcl0 : c * 2 ^ l ≡ 0 [MOD 2 ^ p] := zero_term hdv (by omega)
     have hcld0 : c * 2 ^ (l + d) ≡ 0 [MOD 2 ^ p] := zero_term hdv (by omega)
@@ -449,7 +434,7 @@ private lemma triple_growth_bound {y j B H b : ℕ} (hy : y % 2 = 1) (hs : start
 
 private lemma testTop_sound {D L T w aTop kDiff aShared needA1 m u c : ℕ}
     (hu : u < 2 ^ (D + L)) (hc : c < 2 ^ (D + L)) (hdv : 2 ^ m ∣ c)
-    (hw0 : 0 < w) (hw : w ≤ D + L) (haTop : 1 < aTop) (hk : kDiff ≤ w)
+    (hw : w ≤ D + L) (haTop : 1 < aTop) (hk : kDiff ≤ w)
     (hT : T < 2 ^ (D + L - w)) (haEq : aTop = u >>> (D + L - w))
     (hs1 : aTop >>> kDiff = aShared) (hs2 : (aTop - 1) >>> kDiff = aShared)
     (hneed : needA1 = 0 → T ≤ u % 2 ^ (D + L - w))
@@ -477,7 +462,7 @@ private lemma testTop_sound {D L T w aTop kDiff aShared needA1 m u c : ℕ}
   constructor
   · intro i hi
     by_contra! hz
-    apply clearTop_reject hu hc hdv hw0 hw haTop hk hT haEq hs1 hs2 hneed hpair
+    apply clearTop_reject hu hc hdv hw haTop hk hT haEq hs1 hs2 hneed hpair
       (Nat.succ_pos i) hi (by omega : 1 ≤ p - m) hcl hz
     refine ((Nat.mod_modEq _ M).add_right _).trans ?_
     have he := (zero_term hdv (show p ≤ m + (p - m) by omega)).add_left (u + M - c)
@@ -494,7 +479,7 @@ private lemma testTop_sound {D L T w aTop kDiff aShared needA1 m u c : ℕ}
     let d := q - l
     have he : q = l + d := by unfold d l q; omega
     by_contra! hz
-    apply clearTop_reject hu hc hdv hw0 hw haTop hk hT haEq hs1 hs2 hneed hpair
+    apply clearTop_reject hu hc hdv hw haTop hk hT haEq hs1 hs2 hneed hpair
       (by unfold l; omega : 1 ≤ l) (by unfold l; omega : l ≤ p)
       (by unfold d q l; omega : 1 ≤ d) hcl hz
     refine ((Nat.mod_modEq _ M).add_right _).trans ?_
@@ -516,7 +501,7 @@ private lemma loopTop_sound {B H L a b p D T w aTop kDiff aShared needA1 u base 
     (hT_eq : T = 3 ^ (b - a) * 2 ^ (B - b))
     (hbase : base = 3 ^ b * 2 ^ (B - b) + 1) (hrhs : rhs = 2 ^ (D + 1))
     (hu_lt : u < 2 ^ p) (hu_mod : 3 ^ a * u ≡ 1 [MOD 2 ^ p])
-    (hw0 : 0 < w) (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
+    (hw : w ≤ p) (haTop : 1 < aTop) (hk : kDiff ≤ w)
     (hT : T < 2 ^ (p - w)) (haEq : aTop = u >>> (p - w))
     (hs1 : aTop >>> kDiff = aShared) (hs2 : (aTop - 1) >>> kDiff = aShared)
     (hneed : needA1 = 0 → T ≤ u % 2 ^ (p - w))
@@ -539,7 +524,7 @@ private lemma loopTop_sound {B H L a b p D T w aTop kDiff aShared needA1 u base 
         rw [heq, ← hD, ← hp3, ← hbase, ← hrhs] at hgb
         omega
       · simp only [hgrow, ↓reduceIte] at hok
-        have hts := testTop_sound (hp ▸ hu_lt) (hp ▸ hc) hdv hw0 (hp ▸ hw) haTop hk
+        have hts := testTop_sound (hp ▸ hu_lt) (hp ▸ hc) hdv (hp ▸ hw) haTop hk
           (hp ▸ hT) (hp ▸ haEq) hs1 hs2 (hp ▸ hneed) (hp ▸ hpair) (hp ▸ hok)
         obtain ⟨z, l, d, _, hz, hl, hd, _, _, hres⟩ :=
           TripleRuns.triple_condition (L := L) hy hs ha hb hB hh
@@ -552,7 +537,7 @@ private lemma loopTop_sound {B H L a b p D T w aTop kDiff aShared needA1 u base 
           (hp ▸ hu_lt) (hp ▸ hc) hdv (hT_eq ▸ hz) hl hd hts
           (hres _ u c (by rw [hD]) ((hp ▸ hu_mod).of_dvd hdiv) ((hp ▸ hmod).of_dvd hdiv))
     · have hm_lt_p : m < p := by omega
-      have hsc := stepC_sound hm_lt_p hc hdv hmod
+      have hsc := stepC_sound hm_lt_p hdv hmod
       exact ih (m + 1) (3 * p3) (stepC p (2 ^ p - 1) (p % 2 == 0) c)
         (by omega) (by omega) (by omega)
         (by rw [hp3, pow_succ']) hsc.1 hsc.2.1 hsc.2.2 hnext
@@ -568,18 +553,18 @@ def GroupCleared (B H G P i : ℕ) : Prop :=
 theorem groupCleared_of_groupTop {B H L G P i : ℕ} (hbB : (i + 1) * B / G ≤ B)
     (hrow : groupTop B H L G P i = true) : GroupCleared B H G P i := by
   intro y j hy hs ha hb hp2 hbig
-  set a := i * B / G + 1
-  set b := (i + 1) * B / G
-  have hab : ¬ b < a := by omega
+  have hab : ¬ (i + 1) * B / G < i * B / G + 1 := by omega
   simp only [groupTop, groupTopHeader, hab, ↓reduceIte, Bool.and_eq_true,
     decide_eq_true_eq, List.all_eq_true, List.mem_range] at hrow
   obtain ⟨⟨⟨hPa, hw0, hw, haTop, hkDiff, hT, hs2, hu_lt, hu_mod⟩, hpair⟩, hloop⟩ := hrow
   have hsh : ∀ e, (1 <<< e) = 2 ^ e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
   simp only [hsh] at hPa hw0 hw haTop hkDiff hT hs2 hu_lt hu_mod hpair hloop
+  set a := i * B / G + 1
+  set b := (i + 1) * B / G
   have hu_mod' : 3 ^ a * FullModulus.inverse (3 ^ a) (H - b + L)
       ((H - b + L).log2 + 1) ≡ 1 [MOD 2 ^ (H - b + L)] := hu_mod
   have h0p : 0 < H - b + L := by omega
-  have hsc1 := stepC_sound (a := a) (m := 0) h0p hu_lt (by simp) (by simpa using hu_mod')
+  have hsc1 := stepC_sound (a := a) (m := 0) h0p (by simp) (by simpa using hu_mod')
   have hm := (FullModulus.block_data hy (j + 1)).1
   have hneed : (if 3 ^ (b - a) * 2 ^ (B - b) ≤
       FullModulus.inverse (3 ^ a) (H - b + L) ((H - b + L).log2 + 1) %
@@ -590,7 +575,7 @@ theorem groupCleared_of_groupTop {B H L G P i : ℕ} (hbB : (i + 1) * B / G ≤ 
         2 ^ (H - b + L - (H - b + L - ((3 ^ (b - a) * 2 ^ (B - b)).log2 + 1))) := by
     split <;> intro h <;> [assumption; omega]
   exact loopTop_sound hy hs ha hb hbB hbig rfl rfl rfl rfl rfl
-    hu_lt hu_mod' hw0 hw haTop hkDiff hT rfl rfl hs2 hneed
+    hu_lt hu_mod' hw haTop hkDiff hT rfl rfl hs2 hneed
     (fun l hl => by simpa only [hsh] using hpair l hl)
     (P - a) 1 3 _ hm (by omega) (by omega) rfl hsc1.1 hsc1.2.1 hsc1.2.2 hloop
 
@@ -599,22 +584,23 @@ theorem groupCleared_of_slices {B H L G P i : ℕ} (hbB : (i + 1) * B / G ≤ B)
     (hhdr : groupTopHeader B H L G P i = true)
     (hslices : ∀ m, 1 ≤ m → m ≤ P - (i * B / G + 1) →
       ∃ mStart len, mStart ≤ m ∧ m < mStart + len ∧
-        groupTopSlice B H L G P i mStart len = true) :
+        groupTopSlice B H L G i mStart len = true) :
     GroupCleared B H G P i := by
   intro y j hy hs ha hb hp2 hbig
-  set a := i * B / G + 1
-  set b := (i + 1) * B / G
-  have hab : ¬ b < a := by omega
+  have hab : ¬ (i + 1) * B / G < i * B / G + 1 := by omega
   have hm1 := (FullModulus.block_data hy (j + 1)).1
   obtain ⟨mStart, len, hmlo, hmhi, hsl⟩ := hslices (klen y (j + 1)) hm1 (by omega)
   have hlen0 : (len == 0) = false := by simp; omega
   simp only [groupTopHeader, hab, ↓reduceIte, Bool.and_eq_true,
     decide_eq_true_eq, List.all_eq_true, List.mem_range] at hhdr
   obtain ⟨⟨hPa, hw0, hw, haTop, hkDiff, hT, hs2, hu_lt, hu_mod⟩, hpair⟩ := hhdr
-  simp only [groupTopSlice, hab, hlen0, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hsl
+  simp only [groupTopSlice, hab, hlen0, Bool.false_eq_true, ↓reduceIte,
+    Bool.and_eq_true, decide_eq_true_eq] at hsl
   obtain ⟨⟨hlim, hc0_mod⟩, hloop⟩ := hsl
   have hsh : ∀ e, (1 <<< e) = 2 ^ e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
   simp only [hsh] at hPa hw0 hw haTop hkDiff hT hs2 hu_lt hu_mod hpair hlim hc0_mod hloop
+  set a := i * B / G + 1
+  set b := (i + 1) * B / G
   have hu_mod' : 3 ^ a * FullModulus.inverse (3 ^ a) (H - b + L)
       ((H - b + L).log2 + 1) ≡ 1 [MOD 2 ^ (H - b + L)] := hu_mod
   set p := H - b + L
@@ -637,7 +623,7 @@ theorem groupCleared_of_slices {B H L G P i : ℕ} (hbB : (i + 1) * B / G ≤ B)
         2 ^ (p - (p - ((3 ^ (b - a) * 2 ^ (B - b)).log2 + 1))) := by
     split <;> intro h <;> [assumption; omega]
   exact loopTop_sound hy hs ha hb hbB hbig rfl rfl rfl rfl rfl
-    hu_lt hu_mod' hw0 hw haTop hkDiff hT rfl rfl hs2 hneed
+    hu_lt hu_mod' hw haTop hkDiff hT rfl rfl hs2 hneed
     (fun l hl => by simpa only [hsh] using hpair l hl)
     len mStart (3 ^ mStart) c0 hmlo hmhi hlim rfl hc0_lt hc0_dvd hc0_mod' hloop
 
@@ -663,12 +649,13 @@ theorem certify_upper {B K L G P : ℕ} (hg : 0 < G)
     (rows : (List.range G).all (groupTop B (K + 1) L G P) = true) :
     ∀ {y j : ℕ}, y % 2 = 1 → start y j < 2 ^ B →
       klen y j + klen y (j + 1) + klen y (j + 2) ≤ K := by
+  intro y j hy hs
   simp only [List.all_eq_true, List.mem_range] at rows
   have hG : G * B / G = B := Nat.mul_div_cancel_left B hg
-  exact certify_upper_of_groups hg pair fun i hi =>
+  exact certify_upper_of_groups hg pair (fun i hi =>
     groupCleared_of_groupTop
       ((Nat.div_le_div_right (Nat.mul_le_mul_right B hi)).trans hG.le)
-      (rows i hi)
+      (rows i hi)) hy hs
 
 /-- Sharding helper: prove `(List.range (a + b)).all f = true` from two contiguous shards. -/
 theorem all_range_add {f : ℕ → Bool} {a b : ℕ}

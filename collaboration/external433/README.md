@@ -56,8 +56,14 @@ for p in json.load(open("lake-manifest.json"))["packages"]:
     git("init", "-q"); git("remote", "add", "origin", p["url"])
     git("fetch", "-q", "--depth", "1", "origin", p["rev"]); git("checkout", "-q", "FETCH_HEAD")
 PY
+ulimit -n 65536
 lake exe cache get
 ```
+
+The `ulimit` line matters on macOS. A shell may keep only 256 files open by default, and the cache
+step unpacks in parallel, so without it you get "Too many open files" and "decompression" errors,
+and some Mathlib modules are left without build files. If that happens, rerun `ulimit -n 65536`
+and `lake exe cache get` in the same shell until it finishes cleanly. Run step 3 in that shell too.
 
 When step 2 finishes, tell Claude. Claude then runs `sh port.sh`, which compiles our proofs against
 their Mathlib alone and fixes anything that differs between Lean versions. It runs no Lake and none

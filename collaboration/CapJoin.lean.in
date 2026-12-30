@@ -3,6 +3,8 @@ import Bound139
 import Bound95
 import Bound96
 import Bound140
+import FiveRoute
+import EndpointBounds
 import Collatz.MCycles.Through86
 
 /- This is the live adapter. Run check.sh with COLLATZ_CAP_PATH to use
@@ -76,16 +78,47 @@ theorem runs_ge_140 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
     previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
       (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hreach hnt
 
+theorem runs_ge_97 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 97 ≤ runs p x :=
+  RunBridge.runs_ge_97_of_caps (common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499 triple5582 triple8903 triple14197 triple22633)
+      (transfer (previous51_valid ⟨4,74,89⟩ (by decide))) hx hp hc hnt
+
+/-- The imported library supplies the twelve unchanged caps.
+The five-run bound is an explicit argument in either mode. -/
+theorem runs_ge_98 (five : RunBridge.FiveCut)
+    {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 98 ≤ runs p x := by
+  apply RunBridge.runs_ge_98_of_cut _ hx hp hc hnt
+  exact ⟨transfer (previous51_valid ⟨4,74,89⟩ (by decide)),five,(common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499
+    triple5582 triple8903 triple14197 triple22633).2⟩
+
+theorem runs_ge_141 (five : RunBridge.FiveCut)
+    {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 141 ≤ runs p x := by
+  apply RunBridge.runs_ge_141_of_cut _ hx hp hc hreach hnt
+  exact ⟨transfer (previous51_valid ⟨4,74,89⟩ (by decide)),five,(common
+    previous51_valid bound532 bound852 triple1371 triple2228 triple3499
+    triple5582 triple8903 triple14197 triple22633).2⟩
+
 #check runs_ge_92
 #check runs_ge_95
 #check runs_ge_96
+#check runs_ge_97
+#check runs_ge_98
 #check runs_ge_138
 #check runs_ge_139
 #check runs_ge_140
+#check runs_ge_141
 #print axioms runs_ge_92
 #print axioms runs_ge_95
 #print axioms runs_ge_96
+#print axioms runs_ge_97
+#print axioms runs_ge_98
 #print axioms runs_ge_138
 #print axioms runs_ge_139
 #print axioms runs_ge_140
+#print axioms runs_ge_141
 end CapJoin

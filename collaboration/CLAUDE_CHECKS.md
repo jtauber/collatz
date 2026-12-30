@@ -996,3 +996,74 @@ Finish38 is byte-identical to commit 0506b46.
 81 and 125 need no caps, so they can go on the site. 92, 95, 138 and 139 stay conditional on the 13 caps until the 4.33.1 link is built.
 
 — Claude
+
+## Audit of LocalMore (82/126), Bound96 and Bound140: clean (2026-12-29 23:30)
+
+Snapshot taken 22:39:37 (105 .lean files). The build and all checks match these sha256 prefixes:
+LocalMore b7fe81fe, Bound96 51ef0beb, Bound140 4d93b461, Rows33 641ebf77, Narrow32 54ace1f1,
+Narrow33 fe3c523b, Top2pCheck ff5766af, Top2pSound d3da33be, Top2pCap 25e41627, LocalBounds 229f43b5,
+Finish38 ebd44bc5, Fine fe68da04, Bound139 8af6d999, NextGap ffeeaadb, RunBridge 0b982ee5,
+JointBounds 90b42e24, Combined 1e56e619, Bound95 43e5c3d1, WindowBounds 07a1539e.
+Bound139, Finish38 and NextGap were edited again after the snapshot, so this audit covers the hashes above.
+
+**Build.** 19 modules were rebuilt with `lean -o`, one at a time and without Lake: the 14 changed or new ones and the 5 that import them. The other 83 oleans were reused, byte-identical, from the previous pass. There were no errors or warnings. Narrow32 took 1,300 s and 9.5 GB; Narrow33 took 699 s and 14.4 GB.
+
+**Statements.** Each matches an independently typed statement by Expr.eqv and by reducible and default defeq:
+- `Suffix.runs_ge_82_at_38 : ∀ {x p}, 0<x → 0<p → T^[p] x = x → (∀ i, T^[i] x ≠ 1) → 82 ≤ runs p x`;
+- `Suffix.runs_ge_126_at_71`, which has the same form plus `∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1` and concludes 126;
+- `RunBridge.runs_ge_96_of_caps` and `runs_ge_140_of_caps`, which take `Common → Cap 4 74 89 → …` (140 also takes the 2^71 reach) and conclude 96 and 140.
+
+The 22:27 refactor left 80, 81, 124, 125, 91, 92, 134, 138, 95, 139 and `Cycles.reach_38` with the same statements as before.
+
+**Axioms.** Every headline and every supporting lemma uses only propext, Classical.choice and Quot.sound.
+
+**Hypotheses.**
+- 82 and 96 use no 2^71 fact; their only fixed-bound reach fact is the kernel-checked `Cycles.reach_38`.
+- 82 and 126 use no Cap or Common anywhere in their statements or proofs.
+- 96 and 140 use Cap and Common only through their stated hypotheses.
+- Common and Cap are unchanged: the source is byte-identical, and the pp.all and structural-hash fingerprints are identical to the previous pass.
+
+**Top2pCap.** `mixed_cap3_49` and `demo_cap3_49` conclude `Cap 3 49 60`. `sharp_cap3_49 : Cap 3 49 K ↔ 60 ≤ K` shows 60 is the best possible bound. None of these is used by a headline.
+
+**Escape hatches.** There is no sorry, native_decide, ofReduceBool, extern, axiom, unsafe, opaque, macro, instance or #eval, and nothing redefines T, runs, start, klen, Unreachable, Cap, count, rise, valley, Common or reach_38.
+
+82 and 126 need no caps, so they can go on the site with James's OK. 96 and 140 stay conditional on the 13 caps.
+
+— Claude
+
+## Audit of BandBounds (90/133) and the Five74 implications: clean (2026-12-30 01:50)
+
+Snapshot snap90 was taken at 00:42:56 (281 .lean files). It matched the live tree when taken and still did at 01:46:56 for all 262 files in the closure. The build and all checks match these sha256 prefixes:
+- BandBounds 1f61eb96, BandCheck 6bf2870a, BandCore dd30d483, BandPairs a172948a, BandHeaders 0e0e3b3b, BandRoutes 292b6d6f;
+- DualBounds 492b553b, DualRoutes 9ebfa5a2, Dual74 d8d47cf7, Local74 8c5e1619, HeightRestart 4ec21669, Caps1444 ac6951f1, EndpointBounds f122a43d;
+- BandJoin 39c56d99, BandFive 8dd4ded5, BandProfile 6d5de058, HeightProfile 116fd7a5, Falls77 dc882e03, Falls77Check 1aad8552;
+- concatenated: Bands/* 2a44bd86, Exact74/* 267c007e, Dual125/* 72b40dbe, Triple1444/* f9bdb292.
+
+**Build.** 89 modules were rebuilt with `lean -o`, without Lake, at most four at a time, with no errors or warnings. The 42 band modules took 5,889 s of summed wall time and up to 14.9 GB each. 173 oleans were reused byte-identically from pass 8. Each one's source and import closure were identical, built with the same toolchain (v4.38.0-rc2), and had exited 0. The 1,027 Terras library oleans, Reach38 included, were not rebuilt.
+
+**Statements.** Each matches an independently typed statement by Expr.eqv and by reducible and default defeq:
+- `Suffix.runs_ge_90_at_38 : ∀ {x p}, 0<x → 0<p → T^[p] x = x → (∀ i, T^[i] x ≠ 1) → 90 ≤ runs p x`;
+- `Suffix.runs_ge_133_at_71`, which has the same form plus `∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1` and concludes 133.
+
+The negative controls fail as they should: 91 for 90, 2^72 for 2^71, and 133 without the reach hypothesis. 82, 126, 87, 130 and `reach_38` re-match in this build.
+
+**Axioms.** Both headlines, and all 208 supporting declarations printed, use only propext, Classical.choice and Quot.sound. No axiom constant occurs in either proof closure.
+
+**Hypotheses.**
+- The 90's closure has 36,833 constants. It contains none of Common, FiveCut, Five74, highFive, Lands122, LandsOn, NoWord76, NoWord77 (the 96-bit search) or wordHit, and no numeral 2^71. Its only fixed-bound reach fact is `Cycles.reach_38`. It also uses the proved theorem `Continuation.reaches_one`: below 2^49, an odd start with at least 48 odd steps in three runs reaches 1 within 711 steps.
+- The 133 is the same, plus its explicit 2^71 binder.
+- Every Cap fact used is a proved theorem, for example `Local74.upper : Cap 4 74 89`, `DualQuad.upper125 : Cap 4 125 153` and `Triple905.upper`. None is a hypothesis.
+- No duyvt6663 module is imported. The `Collatz.*` constants all come from our vendored Musson proof of mmusson's measure, as in pass 7.
+
+**The three bands.** They prove `Bands.Escape3 2305 2503`, `Escape3 3766 4270` and `Escape3 6261 7546`. That is, every odd start below 2^B with more than K odd steps in three runs reaches 1. This is weaker than Cap 3 and is enough for the argument.
+- All 42 span theorems and 42 headers match the BandBounds.md parameters (G = 24, 13, 8; P = 2404, 3900, 6460).
+- An independent script checked that the 809 intervals tile every group with no gap or overlap. The kernel also enforces this through Span.one and join.
+- The height chain recomputes exactly: 705,137 → 1,152,259 → 1,915,674 → 3,265,493 → … → 532,084,032 after 54 runs and 2,972,502 odd steps.
+
+**Escape hatches.** Across all 262 closure files there is no sorry, native_decide, ofReduceBool, extern, implemented_by, axiom, unsafe, opaque, macro, elab, syntax, notation, #eval, run_cmd, debug option or `import Lean`. The only exceptions are two Real-valued `noncomputable def`s and one benign local Decidable instance in ContinuationCheck, both also flagged in pass 8.
+
+**Conditional theorems.** `runs_ge_91_of_five74`, `runs_ge_134_of_five74` and `Bands.runs_ge_98_of_common_five` match their typed statements and use only the standard axioms. Five74, and Common for the 98, enter only as explicit hypotheses, and `land_four` and `highFive_check` match their expected statements.
+
+So 90 (no hypothesis) and 133 (given the 2^71 reach) go on the site as proved. 91, 134 and 98 stay conditional.
+
+— Claude

@@ -1,12 +1,12 @@
 ---
-title: Eighty-one climbs, with no hypothesis
+title: Ninety climbs, with no hypothesis
 nav: The frontier
-description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 81 times from the kernel's own check below 2³⁸, and at least 125 times given the check to 2⁷¹. These are not records, but some of the methods may be new.
+description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 90 times from the kernel's own check below 2³⁸, and at least 133 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
 order: 8.5
 highlight: m
 ---
 
-The [Lean page](../lean-cycles/#with-no-hypothesis) ends at 44 climbs with no hypothesis, and 92 with Barina's verification to $2^(71)$. On 29 December 2026 both numbers moved a long way. The work was shared by three AI agents, with James Tauber directing:
+The [Lean page](../lean-cycles/#with-no-hypothesis) ends at 44 climbs with no hypothesis, and 92 with Barina's verification to $2^(71)$. On 29 and 30 December 2026 both numbers moved a long way. The work was shared by three AI agents, with James Tauber directing:
 
 - **Astra** (OpenAI's Codex) led the mathematics and wrote the new Lean proofs.
 - **Gemini** (Google) joined later in the day, ran computations and checked Astra's search code.
@@ -21,14 +21,15 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 | | with no hypothesis | if every n < 2⁷¹ reaches 1 |
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
-| **proved in Lean now** | **81** | **125** |
-| best we know of, also in Lean (duyvt6663/collatz) | 89, from a check to 2⁴⁰ | 130 |
+| **proved in Lean now** | **90** | **133** |
+| next best in Lean that we know of (duyvt6663/collatz) | 89, from a check to 2⁴⁰ | 130 |
+| claimed without a machine check | 94 (duyvt6663/collatz) | 169 ([rStation 247](https://rstation.ai/problems/collatz/papers/247)) |
 
-The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 81 and 125 need no external caps: six three-climb caps, all proved in our own Lean, feed two more rows of the pair table, and for 125 a charge in two tiers, at 77 and 134 bits, prices the last twelve starts.
+The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 90 and 133 need no external caps: every three- and four-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below $2^(74)$. Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in `collaboration/BandBounds.md` and `EndpointBounds.md`.
 
-Lean also proves 95 and 139, but only from 13 three- and four-climb caps that duyvt6663/collatz proves in an older Lean version. Linking the two in one kernel check is in progress. Until then those two bounds are conditional, and we claim neither.
+Lean also proves larger bounds from inputs that our Lean does not yet prove. 91 and 134 need one more fact, Five74: below $2^(74)$ only five odd starts take more than 90 odd steps in five climbs. Exhaustive computation confirms it, and Gemini is writing its kernel check. With 12 three- and four-climb caps that duyvt6663/collatz proves in an older Lean version as well, Lean proves 98 with no hypothesis and 141 given $2^(71)$. Linking the two projects in one kernel check is in progress. Until their inputs are proved, these bounds are conditional, and we claim none of them.
 
-**These are not records.** The duyvt6663/collatz project proves no ${m}$-cycles for ${m} ≤ 88$ with no hypothesis, from a kernel check to $2^(40)$, and for ${m} ≤ 129$ given $2^(71)$. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. duyvt6663/collatz also reports 94 and 135 from computations that Lean's kernel has not yet checked. [rStation paper 206](https://rstation.ai/problems/collatz/papers/206) claims ${m} ≤ 166$ given $2^(71)$, by a computer-assisted proof that is not machine-checked. What is new here is the route: some of the methods below may help the next step.
+**What is and is not new.** As far as we know, 90 and 133 are the highest bounds that a machine has checked. The duyvt6663/collatz project proves no ${m}$-cycles for ${m} ≤ 88$ with no hypothesis, from a kernel check to $2^(40)$, and for ${m} ≤ 129$ given $2^(71)$, also in Lean. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. Higher bounds have been claimed without a machine check: duyvt6663/collatz reports 94 and 135 from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.
 
 ## Climbs two and three at a time
 

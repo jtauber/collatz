@@ -31,12 +31,13 @@ def local(name):
     return (ROOT / (name + '.lean')).read_text()
 
 
-def adapter(through140=False):
+def adapter(through140=False, through141=False):
     # Claude's much smaller set of imports, with RunBridge imported from our
     # actual proof modules in place of the definitions copied for his audit.
     bridge = (ROOT / 'external433/CapCheck.lean').read_text()
     head = before(bridge, '/-! Run inside')
     proof = after(bridge, '/-! The bridge from')
+    through140 = through140 or through141
     top = 'Bound140' if through140 else 'Bound139'
     result = f'import Combined\nimport {top}\n' + head + proof + """
 
@@ -62,10 +63,23 @@ end CapJoin
         extra = before(after(result, 'theorem runs_ge_139 '), '#check runs_ge_138')
         result = result.replace('end CapJoin', extra.replace('139','140') +
                                 '#check runs_ge_140\n#print axioms runs_ge_140\nend CapJoin')
+    if through141:
+        extra = """
+/-- The smaller five-run classification is an explicit hypothesis. -/
+theorem runs_ge_141 (five : RunBridge.Five74)
+    {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+    (hreach : ∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1)
+    (hnt : ∀ i, T^[i] x ≠ 1) : 141 ≤ runs p x :=
+  ShortFalls.runs_ge_141 CapCheck.common five hx hp hc hreach hnt
+
+#check runs_ge_141
+#print axioms runs_ge_141
+end CapJoin"""
+        result = 'import ShortFalls\n' + result.replace('end CapJoin', extra)
     return result
 
 
-def sources(through140=False):
+def sources(through140=False, through141=False):
     # Keep module names so kernel reductions and all proofs are unchanged.
     d = {name: local(name) for name in (
         'Charge Envelopes ExtraRows Tall Huge Budget Triples FullModulus '
@@ -116,10 +130,20 @@ def sources(through140=False):
                      .replace('/-! The 77-bit start is shared. The 48-bit case adds just one\n'
                               'single run. Both results now depend on exactly the same 12 caps. -/',
                               '/-! The 71-bit proof using the twelve published cap statements. -/'))
-    if through140:
+    if through140 or through141:
         for name in ('Narrow32','Narrow33','Rows33','Bound140'):
             d[name] = local(name)
-    d['CapJoin'] = adapter(through140)
+    if through141:
+        for name in (
+            'Witnesses Top2pCheck Top2pSound Top2pCap QuadRuns QuadRectCheck QuadRectSound CapBridge '
+            'Quad77Part0 Quad77Part1 Quad77Part2 Quad77 ShortFallCheck ShortFall0 '
+            'ShortFall1 ShortFall2 ShortFall3 ShortFalls'
+        ).split():
+            d[name] = local(name)
+        # Supply the witness and tier_gap directly in the trimmed import graph.
+        d['Top2pCap'] = d['Top2pCap'].replace('import RunBridge', 'import RunBridge\nimport Witnesses')
+        d['HeightProfile'] = local('HeightProfile').replace('import FiveRoute', 'import Bound140\nimport Tiered')
+    d['CapJoin'] = adapter(through140, through141)
     return d
 
 
@@ -151,6 +175,8 @@ def main():
     parser.add_argument('--emit-only', action='store_true')
     parser.add_argument('--through140', action='store_true',
                         help='also build the finer pair rows and the 140-run theorem')
+    parser.add_argument('--through141', action='store_true',
+                        help='include 140 and the 141 implication with Five74 explicit')
     parser.add_argument('--link', action='store_true', help='also import the actual external caps')
     parser.add_argument('--project', type=Path, default=TERRAS,
                         help='source of lean-toolchain and prebuilt Mathlib. For a different '
@@ -159,7 +185,7 @@ def main():
     project = options.project.resolve()
     if project != TERRAS and not options.with_terras:
         parser.error('a different project requires --with-terras')
-    src = sources(options.through140)
+    src = sources(options.through140, options.through141)
     ordered = arrange(src, 'CapJoin')
     names = [name for name in ordered if name in src or options.with_terras]
     cache = ROOT / '.work-lean'

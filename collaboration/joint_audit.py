@@ -66,6 +66,8 @@ def tail_table(narrow=False):
         source = (ROOT / f'{name}{i}.lean').read_text()
         assert f'row {B} {H} {G} = true' in source
         if name == 'Narrow':
+            width = (B+G-1)//G
+            assert H == B + (485*width+305)//306 + 60
             for j in range(G):
                 assert f'Huge.fast {B} {H} {G} {j} = true' in source
                 a, b = j*B//G+1, (j+1)*B//G
@@ -78,6 +80,29 @@ def tail_table(narrow=False):
         rows.append((B,H,G))
     assert [h[i]//306 for i in [2,6,10,11,14]] == [134,905,5847,9322,37692]
     return lambda skipped,j: arc(max(j,0),h[skipped],rows[skipped:])
+
+
+def compare_tails(old,new):
+    # Hold the starting caps, cuts, determinant targets and prices fixed.
+    # For 95 runs the second cut asks for 46 runs, within the first 48.
+    def tests(t):
+        z,w = prefix(CAPS,t,14),prefix(CAPS[1:],t,14)
+        f = lambda j: 60+z(max(0,j-3))
+        g = lambda j: 87+w(max(0,j-3))
+        return [
+            2*2644+f(90)+f(46),
+            139*g(130),
+            z(139),
+            139*g(138),
+            139*w(135),
+            t(10,139),
+        ]
+    labels = ['two cuts','77 bits at K1','74 bits at K2','77 bits at K2',
+              '119 bits at K2','least start at K4']
+    targets = [K,130*K1,K2,138*K2,135*K2,K4]
+    for label,a,b,goal in zip(labels,tests(old),tests(new),targets):
+        assert b < goal <= a
+        print(f'{label}: ratio to limit {float(Q(a,goal)):.6f} -> {float(Q(b,goal)):.6f}')
 
 
 def prefix(caps,tail,skip):
@@ -97,7 +122,7 @@ def floors(n,f,g):
     assert charge < gap(P,K,38)
     assert cost(8)+Q(n-8,1024) < 2*gap(P,K,38)
     assert cost(2)+Q(14,1024)+Q(n-16,2**39) < gap(114208327604,72057431991,38)
-    assert cost(35)+Q(60,2048) < 8*gap(P,K,38)
+    assert cost(36)+Q(60,2048) < 8*gap(P,K,38)
     print(f'38-bit floor, n={n}: cuts {cuts:,}, slack {K-cuts:,}, '
           f'scaled log margin {float(gap(P,K,38)-charge):.9f}')
 
@@ -122,7 +147,7 @@ def last_step(tail):
     A,B = 3864812267597295609689840565,2438425051595107335801557824
     C,D = 4693379534815017050757210536,2961192793318160248825795741
     assert A*D-B*C == 1 and B+D == K4
-    assert A*a-B*d > Q(139,2**119) and C*b-D*c < 0
+    assert A*a-B*d > Q(140,2**119) and C*b-D*c < 0
     for n,start,middle,top in [(137,105,93,D),(138,106,94,K4),(139,106,94,K4)]:
         if n == 139:
             tail = tail_table(True)
@@ -130,6 +155,45 @@ def last_step(tail):
         assert 2**173*n*2**(58*start) < 2**9322 and tail(11,n)<2**middle
         assert 2**173*n*2**(58*middle) < 2**5847 and tail(10,n)<top
         print(f'n={n}: final odd count at most {tail(10,n):,} < {top:,}')
+
+
+def revised(tail):
+    # These checks assume the classified exception is unique, as does FiveRoute.
+    # Compute its actual run lengths, falls and first hit independently.
+    from continuation_audit import trajectory, step as shortcut
+    x = 6680008571780294605158096375355918107
+    assert x % 2 == 1 and x < 2**123
+    ks,ds,_ = trajectory(x)
+    assert ks[:5] == [2,31,71,28,14] and ds[:5] == [1,2,1,1,1]
+    for i in range(1037):
+        assert x > 1
+        x = shortcut(x)
+    assert x == 1
+    new = [CAPS[0],(5,123,145)] + CAPS[2:]
+    source = (ROOT / 'FiveRoute.lean').read_text().split('def RevisedWith (five : Prop) : Prop :=')[1]
+    direct = [tuple(map(int,m)) for m in re.findall(r'Cap (\d+) (\d+) (\d+)',source)]
+    assert direct == CAPS[:1] + CAPS[2:]
+    assert 2**37355 < (9*2**119)**306 < 6680008571780294605158096375355918107**306
+    for start,path in [(74,new),(119,new[1:]),(5582,new[-4:])]:
+        h = start*306
+        for r,b,p in path:
+            assert h <= 306*b
+            h += 179*p-305*r
+        assert h <= 306*37692
+    z,w,d = (prefix(new[k:],tail,14) for k in (0,1,-4))
+    g = lambda j:87+w(max(j-3,0))
+    floors(96,lambda j:60+z(max(0,j-3)),g)
+    for j,k,u in [(131,K1,g),(140,K2,z),(139,K2,g),(136,K2,w),(140,K3,w)]:
+        capped(140,j,k,u)
+    assert cost(9)+Q(131,64) < gap(123139092617126647266,77692117359936589403,71)
+    assert Q(1,8)+Q(3,64)+Q(136,2**48) < gap(325919355854421968365,K2,71)
+    assert (65**140-41**140)*(231+8+58*108) <= 24*2**107*41**139
+    for bits,height,cap,target in [(107,9322,tail(11,140),2**94),
+                                   (94,5847,tail(10,140),2**93),
+                                   (93,5582,d(140),K4)]:
+        assert 2**173*140*2**(58*bits) < 2**height and cap < target
+        print(f'n=140, least start below 2^{height}: odd count at most {cap:,} < {target:,}')
+    assert d(140) < K4 <= tail(10,140)
 
 
 def main():
@@ -169,8 +233,19 @@ def main():
         h += 179*p-305*r
     assert h <= 306*37692 and min(room[1:]) == 12
     narrow = tail_table(True)
+    compare_tails(tail,narrow)
     floors(81,prefix(local,narrow,6),prefix(local[1:],narrow,6))
     tiers(125,prefix(local[1:],narrow,6),lambda j:narrow(2,j))
+    seven = local+[(3,905,934)]
+    for path in (seven,seven[1:]):
+        e = 306*path[0][1]
+        for r,b,p in path:
+            assert e <= 306*b
+            e += 179*p-305*r
+        assert e <= 306*1447
+        print(f'{path[0][1]}-bit start leaves {306*1447-e}/306 bit before restart')
+    floors(82,prefix(seven,narrow,7),prefix(seven[1:],narrow,7))
+    tiers(126,prefix(seven[1:],narrow,7),lambda j:narrow(2,j))
     for n,t in [(138,tail),(139,narrow)]:
         z,w = prefix(CAPS,t,14),prefix(CAPS[1:],t,14)
         g = lambda j:87+w(max(j-3,0))
@@ -183,6 +258,7 @@ def main():
         print(f'71-bit floor, n={n}: full cap {z(n):,}, scaled charge {float(charge):.15f}, '
               f'gap lower bound ≈ {float(gap(325919355854421968365,K2,71)):.10f}')
     last_step(tail)
+    revised(narrow)
 
 
 if __name__ == '__main__':
