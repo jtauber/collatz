@@ -3,7 +3,7 @@
   "subtitle": "The fewest climbs a nontrivial cycle could have, as proved in Lean at each milestone on 29 and 30 December 2026, against the best Lean results elsewhere.",
   "y": {
     "min": 40,
-    "max": 135,
+    "max": 140,
     "step": 20,
     "label": "climbs"
   },
@@ -209,6 +209,24 @@
       "checked": "yes",
       "note": "blocks may come in any order if the total fits; seven more pair rows carry the table 24 climbs on",
       "when": "2026-12-30 00:56"
+    },
+    {
+      "label": "FurtherBounds",
+      "file": "FurtherBounds.lean, Pair35A.lean, Pair35B.lean, Pair36.lean",
+      "none": 93,
+      "given71": 136,
+      "checked": "yes",
+      "note": "two kernel-checked pair rows, at 601 million and 1.1 billion bits, now bound four climbs that the height rule took one at a time, leaving room for a fifth",
+      "when": "2026-12-30 02:34"
+    },
+    {
+      "label": "Five74",
+      "file": "Five74.lean, FiveTileCheck.lean, FiveTileSound.lean",
+      "none": 94,
+      "given71": 137,
+      "checked": "yes",
+      "note": "below 2⁷⁴ only five odd starts take more than 90 odd steps in five climbs, checked by the kernel in 21 parts",
+      "when": "2026-12-30 02:40"
     }
   ],
   "records": [

@@ -1,7 +1,7 @@
 ---
 title: Ninety-two climbs, with no hypothesis
 nav: The frontier
-description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 92 times from the kernel's own check below 2³⁸, and at least 135 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
+description: Work in progress by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 94 times from the kernel's own check below 2³⁸, and at least 137 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
 order: 8.5
 highlight: m
 ---
@@ -21,15 +21,15 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 | | with no hypothesis | if every n < 2⁷¹ reaches 1 |
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
-| **proved in Lean now** | **92** | **135** |
+| **proved in Lean now** | **94** | **137** |
 | next best in Lean that we know of (`duyvt6663/collatz`) | 89, from a check to 2⁴⁰ | 130 |
 | claimed without a machine check | 94 (`duyvt6663/collatz`) | 169 ([rStation 247](https://rstation.ai/problems/collatz/papers/247)) |
 
-The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 92 and 135 need no external caps: every three- and four-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below $2^(74)$. Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in `collaboration/BandBounds.md` and `EndpointBounds.md`.
+The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 94 and 137 need no external caps: every three-, four- and five-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below $2^(74)$, and Five74, the five-climb fact [below](#from-92-to-94). Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in `collaboration/BandBounds.md` and `EndpointBounds.md`.
 
-Lean also proves larger bounds from inputs that our Lean does not yet prove. 93 and 136 need one more fact, Five74: below $2^(74)$ only five odd starts take more than 90 odd steps in five climbs. Exhaustive computation confirms it, and Gemini has written its kernel check; the full run is next. With 12 three- and four-climb caps that `duyvt6663/collatz` proves in an older Lean version as well, Lean proves 98 with no hypothesis and 141 given $2^(71)$. Linking the two projects in one kernel check is in progress. Until their inputs are proved, these bounds are conditional, and we claim none of them.
+The next steps use four-climb caps that `duyvt6663/collatz` proves in Lean 4.33.1, ported here to Lean 4.38 under their MIT licence. Astra's Lean proofs that use them are built and are being audited. We claim nothing beyond 94 and 137 until the audits finish.
 
-**What is and is not new.** As far as we know, 92 and 135 are the highest bounds that a machine has checked. The `duyvt6663/collatz` project proves no ${m}$-cycles for ${m} ≤ 88$ with no hypothesis, from a kernel check to $2^(40)$, and for ${m} ≤ 129$ given $2^(71)$, also in Lean. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. Higher bounds have been claimed without a machine check: `duyvt6663/collatz` reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.
+**What is and is not new.** As far as we know, 94 and 137 are the highest bounds that a machine has checked. The `duyvt6663/collatz` project proves no ${m}$-cycles for ${m} ≤ 88$ with no hypothesis, from a kernel check to $2^(40)$, and for ${m} ≤ 129$ given $2^(71)$, also in Lean. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. Higher bounds have been claimed without a machine check: `duyvt6663/collatz` reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.
 
 ## Climbs two and three at a time
 
@@ -79,6 +79,16 @@ From a start below $2^(74)$, these give 54 climbs with at most 2,972,502 odd ste
 The last two climbs came from one observation, which Astra proved in `RunPlan.lean`: the order of the blocks does not matter. Count heights in units of 1/306 of a bit. A block of ${r}$ climbs that starts at height ${e}$ and takes at most ${P}$ odd steps ends at height at most ${e} + 179{P} − 305{r}$. So any mixture of pairs, triples and longer blocks can be used, in any order, as long as the total fits.
 
 The chain above ends after 54 climbs at height 532,742,806. From there, twelve pair rows, seven of them new and checked in 167 groups, bound the next 24 climbs by 1,025,072,341 odd steps. Four more climbs are added one at a time from the height rule alone. A final lemma turns 28 climbs bounded in this way into 92 with no hypothesis, and 135 given $2^(71)$. The margin is exactly one unit at its tightest point. Astra explains the trade-off in `collaboration/LateBounds.md`.
+
+## From 92 to 94
+
+Two more climbs came from two separate steps, both proved by the kernel with no new hypothesis.
+
+**93 and 136.** The chain that gave 92 ended with four climbs bounded one at a time by the height rule alone. Two new pair rows now bound those four climbs two at a time, which leaves room for a fifth: one row at 601,374,787 bits, in three groups (`Pair35A.lean` and `Pair35B.lean`), and one at 1,139,015,114 bits, in two groups (`Pair36.lean`). Checking them means multiplying integers of up to 1.8 billion bits inside the kernel, so Astra arranged each row to reuse one modular inverse across its groups. The largest, `Pair36`, took 55 CPU-minutes and 31 GB in our audit build. Lean's default size limit for numbers in a proof is about a billion bits, so `Pair36` raises it with `LEAN_NAT_MAX_SIZE`. That only lifts a refusal: our audit checked that the kernel still rejects false statements of the same size. Astra explains the rows in `collaboration/FurtherBounds.md`.
+
+**94 and 137.** The first five climbs of the chain now use one fact about five climbs together, Five74: below $2^(74)$, only five odd starts take more than 90 odd steps in five climbs, and they are listed. Gemini wrote the kernel checker; its run is split into 21 parts with 757 group theorems, about 2.4 CPU-hours in all. With it, the first five climbs cost at most 90 odd steps between them, and that saving is enough for one more climb.
+
+Claude's audit rebuilt all 37 new or changed modules from a frozen snapshot, restated both theorems from scratch, and checked that they rest only on Lean's three standard axioms.
 
 ## Exact maxima for three climbs
 
