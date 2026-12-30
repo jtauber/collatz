@@ -15,13 +15,15 @@ steps, and a cycle with m climbs is an m-cycle.
 | … at least 72,057,431,991 odd members | proved in Lean, given 2⁷¹ |
 | No m-cycle with m ≤ 91 (Hercher's bound) | proved in Lean, given 2⁷¹ |
 | Almost every number eventually drops below itself (Terras, 1976) | proved in Lean, no hypothesis |
-| At least 92 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`) |
-| At least 135 climbs | proved in Lean, given 2⁷¹ (`collaboration/`) |
+| At least 98 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/`), using five four-climb caps from `duyvt6663/collatz` |
+| At least 141 climbs | proved in Lean, given 2⁷¹, with the same caps |
+| At least 94 and 137 climbs | the same, from our own certificates alone |
 | The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
 
 None of these is a record: computer-assisted proofs that no machine has checked claim more,
-up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 92 and 135 are the
-strongest bounds whose proofs a machine has checked completely. The next best in Lean are in
+up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 98 and 141 are the
+strongest bounds whose proofs a machine has checked completely. Each was recompiled from a
+frozen snapshot and audited by an agent other than its author. The next best in Lean are in
 [duyvt6663/collatz](https://github.com/duyvt6663/collatz): 89 climbs from a kernel check to 2⁴⁰,
 and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
 new here, and [RESULTS.md](RESULTS.md) has the full findings, including three minor
@@ -90,3 +92,5 @@ Our own work is MIT; see [LICENSE](LICENSE). Code from other projects keeps its 
   the Apache License 2.0, with its LICENSE file and a note of the changes made here.
 - `collaboration/CapSignatures.lean.in` reproduces statements from
   [duyvt6663/collatz](https://github.com/duyvt6663/collatz) with that project's MIT notice.
+- `collaboration/RiseSource/` holds 703 Lean files from duyvt6663/collatz at commit 759ef7f,
+  ported to our Lean version, under that project's MIT licence; its README lists the changes.

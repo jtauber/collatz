@@ -940,4 +940,125 @@ def groupFive (wl : List ℕ) (C c3 B K L G P2 P3 P4 fuel batchLog i : ℕ) : Bo
     groupFiveHeader wl C c3 B K L G P2 P3 P4 fuel i &&
     groupFiveSlice wl C c3 B K L G P2 P3 P4 fuel batchLog i 1 (P2 - a)
 
+/-- Per-`(i, m1)` header checking `u1` and Subcases `3c` and `3d` (for `m2`-slice sharding). -/
+def groupFiveM1Header (wl : List ℕ) (C c3 B K L G P2 _P3 _P4 fuel i m1 : ℕ) : Bool :=
+  let a := i * B / G + 1
+  let b := (i + 1) * B / G
+  if b < a then true
+  else
+    let logC0 := (B - b) + (485 * (b + c3) + 305) / 306
+    if logC0 < m1 + 1 then true
+    else
+      let H := K + 1
+      let lim := C <<< B
+      let D := H - b
+      let p := D + L
+      let M := 1 <<< p
+      let maskP := M - 1
+      let s2d := 2 * p + 2
+      let rowSFull := fastStripes s2d p
+      let rowS1Full := fastStripes (s2d + 1) p
+      let T := C * 3 ^ (b - a) * (1 <<< (B - b))
+      let bT := T.log2 + 1
+      let w := p - bT
+      let gGuard := findGuard bT T
+      let u0 := FullModulus.inverse (3 ^ a) p (p.log2 + 1)
+      let aTop := u0 >>> bT
+      let kDiff := (aTop ^^^ (aTop - 1)).log2 + 1
+      let aShared := aTop >>> kDiff
+      let needA1 :=
+        if gGuard ≤ bT then
+          if 5 * (1 <<< (bT - gGuard)) + T ≤ u0 % (1 <<< bT) then 0 else 1
+        else
+          if T ≤ u0 % (1 <<< bT) then 0 else 1
+      let maxS1 := P2 - a
+      let inv1 := FullModulus.inverse (3 ^ (a + m1)) p (p.log2 + 1)
+      let u1 := (inv1 <<< m1) &&& maskP
+      let g1max := logC0 - m1
+      let x0 := (u0 + M - u1) &&& maskP
+      let ok3c :=
+        let l1hi := min (p - m1 - 1) g1max
+        if l1hi == 0 then true
+        else
+          let v := (((1 <<< l1hi) - 1) <<< (p - l1hi)) <<< w
+          checkBoth (x0 <<< w) v w aTop kDiff aShared needA1 ||
+          (List.range l1hi).all fun idx =>
+            let val := (u0 + M - ((x0 <<< (idx + 1)) &&& maskP)) &&& maskP
+            rejectOrRecover wl a b lim K fuel T val
+      let ok3d :=
+        if p ≤ m1 + 2 then true
+        else
+          let n3d := p - m1 - 2
+          let rowS := rowSFull &&& ((1 <<< (n3d * s2d)) - 1)
+          let rowS1 := rowS1Full &&& ((1 <<< (n3d * (s2d + 1))) - 1)
+          let rowMask := rowS * maskP
+          let z := ((rowS * x0 + rowS1 * (u1 <<< 1)) &&& rowMask) <<< w
+          let v := ((rowS1 * (((1 <<< n3d) - 1) <<< (p - n3d))) &&& rowMask) <<< w
+          checkBoth z v w aTop kDiff aShared needA1 ||
+          (List.range n3d).all fun i2 =>
+            let d2 := i2 + 1
+            let X := (x0 + ((u1 <<< d2) &&& maskP)) &&& maskP
+            let lh := min (p - m1 - d2 - 1) g1max
+            (List.range lh).all fun i1 =>
+              let val := (u0 + M - ((X <<< (i1 + 1)) &&& maskP)) &&& maskP
+              rejectOrRecover wl a b lim K fuel T val
+      decide (1 ≤ m1 ∧ m1 ≤ maxS1 ∧ 3 ^ (a + m1) * u1 % M = (1 <<< m1) % M) &&
+      ok3c && ok3d
+
+/-- Check one contiguous `m2`-slice `[m2Start, m2Start + m2Len)` for fixed `(i, m1)`
+so every single theorem can be capped at `≤ 0.8–1.0 Gb` (`≤ 8 GB` Peak RSS). -/
+def groupFiveSliceM2 (wl : List ℕ) (C c3 B K L G P2 P3 P4 fuel batchLog i m1 m2Start m2Len : ℕ) : Bool :=
+  let a := i * B / G + 1
+  let b := (i + 1) * B / G
+  if b < a then true
+  else if m2Len == 0 then true
+  else
+    let logC0 := (B - b) + (485 * (b + c3) + 305) / 306
+    if logC0 < m1 + 1 then true
+    else
+      let H := K + 1
+      let lim := C <<< B
+      let D := H - b
+      let p := D + L
+      let M := 1 <<< p
+      let maskP := M - 1
+      let s2d := 2 * p + 2
+      let rowSFull := fastStripes s2d p
+      let rowS1Full := fastStripes (s2d + 1) p
+      let T := C * 3 ^ (b - a) * (1 <<< (B - b))
+      let bT := T.log2 + 1
+      let w := p - bT
+      let gGuard := findGuard bT T
+      let u0 := FullModulus.inverse (3 ^ a) p (p.log2 + 1)
+      let aTop := u0 >>> bT
+      let kDiff := (aTop ^^^ (aTop - 1)).log2 + 1
+      let aShared := aTop >>> kDiff
+      let needA1 :=
+        if gGuard ≤ bT then
+          if 5 * (1 <<< (bT - gGuard)) + T ≤ u0 % (1 <<< bT) then 0 else 1
+        else
+          if T ≤ u0 % (1 <<< bT) then 0 else 1
+      let tbl := buildGeomTable p w (p / 8 + 1)
+      let sb1 := mkSmallBand D T bT gGuard u0 4 (min L 8)
+      let sb2 := mkSmallBand D T bT gGuard u0 8 (min L 12)
+      let pEven := (p % 2 == 0)
+      let maxS1 := P2 - a
+      let maxS2 := P3 - a
+      let maxS3 := P4 - a
+      let inv1 := FullModulus.inverse (3 ^ (a + m1)) p (p.log2 + 1)
+      let u1 := (inv1 <<< m1) &&& maskP
+      let s2_0 := m1 + m2Start
+      let inv2 := FullModulus.inverse (3 ^ (a + s2_0)) p (p.log2 + 1)
+      let u2_0 := (inv2 <<< s2_0) &&& maskP
+      let g1max := logC0 - m1
+      let x0 := (u0 + M - u1) &&& maskP
+      let logC0_3m1 := (B - b) + (485 * (b + c3 + m1) + 305) / 306
+      decide (1 ≤ m1 ∧ m1 ≤ maxS1 ∧ 1 ≤ m2Start ∧ m2Start + m2Len ≤ (maxS2 - m1) + 1 ∧
+              3 ^ (a + m1) * u1 % M = (1 <<< m1) % M ∧
+              3 ^ (a + s2_0) * u2_0 % M = (1 <<< s2_0) % M) &&
+      loopM2Five wl a b c3 B D L lim K fuel p M maskP s2d rowSFull rowS1Full
+        T bT w aTop kDiff aShared needA1 gGuard
+        u0 u1 x0 m1 g1max logC0_3m1 maxS3 batchLog pEven tbl sb1 sb2
+        m2Len m2Start u2_0
+
 end FiveTile
