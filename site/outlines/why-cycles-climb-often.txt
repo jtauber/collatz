@@ -32,7 +32,7 @@ Any cycle other than 1 → 2 → 1 would have to climb and fall at least 92 time
     One climb start just above [[2^(71)]] would contribute [[2^(−71)]], more than [[{Λ}]] itself.
     A verification up to [[2^(73.84)]] would rule it out, by the argument proved in Lean, with the climbs charged two at a time.
     If every number below [[2^(77)]] is ever checked, Lean already proves that every cycle climbs and falls at least 102 times.
-  With no verification at all beyond what Lean's kernel does itself, the bound is 31 climbs, or 44 with a longer check.
+  With no verification at all beyond what Lean's kernel does itself, this argument gives 31 climbs, or 44 with a longer check; newer methods give 98.
     The kernel checks that every number below [[2^(28)]] reaches 1.
       Residue classes that are sure to drop are set aside whole, so only about 1 number in 76 is run on its own.
       Those numbers jump eight steps at a time, from a table of 256 entries that the kernel checks.

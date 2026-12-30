@@ -28,8 +28,15 @@ shows in pink). Beyond Markdown, a page can contain
     {{outline: name}}     a link to the Euleri page built from outlines/name.txt (its
                           animations are read from derivations/ too)
 
+    {{widget: name}}      a "try a number" box, run by pantry/learn.js: trajectory
+                          (the 3n + 1 rule) or shortcut (the shortcut map, with parities)
+
 Every diagram, derivation and outline is compiled during the build, so one that
 is broken stops the build instead of shipping.
+
+The navigation is grouped by each page's section (frontmatter `section`, in the order
+of SECTIONS); a page with no section comes first. The tutorial lessons are in
+pages/learn/, served under /learn/, and are numbered in the navigation by their order.
 """
 
 from __future__ import annotations
@@ -57,6 +64,9 @@ DERIVATIONS_DIR = SITE_DIR / "derivations"
 OUTLINES_DIR = SITE_DIR / "outlines"
 CHARTS_DIR = SITE_DIR / "charts"
 PANTRY_DIR = SITE_DIR / "pantry"
+LEARN_DIR = PAGES_DIR / "learn"
+SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
+WIDGETS = {"trajectory": "27", "shortcut": "7"}  # each widget and the start it shows first
 SOURCE_URL = "https://github.com/jtauber/collatz"
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
@@ -69,7 +79,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -311,8 +321,19 @@ def outline(name: str) -> str:
             f'<span class="blurb">{html.escape(o["description"])}</span></a>')
 
 
+def widget(name: str) -> str:
+    """A form that follows any start to 1, drawn by pantry/learn.js."""
+    if name not in WIDGETS:
+        raise SystemExit(f"Not built. No widget called {name}; there are {', '.join(WIDGETS)}.")
+    what = "the shortcut map" if name == "shortcut" else "the 3n + 1 rule"
+    return (f'<form class="widget" data-widget="{name}" aria-label="Try a number with {what}">'
+            f'<label>Start at <input name="n" inputmode="numeric" autocomplete="off" value="{WIDGETS[name]}"></label>'
+            f'<button>Follow it</button><div class="widget-out" aria-live="polite"></div>'
+            f'<noscript><p class="fine">This box needs JavaScript.</p></noscript></form>')
+
+
 INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
-          "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json")}
+          "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js")}
 
 
 def directives(ryland: Ryland, context: dict) -> dict:
@@ -322,12 +343,13 @@ def directives(ryland: Ryland, context: dict) -> dict:
         kind, name = m[1], m[2]
         uses.add(kind)
         folder, suffix = INPUTS[kind]
-        inputs.append(folder / f"{name}{suffix}")
-        return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history}[kind](name)
+        inputs.append(folder / (f"learn{suffix}" if kind == "widget" else f"{name}{suffix}"))
+        return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history,
+                "widget": widget}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "inputs": inputs,
-            "needs_player": "derivation" in uses, "needs_chart": "chart" in uses}
+            "needs_player": "derivation" in uses, "needs_chart": "chart" in uses, "needs_learn": "widget" in uses}
 
 
 # --- last updated ------------------------------------------------------------------
@@ -411,6 +433,26 @@ def site_css() -> str:
     return palette + near("words.css") + (PANTRY_DIR / "site.css").read_text(encoding="utf-8")
 
 
+def place(page: dict) -> tuple:
+    """Where a page goes: pages with no section first, then each section in turn."""
+    section = page["frontmatter"].get("section")
+    if section is not None and section not in SECTIONS:
+        raise SystemExit(f"Not built. {page['url']}: no section called {section}; there are {', '.join(SECTIONS)}.")
+    return (SECTIONS.index(section) + 1 if section else 0, page["frontmatter"].get("order", 99))
+
+
+def navigation(pages: list[dict]) -> list[dict]:
+    """The navigation as groups, one per section, each a list of links."""
+    groups: list[dict] = []
+    for page in pages:
+        section = page["frontmatter"].get("section")
+        if not groups or groups[-1]["title"] != section:
+            groups.append({"title": section, "items": []})
+        groups[-1]["items"].append({"url": page["url"], "lesson": page.get("lesson"),
+                                    "title": page["frontmatter"].get("nav", page["frontmatter"]["title"])})
+    return groups
+
+
 def main() -> None:
     ryland.clear_output()
     ryland.write_output("site.css", site_css())
@@ -421,8 +463,15 @@ def main() -> None:
     ryland.add_hash("charts.js")
     build_outlines()
 
+    ryland.write_output("learn.js", (PANTRY_DIR / "learn.js").read_text(encoding="utf-8"))
+    ryland.add_hash("learn.js")
+
     pages = []
-    for page_file in sorted(PAGES_DIR.glob("*.md")):
+    for page_file in sorted(PAGES_DIR.glob("*.md")) + sorted(LEARN_DIR.glob("*.md")):
+        folder = "/learn/" if page_file.parent == LEARN_DIR else "/"
+        url = folder if page_file.stem == "index" else f"{folder}{page_file.stem}/"
+        if url == "/":
+            url = "/index.html"
         pages.append(ryland.process(
             load(page_file),
             stash_maths,
@@ -431,15 +480,19 @@ def main() -> None:
             directives,
             dated,
             superscripts,
-            {"url": get_context("frontmatter.url", "/index.html" if page_file.stem == "index" else f"/{page_file.stem}/")},
+            {"url": get_context("frontmatter.url", url)},
             {"template_name": get_context("frontmatter.template_name", "page.html")},
         ))
-    pages.sort(key=lambda p: p["frontmatter"].get("order", 99))
+    pages.sort(key=place)
+    lessons = [p for p in pages if p["frontmatter"].get("lesson")]
+    for i, page in enumerate(lessons, 1):
+        page["kicker"] = f"Tutorial · lesson {i} of {len(lessons)}"
+        page["lesson"] = i
     ryland.add_filter("sup", sup)
     ryland.add_filter("stamp", stamp)
     ryland.set_global("site_updated", site_changed())
     ryland.set_global("source_url", SOURCE_URL)
-    ryland.set_global("nav", [{"url": p["url"], "title": p["frontmatter"].get("nav", p["frontmatter"]["title"])} for p in pages])
+    ryland.set_global("nav", navigation(pages))
     for context in ryland.paginated(pages, fields=["url", "frontmatter"]):
         ryland.render(context)
     print(f"{ryland.output_dir}: {len(pages)} pages, {len(OUTLINES)} outlines")

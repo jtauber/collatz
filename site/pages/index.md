@@ -8,12 +8,14 @@ highlight: K
 
 Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below $2^(71)$. If it fails, some number climbs forever or some numbers form a **cycle** other than $1 → 4 → 2 → 1$. This project works on the cycles, by computation and by proof in Lean 4.
 
+<a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a>
+
 ## Status
 
 <span class="updated">30 December 2026.</span> How long any other cycle would have to be. A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
 
 <div class="status">
-<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">98</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 89.</span></div>
+<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">98</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 90.</span></div>
 <div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">141</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
 <div class="tile"><span class="label">Odd members, given 2<sup>71</sup></span><span class="value">1.375·10<sup>11</sup></span><span class="note">137,528,045,312, by the Rust case-tree prover. Lean proves 72,057,431,991.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every ${n} < 2^(38)$ reaches 1, in about 38 hours of computing.</span></div>
@@ -25,7 +27,7 @@ How each number got here, and what moved it: the [status history](history/).
 <div class="novel-title">What may be new</div>
 <p class="lead">As far as we can tell, four things here are new. None of them is a record overall: proofs that no machine has checked claim stronger bounds.</p>
 <ol>
-<li><b>The highest machine-checked bounds on cycles.</b> Lean proves that a nontrivial cycle has at least 98 climbs from its own check below $2^(38)$, and at least 141 if every ${n} < 2^(71)$ reaches 1. These use five four-climb caps proved in Lean by <code>duyvt6663/collatz</code>; with only our own caps, Lean gives 94 and 137. The next best in Lean that we know of are 89 and 130, from that project. <a href="frontier/">More</a><span class="sure">Checked by Lean's kernel from its three standard axioms; recompiled and audited by an agent other than the author.</span></li>
+<li><b>The highest machine-checked bounds on cycles.</b> Lean proves that a nontrivial cycle has at least 98 climbs from its own check below $2^(38)$, and at least 141 if every ${n} < 2^(71)$ reaches 1. These use five four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>; with only our own caps, Lean gives 94 and 137. The next best in Lean that we know of are 90 and 130, from that project. <a href="frontier/">More</a><span class="sure">Checked by Lean's kernel from its three standard axioms; recompiled and audited by an agent other than the author.</span></li>
 <li><b>An exact cap for a climb that lands low.</b> In the one cycle shape left at 76 climbs, a climb that lands below $2^(48)$ has at most 50 odd steps. Exactly two landings reach 50, and both go on to 1. Bounds of this kind are in <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a>, which proves one analytically; the exact value and its formal proof are ours. <a href="frontier/#landing-low-backwards">More</a><span class="sure">Proved by Lean's kernel, which tests every even length below 10,439,860,591; confirmed by a separate program.</span></li>
 <li><b>A 96-bit dictionary filter for two climbs.</b> A cycle with 76 or 77 climbs would make one of 192.7 billion windows of 96 bits match one of a few thousand dictionary words. None does: the closest agree on 48 bits. Paper 206 tests the same kind of window against one word at a time; the dictionary is ours. <a href="frontier/#two-climbs-and-a-96-bit-filter">More</a><span class="sure">Computed in C by two programs. In Lean it is a named premise of one route to 78 climbs, not of the main proofs.</span></li>
 <li><b>Small corrections to the literature.</b> Reproducing Simons and de Weger's tables turned up three minor discrepancies. None changes a conclusion. <a href="certainty/#discrepancies-found-in-the-literature">More</a><span class="sure">Found by recomputing their tables exactly.</span></li>
@@ -33,7 +35,7 @@ How each number got here, and what moved it: the [status history](history/).
 <p class="fine">Our search of other work is limited, and none of this has been refereed.</p>
 </div>
 
-**Next best in Lean** means the strongest machine-checked bound we know of from elsewhere, from `duyvt6663/collatz`. Its 89 uses a kernel check to $2^(40)$. The same project reports 94 and 135 from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$ by computer-assisted proofs. What we add is a complete machine check and a different route, set out on [the frontier](frontier/).
+**Next best in Lean** means the strongest machine-checked bound we know of from elsewhere, from `duyvt6663/collatz`. Its 90, up from 89 on 30 December, uses a kernel check to $2^(40)$. The same project reports 94 and 135 from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$ by computer-assisted proofs. What we add is a complete machine check and a different route, set out on [the frontier](frontier/).
 
 {{chart: race}}
 
@@ -61,6 +63,12 @@ The new work is shared by three AI agents, with James Tauber directing:
 
 ## The pages
 
+The site has three parts.
+
+- **[The tutorial](learn/)** explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.
+- **The results** say what this project has proved: [the frontier](frontier/), with 98 climbs with no hypothesis and 141 given $2^(71)$; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
+- **The methods** give the arguments in full, in the order of the diagram below.
+
 {{diagram: overview}}
 
 1. [The map and its cycles](map/): the shortcut map, climbs and falls, and the product formula that every cycle obeys.
@@ -68,16 +76,13 @@ The new work is shared by three AI agents, with James Tauber directing:
 3. [Eliahou's bound](eliahou/): from the product formula to ${K} ≥ 72,057,431,991$.
 4. [Cycles with few climbs](m-cycles/): Steiner's theorem, the Simons–de Weger lattice search, Hercher's bootstrap, and ${m} ≤ 91$.
 5. [The case-tree prover](prover/): Hercher's sum bound, proved at $2^(71)$ by a search through a tree of 61.8 billion patterns.
-6. [Certainty](certainty/): interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.
-7. [Terras's theorem in Lean](terras/): parity vectors, the shift lemma, and why almost every number drops.
-8. [The cycle bound in Lean](lean-cycles/): the checker proved sound, run by Lean's kernel, and the Farey step to ${K} ≥ 72,057,431,991$; then no ${m}$-cycles with ${m} ≤ 91$.
-9. [The frontier](frontier/): 98 climbs with no hypothesis and 141 given $2^(71)$, by three AI agents working together, and exact maxima for three climbs.
-10. [Other maps](variants/): $3{n} − 1$ and $5{n} ± 1$, where the bounds meet real cycles, and where numbers drift upward.
-11. [Running it, and references](references/).
+6. [How sure we are](certainty/): interval arithmetic, floating-point margins, what is proved here and what is taken from the literature.
+
+[Running it, and references](references/) says how to reproduce everything, and the [glossary](learn/glossary/) defines every term.
 
 ### How to read these pages
 
-The pages follow the diagram from the top. Each one explains an idea and then says what the code computed with it. Where an argument is a short chain of algebra, it is drawn as a **derivation** that you can step through. Press *Next* to see each move.
+The methods pages follow the diagram from the top. Each one explains an idea and then says what the code computed with it. Where an argument is a short chain of algebra, it is drawn as a **derivation** that you can step through. Press *Next* to see each move.
 
 {{derivation: product}}
 

@@ -1,9 +1,12 @@
 ---
 title: Terras's theorem in Lean
 description: Why almost every positive integer eventually drops below itself, and how the proof was checked line by line in Lean 4.
-order: 7
+section: Results
+order: 3
 highlight: k
 ---
+
+<p class="gentle">New to this? <a href="../learn/density/">Lesson 10</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 The cycle bounds say that a counterexample would have to be enormous. Terras's theorem (1976) comes from the other direction. It says that, in a precise sense, **almost every** starting number behaves. This repository proves it in Lean 4, with every step checked by machine. The proof is in `terras/`.
 

@@ -1,9 +1,12 @@
 ---
 title: Fractions near log₂ 3
 description: Why the cycle question becomes a question about fractions, and how continued fractions and the Stern–Brocot tree answer it exactly.
+section: Methods
 order: 2
 highlight: q
 ---
+
+<p class="gentle">New to this? <a href="../learn/powers/">Lessons 5 and 6</a> of the tutorial explain the main ideas of this page from the beginning.</p>
 
 The product formula on [the previous page](../map/) shows that a cycle with ${K}$ odd members and ${N}$ members in all has ${N}/{K}$ a little above $log₂ 3$. If we know a window $(log₂ 3, log₂ 3 + {ε})$ that ${N}/{K}$ must lie in, the question "how small can ${K}$ be?" becomes a question about fractions: **what is the smallest denominator of a fraction in that window?**
 

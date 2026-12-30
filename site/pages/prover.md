@@ -1,9 +1,12 @@
 ---
 title: The case-tree prover
 description: How a search over 61.8 billion patterns of climbs and falls proves that every nontrivial cycle has at least 137,528,045,312 odd members.
+section: Methods
 order: 5
 highlight: c
 ---
+
+<p class="gentle">New to this? <a href="../learn/size/#doing-better-than-every-member-is-big">Lesson 7</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 [Eliahou's bound](../eliahou/) at ${X}₀ = 2^(71) − 1$ gives ${K} ≥ 72,057,431,991$. It uses one fact about a cycle's members: each one is bigger than ${X}₀$. This page proves something stronger about them, enough to reach the next step of the staircase:
 

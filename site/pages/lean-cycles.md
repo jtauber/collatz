@@ -1,9 +1,13 @@
 ---
 title: The cycle bound in Lean
-description: The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2^36, 40 times or fewer with no hypothesis at all.
-order: 8
+description: The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean's kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel's own check of every number below 2³⁶, 40 times or fewer with no hypothesis at all.
+nav: The cycle bound in Lean
+section: Results
+order: 2
 highlight: K
 ---
+
+<p class="gentle">New to this? <a href="../learn/lean/">Lesson 11</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 [The case-tree prover](../prover/) works in floating point. Its trust rests on two programs that agree and on margins far larger than the rounding error ([certainty](../certainty/#floating-point-with-margins)). This page is about a third version, in Lean 4. The checker is rewritten with exact integers, Lean proves that whenever it accepts the cycle window follows, and Lean's kernel runs it. The proof is in `terras/Cycles/`, beside [Terras's theorem](../terras/).
 

@@ -18,16 +18,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-
 
 /* navigation beside the page on wide screens, above it on narrow ones */
 .frame{display:grid;gap:0 3rem;max-width:84rem;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-@media (min-width:980px){.frame{grid-template-columns:15rem minmax(0,1fr)}.toc{position:sticky;top:1rem;align-self:start}}
-.toc ol{list-style:none;margin:0;padding:0;counter-reset:page -1}
-.toc li{counter-increment:page}
-.toc a{display:block;padding:.38rem .7rem;border-left:2px solid rgb(var(--tint) / .25);color:var(--dusk);font-size:.9rem;line-height:1.35;text-decoration:none}
-.toc a::before{content:counter(page) ". ";color:rgb(var(--tint) / .9)}
-.toc li:first-child a::before{content:""}
+@media (min-width:980px){.frame{grid-template-columns:15rem minmax(0,1fr)}.toc{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc .group+.group{margin-top:1rem}
+.toc .group-title{margin:0 0 .3rem;padding:0 .7rem;color:var(--amber);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:block;padding:.32rem .7rem;border-left:2px solid rgb(var(--tint) / .25);color:var(--dusk);font-size:.9rem;line-height:1.35;text-decoration:none}
+.toc .num{display:inline-block;min-width:1.5em;color:rgb(var(--tint) / .9);font-variant-numeric:tabular-nums}
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current]{color:var(--ink);border-color:var(--rose)}
 .toc .updated{margin:1.1rem 0 0;padding:0 .7rem;color:var(--dusk);font-size:.8rem;line-height:1.6}
-@media (max-width:979px){.toc ol{display:flex;flex-wrap:wrap;gap:.1rem .4rem;margin-bottom:1rem}.toc a{border-left:0;border-bottom:2px solid transparent;padding:.3rem .4rem}.toc a[aria-current]{border-color:var(--rose)}}
+@media (max-width:979px){.toc ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .4rem;margin-bottom:.4rem}.toc .group-title{padding:0 .4rem}.toc .num{min-width:0;margin-right:.3em}.toc a{border-left:0;border-bottom:2px solid transparent;padding:.3rem .4rem}.toc a[aria-current]{border-color:var(--rose)}}
 /* on narrow screens the page list folds into a toggle that names the current page */
 .toc summary{display:none}
 @media (max-width:979px){
@@ -51,6 +51,44 @@ h1{font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 .8rem}
 h2{font-size:1.6rem;margin:3.2rem 0 .8rem;padding-top:.4rem}
 h3{font-size:1.15rem;font-weight:500;margin:2.2rem 0 .5rem}
 .lede{font-size:1.15rem;color:var(--soft);margin:0}
+.page-head .kicker{margin:0 0 .5rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+
+/* the tutorial: exercises, side notes, the way on, and the try-a-number box */
+details.try{margin:1.4rem 0;padding:.8rem 1.1rem;border:1px solid rgb(var(--tint) / .35);border-radius:10px}
+details.try>summary{cursor:pointer;color:var(--ink);font-weight:500}
+details.try>summary::marker{color:var(--rose)}
+details.try[open]>summary{margin-bottom:.4rem}
+.try .q{margin:.2rem 0 .6rem}
+.try .label{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-right:.5em}
+.aside{margin:1.4rem 0;padding:.9rem 1.2rem;border-left:3px solid var(--amber);background:rgb(var(--tint) / .07);border-radius:0 8px 8px 0}
+.aside>:first-child{margin-top:0}.aside>:last-child{margin-bottom:0}
+.deeper{margin:2.6rem 0 0;padding:1rem 1.2rem;border:1px solid rgb(var(--tint) / .35);border-radius:10px}
+.deeper>:first-child{margin-top:0}.deeper>:last-child{margin-bottom:0}
+.deeper .label,.start .label{display:block;margin-bottom:.3rem;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.chain{margin:1.1rem 0;text-align:center;font-family:"STIX Two Text",serif;font-size:1.12rem;line-height:1.75;color:var(--maths-ink);text-wrap:balance}
+.gentle{margin:-1rem 0 2rem;padding:.55rem .9rem;border-left:3px solid var(--amber);color:var(--soft);font-size:.95rem;background:rgb(var(--tint) / .07);border-radius:0 8px 8px 0}
+.start{display:block;margin:1.6rem 0;padding:1rem 1.2rem;border:1px solid var(--rose);border-radius:10px;text-decoration:none}
+.start .headline{display:block;font-size:1.15rem;color:var(--ink)}
+.start .blurb{display:block;color:var(--soft);margin-top:.2rem}
+.lessons{list-style:none;padding:0;counter-reset:lesson}
+.lessons li{counter-increment:lesson;position:relative;padding-left:2.2rem;margin:.9rem 0}
+.lessons li::before{content:counter(lesson);position:absolute;left:0;top:.05rem;width:1.6rem;text-align:right;color:var(--rose);font-variant-numeric:tabular-nums}
+.lessons a{font-weight:500}
+.lessons .what{display:block;color:var(--soft)}
+.widget{margin:1.6rem 0;padding:1rem 1.2rem;border:1px solid rgb(var(--tint) / .35);border-radius:10px;background:rgb(var(--tint) / .05)}
+.widget label{color:var(--soft)}
+.widget input{width:12rem;max-width:60vw;margin-left:.4rem;padding:.35rem .55rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid rgb(var(--tint) / .5);border-radius:6px}
+.widget button{margin-left:.5rem;padding:.35rem .8rem;font:inherit;color:var(--ink);background:rgb(var(--tint) / .18);border:1px solid rgb(var(--tint) / .5);border-radius:6px;cursor:pointer}
+.widget button:hover{border-color:var(--rose)}
+.widget input:focus-visible,.widget button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.widget-out p{margin:.8rem 0 .4rem}
+.widget-out svg{display:block;width:100%;height:auto;margin:.6rem 0}
+.widget-out .line{fill:none;stroke:var(--rose);stroke-width:2;stroke-linejoin:round}
+.widget-out .axis{stroke:rgb(var(--tint) / .45);stroke-width:1}
+.widget-out .tick{fill:var(--dusk);font-size:12px}
+.widget-out .seq{max-height:11rem;overflow-y:auto;font-variant-numeric:tabular-nums;font-size:.9rem;line-height:1.7;color:var(--soft)}
+.widget-out .seq b{color:var(--ink);font-weight:600}
+.widget-out .bits{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;overflow-wrap:anywhere;color:var(--ink)}
 p,ul,ol{margin:.8rem 0}
 ul,ol{padding-left:1.3rem}
 li+li{margin-top:.35rem}

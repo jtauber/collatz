@@ -2,7 +2,8 @@
 title: Running it, and references
 nav: Running it, and references
 description: How to reproduce every result on these pages, where each piece of code lives, and the papers it builds on.
-order: 10
+section: Reference
+order: 2
 ---
 
 ## Reproducing the results

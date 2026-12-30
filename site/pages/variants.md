@@ -1,9 +1,12 @@
 ---
 title: Other maps
 description: The same methods run on 3n − 1 and 5n ± 1. Two of them have cycles besides 1, which shows that the bounds are sharp, and multiplying by 3 turns out to be the edge case for drift.
-order: 9
+section: Results
+order: 4
 highlight: a
 ---
+
+<p class="gentle">New to this? <a href="../learn/cycles/">Lesson 3</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 A bound that rules out cycles of 3n + 1 cannot be tested on 3n + 1 itself, because there are no other cycles there to check it against. So the code runs the same methods on maps whose cycles are known. Each map halves an even ${n}$ and sends an odd ${n}$ to $({a}{n} + {d})/2$. The four maps studied are $3{n} + 1$, $3{n} − 1$, $5{n} + 1$ and $5{n} − 1$. The map $3{n} − 1$ is $3{n} + 1$ run on the negative integers. The code is `cycles/variants.py`, run by `cycles/run_variants.py`; the results are in `results/variants.json`.
 

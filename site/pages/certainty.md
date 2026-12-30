@@ -1,8 +1,12 @@
 ---
 title: Certainty
 description: How the computations are made rigorous, what is proved here and what is taken from the literature, and the small errors in the literature that reproducing it turned up.
+nav: How sure we are
+section: Methods
 order: 6
 ---
+
+<p class="gentle">New to this? <a href="../learn/lean/">Lesson 11</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 A computer proof is only as good as its arithmetic. The bounds on these pages depend on comparisons such as "this fraction lies inside that window" or "this inequality holds with room to spare", and some of the numbers involved have more than twenty digits. This page explains how each kind of computation is made trustworthy.
 

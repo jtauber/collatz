@@ -1,9 +1,12 @@
 ---
 title: The map and its cycles
 description: The shortcut map, what a cycle is made of, and the one exact equation that every cycle has to satisfy.
+section: Methods
 order: 1
 highlight: n
 ---
+
+<p class="gentle">New to this? <a href="../learn/parity/">Lessons 2 to 4</a> of the tutorial explain the main ideas of this page from the beginning.</p>
 
 ## The shortcut map
 

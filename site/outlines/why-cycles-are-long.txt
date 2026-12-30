@@ -36,4 +36,4 @@ Any cycle other than 1 → 2 → 1 would need at least 137,528,045,312 odd membe
   None of this rules out a cycle: it says how long one would have to be.
     The bound grows as more numbers are checked, but in jumps, because it is always a denominator of a fraction near [[log₂ 3]].
     The next jump, to 890,638,885,193, would need a much stronger inequality than anything these methods reach.
-    Or more verification: up to [[2^(75.02)]] the simple window reaches it, and Lean already proves that a check up to [[2^(77)]] would give it.
+    Or more verification: a check up to [[2^(75.43)]] would reach it with the simple window alone, and Lean already proves that a check up to [[2^(77)]] would give it.

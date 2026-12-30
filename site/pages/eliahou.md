@@ -1,9 +1,12 @@
 ---
 title: Eliahou's bound
 description: How a computer check of small numbers turns the product formula into a lower bound on the length of every cycle.
+section: Methods
 order: 3
 highlight: K
 ---
+
+<p class="gentle">New to this? <a href="../learn/size/">Lesson 7</a> of the tutorial explains the main ideas of this page from the beginning.</p>
 
 In 1993 Shalom Eliahou combined the two previous pages into a lower bound on the size of any nontrivial cycle. The only extra ingredient is a **verification bound** ${X}₀$: a number such that every starting value up to ${X}₀$ is known to reach 1.
 

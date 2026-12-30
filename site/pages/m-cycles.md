@@ -1,9 +1,12 @@
 ---
 title: Cycles with few climbs
 description: Steiner's theorem, the Simons–de Weger lattice search and Hercher's bootstrap. They show that no nontrivial cycle climbs and falls 91 times or fewer.
+section: Methods
 order: 4
 highlight: m
 ---
+
+<p class="gentle">New to this? <a href="../learn/climbs/">Lessons 8 and 9</a> of the tutorial explain the main ideas of this page from the beginning.</p>
 
 Eliahou's bound treats every cycle alike. A finer question is how often a cycle climbs. An **${m}$-cycle** has ${m}$ local minima: it climbs and falls ${m}$ times on each trip round (see [the map](../map/#climbs-and-falls)). The trivial cycle is a 1-cycle. This page explains why there are no other ${m}$-cycles for ${m} ≤ 91$. The code is in `cycles/steiner.py`, `sdw.py` and `mcycles.py`.
 

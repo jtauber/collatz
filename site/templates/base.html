@@ -13,10 +13,11 @@
 <link rel="stylesheet" href="{{ calc_url('site.css') }}">
 {% if needs_player %}<script src="{{ calc_url('player.js') }}"></script>{% endif %}
 {% if needs_chart %}<script src="{{ calc_url('charts.js') }}" defer></script>{% endif %}
+{% if needs_learn %}<script src="{{ calc_url('learn.js') }}" defer></script>{% endif %}
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="{{ url_root }}">Collatz cycles <span>theory and results</span></a>
+  <a class="name" href="{{ url_root }}">Collatz cycles <span>a tutorial and results</span></a>
   <div class="tools">
     <a class="source" href="{{ source_url }}">Source on GitHub</a>
     <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
@@ -25,10 +26,13 @@
 <div class="frame">
 <nav class="toc" aria-label="Pages">
 <details open>
-  <summary><span class="here">{% for item in nav %}{% if item.url == url %}{{ item.title }}{% endif %}{% endfor %}</span><span class="all">All pages</span></summary>
+  <summary><span class="here">{% for group in nav %}{% for item in group["items"] %}{% if item.url == url %}{{ item.title }}{% endif %}{% endfor %}{% endfor %}</span><span class="all">All pages</span></summary>
+  {% for group in nav %}<div class="group">
+  {% if group.title %}<p class="group-title">{{ group.title }}</p>{% endif %}
   <ol>
-  {% for item in nav %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+  {% for item in group["items"] %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{% if item.lesson %}<span class="num">{{ item.lesson }}</span>{% endif %}{{ item.title }}</a></li>
   {% endfor %}</ol>
+  </div>{% endfor %}
   <p class="updated">Page updated {{ updated | stamp }}<br>Site updated {{ site_updated | stamp }}</p>
 </details>
 </nav>
