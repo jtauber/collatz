@@ -1,0 +1,8 @@
+Rational scalar checks passed for the two cutoffs, digit sum and clock.
+Short extensions and conditional transfer constants checked.
+Run costs rounded up at 1e-7: 88651 299774 307718 628149
+10944 carry lists, 16 small-size coincidences, 16 with nontrivial common divisor.
+1479 stopped paths, 129 shapes, 800 exact changes of weights.
+8190 nonempty-length support patterns through 12 positions checked.
+29696 actual translated sources, 252 total-count cutoffs.
+12800 exact phase factorizations. The external moment is not tested.

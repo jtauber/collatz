@@ -1,0 +1,12 @@
+P_* drift 0.17441604792151605 mu 0.1744160479215161 | sd 0.4620981203732969 sigma 0.46209812037329684
+original drift -0.2876820724517808 log(3/4) -0.2876820724517809
+E A^a = 3^a/(2^(1+a)-1) < 1 for a = 0.01..0.99
+E (4/3)^e = 2;  6 (3/4)^8 = 0.600677490234375
+E_* A^-a < 1 on (0,1); minimum (0.9465053919531996, 0.56)
+lambda_2 = 1.0  (log lambda)'(2) = 0.17441604799326704  mu = 0.1744160479215161
+eps=0.01: log lambda_p < (p-2)(mu+eps) holds for p in (2, 2.097]
+p=2.25: E_p A^-(t-1) at t=p is 1/lambda_p = 0.9515; <1 for t up to 2.387
+p=2.5: E_p A^-(t-1) at t=p is 1/lambda_p = 0.8962; <1 for t up to 2.751
+p=3: E_p A^-(t-1) at t=p is 1/lambda_p = 0.7778; <1 for t up to 3.429
+p=4: E_p A^-(t-1) at t=p is 1/lambda_p = 0.5556; <1 for t up to 4.654
+constants_check PASS

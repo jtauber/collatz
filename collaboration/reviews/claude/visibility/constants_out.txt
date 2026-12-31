@@ -1,0 +1,29 @@
+ok   original law has mass 1
+ok   tilted law has mass 1
+ok   original letters: mean 2, variance 2
+ok   tilted letters: mean 4/3, variance 4/9
+ok   tilted mean by direct sum
+ok   P_*(w) = A_w P(w) = 3^-k A_w^2 on 200 random words
+ok   mu = E_* log A_1
+ok   sigma^2 = Var_* log A_1
+ok   original drift = log(3/4) = -d
+ok   v^2 = Var_P of log increment
+     mu=0.174416047922 sigma=0.462098120373 d=0.287682072452 v=0.980258143469 L=0.405465108108
+ok   lambda_p = sum A_e^p/3 = E_* e^{(p-2)S_1} at p = 1.5,2,2.5,3,4.25
+ok   lambda_2 = 1
+     delta=0.01  (log lambda - mu delta - sigma^2 delta^2/2)/delta^3 = -0.040958
+     delta=0.003  (log lambda - mu delta - sigma^2 delta^2/2)/delta^3 = -0.041067
+     delta=0.001  (log lambda - mu delta - sigma^2 delta^2/2)/delta^3 = -0.041098
+ok   log lambda_{2+delta} = mu delta + sigma^2 delta^2/2 + O(delta^3)
+ok   Lundberg exponent 1 for -S under P_* and S under P
+ok   small negative exponential moments < 1 (used in (21), §8.1)
+ok   (22): d'_x/(sigma sqrt(x/mu)) = 1/mu
+ok   sd of one tilted letter is 2/3
+ok   n_T(z) gives (mu n - log T)/(sigma sqrt n) -> z
+ok   Theorem 9 centring (log t)/d and scale v sqrt(log t)/d^(3/2) match (28a)
+ok   int e^x Phi(-x/(sigma s)) dx = exp(sigma^2 s^2/2)
+ok   (19) at s=0 gives slope 2 kappa mu = D (algebra)
+     toy law: E[e^(h-u) 1{X>r e^(h-u)}]=0.333333  L_(h+log r)/r=0.333333  L_(h-log r)/r=0.085786
+ok   (28a): the limit is Phi(z) L_{h+log r}/r
+constants PASS
+nice -n 10 python3 -B constants.py  0.12s user 0.01s system 94% cpu 0.144 total

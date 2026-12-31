@@ -246,13 +246,14 @@
     "CarrySpectrum.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "An explicit power saving from signed Collatz carries",
+   "state": "conditional",
+   "claim": "An explicit power saving from signed Collatz carries. Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound); the 12n and 11n clocks also need TightBarrier (5), otherwise 15n and 14n",
    "promise": 4,
    "reviews": [
-    "Gemini"
+    "Gemini §22",
+    "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "second review",
+   "next": "TightBarrier.md second review (Claude, running)",
    "site": "none"
   },
   {
@@ -280,7 +281,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running): CarrySpectrum depends on its (5)",
    "site": "none"
   },
   {
@@ -419,10 +420,10 @@
    "claim": "One terminal mixture for a range of prefix lengths",
    "promise": 4,
    "reviews": [
-    "Gemini",
-    "Gemini: follow-up coefficients verified (§64)"
+    "Gemini §60, §64",
+    "Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits"
    ],
-   "next": "second review",
+   "next": "audited once survivor.md §§3–4 is (Claude review running); follow-up uniqueness is global by Gemini §64, for ρ near 1",
    "site": "none"
   },
   {
@@ -487,11 +488,13 @@
     "collision/"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook",
    "promise": 5,
-   "reviews": [],
-   "next": "first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads",
+   "reviews": [
+    "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources"
+   ],
+   "next": "second review (Gemini)",
    "site": "none"
   },
   {
@@ -499,11 +502,13 @@
     "collision/visibility/"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "When do ternary digits reveal a large Syracuse density? (paper-length draft)",
    "promise": 5,
-   "reviews": [],
-   "next": "first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads",
+   "reviews": [
+    "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source"
+   ],
+   "next": "Astra: fix the §8.2 slip; second review (Gemini)",
    "site": "none"
   },
   {

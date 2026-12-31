@@ -1,0 +1,22 @@
+n  E_n (exact -> 9 places)  D_{n-1}  cap mass P(max A_i<=1, i<=n)
+1 1.666666667 0.666666667 1/2   [0.0s]
+2 2.142857143 0.476190476 3/8   [0.0s]
+3 2.604431823 0.461574680 3/8   [0.0s]
+4 3.068646232 0.464214408 11/32   [0.0s]
+5 3.534161151 0.465514920 11/32   [0.0s]
+6 4.000329912 0.466168761 169/512   [0.0s]
+7 4.465821342 0.465491430 323/1024   [0.3s]
+E_1 = 5/3 and E_2 = 15/7 exactly
+increments fall then rise: True
+orthogonality ||rho_n - rho_{n-1}||_2^2 = D_{n-1} exact for n <= 7
+J_n >= 0 pointwise and int J_n = D_{n-1} exact for n <= 6
+sum over k of the split masses equals P(C_n) = 3^-n E_n for n <= 7
+p=3 normalised moments: 2.333333 3.264550 4.163629 5.064119 5.947730 6.796931 7.596397
+p=4 normalised moments: 3.148148 4.553444 5.864492 7.163600 8.427850 9.632043 10.755519
+p=5 normalised moments: 4.209877 6.194448 7.944314 9.646794 11.290419 12.847441 14.301285
+p=2.25 normalised moments (float): 1.825920 2.417856 2.993333 3.572281 4.149062 4.718888 5.276865
+p=2.5 normalised moments (float): 1.988651 2.694457 3.380575 4.070140 4.752856 5.419318 6.060763
+energy_check PASS  [0.4s]
+        0.45 real         0.44 user         0.00 sys
+            17907712  maximum resident set size
+             9585048  peak memory footprint

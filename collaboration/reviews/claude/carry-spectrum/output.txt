@@ -1,0 +1,125 @@
+
+== A. Constants of the preamble, (3)-(5), section 3 ==
+p=0.630929753571457 theta=0.9499555271883 rho=0.584962500721 gamma=0.488077132094 mu=0.465714799259
+alpha=theta-1e-4=0.9498555271883  alpha'=theta-1/5000=0.9497555271883
+PASS alpha = 0.9498555271...
+PASS alpha' = 0.9497555271...
+PASS gamma < 0.489  [0.488077]
+PASS theta < 0.95
+PASS rho^p(1+1/rho)=2^theta
+PASS 0.64 log2 3 > 1.014  [1.014376]
+PASS 12 <= 2^{0.001 s} once s >= 3585  [3585.0]
+PASS 0.014*1000*ln2 - ln12 > 1 (onset)
+PASS height exponent coefficient < 2 at s<=n*0.0025  [1.58746]
+PASS height exponent coefficient < 2 at s<=n*0.0050  [1.58996]
+PASS 2n/Q <= 0.013 s at Q=65536, n<=401s  [0.01224]
+PASS 2n/Q <= 0.013 s at Q=32768, n<=201s  [0.01227]
+PASS 2n/Q <= 0.013 s at Q=524288, n<=2401s  [0.00916]
+PASS 2n/Q <= 0.013 s at Q=262144, n<=1201s  [0.00916]
+PASS mu pi^2/2 > 2.25  [2.29821]
+PASS mu pi^4/24 < 2.25^2(1-2.25/12)/2  [1.89020 < 2.05664]
+PASS R(z) <= exp(-2.25 z^2) on a 2001-point grid of [0,1/2]  [min gap/z^2 = 0.04821]
+
+== B. Digit sums: (7) at B=390 and (15) at B=195 ==
+PASS r0 = exp(-2.25*389/169) < 0.00565  [0.0056337]
+PASS D_B <= 1+2r0/(1-r0^3)
+PASS (401/780) log2 D_390 < 0.0085  [0.008310]
+PASS 780 log2(n+1)+5 < 0.0005 s at n=2^40
+PASS shape-cost margin increases beyond 2^40
+PASS pn-s-1 > B(r+1): 400p-1 > 249.6  [251.3719]
+PASS ... with s>=10000 absorbing 1561
+PASS pair weights below 0.137, 0.467, 0.399
+PASS J_00 < 0.009  [0.0088444]
+PASS J_01 < 0.031  [0.0299076]
+PASS J_10 < 0.031  [0.0306997]
+PASS J_11 < 0.064  [0.0626673]
+PASS J from the four bounds < 0.0101  [0.0100267; exact J=0.0098239]
+PASS (201/390) log2(1.0101) < 0.0075  [0.007472]
+PASS 390 log2(n+1)+5 < 0.0005 s (n=2^40)
+PASS section 9.3 count fit: 200p-1 > 124.8 with margin
+
+== C. Sections 5-6 and 9.3: (10), (11), (13) ==
+PASS 1-theta-0.009 > 0.041  [0.041044]
+PASS 1-theta-0.008 > 0.042  [0.042044]
+PASS 0.041 floor(n/400) >= 0.000102 n for n >= 82000
+PASS 0.042 floor(n/200) > 0.000205 n for n >= 8400
+PASS beta, beta' > 0.949
+PASS 0.34^6/16 < 0.000097  [0.00009655]
+PASS (11): beta+e_0 = theta+0.0001
+PASS (11): delta=0.7 e_0 n <= s/2
+PASS (11): width n-delta >= n/1.01
+PASS (11): low-total factor 1-0.7*0.949 < 0.336
+PASS (11): high-total factor 0.3423
+PASS (11): absorption slack 0.0077
+PASS (11): log2(1+8n) < 0.007 e_(last) n at 2^40
+PASS (11): beta+e_final < target exponent  [e_final=0.0000010609418750]
+PASS (11): 1.01^5 < 2
+PASS (11): 6n+5(n+n/400) < 12n
+PASS (11): halving exponent gap a-b = 0.000002000000000000000000000000000000000000000000000000000000
+PASS (11): (3/2)^(n+s) << 2^(0.7n-2)
+PASS (13): beta+e_0 = theta+0.0001
+PASS (13): delta=0.7 e_0 n <= s/2
+PASS (13): width n-delta >= n/1.01
+PASS (13): low-total factor 1-0.7*0.949 < 0.336
+PASS (13): high-total factor 0.3423
+PASS (13): absorption slack 0.0077
+PASS (13): log2(1+8n) < 0.007 e_(last) n at 2^40
+PASS (13): beta+e_final < target exponent  [e_final=0.00000457690625]
+PASS (13): 1.01^4 < 2
+PASS (13): 6n+4(n+n/200) < 11n
+PASS (13): halving exponent gap a-b = 0.000005000000000000000000000000000000000000000000000000000000
+PASS (13): (3/2)^(n+s) << 2^(0.7n-2)
+PASS e_4' = 0.00000457690625 exactly
+PASS Paper 2 Thm 2 gives the base excess <1e-4 first at j=9  [(4/9)^9/10=6.766e-5]
+PASS fallback clocks: 15n for (1), 14n for (13)
+
+== D. (16): x <= exp(-0.0129/tau) and log2 D_B/(2B) <= 2 tau e^{-0.0129/tau} ==
+PASS (16) at tau=2.500e-03, B=390  [ratio actual/claimed=0.722]
+PASS (16) at tau=2.494e-03, B=390  [ratio actual/claimed=0.733]
+PASS (16) at tau=2.288e-03, B=426  [ratio actual/claimed=0.722]
+PASS (16) at tau=2.000e-03, B=487  [ratio actual/claimed=0.725]
+PASS (16) at tau=1.287e-03, B=757  [ratio actual/claimed=0.710]
+PASS (16) at tau=1.000e-03, B=975  [ratio actual/claimed=0.692]
+PASS (16) at tau=5.000e-04, B=1950  [ratio actual/claimed=0.638]
+PASS (16) at tau=2.000e-04, B=4875  [ratio actual/claimed=0.501]
+PASS (16) at tau=1.000e-04, B=9750  [ratio actual/claimed=0.334]
+PASS (16) at tau=1.000e-05, B=97500  [ratio actual/claimed=0.000]
+PASS (16) at tau=2.400e-03, B=406  [ratio actual/claimed=0.725]
+PASS (16) at tau=1.730e-03, B=563  [ratio actual/claimed=0.721]
+PASS (16) at tau=3.601e-04, B=2707  [ratio actual/claimed=0.601]
+PASS width at tau=1/1000 below 5e-9  [4.99610e-9]
+PASS B stops fit: 0.975*0.64=0.624 < p-1/400
+
+== E1-E3. Actual translates: (1.x) phase product, (5.1) arc, Fejer step, tilt count ==
+PASS orientation product |E(e(hZ)|R)| = prod cos(pi z_i): 118260 (record,h) pairs
+PASS translate identity (5.1) exact for 78080 sources in 25 translates
+PASS Fejer chain maxP <= (pi^2/4K)(1+2 sum C_h) <= (32/H) sum C_h on 14985 records  [max ratio maxP/bound = 0.405]
+PASS tilt conversion in (10) on 100 (translate, delta) cases
+   E1-E3 time 0.9s
+
+== E4. Carry digits, (7) quadratic cost and (14) ==
+PASS 4359 digits integral, |d|<=6, recursion nu_(i+2)=4nu_i-3^j d_i; 169-bound holds
+PASS (14) holds in 5200 exact tests (Collatz-generated and arbitrary rational z)
+
+== E5. Injection lemma algebra on actual small collisions ==
+PASS 19753792 digit lists, 416 collisions below the onset; every proof step holds  [54 with gcd r>1; rad<=6|abg|/r^2 in 416/416]
+PASS section 10 example: residues (0,0),(-1,-4), both carries 0
+   E5 time 64.6s
+
+== E6. Affine bound used in sections 6 and halving ==
+PASS c/2^t <= (3/2)^w - 1 (3000 random words); image spread <= 2^(lam w - s)+(3/2)^(n+s)+2  [max spread/bound 0.994]
+
+== E8. (6) with real cosines on whole segments, B in {2,5,195,390} ==
+PASS (6) chain m^B <= E[1_E prod R^(B-1)] <= E[1_E exp(-2.25(B-1)sum z^2)] in 8064 cases  [max B log m - log RHS = 0.000]
+
+== E9. Support sum behind (15), exact transfer DP ==
+PASS sum over supports <= (1+J)^m for m<=300 (bounds and exact J)  [actual growth per site at m=300: 1.009914 vs 1+J=1.010027]
+
+== E10. Rotation lower bound in section 11 ==
+PASS #{k=ceil(pt) words with 3^(a_i) >= 2^i at every prefix} >= C(t,k)/t for t<=22
+
+93 checks, 0 failures, 94.8s total
+
+# /usr/bin/time -l (nice -n 10, single core):
+       94.85 real        92.90 user         0.82 sys
+            22970368  maximum resident set size

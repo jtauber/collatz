@@ -1,0 +1,6 @@
+tilted:   E_*[(inf S)^+] in [0.174366, 0.174418], trapezoid 0.1743918 ; mu = 0.1744160
+tilted:   E_*[W] in [0.50773, 0.50973]  (W = sup_n -S_n, the tight term in (13))
+original: E_P[(inf T)^+] in [0.286822, 0.287968] ; d = 0.2876821
+P(W_- < 0.5): [0.511948, 0.511948]  P(W_- < 5): [0.994470, 0.994470]
+normalisation PASS
+nice -n 10 ./normalisation  44.48s user 0.48s system 97% cpu 45.879 total

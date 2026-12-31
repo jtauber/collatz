@@ -1,0 +1,14 @@
+B 1 words 154 passage 261340851/268435456 match
+B 9/8 words 224 passage 259571127/268435456 match
+B 5/4 words 224 passage 1034879349/1073741824 match
+B 3/2 words 443 passage 1007885763/1073741824 match
+B 2 words 153 passage 60014259/67108864 match
+B 9/4 words 223 passage 58244535/67108864 match
+B 27/8 words 384 passage 217405863/268435456 match
+12 0.59531934 manuscript 0.59531934 match  (p-1/2)*sqrt(n) = 0.3302
+48 0.55999505 manuscript 0.55999505 match  (p-1/2)*sqrt(n) = 0.4157
+192 0.53231753 manuscript 0.53231753 match  (p-1/2)*sqrt(n) = 0.4478
+768 0.51648797 manuscript 0.51648797 match  (p-1/2)*sqrt(n) = 0.4569
+1536 0.51169890 manuscript 0.51169890 match  (p-1/2)*sqrt(n) = 0.4585
+passage_check PASS  0.3 s
+nice -n 10 python3 -B passage_check.py  0.34s user 0.01s system 96% cpu 0.362 total

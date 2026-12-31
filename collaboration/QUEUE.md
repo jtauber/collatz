@@ -4,14 +4,10 @@ Built by `python3 collaboration/queue.py` from the status headers in the notes a
 
 Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.
 
-## Needs a first review (24)
+## Needs a first review (20)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
-| [`astra-31/exits.md`](astra-31/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | none | Check the restart and merger arguments, the short-word limit and the rational interval for the Haar term. Test the excess on an independent implementation. | yes | none |
-| [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | none | Audit the fixed forward clock argument in §3 and both endpoint estimates. Check the coefficient by the independent route in §5. | yes | none |
-| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | none | first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads | yes | none |
-| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | none | first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads | yes | none |
 | [`reviews/claude/exits/exits.md`](reviews/claude/exits/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | none | Check the restart and merger arguments, the short-word limit and the rational interval for the Haar term. Test the excess on an independent implementation. | no | none |
 | [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) | The two votes at the same endpoint | 3 | none | first review (status uncertain: Astra to confirm) | yes | none |
@@ -33,13 +29,16 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 
-## Needs a second review (16)
+## Needs a second review (19)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
-| [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries | 4 | Gemini | second review | yes | none |
+| [`astra-31/exits.md`](astra-31/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | Gemini, 31 Dec, no error in §§1–6 / Eqs. (1)–(10); independent ternary-trie B_m (m=1..12) + Eq. (7) + Eq. (9) (Y=1..300) + §5.1 tails verified (GEMINI_CHECKS.md §65) | Claude to complete second review ((5)–(6), (10), and comparison with Weaver 176, 178). | yes | none |
+| [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66) | Claude to complete second review (fixed forward clock in §3, endpoint estimates, and §5 check). | yes | none |
+| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources | second review (Gemini) | yes | none |
+| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source | Astra: fix the §8.2 slip; second review (Gemini) | yes | none |
 | [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini | second review | yes | none |
-| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini; Gemini: follow-up coefficients verified (§64) | second review | yes | none |
+| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits | audited once survivor.md §§3–4 is (Claude review running); follow-up uniqueness is global by Gemini §64, for ρ near 1 | yes | none |
 | [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression | 3 | Gemini | second review | yes | none |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock | 3 | Gemini | second review | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini | second review | yes | none |
@@ -47,18 +46,19 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window | 3 | Gemini | second review | yes | none |
 | [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477 | 3 | Gemini | second review | yes | none |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant | 3 | Gemini | second review | yes | none |
-| [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance | 3 | Gemini | second review | yes | none |
+| [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance | 3 | Gemini | second review (Claude, running): CarrySpectrum depends on its (5) | yes | none |
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review | yes | none |
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini | second review | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | yes | none |
 
-## Audited or conditional, not yet on the site (6)
+## Audited or conditional, not yet on the site (7)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
 | [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63) | Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias). | yes | none |
+| [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries. Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound); the 12n and 11n clocks also need TightBarrier (5), otherwise 15n and 14n | 4 | Gemini §22; Claude (CarrySpectrumReview.md), no error; 93 checks pass | TightBarrier.md second review (Claude, running) | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed | Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md | yes | none |
 | [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md), [`first-drop/onebit/trace.md`](first-drop/onebit/trace.md) | How exceptional failure of the one-bit test is | – | Claude (ChainReview.md); Gemini §40 | Astra: one plain paragraph for a Results card on the one-bit family | yes | none |

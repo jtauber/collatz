@@ -1,0 +1,12 @@
+built depths 0..8 in 18.9 s
+ok   mass one and projections, depths 1..8
+ok   M_2(1) = 5/3, M_2(2) = 15/7 exactly
+ok   M_2(3) = 2.604432, M_2(4) = 3.068646 as quoted
+     M_2(n), n=0..8: 1.000000 1.666667 2.142857 2.604432 3.068646 3.534161 4.000330 4.465821 4.931742
+     increments I_n = M_2(n+1)-M_2(n): 0.666667 0.476190 0.461575 0.464214 0.465515 0.466169 0.465491 0.465921
+ok   M_3(n+1) >= (9/7) M_3(n); ratios 3.0000 1.7988 1.6398 1.5638 1.5101 1.4693 1.4369 1.4127
+ok   rho_n <= 3^n (max rho_n: 1.000 2.000 3.143 4.797 7.269 10.978 16.527 24.849 37.335 )
+ok   (34) pathwise on 1585 words (length <= 5, sum <= 12); wrong-end control fails on 1520
+ok   (30) at finite depth on 6744 (word, theta) splits
+density_check PASS  21.0 s
+nice -n 10 python3 -B density_check.py 8  20.41s user 0.25s system 98% cpu 21.004 total

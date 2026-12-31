@@ -1,0 +1,27 @@
+---- Monte Carlo (seed 12345) ----
+n=5, pairs=24000000, collisions=349005; P(C_n) observed 0.014542 vs 3^-n E_n = 0.014544 (z = -0.08)
+k  observed  expected D_{n-k-1}/E_n (k<n), 1/E_n (k=n)
+0 46063 45970.5
+1 45998 45842.0
+2 45669 45581.4
+3 46953 47024.7
+4 66019 65834.6
+5 98303 98751.9
+chi-square 3.55 on 5 degrees of freedom
+first shared letter given K>=1: observed frequency vs 3*4^-e
+1 0.7507 0.7500
+2 0.1873 0.1875
+3 0.0466 0.0469
+4 0.0117 0.0117
+chi-square 2.24 on 4 degrees of freedom (letters 1..4 and >=5)
+residual cell law at r=2: observed vs 3^-r J_r/D_(r-1)
+0 0.0000 0.0000
+1 0.1400 0.1407
+2 0.5641 0.5626
+3 0.0000 0.0000
+4 0.0507 0.0505
+5 0.0351 0.0352
+6 0.0000 0.0000
+7 0.0085 0.0088
+8 0.2015 0.2022
+chi-square 0.80 on 5 degrees of freedom; [45s]
