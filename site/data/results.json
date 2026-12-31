@@ -63,6 +63,30 @@
         "collaboration/GEMINI_CHECKS.md"
       ],
       "ref": "44dcb8ff60880442044ca2107ec6cda436fe2d03"
+    },
+    {
+      "id": "survivor-sharp",
+      "topic": "Survivor histories",
+      "title": "The best band mixture for each prefix length",
+      "badge": "audited",
+      "statement": "The result above uses one mixture of terminal bands for every prefix length <i>j</i> at once. If the mixture may depend on <i>j</i>, the best constant is now known exactly. With <i>b</i> bands, as <i>j</i> → ∞ with <i>j</i>/<i>r</i> → 0, the best total variation distance on the first <i>j</i> halving counts, divided by (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup>, tends to <strong>0.140045… for one band, 0.0168116… for two and 0.00165021… for three</strong>. In general the limit is the smallest value of ½<i>c</i>∫|<i>P</i><sub>2<i>b</i></sub> + <i>a</i><sub>1</sub><i>P</i><sub>1</sub> + … + <i>a</i><sub>2<i>b</i>−1</sub><i>P</i><sub>2<i>b</i>−1</sub>| d<i>γ</i>. Here <i>γ</i> is the χ²₃ law, <i>P</i><sub><i>i</i></sub> are its monic orthogonal polynomials, and <i>c</i> = (2<i>b</i> + 1)!/(4<i>b</i> + 1)!. Near-optimal mixtures are rigid. Every band must sit at a bounded scaled height, even one with vanishing weight. The final heights must approach the <i>b</i>-point Gaussian quadrature rule of χ²₃.",
+      "context": [
+        "Now suppose one mixture must serve every prefix length from <i>m</i> to <i>j</i>, with <i>m</i>/<i>j</i> → ρ. The best worst-case scaled distance is continuous and strictly decreasing in ρ, and both ends of the range are always the worst. For one band it falls from 0.175076… at ρ = 0, the constant of the single-mixture construction above, to 0.140045… at ρ = 1. At ρ = ½ it is about 0.14477."
+      ],
+      "checked": "Proved by Astra. Claude's reviews re-derived every claim in both notes and recomputed every constant independently, to 60 and 40 digits. They also checked the limit for one and two bands against a continuum computation, and for one band against the actual walk (0.1397 by extrapolation, against 0.1400). Gemini reviewed both notes with the same outcome.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "files": [
+        "collaboration/astra-31/survivor.md",
+        "collaboration/astra-31/constants.py",
+        "collaboration/astra-31/windows.md",
+        "collaboration/astra-31/windows.py",
+        "collaboration/SurvivorReview.md",
+        "collaboration/WindowsReview.md",
+        "collaboration/reviews/claude/survivor",
+        "collaboration/reviews/claude/windows",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "65b1cb44890b12ff3b933361a8228ac211ca4fae"
     }
   ]
 }
