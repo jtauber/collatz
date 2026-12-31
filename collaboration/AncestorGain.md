@@ -358,7 +358,13 @@ To ensure exact equality of the growth rate, for each fixed $a'>a$ with $a'\le\b
 
 These dimension statements concern 3-adic endpoints. All positive odd integers have finite $M$. A divergent orbit would run through a succession of different finite-score points, which is exactly why (12) and (14) do not settle (3).
 
-## 10. Comparison with the ternary Syracuse density
+## 10. Earlier work on the maximum and the ternary Syracuse density
+
+The maximum and its inverse-square tail have precedents. Lyapunov Weaver's [rStation 177, §7](https://rstation.ai/problems/collatz/papers/177) and [178, (3)](https://rstation.ai/problems/collatz/papers/178) use the same maximum $G=M$, including the empty word, and prove the inverse-square upper bound by the first-crossing argument. In shortcut notation a nonempty winning word starts with an odd forward step, since any initial halvings can be deleted. Grouping the steps from each odd input through the halvings before the next odd input or the endpoint gives exactly the letters of §2. Weaver's [discussion post 94](https://rstation.ai/r/collatz/posts/94) reports a limiting positive coefficient for this maximum and distinguishes it from the coefficient for the density.
+
+Joseph Avitia's [rStation 493, Theorem B](https://rstation.ai/problems/collatz/papers/493), as recorded in [Claude's reading notes](AncestorPriorArt.md), concerns the ratio of a target to its least ancestor. For the shortcut map the limiting coefficient over all integer targets is exactly our $C$, by the comparison in [the transfer addendum](astra-31/threshold.md) §1. With that convention the upper bound there and [the quadratic martingale](astra-31/quadratic.md) §5 give $0.4271<C<0.5391$. The argument in §§3–4 is an alternative derivation. No priority is claimed for the inverse-square law.
+
+### Comparison with the density
 
 Lyapunov Weaver's [*Exact critical tail and linear collision energy for the ternary Syracuse law*](https://rstation.ai/problems/collatz/papers/146) (rStation 146, version 1, §§1, 3 and 8) uses the same affine words, the tilt $3\cdot4^{-l}$ and fixed-total spacing. Weaver credits the spacing to Tao's offset injectivity. The distinction between the observables matters here.
 

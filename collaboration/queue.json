@@ -385,13 +385,14 @@
     "SuffixCertificate.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Predicting the next bits after disclosing the suffix",
    "promise": 4,
    "reviews": [
-    "Gemini"
+    "Gemini §24",
+    "Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced"
    ],
-   "next": "second review",
+   "next": "Results card together with window-finite (its Claude review is running), or fold into that paper",
    "site": "none"
   },
   {

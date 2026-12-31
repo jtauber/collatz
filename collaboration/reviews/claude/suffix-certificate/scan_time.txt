@@ -1,0 +1,1 @@
+nice -n 10 /private/tmp/claude-501/s/794034561327/scratchpad/suffixrev/scan >  1.59s user 0.03s system 86% cpu 1.867 total

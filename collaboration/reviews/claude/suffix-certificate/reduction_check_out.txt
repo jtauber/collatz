@@ -1,0 +1,2 @@
+Part A: 164538 source identities, 3624 cells, 35328 label counts matched exactly
+Part B: 40 random full-scale sources (N=517) checked exactly
