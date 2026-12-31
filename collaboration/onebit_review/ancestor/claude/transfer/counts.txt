@@ -1,0 +1,2 @@
+Y=65536 X=4 m=14: 93 short first-passage words, 65 maximal cylinders, 868 short hits, 1096 hits in total
+Y=65536 X=8 m=13: 34 short first-passage words, 28 maximal cylinders, 171 short hits, 295 hits in total

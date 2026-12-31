@@ -157,7 +157,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "The exact number of terminal height bands that reproduce a prefix",
-   "promise": null,
+   "promise": 2,
    "reviews": [
     "Claude (BandsReview.md)",
     "Gemini, only the part used by hierarchy.md (§49)"
@@ -233,7 +233,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Gemini"
    ],
@@ -247,7 +247,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "An explicit power saving from signed Collatz carries",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Gemini"
    ],
@@ -261,7 +261,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Comparing two crossings in effective interval compression",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -275,7 +275,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Effective interval compression with a six-bit allowance",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -289,7 +289,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Two odd counts and an explicit estimate up to the 12/11 clock",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -303,7 +303,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "A shorter elementary clock and a smaller all-scale constant",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -317,7 +317,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "A flat barrier for halving in one window",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -331,7 +331,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Explicit finite interval covers for the shortcut map",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -345,7 +345,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Four odd-count stops at a variable second observation time",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -359,7 +359,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -373,7 +373,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Priority check on the matching halving exponent",
-   "promise": null,
+   "promise": 2,
    "reviews": [
     "Gemini"
    ],
@@ -387,7 +387,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Predicting the next bits after disclosing the suffix",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Gemini"
    ],
@@ -401,7 +401,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Sharp TV constants and rigidity for short terminal bands",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Gemini"
    ],
@@ -415,7 +415,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "One terminal mixture for a range of prefix lengths",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Gemini"
    ],
@@ -429,7 +429,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Cancelling the first-order prefix error by choosing a terminal height",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -443,7 +443,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "A same-placement test using one cell's high-bit energy",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -457,7 +457,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "All final-one translations can coexist with no strict win",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Gemini"
    ],
@@ -471,7 +471,7 @@
    "author": "Astra",
    "state": "in review",
    "claim": "Lean coverage for the one-bit and Sharma arguments",
-   "promise": null,
+   "promise": 2,
    "reviews": [
     "Gemini"
    ],
@@ -510,7 +510,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "A quantitative second window",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -522,7 +522,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "The limiting law of the two populations at a first-descent tie",
-   "promise": null,
+   "promise": 3,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -534,7 +534,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Which last-one translations survive the full-period construction",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -546,7 +546,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "The two votes at the same endpoint",
-   "promise": null,
+   "promise": 3,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -558,7 +558,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "A forbidden interval for the two last-bit populations",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -570,7 +570,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "One bit with a geometric prior",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -582,7 +582,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Two walks, a sharp error term and the size of every jump",
-   "promise": null,
+   "promise": 3,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -594,7 +594,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "How much of the last bit is visible in an initial segment",
-   "promise": null,
+   "promise": 3,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -606,7 +606,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Recovering the two votes from the terminal states",
-   "promise": null,
+   "promise": 3,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -616,11 +616,11 @@
     "COLLATZ_ASTRA.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "superseded",
    "claim": "Can a surviving parity word bias the next few steps?",
-   "promise": null,
+   "promise": 1,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "",
    "site": "none"
   },
   {
@@ -630,7 +630,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Paper 2 priority audit and a stronger conditional law",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -642,9 +642,9 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Reusing the audited five-rise cap at 122 bits",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "cross-link to the audited Five202 (100/143) and the open Five329",
    "site": "none"
   },
   {
@@ -793,7 +793,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "Can the last parity alone improve first-descent prediction?",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review: the setting that chain, trace, closure and erasure use",
    "site": "none"
@@ -805,7 +805,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "A full-period obstruction with one future parity fixed",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
@@ -817,7 +817,7 @@
    "author": "Astra",
    "state": "draft",
    "claim": "A joint arithmetic identity for actual Collatz votes",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
    "next": "first review (status uncertain: Astra to confirm)",
    "site": "none"
