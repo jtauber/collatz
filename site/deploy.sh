@@ -21,6 +21,8 @@ if ! report=$(python3 -I -B site/check.py "$out"); then
     printf '%s\n' "$report"; echo "site check failed: not deploying" >&2; exit 1
 fi
 printf '%s\n' "$report" | grep '^\['
+# Every GitHub file link must exist at the commit it is pinned to
+python3 -I -B site/check_refs.py || { echo "pinned file links broken: not deploying" >&2; exit 1; }
 touch "$out/.nojekyll"    # serve the files as they are, without Jekyll
 echo collatz.jtauber.com > "$out/CNAME"    # the custom domain; Pages reads it from the branch
 
