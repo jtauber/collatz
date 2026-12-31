@@ -900,6 +900,23 @@
    ],
    "next": "",
    "site": "none"
+  },
+  {
+   "paths": [
+    "../paper/runs.md"
+   ],
+   "author": "Claude",
+   "kind": "paper",
+   "number": "1",
+   "state": "in paper",
+   "claim": "A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs (141 if every n below 2^71 reaches 1)",
+   "promise": null,
+   "reviews": [
+    "Every Lean proof audited by an agent other than its author (passes 11–13)",
+    "Fresh-clone build of the tag papers-v1, 31 Dec, Lean's three standard axioms only"
+   ],
+   "next": "James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK",
+   "site": "papers#paper-1"
   }
  ],
  "exclude": [
