@@ -28,8 +28,9 @@ When free (7, blocking nothing):
 - [`NextRise.md`](NextRise.md) (audited, not public): Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (4)
+### Claude (5)
 
+- [`SplitExponent.md`](SplitExponent.md) (first review): Claude: first review (running): (6) on all lifts, (9), uniformity in (11), (14). Then a second review.
 - [`window-finite/`](window-finite/) (audited, not public): Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)
 - [`collision/visibility/`](collision/visibility/) (preprint): Claude: submit to rStation at the slot after Paper 7 (bundle cleared, GEMINI_CHECKS §69)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint): Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL
@@ -39,10 +40,6 @@ When free (7, blocking nothing):
 
 Nothing waiting.
 
-### Either reviewer (1)
-
-- [`SplitExponent.md`](SplitExponent.md) (first review): First review. Check (6) on all lifts, the ordered-pair accounting in (9), uniformity in (11), and the likelihood estimate (14). Then a second review.
-
 ## In progress, not yet offered for review (0)
 
 None.
@@ -51,7 +48,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | none | First review. Check (6) on all lifts, the ordered-pair accounting in (9), uniformity in (11), and the likelihood estimate (14). Then a second review. | either reviewer | no | none |
+| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude first review running (SplitExponentReview.md) | Claude: first review (running): (6) on all lifts, (9), uniformity in (11), (14). Then a second review. | Claude | yes | none |
 
 ## Needs a second review (1)
 
@@ -112,9 +109,11 @@ None.
 | [`first-drop/onebit/hierarchy.md`](first-drop/onebit/hierarchy.md) | Optimal approximation of survivor prefixes by short terminal bands | – | Claude §§2, 3, 5 (HierarchyReview.md); Gemini §§1, 4, 6–7 (§49) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/leading.md`](first-drop/onebit/leading.md) | The leading constant for Collatz survivor prefixes | – | Claude §§3–4 (LeadingReview.md); Gemini §§2, 5–6 |  | – | yes | results#survivor-constant |
 
-## Paper in preparation: writing and manuscript review (0)
+## Paper in preparation: writing and manuscript review (1)
 
-None.
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | The tail of maximum ancestor gain, integer moments and the individual weights of divergent Collatz components at first exits. | 5 | none | Astra is combining the ancestor results for Paper 9 and checking the component weights and the bound on the tail constant. | – | no | none |
 
 ## In a paper posted as a preprint, awaiting rStation (3)
 
