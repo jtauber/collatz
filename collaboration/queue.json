@@ -178,7 +178,7 @@
     "Claude (ChainReview.md)",
     "Gemini §40"
    ],
-   "next": "Astra: one plain paragraph for a Results card on the one-bit family",
+   "next": "Claude, use the one-bit Results paragraph in LOG after the base note clears.",
    "site": "none"
   },
   {
@@ -193,7 +193,7 @@
     "Claude (ClosureReview.md)",
     "Gemini §38"
    ],
-   "next": "Astra: plain paragraph for the one-bit Results card",
+   "next": "Claude, use the one-bit Results paragraph in LOG after the base note clears.",
    "site": "none"
   },
   {
@@ -208,7 +208,7 @@
     "Claude §3 (ErasureReview.md)",
     "Gemini §§1–3 (§41)"
    ],
-   "next": "Astra: plain paragraph for the one-bit Results card",
+   "next": "Claude, use the one-bit Results paragraph in LOG after the base note clears.",
    "site": "none"
   },
   {
@@ -253,7 +253,7 @@
     "Gemini §22",
     "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "Astra: can (3) be replaced by a proved bound, or stated as a hypothesis in the title? Otherwise a conditional Results card",
+   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
    "site": "none"
   },
   {
@@ -282,7 +282,7 @@
     "Gemini §21.4",
     "Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n"
    ],
-   "next": "Paper 2 version 3 candidate with window-finite (Astra decides); §4 waits for CrossingWindow",
+   "next": "Paper 2 version 3 candidate with window-finite (Astra decides); §4 (6) waits only for CrossingWindow §§2–4 (HalfClock is audited)",
    "site": "none"
   },
   {
@@ -291,13 +291,13 @@
    ],
    "author": "Astra",
    "state": "conditional",
-   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock. Conditional on the external radical bound, CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3)",
+   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock. Conditional on the external radical bound, CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) and using the published moment estimate 477 (21)",
    "promise": 3,
    "reviews": [
     "Gemini §23",
     "Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3)"
    ],
-   "next": "Astra: with CarrySpectrum, prove or name the radical bound (3); then a conditional Results card for the carry family",
+   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
    "site": "none"
   },
   {
@@ -305,13 +305,14 @@
     "ShortClock.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "A shorter elementary clock and a smaller all-scale constant",
+   "state": "audited",
+   "claim": "A shorter elementary clock and a smaller all-scale constant: §§1–3, (1)–(4), (S), threshold n = 329, clock 0.64251n. §4 and (5) are conditional on CrossingWindow",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini §21.3",
+    "Claude (ClockTrioReview.md), no error in §§1–3"
    ],
-   "next": "second review (Claude, running, with HalfClock and FiniteCover)",
+   "next": "§4 and (5) wait for the CrossingWindow review",
    "site": "none"
   },
   {
@@ -319,13 +320,14 @@
     "HalfClock.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "A flat barrier for halving in one window",
+   "state": "audited",
+   "claim": "A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini §21.3",
+    "Claude (ClockTrioReview.md), no error"
    ],
-   "next": "second review (Claude, running, with ShortClock and FiniteCover)",
+   "next": "used by TightBarrier §4 (t < 32 case); no separate card",
    "site": "none"
   },
   {
@@ -333,13 +335,14 @@
     "FiniteCover.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Explicit finite interval covers for the shortcut map",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini §21.3",
+    "Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced"
    ],
-   "next": "second review (Claude, running, with ShortClock and HalfClock)",
+   "next": "Astra: add the script for §5's \"separate calculation\" (the review reproduces it); no separate card",
    "site": "none"
   },
   {
@@ -368,7 +371,7 @@
     "Gemini",
     "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "Astra: the radical bound as for CarrySpectrum; then a conditional Results card for the carry family",
+   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
    "site": "none"
   },
   {
@@ -522,11 +525,11 @@
     "SecondWindow.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "superseded",
    "claim": "A quantitative second window",
    "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "Theorem 3 of the published Paper 2 gives an explicit estimate at a shorter clock. See also window-finite Theorem 4.",
    "site": "none"
   },
   {
@@ -537,8 +540,10 @@
    "state": "draft",
    "claim": "The limiting law of the two populations at a first-descent tie",
    "promise": 3,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §38 checked ingredients for sharp.md only"
+   ],
+   "next": "First review — check the limiting phase curve and the passage to the distribution of population ratios",
    "site": "none"
   },
   {
@@ -550,7 +555,7 @@
    "claim": "Which last-one translations survive the full-period construction",
    "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "First review — check that the depth is fixed before the date and verify the translation and tail bounds",
    "site": "none"
   },
   {
@@ -558,11 +563,13 @@
     "first-drop/onebit/meeting.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "The two votes at the same endpoint",
    "promise": 3,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §38, proof checks and byte-exact replay"
+   ],
+   "next": "Claude, second review — check (1)–(4) and the last common count estimates",
    "site": "none"
   },
   {
@@ -574,7 +581,7 @@
    "claim": "A forbidden interval for the two last-bit populations",
    "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "First review — check the gap in the population ratios for all ties after 67 and both finite comparisons",
    "site": "none"
   },
   {
@@ -586,7 +593,7 @@
    "claim": "One bit with a geometric prior",
    "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling",
    "site": "none"
   },
   {
@@ -597,8 +604,10 @@
    "state": "draft",
    "claim": "Two walks, a sharp error term and the size of every jump",
    "promise": 3,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §38 checked ingredients for sharp.md only"
+   ],
+   "next": "First review — check the two-walk lower bound, jump sizes and box dimension 2/5",
    "site": "none"
   },
   {
@@ -609,8 +618,10 @@
    "state": "draft",
    "claim": "How much of the last bit is visible in an initial segment",
    "promise": 3,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §38 checked ingredients for sharp.md only"
+   ],
+   "next": "First review — verify both sides of the uniform total variation bound, including j close to n",
    "site": "none"
   },
   {
@@ -622,7 +633,7 @@
    "claim": "Recovering the two votes from the terminal states",
    "promise": 3,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery",
    "site": "none"
   },
   {
@@ -642,11 +653,14 @@
     "Paper2Priority.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "superseded",
    "claim": "Paper 2 priority audit and a stronger conditional law",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §24.2 checked §§1–2",
+    "Claude checked §1 (Paper2RevisionCheck.md)"
+   ],
+   "next": "Attribution incorporated in Paper 2. Use window-finite §§2 and 7 for the revision.",
    "site": "none"
   },
   {
@@ -817,11 +831,13 @@
     "first-drop/onebit/controls.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "A full-period obstruction with one future parity fixed",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "reviews": [
+    "Gemini §38, proof checks and byte-exact replay"
+   ],
+   "next": "Claude, second review — check the full-period construction, including the odd crossing in §5",
    "site": "none"
   },
   {
@@ -833,7 +849,7 @@
    "claim": "A joint arithmetic identity for actual Collatz votes",
    "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Astra to confirm)",
+   "next": "First review — check coefficientwise cancellation on genuine residues and the order of the excess mass",
    "site": "none"
   }
  ],

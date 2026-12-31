@@ -1,0 +1,61 @@
+B. HalfClock: words with S_i > -0.64 for all 1<=i<=n (exact test 3^(25a+16) > 2^(25i))
+  n=   31: flat survivors 2^   26.150, /(504F) = 0.0365, (survivors + 2^0.65n)/(512F) = 0.0365, worst per-weight ratio 0.0590
+  n=   32: flat survivors 2^   27.042, /(504F) = 0.0367, (survivors + 2^0.65n)/(512F) = 0.0366, worst per-weight ratio 0.0595
+  n=   40: flat survivors 2^   34.317, /(504F) = 0.0406, (survivors + 2^0.65n)/(512F) = 0.0401, worst per-weight ratio 0.0619
+  n=   50: flat survivors 2^   43.442, /(504F) = 0.0435, (survivors + 2^0.65n)/(512F) = 0.0428, worst per-weight ratio 0.0616
+  n=   64: flat survivors 2^   56.316, /(504F) = 0.0466, (survivors + 2^0.65n)/(512F) = 0.0458, worst per-weight ratio 0.0661
+  n=  100: flat survivors 2^   89.736, /(504F) = 0.0526, (survivors + 2^0.65n)/(512F) = 0.0517, worst per-weight ratio 0.0684
+  n=  128: flat survivors 2^  115.825, /(504F) = 0.0533, (survivors + 2^0.65n)/(512F) = 0.0525, worst per-weight ratio 0.0700
+  n=  200: flat survivors 2^  183.447, /(504F) = 0.0606, (survivors + 2^0.65n)/(512F) = 0.0596, worst per-weight ratio 0.0723
+  n=  256: flat survivors 2^  236.188, /(504F) = 0.0638, (survivors + 2^0.65n)/(512F) = 0.0628, worst per-weight ratio 0.0731
+  n=  329: flat survivors 2^  305.022, /(504F) = 0.0651, (survivors + 2^0.65n)/(512F) = 0.0641, worst per-weight ratio 0.0742
+  n=  400: flat survivors 2^  372.048, /(504F) = 0.0651, (survivors + 2^0.65n)/(512F) = 0.0641, worst per-weight ratio 0.0748
+  n=  512: flat survivors 2^  477.936, /(504F) = 0.0663, (survivors + 2^0.65n)/(512F) = 0.0653, worst per-weight ratio 0.0758
+  n=  700: flat survivors 2^  655.809, /(504F) = 0.0644, (survivors + 2^0.65n)/(512F) = 0.0634, worst per-weight ratio 0.0768
+  n= 1024: flat survivors 2^  962.870, /(504F) = 0.0689, (survivors + 2^0.65n)/(512F) = 0.0678, worst per-weight ratio 0.0781
+  n= 1500: flat survivors 2^ 1414.255, /(504F) = 0.0704, (survivors + 2^0.65n)/(512F) = 0.0693, worst per-weight ratio 0.0792
+  n= 2048: flat survivors 2^ 1934.177, /(504F) = 0.0714, (survivors + 2^0.65n)/(512F) = 0.0703, worst per-weight ratio 0.0799
+C. HalfClock section 1: for x >= 2^(0.65n), any S_i <= -0.64 forces T^i x < x/2 (random starts)
+  140000 random starts, 137450 touched the flat barrier; all of those had halved there
+A. ShortClock: shifted paired barrier of Paper 2 (6.1), exact counts
+  n=  128 delta=  0.000: survivors 2^ 123.568, (2) worst ratio 3.27e-04, (3) ratio 4.29e-05, min d' -6.759, classes   74 (max 2 per i), class sum 0.0026 and 4*sum_i 0.0066 vs 1/8, float margin 1.7e-04  [0.0s]
+  n=  128 delta=  1.000: survivors 2^ 124.085, (2) worst ratio 3.19e-04, (3) ratio 4.30e-05, min d' -7.128, classes   73 (max 2 per i), class sum 0.0024 and 4*sum_i 0.0067 vs 1/8, float margin 2.9e-03  [0.0s]
+  n=  128 delta=  0.643: survivors 2^ 124.085, (2) worst ratio 3.20e-04, (3) ratio 4.88e-05, min d' -7.353, classes   73 (max 2 per i), class sum 0.0034 and 4*sum_i 0.0092 vs 1/8, float margin 3.7e-03  [0.0s]
+  n=  128 delta=  1.891: survivors 2^ 124.562, (2) worst ratio 3.12e-04, (3) ratio 4.37e-05, min d' -7.566, classes   72 (max 2 per i), class sum 0.0028 and 4*sum_i 0.0103 vs 1/8, float margin 4.8e-03  [0.0s]
+  n=  128 delta=  5.562: survivors 2^ 125.404, (2) worst ratio 2.78e-04, (3) ratio 2.14e-05, min d' -7.250, classes   70 (max 2 per i), class sum 0.0035 and 4*sum_i 0.0094 vs 1/8, float margin 2.4e-04  [0.0s]
+  n=  128 delta=  8.533: survivors 2^ 126.101, (2) worst ratio 2.55e-04, (3) ratio 1.22e-05, min d' -7.375, classes   68 (max 2 per i), class sum 0.0035 and 4*sum_i 0.0097 vs 1/8, float margin 1.2e-02  [0.0s]
+  n=  160 delta=  0.000: survivors 2^ 154.054, (2) worst ratio 4.10e-04, (3) ratio 6.35e-05, min d' -6.949, classes   94 (max 2 per i), class sum 0.0024 and 4*sum_i 0.0064 vs 1/8, float margin 1.7e-04  [0.0s]
+  n=  160 delta=  1.000: survivors 2^ 154.610, (2) worst ratio 3.97e-04, (3) ratio 6.55e-05, min d' -7.318, classes   93 (max 2 per i), class sum 0.0023 and 4*sum_i 0.0065 vs 1/8, float margin 3.9e-03  [0.0s]
+  n=  160 delta=  0.804: survivors 2^ 154.610, (2) worst ratio 4.00e-04, (3) ratio 7.02e-05, min d' -7.442, classes   93 (max 2 per i), class sum 0.0037 and 4*sum_i 0.0099 vs 1/8, float margin 4.9e-04  [0.0s]
+  n=  160 delta=  2.364: survivors 2^ 155.135, (2) worst ratio 3.84e-04, (3) ratio 5.82e-05, min d' -7.457, classes   92 (max 2 per i), class sum 0.0029 and 4*sum_i 0.0079 vs 1/8, float margin 1.7e-03  [0.0s]
+  n=  160 delta=  6.953: survivors 2^ 156.516, (2) worst ratio 3.33e-04, (3) ratio 2.99e-05, min d' -7.562, classes   89 (max 2 per i), class sum 0.0030 and 4*sum_i 0.0109 vs 1/8, float margin 4.9e-03  [0.0s]
+  n=  160 delta= 10.667: survivors 2^ 157.282, (2) worst ratio 2.99e-04, (3) ratio 1.38e-05, min d' -7.219, classes   87 (max 2 per i), class sum 0.0037 and 4*sum_i 0.0100 vs 1/8, float margin 4.6e-03  [0.0s]
+  n=  256 delta=  0.000: survivors 2^ 245.494, (2) worst ratio 6.46e-04, (3) ratio 1.52e-04, min d' -7.518, classes  154 (max 2 per i), class sum 0.0016 and 4*sum_i 0.0062 vs 1/8, float margin 1.7e-04  [0.0s]
+  n=  256 delta=  1.000: survivors 2^ 245.500, (2) worst ratio 6.41e-04, (3) ratio 1.07e-04, min d' -6.887, classes  154 (max 2 per i), class sum 0.0023 and 4*sum_i 0.0062 vs 1/8, float margin 6.8e-05  [0.0s]
+  n=  256 delta=  1.286: survivors 2^ 245.501, (2) worst ratio 6.35e-04, (3) ratio 9.67e-05, min d' -6.707, classes  154 (max 2 per i), class sum 0.0029 and 4*sum_i 0.0073 vs 1/8, float margin 1.1e-03  [0.0s]
+  n=  256 delta=  3.782: survivors 2^ 246.721, (2) worst ratio 5.90e-04, (3) ratio 9.31e-05, min d' -7.132, classes  152 (max 2 per i), class sum 0.0035 and 4*sum_i 0.0095 vs 1/8, float margin 5.3e-03  [0.0s]
+  n=  256 delta= 11.125: survivors 2^ 249.394, (2) worst ratio 4.74e-04, (3) ratio 4.45e-05, min d' -7.499, classes  147 (max 2 per i), class sum 0.0019 and 4*sum_i 0.0071 vs 1/8, float margin 1.0e-03  [0.0s]
+  n=  256 delta= 17.067: survivors 2^ 250.747, (2) worst ratio 4.04e-04, (3) ratio 1.41e-05, min d' -6.750, classes  144 (max 2 per i), class sum 0.0028 and 4*sum_i 0.0072 vs 1/8, float margin 6.3e-04  [0.0s]
+  n=  329 delta=  0.000: survivors 2^ 314.130, (2) worst ratio 8.31e-04, (3) ratio 1.35e-04, min d' -6.576, classes  201 (max 2 per i), class sum 0.0024 and 4*sum_i 0.0061 vs 1/8, float margin 1.7e-04  [0.0s]
+  n=  329 delta=  1.000: survivors 2^ 314.798, (2) worst ratio 8.24e-04, (3) ratio 1.50e-04, min d' -6.945, classes  200 (max 2 per i), class sum 0.0022 and 4*sum_i 0.0061 vs 1/8, float margin 3.9e-03  [0.0s]
+  n=  329 delta=  1.653: survivors 2^ 315.445, (2) worst ratio 8.06e-04, (3) ratio 1.87e-04, min d' -7.533, classes  199 (max 2 per i), class sum 0.0023 and 4*sum_i 0.0086 vs 1/8, float margin 1.1e-03  [0.0s]
+  n=  329 delta=  4.861: survivors 2^ 316.704, (2) worst ratio 7.36e-04, (3) ratio 1.44e-04, min d' -7.509, classes  197 (max 2 per i), class sum 0.0026 and 4*sum_i 0.0093 vs 1/8, float margin 1.4e-02  [0.0s]
+  n=  329 delta= 14.297: survivors 2^ 320.057, (2) worst ratio 5.61e-04, (3) ratio 5.29e-05, min d' -7.555, classes  191 (max 2 per i), class sum 0.0020 and 4*sum_i 0.0077 vs 1/8, float margin 1.4e-03  [0.0s]
+  n=  329 delta= 21.933: survivors 2^ 321.954, (2) worst ratio 4.61e-04, (3) ratio 1.35e-05, min d' -6.737, classes  187 (max 2 per i), class sum 0.0044 and 4*sum_i 0.0106 vs 1/8, float margin 1.1e-03  [0.0s]
+  n=  512 delta=  0.000: survivors 2^ 488.027, (2) worst ratio 1.30e-03, (3) ratio 2.72e-04, min d' -7.036, classes  316 (max 2 per i), class sum 0.0021 and 4*sum_i 0.0060 vs 1/8, float margin 9.5e-04  [0.0s]
+  n=  512 delta=  1.000: survivors 2^ 488.724, (2) worst ratio 1.26e-03, (3) ratio 3.09e-04, min d' -7.405, classes  315 (max 2 per i), class sum 0.0021 and 4*sum_i 0.0060 vs 1/8, float margin 3.9e-03  [0.0s]
+  n=  512 delta=  2.572: survivors 2^ 489.423, (2) worst ratio 1.22e-03, (3) ratio 2.87e-04, min d' -7.413, classes  314 (max 2 per i), class sum 0.0030 and 4*sum_i 0.0081 vs 1/8, float margin 8.6e-04  [0.0s]
+  n=  512 delta=  7.565: survivors 2^ 491.446, (2) worst ratio 1.07e-03, (3) ratio 2.00e-04, min d' -7.263, classes  311 (max 2 per i), class sum 0.0030 and 4*sum_i 0.0082 vs 1/8, float margin 5.9e-04  [0.0s]
+  n=  512 delta= 22.250: survivors 2^ 496.851, (2) worst ratio 7.16e-04, (3) ratio 4.87e-05, min d' -6.998, classes  302 (max 2 per i), class sum 0.0026 and 4*sum_i 0.0074 vs 1/8, float margin 4.2e-03  [0.0s]
+  n=  512 delta= 34.133: survivors 2^ 500.878, (2) worst ratio 5.46e-04, (3) ratio 1.25e-05, min d' -7.500, classes  294 (max 2 per i), class sum 0.0019 and 4*sum_i 0.0072 vs 1/8, float margin 4.0e-03  [0.0s]
+  n= 1024 delta=  0.000: survivors 2^ 973.845, (2) worst ratio 2.45e-03, (3) ratio 5.21e-04, min d' -7.072, classes  639 (max 2 per i), class sum 0.0021 and 4*sum_i 0.0059 vs 1/8, float margin 9.5e-04  [0.0s]
+  n= 1024 delta=  1.000: survivors 2^ 974.577, (2) worst ratio 2.41e-03, (3) ratio 6.07e-04, min d' -7.441, classes  638 (max 2 per i), class sum 0.0021 and 4*sum_i 0.0059 vs 1/8, float margin 3.1e-04  [0.0s]
+  n= 1024 delta=  5.144: survivors 2^ 976.120, (2) worst ratio 2.27e-03, (3) ratio 4.08e-04, min d' -6.826, classes  636 (max 2 per i), class sum 0.0025 and 4*sum_i 0.0064 vs 1/8, float margin 3.0e-03  [0.0s]
+  n= 1024 delta= 15.130: survivors 2^ 981.080, (2) worst ratio 1.77e-03, (3) ratio 3.77e-04, min d' -7.526, classes  629 (max 2 per i), class sum 0.0017 and 4*sum_i 0.0065 vs 1/8, float margin 5.0e-04  [0.0s]
+  n= 1024 delta= 44.499: survivors 2^ 992.483, (2) worst ratio 8.97e-04, (3) ratio 3.58e-05, min d' -6.996, classes  611 (max 2 per i), class sum 0.0030 and 4*sum_i 0.0081 vs 1/8, float margin 1.8e-03  [0.0s]
+  n= 1024 delta= 68.267: survivors 2^1000.500, (2) worst ratio 5.92e-04, (3) ratio 2.44e-06, min d' -7.001, classes  596 (max 2 per i), class sum 0.0027 and 4*sum_i 0.0076 vs 1/8, float margin 2.1e-04  [0.0s]
+FAILS: none   total 6.3s
+real 6.36
+user 6.17
+sys 0.07
+exit 0

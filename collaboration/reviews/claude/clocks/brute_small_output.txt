@@ -1,0 +1,29 @@
+1. restricted tails, all translates, r <= 14: max (actual max)/Q_r(k) = 1.0000
+2. width lemma: 2700 (translate, class) pairs checked
+3. labelled images: 1128 translates, n <= 12, clocks n..5n: max G/U_j(n) = 1.0000, max restricted/V_j(n) = 1.0000
+   n=10 clock 1n: max G seen 441 <= U 650; max restricted seen 374 <= V 606
+   n=10 clock 2n: max G seen 259 <= U 650; max restricted seen 226 <= V 606
+   n=10 clock 3n: max G seen 172 <= U 650; max restricted seen 154 <= V 606
+   n=10 clock 4n: max G seen 136 <= U 650; max restricted seen 124 <= V 606
+   n=10 clock 5n: max G seen 117 <= U 650; max restricted seen 109 <= V 606
+   n=11 clock 1n: max G seen 822 <= U 1288; max restricted seen 699 <= V 1128
+   n=11 clock 2n: max G seen 456 <= U 1288; max restricted seen 390 <= V 1128
+   n=11 clock 3n: max G seen 277 <= U 1288; max restricted seen 243 <= V 1128
+   n=11 clock 4n: max G seen 206 <= U 1288; max restricted seen 186 <= V 1128
+   n=11 clock 5n: max G seen 161 <= U 1288; max restricted seen 147 <= V 1128
+   n=12 clock 1n: max G seen 1539 <= U 2346; max restricted seen 1307 <= V 2132
+   n=12 clock 2n: max G seen 814 <= U 2319; max restricted seen 698 <= V 2105
+   n=12 clock 3n: max G seen 482 <= U 2319; max restricted seen 413 <= V 2105
+   n=12 clock 4n: max G seen 325 <= U 2319; max restricted seen 288 <= V 2105
+   n=12 clock 5n: max G seen 229 <= U 2319; max restricted seen 209 <= V 2105
+4. halving: 256 translates, n <= 16: max count/bound = 1.0000
+   n=12: max count seen 676 <= bound 882 (2^n = 4096)
+   n=13: max count seen 1207 <= bound 1701 (2^n = 8192)
+   n=14: max count seen 1996 <= bound 2717 (2^n = 16384)
+   n=15: max count seen 3990 <= bound 4831 (2^n = 32768)
+   n=16: max count seen 7107 <= bound 7750 (2^n = 65536)
+FAILS: none   total 4.0s
+real 3.99
+user 3.84
+sys 0.05
+exit 0
