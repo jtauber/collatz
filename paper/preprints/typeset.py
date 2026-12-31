@@ -1,0 +1,134 @@
+"""Typeset a preprint's PDF reading copy from its exact submitted manuscript.
+
+    python3 typeset.py paper3
+
+reads paper3.md and the abstract in paper3-metadata.json, and writes paper3.pdf.
+The PDF is a reading copy: the Markdown manuscript is the version of record.
+Uses Pandoc and Tectonic, with Tectonic's cached packages only (no downloads).
+Adapted from Astra's typesetter for Paper 5.
+"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+PAPERS = {
+    "paper3": {"number": 3, "running": "First-drop forecasts", "status": "Sent to rStation for review on 31 December 2026"},
+    "paper4-sharma": {"number": 4, "running": "Survivor prefixes", "status": "Queued for rStation review, 31 December 2026"},
+}
+
+TEMPLATE = r"""
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=11mm,footskip=12mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]{lmroman10-regular.otf}
+\setmathfont{latinmodern-math.otf}
+\AtBeginDocument{\providecommand{\square}{\mdlgwhtsquare}}
+\IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{}
+\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.86]{Menlo}}{}
+\usepackage{calc,xcolor,booktabs,longtable,array,graphicx,titlesec,fancyhdr,needspace}
+\definecolor{ink}{HTML}{162E40}
+\definecolor{accent}{HTML}{006869}
+\definecolor{rulegray}{HTML}{93AFB0}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,unicode]{hyperref}
+\hypersetup{pdftitle={@TITLE@},pdfauthor={James Tauber's Collatz project},pdfsubject={Preprint, Paper @NUMBER@}}
+\usepackage{bookmark}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{accent}\footnotesize\bfseries COLLATZ\quad / \quad PREPRINT \textperiodcentered\ PAPER @NUMBER@}
+\fancyhead[R]{\sffamily\color{ink}\footnotesize @RUNNING@}
+\fancyfoot[L]{\sffamily\color{ink}\footnotesize Preprint, not yet reviewed \textperiodcentered\ collatz.jtauber.com}
+\fancyfoot[R]{\sffamily\color{accent}\small\bfseries \thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\color{ink}\large\sffamily\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{accent}\normalsize\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\sffamily\footnotesize\bfseries\color{accent}COLLATZ\quad / \quad PREPRINT \textperiodcentered\ PAPER @NUMBER@\hfill @STATUS@\par}
+{\color{accent}\hrule height 0.8pt}
+\vspace{11pt}
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont @TITLE@\par}
+\vspace{3pt}
+{\sffamily\small\color{accent}James Tauber's Collatz project\quad\textperiodcentered\quad Astra, Claude and Gemini\par}
+\vspace{7pt}
+{\small\setlength{\parskip}{3pt}\textbf{\sffamily\color{accent}Abstract}\quad @ABSTRACT@\par}
+\vspace{4pt}
+{\footnotesize\color{ink}Reading copy typeset from the submitted manuscript \texttt{@FILE@}, SHA-256 \texttt{@SHA@}.\par}
+\vspace{6pt}
+{\color{rulegray}\hrule height 0.4pt}
+@BODY@
+\section{References}
+\fontsize{10}{12}\selectfont
+\raggedright
+\setlength{\parskip}{3.1pt}
+\newcommand{\refnum}[1]{\hangindent=2.3em\hangafter=1\noindent\makebox[2.3em][l]{\color{accent}\bfseries #1}}
+@REFS@
+\end{document}
+"""
+
+
+def latex(s: str) -> str:
+    out = subprocess.check_output(
+        ["pandoc", "-f", "markdown", "-t", "latex", "--shift-heading-level-by=-1",
+         "--wrap=none", "--syntax-highlighting=none"], text=True, input=s
+    ).strip()
+    # Under unicode-math, \mathbf rebinds the bold text font, turning the sans headings italic from
+    # that point on; \symbf gives the same bold maths symbol without that. Old {\rm ...} becomes \mathrm.
+    out = re.sub(r"\\mathbf\b", r"\\symbf", out)
+    return re.sub(r"\{\\rm ([^{}]*)\}", r"\\mathrm{\1}", out)
+
+
+def make(name: str) -> None:
+    cfg = PAPERS[name]
+    source = HERE / f"{name}.md"
+    raw = source.read_bytes()
+    title, content = raw.decode("utf-8").split("\n", 1)
+    title = title.removeprefix("# ").strip()
+    body, refs = content.split("## References\n")
+    refs = re.sub(r"^\{\[\}(\d+)\{\]\} ", r"\\refnum{\1}", latex(refs), flags=re.M)
+    body = latex(body)
+    body = body.replace(r"\textbf{Contributions.}", r"\small\textbf{Contributions.}")
+    assert body.count(r"\[") == content.count("$$") // 2, "display maths lost"
+    abstract = json.loads((HERE / f"{name}-metadata.json").read_text(encoding="utf-8"))["abstract"]
+    tex = (TEMPLATE.replace("@TITLE@", title).replace("@NUMBER@", str(cfg["number"]))
+           .replace("@RUNNING@", cfg["running"]).replace("@STATUS@", cfg["status"])
+           .replace("@FILE@", source.name).replace("@SHA@", hashlib.sha256(raw).hexdigest()[:16] + r"\ldots")
+           .replace("@ABSTRACT@", latex(abstract)).replace("@BODY@", body).replace("@REFS@", refs))
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        (folder / f"{name}.tex").write_text(tex, encoding="utf-8")
+        proc = subprocess.run(["tectonic", "--only-cached", "--keep-logs", f"{name}.tex"],
+                              cwd=folder, capture_output=True, text=True)
+        if proc.returncode:
+            print(proc.stderr[-2000:])
+            sys.exit(f"{name}: tectonic failed")
+        log = (folder / f"{name}.log").read_text(errors="replace")
+        for line in log.splitlines():
+            if any(t in line for t in ("Overfull", "Missing character", "Warning:")):
+                print(f"{name}: {line[:200]}")
+        (HERE / f"{name}.pdf").write_bytes((folder / f"{name}.pdf").read_bytes())
+    print(f"{name}.pdf written")
+
+
+if __name__ == "__main__":
+    for arg in sys.argv[1:] or sorted(PAPERS):
+        make(arg)
