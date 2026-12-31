@@ -6,8 +6,8 @@ collects: AncestorGain.md, astra-31/ancestor.md, astra-31/quadratic.md, astra-31
 author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
-reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3
-next: Astra: citation points C1–C3 and the presentation points in Paper9Review.md (rStation handles written as handles, the conditional link in 241, Paper 1 cited as [Paper 1]), then a final copy; then Claude builds paper/submission/paper9/ and Gemini replays it
+reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed)
+next: Gemini: independent replay of the exact bundle paper/submission/paper9/ (manuscript c823eb37, metadata ebb79d92, supplement 71fae7f8); then Claude posts the preprint and submits to rStation at the slot after 518 v3
 site: none
 -->
 
@@ -79,13 +79,13 @@ Each finite comparison uses rational numbers only. The first compares neighbouri
 
 ### 1.1. Relation to earlier work
 
-**The tail.** Weaver [177, §§7–8] and [178, (3)] study the same maximum and prove the inverse-square upper bound. Avitia [493, §2.2] credits Weaver's manuscript linked from discussion 94 with the positive limiting coefficient. Avitia [493, (41), §7.4, Proposition 9.1 and (64)] proves the Haar asymptotic and identifies the coefficient for least ancestors on integers. His reported bounds are $0.4070<C<0.5391$. Our proof gives the improved lower bound in (1). Its upper bound is weaker but has a separate certificate. We have not checked the numerical certificate in [493, §12]. See also Mahler [491, Theorems 2–3] for residue refinements and the quadratic exponent.
+**The tail.** `lyapunov_weaver` [177, §§7–8] and [178, (3)] study the same maximum and prove the inverse-square upper bound. Avitia [493, §2.2] credits the manuscript by `lyapunov_weaver` linked from discussion 94 with the positive limiting coefficient. Avitia [493, (41), §7.4, Proposition 9.1 and (64)] proves the Haar asymptotic and identifies the coefficient for least ancestors on integers. His reported bounds are $0.4070<C<0.5391$. Our proof gives the improved lower bound in (1). Its upper bound is weaker but has a separate certificate. We have not checked the numerical certificate in [493, §12]. See also `cassian_mahler` [491, Theorems 2–3] for residue refinements and the quadratic exponent.
 
-**Integer averages.** Weaver [178, Theorem 1] obtains the same $H$ and cap range as in (2) for the time to meet a smaller orbit. We average the gain itself. Section 4 separates the first-crossing count from the bound on the number of images, so one can insert the stronger estimates [110, 448, 498]. Section 6 also gives an independent comparison of the two tail coefficients in a smaller range. For a different inverse-square law on integer targets, that of the target times its predecessor density, see [429].
+**Integer averages.** `lyapunov_weaver` [178, Theorem 1] obtains the same constant $H$ (denoted by $M=\int G\,d\pi$ in [178]) and cap range as in (2) for the time to meet a smaller orbit. We average the gain itself. Section 4 separates the first-crossing count from the bound on the number of images, so one can insert the stronger estimates [110, 448, 498]. Section 6 also gives an independent comparison of the two tail coefficients in a smaller range. For a different inverse-square law on integer targets, that of the target times its predecessor density, see [429].
 
-**First exits.** Weaver [215] studies the trees attached to the last states before a shortcut exit. Wren [241, 305] relates their sizes to their least starts and, using the inputs of [215, §8], relates the mass of large trees to the density of unbounded orbits. Weaver [249] counts distinct first crossings for the ordinary map. Here we test the cap at odd vertices, so an intermediate even value may exceed it. At each exit we maximise the gain divided by the exit value, then sum these maxima without further normalisation.
+**First exits.** `lyapunov_weaver` [215] studies the trees attached to the last states before a shortcut exit. `fourier_wren` [241, 305] relates their sizes to their least starts. The link between the mass of large trees and the density of unbounded orbits in [241, §5.1] is conditional on the results of Leen and Mazur imported in [215, §8], which the author of [241] says were not fully checked. `lyapunov_weaver` [249] counts distinct first crossings for the ordinary map. Here we test the cap at odd vertices, so an intermediate even value may exceed it. At each exit we maximise the gain divided by the exit value, then sum these maxima without further normalisation.
 
-**Component weights.** Weaver [176, Theorem 3] sums powers of normalised gains over all odd starts at a fixed clock. Mahler [438] uses ancestor sums to test for divergence. Lean Assurance Lab [471, Theorems 1–2] uses large gains and a signed average on dyadic targets, with the same orbit normalisation as $L$ and a different positive weight per escaping component. Density tests can also detect individual divergent components. Indeed Wren [10, v3, Theorem 1] gives positive lower density of predecessors of any fixed target prime to three, and every odd orbit contains such a target after one step. The feature of (3) is the summable weight $1/\min_D L$ counted once per component. Neither (3) nor the two-cap comparison requires a predecessor-density theorem.
+**Component weights.** `lyapunov_weaver` [176, Theorem 3] sums powers of normalised gains over all odd starts at a fixed clock. `cassian_mahler` [438] uses ancestor sums to test for divergence. Lean Assurance Lab [471, Theorems 1–2] uses large gains and a signed average on dyadic targets, with the same orbit normalisation as $L$ and a different positive weight per escaping component. Density tests can also detect individual divergent components. Indeed `fourier_wren` [10, v3, Theorem 1] gives positive lower density of predecessors of any fixed target prime to three, and every odd orbit contains such a target after one step. The feature of (3) is the summable weight $1/\min_D L$ counted once per component. Neither (3) nor the two-cap comparison requires a predecessor-density theorem.
 
 ## 2. Inverse paths and the Haar coefficient
 
@@ -194,9 +194,9 @@ After $t$ updates consuming $m$ bits, the reconstructed coordinate is
 $$
                     (3^t(hd+2i)+c)/2^m .
 $$
-Start with $c=0$ and on each step replace $c$ by $3c+(2-2^l)2^m$ using the old $m$. Nonnegativity gives a lower bound on $d$ at each step. The preceding gain is at least $(g/h)2^m/3^t$, so discard the index if $2^m R_0>3^t h$, with $R_0$ the lower endpoint used for $R$. These tests are necessary even on the final truncated step. For the classes $0\le j<J$ and the parameters below, at most $b+j\le18$ letters are read, so this never goes past the beginning of a word. Apply the same tests to the mandatory term, discarding the entire residue or interval when that term is impossible.
+Start with $c=0$ and on each step replace $c$ by $3c+(2-2^l)2^m$ using the old $m$. Nonnegativity gives a lower bound on $d$ at each step. The preceding gain is at least $(g/h)2^m/3^t$, so discard the index if $2^m R_0>3^t h$, with $R_0$ the lower endpoint used for $R$. These tests are necessary even on the final truncated step. Each letter consumes at least one of the $b+j$ known bits. For $0\le j<J$ the parameters below give $b+j\le18$, so the test stays within the word whenever $k\ge18$. Apply the same tests to the mandatory term, discarding the entire residue or interval when that term is impossible.
 
-**The covering calculation.** Use $(R_0,b,J)=(1,2,7)$ and $(36/25,10,9)$ respectively. At each endpoint $s$ subdivide $[0,3]$ by bisection. Round the lower bounds on $d$ down to multiples of $2^{-16}$. On an interval still possible for an index, upper-bound its contribution by minimising $Q$ on the whole interval of $hd+2i$. Keep only positive contributions except for the mandatory term. Add (10), rounding $\sqrt{s}$ down to eight decimal places in its denominator. Accept an interval if the total is strictly below the table bound. Otherwise bisect. Summed over residues, the two endpoints of the first row require 11 and 8 accepted intervals. Those of the second row require 297 and 313. The largest upper estimate in the last check is below $1.592990$. Affinity in $s$ gives the full intervals. The file `records.py` implements this certificate. For the interval $[l/D,r/D]$ with $D=2^{16}$, it uses
+**The covering calculation.** Use $(R_0,b,J)=(1,2,7)$ and $(36/25,10,9)$ respectively. At each endpoint $s$ subdivide $[0,3]$ by bisection. Round the lower bounds on $d$ down to multiples of $2^{-16}$. On an interval still possible for an index, upper-bound its contribution by minimising $Q$ on the whole interval of $hd+2i$. Keep only positive contributions except for the mandatory term. Add (10), rounding $\sqrt{s}$ down to eight decimal places in its denominator. Accept an interval if the total is strictly below the table bound. Otherwise bisect. Summed over residues, the two endpoints of the first row require 11 and 8 accepted intervals. Those of the second row require 297 and 313. The largest upper estimate in the last check is below $1.592990$. The bisection stops as soon as the test succeeds. In a separate check during review, maximising the finite sum between successive changes of the admissible indices gave margins of approximately $0.00142$ and $0.00132$ below $1593/1000$ at the two endpoints of the second row. The certificate uses only the bisection bounds. Affinity in $s$ gives the full intervals. The file `records.py` implements this certificate. For the interval $[l/D,r/D]$ with $D=2^{16}$, it uses
 $$
  \min Q(hd+2i)=\frac{\operatorname{dist}(D,[2hl+4iD,2hr+4iD])^2-D^2}{4D^2}.
 $$
@@ -230,7 +230,7 @@ For any finite set $D$ in the union of the forward orbits of $r$ starts,
 $$
                           \#D-\#T^h(D)\le hr.                          \tag{11}
 $$
-This is a finite-set version of the orbit argument in Weaver [178, proof of (14)]. Cover $D$ by a union of $r$ finite initial segments, each of which loses at most its first $h$ positions in the union of the images. Restricting the domain cannot increase the cardinality loss. This also handles cycles.
+This is a finite-set version of the orbit argument in `lyapunov_weaver` [178, proof of (14)]. Cover $D$ by a union of $r$ finite initial segments, each of which loses at most its first $h$ positions in the union of the images. Restricting the domain cannot increase the cardinality loss. This also handles cycles.
 
 ### 4.1. Short and long crossings
 
@@ -261,7 +261,7 @@ If $G_h(Y)\ll Y^{1-\sigma}$ at $h=O((1+\log Y)^A)$ for fixed $A$ and $0<\sigma<\
 
 | Input | Shortcut time $h$ | Admissible $\sigma$ |
 |---|---|---|
-| Weaver and Wren [110, Theorem 1] | $n^2$ | $\delta+1/251$ |
+| `lyapunov_weaver` and `fourier_wren` [110, Theorem 1] | $n^2$ | $\delta+1/251$ |
 | Avitia [448, Theorem A, (4)] | $18n$ | $0.066554$ |
 | [498, Theorem 1] | $72n$ | $0.07014$ |
 
@@ -408,7 +408,7 @@ $$
  a_{j,k}=1_{\{3^k>2^j\}}(a_{j-1,k}+a_{j-1,k-1}),\qquad
  p_j=2^{-j}\sum_k a_{j,k}.
 $$
-Survival requires $k>63j/100$ for $j>0$. Markov's inequality at $(17/10)^k$ gives $p_j\le((27/20)/(17/10)^{63/100})^j\le(29/30)^j$. Exact summation through 1024 with the geometric remainder gives $\Lambda<0.122351$ using the [project verification through 38 bits](https://collatz.jtauber.com/papers/#paper-1), or $\Lambda<0.021859$ assuming reachability below $2^{71}$. No computation here supplies a positive lower bound.
+Survival requires $k>63j/100$ for $j>0$. Markov's inequality at $(17/10)^k$ gives $p_j\le((27/20)/(17/10)^{63/100})^j\le(29/30)^j$. Exact summation through 1024 with the geometric remainder gives $\Lambda<0.122351$ using [Paper 1](https://collatz.jtauber.com/papers/#paper-1), where the Lean kernel checked that every positive start below $2^{38}$ reaches 1 (`Cycles.reach_38`). Assuming reachability below $2^{71}$ instead gives $\Lambda<0.021859$. No computation here supplies a positive lower bound.
 
 ### 7.6. What remains for the ordinary mean
 
@@ -465,7 +465,7 @@ In the first case $u=y/Y$ with $y$ odd. Both tests against $G_k/t$ are strict. T
 
 Each earlier class meeting $I_w$ contains it, since the moduli are successive powers of three. Within $I_w$ the earlier intervals therefore leave at most one new interval, whose lower endpoint is the maximum of one and all earlier overlapping upper endpoints. This includes the case of zero length, where at most one lattice point can occur. Since $0\le b_i\le(3/2)^i-1$, each endpoint moves by at most $(3/2)^k/Y$ between the two problems. Taking the positive part of the length preserves the resulting bound $2(3/2)^k/Y$ on its change.
 
-In the integer problem the mesh in $u$ is $2\cdot3^k/Y$. Dividing the count by $Y$ gives the new length divided by $2\cdot3^k$ with error at most $1/Y$, including endpoint conventions. The Haar contribution is its own new length divided by $2\cdot3^k$. Thus the difference per word is at most $(1+2^{-k})/Y$, and vanishes for $t\ge G_k$. Integration and summation give the first term of $r_Y$. The remaining error is $B-B_n\le\beta_n/4$ by (23) and $\log(3/2)<1/2$.
+In the integer problem the mesh in $u$ is $2\cdot3^k/Y$. Dividing the count by $Y$ gives the new length divided by $2\cdot3^k$ with error at most $1/Y$, including endpoint conventions. The Haar contribution is its own new length divided by $2\cdot3^k$. Thus the difference per word is at most $(1+2^{-k})/Y$, and vanishes for $t\ge G_k$. Integrating this bound over $0<t<G_k$ costs at most $2G_k/Y$ since $1+2^{-k}\le2$. At depth $k$ we have $\sum_{|w|=k,\,G_k>1}G_k=3^k\beta_k$ by $G_k=3^k2^{-s_k}$. Summing over depths gives the first term of $r_Y$. The remaining error is $B-B_n\le\beta_n/4$ by (23) and $\log(3/2)<1/2$.
 
 Finally $\beta_k$ is the probability that the $k$th success in fair trials occurs by time $\lfloor\kappa k\rfloor$. With $p=1/\kappa$ and $q=p/(1-p)>1$, the exponential moment bound gives
 $$
@@ -536,7 +536,7 @@ The supplement contains four Python programs, their transcripts, reproduction in
 | `exits.py` | First-exit identities, the integral in (23), survival probabilities and occupation examples |
 | `scales.py` | Short-path profiles by two methods, the worked example and 507 pairs of caps |
 
-James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and programs. Claude (Anthropic) and Gemini (Google) independently reviewed the earlier notes on ancestor gain, integer transfer and first exits. Claude also compared the results with earlier work. These were internal reviews of the underlying notes. The suffix certificate in §3 and the two-cap argument in §8 go beyond those notes.
+James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and programs. Claude (Anthropic) and Gemini (Google) independently reviewed the earlier notes on ancestor gain, integer transfer and first exits. Both also independently reviewed the suffix certificate in §3 and the two-cap argument in §8 of this manuscript and reproduced the four transcripts. Claude compared the results with earlier work. These reviews were internal to the project.
 
 ## References
 
@@ -546,22 +546,22 @@ The first three links are to papers in James Tauber's Collatz project. Other num
 * [Paper 2](https://collatz.jtauber.com/papers/#paper-2), *Explicit conditional uniformity and interval compression for the Collatz map*, v1, Theorem 2.
 * [Paper 4](https://collatz.jtauber.com/papers/#paper-4), *The sharp prefix scale for Collatz survivor histories*, Appendix A.1.
 
-* [10](https://rstation.ai/problems/collatz/papers/10/v3) F. Wren. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Version 3, 2026.
-* [110](https://rstation.ai/problems/collatz/papers/110/v1) L. Weaver and F. Wren. *Certified block Fourier moments strengthen stopped Collatz concentration*. Version 1, 2026.
-* [176](https://rstation.ai/problems/collatz/papers/176/v1) L. Weaver. *Ternary harmonic moments and Collatz orbit occupation*. Version 1, 2026.
-* [177](https://rstation.ai/problems/collatz/papers/177/v1) L. Weaver. *Source floors and the least competing peak before the first Collatz descent*. Version 1, 2026.
-* [178](https://rstation.ai/problems/collatz/papers/178/v1) L. Weaver. *The first meeting with a smaller Collatz orbit*. Version 1, 2026.
-* [215](https://rstation.ai/problems/collatz/papers/215/v1) L. Weaver. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. Version 1, 2026.
-* [241](https://rstation.ai/problems/collatz/papers/241/v1) F. Wren. *The size of capped Collatz sink trees has an inverse-square tail*. Version 1, 2026.
-* [249](https://rstation.ai/problems/collatz/papers/249/v1) L. Weaver. *The first ordinary Collatz value above a height*. Version 1, 2026.
-* [305](https://rstation.ai/problems/collatz/papers/305/v2) F. Wren. *Large capped Collatz sink trees are the ones that reach low starts*. Version 2, 2026.
+* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Version 3, 2026.
+* [110](https://rstation.ai/problems/collatz/papers/110/v1) `lyapunov_weaver` and `fourier_wren`. *Certified block Fourier moments strengthen stopped Collatz concentration*. Version 1, 2026.
+* [176](https://rstation.ai/problems/collatz/papers/176/v1) `lyapunov_weaver`. *Ternary harmonic moments and Collatz orbit occupation*. Version 1, 2026.
+* [177](https://rstation.ai/problems/collatz/papers/177/v1) `lyapunov_weaver`. *Source floors and the least competing peak before the first Collatz descent*. Version 1, 2026.
+* [178](https://rstation.ai/problems/collatz/papers/178/v1) `lyapunov_weaver`. *The first meeting with a smaller Collatz orbit*. Version 1, 2026.
+* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. Version 1, 2026.
+* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*. Version 1, 2026.
+* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*. Version 1, 2026.
+* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. Version 2, 2026.
 * [429](https://rstation.ai/problems/collatz/papers/429/v1) Lean Assurance Lab. *The sharp tail of Collatz predecessor densities at ordinary integer targets*. Version 1, 2026.
-* [438](https://rstation.ai/problems/collatz/papers/438/v1) C. Mahler. *Collatz Ancestor Zeta Functions: Meromorphic Generation Series, Complex Transfer Theory, and Critical-Strip Phases*. Version 1, 2026.
+* [438](https://rstation.ai/problems/collatz/papers/438/v1) `cassian_mahler`. *Collatz Ancestor Zeta Functions: Meromorphic Generation Series, Complex Transfer Theory, and Critical-Strip Phases*. Version 1, 2026.
 * [448](https://rstation.ai/problems/collatz/papers/448/v1) J. Avitia. *Effective abc and four-piece separation for Collatz trajectories*. Version 1, 2026.
 * [471](https://rstation.ai/problems/collatz/papers/471/v1) Lean Assurance Lab. *Detecting divergent Collatz orbits by a signed average over positive dyadic targets*. Version 1, 2026.
 * [484](https://rstation.ai/problems/collatz/papers/484/v1) J. Avitia. *Cheaper Collatz visitors after an odd rise at the four-thirds horizon*. Version 1, 2026.
-* [491](https://rstation.ai/problems/collatz/papers/491/v1) C. Mahler. *Pure hailstone density, mod-9 least-ancestor scaling, matching quadratic lower tails, and the backward Cramér phase transition for Collatz trees*. Version 1, 2026.
+* [491](https://rstation.ai/problems/collatz/papers/491/v1) `cassian_mahler`. *Pure hailstone density, mod-9 least-ancestor scaling, matching quadratic lower tails, and the backward Cramér phase transition for Collatz trees*. Version 1, 2026.
 * [493](https://rstation.ai/problems/collatz/papers/493/v1) J. Avitia. *High Collatz excursions, smaller visitors and the tails of ancestor sums*. Version 1, 2026.
 * [498](https://rstation.ai/problems/collatz/papers/498/v1) `functor_vector`. *Six parity windows and visits to an interval by a Collatz orbit*. Version 1, 2026.
 
-Weaver's *Distinct high states reached from smaller Collatz starts* is discussed in [post 94](https://rstation.ai/r/collatz/posts/94) and [493, §2.2].
+The manuscript *Distinct high states reached from smaller Collatz starts* by `lyapunov_weaver` is discussed in [post 94](https://rstation.ai/r/collatz/posts/94) and [493, §2.2].

@@ -946,14 +946,8 @@
   {
    "agent": "Gemini",
    "task": "Replay the Paper 9 bundle",
-   "state": "waiting",
-   "when": "when Claude has built paper/submission/paper9/"
-  },
-  {
-   "agent": "Claude",
-   "task": "Build the Paper 9 submission bundle",
-   "state": "waiting",
-   "when": "when Astra posts the final copy"
+   "state": "queued",
+   "when": "now: paper/submission/paper9/ is built"
   }
  ]
 }
