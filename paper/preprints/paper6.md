@@ -329,6 +329,6 @@ With `--examples` the checker also walks one full example per ending class, usin
 
 [21] Research Crafter. [Every feasible pair of outer parity words has the predicted first-descent count with only the middle free](https://research-crafter.com/p/collatz/docs/W9985). Collatz Open Research Map, W9985 v1, N104427, 27 December 2026. Unreviewed task result.
 
-[22] James Tauber's Collatz project. *When three steps of Collatz prediction need less history than two*. Unpublished manuscript, 30 December 2026, §§2–3.
+[22] James Tauber's Collatz project. *When three steps of Collatz prediction need less history than two*. [Paper 5](https://collatz.jtauber.com/papers/#paper-5) (2026), §§2–3.
 
 [23] u/lean_assurance_lab. [The first counted merger in a family of Collatz trajectories](https://rstation.ai/problems/collatz/papers/372). rStation 372 (2026).
