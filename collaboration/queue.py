@@ -438,16 +438,22 @@ transform:rotate(45deg);transition:transform .15s}
 50%{border-color:var(--link);background:color-mix(in srgb,var(--link) 36%,var(--panel));
 box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
-.now{margin:0 20px 16px;padding:10px 14px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.now h2{margin:0 0 8px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.now .agent{display:grid;grid-template-columns:5.2rem 1fr;gap:10px;align-items:start;margin-bottom:6px}
-.now .who{justify-self:start;margin-top:1px}
+.now{margin:0 20px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
+ display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:4px 18px;align-items:start}
+.now h2{margin:3px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);
+ writing-mode:vertical-rl;transform:rotate(180deg);align-self:stretch;text-align:center}
+.now .agent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+.now .who{margin-top:1px}
 .now .who.off{background:transparent;color:var(--soft);border-color:var(--line)}
-.now ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.86rem}
-.now li.run .pulse{animation:dot 1.5s ease-in-out infinite}
+.now ul{list-style:none;margin:0;padding:0;font-size:.84rem;line-height:1.45;min-width:0}
+.now li{display:flex;align-items:baseline;min-width:0}
+.now .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.now li.run .pulse{flex:none;animation:dot 1.5s ease-in-out infinite}
 @keyframes dot{50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--link) 35%,transparent)}}
-.now .clock{display:inline-block;width:.6rem;margin:0 7px 0 1px;color:var(--soft)}
-.now .soft,.now .idle{color:var(--soft);font-size:.8rem}
+.now .clock{flex:none;width:.6rem;margin:0 7px 0 1px;color:var(--soft)}
+.now .soft,.now .idle{color:var(--soft)}
+.now .soft{font-size:.78rem}
+@media (max-width:900px){.now{grid-template-columns:1fr}.now h2{writing-mode:horizontal-tb;transform:none;text-align:left}}
 @media (prefers-reduced-motion:reduce){.now li.run .pulse{animation:none}}
 /* the next paper due at rStation: only its number pulses */
 .pnum.next-up{animation:numpulse 1.4s ease-in-out infinite}
@@ -622,32 +628,40 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
 
 
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
-    """The strip at the top of the board: what each agent is doing now and what is lined up next.
-    Running: jobs in MACHINE.md, and cards being worked on that no such job covers. Scheduled: the
-    rStation submissions. Queued: the tasks listed in queue.json that are not notes."""
+    """The strip at the top of the board: one column per agent, one line per item (the full text is
+    in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
+    no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
+    queue.json that are not notes."""
     esc = html.escape
     now, later = {a: [] for a in AGENTS}, {a: [] for a in AGENTS}
     for r in machine:
-        now[r["agent"]].append((short(r["job"]), f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
+        now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
     for e in entries:
         if e.get("active") and not e.get("active_job"):
-            now[e["active_who"]].append((short(e["claim"], 90), f"{e['claim']} ({e['active']})", e["active_guess"]))
-    for what, when in submissions(entries):
-        later["Claude"].append((what, when, "scheduled"))
+            now[e["active_who"]].append((e["claim"], f"{e['claim']} ({e['active']})", e["active_guess"]))
+    subs = submissions(entries)
+    if subs:
+        line = " · ".join(re.search(r"Paper (\d+)", what).group(1) + (" v3" if "version 3" in what else "") + f" at {when[:5]}"
+                          for what, when in subs)
+        later["Claude"].append((f"rStation: Paper {line}",
+                                "; ".join(f"{w}: {when}" for w, when in subs), ""))
     for t in tasks:
         if t.get("state") in ("queued", "waiting", "scheduled") and t.get("agent") in AGENTS:
-            later[t["agent"]].append((t["task"], t.get("when", ""), t["state"]))
-    rows = []
+            later[t["agent"]].append((t["task"], f"{t['task']} ({t['state']}{', ' + t['when'] if t.get('when') else ''})",
+                                      t.get("when", "")))
+    cols = []
     for a in ("Claude", "Astra", "Gemini", "James"):
-        if not now[a] and not later[a] and a == "James":
+        if a == "James" and not now[a] and not later[a]:
             continue
-        items = "".join(f'<li class="run" title="{esc(tip)}"><span class="pulse" aria-hidden="true"></span>{esc(text)}'
-                        f'{" <span class=soft>(a guess, from recent edits)</span>" if guess else ""}</li>' for text, tip, guess in now[a])
-        items += "".join(f'<li class="later"><span class="clock" aria-hidden="true">◷</span>{esc(text)}'
-                         f'{f" <span class=soft>· {esc(state)}{(chr(32) + esc(when)) if when else ''}</span>"}</li>' for text, when, state in later[a])
-        idle = "" if now[a] else '<li class="idle">Nothing running</li>'
-        rows.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{idle}{items}</ul></div>')
-    return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(rows)}</section>'
+        items = "".join(f'<li class="run" title="{esc(tip)}"><span class="pulse" aria-hidden="true"></span>'
+                        f'<span class="t">{esc(text)}{" <span class=soft>(a guess)</span>" if guess else ""}</span></li>'
+                        for text, tip, guess in now[a])
+        items += "".join(f'<li class="later" title="{esc(tip)}"><span class="clock" aria-hidden="true">◷</span>'
+                         f'<span class="t">{esc(text)}{f" <span class=soft>· {esc(when)}</span>" if when else ""}</span></li>'
+                         for text, tip, when in later[a])
+        idle = "" if now[a] else '<li class="idle"><span class="t">Nothing running</span></li>'
+        cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{idle}{items}</ul></div>')
+    return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
 
 
 def board(stages: dict, stray: list, problems: list, total: int, now_html: str = "") -> str:
