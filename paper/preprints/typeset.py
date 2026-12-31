@@ -22,6 +22,7 @@ PAPERS = {
                "kind": "RSTATION 520", "foot": "Accepted on rStation as paper 520 after its review"},
     "paper4-sharma": {"number": 4, "running": "Survivor prefixes", "status": "Version 2, accepted on rStation as paper 522, 31 December 2026",
                       "kind": "RSTATION 522 v2", "foot": "Version 2, accepted on rStation as paper 522 after its review"},
+    "paper5": {"number": 5, "running": "Three-step forecasts", "status": "Preprint, 31 December 2026"},
 }
 
 TEMPLATE = r"""
