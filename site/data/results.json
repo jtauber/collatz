@@ -211,6 +211,37 @@
         "collaboration/GEMINI_CHECKS.md"
       ],
       "ref": "dc4883f962b9b52bbb5a7ea62ed7d13b029cea49"
+    },
+    {
+      "id": "one-bit",
+      "topic": "First-drop forecasts",
+      "title": "Can the last parity alone improve a forecast of a first fall?",
+      "badge": "audited",
+      "statement": "Fix a positive odd multiplier <i>w</i>, choose a start uniformly from an interval of <i>w</i>·2<sup><i>n</i></sup> consecutive integers, and keep the starts whose shortcut Collatz orbit has stayed above its start for <i>n</i> steps. Suppose we know how many of the steps were odd, and that this is the smallest count a surviving orbit can have. Can also knowing the parity of the last step improve the best forecast of a first fall below the start within the next three steps, or equally the next four? It does exactly when the histories ending in an even step and those ending in an odd step favour opposite forecasts. <strong>At every tied date <i>n</i> from 5 to 70, for both horizons and every positive odd <i>w</i>, some position of the interval gives a strict improvement.</strong> A date is tied, in the sense of <a href=\"../papers/#paper-6\">Paper 6</a>, when fair coin flips for the coming parities would make a fall and no fall equally likely. This finite theorem is computer assisted; whether the actual Collatz parities give an improvement at every sufficiently late tie remains open.",
+      "context": [
+        "Paper 6 proves that the last <em>two</em> parities improve this forecast at every sufficiently late tie. These notes ask whether the last one suffices, and describe what a proof would need. At one interval position, comparisons of pairs of histories recover every entry of the calculation except one column. Three translated observations recover that missing column. At date 70 the forecast still improves when more than 93 million entries are hidden in the specified test (93,458,333 at once, with 18 the least depth that forces a win). In a model where the last forecast bit is varied at random, failure becomes exponentially rare in the date.",
+        "The notes also prove two limits on proposed proofs: an argument from oddness alone must miss infinitely many ties, and in a relaxed model that ignores the arithmetic of the unobserved marks the question can stay undecided even when almost all the local data is known. The computation at date 70 certifies at least 9,512,948,420 consecutive winning positions for each allowed width."
+      ],
+      "checked": "Proved by Astra, with contributions from Codex subagents. Claude and Gemini each reviewed the base note and the four companion notes and found no error. The finite theorem rests on a computation of 16 vote counts at each date. Claude’s review reproduced it at every tied date from 5 to 70 with its own histograms and a different split of the computation, and checked literal integers in 128-bit arithmetic at dates up to 24. Gemini’s recomputed it through date 70 with a third split. The Lean check of the 93-million erasure certificate (Erase70.lean) is conditional on the supplied histograms.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "files": [
+        "collaboration/first-drop/onebit/onebit.md",
+        "collaboration/first-drop/onebit/split.cpp",
+        "collaboration/first-drop/onebit/split.txt",
+        "collaboration/first-drop/onebit/check.py",
+        "collaboration/first-drop/onebit/mask.py",
+        "collaboration/first-drop/onebit/closure.md",
+        "collaboration/first-drop/onebit/trace.md",
+        "collaboration/first-drop/onebit/erasure.md",
+        "collaboration/first-drop/onebit/Erase70.lean",
+        "collaboration/first-drop/onebit/chain.md",
+        "collaboration/OnebitReview.md",
+        "collaboration/ClosureReview.md",
+        "collaboration/ErasureReview.md",
+        "collaboration/ChainReview.md",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "ca1a3395d9ed291e6b0c7a990522ea3c69b91189"
     }
   ]
 }
