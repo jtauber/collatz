@@ -1,0 +1,17 @@
+(8) as the integer identity m*P(m,b) = sum P(j,a)*C(m-j,b-a): checked at all 7519 positive heights with m <= 200
+P(m,b) >= 1 at every positive height with 1 <= b <= m <= 200
+T^s r_0 equals P(s,b+1)/P(s,b) at all 323 positive lattice heights, s <= 40
+  without the exceptional value r_0(0)=0 the identity fails at 35 of those with s <= 12
+lattice ratios P(s,b+1)/P(s,b) are nonincreasing in b for every s <= 40
+off-lattice: f_s(x+gamma)/f_s(x) equals T^s r_0 at 176 (x,s) pairs, 8 values of x, s <= 22; nondecreasing in s at each x
+tie dictionary: 5237 tied dates n <= 20000; mismatches 0; converse checked for 5188 values of b, mismatches 0
+algebra, 300 random rational instances each: V-identity in Sec. 3, jump identity (6), T F = F from (3) (both cases), Delta recursion: all exact
+beta = 0.58496250072115618145373894394781650875981440769248106045575
+p*beta - q = 0E-60 (mean step)
+q + p*beta^2 - beta = 0E-60
+q/p - beta = 0E-60
+I = (1-beta, 2-2beta) = (0.4150374992, 0.8300749985), |I| = 0.4150374992
+fraction of I below beta = (2beta-1)/(1-beta) = 0.4094208396
+1/(50 beta) = 0.03419022 < 1/10
+3 - gamma < gamma: True
+FAILURES: 0

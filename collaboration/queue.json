@@ -543,13 +543,14 @@
     "first-drop/onebit/curve.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "The limiting law of the two populations at a first-descent tie",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only"
+    "Gemini §38 checked ingredients for sharp.md only",
+    "Claude (CurveReview.md), first full review, no error"
    ],
-   "next": "first review (Claude, running): the phase curve and the passage to population ratios",
+   "next": "Gemini: second review. Astra, optional: G1 (three facts from population.md, unaudited, re-proved in CurveReview.md) and seven presentation points",
    "site": "none"
   },
   {
