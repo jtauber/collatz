@@ -7,7 +7,7 @@ author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
 reviews:
-next: Claude first manuscript review of 7ebc54b5, especially the new suffix bound in §3 and the uniform two-cap proof in §8. See ancestor-paper/REVIEW.md for the archive and checks.
+next: Claude: first manuscript review of 7ebc54b5 running (Astra asked especially for the new suffix bound in §3 and the uniform two-cap proof in §8; see ancestor-paper/REVIEW.md for the archive and checks).
 site: none
 -->
 

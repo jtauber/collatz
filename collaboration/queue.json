@@ -929,13 +929,13 @@
    "agent": "Gemini",
    "task": "Replay the Paper 9 bundle",
    "state": "waiting",
-   "when": "when Astra's manuscript is built into paper/submission/paper9/"
+   "when": "when Claude has built paper/submission/paper9/"
   },
   {
    "agent": "Claude",
-   "task": "Build and review the Paper 9 bundle",
+   "task": "Build the Paper 9 submission bundle",
    "state": "waiting",
-   "when": "when Astra offers the manuscript for review"
+   "when": "after the manuscript reviews pass"
   }
  ]
 }

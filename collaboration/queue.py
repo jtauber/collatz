@@ -177,22 +177,39 @@ def short(text: str, n: int = 110) -> str:
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
+DOING = [(r"\breview", "reviewing"), (r"\baudit", "auditing"), (r"\breplay", "replaying"), (r"\bsubmit", "submitting"),
+         (r"\blean proofs?\b|\bbuild", "building"), (r"\bwrit|\bdraft|\bcombin|\brevis", "writing"), (r"\bcheck", "checking")]
+
+
+def doing(text: str, default: str) -> str:
+    """What kind of work a next: line or a job describes, as one verb: reviewing, auditing, writing..."""
+    return next((verb for pat, verb in DOING if re.search(pat, text, re.I)), default)
+
+
 def activity(e: dict, files: list[str], changed: set[str], now: float, machine: list[dict] = ()) -> tuple[str, str, bool]:
     """Why the note counts as being worked on right now ("" if it does not), who is at work, and
-    whether that agent is only inferred: git cannot say who made uncommitted edits, so for those the
-    note's author is shown as a guess."""
+    whether that agent is only inferred. Also sets e["active_doing"], one verb for the kind of work.
+    In order: a MACHINE.md job on one of the note's work: folders; a next: line that says running
+    (the agent it names); recent uncommitted edits. Git cannot say who made those edits, so the
+    agent is a guess: the one the next: line names (a reviewer, say), or else the note's author,
+    who is then taken to be writing."""
+    author = e.get("author", "Astra")
+    named = NAMED.search(e["next"])
     if e["state"] in ("superseded", "planning"):
         return "", "", False
     for row in machine:  # a running job in MACHINE.md whose title (its bold part) names one of the note's work folders
         if any(w.lower() in row["title"].lower() for w in e.get("work", [])):
             e["active_job"] = row["job"]
+            e["active_doing"] = doing(row["title"], "running")
             return short(row["job"], 90), row["agent"], False
     if re.search(r"\brunning\b", e["next"], re.I):
-        m = NAMED.search(e["next"])
-        return "next step running", m.group(1) if m else e.get("author", "Astra"), not m
+        e["active_doing"] = doing(e["next"], "working")
+        return "next step running", named.group(1) if named else author, not named
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
-        return f"edited {max(1, round(age))} min ago, not yet committed", e.get("author", "Astra"), True
+        writing = e["state"] in ("in progress", "draft") and (not named or named.group(1) == author)
+        e["active_doing"] = "writing" if writing else doing(e["next"], "working")
+        return f"edited {max(1, round(age))} min ago, not yet committed", named.group(1) if named else author, True
     return "", "", False
 
 
@@ -565,7 +582,7 @@ def card(e: dict, stage: str) -> str:
     nxt = f'<p class="next"><b>Next:</b> {esc(e["next"])}</p>' if e["next"] else ""
     meta = []
     if e["active"]:
-        meta.append(f'<span class="busy">Being worked on by {esc(e["active_who"])}{" (a guess: the note’s author)" if e["active_guess"] else ""}: {esc(e["active"])}</span>')
+        meta.append(f'<span class="busy">Being worked on by {esc(e["active_who"])}{" (a guess from recent edits)" if e["active_guess"] else ""}, {esc(e.get("active_doing", "working"))}: {esc(e["active"])}</span>')
     if e["waiting"]:
         meta.append(f"Waiting on {esc(e['waiting'])}" + (f": {esc(e['todo'])}" if e.get("todo") else ""))
     if e["committed"] != "yes":
@@ -593,8 +610,8 @@ def card(e: dict, stage: str) -> str:
     guess = e.get("active_guess")
     who = (f'<span class="who{" guess" if guess else ""}" title="{esc(e["active_who"])} '
            f'{"is probably" if guess else "is"} working on this: {esc(e["active"])}'
-           f'{" (git cannot say who made the edits; this is the note’s author)" if guess else ""}">'
-           f'{esc(e["active_who"])}{"?" if guess else ""}</span>' if e["active"] else "")
+           f'{" (git cannot say who made the edits; this is the agent the next step names, or else the author)" if guess else ""}">'
+           f'{esc(e["active_who"])}{"?" if guess else ""} · {esc(e.get("active_doing", "working"))}</span>' if e["active"] else "")
     cid = "card-" + re.sub(r"[^a-z0-9]+", "-", e["paths"][0].lower()).strip("-")
     # the paper number and claim are a button that folds the rest of the card away
     return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
@@ -638,7 +655,8 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
         now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
     for e in entries:
         if e.get("active") and not e.get("active_job"):
-            now[e["active_who"]].append((e["claim"], f"{e['claim']} ({e['active']})", e["active_guess"]))
+            what = f"{e.get('active_doing', 'working').capitalize()} {'Paper ' + str(e['number']) + ': ' if e.get('number') else ''}{e['claim']}"
+            now[e["active_who"]].append((what, f"{what} ({e['active']})", e["active_guess"]))
     subs = submissions(entries)
     if subs:
         line = " · ".join(re.search(r"Paper (\d+)", what).group(1) + (" v3" if "version 3" in what else "") + f" at {when[:5]}"
