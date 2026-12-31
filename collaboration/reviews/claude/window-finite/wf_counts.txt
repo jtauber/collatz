@@ -1,0 +1,26 @@
+P_a nonzero for a in [39, 86]
+P_86 = 1
+prefix counts identical for n = 504, 512, 516
+survivors at n=512 (split == unsplit DP): 814373384534586419710889812739383279716232196798360456793692974533418974429778964097512444809110254064332816837101170372216032924967559748112117613
+digits: 147
+survivors / 2^512 = 6.073874e-08
+log2 N512 = 488.0272, log2 F(512) = 472.8730, log2(N/F) = 15.1542
+active a at n=512: 39..86
+n=512 mass above 71: 1.988671e-06  (exact upper in 1e-12 units: 1988671)
+n=512 mass above 73: 1.168514e-07  (exact upper in 1e-12 units: 116852)
+n=512 mass above 75: 4.587990e-09  (exact upper in 1e-12 units: 4588)
+n=512 mass above 78: 1.455503e-11  (exact upper in 1e-12 units: 15)
+n=504 survivors=4.133962e+144  min a=39  mass a>73 = 1.116866e-07
+n=505 survivors=6.697346e+144  min a=39  mass a>73 = 1.202042e-07
+n=506 survivors=1.742021e+145  min a=39  mass a>73 = 1.080211e-07
+n=507 survivors=2.827047e+145  min a=39  mass a>73 = 1.161393e-07
+n=508 survivors=7.331092e+145  min a=39  mass a>73 = 1.045837e-07
+n=509 survivors=1.191300e+146  min a=39  mass a>73 = 1.123704e-07
+n=510 survivors=1.931402e+146  min a=39  mass a>73 = 1.207996e-07
+n=511 survivors=5.014412e+146  min a=39  mass a>73 = 1.088117e-07
+n=512 survivors=8.143734e+146  min a=39  mass a>73 = 1.168514e-07
+n=513 survivors=1.319216e+147  min a=39  mass a>73 = 1.255855e-07
+n=514 survivors=3.427857e+147  min a=39  mass a>73 = 1.131908e-07
+n=515 survivors=5.564639e+147  min a=39  mass a>73 = 1.214841e-07
+n=516 survivors=1.442761e+148  min a=39  mass a>73 = 1.096377e-07
+max over 504..516 of mass a>73: 1.255855e-07 (< 1.26e-7: True)

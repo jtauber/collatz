@@ -1,0 +1,6 @@
+max E_a for 39<=a<=73: 351384 e-12 (draft 0.000000351468): True
+relative 2^16 E = 0.0230283 (draft < 0.023034), TV 2^15 E = 0.0115141 (draft < 0.011517)
+per-observation missing-bit bound 1/2 + 2^15 E = 0.5115141 (draft 0.511517)
+mean word error 238434 e-12 (draft 0.000000238518): True
+mean TV 2^15*mean = 0.0078130 (draft < 0.007816); missing-bit mean 1/2+2^15*mean = 0.5078130 (draft < 0.507816)
+16 - H(V|O) <= 0.000176214 (draft < 0.000176339): True

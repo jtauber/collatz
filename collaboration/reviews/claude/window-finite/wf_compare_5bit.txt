@@ -1,0 +1,3 @@
+per-a E_a: draft (rounded up, suffix_certificate.txt) minus mine, a = 39..86
+min diff 4.1846e-10 at a=86; max diff 5.6128e-10 at a=74; all positive: True
+mine minus 2^-16 for a=39..60: max 4.911e-11

@@ -231,13 +231,14 @@
     "window-finite/"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation",
    "promise": 4,
    "reviews": [
-    "Gemini"
+    "Gemini §25–26",
+    "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed"
    ],
-   "next": "second review",
+   "next": "Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md",
    "site": "none"
   },
   {
@@ -392,7 +393,7 @@
     "Gemini §24",
     "Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced"
    ],
-   "next": "Results card together with window-finite (its Claude review is running), or fold into that paper",
+   "next": "Covered by the window-finite candidate (Paper 2 version 3); no separate card",
    "site": "none"
   },
   {

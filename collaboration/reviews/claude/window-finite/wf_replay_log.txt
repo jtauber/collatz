@@ -1,0 +1,24 @@
+Replays of the draft's own scripts (31 Dec 2026), from a scratch extraction of
+window-finite-review.zip (SHA256SUMS all OK; window-finite.md SHA-256 7e98b168f6eb3ca4...).
+All under nice -n 10, single core, python3 -B, Python 3.14.6, Apple clang 21, arm64.
+
+python3 -B record_audit.py suffix_certificate.txt   7.9 s   output identical to record_audit.txt
+python3 -B effective_audit.py                       1.1 s   output identical to effective_audit.txt
+python3 -B suffix_certificate.py                  260.5 s   output identical to suffix_certificate.txt
+python3 -B record_audit.py <regenerated cert>       ~8 s    output identical to record_audit.txt
+python3 -B deep_crosscheck.py deep_suffix_528_D4194304.txt
+                                                    1.8 s   output identical to deep_crosscheck.txt
+Not run: deep_suffix_cert.py --run (full 2^22-frequency integer scan; replaced by
+my own double-precision scan wf_fourier.c, 69 s) and finite_window.py's default
+scan (the older quartic comparison of Section 8, audited with Paper 2).
+
+My own scripts (this folder):
+wf_counts.py          16 s   exact P_a, D_a(n), survivor counts, masses       -> wf_counts.txt, wf_masses.txt
+wf_table.py           <1 s   exact phase tables                              -> wf_table_*.txt
+wf_fourier.c (5-bit)   1.1 s  Y_a(h), E_a at D = 65535, N = 517              -> wf_fourier_main.txt
+wf_fourier.c (16-bit) 70.4 s  Y_a(h), capped E_a at D = 2^22-1, N = 528      -> wf_fourier_528.txt
+wf_smallcheck.py       4.5 s  brute-force validation of the recursion and of (2.2)/arc test -> wf_smallcheck.txt
+wf_combine.py          <1 s   Section 1.2, 2.4-2.6 numbers                   -> wf_combine.txt
+wf_combine16.py        <1 s   window-sixteen.md numbers                       -> wf_combine16.txt
+wf_compare_5bit.py     <1 s   per-count E_a: draft minus mine                 -> wf_compare_5bit.txt
+wf_general_checks.py  27 s   constants of Sections 3-6, record identity      -> wf_general_checks.txt

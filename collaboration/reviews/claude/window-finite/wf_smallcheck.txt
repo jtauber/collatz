@@ -1,0 +1,2 @@
+Part A: 768 (h, a) pairs, 218348 prefixes, max |C - brute|/P_a = 5.224e-14
+Part B: 207200 (start, continuation) cases on 4 translates: all passed
