@@ -18,8 +18,18 @@ itself wins. Authors write the header. A reviewer who finishes a review updates 
 but not yet public, then what is on the site. It also lists any note by Astra that is in neither
 place, and says whether each note is committed.
 
+A note that a card on the site's Results page cites (site/data/results.json) counts as on the site
+even if its own header still says `site: none`, so the queue follows the site without waiting for
+the author to edit the header.
+
+At the top, QUEUE.md files every note's next step under the agent it waits on: the first agent its
+`next:` line names (not a possessive such as "Gemini's draft", nor "James approved"), or, for a
+review that names nobody, the reviewer the alternation calls for. So any agent can be pointed at
+its own list in one line.
+
 It also writes queue.html, the same queue as a board with one column per stage, which can be
-filtered by author, promise and text. Open it in any browser; it loads nothing from the network.
+filtered by author, by who the next step waits on, by promise and by text. Open it in any browser;
+it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
 import html, json, re, subprocess, sys
@@ -30,7 +40,10 @@ HERE = Path(__file__).resolve().parent
 STATES = ["draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
-        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/")
+        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
+AGENTS = ("Astra", "Gemini", "Claude", "James")
+NAMED = re.compile(r"\b(Astra|Gemini|Claude|James)\b(?!['’]s\b| approved)")
+SITE_DATA = HERE.parent / "site" / "data"
 
 
 def header(path: Path) -> dict | None:
@@ -51,6 +64,32 @@ def header(path: Path) -> dict | None:
             "claim": h.get("claim", ""), "promise": int(h["promise"]) if h.get("promise", "").isdigit() else None,
             "reviews": [r.strip() for r in h.get("reviews", "").split(";") if r.strip()],
             "next": h.get("next", ""), "site": h.get("site", "none"), "source": "header"}
+
+
+def site_cards() -> dict[str, list[str]]:
+    """Each note a Results card cites, from the site's own data: note path -> [results#card, ...]."""
+    found: dict[str, list[str]] = {}
+    path = SITE_DATA / "results.json"
+    if path.exists():
+        for r in json.loads(path.read_text(encoding="utf-8"))["results"]:
+            for f in r["files"]:
+                if f.startswith("collaboration/"):
+                    found.setdefault(f.removeprefix("collaboration/").rstrip("/"), []).append(f"results#{r['id']}")
+    return found
+
+
+def waiting_on(e: dict) -> str:
+    """The agent the note's next step waits on, or "" if none is waiting (see the module docstring)."""
+    nxt = e["next"]
+    if not nxt or e["state"] in ("superseded", "planning"):
+        return ""
+    if m := NAMED.search(nxt):
+        return m.group(1)
+    if re.search(r"\breview\b", nxt, re.I):
+        done = " ".join(e["reviews"])
+        free = [a for a in ("Claude", "Gemini") if a not in done and a != e.get("author")]
+        return free[0] if len(free) == 1 else "either reviewer"
+    return ""
 
 
 def git_untracked() -> set[str]:
@@ -81,6 +120,17 @@ def main() -> None:
         if paths:
             entries.append({**e, "paths": paths, "source": "queue.json"})
     entries += headed.values()
+
+    cited = site_cards()
+    for e in entries:
+        if e["site"] in ("none", ""):
+            hits = sorted({c for p in e["paths"] for k in [p.rstrip("/"), *files_of(p)] if k in cited for c in cited[k]})
+            if hits:
+                e["site"], e["site_from_cards"] = ", ".join(hits), True
+        e["waiting"] = waiting_on(e)
+        if e.get("site_from_cards") and e["source"] == "header":
+            # the card is live but the author's header predates it, so its next: line is stale too
+            e["waiting"], e["todo"] = e.get("author", "Astra"), f"set the header's site: line to {e['site']} and bring its next: line up to date"
 
     untracked = git_untracked()
     problems, covered = [], set()
@@ -121,20 +171,37 @@ def main() -> None:
            "recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.", ""]
     placed = set()
     stages = {}
+    body = []
     for key, title, pred in sections:
         rows = sorted((e for e in entries if id(e) not in placed and pred(e)), key=lambda e: (promise(e), e["paths"][0]))
         stages[key] = (title, rows)
-        out += [f"## {title} ({len(rows)})", ""]
+        body += [f"## {title} ({len(rows)})", ""]
         if not rows:
-            out += ["None.", ""]
+            body += ["None.", ""]
             continue
-        out += ["| Note | Claim | Promise | Reviews | Next | Committed | Site |", "|---|---|---|---|---|---|---|"]
+        body += ["| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |", "|---|---|---|---|---|---|---|---|"]
         for e in rows:
             placed.add(id(e))
+            e["stage"] = key
             links = ", ".join(f"[`{p}`]({p})" for p in e["paths"][:4]) + (f" and {len(e['paths']) - 4} more" if len(e["paths"]) > 4 else "")
-            out.append(f"| {links} | {e['claim']} | {e['promise'] or '–'} | {'; '.join(e['reviews']) or 'none'} | "
-                       f"{e['next'] or ''} | {e['committed']} | {e['site']} |")
+            site = e["site"] + (" (cited by the card)" if e.get("site_from_cards") else "")
+            body.append(f"| {links} | {e['claim']} | {e['promise'] or '–'} | {'; '.join(e['reviews']) or 'none'} | "
+                        f"{e['next'] or ''} | {e['waiting'] or '–'} | {e['committed']} | {site} |")
+        body.append("")
+    order = [k for k, _, _ in sections]
+    waits = {a: sorted((e for e in entries if e["waiting"] == a and "stage" in e),
+                       key=lambda e: (order.index(e["stage"]), promise(e), e["paths"][0]))
+             for a in [*AGENTS, "either reviewer"]}
+    out += ["## Waiting on each agent", "",
+            "Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). "
+            "To set an agent going: \"Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first.\"", ""]
+    for a, rows in waits.items():
+        if not rows and a == "either reviewer":
+            continue
+        out += [f"### {a.capitalize() if a == 'either reviewer' else a} ({len(rows)})", ""]
+        out += [f"- [`{e['paths'][0]}`]({e['paths'][0]}) ({SHORT[e['stage']].lower()}): {e.get('todo') or e['next']}" for e in rows] or ["Nothing waiting."]
         out.append("")
+    out += body
     left = [e for e in entries if id(e) not in placed]
     if left:
         problems += [f"{e['paths'][0]}: state {e['state']} with site {e['site']} fits no section" for e in left]
@@ -147,6 +214,7 @@ def main() -> None:
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     (HERE / "queue.html").write_text(board(stages, stray, problems, len(entries)), encoding="utf-8")
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
+    print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     for p in problems:
         print("  problem:", p)
 
@@ -220,11 +288,11 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 """
 
 JS = """
-const cards=[...document.querySelectorAll('.card')], f={author:'all',promise:0,text:''};
+const cards=[...document.querySelectorAll('.card')], f={author:'all',waiting:'all',promise:0,text:''};
 function apply(){
   const words=f.text.toLowerCase().split(/\\s+/).filter(Boolean); let shown=0;
   for(const c of cards){
-    const ok=(f.author==='all'||c.dataset.author===f.author)&&(+c.dataset.promise>=f.promise)
+    const ok=(f.author==='all'||c.dataset.author===f.author)&&(f.waiting==='all'||c.dataset.waiting===f.waiting)&&(+c.dataset.promise>=f.promise)
       &&words.every(w=>c.dataset.text.includes(w));
     c.hidden=!ok; if(ok) shown++;
   }
@@ -253,9 +321,12 @@ def note_url(e: dict, path: str) -> str:
 
 
 def site_link(site: str) -> str:
-    page, _, anchor = site.partition("#")
-    url = f"{SITE}/{page}/" + (f"#{anchor}" if anchor else "")
-    return f'<a href="{html.escape(url)}">{html.escape(site)}</a>'
+    links = []
+    for one in site.split(", "):
+        page, _, anchor = one.partition("#")
+        url = f"{SITE}/{page}/" + (f"#{anchor}" if anchor else "")
+        links.append(f'<a href="{html.escape(url)}">{html.escape(one)}</a>')
+    return ", ".join(links)
 
 
 def card(e: dict, stage: str) -> str:
@@ -271,12 +342,15 @@ def card(e: dict, stage: str) -> str:
                if e["reviews"] else '<p class="none">No review yet</p>')
     nxt = f'<p class="next"><b>Next:</b> {esc(e["next"])}</p>' if e["next"] else ""
     meta = []
+    if e["waiting"]:
+        meta.append(f"Waiting on {esc(e['waiting'])}" + (f": {esc(e['todo'])}" if e.get("todo") else ""))
     if e["committed"] != "yes":
         meta.append(f'<span class="warn">Not committed{"" if e["committed"] == "no" else ": " + esc(e["committed"])}</span>')
     if e["site"] not in ("none", ""):
         meta.append("On the site: " + site_link(e["site"]))
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"]]).lower()
-    return (f'<li class="card" data-author="{esc(e.get("author", "Astra"))}" data-promise="{p or 0}" data-text="{esc(text)}">'
+    return (f'<li class="card" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
+            f'data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="claim">{esc(e["claim"])}</p><p class="files">{files}</p>{reviews}{nxt}'
             + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</li>")
@@ -303,6 +377,11 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
     buttons = ('<span class="group"><span class="name">Author</span>'
                + "".join(f'<button data-key="author" data-value="{esc(a)}" aria-pressed="{str(a == "all").lower()}">'
                          f'{"All" if a == "all" else esc(a)}</button>' for a in ["all", *authors]) + "</span>"
+               '<span class="group"><span class="name">Waiting on</span>'
+               + "".join(f'<button data-key="waiting" data-value="{esc(a)}" aria-pressed="{str(a == "all").lower()}">'
+                         f'{"All" if a == "all" else esc(a)}</button>'
+                         for a in ["all", *[a for a in [*AGENTS, "either reviewer"]
+                                            if any(e["waiting"] == a for k in flow_keys for e in stages[k][1])]]) + "</span>"
                '<span class="group"><span class="name">Promise</span>'
                + "".join(f'<button data-key="promise" data-value="{v}" aria-pressed="{str(v == 0).lower()}">{lab}</button>'
                          for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>")
