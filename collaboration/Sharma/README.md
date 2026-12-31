@@ -13,7 +13,7 @@ Both use Sharma's `2^-K` weights and strict survival test written out directly, 
 
 ## How to check it
 
-From a checkout of this repository whose `terras/` has Mathlib built (see the main README):
+From a checkout of this repository whose `terras/` has Mathlib built (see [terras/README.md](../../terras/README.md#building)):
 
 ```sh
 cd collaboration/Sharma/supplement-v2
