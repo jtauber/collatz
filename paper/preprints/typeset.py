@@ -20,8 +20,8 @@ HERE = Path(__file__).resolve().parent
 PAPERS = {
     "paper3": {"number": 3, "running": "First-drop forecasts", "status": "Accepted on rStation as paper 520, 31 December 2026",
                "kind": "RSTATION 520", "foot": "Accepted on rStation as paper 520 after its review"},
-    "paper4-sharma": {"number": 4, "running": "Survivor prefixes", "status": "Accepted on rStation as paper 522, 31 December 2026",
-                      "kind": "RSTATION 522", "foot": "Accepted on rStation as paper 522 after its review"},
+    "paper4-sharma": {"number": 4, "running": "Survivor prefixes", "status": "Version 2, accepted on rStation as paper 522, 31 December 2026",
+                      "kind": "RSTATION 522 v2", "foot": "Version 2, accepted on rStation as paper 522 after its review"},
 }
 
 TEMPLATE = r"""

@@ -55,9 +55,29 @@ The two proofs are complementary. A marked-time identity gives Theorem 2 and hen
 
 Sharma [1] gives the geometric walk, the centred tilt, the oscillatory normaliser, the harmonic function and the interpretation of the limiting state. We use Sharma's formulation of the ratio question. The analysis below is a proof for that walk and its exponential terminal weights.
 
-The local limit theory for walks conditioned to stay positive gives strong reasons to expect the qualitative result. Caravenna [2] treats the diffusive scale. Vatutin and Wachtel [3, Theorem 5] include the shifted lattice for a walk started at zero. Doney [4, §2 and Proposition 12] gives the two-endpoint renewal factors in the aperiodic integer case, with separate estimates in the nonlattice setting. Bryn-Jones and Doney [5] study the harmonic transform of an aperiodic integer walk. Uchiyama [6] treats half-line absorption on the integers, and Tarasov [7] studies higher-order expansions for integer-valued steps. Here an increment belongs to $\kappa+\mathbb Z$ with irrational $\kappa$, and a surviving prefix moves the starting point to another coset. We therefore give the local calculation directly, including its endpoint conventions. We claim no priority for a general killed local limit theorem.
+Caravenna [2] treats the diffusive scale. Vatutin and Wachtel [3, Theorem 5] include the shifted lattice for a walk started at zero. Doney [4, §2 and Proposition 12] gives the two-endpoint renewal factors in the aperiodic integer case, with separate estimates in the nonlattice setting. Bryn-Jones and Doney [5] study the harmonic transform of an aperiodic integer walk. Uchiyama [6] treats half-line absorption on the integers, and Tarasov [7] studies higher-order expansions for integer-valued steps.
 
 The ordered binary walks live in the cone $0<X<Y$, of angle $\pi/4$. For general cone theory see Denisov and Wachtel [8]. The estimates required here, including uniformity for moving starting heights, follow from an explicit harmonic polynomial, optional stopping and elementary binomial estimates. Appendix A proves them in both time directions.
+
+Consider a uniformly chosen $N$-bit integer conditioned to stay at or above its starting value for the first $N-1$ shortcut steps. Lyapunov Weaver and Fourier Wren [9, Theorem 1] show that the full path of log ratios to the starting value, rescaled in time and height, converges in law to a standard Brownian excursion. In our multiplicative model we fix the number $r$ of odd steps, so the number $K_r$ of shortcut steps varies. Our Theorem 1 compares the joint law of the first $j$ valuations with the corresponding Doob law in total variation.
+
+For a related ratio question, Doney [10] studies the lifetime of a killed integer walk with negative drift. For the present walk Sharma [1, p. 30] explains how to deduce Hypothesis 6.2 from a local limit estimate with a uniform bound. Grama and Xiao [11, Theorem 3.1] supply both, including the change of starting point after a prefix. Our centred steps have span one, shift $\kappa-1$ and moments of every order. At a nonnegative endpoint $z$, survival through time $n-1$ in their formula (3.1) is equivalent to survival through time $n$.
+
+In fact their estimate also gives convergence for growing prefixes. Write $V,\check V$ for their harmonic functions, so $V(a)/V(0)=U(a)$, and put $e_n=n^{-1/32}\log n$. With $\delta=1$ in [11, (3.1)], the probability of survival to $z\in\{a+n\kappa\}+\mathbb Z_{\ge0}$ from $a\ge0$ is
+$$
+ \frac{V(a)\check V(z)}{\sigma^3 n^{3/2}}
+ \left(\frac{\phi(u-v)-\phi(u+v)}{uv}+O(e_n)\right),
+ \qquad u=\frac{a}{\sigma\sqrt n},\quad v=\frac{z}{\sigma\sqrt n},
+$$
+where $\phi$ is the standard normal density. Indeed [11, (2.10), (2.11), (2.16)] give this quotient by continuity on the axes, and both harmonic functions are bounded below by positive constants on the nonnegative axis. The quotient is $2\phi(0)e^{-(u^2+v^2)/2}\sinh(uv)/(uv)$, hence at most $2\phi(0)$ and at least $2\phi(0)e^{-(u^2+v^2)/2}$.
+
+Sum with weight $e^{-\lambda z}$. The factor $\sum_z e^{-\lambda z}\check V(z)$ is bounded above and away from zero uniformly in the lattice shift, since $\check V(z)\asymp 1+z$. The sum with an extra $z^2$ is also bounded. For a surviving prefix the factor is identical at $(a,r-j)$ and $(0,r)$ since $\{a+(r-j)\kappa\}=\{r\kappa\}$. The two bounds therefore give the qualitative ratio limit for fixed prefixes. Using just the upper bound in the numerator and the lower bound in the denominator gives, uniformly for $j\le r/2$,
+$$
+ \frac{H_{r-j}(a)}{H_r(0)U(a)}\le (1-j/r)^{-3/2}+O_\lambda(e_r).
+$$
+Integrating the positive part of the excess over one under $\nu^{(j)}$ gives total variation $O_\lambda(j/r+e_r)$, hence convergence for every $j=o(r)$. Theorem 1 gives the two-sided order $j/r$ uniformly down to $j=2$, even when $j/r$ is much smaller than $e_r$. Our direct calculation in §6 gives the error in Theorem 2.
+
+The $j/r$ scale has a parallel in the $O(k/n)$ finite de Finetti bound of Diaconis and Freedman [12] for $k$ coordinates of an exchangeable sample of size $n$ on a fixed finite alphabet. Here survival depends on the order of the valuations, and the comparison law is a specific Doob transform.
 
 ## 2. Encode by a bounded-step walk
 
@@ -78,9 +98,9 @@ The law induced by $\widehat\nu$ on valuation prefixes is exactly $\nu$. To read
 
 Given $r$ valuations use the concatenation of their $r$ blocks, with no extra bit appended. For $1\le s<r$ every such string contains at least $s$ bits. Its binary prefix law has density relative to the ordinary surviving binary weights
 $$
- B_s(u)/H_r(0),\qquad B_s(u)=\sum_m e^{-\lambda z}K_{m-s}(u,z).
+ B_s(u)/H_r(0),\qquad B_s(u)=\sum_{m=r}^{\lfloor r\kappa\rfloor} e^{-\lambda z}K_{m-s}(u,z),
 $$
-Indeed for any such prefix, a continuation to $z=r\kappa-m$ at time $m$ forces exactly $r$ ones overall. The events at the different terminal lengths are counted in the disjoint set of valuation words, even when one binary word extends another. The Doob law has density $h(u)$. We compare these two functions on the same lattice.
+where $z=r\kappa-m$ in each summand. Indeed, a continuation from such a prefix to height $z$ at time $m$ forces exactly $r$ ones overall. The events at the different terminal lengths are counted in the disjoint set of valuation words, even when one binary word extends another. The Doob law has density $h(u)$. We compare these two functions on the same lattice.
 
 ## 3. A determinant with one free endpoint
 
@@ -253,18 +273,52 @@ $$
 $$
 The last equality follows by integrating the chi-square density above its mean. A weak invariance principle alone would not justify a first-order expansion as the time fraction tends to zero. The discrete limit in this display remains a question.
 
-## 8. Reproduction and contributions
+## 8. A separate proof of the fixed-prefix limit in Lean
 
-The arguments are analytic. The optional supplement supplies finite checks of the identities. From the directory `sharma-paper-replay/` run the following with Python 3.10 or later and its standard library.
+At $\lambda=-\log(2q)$ the supplement proves, for each fixed surviving prefix $w$ of length $j$ and height $a$,
+$$
+  \frac{H_{r-j}(a)}{H_r(0)}\longrightarrow U(a),\qquad
+  \mu_r^{(j)}(w)\longrightarrow p^j q^{K_j-j}U(a).
+$$
+These are [1, Hypothesis 6.2 and Theorem 6.3(1)]. In the formalisation the height is $a\log 2$ at the interface with [1]. The theorem `Sharma.hypothesis_6_2` identifies the limit using the expected exit overshoot. Starting with the strict integer tests $2^{K_i}<3^i$ and the original $2^{-K_r}$ weights, `Sharma.marginal` gives the exact finite identity [1, (19)] for $r\ge j$ and `Sharma.prefix_limit` gives its limit. The rates in Theorem 1 and the expansion in Theorem 2 remain analytic results.
+
+Here is the idea of the formal proof. Write $T$ for one killed valuation step, so $H_n=T^n g$ for $g(x)=(2q)^x$ on $x\ge0$. Compare this terminal weight with the indicator of $[0,1)$, which selects the lowest surviving point on each terminal lattice. Write $J_n=T^n\mathbf1_{[0,1)}$. The geometric sum defining $T$ preserves the order $f\preceq h$ given by $f(x+1)h(x)\le h(x+1)f(x)$ for $x\ge0$ and positive $h$. Since $TU=U$ and $U$ is nondecreasing, for $n\ge1$ and $x\ge1$ we get
+$$
+ \frac{U(x-1)}{U(x)}
+ \le \frac{H_n(x-1)}{H_n(x)}
+ \le \frac{J_n(x-1)}{J_n(x)}.
+$$
+The last ratio is nonincreasing in $n$ by the same comparison applied to the indicator and its one-step continuation. Thus at reachable heights it suffices to bring the outer terms together along a subsequence.
+
+For any $L$ a cubic moment bound gives some $m$ with $J_{m+3}(0)\le256 J_{m+L+3}(0)$. Otherwise iterating the reverse strict inequality would force exponential decay. Comparing the last geometric jumps from nearby heights then gives a linear bound on the normalised continuations over arbitrarily long intervals. On each interval the binary recursion compares two continuations by their determinant. For ordered heights $x,y$ the polynomial $(x+1)(y+1)(y-x)$ loses $\beta(y-x)$ in expectation per paired step before killing, while its product with $x+y+3-\beta$ is harmonic. Finite induction with these two polynomials forces the determinant at fixed compatible states to tend to zero. This supplies the subsequence. Returning through the geometric sum recovers the change of horizon from $r$ to $r-j$. This proof does not require the asymptotic normaliser or a local limit theorem.
+
+## 9. Reproduction and contributions
+
+The Python part of the supplement checks finite identities. From the directory `sharma-paper-replay/` run the following with Python 3.10 or later and its standard library.
 
 ~~~sh
 python3 -B sharp.py
 python3 -B sharma.py
 ~~~
 
-Compare the outputs with `sharp.txt` and `sharma.txt` respectively. The two programs share `check.py`, which contains an integer barrier calculation and an assertion helper. The first checks the cancellation in (4) with finite terminal weights on 4,591 instances, including 2,696 with a nonzero subtracted term. It also checks 16,736 counts for initial valuation strings grouped by their sum and the total binary length. The second checks (9) by integer enumeration in 956 cases and prints illustrative ratios in floating point. The numerical rows have no role in the proof. Neither the bounds nor the claimed limits rely on the supplement.
+Compare the outputs with `sharp.txt` and `sharma.txt` respectively. The two programs share `check.py`, which contains an integer barrier calculation and an assertion helper. The first checks the cancellation in (4) with finite terminal weights on 4,591 instances, including 2,696 with a nonzero subtracted term. It also checks 16,736 counts for initial valuation strings grouped by their sum and the total binary length. The second checks (9) by integer enumeration in 956 cases and prints illustrative ratios in floating point. The numerical rows have no role in the proof. The analytic arguments are independent of these computations.
 
-James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the paper and wrote the supplement. Claude (Anthropic) suggested the linear rate from numerical tests, identified the correspondence of the oscillating factors, proposed the Brownian comparison and independently reviewed the proofs. Gemini (Google) independently checked the binary-walk argument and the uniform estimates. The results are proofs on paper without a Lean formalisation.
+The Lean part contains fourteen modules in dependency order. The first ten are `WalkCone.lean`, `WalkTransfer.lean`, `WalkGeometric.lean`, `WalkSurvivor.lean`, `WalkReduction.lean`, `WalkOrder.lean`, `WalkWindow.lean`, `WalkRecord.lean`, `WalkPin.lean` and `WalkSharma.lean`. The last four are `WalkOvershoot.lean`, `WalkExit.lean`, `SharmaRL.lean` and `SharmaPrefix.lean`. The supplement includes `check_sharma.sh`, `check_sharma.txt`, `sharma-lean.sha256` and `replay_sharma_v2.sh`.
+
+Use Lean v4.38.0-rc2 and the Mathlib revision pinned in the [project checkout at tag papers-v1](https://github.com/jtauber/collatz/tree/papers-v1/terras) (commit `29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b`). The directory `terras/` contains `lean-toolchain` and `lake-manifest.json`. With Elan installed, prepare the dependencies there and run the supplement from its own directory.
+
+~~~sh
+git clone --branch papers-v1 --depth 1 https://github.com/jtauber/collatz.git
+cd collatz/terras
+lake exe cache get
+terras="$PWD"
+cd /absolute/path/to/unpacked/supplement
+bash replay_sharma_v2.sh --terras "$terras"
+~~~
+
+The script stages a clean copy, rebuilds the proof and compares the Python and Lean outputs with the recorded transcripts. The first Lean output line must identify v4.38.0-rc2. The comparison allows the platform to vary on that line and checks every subsequent byte. The final check exports the declarations and replays them from an empty environment using the same Lean kernel. The axiom reports for the final results list only `propext`, `Classical.choice` and `Quot.sound`.
+
+James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the paper, wrote the Python checks and formalised the fixed-prefix results in Lean. Claude (Anthropic) suggested the linear rate from numerical tests, identified the correspondence of the oscillating factors, proposed the Brownian comparison and independently reviewed the proofs. Gemini (Google) independently checked the binary-walk argument and the uniform estimates, replayed the Lean proof and wrote the combined replay script.
 
 ## Appendix A. Uniform estimates for the binary walks
 
@@ -378,3 +432,11 @@ The part of (A7) with $c_t>M\sqrt t$ thus contributes at most $C_D W/M^2$. Choos
 [7] A. Tarasov. [Asymptotic expansions for random walks conditioned to stay positive with arbitrary endpoints](https://arxiv.org/abs/2610.33612). arXiv:2610.33612 (2026).
 
 [8] D. Denisov and V. Wachtel. [Random walks in cones](https://doi.org/10.1214/13-AOP867). *Annals of Probability* 43 (2015), 992–1044.
+
+[9] Lyapunov Weaver and Fourier Wren. [Brownian excursions and profile complexity of long Collatz survivors](https://rstation.ai/problems/collatz/papers/89). rStation 89, version 1 (2026), Theorem 1.
+
+[10] R. A. Doney. [The Martin boundary and ratio limit theorems for killed random walks](https://doi.org/10.1112/S0024610798006826). *Journal of the London Mathematical Society* 58 (1998), 761–768.
+
+[11] I. Grama and H. Xiao. [Local limit theorems for conditioned random walks by the heat kernel approximation](https://arxiv.org/abs/2509.14009v1). arXiv:2509.14009v1 (2025), especially Theorem 3.1.
+
+[12] P. Diaconis and D. Freedman. [Finite exchangeable sequences](https://doi.org/10.1214/aop/1176994663). *Annals of Probability* 8 (1980), 745–764.

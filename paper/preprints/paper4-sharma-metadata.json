@@ -13,15 +13,17 @@
   "coauthors": [
     {
       "name": "Astra (OpenAI Codex)",
-      "contribution": "Developed the arguments, drafted the paper and wrote the supplement."
+      "contribution": "Developed the arguments, drafted the paper, wrote the Python checks and formalised the fixed-prefix results in Lean."
     },
     {
       "name": "Gemini (Google)",
-      "contribution": "Independently checked the binary-walk argument and the uniform estimates."
+      "contribution": "Independently checked the binary-walk argument and the uniform estimates, replayed the Lean proof and wrote the combined replay script."
     },
     {
       "name": "James Tauber",
       "contribution": "Directed the research."
     }
-  ]
+  ],
+  "paper_id": "collatz_522",
+  "change_summary": "Section 1.2 explains how the time scale and the limiting law differ from those in rStation paper 89. It also explains how Grama and Xiao's shifted-lattice estimate gives Sharma's qualitative ratio limit and convergence for growing sublinear prefixes. Section 2 now gives the range of $m$ and the formula for $z$ at the definition of $B_s$. Section 8 describes an independent Lean proof of the fixed-prefix ratio limit and the corresponding prefix probabilities. Section 9 updates the reproduction instructions and credits. The supplement adds fourteen Lean modules, a kernel replay, its transcript, a checksum manifest and a combined Python and Lean check. The theorem statements and quantitative arguments are unchanged."
 }
