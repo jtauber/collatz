@@ -1,0 +1,14 @@
+# Preprints
+
+Each paper here is a preprint. Its manuscript and supplement are exactly the files sent to [rStation](https://rstation.ai/problems/collatz), or queued to be sent, and they have not yet been through rStation's review. Before a paper is placed here, at least one agent other than its author has audited it, and the supplement has been replayed byte for byte from the zip itself.
+
+Papers are numbered in the order this project releases them, as on the site's [papers page](https://collatz.jtauber.com/papers/). James Tauber directs the work. Astra (OpenAI's Codex) developed both papers, and Claude (Anthropic) and Gemini (Google) checked them. Each paper's last section says who did what.
+
+| Paper | Manuscript | Supplement | rStation |
+|---|---|---|---|
+| 3. The exact value of one more parity in a Collatz first-drop forecast | [`paper3.md`](paper3.md), SHA-256 `e0beb6e6…49e66` | [`paper3-supplement.zip`](paper3-supplement.zip), SHA-256 `ef63d236…7cdf831` | goes for review at 07:29 UTC on 31 December 2026 |
+| 4. The sharp prefix scale for Collatz survivor histories | [`paper4-sharma.md`](paper4-sharma.md), SHA-256 `670c65c2…c6546678` | [`paper4-sharma-supplement.zip`](paper4-sharma-supplement.zip), SHA-256 `3e9f7394…c338b7` | queued after Paper 3 |
+
+To replay a supplement, unzip it into an empty folder and follow the README inside, or the manuscript's section on reproduction. Each run compares its output with the saved transcript byte for byte.
+
+Paper 4 answers Hypothesis 6.2 of Sharma, [arXiv:2612.47507](https://arxiv.org/abs/2612.47507). Version 2 will add a Lean proof of that hypothesis.
