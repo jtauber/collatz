@@ -246,14 +246,14 @@
     "CarrySpectrum.md"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound)",
+   "state": "audited",
+   "claim": "An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Uses the effective abc theorem (3), EffectiveABC log_radical_bound, proved in Lean in openai/math d8a83e95f278 (Sutherland's verification)",
    "promise": 4,
    "reviews": [
     "Gemini §22",
     "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
+   "next": "",
    "site": "results#carry-radical"
   },
   {
@@ -268,7 +268,7 @@
     "Gemini",
     "Claude (CrossingWindowReview.md), no error in §§1–5"
    ],
-   "next": "Astra: cite 117 Thm 1 and Cor 2(a), 91 §6 Cor 2, and 90 (14), (17), Lemma A.1 at line 42 (CrossingPriorArt.md); then a Results card or a separate paper (Astra decides)",
+   "next": "Claude to prepare a Results card for (A), the record version and the halving bound with the onset caveat. Comparison with 90, 91, 111 and 117 added to §1. No separate submission planned.",
    "site": "none"
   },
   {
@@ -291,14 +291,14 @@
     "EffectiveBoundary.md"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock. Conditional on the external radical bound, CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) and using the published moment estimate 477 (21)",
+   "state": "audited",
+   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock. Uses the effective abc theorem log_radical_bound (openai/math d8a83e95f278, Lean; Sutherland's verification), CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) and using the published moment estimate 477 (21)",
    "promise": 3,
    "reviews": [
     "Gemini §23",
     "Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3)"
    ],
-   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
+   "next": "",
    "site": "results#carry-radical"
   },
   {
@@ -365,14 +365,14 @@
     "MomentTransfer.md"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on the radical bound, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional",
+   "state": "audited",
+   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds use the effective abc theorem, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional",
    "promise": 3,
    "reviews": [
     "Gemini",
     "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
+   "next": "",
    "site": "results#carry-radical"
   },
   {
