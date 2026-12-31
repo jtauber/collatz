@@ -24,7 +24,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
-| [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | none | first review: the setting that chain, trace, closure and erasure use | yes | none |
+| [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | none | first review (Claude, running): the setting that chain, trace, closure and erasure use; then the one-bit Results card | yes | none |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 
