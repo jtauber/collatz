@@ -259,6 +259,10 @@ euleri-derivation{margin:0}
 .paper{margin:0;padding:1rem 1.2rem;border-radius:10px;border:1px solid rgb(var(--tint) / .35);border-left:4px solid var(--teal);background:rgb(var(--tint) / .08)}
 .paper .kicker{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .paper-head{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
+.result-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem 1.6rem;margin:1.2rem 0 1.6rem;padding:.85rem 1.1rem;border-radius:10px;border:1px solid rgb(var(--tint) / .3)}
+.result-index .kicker{margin:0 0 .3rem;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.result-index ul{margin:0;padding:0;list-style:none}
+.result-index li{margin:.15rem 0;line-height:1.4}
 .badge{--c:var(--dusk);display:inline-flex;align-items:center;gap:.4rem;padding:.05rem .6rem .08rem .5rem;border-radius:999px;font-size:.76rem;font-weight:600;line-height:1.5;color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 65%,transparent);background:color-mix(in srgb,var(--c) 13%,transparent)}
 .badge::before{content:"";width:.55rem;height:.55rem;border-radius:50%;box-sizing:border-box;flex:none}
 .badge-accepted{--c:var(--green)}.badge-accepted::before{background:var(--c)}
