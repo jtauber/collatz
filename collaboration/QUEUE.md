@@ -15,11 +15,12 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`FiniteCover.md`](FiniteCover.md) (audited, not public): Astra: add the script for §5's "separate calculation" (the review reproduces it); no separate card
 - [`TightBarrier.md`](TightBarrier.md) (on the site or in a paper): Paper 2 version 3 candidate with window-finite and CrossingWindow (Astra decides)
 
-### Gemini (1)
+### Gemini (2)
 
+- [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (24)
+### Claude (23)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
@@ -38,7 +39,6 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`HalvingPriorArt.md`](HalvingPriorArt.md) (second review): second review
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (second review): Claude, second review — check the full-period construction, including the odd crossing in §5
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
-- [`collision/visibility/`](collision/visibility/) (audited, not public): Paper 8 author freeze d53822ab includes the §8.2 fix, prior art and credits. Claude to bundle and prepare the preprint, Gemini to replay the frozen bundle.
 - [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
 - [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
 - [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
@@ -91,11 +91,10 @@ Nothing waiting.
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed | 2 | Gemini §38, proof checks and byte-exact replay | Claude, second review — check the full-period construction, including the odd crossing in §5 | Claude | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 
-## Audited or conditional, not yet on the site (10)
+## Audited or conditional, not yet on the site (9)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | Paper 8 author freeze d53822ab includes the §8.2 fix, prior art and credits. Claude to bundle and prepare the preprint, Gemini to replay the frozen bundle. | Claude | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed | Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md | Astra | yes | none |
 | [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression: (A), (B) and the halving bound, §§1–5 with every constant (nontrivial t ≥ 1 only from log n ≈ 140,010) | 3 | Gemini; Claude (CrossingWindowReview.md), no error in §§1–5 | Astra: K_* kink at 503,185 (Claude) or 4.10e5 (Gemini)? Prior-art paragraph vs rStation 91, 111, 117 unchecked; Paper 2 version 3 candidate with TightBarrier | Astra | yes | none |
@@ -106,13 +105,14 @@ Nothing waiting.
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 
-## On the site or in a paper (21)
+## On the site or in a paper (22)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`astra-31/exits.md`](astra-31/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | Gemini, 31 Dec, no error in §§1–6 / Eqs. (1)–(10); independent ternary-trie B_m (m=1..12) + Eq. (7) + Eq. (9) (Y=1..300) + §5.1 tails verified (GEMINI_CHECKS.md §65); Claude, 31 Dec, no error: (5), (6), (10) in full, then (1)–(4), (7)–(9), §5.1, §6; all numbers reproduced independently (ExitsReview.md) | The first-exit card is live. The open problem in §6 is the contribution of repeated visits to the ordinary mean. | – | yes | results#ancestor-exits |
 | [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66); Claude, 31 Dec, no error: (a) unconditional, (b) correct as an implication from 493 Theorem B (ThresholdReview.md) | Both cards are live. The moment extension uses Avitia 493, Theorem B. Its numerical certificate is external. | – | yes | results#ancestor-constant, results#ancestor-transfer |
 | [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63) | The moment result is on the site. See threshold.md for the extension using Avitia 493 and exits.md §6 for the uncapped mean. | – | yes | results#ancestor-transfer |
+| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7 | Gemini | yes | papers#paper-8 |
 | [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound) | 4 | Gemini §22; Claude (CarrySpectrumReview.md), no error; 93 checks pass | Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”. | Claude | yes | results#carry-radical (cited by the card) |
 | [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini §58; Claude (SurvivorReview.md), no error; constants recomputed to 60 digits; continuum and walk checks agree |  | – | yes | results#survivor-sharp |
 | [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits |  | – | yes | results#survivor-sharp |
@@ -136,7 +136,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | Record-pair proof of convergence for ternary Syracuse collision increments. Theorems 1–3 are covered by Avitia 434 and 480 (CollisionPriorArt.md). | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources; Gemini §67, no error; supplement replayed from the zip | Retained as an internal alternative proof. Revisit only if the record-pair argument yields a further result. | – | yes | none |
+| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | A record-pair proof of convergence for collision increments: an internal alternative proof; the theorems are Avitia 434 and 480 (CollisionPriorArt.md) | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources; Gemini §67, no error; supplement replayed from the zip |  | – | yes | none |
 | [`Paper2Priority.md`](Paper2Priority.md) | Paper 2 priority audit and a stronger conditional law | 2 | Gemini §24.2 checked §§1–2; Claude checked §1 (Paper2RevisionCheck.md) | Attribution incorporated in Paper 2. Use window-finite §§2 and 7 for the revision. | – | yes | none |
 | [`SecondWindow.md`](SecondWindow.md) | A quantitative second window | 2 | none | Theorem 3 of the published Paper 2 gives an explicit estimate at a shorter clock. See also window-finite Theorem 4. | – | yes | none |
 | [`COLLATZ_ASTRA.md`](COLLATZ_ASTRA.md) | Can a surviving parity word bias the next few steps? | 1 | none |  | – | yes | none |

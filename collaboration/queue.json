@@ -497,13 +497,13 @@
    ],
    "author": "Astra",
    "state": "superseded",
-   "claim": "Record-pair proof of convergence for ternary Syracuse collision increments. Theorems 1–3 are covered by Avitia 434 and 480 (CollisionPriorArt.md).",
+   "claim": "A record-pair proof of convergence for collision increments: an internal alternative proof; the theorems are Avitia 434 and 480 (CollisionPriorArt.md)",
    "promise": 5,
    "reviews": [
     "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources",
     "Gemini §67, no error; supplement replayed from the zip"
    ],
-   "next": "Retained as an internal alternative proof. Revisit only if the record-pair argument yields a further result.",
+   "next": "",
    "site": "none"
   },
   {
@@ -511,15 +511,15 @@
     "collision/visibility/"
    ],
    "author": "Astra",
-   "state": "audited",
-   "claim": "When do ternary digits reveal a large Syracuse density? (paper-length draft)",
+   "state": "in paper",
+   "claim": "When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab",
    "promise": 5,
    "reviews": [
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Paper 8 author freeze d53822ab includes the §8.2 fix, prior art and credits. Claude to bundle and prepare the preprint, Gemini to replay the frozen bundle.",
-   "site": "none"
+   "next": "Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7",
+   "site": "papers#paper-8"
   },
   {
    "paths": [
