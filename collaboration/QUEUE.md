@@ -24,8 +24,9 @@ When free (9, blocking nothing):
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md): optional: Astra, the citation gaps and presentation points in PopulationReview.md
 
-### Gemini (3)
+### Gemini (4)
 
+- [`NextRise.md`](NextRise.md) (second review): second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved
 - [`window-finite/`](window-finite/) (audited, not public): Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
@@ -38,20 +39,15 @@ When free (9, blocking nothing):
 
 Nothing waiting.
 
-### Either reviewer (1)
+## Needs a first review (0)
 
-- [`NextRise.md`](NextRise.md) (first review): First review of the schedule and its links to Five202 (audited) and Five329 (pending)
+None.
 
-## Needs a first review (1)
-
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
-| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | First review of the schedule and its links to Five202 (audited) and Five329 (pending) | either reviewer | yes | none |
-
-## Needs a second review (1)
+## Needs a second review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15 | second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved | Gemini | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review (Claude, running): statements against the Lean files, a private replay and axioms | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (10)

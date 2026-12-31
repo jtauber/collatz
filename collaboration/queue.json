@@ -691,11 +691,13 @@
     "NextRise.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "Reusing the audited five-rise cap at 122 bits",
    "promise": 2,
-   "reviews": [],
-   "next": "First review of the schedule and its links to Five202 (audited) and Five329 (pending)",
+   "reviews": [
+    "Claude (NextRiseReview.md), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15"
+   ],
+   "next": "second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved",
    "site": "none"
   },
   {
