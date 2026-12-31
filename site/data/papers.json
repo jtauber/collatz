@@ -65,6 +65,19 @@
       "theorems": [],
       "badge": "preprint",
       "pdf": "paper5.pdf"
+    },
+    {
+      "number": 6,
+      "title": "Two recent parities improve Collatz first-descent prediction at every sufficiently late tie",
+      "file": "paper/preprints/paper6.md",
+      "artifact": "paper/preprints/paper6-supplement.zip",
+      "ref": "195ebd806c05a90e0d2fe885405cda1ad8e085d3",
+      "summary": "Can the last two parities of an orbit improve a forecast of its first fall? A shortcut Collatz orbit has stayed above its start for <i>n</i> steps, and an observer knows the interval of possible starts and how many of the steps were odd. Call a date tied when fair coin flips would give a fall within the next three steps exactly half the time at the smallest surviving number of odd steps. At every tied date from <i>n</i> = 110,000 on, and for an interval of <i>w</i>2<sup><i>n</i></sup> starts with <i>w</i> odd, the last two parities, read in order, strictly improve the best forecast for exponentially many placements of the interval, and the same placements work for four steps. Tied dates have density 2 log<sub>3</sub> 2 − 1, about 0.26. At dates that are not tied, even the whole history cannot help when <i>w</i> ≥ 7 for three steps or <i>w</i> ≥ 11 for four, and both thresholds are sharp. The proof merges fourteen surviving orbits in six prescribed pairs, which forces opposite majorities without computing the votes, and an integer certificate checks the finite steps.",
+      "checked": "Reviewed by Claude, who re-derived the proofs, checked 28 of the stated numbers with its own program and reran the supplement byte for byte, and by Gemini, who replayed the supplement byte for byte from the zip.",
+      "status": "Posted here as a preprint on 31 December. These are the exact manuscript and supplement queued for rStation's slot after Paper 5. Before it is sent, its reference to Paper 5 will give Paper 5's rStation number.",
+      "theorems": [],
+      "badge": "preprint",
+      "pdf": "paper6.pdf"
     }
   ],
   "groups": [

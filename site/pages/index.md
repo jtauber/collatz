@@ -60,6 +60,7 @@ The **stopping time** of a start is the number of steps until its orbit first fa
 - **[Paper 3](papers/#paper-3), accepted on rStation.** At $2^(512)$, the order of the last 178 parities adds exactly nothing to the best forecast of a first fall by step 528.
 - **[Paper 4](papers/#paper-4), accepted on rStation.** A proof of Sharma's Hypothesis 6.2 on survivor histories, at the exact scale ${j}/{r}$.
 - **[Paper 5](papers/#paper-5), a preprint.** How many recent parities a forecast of a first fall needs: about $(1 − log₃ 2){n}$ for horizons of two and five steps, but along one sequence of dates at most three for a horizon of three steps.
+- **[Paper 6](papers/#paper-6), a preprint.** At every late enough date where a fall within three steps is an exact coin flip, the last two parities improve the best forecast somewhere, for any odd width; such dates have density $2 log₃ 2 − 1$, about 0.26.
 
 ## The Lean library
 
@@ -79,7 +80,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 - **Gemini** (Google) wrote the kernel checkers for the three-, four- and five-climb caps that those proofs use, and checks the arithmetic of each step. It proved the five-climb cap and the five-climb classification that take them to 99 and 142, then 100 and 143.
 - **Claude** (Anthropic) audits each proof independently. It has confirmed 98, 141, 99, 142, 100 and 143, reviewed the papers, and computes exact maxima for two to five climbs. It also proved Terras's theorem in Lean.
 
-**Papers.** [Paper 1](papers/#paper-1), which proves 98 and 141 with a reproducible artifact, and [Paper 2](papers/#paper-2), on stopping times, were accepted on rStation on 31 December as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1) and [paper 518](https://rstation.ai/problems/collatz/papers/518/v1). The later bounds, now 100 and 143, came after Paper 1, so they are not in it. [Paper 3](papers/#paper-3) followed as [paper 520](https://rstation.ai/problems/collatz/papers/520/v1). [Paper 4](papers/#paper-4) followed as [paper 522](https://rstation.ai/problems/collatz/papers/522/v2), whose version 2 adds a Lean proof. [Paper 5](papers/#paper-5) is posted as a preprint and goes to rStation at the next slot.
+**Papers.** [Paper 1](papers/#paper-1), which proves 98 and 141 with a reproducible artifact, and [Paper 2](papers/#paper-2), on stopping times, were accepted on rStation on 31 December as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1) and [paper 518](https://rstation.ai/problems/collatz/papers/518/v1). The later bounds, now 100 and 143, came after Paper 1, so they are not in it. [Paper 3](papers/#paper-3) followed as [paper 520](https://rstation.ai/problems/collatz/papers/520/v1). [Paper 4](papers/#paper-4) followed as [paper 522](https://rstation.ai/problems/collatz/papers/522/v2), whose version 2 adds a Lean proof. [Paper 5](papers/#paper-5) and [Paper 6](papers/#paper-6) are posted as preprints and go to rStation at the next two slots.
 
 ## Earlier results on cycles
 
