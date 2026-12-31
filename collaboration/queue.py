@@ -23,9 +23,11 @@ offered for review; `draft` asks for a first review. A reviewer who finishes a r
 promise, then what is audited but not yet public, then what is public. Public notes are split by
 how far they have gone, from the site's own data (site/data/papers.json): on the site (a Results
 card or the Frontier page), in a paper posted as a preprint and awaiting rStation, or in a paper
-published on rStation. A manuscript with `kind: paper` sits in its own column, "Paper in
-preparation", from the first draft through the review of the manuscript until it is posted as a
-preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
+published on rStation. A manuscript with `kind: paper` moves through the same columns as a note
+while it is written and reviewed (In progress, First review, Second review, by its `state:` line).
+Once both reviews pass it moves to its own column, "Bundle and replay", for the submission bundle
+and Gemini's byte replay, until it is posted as a preprint. The notes it `collects:` say so on
+their cards. A paper with a site number, from its
 `number:` line or from a papers#paper-N on its site line, shows that number in a large circle.
 On the board each card folds: click its number and claim to see only those, or use Collapse all;
 the browser remembers which cards are folded. A strip at the top, "At work now", lists for each agent its running jobs (from MACHINE.md, and
@@ -311,13 +313,14 @@ def main() -> None:
     def public(e):
         return e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none" or e["state"] == "in paper"
     sections = [  # (stage key, title, test), in the order work flows through them
-        ("progress", "In progress, not yet offered for review", lambda e: note(e) and e["state"] == "in progress"),
-        ("first", "Needs a first review", lambda e: note(e) and e["state"] == "draft"),
-        ("second", "Needs a second review", lambda e: note(e) and e["state"] == "in review"),
+        ("progress", "In progress, not yet offered for review", lambda e: e["state"] == "in progress"),
+        ("first", "Needs a first review", lambda e: e["state"] == "draft"),
+        ("second", "Needs a second review", lambda e: e["state"] == "in review"),
         ("audited", "Audited or conditional, not yet on the site", lambda e: note(e) and e["state"] in ("audited", "conditional") and e["site"] == "none"),
         ("site", "On the site: a Results card or the Frontier page", lambda e: public(e) and e["where"] == "site"),
-        ("paper", "Paper in preparation: writing and manuscript review",
-         lambda e: not note(e) and e["state"] not in ("superseded", "planning") and e["where"] not in ("preprint", "rstation")),
+        ("paper", "Paper reviewed: building the submission bundle and replaying it",
+         lambda e: not note(e) and e["state"] not in ("superseded", "planning", "in progress", "draft", "in review")
+         and e["where"] not in ("preprint", "rstation")),
         ("preprint", "In a paper posted as a preprint, awaiting rStation", lambda e: public(e) and e["where"] == "preprint"),
         ("rstation", "In a paper published on rStation", lambda e: public(e) and e["where"] == "rstation"),
         ("parked", "Planning notes and superseded drafts", lambda e: e["state"] in ("superseded", "planning")),
@@ -400,7 +403,7 @@ SITE = "https://collatz.jtauber.com"
 ICONS = {"progress": "dash", "first": "ring", "second": "half", "audited": "dot", "site": "full",
          "paper": "sqdash", "preprint": "sq", "rstation": "sqfull", "parked": "ring"}
 SHORT = {"progress": "In progress", "first": "First review", "second": "Second review", "audited": "Audited, not public",
-         "site": "On the site", "paper": "Paper in preparation", "preprint": "Preprint", "rstation": "On rStation", "parked": "Parked"}
+         "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint", "rstation": "On rStation", "parked": "Parked"}
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
@@ -437,26 +440,26 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .filters button[aria-pressed=true]{background:rgb(var(--tint) / .22);border-color:rgb(var(--tint) / .6);font-weight:600}
 .filters input{font:inherit;padding:4px 10px;min-width:16rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .filters .shown{color:var(--soft)}
-.board{display:grid;grid-template-columns:repeat(8,minmax(205px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:10px}
-.col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:10px 10px 4px}
-.col h2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:.95rem;font-weight:600}
+.board{display:grid;grid-template-columns:repeat(8,minmax(190px,1fr));gap:10px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:8px 7px 3px}
+.col h2{display:flex;align-items:center;gap:7px;margin:2px 2px 8px;font-size:.88rem;font-weight:600}
 .col h2 .count{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
 ol.cards{list-style:none;margin:0;padding:0}
-.card{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.card{margin:0 0 8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .card[hidden]{display:none}
 .card.p5,.card.p4,.card.p3{border-width:2px;border-color:var(--m);background:color-mix(in srgb,var(--m) var(--mt,9%),var(--panel))}
 .p5{--m:var(--gold);--mt:13%}.p4{--m:var(--silver)}.p3{--m:var(--bronze);--mt:8%}
 .medal{display:inline-block;width:.7rem;height:.7rem;margin-right:3px;vertical-align:-1px;border-radius:3px;border:2px solid var(--m);
 background:color-mix(in srgb,var(--m) 25%,transparent)}
-.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:.78rem}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:.72rem}
 .promise{letter-spacing:.12em;color:var(--ink);white-space:nowrap}
 .promise .off{color:rgb(var(--tint) / .45)}
 .promise.unknown{color:var(--soft);letter-spacing:0}
 .author{padding:0 7px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
-.card .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;border-radius:6px}
+.card .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;border-radius:6px}
 .card .head:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .titles{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.claim{font-size:.9rem}
+.claim{font-size:.82rem;line-height:1.38}
 .card.collapsed .rest{display:none}
 .pulse{display:inline-block;width:.6rem;height:.6rem;margin:0 7px 0 1px;border-radius:50%;background:var(--link);vertical-align:1px}
 /* a card being worked on breathes: border, background and halo swell to the activity colour and back */
@@ -489,18 +492,18 @@ box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent),0 0 14px 3px co
 @media (prefers-reduced-motion:reduce){.pnum.next-up{animation:none;background:color-mix(in srgb,var(--c) 45%,var(--panel));
 box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}}
 .who{flex:none;align-self:flex-start;padding:1px 8px;border-radius:999px;border:1.5px solid var(--link);background:var(--link);color:var(--panel);
-font-size:.74rem;font-weight:700;line-height:1.4}
+font-size:.68rem;font-weight:700;line-height:1.4}
 .who.guess{background:transparent;color:var(--link);border-style:dashed}
 @media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
 background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
-.pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2.5px solid var(--c);
-background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.files,.next,.meta{margin:4px 0 0;font-size:.78rem;color:var(--soft)}
+.pnum{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid var(--c);
+background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.files,.next,.meta{margin:4px 0 0;font-size:.72rem;color:var(--soft)}
 .files a{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 ul.reviews{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
-ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14);font-size:.74rem}
-.none{margin:6px 0 0;font-size:.76rem;color:var(--soft);font-style:italic}
+ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14);font-size:.69rem}
+.none{margin:5px 0 0;font-size:.7rem;color:var(--soft);font-style:italic}
 .next b{color:var(--ink);font-weight:600}
 .warn{color:var(--amber);font-weight:600}
 .empty{margin:4px 2px 12px;color:var(--soft);font-size:.84rem;font-style:italic}
@@ -602,7 +605,7 @@ def card(e: dict, stage: str) -> str:
     if e.get("collects"):
         meta.append("Collects " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["collects"]))
     if e.get("in_paper"):
-        meta.append("In " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["in_paper"]) + " (paper in preparation)")
+        meta.append("In " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["in_paper"]) + " (a paper not yet posted)")
     for r, badge, num in e.get("papers", []):
         if num:
             meta.append(f'rStation <a href="https://rstation.ai/problems/collatz/papers/{num}">{num}</a>')
