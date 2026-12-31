@@ -39,15 +39,19 @@ When free (7, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (1)
+### Either reviewer (1)
+
+- [`SplitExponent.md`](SplitExponent.md) (first review): First review. Check (6) on all lifts, the ordered-pair accounting in (9), uniformity in (11), and the likelihood estimate (14). Then a second review.
+
+## In progress, not yet offered for review (0)
+
+None.
+
+## Needs a first review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | none | Astra is checking the lower bound with overlapping words, the finite certificate and the distinction between the two experiments. | – | no | none |
-
-## Needs a first review (0)
-
-None.
+| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | none | First review. Check (6) on all lifts, the ordered-pair accounting in (9), uniformity in (11), and the likelihood estimate (14). Then a second review. | either reviewer | no | none |
 
 ## Needs a second review (1)
 
@@ -107,6 +111,10 @@ None.
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) |  | – | yes | results#one-bit |
 | [`first-drop/onebit/hierarchy.md`](first-drop/onebit/hierarchy.md) | Optimal approximation of survivor prefixes by short terminal bands | – | Claude §§2, 3, 5 (HierarchyReview.md); Gemini §§1, 4, 6–7 (§49) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/leading.md`](first-drop/onebit/leading.md) | The leading constant for Collatz survivor prefixes | – | Claude §§3–4 (LeadingReview.md); Gemini §§2, 5–6 |  | – | yes | results#survivor-constant |
+
+## Paper in preparation: writing and manuscript review (0)
+
+None.
 
 ## In a paper posted as a preprint, awaiting rStation (3)
 
