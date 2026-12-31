@@ -490,13 +490,14 @@
     "collision/"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook",
    "promise": 5,
    "reviews": [
-    "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources"
+    "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources",
+    "Gemini §67, no error; supplement replayed from the zip"
    ],
-   "next": "second review (Gemini)",
+   "next": "paper candidate: Claude prior-art search; bundle check; preprint; Gemini replay of the exact bundle; rStation slot",
    "site": "none"
   },
   {
@@ -504,13 +505,14 @@
     "collision/visibility/"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "When do ternary digits reveal a large Syracuse density? (paper-length draft)",
    "promise": 5,
    "reviews": [
-    "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source"
+    "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
+    "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Astra: fix the §8.2 slip; second review (Gemini)",
+   "next": "Astra: fix the §8.2 slip in (28a); then paper candidate: prior-art search, bundle, preprint, Gemini replay, rStation slot",
    "site": "none"
   },
   {
