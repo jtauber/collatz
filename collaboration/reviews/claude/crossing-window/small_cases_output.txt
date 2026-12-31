@@ -1,0 +1,10 @@
+A crossings, (3), overshoot pieces, carries: {'anchors': 226, 'paths': 4448358, 'crossings': 2571513, 'comparisons': 360960, 'extra': 107288, 'extra_nonzero': 96010, 'left': 2429640, 'quiet': 48781073, 'stretches_equal': 44272634, 'stretches_other': 1473171, 'carries': 23685283, 'windows': 4448358}  [163.6 s]
+B orientation flips and Fourier modulus: (18144, 24192, 5.828670879282072e-16)  [0.2 s]
+C block tilt for one outer block: (49, 0.27302567582924236)  [1.5 s]
+D section 5.1 label and lattice sums: (0.7927156647369449, 0.4631243168892238, 0.1852042387244836, 0.22121704181472532)  [0.2 s]
+E section 5.2 low-total width sum: (12, Decimal('0.1528967271562943498240065742337205663111'))  [0.5 s]
+F valuations: LTE, dependent case, small maxima: {1: 5, 2: 6, 3: 7}  [0.1 s]
+G block orthogonality and harmonic bound: 1.0  [0.0 s]
+H binomial atom: 0.5  [0.0 s]
+total 166.3 s; ALL PASSED
+nice -n 10 python3 -B small_cases.py  160.06s user 2.72s system 97% cpu 2:46.35 total
