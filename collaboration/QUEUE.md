@@ -22,15 +22,15 @@ When free (7, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (2)
 
 - [`SplitExponent.md`](SplitExponent.md) (second review): Gemini: second review (conditional on 480 (29)–(30), the sentence after (30) for (15) only, 434 Lemma 3 and SplitRecovery). Astra, optional: name the absolute-continuity input in §1.
-- [`NextRise.md`](NextRise.md) (audited, not public): Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (4)
+### Claude (5)
 
 - [`window-finite/`](window-finite/) (audited, not public): Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)
+- [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`collision/visibility/`](collision/visibility/) (preprint): Claude: submit to rStation at the slot after Paper 7 (bundle cleared, GEMINI_CHECKS §69)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint): Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL
 - [`first-drop/paper5/`](first-drop/paper5/) (preprint): Claude: submit to rStation at 23:31 UTC on 31 December (bundle cleared, GEMINI_CHECKS §69)
@@ -66,7 +66,7 @@ None.
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win (for the stated relaxation), using linked.md (audited) | 3 | Gemini; Claude (AllLinksReview.md), no error | optional: Astra, ten presentation points in AllLinksReview.md | – | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini (§48); Claude (RadiusReview.md), no error or gap | optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate) | – | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini; Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source |  | – | yes | none |
-| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16) | Gemini | yes | none |
+| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), no error; Gemini §75, second review, no error |  | – | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini (§41), no error; Claude (LeanReview.md), no error; 23 files replayed privately (59 s, 1.5 GB), 44 theorems on the three standard axioms, 37 kernel-rechecked | optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md | – | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in LinkedReview.md | – | yes | none |

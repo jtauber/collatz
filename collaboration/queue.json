@@ -701,7 +701,7 @@
     "Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15",
     "Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks)"
    ],
-   "next": "Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)",
+   "next": "Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)",
    "site": "none"
   },
   {

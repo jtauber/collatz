@@ -27,7 +27,10 @@ preparation", from the first draft through the review of the manuscript until it
 preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
 `number:` line or from a papers#paper-N on its site line, shows that number in a large circle.
 On the board each card folds: click its number and claim to see only those, or use Collapse all;
-the browser remembers which cards are folded. It also lists any note by Astra that is in neither place, and says whether
+the browser remembers which cards are folded. A card that is being worked on pulses: its `next:`
+line says the step is running ("Claude: first review (running)"), or one of its files has edits
+from the last ACTIVE_MINUTES that are not yet committed. Like everything on the board, this is as
+of the moment queue.py last ran. It also lists any note by Astra that is in neither place, and says whether
 each note is committed.
 
 A note that a card on the site's Results page cites (site/data/results.json) counts as on the site
@@ -45,7 +48,7 @@ filtered by author, by who the next step waits on, by promise and by text. Open 
 it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
-import html, json, re, subprocess, sys
+import html, json, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -127,11 +130,29 @@ def waiting_on(e: dict) -> str:
     return ""
 
 
-def git_untracked() -> set[str]:
+ACTIVE_MINUTES = 90  # uncommitted edits this recent mean someone is working on the note now
+
+
+def git_changes() -> tuple[set[str], set[str]]:
+    """Files here that git does not track, and tracked files with uncommitted edits."""
     out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "."], cwd=HERE,
                          capture_output=True, text=True, check=True).stdout
     prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=HERE, capture_output=True, text=True).stdout.strip()
-    return {line[3:].removeprefix(prefix) for line in out.splitlines() if line.startswith("??")}
+    rows = [(line[:2], line[3:].split(" -> ")[-1].removeprefix(prefix)) for line in out.splitlines()]
+    return {f for xy, f in rows if xy == "??"}, {f for xy, f in rows if xy != "??"}
+
+
+def activity(e: dict, files: list[str], changed: set[str], now: float) -> str:
+    """Why the note counts as being worked on right now, or "" if it does not."""
+    if e["state"] in ("superseded", "planning"):
+        return ""
+    if re.search(r"\brunning\b", e["next"], re.I):
+        m = NAMED.search(e["next"])
+        return f"{m.group(1) + ': ' if m else ''}next step running"
+    recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
+    if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
+        return f"edited {max(1, round(age))} min ago, not yet committed"
+    return ""
 
 
 def files_of(p: str) -> list[str]:
@@ -175,7 +196,8 @@ def main() -> None:
                 if c.rstrip("/") in (q.rstrip("/") for q in e["paths"]):
                     e.setdefault("in_paper", []).append(x["paths"][0])
 
-    untracked = git_untracked()
+    untracked, edited = git_changes()
+    now = time.time()
     problems, covered = [], set()
     problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
                  for e in entries if e["state"] == "in paper" and not e["papers"]]
@@ -187,6 +209,7 @@ def main() -> None:
         covered.update(fs)
         n_un = sum(f in untracked for f in fs)
         e["committed"] = "yes" if n_un == 0 else ("no" if n_un == len(fs) else f"{len(fs) - n_un} of {len(fs)} files")
+        e["active"] = activity(e, fs, untracked | edited, now)
 
     # notes that mention Astra near the top but are in neither queue.json nor a header
     stray = []
@@ -346,6 +369,13 @@ background:color-mix(in srgb,var(--m) 25%,transparent)}
 transform:rotate(45deg);transition:transform .15s}
 .card.collapsed .chev{transform:rotate(-45deg);margin-top:.3rem}
 .card.collapsed .rest{display:none}
+.pulse{display:inline-block;width:.6rem;height:.6rem;margin:0 7px 0 1px;border-radius:50%;background:var(--link);vertical-align:1px;
+animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--link) 65%,transparent)}100%{box-shadow:0 0 0 .6rem transparent}}
+.card.active{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--link) 35%,transparent)}}
+.busy{color:var(--link);font-weight:600}
+@media (prefers-reduced-motion:reduce){.pulse,.card.active{animation:none}.card.active{box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
 .pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
@@ -367,11 +397,11 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 """
 
 JS = """
-const cards=[...document.querySelectorAll('.card')], f={author:'all',waiting:'all',promise:0,text:''};
+const cards=[...document.querySelectorAll('.card')], f={author:'all',waiting:'all',promise:0,active:'0',text:''};
 function apply(){
   const words=f.text.toLowerCase().split(/\\s+/).filter(Boolean); let shown=0;
   for(const c of cards){
-    const ok=(f.author==='all'||c.dataset.author===f.author)&&(f.waiting==='all'||c.dataset.waiting===f.waiting)&&(+c.dataset.promise>=f.promise)
+    const ok=(f.author==='all'||c.dataset.author===f.author)&&(f.waiting==='all'||c.dataset.waiting===f.waiting)&&(+c.dataset.promise>=f.promise)&&(f.active==='0'||c.dataset.active==='1')
       &&words.every(w=>c.dataset.text.includes(w));
     c.hidden=!ok; if(ok) shown++;
   }
@@ -432,6 +462,8 @@ def card(e: dict, stage: str) -> str:
                if e["reviews"] else '<p class="none">No review yet</p>')
     nxt = f'<p class="next"><b>Next:</b> {esc(e["next"])}</p>' if e["next"] else ""
     meta = []
+    if e["active"]:
+        meta.append(f'<span class="busy">Being worked on: {esc(e["active"])}</span>')
     if e["waiting"]:
         meta.append(f"Waiting on {esc(e['waiting'])}" + (f": {esc(e['todo'])}" if e.get("todo") else ""))
     if e["committed"] != "yes":
@@ -451,12 +483,15 @@ def card(e: dict, stage: str) -> str:
     circles = "".join(f'<span class="pnum" title="Site paper {esc(n)}" aria-label="Paper {esc(n)}">{esc(n)}</span>' for n in numbers)
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers)]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
+    medal += " active" if e["active"] else ""
+    pulse = (f'<span class="pulse" role="img" aria-label="Being worked on: {esc(e["active"])}" title="Being worked on: {esc(e["active"])}"></span>'
+             if e["active"] else "")
     cid = "card-" + re.sub(r"[^a-z0-9]+", "-", e["paths"][0].lower()).strip("-")
     # the paper number and claim are a button that folds the rest of the card away
-    return (f'<li class="card{medal}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
+    return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
             f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
-            f'<span class="claim">{esc(e["claim"])}</span><span class="chev" aria-hidden="true"></span></button>'
+            f'<span class="claim">{pulse}{esc(e["claim"])}</span><span class="chev" aria-hidden="true"></span></button>'
             f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="files">{files}</p>{reviews}{nxt}'
@@ -486,6 +521,7 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
                     f'<span class="count" data-count="{key}">{len(rows)}</span></h2>'
                     f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p></section>')
     authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})
+    busy = sum(1 for k in flow_keys for e in stages[k][1] if e["active"])
     buttons = ('<span class="group"><span class="name">Author</span>'
                + "".join(f'<button data-key="author" data-value="{esc(a)}" aria-pressed="{str(a == "all").lower()}">'
                          f'{"All" if a == "all" else esc(a)}</button>' for a in ["all", *authors]) + "</span>"
@@ -499,6 +535,8 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
                          for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>"
                '<span class="group legend" aria-label="Card borders show promise">'
                '<span class="medal p5"></span>5 <span class="medal p4"></span>4 <span class="medal p3"></span>3</span>'
+               f'<span class="group"><span class="name">Activity</span><button data-key="active" data-value="0" aria-pressed="true">All</button>'
+               f'<button data-key="active" data-value="1" aria-pressed="false"><span class="pulse" aria-hidden="true"></span>Now ({busy})</button></span>'
                '<span class="group"><span class="name">Cards</span><button type="button" data-fold="expand">Expand all</button>'
                '<button type="button" data-fold="collapse">Collapse all</button></span>')
     ptitle, parked = stages["parked"]
