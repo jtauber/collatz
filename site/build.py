@@ -358,11 +358,11 @@ def papers(name: str) -> str:
         cards = []
         for p in data["papers"]:
             if "file" in p:
-                links = [f'Read it: {at_tag(data, p["file"])}']
+                links = [f'Read it: {at_tag(data, p["file"], p.get("ref"))}']
             else:  # a paper not in the repository: its rStation page carries the text and supplement
                 links = [f'Read it: <a href="{html.escape(p["url"])}">on rStation</a>']
             if "artifact" in p:
-                links.append(f'Check it: {at_tag(data, p["artifact"])}')
+                links.append(f'Check it: {at_tag(data, p["artifact"], p.get("ref"))}')
             if p["theorems"]:
                 links.append(f'<a href="#paper-{p["number"]}-theorems">Its theorems in Lean</a>')
             cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="kicker">Paper {p["number"]}</span>'

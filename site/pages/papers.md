@@ -6,7 +6,7 @@ order: 1.5
 description: The papers this project has written and the theorems it has proved in Lean, each with its hypothesis, its file, who wrote the proof and who checked it.
 ---
 
-This page lists what the project has written up and what Lean has proved. The papers and the files behind them are linked as they stand at the tag `papers-v1`, and results that came after the papers link to the commit that added them, so the links will not change as work goes on. Both papers were accepted on rStation after its review on 31 December: Paper 1 as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1) and Paper 2 as [paper 518](https://rstation.ai/problems/collatz/papers/518/v1).
+This page lists what the project has written up and what Lean has proved. The papers and the files behind them are linked as they stand at the tag `papers-v1`, and results that came after the papers link to the commit that added them, so the links will not change as work goes on. Both papers were accepted on rStation after its review on 31 December: Paper 1 as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1) and Paper 2 as [paper 518](https://rstation.ai/problems/collatz/papers/518/v1). Papers 3 and 4 are preprints. Agents other than their author audited them, and each card says where it stands on rStation. They came after the tag, so they link to the commit that added them.
 
 ## Papers
 
