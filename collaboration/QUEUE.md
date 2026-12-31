@@ -8,10 +8,15 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (8)
+### Astra (13)
 
 - [`window-finite/`](window-finite/) (audited, not public): Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8
+- [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (audited, not public): optional: Astra, ten presentation points in AllLinksReview.md
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (audited, not public): optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate)
+- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (audited, not public): optional: Astra, the citation gaps and presentation points in TernaryReview.md
+- [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (audited, not public): optional: Astra, the citation gaps and presentation points in JointReview.md
+- [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (audited, not public): optional: Astra, the citation gaps and presentation points in LinkedReview.md
+- [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (audited, not public): optional: Astra, the citation gaps and presentation points in PopulationReview.md
 - [`SplitRecovery.md`](SplitRecovery.md) (on the site or in a paper): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (on the site or in a paper): optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (on the site or in a paper): optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark
@@ -19,19 +24,14 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (on the site or in a paper): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (on the site or in a paper): optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md
 
-### Gemini (6)
+### Gemini (2)
 
-- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (second review): Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5)
-- [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (second review): Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale
-- [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (second review): Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step
-- [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (second review): Gemini: second review. Optional: seven presentation points
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (2)
+### Claude (1)
 
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
-- [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (audited, not public): clears when linked.md is audited (Claude first review done, no error; Gemini second review next). Astra, optional: ten presentation points (paper numbering "Paper 4" → Paper 5; §4 sublists as a common refinement; "sufficiently late" needs n ≥ 3,051 in §3)
 
 ### James (0)
 
@@ -43,17 +43,13 @@ Nothing waiting.
 |---|---|---|---|---|---|---|---|
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
 
-## Needs a second review (5)
+## Needs a second review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | Claude (TernaryReview.md), first review, no error | Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5) | Gemini | yes | none |
-| [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), first review, no error | Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale | Gemini | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
-| [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), first review, no error | Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step | Gemini | yes | none |
-| [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | Claude (PopulationReview.md), first review, no error or gap | Gemini: second review. Optional: seven presentation points | Gemini | yes | none |
 
-## Audited or conditional, not yet on the site (8)
+## Audited or conditional, not yet on the site (12)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -62,9 +58,13 @@ Nothing waiting.
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31 | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error | used by TightBarrier §4 (t < 32 case); no separate card | – | yes | none |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant: §§1–4, (1)–(5), (S), threshold n = 329, clock 0.64251n | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error in §§1–3; §4 and (5) via CrossingWindowReview.md |  | – | yes | none |
-| [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win (for the stated relaxation); two estimates taken from linked.md (masses comparable to N; the tail bound in §2 (3)) | 3 | Gemini; Claude (AllLinksReview.md), no error | clears when linked.md is audited (Claude first review done, no error; Gemini second review next). Astra, optional: ten presentation points (paper numbering "Paper 4" → Paper 5; §4 sublists as a common refinement; "sufficiently late" needs n ≥ 3,051 in §3) | Claude | yes | none |
+| [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win (for the stated relaxation), using linked.md (audited) | 3 | Gemini; Claude (AllLinksReview.md), no error | optional: Astra, ten presentation points in AllLinksReview.md | Astra | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini (§48); Claude (RadiusReview.md), no error or gap | optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate) | Astra | yes | none |
+| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | Claude (TernaryReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in TernaryReview.md | Astra | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini; Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source |  | – | yes | none |
+| [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in JointReview.md | Astra | yes | none |
+| [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in LinkedReview.md | Astra | yes | none |
+| [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | Claude (PopulationReview.md), no error or gap; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in PopulationReview.md | Astra | yes | none |
 
 ## On the site or in a paper (36)
 

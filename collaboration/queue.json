@@ -472,14 +472,14 @@
     "first-drop/onebit/all_links.md"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "All final-one translations can coexist with no strict win (for the stated relaxation); two estimates taken from linked.md (masses comparable to N; the tail bound in §2 (3))",
+   "state": "audited",
+   "claim": "All final-one translations can coexist with no strict win (for the stated relaxation), using linked.md (audited)",
    "promise": 3,
    "reviews": [
     "Gemini",
     "Claude (AllLinksReview.md), no error"
    ],
-   "next": "clears when linked.md is audited (Claude first review done, no error; Gemini second review next). Astra, optional: ten presentation points (paper numbering \"Paper 4\" → Paper 5; §4 sublists as a common refinement; \"sufficiently late\" needs n ≥ 3,051 in §3)",
+   "next": "optional: Astra, ten presentation points in AllLinksReview.md",
    "site": "none"
   },
   {
@@ -559,13 +559,14 @@
     "first-drop/onebit/linked.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Which last-one translations survive the full-period construction",
    "promise": 2,
    "reviews": [
-    "Claude (LinkedReview.md), first review, no error"
+    "Claude (LinkedReview.md), no error",
+    "Gemini §75, second review, no error"
    ],
-   "next": "Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step",
+   "next": "optional: Astra, the citation gaps and presentation points in LinkedReview.md",
    "site": "none"
   },
   {
@@ -588,13 +589,14 @@
     "first-drop/onebit/population.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "A forbidden interval for the two last-bit populations",
    "promise": 2,
    "reviews": [
-    "Claude (PopulationReview.md), first review, no error or gap"
+    "Claude (PopulationReview.md), no error or gap",
+    "Gemini §75, second review, no error"
    ],
-   "next": "Gemini: second review. Optional: seven presentation points",
+   "next": "optional: Astra, the citation gaps and presentation points in PopulationReview.md",
    "site": "none"
   },
   {
@@ -647,13 +649,14 @@
     "first-drop/onebit/ternary.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Recovering the two votes from the terminal states",
    "promise": 3,
    "reviews": [
-    "Claude (TernaryReview.md), first review, no error"
+    "Claude (TernaryReview.md), no error",
+    "Gemini §75, second review, no error"
    ],
-   "next": "Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5)",
+   "next": "optional: Astra, the citation gaps and presentation points in TernaryReview.md",
    "site": "none"
   },
   {
@@ -869,13 +872,14 @@
     "first-drop/onebit/joint.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "A joint arithmetic identity for actual Collatz votes",
    "promise": 2,
    "reviews": [
-    "Claude (JointReview.md), first review, no error"
+    "Claude (JointReview.md), no error",
+    "Gemini §75, second review, no error"
    ],
-   "next": "Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale",
+   "next": "optional: Astra, the citation gaps and presentation points in JointReview.md",
    "site": "none"
   }
  ],
