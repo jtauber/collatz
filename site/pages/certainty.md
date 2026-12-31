@@ -59,11 +59,11 @@ Proved or computed here: every bound and every count on these pages (apart from 
 
 ## Discrepancies found in the literature
 
-Reproducing Simons and de Weger's tables turned up three small discrepancies. None affects any conclusion.
+Reproducing the tables in Simons and de Weger's revised version 1.44 (2010) of their Acta Arithmetica paper turned up three small discrepancies. None affects any conclusion, and Hercher's later bounds make all three moot. We have not found them noted elsewhere.
 
-1. **Lemma 18 counts only primitive lattice points**, that is, points with $gcd({K}, {N}) = 1$. Nothing appears to rule out a cycle with $gcd({K}, {N}) > 1$. For ${m} = 77$, for example, the point ${K} = 260,883,866,295,429,880$ also satisfies Corollary 5 and Lemma 7 and is not listed. It falls once ${X}₀ ≥ 18.6·2^(60)$, which today's ${X}₀$ easily exceeds, so nothing downstream changes. The code includes non-primitive points.
+1. **Lemma 18 appears to list only primitive lattice points**, that is, points with $gcd({K}, {N}) = 1$; the paper describes a brute-force search and does not say. Nothing appears to rule out a cycle with $gcd({K}, {N}) > 1$. For ${m} = 77$, for example, the point ${K} = 260,883,866,295,429,880$, twice a listed candidate, also satisfies Corollary 5 and Lemma 7 and is not listed. It falls once ${X}₀ ≥ 18.6·2^(60)$, which today's ${X}₀$ easily exceeds, so nothing downstream changes. The code includes non-primitive points.
 2. **Lemma 18(c), ${m} = 80$:** there are 13 primitive candidates, not 12. The largest ${K}$ and the threshold at which it falls agree with the paper, so this is most likely a typo.
-3. **The lower bound ${K} ≥ 1.1173·10^(17)$** in Lemma 18(c) and Theorem 3(d) is valid but not sharp. That point violates Corollary 5 for every ${m} ≤ 100$. The smallest surviving ${K}$ is 117,972,833,293,231,014.
+3. **The lower bound ${K} ≥ 1.1173·10^(17)$** in Lemma 18(c) and Theorem 3(d) is valid but not sharp. That point violates Corollary 5 for every ${m} ≤ 100$. The smallest surviving ${K}$ is 117,972,833,293,231,014, the paper's own smallest candidate for ${m} = 76$ and 77 in Lemma 18(b).
 
 ## Tests
 
