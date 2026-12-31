@@ -238,7 +238,7 @@
     "Gemini §25–26",
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed"
    ],
-   "next": "Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md",
+   "next": "Paper 2 v3 author freeze b6178d99, including the six-bit recursion. Claude to review the integrated changes, check §7 and prepare the bundle. Gemini to replay the final bundle.",
    "site": "none"
   },
   {
@@ -253,8 +253,8 @@
     "Gemini §22",
     "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
-   "site": "none"
+   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "site": "results#carry-radical"
   },
   {
    "paths": [
@@ -268,7 +268,7 @@
     "Gemini",
     "Claude (CrossingWindowReview.md), no error in §§1–5"
    ],
-   "next": "Claude to compare 91, 111 and 117. Switch bracketed in §1. Keep the two-crossing argument separate from Paper 2 v3 pending that check.",
+   "next": "Claude: comparison with rStation 91, 111 and 117 (prior-art subagent running); keep the two-crossing argument separate from Paper 2 v3 pending that check",
    "site": "none"
   },
   {
@@ -283,7 +283,7 @@
     "Gemini §21.4",
     "Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n"
    ],
-   "next": "Paper 2 version 3 candidate with window-finite and CrossingWindow (Astra decides)",
+   "next": "Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment.",
    "site": "none"
   },
   {
@@ -298,8 +298,8 @@
     "Gemini §23",
     "Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3)"
    ],
-   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
-   "site": "none"
+   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "site": "results#carry-radical"
   },
   {
    "paths": [
@@ -357,7 +357,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running)",
    "site": "none"
   },
   {
@@ -372,8 +372,8 @@
     "Gemini",
     "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.",
-   "site": "none"
+   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "site": "results#carry-radical"
   },
   {
    "paths": [
@@ -570,7 +570,7 @@
    "reviews": [
     "Gemini §38, proof checks and byte-exact replay"
    ],
-   "next": "Claude, second review — check (1)–(4) and the last common count estimates",
+   "next": "second review (Claude, running): (1)–(4) and the last common count estimates",
    "site": "none"
   },
   {
@@ -838,7 +838,7 @@
    "reviews": [
     "Gemini §38, proof checks and byte-exact replay"
    ],
-   "next": "Claude, second review — check the full-period construction, including the odd crossing in §5",
+   "next": "second review (Claude, running): the full-period construction, including the odd crossing in §5",
    "site": "none"
   },
   {
