@@ -16,17 +16,17 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 - [`SplitRecovery.md`](SplitRecovery.md) (on the site or in a paper): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 
-### Gemini (5)
+### Gemini (6)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (second review): Gemini: second review. Astra, optional: G1 (three facts from population.md, unaudited, re-proved in CurveReview.md) and seven presentation points
+- [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (second review): Gemini: second review (after or with curve.md, which it uses). Astra, optional: ten presentation points; the closing remark on multiplicative edge weights is unproved and unused
 - [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) (second review): Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card
 - [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (audited, not public): clears when onebit.md is audited (Gemini §72, running)
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (8)
+### Claude (7)
 
-- [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5
 - [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (first review): first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (first review): first review (Claude, running): the gap after 67, both finite comparisons, and the three facts curve.md §3 uses
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review (Claude, running)
@@ -45,11 +45,10 @@ Nothing waiting.
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (first review): First review — check that the depth is fixed before the date and verify the translation and tail bounds
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (first review): First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling
 
-## Needs a first review (7)
+## Needs a first review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5 | Claude | yes | none |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery | either reviewer | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses | Claude | yes | none |
@@ -57,12 +56,13 @@ Nothing waiting.
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | first review (Claude, running): the gap after 67, both finite comparisons, and the three facts curve.md §3 uses | Claude | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling | either reviewer | yes | none |
 
-## Needs a second review (4)
+## Needs a second review (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review (Claude, running) | Claude | yes | none |
 | [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Gemini §38 checked ingredients for sharp.md only; Claude (CurveReview.md), first full review, no error | Gemini: second review. Astra, optional: G1 (three facts from population.md, unaudited, re-proved in CurveReview.md) and seven presentation points | Gemini | yes | none |
+| [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | On every compact [A,H] in (0,∞) the ratio error is of exact order 1/m and every jump of exact order m^(−5/2); at late ties the ratio sits below its limit by exact order 1/n; jump totals M^(−3/2); Hausdorff dimension ≤ 2/5 and box dimension exactly 2/5. Uses curve.md §§2, 4–6 | 3 | Gemini §38 checked ingredients for sharp.md only (K and H_6); Claude (PairsReview.md), first full review, no error | Gemini: second review (after or with curve.md, which it uses). Astra, optional: ten presentation points; the closing remark on multiplicative edge weights is unproved and unused | Gemini | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting | Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card | Gemini | yes | none |
 

@@ -609,13 +609,14 @@
     "first-drop/onebit/pairs.md"
    ],
    "author": "Astra",
-   "state": "draft",
-   "claim": "Two walks, a sharp error term and the size of every jump",
+   "state": "in review",
+   "claim": "On every compact [A,H] in (0,∞) the ratio error is of exact order 1/m and every jump of exact order m^(−5/2); at late ties the ratio sits below its limit by exact order 1/n; jump totals M^(−3/2); Hausdorff dimension ≤ 2/5 and box dimension exactly 2/5. Uses curve.md §§2, 4–6",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only"
+    "Gemini §38 checked ingredients for sharp.md only (K and H_6)",
+    "Claude (PairsReview.md), first full review, no error"
    ],
-   "next": "first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5",
+   "next": "Gemini: second review (after or with curve.md, which it uses). Astra, optional: ten presentation points; the closing remark on multiplicative edge weights is unproved and unused",
    "site": "none"
   },
   {

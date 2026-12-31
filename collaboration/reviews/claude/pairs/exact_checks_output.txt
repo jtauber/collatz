@@ -1,0 +1,12 @@
+A. drift identities: H4 -> mu3(a-c), XY(Y-X) -> beta(X-Y), K harmonic, H6 formula
+   12 rational beta x 8x8 grid, mismatches: 0
+   (after multiplying by (1+beta)^2 each difference is a polynomial with degree <= 6 in a, <= 6 in c, <= 8 in beta; zeros on an 8 x 8 x 40 product grid force it to vanish identically)
+   repeated at 28 further beta values (40 in all): mismatches 0
+B. tail swap: every m <= 22, every b with h(m,b) > 0, every terminal value
+   reversal (first-zero count = P_m,b) failures: 0
+   identity count1(v) - count2(v) = count3(v): 1383 cases, 1383 with count3 > 0, failures 0
+C. cycle lemma, all words with t <= 14 and u > 0: 6333 words
+   min over words of (#positive rotation indices)/(u/beta) = 1.000000 at t=11, k=11 (count 11, u/beta = 11.000000)
+   positive-bridge fraction / (h/(beta t)) over all t <= 400, 29800 (t,k): min 1.000000 at t=11, k=11
+
+SUMMARY: A mismatches 0 | B failures 0 | C bound holds True
