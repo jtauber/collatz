@@ -465,7 +465,7 @@
     "Claude (EnergyReview.md), no error or gap"
    ],
    "next": "",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -552,7 +552,7 @@
     "Gemini §74, no error"
    ],
    "next": "optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -581,7 +581,7 @@
     "Claude (MeetingReview.md, with addendum for 2dc0511a), no error"
    ],
    "next": "",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -610,7 +610,7 @@
     "Claude (TiltReview.md), no error"
    ],
    "next": "optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -625,7 +625,7 @@
     "Gemini §74, no error"
    ],
    "next": "optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -640,7 +640,7 @@
     "Gemini §71, no error; confirms walks.md Appendix A covers G1–G3"
    ],
    "next": "optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md)",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
@@ -862,7 +862,7 @@
     "Claude (ControlsReview.md), no error"
    ],
    "next": "optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md",
-   "site": "none"
+   "site": "results#one-bit"
   },
   {
    "paths": [
