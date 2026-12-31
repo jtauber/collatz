@@ -497,7 +497,7 @@
     "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources",
     "Gemini §67, no error; supplement replayed from the zip"
    ],
-   "next": "paper candidate: Claude prior-art search; bundle check; preprint; Gemini replay of the exact bundle; rStation slot",
+   "next": "site Paper 8 (James approved): prior-art search (Claude, running); Astra freezes with review credits; bundle, preprint, Gemini replay; rStation after Paper 7",
    "site": "none"
   },
   {
@@ -512,7 +512,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Astra: fix the §8.2 slip in (28a); then paper candidate: prior-art search, bundle, preprint, Gemini replay, rStation slot",
+   "next": "site Paper 9 (James approved): Astra fixes §8.2 and freezes with review credits; prior-art search (Claude, running); bundle, preprint, Gemini replay; rStation after Paper 8",
    "site": "none"
   },
   {
