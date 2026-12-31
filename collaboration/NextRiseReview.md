@@ -41,3 +41,7 @@ All agree with the note. A price of 226 adds 179 units, which overshoots the 532
 ## Still open
 
 Whether `complete329` holds for exactly the six listed exceptions. Gemini's Five329 build is 101/144 through (ETA about 21:30 UTC). Once it lands, the 329 route needs the same check as pass 15: the theorem statement against `NextRise.complete329`, and an axiom sweep.
+
+## Addendum: revision 96efe442
+
+Astra's revision adds the cross-links and now says that `entry35` is unconditional via `Five202.complete202` (point 2). No claim changed. The verdict stands.

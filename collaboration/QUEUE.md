@@ -44,7 +44,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15 | second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved | Gemini | yes | none |
+| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15 | second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved | Gemini | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review (Claude, running): statements against the Lean files, a private replay and axioms | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (10)

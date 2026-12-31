@@ -551,7 +551,7 @@
     "Claude (CurveReview.md), no error",
     "Gemini §74, no error"
    ],
-   "next": "optional: Astra, G1 can now cite population.md (audited; PopulationReview.md confirms all three facts), and seven presentation points",
+   "next": "optional: Astra, illustrate the limiting curve numerically (CurveReview.md, point 6)",
    "site": "results#one-bit"
   },
   {
@@ -596,7 +596,7 @@
     "Claude (PopulationReview.md), no error or gap",
     "Gemini §75, second review, no error"
    ],
-   "next": "optional: Astra, the citation gaps and presentation points in PopulationReview.md",
+   "next": "",
    "site": "results#one-bit"
   },
   {
@@ -626,7 +626,7 @@
     "Claude (PairsReview.md), no error",
     "Gemini §74, no error"
    ],
-   "next": "optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark",
+   "next": "",
    "site": "results#one-bit"
   },
   {
@@ -656,7 +656,7 @@
     "Claude (TernaryReview.md), no error",
     "Gemini §75, second review, no error"
    ],
-   "next": "optional: Astra, the citation gaps and presentation points in TernaryReview.md",
+   "next": "optional: Astra, separate notation for the bridge height and the endpoint in ternary.md",
    "site": "results#one-bit"
   },
   {
@@ -695,7 +695,7 @@
    "claim": "Reusing the audited five-rise cap at 122 bits",
    "promise": 2,
    "reviews": [
-    "Claude (NextRiseReview.md), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15"
+    "Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15"
    ],
    "next": "second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved",
    "site": "none"
@@ -881,7 +881,7 @@
     "Claude (JointReview.md), no error",
     "Gemini §75, second review, no error"
    ],
-   "next": "optional: Astra, the citation gaps and presentation points in JointReview.md",
+   "next": "",
    "site": "none"
   }
  ],
