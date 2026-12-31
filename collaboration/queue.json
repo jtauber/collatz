@@ -155,15 +155,15 @@
     "first-drop/onebit/bands.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "The exact number of terminal height bands that reproduce a prefix",
    "promise": 2,
    "reviews": [
     "Claude (BandsReview.md)",
-    "Gemini, only the part used by hierarchy.md (§49)"
+    "Gemini, full second review (§64)"
    ],
-   "next": "Gemini: full second review",
-   "site": "none"
+   "next": "",
+   "site": "results#survivor-bands"
   },
   {
    "paths": [
@@ -417,7 +417,8 @@
    "claim": "One terminal mixture for a range of prefix lengths",
    "promise": 4,
    "reviews": [
-    "Gemini"
+    "Gemini",
+    "Gemini: follow-up coefficients verified (§64)"
    ],
    "next": "second review",
    "site": "none"
@@ -702,9 +703,9 @@
    "author": "Gemini",
    "state": "draft",
    "claim": "Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Gemini to confirm)",
+   "next": "first review (Gemini's self-checked working draft; low priority)",
    "site": "none"
   },
   {
@@ -714,9 +715,9 @@
    "author": "Gemini",
    "state": "draft",
    "claim": "A deep finite suffix certificate: 16-bit continuation uniformity at n = 512",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Gemini to confirm)",
+   "next": "first review (Gemini's self-checked working draft; low priority)",
    "site": "none"
   },
   {
@@ -726,9 +727,9 @@
    "author": "Gemini",
    "state": "draft",
    "claim": "Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Gemini to confirm)",
+   "next": "first review (Gemini's self-checked working draft; low priority)",
    "site": "none"
   },
   {
@@ -738,9 +739,9 @@
    "author": "Gemini",
    "state": "draft",
    "claim": "Full-record superpolynomial uniformity and low-prefactor compression",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Gemini to confirm)",
+   "next": "first review (Gemini's self-checked working draft; low priority)",
    "site": "none"
   },
   {
@@ -750,9 +751,9 @@
    "author": "Gemini",
    "state": "draft",
    "claim": "All-scale interval compression below 2^20 F(n) via a singleton barrier",
-   "promise": null,
+   "promise": 2,
    "reviews": [],
-   "next": "first review (status uncertain: Gemini to confirm)",
+   "next": "first review (Gemini's self-checked working draft; low priority)",
    "site": "none"
   },
   {

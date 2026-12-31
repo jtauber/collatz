@@ -1,10 +1,10 @@
 <!-- status
-state: in review
+state: audited
 author: Astra
 claim: The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories.
 promise: 5
-reviews: Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md)
-next: Gemini to recompute (6) by both routes. Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias).
+reviews: Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63)
+next: Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias).
 site: none
 -->
 

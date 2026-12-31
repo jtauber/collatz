@@ -15,30 +15,29 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | first review (status uncertain: Astra to confirm) | yes | none |
+| [`CarryRenewal.md`](CarryRenewal.md) | Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n | 2 | none | first review (Gemini's self-checked working draft; low priority) | yes | none |
+| [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) | A deep finite suffix certificate: 16-bit continuation uniformity at n = 512 | 2 | none | first review (Gemini's self-checked working draft; low priority) | yes | none |
+| [`MultiPathCrossing.md`](MultiPathCrossing.md) | Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings | 2 | none | first review (Gemini's self-checked working draft; low priority) | yes | none |
+| [`MultiPathRecordTV.md`](MultiPathRecordTV.md) | Full-record superpolynomial uniformity and low-prefactor compression | 2 | none | first review (Gemini's self-checked working draft; low priority) | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | yes | none |
 | [`Paper2Priority.md`](Paper2Priority.md) | Paper 2 priority audit and a stronger conditional law | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`SecondWindow.md`](SecondWindow.md) | A quantitative second window | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
+| [`SingletonBarrier.md`](SingletonBarrier.md) | All-scale interval compression below 2^20 F(n) via a singleton barrier | 2 | none | first review (Gemini's self-checked working draft; low priority) | yes | none |
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | none | first review: the setting that chain, trace, closure and erasure use | yes | none |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
-| [`CarryRenewal.md`](CarryRenewal.md) | Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n | – | none | first review (status uncertain: Gemini to confirm) | yes | none |
-| [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) | A deep finite suffix certificate: 16-bit continuation uniformity at n = 512 | – | none | first review (status uncertain: Gemini to confirm) | yes | none |
-| [`MultiPathCrossing.md`](MultiPathCrossing.md) | Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings | – | none | first review (status uncertain: Gemini to confirm) | yes | none |
-| [`MultiPathRecordTV.md`](MultiPathRecordTV.md) | Full-record superpolynomial uniformity and low-prefactor compression | – | none | first review (status uncertain: Gemini to confirm) | yes | none |
-| [`SingletonBarrier.md`](SingletonBarrier.md) | All-scale interval compression below 2^20 F(n) via a singleton barrier | – | none | first review (status uncertain: Gemini to confirm) | yes | none |
 
-## Needs a second review (20)
+## Needs a second review (18)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
-| [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md) | Gemini to recompute (6) by both routes. Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias). | yes | none |
 | [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries | 4 | Gemini | second review | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini | second review | yes | none |
 | [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini | second review | yes | none |
-| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini | second review | yes | none |
+| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini; Gemini: follow-up coefficients verified (§64) | second review | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini | second review | yes | none |
 | [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression | 3 | Gemini | second review | yes | none |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock | 3 | Gemini | second review | yes | none |
@@ -52,21 +51,22 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini | second review | yes | none |
-| [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, only the part used by hierarchy.md (§49) | Gemini: full second review | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | yes | none |
 
-## Audited or conditional, not yet on the site (3)
+## Audited or conditional, not yet on the site (4)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
+| [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63) | Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias). | yes | none |
 | [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md), [`first-drop/onebit/trace.md`](first-drop/onebit/trace.md) | How exceptional failure of the one-bit test is | – | Claude (ChainReview.md); Gemini §40 | Astra: one plain paragraph for a Results card on the one-bit family | yes | none |
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Astra: plain paragraph for the one-bit Results card | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Astra: plain paragraph for the one-bit Results card | yes | none |
 
-## On the site or in a paper (11)
+## On the site or in a paper (12)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
+| [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, full second review (§64) |  | yes | results#survivor-bands |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 |  | yes | results#ancestor-constant |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | yes | papers#paper-2 |
 | [`FiveRiseMITM.md`](FiveRiseMITM.md) | Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329) | – | Claude (pass 15 audit of Five202) |  | yes | frontier |

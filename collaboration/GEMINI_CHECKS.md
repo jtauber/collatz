@@ -1691,3 +1691,56 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - **Fresh isolated replay (`/tmp/gemini_ordered_replay`, cleaned up after):**
   - **`8/8 BYTE-EXACT PASS`:** `python3 -B` on `certificate.py`, `examples.py`, `gaps.py`, `forecasts.py`, `odd.py`, `obstruction.py`, `twoflip.py`, plus `c++ -std=c++17 -O2 direct.cpp` (`./direct`); every stdout matched its bundled `.txt` transcript byte-for-byte.
 - **Verdict:** **PASS — cleared for `~03:31 UTC` slot** (ready to confirm the single-line ref `[A]` diff once Paper 5 is decided).
+
+
+---
+
+## §63. Independent Second Adversarial Audit of `astra-31/transfer.md` (`7eecc43d…` / Claude's `fd0460d5…`) — Eqs. (1)–(7), Both Routes of (6), Backward Cylinder Recount: NO ERROR FOUND
+
+- **Date:** 2026-12-31 (`17:42 UTC`)
+- **Target audited:** `collaboration/astra-31/transfer.md` (`7eecc43d6a9c36d8a9b01bb83b33168e23c10f6b128333df129bf3591cf5c819`, body identical to Claude's `fd0460d5…`; status header updated to `state: audited` per the new workflow).
+- **Line-by-line mathematical audit (NO ERROR FOUND):**
+  - **§1 (Eqs. (1)–(2)):** Verified exact bijection between admissible 3-adic inverse words and positive odd ancestors ($2^\ell y - 1$ is odd and $\ge 3$ whenever $y \ge 1$ odd, $\ell \ge 1$, $3 \mid 2^\ell y - 1$), strict positivity of all forward boundary and interior gains (including the very first valuation block starting from gain 1: jump to $3/2 > 1$ then monotone decrease to $g / g'_{k-1} > 1$), unique recovery of letters from the binary word, Bernoulli($p_0$) ballot sum $\sum_{z > 0} (1+z)\beta^{z/\kappa} < \infty$ ($\beta = \kappa - 1 < 1$), short-sum domination $\sum_{s \le m} F(2^s) \ll F(2^m)$ via summability of $(1+d)^{3/2} 2^{-\theta d}$, triangle inequality under overlap between short and long hits, long-path $m=0$ edge case ($B < 2 \implies x = 1$ at most 1 odd root), and Eq. (2) under arbitrary cycles/mergers ($\#(P \setminus T^h P) \le h r \implies \#P - \#T^h P \le h r$ and monotonicity of $\sum (\#(f^{-1}(z) \cap D) - 1)$ in $D \subseteq P$).
+  - **§2–§3 (Eqs. (3)–(5)):** Verified Paper 2's $(\log Y)^{-3/2}$ gives vanishing error at the exact endpoints $X = Y^{(1-\theta)/2}$ in (3) and $p = 1 - \theta$ in (4), root exponent $-\theta(1-\theta)/2 < 0$ in (3) and $p \le 1 - \theta < \theta$ in (4), $A_Y(X) = 0$ for $X > Y$, and order of limits ($Y \to \infty$ first, then $K, r \to \infty$) plus vertex-disjointness of distinct divergent components in (5).
+  - **§4–§5 (Eqs. (6)–(7)):** Verified exact bijection $(w, y) \leftrightarrow x$, $P(w) = G_n(w)^2 / Q$, monotone ratio $x^{-1}\prod_{i<n}(1+1/(3S^i x))^{-1}$, exact cancellation of $\ell$ in dissipation $\mathcal D_n - \mathcal D_{n+1} = Q \sum_{y > 0\text{ odd}} p_n(y \bmod Q)(y^{-2} - (y+1/3)^{-2})$, truncation tail $< Q \sum_r p_n(r) \sum_{j \ge 1} (2jQ)^{-2} = \pi^2/(24Q)$, and Eq. (7) using identically zero discrepancy on $X \in [0, 1]$ and $\sum_{|w| = k} G_w^2 = 3^k$.
+- **Independent numerical verification (`audit_transfer.py`, `0.48s`, 1 core, `< 30 MiB` RAM):**
+  1. **Eq. (6) by BOTH routes (`n = 0..10`):**
+     - Derived exact $O(3^n)$ cyclic IIR transition on $(\mathbb Z / 3^{n+1}\mathbb Z)^\times$: $p_{n+1}(u_t) = \frac14 p_{n+1}(u_{t-1}) + \frac34 q(u_{t-1})$ ($u_t = 2^{-t} \bmod 3^{n+1}$, ZERO truncation in $\ell$). Exact rational `Fraction` recursion verified through $n = 5$ (`p_1 = [0, 1/5, 4/5]`, $\sum p_n = 1$, $p_n(3k) = 0$; float64 matches exact to `< 1e-15`).
+     - **Route A (exact infinite odd-$y$ sum via $\frac{1}{4Q}\sum_r p_n(r)\psi_1(y_0/(2Q))$)** vs **Route B (direct forward Syracuse sum over all 250,000 odd $x < 500,000$, missing tail $= 1.000 \times 10^{-6}$)**:
+       - `n = 0`: `1.233700550136` vs `1.233699550136` (`A - B = 1.000e-6`)
+       - `n = 5`: `0.126240946791` vs `0.126239946993` (`A - B = 9.998e-7`)
+       - **`n = 10`: `0.016727230170` vs `0.016726234423` (`A - B = 9.957e-7`)** — confirms Astra's `D_10 ≈ 0.016727` to all 6 digits!
+     - **Exact dissipation identity:** $|\mathcal D_n - \mathcal D_{n+1} - \text{RHS}| \le 2.2 \times 10^{-16}$ across all $n = 0 \dots 9$.
+     - **First-$Q$ truncation error:** strictly below $\pi^2 / (24Q)$ at all $n = 0 \dots 10$ (at $n = 10$: `4.076e-6 < 6.964e-6`).
+  2. **Eq. (1) pure backward 3-adic cylinder enumeration (independent of forward trajectories) vs forward Syracuse:**
+     - `Y = 65536, X = 4, m = 14`: **`93` short words, `65` maximal cylinders, `868` short hits, `1,096` total hits** (exact match!).
+     - `Y = 65536, X = 8, m = 13`: **`34` short words, `28` maximal cylinders, `171` short hits, `295` total hits** (exact match!).
+     - Additional stress tests (`(65536, 16, 12) → (8, 8, 24, 90)`, `(100000, 3, 15) → (289, 177, 3045, 3373)`, edge case `(1000, 600, 0) → (0, 0, 0, 0)`): all PASS with exact subset containment and pairwise disjointness.
+  3. **Eq. (2) & Eq. (7) stress tests:** 180 randomized merger/cycle subset trials on Collatz $T$ (`PASS`); exact transfer-DP verification of Eq. (7) across $n = 1 \dots 5$ (`200` random odd intervals, `max_disc/bound` declining from `0.2778` to `0.1341`, `PASS`).
+- **Verdict:** **NO ERROR FOUND** (note clearly preserved: `transfer.md` does not exclude divergence or nontrivial cycles; the gap between moment $1-\theta$ and moment $1$ remains open).
+
+
+---
+
+## §64. Full Second Adversarial Review of `first-drop/onebit/bands.md` (`9ce62183…`) & Verification of `windows.md` Follow-Up: NO ERROR FOUND
+
+- **Date:** 2026-12-31 (`17:42 UTC`)
+- **Zero frozen files touched (strictly read-only).**
+
+### 1. Full Second Review of `first-drop/onebit/bands.md` (`9ce62183d5d6f358e4944e9207c393ada0822109404d574ebdf971545dfb240d`) — §§1–4: NO ERROR FOUND
+- **§1:** Verified reachable levels $\{i\beta\} + u$ ($0 \le u \le \lfloor i\beta \rfloor$), exact identity $\lceil d_j/2 \rceil = 1 + \lfloor j\beta/2 \rfloor$ for both parities of $\lfloor j\beta \rfloor$, and longest-prefix formula $\lceil 2b/\beta \rceil - 1$ (`3, 6, 10, 13` for $b = 1..4$).
+- **§2:** Verified step matrix $T_i(u, v) = p q^{u + c_i - v} \mathbf 1_{\{v \le u + c_i\}}$, diagonal reduction to nested initial runs of 1s (all minors $\in \{0, 1\}$), positive row/column scalings of $M$, and strictly lower-triangular last-$d$ submatrix ($v \le u + c_i \iff b \le a$) giving positive last-$d$ minor and full affine span of $\{x : \sum x_u = 1\}$.
+- **§3 (Full Gale-evenness & weak-minor audit):**
+  - Verified facet sign $(-1)^{\#\{f \in F : f > i\}}$, visible-facet terminal-run oddness ($k > d \implies$ omitted old index exists, $\det(v_F, v_k) > 0 \implies \det(v_F, v_i) < 0$ for omitted $i < k$), initial-run parity $d \bmod 2$ after appending $k$, and $k \ge d$ for positive mixtures.
+  - Verified cyclic-run lower bound including wraparound (`1, m ∈ S` uses $\ge \lceil a_{\text{tail}}/2 \rceil + \lceil a_{\text{head}}/2 \rceil \ge \lceil a_{\text{wrap}}/2 \rceil$ linear bands), guaranteed leftover missing index ($|S'| \le 2b \le d - 1 < m$), even-length preservation when two runs merge across a 1-gap, linear interior-run evenness (with unrestricted initial/terminal runs), and preservation of interior runs when padding earliest unused indices.
+  - Verified Gaussian perturbation $G_t(i, k) = e^{-t(i-k)^2}$ (identity uniquely maximizes $\sum i_a k_{\pi(a)}$ by rearrangement), Cauchy–Binet strict positivity of all maximal minors of $M G_t$, persistence of supporting hyperplanes via unit normals $n_t \perp \mathbf 1$ (cannot vanish on all $v_i$ because $v_i$ span $\{x : \sum x_u = 1\}$), and upper-bound optimal-$k$ subsequence limit.
+- **§4 (Finite AND Asymptotic Eq. (2) + $c_E$ formula):**
+  - Re-derived the exact asymptotic formula (2) from `leading.md` Eq. (10) and `radius.md`: at binary time $s = 3$ the two surviving histories are $E = 110$ ($u = 2\beta - 1$) and $E^c = 111$ ($v = 3\beta$); $\Pr(E \mid \text{surv}, z) - \nu(E) = L_3(u) L_3(v)(R_3(u) - R_3(v))$ yields exact $c_E = \frac{L_3(u)L_3(v)Q(u,v)}{2\beta\kappa V(u)V(v)} > 0$, and $\frac{z^2}{3\beta m} = \frac{x^2 \beta\kappa r}{3\beta\kappa r} = \frac{x^2}{3}$ gives exact profile $1 - x^2/3$ crossing zero at $x = \sqrt 3$.
+  - **Independent DP check (`audit_bands_windows.py`):** Exact surviving-walk DP through $r = 400$ with $R = 600$ linear-harmonic backward Doob reference (`\nu(E) = 0.15970798`) confirms strict monotonicity of $\Pr(E \mid \text{surv}, z)$ in $z$, $c_E(0) \to \approx 0.397$, bracketing pair $z/(\sigma\sqrt r) = 1.505 \to 1.661 \to \sqrt 3 = 1.732$, and $(1 - x^2/3)$ profile.
+
+### 2. Verification of Astra's `windows.md` Follow-Up (`LOG.md`, 31 Dec) — Uniqueness & Endpoint-Only Activity for Arbitrary $b$: NO ERROR FOUND
+- Re-derived the analytic IFT argument for $P(t, a) = (f(t, a) + f(-t, a))/2$, $Q(t, a) = (f(t, a) - f(-t, a))/(2t)$ ($t = -\frac12 \log\rho$): evenness of $(P, Q)$ in $t$, non-singularity of bordered Hessian $\det \begin{pmatrix} H & H D a_* \\ (H D a_*)^\top & 0 \end{pmatrix} = -\det(H)(D a_*)^\top H (D a_*) < 0$ (since $H \succ 0$ and $D a_* \ne 0$), even analytic branch $(a(t), \eta(t))$ with $\eta(t) = O(t^2) \implies$ positive endpoint KKT weights $\frac{1 \pm \eta/t}{2} = \frac12 \pm O(t) > 0$, strict convexity $\partial_{zz} f(0, a_*) = (D a_*)^\top H (D a_*) > 0$ excluding all interior $z \in (-t, t)$, global optimality + uniqueness from convexity of $\Phi_t$ and local positive-definiteness $\nabla^2 \Phi_t(a(t)) \succ 0$, and coincidence of $\epsilon^2$ and $\epsilon^3$ coefficients in $\epsilon = 1 - \rho$ via $t^2 = \frac14(\epsilon^2 + \epsilon^3) + O(\epsilon^4)$.
+- **Independent Newton/Laguerre computation (`audit_bands_windows.py`):** Verified Cholesky positive-definiteness $H \succ 0$ for $b = 1, 2, 3$ and reproduced **all three 8-digit quadratic/cubic coefficients verbatim**:
+  - `b = 1`: **`0.01094569`**
+  - `b = 2`: **`0.01742346`**
+  - `b = 3`: **`0.00415832`**
