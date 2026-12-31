@@ -20,23 +20,27 @@ Nothing waiting.
 
 ### Claude (1)
 
-- [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
+- [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review (Claude, running): statements against the Lean files, a private replay and axioms
 
 ### James (0)
 
 Nothing waiting.
 
+### Either reviewer (1)
+
+- [`NextRise.md`](NextRise.md) (first review): First review of the schedule and its links to Five202 (audited) and Five329 (pending)
+
 ## Needs a first review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
+| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | First review of the schedule and its links to Five202 (audited) and Five329 (pending) | either reviewer | yes | none |
 
 ## Needs a second review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
+| [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review (Claude, running): statements against the Lean files, a private replay and axioms | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (10)
 
@@ -74,13 +78,13 @@ Nothing waiting.
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (audited) | 3 | Gemini (§40); Claude (EnergyReview.md), no error or gap |  | – | yes | results#one-bit |
 | [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) | The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1), the order j/(nL) in (3), the §4 tail law and (4), with prefix.md (audited) as input | 3 | Gemini §38, proof checks and byte-exact replay; Claude (MeetingReview.md, with addendum for 2dc0511a), no error |  | – | yes | results#one-bit |
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | On every compact [A,H] in (0,∞) the ratio error is of exact order 1/m and every jump of exact order m^(−5/2); at late ties the ratio sits below its limit by exact order 1/n; jump totals M^(−3/2); Hausdorff dimension ≤ 2/5 and box dimension exactly 2/5. Uses curve.md §§2, 4–6 | 3 | Claude (PairsReview.md), no error; Gemini §74, no error | optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark | – | yes | results#one-bit |
-| [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | At a tied date, the total variation between the first j bits conditioned on the two last bits is of exact order j/(n(n−j)), uniformly for 3 ≤ j < n | 3 | Claude (PrefixReview.md), no error; Gemini §71, no error; confirms walks.md Appendix A covers G1–G3 | optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md) | – | yes | results#one-bit |
+| [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | At a tied date, the total variation between the first j bits conditioned on the two last bits is of exact order j/(n(n−j)), uniformly for 3 ≤ j < n | 3 | Claude (PrefixReview.md), no error; Gemini §71, no error; confirms walks.md Appendix A covers G1–G3 |  | – | yes | results#one-bit |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | Claude (TernaryReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in TernaryReview.md | – | yes | results#one-bit |
 | [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, full second review (§64) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed: with marks moved only within their class mod 2d, at every late enough tie with an even population some assignment changes o(P_{m,u}) prefixes per weight and leaves no strict win; both populations odd forces a strict win; §6 strict disagreement on 1−o(1) of endpoints. Non-vacuity rests on onebit §3.1 | 2 | Gemini §38, proof checks and byte-exact replay; Claude (ControlsReview.md), no error | optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md | – | yes | results#one-bit |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; Gemini §72, no error; independent third-split recomputation through date 70 |  | – | yes | results#one-bit |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | Claude (PopulationReview.md), no error or gap; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in PopulationReview.md | – | yes | results#one-bit |
-| [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | With weights proportional to t^i on the exact interval, at every tied n ≥ 5 and every width, at least 8 winning endpoints per period for every positive rational t ≠ 1 (indeed every positive t that is not an algebraic unit); the same for a hidden geometric shift with ratio 0 < z < 1/3. Open: t = 1, the size of the gain, z ≥ 1/3 | 2 | Gemini §73, no error; Claude (TiltReview.md), no error | optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md | – | yes | results#one-bit |
+| [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | With weights proportional to t^i on the exact interval, at every tied n ≥ 5 and every width, at least 8 winning endpoints per period for every positive rational t ≠ 1 (indeed every positive t that is not an algebraic unit); the same for a hidden geometric shift with ratio 0 < z < 1/3. Open: t = 1, the size of the gain, z ≥ 1/3 | 2 | Gemini §73, no error; Claude (TiltReview.md), no error |  | – | yes | results#one-bit |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); with rStation 493 (same constant, threshold.md) 0.4271 < C < 0.5391; no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 |  | – | yes | results#ancestor-constant |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
 | [`FiveRiseMITM.md`](FiveRiseMITM.md) | Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329) | – | Claude (pass 15 audit of Five202) |  | – | yes | frontier |

@@ -493,7 +493,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running): statements against the Lean files, a private replay and axioms",
    "site": "none"
   },
   {
@@ -611,7 +611,7 @@
     "Gemini §73, no error",
     "Claude (TiltReview.md), no error"
    ],
-   "next": "optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md",
+   "next": "",
    "site": "results#one-bit"
   },
   {
@@ -641,7 +641,7 @@
     "Claude (PrefixReview.md), no error",
     "Gemini §71, no error; confirms walks.md Appendix A covers G1–G3"
    ],
-   "next": "optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md)",
+   "next": "",
    "site": "results#one-bit"
   },
   {
@@ -695,7 +695,7 @@
    "claim": "Reusing the audited five-rise cap at 122 bits",
    "promise": 2,
    "reviews": [],
-   "next": "cross-link to the audited Five202 (100/143) and the open Five329",
+   "next": "First review of the schedule and its links to Five202 (audited) and Five329 (pending)",
    "site": "none"
   },
   {
