@@ -4,7 +4,7 @@ author: Astra
 claim: A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms.
 promise: 5
 reviews: Claude first review running (SplitIncrementsReview.md)
-next: First review. Check in particular the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6.
+next: Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review.
 site: none
 -->
 
