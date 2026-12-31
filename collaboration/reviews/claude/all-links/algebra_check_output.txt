@@ -1,0 +1,17 @@
+ell from T: [1, -1, 1, -1, 1, 1, -1, -1]
+g=1 w=1: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 2, 3, 4, 5, 6, 7]
+g=1 w=3: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 3, 5, 7]
+g=1 w=5: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 3, 5, 7]
+g=1 w=7: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 2, 3, 4, 5, 6, 7]
+g=3 w=1: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 3, 5, 7]
+g=3 w=3: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 2, 3, 4, 5, 6, 7]
+g=3 w=5: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 2, 3, 4, 5, 6, 7]
+g=3 w=7: translates b with a nonnegative-partial-sum order: [1, 2, 3, 4, 5, 6, 7]; with a (1,1) vector: [1, 3, 5, 7]
+interleaved packets: 4000 random merges keep both outward partial sums nonnegative
+derivative map has rank 7 on the zero-sum space for g in {1,3}, w in {1,3,5,7}
+b*=3: template crossings only at (l,s)=(0,1/2) down and (3d,1/2) up for d=2..2048; nontarget margin >= eps/d
+b*=4: template crossings only at (l,s)=(0,1/2) down and (4d,1/2) up for d=2..2048; nontarget margin >= eps/d
+delta_r: distinct mod B, multiples of 2^(k-1), short ones multiples of M in distinct columns
+two-type inversion exact for n in {59,70,400}, R in {3,4,5}
+tails 00101 (bit 1, t=1) and 10010 (bit 0, member r=1 of t=3) confirmed; 4+9=13
+TOTAL exact checks passed: 215690

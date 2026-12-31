@@ -1,0 +1,11 @@
+ties up to 2000: 524; c_(n-1) = k-1 at all of them; x' in [0.4151, 0.8287] (theory (2-gamma, 4-2gamma) = (0.4150, 0.8301))
+population parities at ties 5..2000: both odd 158, one odd 213, both even 152
+for ties 30 <= n <= 2000: min T_1/N = 0.2989, min T_2/N = 0.1877, max P_(n-1,k)/N = 2.1149
+ties 200 <= n <= 2000, 0 <= r <= min(30, sqrt n): A_r / (N (1+r) q^r) lies in [0.3542, 1.4956]  (q = 1 - 1/log2 3 = 0.36907)
+long-family history fraction / ((1+R)^2 q^R), max over ties 200..2000: R=3: 0.3160, R=5: 0.2657, R=8: 0.2322, R=12: 0.2077, R=16: 0.1895, R=20: 0.1731
+section 3 (m=n-5, u=k-2), 15711 ties up to 60000:
+  p >= 1 and q >= 0: first tie 1246, last failing tie 1259
+  69u-43m-579 > n/2: first tie 12943, last failing tie 13384
+  more than 4n^4 complete pairs forced in some interval of 2^(k-1) sites (2^e - 4J > 4n^4 J, J = 2^(n-k+1)): first tie 2972, last failing tie 3050
+asymptotic slopes: 8 alpha - 5 = 0.047438, 12 - 19 alpha = 0.012335, 69 alpha - 43 = 0.534153, alpha - 1/2 = 0.130930
+PASS

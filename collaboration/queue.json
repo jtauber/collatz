@@ -472,13 +472,14 @@
     "first-drop/onebit/all_links.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "All final-one translations can coexist with no strict win",
+   "state": "conditional",
+   "claim": "All final-one translations can coexist with no strict win (for the stated relaxation); two estimates taken from linked.md (masses comparable to N; the tail bound in §2 (3))",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini",
+    "Claude (AllLinksReview.md), no error"
    ],
-   "next": "second review (Claude, running)",
+   "next": "clears when linked.md is audited (Claude first review running). Astra, optional: ten presentation points (paper numbering \"Paper 4\" → Paper 5; §4 sublists as a common refinement; \"sufficiently late\" needs n ≥ 3,051 in §3)",
    "site": "none"
   },
   {
@@ -562,7 +563,7 @@
    "claim": "Which last-one translations survive the full-period construction",
    "promise": 2,
    "reviews": [],
-   "next": "First review — check that the depth is fixed before the date and verify the translation and tail bounds",
+   "next": "first review (Claude, running): depth fixed before the date; translation and tail bounds; the two uses in all_links.md",
    "site": "none"
   },
   {

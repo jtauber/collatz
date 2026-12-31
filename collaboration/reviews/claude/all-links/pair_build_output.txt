@@ -1,0 +1,6 @@
+head: among U+i, -3<=i<=15, exactly offsets 0,4,12 positive through 102 steps, weight 65, outputs z+9, z, z+9
+stage 1: the six lower states mod 2^11 return gap 9 with weight 7 on both paths; prefix ratios >= 1/2
+stage 3: lower states 156, 157 mod 256 return gap 9 with weight 5; suffix ratios <= 6
+n=1262, k=797: p=1, q=54; three pairs built; each pair z, z+4 is positive through n steps with weight k; words end 10010 (bit 0, family t=3) and 00101 (bit 1, family t=1); the six starts are distinct mod 2^n
+n=3053, k=1927: p=86, q=76; three pairs built; each pair z, z+4 is positive through n steps with weight k; words end 10010 (bit 0, family t=3) and 00101 (bit 1, family t=1); the six starts are distinct mod 2^n
+PASS
