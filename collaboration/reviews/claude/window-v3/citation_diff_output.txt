@@ -1,0 +1,71 @@
+--- replace
+  TB: Assume $n\ge128$ and use the same chunk endpoints as [the paper](../paper/window.md) §3.2, namely the ends of the first $\lfloor n/12\rfloor+1$ pairs and every subsequent bit.
+  MS: Assume $n\ge128$ and use the same chunk endpoints as in Section 3.2, namely the ends of the first $\lfloor n/12\rfloor+1$ pairs and every subsequent bit.
+--- replace
+  TB: Under the independent Bernoulli$(p)$ law $P$ put $S_i=a_i-pi$.
+  MS: **An atom bound.** Take independent Bernoulli$(p)$ bits, with $0.630929<p<0.630930$.
+  MS: Put $C=9/10$.
+  MS: For $l\ge1$ every atom of the sum of $l$ bits has mass at most $C/\sqrt{1+l}$.
+  MS: For $1\le l\le15$ direct substitution gives $$ (1+l)\max_{0\le k\le l}\left[\binom lk (0.630930)^k(0.369071)^{l-k}\right]^2<0.81 $$ by checking all $k$ at each length.
+  MS: For $l\ge16$ the ratio of masses at $j+1$ and $j$ is $(l-j)p/((j+1)(1-p))$, at least one exactly when $j+1\le(l+1)p$.
+  MS: Thus $k=\lfloor(l+1)p\rfloor$ is a mode.
+  MS: Put $u=k/l$.
+  MS: Then $1/2<u\le0.631(17/16)$.
+  MS: Maximising the mass at $k$ over the bias parameter gives $$ \binom lk p^k(1-p)^{l-k}\le\binom lk u^k(1-u)^{l-k} \le\frac{1}{\sqrt{2\pi l u(1-u)}}\le\frac{C}{\sqrt{1+l}}. $$
+  MS: For the second inequality the Stirling ratios $s_m=m!e^m/m^{m+1/2}$ decrease to $\sqrt{2\pi}$, so $s_l/(s_k s_{l-k})\le1/\sqrt{2\pi}$.
+  MS: Monotonicity follows by $\log(1+1/m)>2/(2m+1)$.
+  MS: The last inequality uses $\pi>3.14$.
+  MS: **Survivor count.** Under the independent Bernoulli$(p)$ law $P$ put $S_i=a_i-pi$.
+--- replace
+  TB: The chance of staying above $-a-2\log(1+i)$ through $l$ steps, for $a\ge0$, is at most $$ \frac{A}{\sqrt{1+l}},\qquad A=4.5(a+21). \tag{6.2a} $$
+  TB: To see this, stop $Y_i=S_i+a+2\log(1+i)$ on the first negative value at time $\tau$.
+  TB: Induct as in [ShortClock.md](ShortClock.md) §1.
+  MS: The chance of staying at or above $-a-2\log(1+i)$ through $l$ steps, for $a\ge0$, is at most $$ \frac{A}{\sqrt{1+l}},\qquad A=4.5(a+21). \tag{6.2a} $$
+  MS: To prove the estimate, stop $Y_i=S_i+a+2\log(1+i)$ on the first negative value at time $\tau$.
+  MS: Induct on $l$, the case $l=0$ being immediate.
+  MS: The downward jumps are at most one, so $Y_\tau\ge-1$.
+  MS: Bounded stopping gives $E Y_{\tau\wedge l}=a+2E\log(1+\tau\wedge l)$.
+  MS: The expectation of the logarithm is at most $\sum_{j=1}^l P(\tau>j-1)/j$, by the harmonic sum.
+  MS: Apply the induction hypothesis at $j-1$.
+--- insert
+  MS: The sum is at most its first term plus the integral from 1 to infinity, split at $A^2$, hence at most $3+2\log A$.
+--- replace
+  TB: Conditional on the first $m$ bits, $Y_l+U$ has density at most $C/\sqrt{1+l-m}$, $C=0.9$, by [HalfClock.md](HalfClock.md) §2.
+  MS: Conditional on the first $m$ bits, $Y_l+U$ has density at most $C/\sqrt{1+l-m}$, since uniform smoothing of a span-one lattice turns the atom bound into a density bound.
+  MS: On survival $y=Y_l+U\ge0$ and $1\le y/h+(1-y/h)_+$.
+  MS: For the second term retain just survival through $m$.
+--- replace
+  TB: P(\tau>l)\le\frac{1.25(a+21)}h+ \frac A{\sqrt{1+m}}\frac{Ch}{2\sqrt{1+l-m}}\le\frac{A}{\sqrt{1+l}}, $$ as each term pays half.
+  TB: The case $l=0$ is immediate.
+  MS: P(\tau>l)\le\frac{1.25(a+21)}h+ \frac A{\sqrt{1+m}}\frac{Ch}{2\sqrt{1+l-m}}\le\frac{A}{\sqrt{1+l}}, $$ since $2\sqrt{(1+m)(1+l-m)}\ge1+l$ and each term is at most half the claimed bound.
+--- insert
+  MS: All endpoints in the final third are tested since $2K\le n/6+2<n/2$.
+--- replace
+  TB: As in the flat-barrier calculation, the two end tests are independent once written with the specified value of $d$ as a parameter.
+  MS: The two end tests are independent once written with the specified value of $d$ as a parameter.
+--- replace
+  TB: Thus all survivors cost at most $$ 1\,100\,000\, F(n)(1+p\delta/26)2^{\gamma_0\delta}. \tag{6.2c} $$ ## 2.
+  TB: Price of the first failed test At the first failed endpoint $i$, denote the deficit $i-\lambda a_i$ by $D_i$.
+  MS: Thus all survivors cost at most $$ 1\,100\,000\, F(n)(1+p\delta/26)2^{\gamma_0\delta}. \tag{6.2c} $$
+  MS: **First failures.** At the first failed endpoint $i$, denote the deficit $i-\lambda a_i$ by $D_i$.
+--- replace
+  TB: The initial test at zero is automatically passed.
+  MS: The inequality at zero holds automatically.
+--- replace
+  TB: The three factors before $2.1$ are below $1.52$, $1.54$ and $0.0375$ respectively. ## 3.
+  TB: Depth induction Use $P_j(n)=(n/16)(17/50)^j$ and $Z(x)=(1+P/16)2^P$.
+  MS: The three factors before $2.1$ are below $1.52$, $1.54$ and $0.0375$ respectively.
+  MS: **Induction on the depth.** Use $P_j(n)=(n/16)(17/50)^j$ and $Z(x)=(1+x/16)2^x$.
+--- replace
+  TB: At $j=0$ and at $n<128$ the trivial bound suffices as in [ShortClock.md](ShortClock.md) §3.
+  MS: For $n<128$ the trivial count $2^n$ is below $2^{19}F(n)$ since $\theta>0.9499$.
+  MS: At $j=0$ divide $2^n$ by $F(n)2^{n/16}$.
+  MS: The ratio is bounded by $(1+n)^{3/2}2^{-0.0124n}$, whose maximum at $3/(2\cdot0.0124\log2)-1$ is below $3000$.
+--- replace
+  TB: At $j=J_*(n)$ we have $x\le1/2$ and $5Z(1/2)<8$, proving (T).
+  MS: At $j=J_*(n)$ we have $x\le1/2$ and $5Z(1/2)<8$, proving the claim at this depth.
+  MS: As $50/17>9/4$, $J_*(n)\le J(n)$.
+  MS: Monotonicity in the clock therefore gives $G_{nJ(n)}(2^n)\le 2^{22}F(n)$.
+  MS: In Section 6.3 we retain the looser bound $2^{62}F(n)$ to keep the two-window calculation separate. $\square$
+
+51 sentences identical after renaming; TB 67, MS 91

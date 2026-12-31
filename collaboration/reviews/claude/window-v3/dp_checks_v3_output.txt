@@ -1,0 +1,51 @@
+Part 1: lemma (6.2a), ratio P(tau>l)sqrt(1+l)/A, l<=1500
+  sign=+1 a=0    worst ratio 0.2051
+  sign=+1 a=0.5  worst ratio 0.2092
+  sign=+1 a=2    worst ratio 0.2178
+  sign=+1 a=5    worst ratio 0.2250
+  sign=+1 a=10   worst ratio 0.2221
+  sign=+1 a=25   worst ratio 0.1805
+  sign=-1 a=0    worst ratio 0.2059
+  sign=-1 a=0.5  worst ratio 0.2096
+  sign=-1 a=2    worst ratio 0.2181
+  sign=-1 a=5    worst ratio 0.2253
+  sign=-1 a=10   worst ratio 0.2226
+  sign=-1 a=25   worst ratio 0.1808
+  worst 0.2253 (must be <= 1): PASS
+Part 2: six-bit first failures with real shifts
+  n=128  delta=0.0      classes=77   doubles=1   failsum/(F 2^-th*delta)=0.027839  survivors/(6.2c)=0.001505
+  n=128  delta=0.37     classes=77   doubles=2   failsum/(F 2^-th*delta)=0.03099   survivors/(6.2c)=0.001317
+  n=128  delta=1.89122  classes=76   doubles=2   failsum/(F 2^-th*delta)=0.028542  survivors/(6.2c)=0.001184
+  n=128  delta=5.5624   classes=74   doubles=1   failsum/(F 2^-th*delta)=0.041714  survivors/(6.2c)=0.0007021
+  n=128  delta=8.53333  classes=72   doubles=1   failsum/(F 2^-th*delta)=0.038131  survivors/(6.2c)=0.0004815
+  n=150  delta=0.0      classes=91   doubles=1   failsum/(F 2^-th*delta)=0.027759  survivors/(6.2c)=0.001697
+  n=150  delta=0.37     classes=91   doubles=2   failsum/(F 2^-th*delta)=0.034326  survivors/(6.2c)=0.001486
+  n=150  delta=2.21627  classes=90   doubles=2   failsum/(F 2^-th*delta)=0.046146  survivors/(6.2c)=0.001208
+  n=150  delta=6.51844  classes=87   doubles=1   failsum/(F 2^-th*delta)=0.034269  survivors/(6.2c)=0.0008754
+  n=150  delta=10.0     classes=85   doubles=1   failsum/(F 2^-th*delta)=0.044266  survivors/(6.2c)=0.0005048
+  n=209  delta=0.0      classes=129  doubles=3   failsum/(F 2^-th*delta)=0.046465  survivors/(6.2c)=0.001653
+  n=209  delta=0.37     classes=128  doubles=3   failsum/(F 2^-th*delta)=0.028806  survivors/(6.2c)=0.002361
+  n=209  delta=3.088    classes=127  doubles=3   failsum/(F 2^-th*delta)=0.048169  survivors/(6.2c)=0.001434
+  n=209  delta=9.08236  classes=123  doubles=3   failsum/(F 2^-th*delta)=0.045806  survivors/(6.2c)=0.0009281
+  n=209  delta=13.9333  classes=120  doubles=2   failsum/(F 2^-th*delta)=0.048796  survivors/(6.2c)=0.0004922
+  n=256  delta=0.0      classes=158  doubles=3   failsum/(F 2^-th*delta)=0.028398  survivors/(6.2c)=0.002801
+  n=256  delta=0.37     classes=158  doubles=3   failsum/(F 2^-th*delta)=0.035177  survivors/(6.2c)=0.002461
+  n=256  delta=3.78243  classes=156  doubles=4   failsum/(F 2^-th*delta)=0.041024  survivors/(6.2c)=0.001906
+  n=256  delta=11.1248  classes=151  doubles=3   failsum/(F 2^-th*delta)=0.030534  survivors/(6.2c)=0.001181
+  n=256  delta=17.0667  classes=147  doubles=2   failsum/(F 2^-th*delta)=0.029918  survivors/(6.2c)=0.0006074
+  n=333  delta=0.0      classes=207  doubles=5   failsum/(F 2^-th*delta)=0.040436  survivors/(6.2c)=0.002948
+  n=333  delta=0.37     classes=207  doubles=5   failsum/(F 2^-th*delta)=0.048703  survivors/(6.2c)=0.002591
+  n=333  delta=4.92012  classes=204  doubles=5   failsum/(F 2^-th*delta)=0.044139  survivors/(6.2c)=0.002244
+  n=333  delta=14.4709  classes=198  doubles=5   failsum/(F 2^-th*delta)=0.053026  survivors/(6.2c)=0.001045
+  n=333  delta=22.2     classes=193  doubles=4   failsum/(F 2^-th*delta)=0.048605  survivors/(6.2c)=0.000441
+  n=512  delta=0.0      classes=320  doubles=8   failsum/(F 2^-th*delta)=0.043644  survivors/(6.2c)=0.004212
+  n=512  delta=0.37     classes=320  doubles=9   failsum/(F 2^-th*delta)=0.054315  survivors/(6.2c)=0.003719
+  n=512  delta=7.56486  classes=315  doubles=7   failsum/(F 2^-th*delta)=0.037381  survivors/(6.2c)=0.003545
+  n=512  delta=22.2496  classes=306  doubles=7   failsum/(F 2^-th*delta)=0.046858  survivors/(6.2c)=0.00108
+  n=512  delta=34.1333  classes=298  doubles=4   failsum/(F 2^-th*delta)=0.030905  survivors/(6.2c)=0.0003405
+  n=777  delta=0.0      classes=487  doubles=13  failsum/(F 2^-th*delta)=0.039996  survivors/(6.2c)=0.006471
+  n=777  delta=0.37     classes=487  doubles=14  failsum/(F 2^-th*delta)=0.046572  survivors/(6.2c)=0.005745
+  n=777  delta=11.4803  classes=480  doubles=13  failsum/(F 2^-th*delta)=0.050409  survivors/(6.2c)=0.004072
+  n=777  delta=33.7655  classes=466  doubles=11  failsum/(F 2^-th*delta)=0.057725  survivors/(6.2c)=0.0008847
+  n=777  delta=51.8     classes=454  doubles=8   failsum/(F 2^-th*delta)=0.027103  survivors/(6.2c)=0.0001592
+  7159 classes, 161 double endpoints; worst failure ratio 0.0577246 (must be < 3/16 = 0.1875): PASS; worst survivor ratio 0.0064708 (must be <= 1): PASS

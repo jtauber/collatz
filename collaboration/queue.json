@@ -236,9 +236,10 @@
    "promise": 4,
    "reviews": [
     "Gemini §25–26",
-    "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed"
+    "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
+    "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)"
    ],
-   "next": "Paper 2 v3 freeze b6178d99: Claude reviewing the integrated changes and §7 (running), then the bundle; Gemini replays the final bundle; rStation 518 v3 at the slot after Paper 8 (James confirmed)",
+   "next": "Astra: optional presentation fixes from WindowV3Review.md and re-freeze; then Claude bundles 518 v3 and Gemini replays; rStation at the slot after Paper 8 (James confirmed)",
    "site": "none"
   },
   {
