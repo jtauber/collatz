@@ -1,0 +1,6 @@
+survivor counts j=0..16 agree with direct eligible counts: [1, 1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, 1295, 2114]
+m=38: sum_(j=m)^(l-1) p_j + 30(29/30)^l = 0.122350791757 < 0.122351: True
+m=71: sum_(j=m)^(l-1) p_j + 30(29/30)^l = 0.021858373964 < 0.021859: True
+m=38: sum_(j=m)^1100 p_j = 0.122350791757
+m=71: sum_(j=m)^1100 p_j = 0.021858373964
+nice -n 10 python3 -B indep_survival.py  0.44s user 0.02s system 96% cpu 0.474 total

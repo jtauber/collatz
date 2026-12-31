@@ -1,0 +1,10 @@
+m=1 Y=1000000: integer sum 0.10136711  B_m 0.10136628  difference +8.33e-07  (0.0 s)
+m=2 Y=1000000: integer sum 0.11826163  B_m 0.11826066  difference +9.72e-07  (0.1 s)
+m=4 Y=1000000: integer sum 0.13265890  B_m 0.13265780  difference +1.10e-06  (0.2 s)
+m=6 Y=1000000: integer sum 0.13926490  B_m 0.13926325  difference +1.66e-06  (0.3 s)
+nice -n 10 python3 -B indep_shortword.py 1000000  0.27s user 0.01s system 96% cpu 0.293 total
+m=1 Y=10000000: integer sum 0.10136636  B_m 0.10136628  difference +8.33e-08  (0.5 s)
+m=2 Y=10000000: integer sum 0.11826075  B_m 0.11826066  difference +9.72e-08  (1.1 s)
+m=4 Y=10000000: integer sum 0.13265783  B_m 0.13265780  difference +2.92e-08  (1.8 s)
+m=6 Y=10000000: integer sum 0.13926327  B_m 0.13926325  difference +2.91e-08  (2.6 s)
+nice -n 10 python3 -B indep_shortword.py 10000000  2.53s user 0.05s system 97% cpu 2.635 total

@@ -1,0 +1,13 @@
+1 1 True True author width 5.2e-17 author tail - ours +1.9e-19
+2 2 True True author width 6.1e-17 author tail - ours +9.4e-20
+3 3 True True author width 6.5e-17 author tail - ours +7.0e-20
+4 7 True True author width 6.5e-17 author tail - ours +4.7e-20
+5 12 True True author width 6.6e-17 author tail - ours +3.8e-20
+6 30 True True author width 6.6e-17 author tail - ours +2.8e-20
+7 85 True True author width 6.6e-17 author tail - ours +2.4e-20
+8 173 True True author width 6.6e-17 author tail - ours +2.1e-20
+9 476 True True author width 6.6e-17 author tail - ours +1.7e-20
+10 961 True True author width 6.6e-17 author tail - ours +1.5e-20
+11 2652 True True author width 6.6e-17 author tail - ours +1.2e-20
+12 8045 True True author width 6.6e-17 author tail - ours +1.1e-20
+nice -n 10 python3 -B compare_author.py  1.00s user 0.02s system 97% cpu 1.050 total
