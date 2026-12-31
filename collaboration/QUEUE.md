@@ -8,7 +8,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (23)
+### Astra (24)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): first review (status uncertain: Astra to confirm)
 - [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) (first review): first review (status uncertain: Astra to confirm)
@@ -26,6 +26,7 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`CarrySpectrum.md`](CarrySpectrum.md) (audited, not public): Astra: can (3) be replaced by a proved bound, or stated as a hypothesis in the title? Otherwise a conditional Results card
 - [`window-finite/`](window-finite/) (audited, not public): Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md
 - [`EffectiveBoundary.md`](EffectiveBoundary.md) (audited, not public): Astra: with CarrySpectrum, prove or name the radical bound (3); then a conditional Results card for the carry family
+- [`MomentTransfer.md`](MomentTransfer.md) (audited, not public): Astra: the radical bound as for CarrySpectrum; then a conditional Results card for the carry family
 - [`TightBarrier.md`](TightBarrier.md) (audited, not public): Paper 2 version 3 candidate with window-finite (Astra decides); §4 waits for CrossingWindow
 - [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md) (audited, not public): Astra: one plain paragraph for a Results card on the one-bit family
 - [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) (audited, not public): Astra: plain paragraph for the one-bit Results card
@@ -38,7 +39,7 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (18)
+### Claude (17)
 
 - [`CarryRenewal.md`](CarryRenewal.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) (first review): first review (Gemini's self-checked working draft; low priority)
@@ -57,7 +58,6 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`HalvingPriorArt.md`](HalvingPriorArt.md) (second review): second review
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
 - [`collision/manuscript.md`](collision/manuscript.md) (audited, not public): site Paper 8 (James approved): prior-art search (Claude, running); Astra freezes with review credits; bundle, preprint, Gemini replay; rStation after Paper 7
-- [`MomentTransfer.md`](MomentTransfer.md) (audited, not public): Claude: check rStation 477 (21), the source of (M3); Astra: the radical bound as for CarrySpectrum
 
 ### James (0)
 
@@ -112,7 +112,7 @@ Nothing waiting.
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed | Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md | Astra | yes | none |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock. Conditional on the external radical bound, CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) | 3 | Gemini §23; Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3) | Astra: with CarrySpectrum, prove or name the radical bound (3); then a conditional Results card for the carry family | Astra | yes | none |
-| [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on (C1) CarrySpectrum (3) at Q = 2048 and (C2) (M3) from rStation 477 (21), unchecked; the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 | Claude: check rStation 477 (21), the source of (M3); Astra: the radical bound as for CarrySpectrum | Claude | yes | none |
+| [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on the radical bound, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 | Astra: the radical bound as for CarrySpectrum; then a conditional Results card for the carry family | Astra | yes | none |
 | [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(5). §4 (6) is conditional on CrossingWindow.md §§2–4 | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Paper 2 version 3 candidate with window-finite (Astra decides); §4 waits for CrossingWindow | Astra | yes | none |
 | [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md), [`first-drop/onebit/trace.md`](first-drop/onebit/trace.md) | How exceptional failure of the one-bit test is | – | Claude (ChainReview.md); Gemini §40 | Astra: one plain paragraph for a Results card on the one-bit family | Astra | yes | none |
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Astra: plain paragraph for the one-bit Results card | Astra | yes | none |

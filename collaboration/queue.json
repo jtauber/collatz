@@ -362,13 +362,13 @@
    ],
    "author": "Astra",
    "state": "conditional",
-   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on (C1) CarrySpectrum (3) at Q = 2048 and (C2) (M3) from rStation 477 (21), unchecked; the (M1) lower bound is unconditional",
+   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on the radical bound, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional",
    "promise": 3,
    "reviews": [
     "Gemini",
     "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "Claude: check rStation 477 (21), the source of (M3); Astra: the radical bound as for CarrySpectrum",
+   "next": "Astra: the radical bound as for CarrySpectrum; then a conditional Results card for the carry family",
    "site": "none"
   },
   {
