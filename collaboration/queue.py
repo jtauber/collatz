@@ -25,7 +25,9 @@ card or the Frontier page), in a paper posted as a preprint and awaiting rStatio
 published on rStation. A manuscript with `kind: paper` sits in its own column, "Paper in
 preparation", from the first draft through the review of the manuscript until it is posted as a
 preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
-`number:` line or from a papers#paper-N on its site line, shows that number in a large circle. It also lists any note by Astra that is in neither place, and says whether
+`number:` line or from a papers#paper-N on its site line, shows that number in a large circle.
+On the board each card folds: click its number and claim to see only those, or use Collapse all;
+the browser remembers which cards are folded. It also lists any note by Astra that is in neither place, and says whether
 each note is committed.
 
 A note that a card on the site's Results page cites (site/data/results.json) counts as on the site
@@ -337,9 +339,15 @@ background:color-mix(in srgb,var(--m) 25%,transparent)}
 .promise .off{color:rgb(var(--tint) / .45)}
 .promise.unknown{color:var(--soft);letter-spacing:0}
 .author{padding:0 7px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
-.claim{margin:0 0 6px;font-size:.9rem}
-.head{display:flex;align-items:flex-start;gap:10px}
-.pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;margin:1px 0 6px;border-radius:50%;border:2.5px solid var(--c);
+.card .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;border-radius:6px}
+.card .head:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.claim{flex:1;font-size:.9rem}
+.chev{flex:none;align-self:flex-start;width:.5rem;height:.5rem;margin:.4rem 3px 0 0;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);
+transform:rotate(45deg);transition:transform .15s}
+.card.collapsed .chev{transform:rotate(-45deg);margin-top:.3rem}
+.card.collapsed .rest{display:none}
+.rest{margin-top:8px}
+.pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .files,.next,.meta{margin:4px 0 0;font-size:.78rem;color:var(--soft)}
 .files a{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
@@ -375,12 +383,23 @@ function apply(){
   }
   document.getElementById('shown').textContent=shown===cards.length?'':'Showing '+shown+' of '+cards.length+' notes';
 }
-for(const b of document.querySelectorAll('.filters button')) b.addEventListener('click',()=>{
+for(const b of document.querySelectorAll('.filters button[data-key]')) b.addEventListener('click',()=>{
   f[b.dataset.key]=b.dataset.key==='promise'?+b.dataset.value:b.dataset.value;
   for(const o of document.querySelectorAll('.filters button[data-key="'+b.dataset.key+'"]')) o.setAttribute('aria-pressed',o===b);
   apply();
 });
 document.getElementById('q').addEventListener('input',e=>{f.text=e.target.value;apply();});
+// folding: click a card's number and claim to show or hide the rest; remembered in this browser
+const FOLD='queue-collapsed'; let folded;
+try{folded=new Set(JSON.parse(localStorage.getItem(FOLD)||'[]'));}catch(e){folded=new Set();}
+function fold(c,on){c.classList.toggle('collapsed',on);c.querySelector('.head').setAttribute('aria-expanded',String(!on));
+  if(on) folded.add(c.dataset.key); else folded.delete(c.dataset.key);}
+function save(){try{localStorage.setItem(FOLD,JSON.stringify([...folded]));}catch(e){}}
+for(const c of cards){
+  if(folded.has(c.dataset.key)) fold(c,true);
+  c.querySelector('.head').addEventListener('click',()=>{fold(c,!c.classList.contains('collapsed'));save();});
+}
+for(const b of document.querySelectorAll('[data-fold]')) b.addEventListener('click',()=>{for(const c of cards) fold(c,b.dataset.fold==='collapse');save();});
 """
 
 
@@ -432,12 +451,16 @@ def card(e: dict, stage: str) -> str:
     circles = "".join(f'<span class="pnum" title="Site paper {esc(n)}" aria-label="Paper {esc(n)}">{esc(n)}</span>' for n in numbers)
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers)]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
-    return (f'<li class="card{medal}" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
-            f'data-promise="{p or 0}" data-text="{esc(text)}">'
+    cid = "card-" + re.sub(r"[^a-z0-9]+", "-", e["paths"][0].lower()).strip("-")
+    # the paper number and claim are a button that folds the rest of the card away
+    return (f'<li class="card{medal}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
+            f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
+            f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
+            f'<span class="claim">{esc(e["claim"])}</span><span class="chev" aria-hidden="true"></span></button>'
+            f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
-            + (f'<div class="head">{circles}<p class="claim">{esc(e["claim"])}</p></div>' if circles else f'<p class="claim">{esc(e["claim"])}</p>')
-            + f'<p class="files">{files}</p>{reviews}{nxt}'
-            + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</li>")
+            f'<p class="files">{files}</p>{reviews}{nxt}'
+            + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</div></li>")
 
 
 def board(stages: dict, stray: list, problems: list, total: int) -> str:
@@ -475,7 +498,9 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
                + "".join(f'<button data-key="promise" data-value="{v}" aria-pressed="{str(v == 0).lower()}">{lab}</button>'
                          for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>"
                '<span class="group legend" aria-label="Card borders show promise">'
-               '<span class="medal p5"></span>5 <span class="medal p4"></span>4 <span class="medal p3"></span>3</span>')
+               '<span class="medal p5"></span>5 <span class="medal p4"></span>4 <span class="medal p3"></span>3</span>'
+               '<span class="group"><span class="name">Cards</span><button type="button" data-fold="expand">Expand all</button>'
+               '<button type="button" data-fold="collapse">Collapse all</button></span>')
     ptitle, parked = stages["parked"]
     parked_html = (f'<details class="parked"><summary>{esc(ptitle)} ({len(parked)})</summary><ul>'
                    + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>' for e in parked)
