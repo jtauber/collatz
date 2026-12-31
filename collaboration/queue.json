@@ -589,7 +589,7 @@
    "claim": "A forbidden interval for the two last-bit populations",
    "promise": 2,
    "reviews": [],
-   "next": "First review — check the gap in the population ratios for all ties after 67 and both finite comparisons",
+   "next": "first review (Claude, running): the gap after 67, both finite comparisons, and the three facts curve.md §3 uses",
    "site": "none"
   },
   {
@@ -861,7 +861,7 @@
    "claim": "A joint arithmetic identity for actual Collatz votes",
    "promise": 2,
    "reviews": [],
-   "next": "First review — check coefficientwise cancellation on genuine residues and the order of the excess mass",
+   "next": "first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses",
    "site": "none"
   }
  ],
