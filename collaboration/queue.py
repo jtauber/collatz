@@ -142,17 +142,19 @@ def git_changes() -> tuple[set[str], set[str]]:
     return {f for xy, f in rows if xy == "??"}, {f for xy, f in rows if xy != "??"}
 
 
-def activity(e: dict, files: list[str], changed: set[str], now: float) -> str:
-    """Why the note counts as being worked on right now, or "" if it does not."""
+def activity(e: dict, files: list[str], changed: set[str], now: float) -> tuple[str, str, bool]:
+    """Why the note counts as being worked on right now ("" if it does not), who is at work, and
+    whether that agent is only inferred: git cannot say who made uncommitted edits, so for those the
+    note's author is shown as a guess."""
     if e["state"] in ("superseded", "planning"):
-        return ""
+        return "", "", False
     if re.search(r"\brunning\b", e["next"], re.I):
         m = NAMED.search(e["next"])
-        return f"{m.group(1) + ': ' if m else ''}next step running"
+        return "next step running", m.group(1) if m else e.get("author", "Astra"), not m
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
-        return f"edited {max(1, round(age))} min ago, not yet committed"
-    return ""
+        return f"edited {max(1, round(age))} min ago, not yet committed", e.get("author", "Astra"), True
+    return "", "", False
 
 
 def files_of(p: str) -> list[str]:
@@ -209,7 +211,7 @@ def main() -> None:
         covered.update(fs)
         n_un = sum(f in untracked for f in fs)
         e["committed"] = "yes" if n_un == 0 else ("no" if n_un == len(fs) else f"{len(fs) - n_un} of {len(fs)} files")
-        e["active"] = activity(e, fs, untracked | edited, now)
+        e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now)
 
     # notes that mention Astra near the top but are in neither queue.json nor a header
     stray = []
@@ -385,6 +387,9 @@ transform:rotate(45deg);transition:transform .15s}
 50%{border-color:var(--link);background:color-mix(in srgb,var(--link) 36%,var(--panel));
 box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
+.who{flex:none;align-self:flex-start;padding:1px 8px;border-radius:999px;border:1.5px solid var(--link);background:var(--link);color:var(--panel);
+font-size:.74rem;font-weight:700;line-height:1.4}
+.who.guess{background:transparent;color:var(--link);border-style:dashed}
 @media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
 background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
@@ -486,7 +491,7 @@ def card(e: dict, stage: str) -> str:
     nxt = f'<p class="next"><b>Next:</b> {esc(e["next"])}</p>' if e["next"] else ""
     meta = []
     if e["active"]:
-        meta.append(f'<span class="busy">Being worked on: {esc(e["active"])}</span>')
+        meta.append(f'<span class="busy">Being worked on by {esc(e["active_who"])}{" (a guess: the note’s author)" if e["active_guess"] else ""}: {esc(e["active"])}</span>')
     if e["waiting"]:
         meta.append(f"Waiting on {esc(e['waiting'])}" + (f": {esc(e['todo'])}" if e.get("todo") else ""))
     if e["committed"] != "yes":
@@ -509,12 +514,17 @@ def card(e: dict, stage: str) -> str:
     medal += " active" if e["active"] else ""
     pulse = (f'<span class="pulse" role="img" aria-label="Being worked on: {esc(e["active"])}" title="Being worked on: {esc(e["active"])}"></span>'
              if e["active"] else "")
+    guess = e.get("active_guess")
+    who = (f'<span class="who{" guess" if guess else ""}" title="{esc(e["active_who"])} '
+           f'{"is probably" if guess else "is"} working on this: {esc(e["active"])}'
+           f'{" (git cannot say who made the edits; this is the note’s author)" if guess else ""}">'
+           f'{esc(e["active_who"])}{"?" if guess else ""}</span>' if e["active"] else "")
     cid = "card-" + re.sub(r"[^a-z0-9]+", "-", e["paths"][0].lower()).strip("-")
     # the paper number and claim are a button that folds the rest of the card away
     return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
             f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
-            f'<span class="claim">{pulse}{esc(e["claim"])}</span><span class="chev" aria-hidden="true"></span></button>'
+            f'<span class="claim">{pulse}{esc(e["claim"])}</span>{who}<span class="chev" aria-hidden="true"></span></button>'
             f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="files">{files}</p>{reviews}{nxt}'
