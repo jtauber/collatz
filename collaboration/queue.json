@@ -920,6 +920,12 @@
  ],
  "tasks": [
   {
+   "agent": "Gemini",
+   "task": "Second review of Paper 9: §3 suffix bound and §8 two-cap comparison",
+   "state": "queued",
+   "when": "after NineCert"
+  },
+  {
    "agent": "Claude",
    "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
    "state": "waiting",
