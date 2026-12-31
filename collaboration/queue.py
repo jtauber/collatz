@@ -4,7 +4,7 @@ Each note's status comes from a header at the top of the note, written as an HTM
 does not show when the note is rendered:
 
     <!-- status
-    state: draft | in review | audited | conditional | in paper | superseded | planning
+    state: in progress | draft | in review | audited | conditional | in paper | superseded | planning
     claim: one line saying what the note proves
     promise: 1-5, the author's view of how far the idea could go
     reviews: who, when, verdict and where, separated by semicolons
@@ -13,10 +13,14 @@ does not show when the note is rendered:
     -->
 
 Notes written before headers existed are described in queue.json instead; a header in the note
-itself wins. Authors write the header. A reviewer who finishes a review updates `reviews:` and
-`state:`. The queue lists notes needing review first, ordered by promise, then what is audited
-but not yet public, then what is on the site. It also lists any note by Astra that is in neither
-place, and says whether each note is committed.
+itself wins. Authors write the header. `in progress` is work the author has started but not yet
+offered for review; `draft` asks for a first review. A reviewer who finishes a review updates
+`reviews:` and `state:`. The queue lists notes in progress, then notes needing review, ordered by
+promise, then what is audited but not yet public, then what is public. Public notes are split by
+how far they have gone, from the site's own data (site/data/papers.json): on the site (a Results
+card or the Frontier page), in a paper posted as a preprint and awaiting rStation, or in a paper
+published on rStation. It also lists any note by Astra that is in neither place, and says whether
+each note is committed.
 
 A note that a card on the site's Results page cites (site/data/results.json) counts as on the site
 even if its own header still says `site: none`, so the queue follows the site without waiting for
@@ -38,7 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STATES = ["draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
+STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
@@ -79,10 +83,30 @@ def site_cards() -> dict[str, list[str]]:
     return found
 
 
+def paper_status() -> dict[str, tuple[str, str | None]]:
+    """Each site paper's badge and rStation number, from the site's own data: "paper-6" -> ("preprint", None)."""
+    found: dict[str, tuple[str, str | None]] = {}
+    path = SITE_DATA / "papers.json"
+    if path.exists():
+        for p in json.loads(path.read_text(encoding="utf-8"))["papers"]:
+            num = re.findall(r"rstation\.ai/problems/collatz/papers/(\d+)", p.get("status", ""))
+            found[f"paper-{p['number']}"] = (p.get("badge", ""), num[0] if num else None)
+    return found
+
+
+def where(e: dict, papers: dict) -> str:
+    """How far a public note has gone: "rstation", "preprint" or "site"."""
+    refs = [one.partition("#")[2] for one in e["site"].split(", ") if one.startswith("papers#")]
+    e["papers"] = [(r, *papers.get(r, ("", None))) for r in refs]
+    if any(badge == "accepted" for _, badge, _ in e["papers"]):
+        return "rstation"
+    return "preprint" if refs else "site"
+
+
 def waiting_on(e: dict) -> str:
     """The agent the note's next step waits on, or "" if none is waiting (see the module docstring)."""
     nxt = e["next"]
-    if not nxt or e["state"] in ("superseded", "planning") or nxt.lower().startswith("optional"):
+    if not nxt or e["state"] in ("superseded", "planning", "in progress") or nxt.lower().startswith("optional"):
         return ""
     if m := NAMED.search(nxt):
         return m.group(1)
@@ -122,19 +146,22 @@ def main() -> None:
             entries.append({**e, "paths": paths, "source": "queue.json"})
     entries += headed.values()
 
-    cited = site_cards()
+    cited, papers = site_cards(), paper_status()
     for e in entries:
         if e["site"] in ("none", ""):
             hits = sorted({c for p in e["paths"] for k in [p.rstrip("/"), *files_of(p)] if k in cited for c in cited[k]})
             if hits:
                 e["site"], e["site_from_cards"] = ", ".join(hits), True
         e["waiting"] = waiting_on(e)
+        e["where"] = where(e, papers)
         if e.get("site_from_cards") and e["source"] == "header":
             # the card is live but the author's header predates it, so its next: line is stale too
             e["waiting"], e["todo"] = e.get("author", "Astra"), f"set the header's site: line to {e['site']} and bring its next: line up to date"
 
     untracked = git_untracked()
     problems, covered = [], set()
+    problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
+                 for e in entries if e["state"] == "in paper" and not e["papers"]]
     for e in entries:
         fs = [f for p in e["paths"] for f in files_of(p)]
         missing = [p for p in e["paths"] if not files_of(p)]
@@ -156,12 +183,16 @@ def main() -> None:
 
     def promise(e):  # higher promise first, unknown last
         return -(e["promise"] or 0)
+    def public(e):
+        return e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none" or e["state"] == "in paper"
     sections = [  # (stage key, title, test), in the order work flows through them
+        ("progress", "In progress, not yet offered for review", lambda e: e["state"] == "in progress"),
         ("first", "Needs a first review", lambda e: e["state"] == "draft"),
         ("second", "Needs a second review", lambda e: e["state"] == "in review"),
         ("audited", "Audited or conditional, not yet on the site", lambda e: e["state"] in ("audited", "conditional") and e["site"] == "none"),
-        ("public", "On the site or in a paper", lambda e: e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none"
-                                                          or e["state"] == "in paper"),
+        ("site", "On the site: a Results card or the Frontier page", lambda e: public(e) and e["where"] == "site"),
+        ("preprint", "In a paper posted as a preprint, awaiting rStation", lambda e: public(e) and e["where"] == "preprint"),
+        ("rstation", "In a paper published on rStation", lambda e: public(e) and e["where"] == "rstation"),
         ("parked", "Planning notes and superseded drafts", lambda e: e["state"] in ("superseded", "planning")),
     ]
     out = ["# Review queue", "",
@@ -230,9 +261,10 @@ REPO = "https://github.com/jtauber/collatz"
 SITE = "https://collatz.jtauber.com"
 # Stage colours are the site's badge colours. Colour is never the only cue: every stage also has
 # its own column, label and icon shape, as the site's badges do.
-ICONS = {"first": "ring", "second": "half", "audited": "dot", "public": "full", "parked": "ring"}
-SHORT = {"first": "First review", "second": "Second review", "audited": "Audited, not public",
-         "public": "On the site or in a paper", "parked": "Parked"}
+ICONS = {"progress": "dash", "first": "ring", "second": "half", "audited": "dot", "site": "full",
+         "preprint": "sq", "rstation": "sqfull", "parked": "ring"}
+SHORT = {"progress": "In progress", "first": "First review", "second": "Second review", "audited": "Audited, not public",
+         "site": "On the site", "preprint": "Preprint", "rstation": "On rStation", "parked": "Parked"}
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
@@ -242,12 +274,12 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--link)}
-header,.flow,.filters,.board,.parked,.problems{max-width:1500px;margin:0 auto;padding:0 20px}
+header,.flow,.filters,.board,.parked,.problems{margin:0;padding:0 20px}
 header{padding-top:22px}
 .kicker{margin:0;color:var(--amber);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .sub{margin:0 0 18px;color:var(--soft);font-size:.86rem}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:16px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px;margin-bottom:16px}
 .tile{position:relative;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .tile:not(:last-child)::after{content:"\\2192";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--soft)}
 .tile .label{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600}
@@ -257,7 +289,9 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .icon.half{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
 .icon.dot{background:radial-gradient(circle,var(--c) 32%,transparent 38%)}
 .icon.full{background:var(--c)}
-.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-public{--c:var(--green)}.s-parked{--c:var(--soft)}
+.icon.dash{border-style:dashed}.icon.sq{border-radius:2px}.icon.sqfull{border-radius:2px;background:var(--c)}
+.s-progress{--c:var(--soft)}.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-site{--c:var(--green)}
+.s-preprint{--c:var(--dusk)}.s-rstation{--c:var(--link)}.s-parked{--c:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px;font-size:.86rem}
 .filters .group{display:flex;align-items:center;gap:4px}
 .filters .name{margin-right:4px;color:var(--soft)}
@@ -265,7 +299,7 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .filters button[aria-pressed=true]{background:rgb(var(--tint) / .22);border-color:rgb(var(--tint) / .6);font-weight:600}
 .filters input{font:inherit;padding:4px 10px;min-width:16rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .filters .shown{color:var(--soft)}
-.board{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(7,minmax(220px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:10px}
 .col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:10px 10px 4px}
 .col h2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:.95rem;font-weight:600}
 .col h2 .count{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
@@ -289,6 +323,7 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .parked{margin-top:6px}.parked summary{cursor:pointer;font-weight:600;font-size:.92rem}
 .parked ul,.problems ul{font-size:.84rem}
 .problems{color:var(--amber)}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(4n)::after{display:none}}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
 .board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}}
 @media (forced-colors:active){.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
@@ -355,6 +390,11 @@ def card(e: dict, stage: str) -> str:
         meta.append(f'<span class="warn">Not committed{"" if e["committed"] == "no" else ": " + esc(e["committed"])}</span>')
     if e["site"] not in ("none", ""):
         meta.append("On the site: " + site_link(e["site"]))
+    for r, badge, num in e.get("papers", []):
+        if num:
+            meta.append(f'rStation <a href="https://rstation.ai/problems/collatz/papers/{num}">{num}</a>')
+        elif badge:
+            meta.append(f"Paper {esc(r.removeprefix('paper-'))}: {esc(badge)}")
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"]]).lower()
     return (f'<li class="card" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
             f'data-promise="{p or 0}" data-text="{esc(text)}">'
@@ -366,18 +406,23 @@ def card(e: dict, stage: str) -> str:
 def board(stages: dict, stray: list, problems: list, total: int) -> str:
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
-    flow_keys = ["first", "second", "audited", "public"]
+    flow_keys = ["progress", "first", "second", "audited", "site", "preprint", "rstation"]
     tiles, cols = [], []
     for key in flow_keys:
         title, rows = stages[key]
         top = sum(1 for e in rows if (e["promise"] or 0) == 5)
-        hint = f"{top} at promise 5" if top else ("none waiting" if not rows else "")
+        hint = f"{top} at promise 5" if top else ("none" if not rows else "")
+        nums = sorted({int(n) for e in rows for _, _, n in e.get("papers", []) if n})
+        if key == "rstation" and nums:
+            hint = "rStation papers " + ", ".join(map(str, nums))
+        elif key == "preprint" and rows:
+            hint = "Site papers " + ", ".join(sorted({r.removeprefix("paper-") for e in rows for r, _, _ in e["papers"]}, key=int))
         tiles.append(f'<div class="tile s-{key}"><span class="label"><span class="icon {ICONS[key]}" aria-hidden="true"></span>'
                      f'{SHORT[key]}</span><span class="n" data-count="{key}">{len(rows)}</span>'
                      f'<span class="hint">{hint}&nbsp;</span></div>')
         body = "".join(card(e, key) for e in rows) or '<li class="empty">None.</li>'
         cols.append(f'<section class="col s-{key}" data-stage="{key}" aria-label="{esc(title)}">'
-                    f'<h2><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(title)}'
+                    f'<h2 title="{esc(title)}"><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(SHORT[key])}'
                     f'<span class="count" data-count="{key}">{len(rows)}</span></h2>'
                     f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p></section>')
     authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})

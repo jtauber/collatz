@@ -26,8 +26,8 @@ When free (7, blocking nothing):
 
 - [`NextRise.md`](NextRise.md) (second review): second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved
 - [`window-finite/`](window-finite/) (audited, not public): Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8
-- [`collision/visibility/`](collision/visibility/) (on the site or in a paper): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
-- [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
+- [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
+- [`collision/visibility/`](collision/visibility/) (preprint): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
 
 ### Claude (1)
 
@@ -36,6 +36,10 @@ When free (7, blocking nothing):
 ### James (0)
 
 Nothing waiting.
+
+## In progress, not yet offered for review (0)
+
+None.
 
 ## Needs a first review (1)
 
@@ -65,7 +69,7 @@ Nothing waiting.
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini (§41), no error; Claude (LeanReview.md), no error; 23 files replayed privately (59 s, 1.5 GB), 44 theorems on the three standard axioms, 37 kernel-rechecked | optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md | – | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in LinkedReview.md | – | yes | none |
 
-## On the site or in a paper (38)
+## On the site: a Results card or the Frontier page (31)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -73,7 +77,6 @@ Nothing waiting.
 | [`astra-31/exits.md`](astra-31/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | Gemini, 31 Dec, no error in §§1–6 / Eqs. (1)–(10); independent ternary-trie B_m (m=1..12) + Eq. (7) + Eq. (9) (Y=1..300) + §5.1 tails verified (GEMINI_CHECKS.md §65); Claude, 31 Dec, no error: (5), (6), (10) in full, then (1)–(4), (7)–(9), §5.1, §6; all numbers reproduced independently (ExitsReview.md) | The first-exit card is live. The open problem in §6 is the contribution of repeated visits to the ordinary mean. | – | yes | results#ancestor-exits |
 | [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66); Claude, 31 Dec, no error: (a) unconditional, (b) correct as an implication from 493 Theorem B (ThresholdReview.md) | Both cards are live. The moment extension uses Avitia 493, Theorem B. Its numerical certificate is external. | – | yes | results#ancestor-constant, results#ancestor-transfer |
 | [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63) | The moment result is on the site. See threshold.md for the extension using Avitia 493 and exits.md §6 for the uncapped mean. | – | yes | results#ancestor-transfer |
-| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | rStation at the slot after Paper 7 (bundle cleared by Gemini §69) | Gemini | yes | papers#paper-8 |
 | [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Uses the effective abc theorem (3), EffectiveABC log_radical_bound, proved in Lean in openai/math d8a83e95f278 (Sutherland's verification) | 4 | Gemini §22; Claude (CarrySpectrumReview.md), no error; 93 checks pass |  | – | yes | results#carry-radical |
 | [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini §58; Claude (SurvivorReview.md), no error; constants recomputed to 60 digits; continuum and walk checks agree |  | – | yes | results#survivor-sharp |
 | [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits |  | – | yes | results#survivor-sharp |
@@ -94,7 +97,6 @@ Nothing waiting.
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | Claude (PopulationReview.md), no error or gap; Gemini §75, second review, no error |  | – | yes | results#one-bit |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | With weights proportional to t^i on the exact interval, at every tied n ≥ 5 and every width, at least 8 winning endpoints per period for every positive rational t ≠ 1 (indeed every positive t that is not an algebraic unit); the same for a hidden geometric shift with ratio 0 < z < 1/3. Open: t = 1, the size of the gain, z ≥ 1/3 | 2 | Gemini §73, no error; Claude (TiltReview.md), no error |  | – | yes | results#one-bit |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); with rStation 493 (same constant, threshold.md) 0.4271 < C < 0.5391; no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 |  | – | yes | results#ancestor-constant |
-| [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
 | [`FiveRiseMITM.md`](FiveRiseMITM.md) | Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329) | – | Claude (pass 15 audit of Five202) |  | – | yes | frontier |
 | [`astra-31/cycles.md`](astra-31/cycles.md), [`astra-31/shorter.md`](astra-31/shorter.md), [`astra-31/eight.md`](astra-31/eight.md), [`astra-31/nine.md`](astra-31/nine.md) and 8 more | 105 climbs, given two finite searches (proved in Lean in NineRise/) | – | Claude (ClaudeRiseCheck/Audit105.lean); Gemini §56, §60 | Lean proofs of test7 and test53 (Gemini, after Five329) | Gemini | yes | frontier#toward-105 |
 | [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md), [`first-drop/onebit/trace.md`](first-drop/onebit/trace.md) | How exceptional failure of the one-bit test is | – | Claude (ChainReview.md); Gemini §40 |  | – | yes | results#one-bit |
@@ -102,11 +104,23 @@ Nothing waiting.
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) |  | – | yes | results#one-bit |
 | [`first-drop/onebit/hierarchy.md`](first-drop/onebit/hierarchy.md) | Optimal approximation of survivor prefixes by short terminal bands | – | Claude §§2, 3, 5 (HierarchyReview.md); Gemini §§1, 4, 6–7 (§49) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/leading.md`](first-drop/onebit/leading.md) | The leading constant for Collatz survivor prefixes | – | Claude §§3–4 (LeadingReview.md); Gemini §§2, 5–6 |  | – | yes | results#survivor-constant |
-| [`first-drop/onebit/sharma-paper.md`](first-drop/onebit/sharma-paper.md), [`first-drop/onebit/sharma-paper-v2.md`](first-drop/onebit/sharma-paper-v2.md), [`first-drop/onebit/sharma-paper-abstract.md`](first-drop/onebit/sharma-paper-abstract.md), [`first-drop/onebit/sharma-paper-v2-changes.md`](first-drop/onebit/sharma-paper-v2-changes.md) and 7 more | Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof | – | Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md); Gemini |  | – | yes | papers#paper-4 |
+
+## In a paper posted as a preprint, awaiting rStation (3)
+
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | rStation at the slot after Paper 7 (bundle cleared by Gemini §69) | Gemini | yes | papers#paper-8 |
 | [`first-drop/ordered/`](first-drop/ordered/) | Any balanced event: an exact criterion N ∤ w for a suffix to help | – | Claude (OrderedReview.md, OrderedReview78.md); Gemini §62 | rStation at the slot after Paper 6; [A] to cite Paper 6 first | – | yes | papers#paper-7 |
+| [`first-drop/paper5/`](first-drop/paper5/) | Two recent parities improve the forecast at every late enough tie (14→8) | – | Claude (Paper5Review.md); Gemini §61 |  | – | yes | papers#paper-6 |
+
+## In a paper published on rStation (4)
+
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
+| [`first-drop/onebit/sharma-paper.md`](first-drop/onebit/sharma-paper.md), [`first-drop/onebit/sharma-paper-v2.md`](first-drop/onebit/sharma-paper-v2.md), [`first-drop/onebit/sharma-paper-abstract.md`](first-drop/onebit/sharma-paper-abstract.md), [`first-drop/onebit/sharma-paper-v2-changes.md`](first-drop/onebit/sharma-paper-v2-changes.md) and 7 more | Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof | – | Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md); Gemini |  | – | yes | papers#paper-4 |
 | [`first-drop/paper3.md`](first-drop/paper3.md), [`first-drop/paper3-abstract.md`](first-drop/paper3-abstract.md), [`first-drop/paper3-replay/`](first-drop/paper3-replay/), [`first-drop/complete/`](first-drop/complete/) and 1 more | The order of the last 178 parities adds nothing to a first-fall forecast at 2^512; the deadline dependence | – | Claude (Paper3Review.md); Gemini replay |  | – | yes | papers#paper-3 |
 | [`first-drop/paper4/`](first-drop/paper4/) | How many recent parities a forecast of a first fall needs (all-ties paper) | – | Claude (Paper4SevenReview.md, Paper4EightReview.md, Paper4PairReview.md, Paper4FinalReview.md); Gemini replay |  | – | yes | papers#paper-5 |
-| [`first-drop/paper5/`](first-drop/paper5/) | Two recent parities improve the forecast at every late enough tie (14→8) | – | Claude (Paper5Review.md); Gemini §61 |  | – | yes | papers#paper-6 |
 
 ## Planning notes and superseded drafts (13)
 

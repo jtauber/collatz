@@ -814,7 +814,7 @@
     "FiveRiseMITM.md"
    ],
    "author": "Gemini",
-   "state": "in paper",
+   "state": "audited",
    "claim": "Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329)",
    "promise": null,
    "reviews": [
