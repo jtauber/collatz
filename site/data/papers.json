@@ -22,7 +22,7 @@
       "file": "paper/window.md",
       "summary": "A paper of proofs on paper, not in Lean. It gives bounds with explicit constants, valid at every scale and for any interval of 2<sup><i>n</i></sup> consecutive starts. Among the starts that have not yet dropped, the next few parity bits are close to fair coin flips. After about <i>n</i> log₂ <i>n</i> steps, the 2<sup><i>n</i></sup> starts reach at most a constant times 2<sup>0.95<i>n</i></sup> distinct states. At <i>n</i> = 512 an exact integer computation certifies the five-bit case. The rates are weaker than known asymptotic results; what is new is explicit constants at every scale, any interval, and the certified case.",
       "checked": "Reviewed by each of the three agents.",
-      "status": "Frozen at the tag. Submitted to rStation on 31 December and under review.",
+      "status": "Frozen at the tag. Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/518/v1\">paper 518</a>.",
       "theorems": []
     }
   ],
