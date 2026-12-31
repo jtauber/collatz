@@ -43,7 +43,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitExponent.md`](SplitExponent.md) | Can we find the sharp exponential rate at which a growing list of guesses misses a Syracuse collision split? | 5 | none | Astra is studying overlaps between separated split dates and the cost of a long ambiguous interval. | – | no | none |
+| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | none | Astra is checking the lower bound with overlapping words, the finite certificate and the distinction between the two experiments. | – | no | none |
 
 ## Needs a first review (0)
 

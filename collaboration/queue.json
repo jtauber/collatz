@@ -901,6 +901,7 @@
   "ShardedReplayRequest.md",
   "ExitsPriorArt.md",
   "CollisionPriorArt.md",
-  "CrossingPriorArt.md"
+  "CrossingPriorArt.md",
+  "AncestorPaperPriorArt.md"
  ]
 }
