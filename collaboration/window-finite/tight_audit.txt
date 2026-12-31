@@ -1,0 +1,2 @@
+Six-bit barrier and Theorem 3 constants checked, threshold 209
+27 six-bit barriers, 5464 failure classes, 117 double failures, 27 extra width bits

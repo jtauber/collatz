@@ -89,14 +89,18 @@ $$
 
 where $x_0$ and $x$ are integers. Write $J(n)=\lceil\log_{9/4}(\max(1,n))\rceil$ for a depth, using the subscripted $J_i$ for an odd count.
 
-**Theorem 3 (elementary depth estimate).** For all integers $n,j\ge0$, with $P_j(n)=\frac n{10}(4/9)^j$,
-
+**Theorem 3 (elementary depth estimate).** Put
 $$
-G_{jn}(2^n)\le 2^{61}F(n)2^{P_j(n)}.
+J_*(n)=\left\lceil\log_{50/17}(\max(1,n/8))\right\rceil,\qquad
+P_j(n)=\frac{n}{16}(17/50)^j,\qquad Z(x)=(1+x/16)2^x.
+$$
+For all integers $n,j\ge0$,
+$$
+G_{jn}(2^n)\le 5\cdot2^{19}F(n)Z(P_j(n)),\qquad
+G_{nJ_*(n)}(2^n)\le 2^{22}F(n).
 \tag{1.4}
 $$
-
-In particular $G_{nJ(n)}(2^n)\le 2^{62}F(n)$ for every $n\ge0$. This proof uses only Sections 3 and 6.1–6.2.
+The second bound is below $2^n$ starting at $n=209$, by substitution at 208 and 209 and monotonicity of $2^n/F(n)$. The proof uses only the identities of Section 3.2 and the estimates in Section 6.2.
 
 **Theorem 4 (two windows).** For every integer $n\ge0$,
 
@@ -115,7 +119,7 @@ Theorem 1 uses a finite computation and the periodic Selberg majorant [3, 4]. Th
 
 ### 2.1 Separating the disclosed string
 
-Let $N=n+s=517$ and $504\le n\le516$. Split the first $n$ bits as $uw$, with $|u|=86$. Write $a=|u|_1$ and fix both $a$ and $w$. For these values of $n$ the tests through date 86 are exactly
+In Section 2, $N$ is the combined length and $D$ is the degree of the majorant. From Section 3 onward we use $N$ for a survivor count. Let $N=n+s=517$ and $504\le n\le516$. Split the first $n$ bits as $uw$, with $|u|=86$. Write $a=|u|_1$ and fix both $a$ and $w$. For these values of $n$ the tests through date 86 are exactly
 
 $$
 2^j<4096(1+j)^2 3^{J_j}\qquad(j=2,4,\ldots,86).
@@ -182,7 +186,7 @@ Then $S|Y_a(h)|\le B_{a,h}$. Keeping the separate bounds here, before summing ov
 
 ### 2.3 From Fourier sums to predictions
 
-For a closed circular arc of length $d<1$, the periodic Selberg majorant of degree $D$ has integral $d+1/(D+1)$ by [3, Theorem 19] and [4, Lemma 4.1]. The excess over the indicator is nonnegative, so each Fourier coefficient of the excess has modulus at most $1/(D+1)$. A nonzero coefficient of the indicator itself has modulus at most $1/(\pi|h|)$. Put
+We may take the closure of each half-open arc when bounding its probability from above. For a closed circular arc of length $d<1$, the periodic Selberg majorant of degree $D$ has integral $d+1/(D+1)$ by [3, Theorem 19] and [4, Lemma 4.1]. The excess over the indicator is nonnegative, so each Fourier coefficient of the excess has modulus at most $1/(D+1)$. A nonzero coefficient of the indicator itself has modulus at most $1/(\pi|h|)$. Put
 
 $$
 c_h=2^{-80}\left\lceil2^{80}\left(\frac{2}{3h}+\frac{2}{D+1}\right)\right\rceil,\qquad
@@ -227,7 +231,7 @@ $$
 \tag{2.6}
 $$
 
-At $n=512$, averaging (2.5) gives (1.2) with the factor $2^4=16$. This proves Theorem 1. $\square$
+The degree $D=65535$ sets the scale in (2.6). The majorant alone contributes $1/(D+1)=2^{-16}$, leaving less than $5.83\cdot10^{-10}$ in the displayed error budget for all other terms, including rounding. At $n=512$, averaging (2.5) gives (1.2) with the factor $2^4=16$. Randomised predictors satisfy the same bound by conditioning on their independent random choices and averaging. This proves Theorem 1. $\square$
 
 For example at $n=504$ the observer learns $J_{504}$ and the last 418 parities. The mean total variation for the next **thirteen** bits is at most $2^{12}\cdot0.000015259372<0.062503$. The sum $n+s$ is essential here. The separate sixteen-bit calculation after 512 steps uses $n+s=528$.
 
@@ -490,18 +494,18 @@ As $x$ ranges over $[x_0,\,x_0+2^n-1]$, $x/2^n-x_0/2^n$ lies in $[0,1-2^{-n}]$, 
 
 ### 5.2 A quartic majorant and block orthogonality
 
-**An elementary quartic majorant.** For any integers $K_0\ge 1$ and $1\le r<K_0/2$, let $\psi_{K_0}(z)$ be $|\sum_{j=0}^{K_0-1}e^{2\pi i jz}|^4$ normalised to integral $1$ on $\mathbb{R}/\mathbb{Z}$. Summing the squares of the triangular coefficients gives the unnormalised integral $(2K_0^3+K_0)/3$. For $r/K_0\le |z|\le 1/2$, the integrand is at most $(2|z|)^{-4}$, so integrating both tails and dividing yields tail mass at most $1/(16r^3)$. For any closed arc $I$ of length $w$ with $w+2r/K_0<1$, padding $I$ by $r/K_0$ on both sides, convolving its indicator with $\psi_{K_0}$, and dividing by $1-1/(16r^3)$ yields a nonnegative trigonometric polynomial $\varphi$ of degree $2K_0-2$ that majorises $\mathbf{1}_I$ everywhere on $\mathbb{R}/\mathbb{Z}$, with mean
+**An elementary quartic majorant.** For any integers $K_0\ge 1$ and $1\le b<K_0/2$, let $\psi_{K_0}(z)$ be $|\sum_{j=0}^{K_0-1}e^{2\pi i jz}|^4$ normalised to integral $1$ on $\mathbb{R}/\mathbb{Z}$. Summing the squares of the triangular coefficients gives the unnormalised integral $(2K_0^3+K_0)/3$. For $b/K_0\le |z|\le 1/2$, the integrand is at most $(2|z|)^{-4}$, so integrating both tails and dividing yields tail mass at most $1/(16b^3)$. For any closed arc $I$ of length $w$ with $w+2b/K_0<1$, padding $I$ by $b/K_0$ on both sides, convolving its indicator with $\psi_{K_0}$, and dividing by $1-1/(16b^3)$ yields a nonnegative trigonometric polynomial $\varphi$ of degree $2K_0-2$ that majorises $\mathbf{1}_I$ everywhere on $\mathbb{R}/\mathbb{Z}$, with mean
 
 $$
-\hat{\varphi}(0)=\frac{w+2r/K_0}{1-1/(16r^3)}
+\hat{\varphi}(0)=\frac{w+2b/K_0}{1-1/(16b^3)}
 $$
 
-and Fourier coefficients satisfying $|\hat{\varphi}(h)|\le\hat{\varphi}(0)$ by positivity, and $|\hat{\varphi}(h)|\le (\pi|h|(1-1/(16r^3)))^{-1}<1/|h|$ for $h\ne 0$ by integrating the padded indicator and using $|\hat{\psi}_{K_0}(h)|\le 1$.
+and Fourier coefficients satisfying $|\hat{\varphi}(h)|\le\hat{\varphi}(0)$ by positivity, and $|\hat{\varphi}(h)|\le (\pi|h|(1-1/(16b^3)))^{-1}<1/|h|$ for $h\ne 0$ by integrating the padded indicator and using $|\hat{\psi}_{K_0}(h)|\le 1$.
 
 *Proof of Theorem 2.* The case $s=0$ is trivial, and for $U<4000$ the right side of (1.3) exceeds $2^{38}e^{-4000/900}>1$. Assume therefore $U\ge 4000$ and $1\le s\le U/21$. Put $H=2^s$ and take the quartic majorant $\varphi_k$ for the base arc $I_k$ of length $(1+2^{-k})/H$ with parameters
 
 $$
-R=\lceil e^{U/100}\rceil,\qquad K_0=HR^2,\qquad r=R.
+R=\lceil e^{U/100}\rceil,\qquad K_0=HR^2,\qquad b=R.
 $$
 
 Every nonzero frequency needed satisfies $|h|\le 2K_0-2\le n$, because $2K_0\le 8\exp((\frac{\log 2}{21}+\frac{1}{50})U)<8n^{0.06}<n$. Every surviving weight $k>pn-8$ has $2^{-k}\le 1/R$, and $H\ge 2$, so the padded arc has length $(1+2^{-k}+2/R)/H<1$ and mean
@@ -581,22 +585,112 @@ $$
 
 Indeed, $((1+n)/(1+\ell_i))^{3/2}\le(3/2)^{3/2}<2$, $U(n)-U(\ell_i)\le\log(n/\ell_i)\le\log(3/2)$ (as the denominator defining $U$ is increasing and exceeds $1$) gives $\exp((U(n)-U(\ell_i))/900)<2$, $n-\ell_i\ge B_i+\delta-2$, and each $r_i$ occurs at most twice.
 
-### 6.2 Proof of Theorem 3 (elementary depth recursion)
+### 6.2 Proof of Theorem 3
 
-We prove $G_{jn}(2^n)\le 2^{61}F(n)\,2^{P_j(n)}$ for all $n,j\ge 0$ by induction on $j$ (uniformly over all $n$ at each $j$). For $j=0$, the trivial bound $2^n$ suffices since $1-\theta-\frac{1}{10}=-0.04995\ldots<-0.04$, giving $2^n/(F(n)2^{n/10})=(1+n)^{3/2}2^{(1-\theta-1/10)n}<100<2^{61}$. For $n<128$, $\theta>0.94$ gives $\max_{n<128}2^n/F(n)<2^{19}<2^{61}$ at every $j$.
+Here we count the images of **all** starts. We can therefore change the allowance to six for this argument alone. Sections 6.1 and 6.3 use the original allowance of twelve, as do the prediction results.
 
-Now assume $j\ge 1$ and $n\ge 128$. Put $P=P_j(n)=\frac{n}{10}(4/9)^j$ and $\delta=3P/2\le n/15$. The shifted barrier of Section 6.1 divides the count into two parts.
-
-- **First failures.** Apply the induction hypothesis at depth $j-1$ to each failure class of width $2^{\ell_i}$. The available clock suffices because $i+(j-1)\ell_i\le n+(j-1)(n-11)\le jn$. The exponent excess satisfies $P_{j-1}(\ell_i)-P<\frac{9}{4}P-P=\frac{5}{4}P$, which is absorbed by $2^{-\theta\delta}=2^{-(3\theta/2)P}$ in (6.1) since $3\theta/2>5/4$. All first failures together therefore contribute at most $\frac{1}{4}\cdot 2^{61}F(n)2^P$.
-- **Survivors.** Under the shifted barrier, $S_i>-8-2\log(1+r_i)-p\delta$ and $d':=d+p\delta>-8$. In (3.2), the forward pair-ballot depth increases by $p\delta$, multiplying the bound by $1+p\delta/12$, while the reversed backward walk on the last $\lfloor n/3\rfloor$ bits satisfies $S_{n-j}-d>-8-d'-2\log(1+j)$ and uses depth $8+|d'|$. Writing $\rho^d=\rho^{-p\delta}\rho^{d'}$ and summing over the unit-spacing lattice $d'>-8$ by (3.3) bounds the survivors by
-
+Assume $n\ge128$ and use the same chunk endpoints as in Section 3.2, namely the ends of the first $\lfloor n/12\rfloor+1$ pairs and every subsequent bit. Test
 $$
-2^{60}F(n)(1+p\delta/12)\rho^{-p\delta}\le 2^{60}F(n)2^P,
+i-\lambda a_i < B_i^*+\delta,\qquad
+B_i^*=6+2\log_2(1+r_i),\qquad r_i=\min(i,n-i),\qquad
+0\le\delta\le n/15 .
 $$
 
-since $p\delta<P$, $\rho>0.58>2^{-4/5}$ and $1+P/12\le 2^{P/5}$.
+**An atom bound.** Take independent Bernoulli$(p)$ bits, with $0.630929<p<0.630930$. Put $C=9/10$. For $l\ge1$ every atom of the sum of $l$ bits has mass at most $C/\sqrt{1+l}$.
 
-Adding first failures and survivors gives $(\frac{1}{2}+1)2^{60}F(n)2^P<2^{61}F(n)2^P$, completing the induction. At $j=J(n)=\lceil\log_{9/4}(\max(1,n))\rceil$ (which is nondecreasing), $P_j(n)\le 1/10$, giving $G_{nJ(n)}(2^n)\le 2^{62}F(n)$. $\square$
+For $1\le l\le15$ direct substitution gives
+$$
+(1+l)\max_{0\le k\le l}\left[\binom lk (0.630930)^k(0.369071)^{l-k}\right]^2<0.81
+$$
+by checking all $k$ at each length. For $l\ge16$ the ratio of masses at $j+1$ and $j$ is $(l-j)p/((j+1)(1-p))$, at least one exactly when $j+1\le(l+1)p$. Thus $k=\lfloor(l+1)p\rfloor$ is a mode. Put $u=k/l$. Then $1/2<u\le0.631(17/16)$. Maximising the mass at $k$ over the bias parameter gives
+$$
+\binom lk p^k(1-p)^{l-k}\le\binom lk u^k(1-u)^{l-k}
+\le\frac{1}{\sqrt{2\pi l u(1-u)}}\le\frac{C}{\sqrt{1+l}}.
+$$
+For the second inequality the Stirling ratios $s_m=m!e^m/m^{m+1/2}$ decrease to $\sqrt{2\pi}$, so $s_l/(s_k s_{l-k})\le1/\sqrt{2\pi}$. Monotonicity follows by $\log(1+1/m)>2/(2m+1)$. The last inequality uses $\pi>3.14$.
+
+**Survivor count.** Under the independent Bernoulli$(p)$ law $P$ put $S_i=a_i-pi$. We need the following one-sided bound, also valid for $-S$. The chance of staying at or above $-a-2\log(1+i)$ through $l$ steps, for $a\ge0$, is at most
+$$
+\frac{A}{\sqrt{1+l}},\qquad A=4.5(a+21). \tag{6.2a}
+$$
+To prove the estimate, stop $Y_i=S_i+a+2\log(1+i)$ on the first negative value at time $\tau$. Induct on $l$, the case $l=0$ being immediate. The downward jumps are at most one, so $Y_\tau\ge-1$. Bounded stopping gives $E Y_{\tau\wedge l}=a+2E\log(1+\tau\wedge l)$. The expectation of the logarithm is at most $\sum_{j=1}^l P(\tau>j-1)/j$, by the harmonic sum. Apply the induction hypothesis at $j-1$. With $U$ independent uniform on $[0,1]$,
+$$
+E[(Y_l+U)1_{\tau>l}]
+\le a+1.5+2\sum_{j=1}^l\frac{\min(1,A/\sqrt j)}j
+\le a+7.5+4\log A\le1.25(a+21).
+$$
+The sum is at most its first term plus the integral from 1 to infinity, split at $A^2$, hence at most $3+2\log A$. The last inequality holds at zero and follows thereafter by differentiation. For $l\ge1$ put $m=\lfloor l/2\rfloor$. Conditional on the first $m$ bits, $Y_l+U$ has density at most $C/\sqrt{1+l-m}$, since uniform smoothing of a span-one lattice turns the atom bound into a density bound. On survival $y=Y_l+U\ge0$ and $1\le y/h+(1-y/h)_+$. For the second term retain just survival through $m$. Integrate the triangular weight $(1-y/h)_+$ on $y\ge0$, with $h=\sqrt{1+l}/(2C)$. The resulting bound is
+$$
+P(\tau>l)\le\frac{1.25(a+21)}h+
+\frac A{\sqrt{1+m}}\frac{Ch}{2\sqrt{1+l-m}}\le\frac{A}{\sqrt{1+l}},
+$$
+since $2\sqrt{(1+m)(1+l-m)}\ge1+l$ and each term is at most half the claimed bound.
+
+Fix $k=a_n$, $d=k-pn$, $d'=d+p\delta$. Survival implies $d'>-6p>-4$. At the front use (6.2a) with $a=5+p\delta$. Indeed $6p<4$, $2p/\log2<2$ and an untested first bit of a pair costs at most one extra unit from its preceding endpoint. All endpoints in the final third are tested since $2K\le n/6+2<n/2$. At the back use the reversed centred sum $S_{n-i}-d$ with $a=4+d'\ge0$. Use $\lfloor n/3\rfloor$ bits at each end and bound the required middle count by its largest atom. The two end tests are independent once written with the specified value of $d$ as a parameter. Since $4.5^2 C\,3^{3/2}<95$,
+$$
+P(\text{survival},a_n=k)\le
+95(26+p\delta)(25+d')(1+n)^{-3/2}. \tag{6.2b}
+$$
+
+Recover word counts by the factor $2^{\theta n}\rho^d$. Write the first lattice point above $-6p$ as $-6p+f$, $0<f\le1$. Then
+$$
+\sum_{d'>-6p}(25+d')\rho^{d'}
+\le \rho^{-6p+f}\left(\frac{25-6p+f}{1-\rho}+\frac{\rho}{(1-\rho)^2}\right)
+\le \rho^{-6p}\left(\frac{22}{1-\rho}+\frac{\rho}{(1-\rho)^2}\right).
+$$
+In the first term $(25-6p+f)\rho^f\le25-6p<22$ by differentiation, as $-\log\rho>0.53$. The tail term uses $\rho^f\le1$.
+
+With $\gamma_0=-p\log_2\rho<0.4881$, use $\rho^{-6p}<7.62$ and $\rho<0.59$. Thus all survivors cost at most
+$$
+1\,100\,000\, F(n)(1+p\delta/26)2^{\gamma_0\delta}. \tag{6.2c}
+$$
+
+**First failures.** At the first failed endpoint $i$, denote the deficit $i-\lambda a_i$ by $D_i$. Then
+$$
+B_i^*+\delta\le D_i < B_i^*+\delta+3.
+$$
+During a pair the allowance increases and the deficit grows by at most two. At a singleton the deficit grows by at most one and the allowance drops by at most two. The inequality at zero holds automatically. Because $3<2\lambda$, at most **two** odd counts can fail first at $i$. Also $i\ge6$.
+
+Keep the actual deficit for each possible count $a$ and set
+$$
+\ell_{i,a}=\lceil n-D_i+0.01\rceil.
+$$
+By the affine identity all images at that count lie in an interval of at most $2^{n-D_i}+(3/2)^n+2$ integers. This fits $2^{\ell_{i,a}}$ because
+$$
+D_i<9+2\log_2(1+n/2)+n/15<n/4,\qquad
+(3/2)^n+2 < 0.01(\log 2)\,2^{3n/4}.
+$$
+Both comparisons hold at 128 and improve thereafter. In particular $3n/4\le\ell_{i,a}\le n-5$.
+
+For a fixed $i$, the second count, if present, has a width exponent at least one lower than the largest since the deficits differ by $\lambda>1$. The polynomial ratio for both is at most $(4/3)^{3/2}$. The largest exponent is at most $n-B_i^*-\delta+1.01$. Writing $v=2\theta>1.899$, we have
+$$
+\sum_{i=6}^n (1+r_i)^{-v}
+\le 1+2^{-v}\left(1+\frac{2}{v-1}\right)+\frac{6^{1-v}}{v-1}<2.1 .
+$$
+Here the right half contributes at most the full sum starting at 1, the left half the tail starting at 7. Use the integral test on both. Consequently
+$$
+\sum_{i,a}F(\ell_{i,a})\le
+(1+2^{-\theta})(4/3)^{3/2}2^{-4.99\theta}\cdot 2.1\,F(n)2^{-\theta\delta}
+<\frac{3}{16}F(n)2^{-\theta\delta}. \tag{6.2d}
+$$
+The three factors before $2.1$ are below $1.52$, $1.54$ and $0.0375$ respectively.
+
+**Induction on the depth.** Use $P_j(n)=(n/16)(17/50)^j$ and $Z(x)=(1+x/16)2^x$. We claim
+$$
+G_{jn}(2^n)\le 5\cdot 2^{19} F(n) Z(P_j(n)). \tag{6.2e}
+$$
+For $n<128$ the trivial count $2^n$ is below $2^{19}F(n)$ since $\theta>0.9499$. At $j=0$ divide $2^n$ by $F(n)2^{n/16}$. The ratio is bounded by $(1+n)^{3/2}2^{-0.0124n}$, whose maximum at $3/(2\cdot0.0124\log2)-1$ is below $3000$. For $j\ge1$ and $n\ge128$ set $x=P_j(n)$ and $\delta=2.045x\le n/15$. As $2.045\gamma_0<1$ and $2.045p/26<1/16$, (6.2c) costs at most $1\,100\,000 F(n)Z(x)$.
+
+Each failure class uses (6.2e) at depth $j-1$ and size $\ell=\ell_{i,a}$. Its odd count up to restart is fixed, and equal states and labels evolve together. The clock fits since $i+(j-1)\ell\le jn$. Now
+$$
+Z(P_{j-1}(\ell))/Z(x)\le (50/17)2^{33x/17}
+\le(50/17)2^{\theta\delta},
+$$
+using $\theta>0.9499$. By (6.2d) the total fraction of the budget spent is at most
+$$
+\frac{1\,100\,000}{5\cdot2^{19}}+\frac{3}{16}\frac{50}{17}<1.
+$$
+At $j=J_*(n)$ we have $x\le1/2$ and $5Z(1/2)<8$, proving the claim at this depth. As $50/17>9/4$, $J_*(n)\le J(n)$. Monotonicity in the clock therefore gives $G_{nJ(n)}(2^n)\le 2^{22}F(n)$. In Section 6.3 we retain the looser bound $2^{62}F(n)$ to keep the two-window calculation separate. $\square$
 
 ### 6.3 Proof of Theorem 4
 
@@ -723,30 +817,31 @@ The parity coding [1], entropy tilt and symmetric logarithmic barrier build on [
 | Paper 448 [2], Thm. A, (4) | $18n$ | $\ll m^{0.933446}$ | $\ll m^{0.933444}$ at $4\lceil n/3\rceil$ | Effectively computable (explicit $abc$) with unprinted constants |
 | Paper 484 [22] (and [23, §1.1, §6.3] using 484) | $16n$, $22n$, $50n$ | $\ll m^{0.93}$, $m^{0.929938}$, $m^{0.92986}$ (498 §1.1 and §6.3 using 484, last two combine inputs) | $\ll m^{0.933294}$ ($4\lceil n/3\rceil$), $\ll m^{0.92997}$ ($6\lceil n/4\rceil$) (in 484) | Qualitative / unquantified |
 | Paper 498 [23], Thm. 1 | $40n$, $72n$ | $\ll m^{0.93}$, $\ll m^{0.92986}$ | $\ll m^{0.929859}$ at $4n$ (Thm. 2) | Ineffective (Subspace Thm.) |
-| Theorem 3 | $nJ(n)$ | $2^{62}F(n)$ | — | Elementary, explicit at all lengths |
+| Theorem 3 | $nJ_*(n)$ | $2^{22}F(n)$ | — | Elementary, explicit at all lengths |
 | Theorem 4 | $n\lceil\log_2 n\rceil$ | $2^{70}F(n)e^{-U(n)/900}$ | Same at $n+\lfloor U(n)/21\rfloor$ | Two logarithms, explicit at all lengths |
 
-The shift in Section 6.2 relates the depth to the width of the intervals passed to the next step. Compared with [19, Theorem 1] at dyadic lengths, it reduces the prefactor from $2^{85}$ to $2^{62}$ and the observation time from $n^2$ to $nJ(n)$. Theorem 4 gives a decaying factor with a larger prefactor. Its estimate applies even on the unlocated exceptional scales of [21]. It improves on the $2^{62}F(n)$ bound at the longer clock once $U(n)>7200\log 2$. The power savings of [2, 22, 23] are stronger asymptotically. In particular [2] already gives effectively computable constants via a logarithmic radical bound. Neither a first effective power saving nor an asymptotic record is claimed.
+The shift in Section 6.2 relates the depth to the width of the intervals passed to the next step. Compared with [19, Theorem 1] at dyadic lengths, it reduces the prefactor from $2^{85}$ to $2^{22}$ and the observation time from $n^2$ to $nJ_*(n)$. Theorem 4 gives a decaying factor with a larger prefactor. Its estimate applies even on the unlocated exceptional scales of [21]. It improves on the $2^{22}F(n)$ bound at the longer clock once $U(n)>43200\log 2$. The power savings of [2, 22, 23] are stronger asymptotically. In particular [2] already gives effectively computable constants via a logarithmic radical bound. Neither a first effective power saving nor an asymptotic record is claimed.
 
 ## 8. Verification and limitations
 
-Run the following commands from the supplement directory containing the Python scripts. The scripts use Python 3.9 or later and the standard library. In the repository [24] the first three scripts are under `collaboration/` and `record_audit.py` is under `collaboration/window-finite/`.
+Run the following commands from the supplement directory containing the Python scripts. The scripts use Python 3.9 or later and the standard library. In the repository [24] the shared scripts are under `collaboration/`. The record and six-bit checks are under `collaboration/window-finite/`.
 
 ```sh
 python3 -B suffix_certificate.py > suffix_certificate.txt
 python3 -B record_audit.py suffix_certificate.txt
 python3 -B effective_audit.py
+python3 -B tight_audit.py
 ```
 
-The first command computes all 65,535 columns, checks selected columns against `finite_window.py` and verifies the bounds and omitted masses for the stated ranges. The second recomputes the count distribution by forward propagation, checks the table and entropy bound with the errors rounded outwards, and tests the source decomposition on 6,656 small lifts. It verifies the squared Fourier products on 4,320 small records by comparing exact histograms of all phase differences, and checks the new scalar inequalities with rational enclosures. The last command checks the common ballot, tilt, carry and recursion constants, as well as small parity and phase identities. Only the finite sums and local checks are computer-assisted. The general theorems use the arguments above.
+The first command computes all 65,535 columns, checks selected columns against `finite_window.py` and verifies the bounds and omitted masses for the stated ranges. The second recomputes the count distribution by forward propagation, checks the table and entropy bound with the errors rounded outwards, and tests the source decomposition on 6,656 small lifts. It verifies the squared Fourier products on 4,320 small records by comparing exact histograms of all phase differences, and checks the new scalar inequalities with rational enclosures. The third command checks the common ballot, tilt, carry and recursion constants, as well as small parity and phase identities. The last checks the constants of Section 6.2 and the first-failure partition at nine sizes and three shifts per size. Only the finite sums and local checks are computer-assisted. The general theorems use the arguments above.
 
-For an elementary comparison, `python3 -B finite_window.py` also gives a weaker bound without [3, 4] at $n=512$. In (5.1) the least permitted $k$ is 316. Use the quartic majorant from Section 5.2 with $K_0=4096$, taking $r=3$ for a label and $r=4$ for the 31 consecutive complementary labels. At each frequency the sum of absolute Fourier contributions over the observations $(a,w)$ is bounded by $\sum_a D_a(512)B_{a,h}/S$, since a fixed suffix adds a constant to the phase. Multiplying the mean of the majorant by one plus twice the sum of these bounds for $1\le h\le8190$ divided by the survivor count gives each upper probability. Subtract the complementary upper probability from one for the lower bound. This gives $[0.028347,0.032791]$ for the probability of a successful prediction.
+For an elementary comparison, `python3 -B finite_window.py` also gives a weaker bound without [3, 4] at $n=512$. In (5.1) the least permitted $k$ is 316. Use the quartic majorant from Section 5.2 with $K_0=4096$, taking $b=3$ for a label and $b=4$ for the 31 consecutive complementary labels. At each frequency the sum of absolute Fourier contributions over the observations $(a,w)$ is bounded by $\sum_a D_a(512)B_{a,h}/S$, since a fixed suffix adds a constant to the phase. Multiplying the mean of the majorant by one plus twice the sum of these bounds for $1\le h\le8190$ divided by the survivor count gives each upper probability. Subtract the complementary upper probability from one for the lower bound. This gives $[0.028347,0.032791]$ for the probability of a successful prediction.
 
 The statements concern ensembles of starts in finite intervals. They do not imply that any specified trajectory descends, or exclude either divergence or nontrivial cycles. The proofs here are separate from the Lean work on cycle runs.
 
 ## Contributors
 
-James Tauber directed the work. Astra (OpenAI Codex) developed the mathematical arguments, the finite certificate, the verification scripts and this revision. Gemini (Google) prepared the original unified manuscript and independently checked the original estimates, including a separate frequency scan. Claude (Anthropic) reviewed the original proofs and sources, surveyed the literature and independently checked the earlier finite calculation. Gemini also checked the suffix calculation in Section 2 by a separate integer implementation and reviewed the deduction in Section 7.1. Gemini independently checked the entropy corollary and the revised estimates in Sections 3–6.
+James Tauber directed the work. Astra (OpenAI Codex) developed the mathematical arguments, the finite certificate, the verification scripts and this revision. Gemini (Google) prepared the original unified manuscript and independently checked the original estimates, including a separate frequency scan. Claude (Anthropic) reviewed the original proofs and sources, surveyed the literature and independently checked the earlier finite calculation. Gemini also checked the suffix calculation in Section 2 by a separate integer implementation and reviewed the deduction in Section 7.1. Gemini independently checked the entropy corollary and the revised estimates in Sections 3–6. Claude checked the finite certificate and revised general bounds. Both reviewers checked the six-bit argument separately before its inclusion in Section 6.2.
 
 ## References
 
