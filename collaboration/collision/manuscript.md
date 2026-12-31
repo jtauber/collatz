@@ -1,4 +1,4 @@
-# The slope of ternary Syracuse collision energy and the law of the common prefix
+# A record-pair proof of convergence for ternary Syracuse collision increments
 
 ## 1. Two words in the same residue
 
@@ -8,7 +8,7 @@ $$
 $$
 with the first letter on the outside. More precisely, use the limit of the first $k$ maps applied to zero as $k$ tends to infinity. Condition the two integers to agree modulo $3^n$. How much of the two sequences must we read to see their first difference?
 
-We prove that the fraction they share tends to a uniform random variable on $[0,1]$. At any specified position with a growing number of digits left, the probability of a split there is asymptotic to $1/n$. The two statements correspond to different questions about the rate of growth of collision energy.
+We revisit the uniform limit of Avitia [6] for the fraction they share. At any specified position with a growing number of digits left, the probability of a split there is asymptotic to $1/n$. The two statements correspond to different questions about the rate of growth of collision energy.
 
 Write $m$ for Haar probability on $\mathbb Z_3$, $Z$ for the random ternary integer and $\rho$ for its density. The depth-$n$ density and its energy are
 $$
@@ -20,14 +20,16 @@ $$
  \mu=\log3-\tfrac43\log2,\qquad \sigma=\tfrac23\log2,\qquad
  \kappa=\lim_{t\to\infty}t^2 m\{\rho>t\},\qquad D=2\mu\kappa.
 $$
-Pratiher [1, Theorem 5.6 and Conjecture 5.7] asks whether the energy increments converge to a positive constant. His collision constants and their increments are $c_k=E_k$ and $s_k=D_{k-1}$, since both use the same geometric series modulo $3^k$ and the factor $3^k$ on squared masses. Weaver [2, §§7–8] proves $0<\kappa<\infty$ and $E_n\asymp n$, leaving the limit of $E_n/n$ open.
+Pratiher [1, Theorem 5.6 and Conjecture 5.7] asks whether the energy increments converge to a positive constant. His collision constants and their increments are $c_k=E_k$ and $s_k=D_{k-1}$, since both use the same geometric series modulo $3^k$ and the factor $3^k$ on squared masses. Weaver [2, §§7–8] proves $0<\kappa<\infty$ and $E_n\asymp n$. Mahler [8] obtained the slope by the tangent truncation used in §2. Avitia [6, Lemma 3] proved convergence of the increments, settling the convergence assertion in Conjecture 5.7. See also the qualitative result reported by Farrior and Sultanow [9]. Avitia [7, Theorem 3, (30) and (33)] gives the stronger estimate $E_n=Dn+C+O_B(n^{-B})$ for every fixed $B>0$.
+
+This working note records an alternative proof. The point of Lemmas 2 and 3 and Proposition 4 is that grouping pairs of records controls variation without recovering a common prefix from a residue. We claim no priority for Theorems 1–3. For the split at the largest multiplier and the capped estimate compare [7, §§4.1–4.2].
 
 **Theorem 1 (energy).** We have
 $$
  \frac{E_n}{n}\longrightarrow D,\qquad D_n\longrightarrow D,\qquad
  \sum_{n\ge0}|D_{n+1}-D_n|<\infty.                              \tag{1}
 $$
-In addition $\sum_{n\ge0}(D_n-D)_+<\infty$, so $E_n\le nD+O(1)$. This proves the convergence assertion of Pratiher’s Conjecture 5.7. In particular $E_n^{1/n}\to1$. The estimate near $0.47$ in [1] remains numerical. We give neither a certified decimal value for $D$ nor a two-sided bounded remainder.
+In addition $\sum_{n\ge0}(D_n-D)_+<\infty$, so $E_n\le nD+O(1)$. In particular $E_n^{1/n}\to1$. The estimate near $0.47$ in [1] remains numerical. Our proof gives only the upper remainder estimate.
 
 **Theorem 2 (splitting).** Under the collision conditioning above, let $K_n$ be the length of the common initial word, capped at $n$. Then $K_n$ approaches the discrete uniform law on $\{0,\ldots,n\}$ in total variation, and
 $$
@@ -51,13 +53,13 @@ $$
  \int \rho_n^p\,dm\sim c_p\lambda_p^n,\qquad
  \lambda_p=\frac{3^{p-1}}{2^p-1}.                                \tag{5}
 $$
-Weaver [3, Theorem 9] gives the exponential rate with an upper bound containing an extra factor $O_p(n^{p-1})$. We use that bound first, then remove the polynomial loss. Equation (4) makes no assertion about interchanging the limits $n\to\infty$ and $p\downarrow2$ in (5).
+Weaver [3, Theorem 9] gives the exponential rate with an upper bound containing an extra factor $O_p(n^{p-1})$. For (5) we give a different argument using that estimate. Avitia [7, Theorem 2] obtains an exponential error. Equation (4) makes no assertion about interchanging the limits $n\to\infty$ and $p\downarrow2$ in (5).
 
 ### 1.1. Dependencies and scope
 
-Section 2 obtains the slope directly from [2, 3]. The elementary split identity in §6 then gives the uniform weak limit. Sections 3–4 prove bounded variation separately, using the ternary mixing estimate of Tao [4, Proposition 1.14] and a decomposition at the time of the largest multiplier. Section 5 strengthens the result to a summable approximation for the interaction between different first letters. Sections 6–7 give the probabilistic and moment consequences.
+Section 2 obtains the slope directly from [2, 3]. Avitia [6, (7), (13)–(14)] gives the split and residual laws and a functional version of (3). Equation (4) is [6, (8)], refined in [7, (9)]. The elementary split identity in §6 then gives the uniform weak limit. Sections 3–4 prove bounded variation separately, using the ternary mixing estimate of Tao [4, Proposition 1.14] and a decomposition at the time of the largest multiplier. Section 5 strengthens the result to a summable approximation for the interaction between different first letters. Sections 6–7 give the probabilistic and moment consequences.
 
-The companion study [Paper 9](https://collatz.jtauber.com/papers/#paper-9), §6, obtains the moving-order limit (4) by integrating a finite-depth tail estimate. The proof here uses the common prefix of two words conditioned to collide.
+The companion study [Paper 8](https://collatz.jtauber.com/papers/#paper-8), §6, obtains the moving-order limit (4) by integrating a finite-depth tail estimate. The proof here uses the common prefix of two words conditioned to collide.
 
 The maps $F_e$ encode accumulated offsets in the Syracuse iteration of the Collatz map. All our limits concern the probability law on residues. They give no estimate along a specified integer orbit and do not decide Collatz convergence.
 
@@ -138,7 +140,7 @@ For the frozen laws, condition on the prefix of length $l$. It determines the fi
 
 To pass to higher norms use the fixed-total numerator argument [4, Lemma 6.2] in the form of [3, Lemma 3]. At fixed $k\ge1,d_k$, the odd integer $2^{d_k}B_w$ determines the word. Subtract $3^{k-1}$ and recover the last exponent from the power of two dividing the remainder, continuing until the first exponent is fixed by the total. Equal cylinders force these integers to agree modulo $3^k$. Thus at fixed multiplier $g$ in one cylinder, the values $V_w=B_w/g$ have spacing at least one.
 
-On a capped path $B_w\le j/3$, so each total contributes at most $1+j/3$ to $f_j$ at a point. Use the totals through $8j$. The remaining contribution is at most $3^j P(d_j>8j)\le [6(3/4)^8]^j$ by the exponential moment at $4/3$. Hence $\|f_j\|_\infty\ll(1+j)^2$. Interpolate successive marked differences between their rapid $L^1$ bound and this polynomial bound for the sum of absolute values. Summing from $j$ to infinity proves (10), and hence (9). The limiting subdensity used here is the unnormalised survival law. See also [5, Theorem 4] for moment regularity of the normalised first-entry marginal. Theorem 1 here supplies the boundedness of the unrestricted increments used in the conditional comparison in [5, Theorem 4].
+On a capped path $B_w\le j/3$, so each total contributes at most $1+j/3$ to $f_j$ at a point. Use the totals through $8j$. The remaining contribution is at most $3^j P(d_j>8j)\le [6(3/4)^8]^j$ by the exponential moment at $4/3$. Hence $\|f_j\|_\infty\ll(1+j)^2$. Interpolate successive marked differences between their rapid $L^1$ bound and this polynomial bound for the sum of absolute values. Summing from $j$ to infinity proves (10), and hence (9). The limiting subdensity used here is the unnormalised survival law. See also [5, Theorem 4] for moment regularity of the normalised first-entry marginal. Avitia [6, Lemma 3] already supplies the boundedness of the unrestricted increments used in the conditional comparison in [5, Theorem 4].
 
 ### 3.2. The record prefix
 
@@ -342,7 +344,7 @@ The arguments above are analytic. The supplementary Python checks use rational a
 
 For example, the record words $(2,1)$ and $(2,3,1,1,1,1)$ have multipliers $9/8$ and $729/512$. Their offsets $5/8$ and $761/512$ are both $4\bmod9$. They can therefore collide at the shorter depth. Their longest common prefix $(2)$ has multiplier $3/4$, below the initial record. For this suffix pair the exact coefficient $q_1(3/2)$ is $15/16$, whereas the tilted probability of a one-letter record is $3/4$. Counting only shared prefixes that are records misses precisely the possibility of prepending a 2 here. This restriction changes 44 of the 78 inner products for the constant functions at depth pairs $0\le i\le j\le11$.
 
-In agreement with [1, Table 4], at depths one through four the energies are $5/3$, $15/7$, approximately $2.604432$ and $3.068646$. Thus the increments first fall and then rise. Bounded variation allows both behaviours. Quantitative convergence to $D$ and an effective numerical enclosure for $\kappa$ remain open here.
+In agreement with [1, Table 4], at depths one through four the energies are $5/3$, $15/7$, approximately $2.604432$ and $3.068646$. Thus the increments first fall and then rise. Bounded variation allows both behaviours. For quantitative convergence see [7, Theorem 3]. We give no effective numerical enclosure for $\kappa$.
 
 **Contributions.** James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the manuscript and wrote the checks. Claude (Anthropic) checked the proofs, compared the analytic inputs with Weaver’s results and verified the finite calculations. Gemini (Google) independently checked the proofs and verified the energy increments and the common-prefix calculation in (16). Both reviews were internal.
 
@@ -357,3 +359,11 @@ In agreement with [1, Table 4], at depths one through four the energies are $5/3
 [4] Terence Tao. [Almost all orbits of the Collatz map attain almost bounded values](https://doi.org/10.1017/fmp.2022.8). *Forum of Mathematics, Pi* 10 (2022), e12. [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), Proposition 1.14 and Lemma 6.2.
 
 [5] Cassian Mahler. [Coupled Archimedean–(2, 3)-Adic First-Entry and Last-Exit Laws for the Collatz Map: Pure-Jump Spitzer Densities, Sub-Polynomial Natural-Density Octave Convergence, and All-Order $L^q$ Regularity](https://rstation.ai/problems/collatz/papers/401). rStation 401, version 1 (2026), Theorem 4.
+
+[6] J. Avitia. [Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1). rStation 434, version 1 (24 December 2026).
+
+[7] J. Avitia. [Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1). rStation 480, version 1 (28 December 2026).
+
+[8] C. Mahler. Comments K51xaFAW719tNN-S and ADkZ48GFiv2HYV-T on r/collatz post 149, rStation (19 December 2026).
+
+[9] J. Farrior and E. Sultanow. Preprints.org 202612.2413, version 1 (22 December 2026), abstract.

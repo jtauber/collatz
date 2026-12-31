@@ -16,7 +16,9 @@ K_*=\min\{2L/5,W^2/1000\},\quad
 T_*=\frac{W K_*}{275},\qquad t=\lfloor (T_*-2L)_+\rfloor .
 $$
 
-At smaller $n$, including zero, put $t=0$. Thus $t\sim (\log n)^2/(1375\log\log n)$. The large cutoff simplifies the proof and is a serious limitation at practical sizes. Keep the existing five-bit certificate for $n=512$.
+The two expressions for $K_*$ meet near $L=503185.24$. Indeed $W^2/1000$ is smaller exactly when $L<400(\log B)^2$. Replacing $B$ by $10000(L+2)^2$ and by $10000(L+2)^2+2$ brackets the switch between $503185.24$ and $503185.25$. For each smooth bound the derivative of $400(\log B)^2$ is at most $1600\log B/(L+2)<1$ throughout this range and for all $L\ge10^5$. The argument uses the minimum throughout.
+
+At smaller $n$ with $\log n<10^5$, and at zero, put $t=0$. Thus $t\sim (\log n)^2/(1375\log\log n)$. The large cutoff simplifies the proof and is a serious limitation at practical sizes. Keep the existing five-bit certificate for $n=512$.
 
 **Conditional continuation.** In any translate of $2^n$ consecutive nonnegative integers, use the uniform source law conditioned on the original paired barrier ($n\ge128$). For $k=J_n$ and the next $s$ parity bits $V$,
 
@@ -65,7 +67,7 @@ $$
 v_3(2^d a-b)\le 100(L+2)^2 m. \tag{1}
 $$
 
-If the valuations differ the smaller suffices. Otherwise cancel the common power of 3 (cost at most $m$). For independent units $2,b/a$ apply Bugeaud and Laurent, [Théorème 3](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4), as in Paper 2 §4.1, with modified logarithmic heights $\log3,m\log3$, exponents $d,1$, degree parameter 1 and common residue order 2. The maximum in that theorem is at most $L+2$, giving $72m(L+2)^2/(\log3)^2$ before the common power. For dependent units $b/a=\pm2^r$ with $|r|\le m\log_2 3$. For $d\ne r$ use $v_3(4^{|d-r|}-1)=1+v_3(|d-r|)$, with $|d-r|\le4n$. If $d=r$ only the minus sign is possible and the unit difference has valuation zero.
+If the valuations differ the smaller suffices. Otherwise cancel the common power of 3 (cost at most $m$). For independent units $2,b/a$ apply Bugeaud and Laurent, [Théorème 3](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4), as in Paper 2 §4.1, with modified logarithmic heights $\log3,m\log3$, exponents $d,1$, degree parameter 1 and common residue order 2. The maximum in that theorem is at most $L+2$, giving $72m(L+2)^2/(\log3)^2$ before the common power. For dependent units $b/a=\pm2^r$ with $|r|\le m\log_2 3$. For $d\ne r$ both $2^{|d-r|}\pm1$ divide $4^{|d-r|}-1$. Use $v_3(4^{|d-r|}-1)=1+v_3(|d-r|)$, with $|d-r|\le4n$. If $d=r$ only the minus sign is possible and the unit difference has valuation zero.
 
 ### 2.2 The precision of an anchor and a bound on overshoot
 
@@ -94,7 +96,7 @@ Consider a carry-free stretch $[v,w]$ ending before $\tau$. If $\nu_v=2^{v-u}\nu
 $$
 x_w\le (1+4/L)x_v+2L^4.
 $$
-Split at the at most $L$ carries before the last edge. Iterating this inequality and allowing 2 for each intervening carry gives
+Split at the at most $L$ carries before the last edge. Each intervening carry can add 2 before the next stretch. Iterating, each such addition and each $2L^4$ is multiplied by at most $(1+4/L)^{L+1}\le e^5$. This gives
 $$
 x_{\tau-2}\le (L+1)(2L^4+2)e^5\le L^6 .
 $$
@@ -143,7 +145,7 @@ They follow by evaluating at $10^5$ and comparing logarithmic derivatives. We us
 **Two elementary facts.**
 
 1. In either an outer or a middle block take $m=\lceil L\rceil$ adjacent test intervals of common even length $g=2\lfloor R/(2m)\rfloor$, beginning at offset $R$. Their left endpoints are called seeds. They lie between offsets $R$ and $2R$. With fewer than $m$ carries in total at least one test interval is carry-free. For *two* paths with fewer than $m$ carries **between them**, at least one common test interval is carry-free on both. On a regular path a quiet interval gives $J_u-j_u\ge g/2$ at its seed $u$. This is at least $X^{580}$ in the outer range and $X^{130}$ in the middle range.
-2. Given the prefix at any seed with $J_u-j_u\ge X^a$, the probability that its crossing time belongs to any prescribed real interval of length $X^b$ is at most $10X^{b-a/2}$ for the exponents used below. At a possible crossing time $v$ the count increase is one of two specified values and $v-u\ge X^a$. Each binomial atom is at most $2/\sqrt{1+v-u}$ by Paper 2 §3.1. Sum over times. This holds for any chosen prefix, including prefixes at bounded stopping times. The condition about a short interval concerns the set of possible crossing times and need not be a stopping rule.
+2. Given the prefix at any seed with $J_u-j_u\ge X^a$, the probability that its crossing time belongs to any real interval of length $X^b$ determined by that prefix alone is at most $10X^{b-a/2}$ for the exponents used below. At a possible crossing time $v$ the count increase is one of two specified values and $v-u\ge X^a$. Each binomial atom is at most $2/\sqrt{1+v-u}$ by Paper 2 §3.1. Sum over times. This holds for any chosen prefix, including prefixes at bounded stopping times. The condition about a short interval concerns the set of possible crossing times and need not be a stopping rule.
 
 ### 3.1 The middle estimate
 
@@ -197,7 +199,7 @@ X^{-4.5}+\exp(-(K_*-1)/92)\le \exp(-K_*/94). \tag{7}
 $$
 For example $K_*\le0.4L$ and $K_*>9000$, so after division by the right side both summands are less than $1/2$.
 
-Multiply the block bounds by applying conditional expectation from the last block backwards, including the indicator $j_R\ge R/2$ at each entrance. The probability of any excluded prefix is at most $L\exp(-0.03X^{600})$ by Hoeffding. Unused orientation weights are at most one. Since $0.349/94>1/275$ and $T_*<L^2$, this proves (C).
+Multiply the block bounds by applying conditional expectation from the last block backwards, including the indicator $j_R\ge R/2$ at each entrance. Indeed for block products $0\le Y_b\le1$ and good entrances $G_b$, $\prod_b Y_b\le\prod_b(Y_b1_{G_b})+\sum_b1_{G_b^c}$. The probability of any excluded prefix is at most $L\exp(-0.03X^{600})$ by Hoeffding. Unused orientation weights are at most one. Since $0.349/94>1/275$ and $T_*<L^2$, this proves (C).
 
 **Why two levels?** A single application of (4) at small scales would force only order $W$ carries. Applying the same comparison again, this time at the short precisions it exposes, forces order $W^2$ carries between the two paths unless one pays for a concentrated crossing time. This allows a charge of order $L$ per outer block for sufficiently large $n$. We never multiply probabilities belonging to two selected paths.
 

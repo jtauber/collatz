@@ -39,7 +39,7 @@ For a fixed odd count $a$ after $n$ steps use the affine identity in Paper 2 §3
 $$
 3^a(1-2^{-n})+(3/2)^a-1.
 $$
-Hence the integer images lie in a translate of length at most $w_a=3^a+\lfloor(3/2)^a\rfloor$. If $a>0$ the interval is restricted. For $a=0$ there is at most one source, so set $w_0=1$ and charge 1 directly.
+For $a>0$ the span is strictly below $3^a-1+(3/2)^a$. An interval of span $s$ contains at most $\lfloor s\rfloor+1$ integers. Hence the integer images lie in a translate of length at most $w_a=3^a+\lfloor(3/2)^a\rfloor$. If $a>0$ the interval is restricted. For $a=0$ there is at most one source, so set $w_0=1$ and charge 1 directly.
 
 Given a length $w\le2^n$, cover it by consecutive dyadic pieces, allowing the last piece to extend beyond the end. Use the costs $V_{j-1}(b)$ for pieces of length $2^b$, $b\le n$. The clock fits since $n+(j-1)b\le jn$. A fixed $a$ adds the same amount to every later label. The function `cover` reads the binary digits of $w$ from the top. It considers the exact decomposition and, after each initial segment, the cost of rounding the remaining length up to a single power of two. Take the least of these valid upper bounds and $w$. Call this price $C(a)$ at $w=w_a$.
 
@@ -60,4 +60,4 @@ If the right side is below $1/2$, discard the entire prefix. Count the remaining
 
 ## 5. Checks
 
-The [integer calculation](finite_cover.py) also enumerates 680 small translated intervals at all five clocks and checks the restricted profile and halving count. In a separate calculation I matched every entry of the two profiles through $n=512$ using explicit binomial tails for the unrestricted type and a separate dyadic-cover calculation. I also recovered the 512-bit halving count by subtracting disjoint first-failure cylinders at 323 nonempty boundary cells. These finite checks complement the recurrences. No theorem prover is used here.
+The [integer calculation](finite_cover.py) also enumerates 680 small translated intervals at all five clocks and checks the restricted profile and halving count. The [separate check](finite_cover_check.py) matches every entry of the two profiles through $n=512$ using explicit binomial tails for the unrestricted type and a separate dyadic-cover calculation. It also recovers the 512-bit halving count by subtracting disjoint first-failure cylinders at 323 nonempty boundary cells. These finite checks complement the recurrences. No theorem prover is used here.

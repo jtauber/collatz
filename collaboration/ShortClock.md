@@ -26,7 +26,7 @@ $$
 
 The largest atom of $S_l$ is at most $7/(6\sqrt{1+l})$. Indeed the fair-coin mixture in Paper 2 §3.1 gives $1/\sqrt{2(1-p)(l+1)}$ and $2(1-p)>36/49$. This estimate is for independent bits. We make no such assertion for the modified martingale law of Paper 2 §4.2.
 
-*Proof by induction.* Write $Y_i=S_i+a+2\log(1+i)$. The bound is trivial for $\sqrt{1+l}\le D$. Otherwise stop the mean-zero walk at $\tau\wedge l$. At exit $Y_\tau\ge-1$ since the barrier allowance increases. The stopped expectation and the inductive bounds up to $l-1$ give
+*Proof by induction.* Write $Y_i=S_i+a+2\log(1+i)$. The bound is trivial for $\sqrt{1+l}\le D$. Otherwise stop the mean-zero walk at $\tau\wedge l$. At exit $Y_\tau\ge-1$ since the barrier allowance increases. Use $\log(1+k)\le\sum_{j=1}^k 1/j$ with $k=\tau\wedge l$. Thus $E\log(1+\tau\wedge l)\le\sum_{j=1}^l P(\tau>j-1)/j$. The stopped expectation and the inductive bounds up to $l-1$ give
 $$
 \begin{aligned}
 E[Y_l1_{\tau>l}]

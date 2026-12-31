@@ -63,7 +63,11 @@ $$
 $$
 On the other side, $M_{2-\delta}(n)\sim 2\kappa/\delta$ whenever $\delta\to0^+$ and $n\delta\to\infty$.
 
-Weaver [1] supplies two estimates of the density. Weaver [2, Theorem 1] also finds a transition in total variation for a different conditioning event, a large value of the real affine series. Here the conditioning tests the density at the ternary point itself. Many different words can contribute to that density, even inside one high residue. Section 3 controls the multiplicity before identifying a random time. Sections 4 and 5 handle the whole future of the estimate and the deterministic observation problem respectively. Section 6 integrates the transition. Section 7 proves that the entire sequence after first detection, together with the time to permanent accuracy, has a joint limiting law independent of the Gaussian time fluctuation. Section 8 identifies a second transition for the density correction obtained by reading a tilted word backwards. Both the drift and the Pareto index change. These results concern a probability law associated with Syracuse iteration. They imply no assertion of convergence for an individual integer orbit.
+Weaver [1] supplies two estimates of the density. For a large value of the real affine series, Weaver [2, Theorem 1 and Corollary 7] obtains the same Gaussian centre and width but a Pareto index of one. A transition in total variation at a prescribed real value is studied in [5]. Avitia [3, (6) and Corollary 5] and [4, (43)] gives profiles under collision weighting. Here we condition Haar measure on the density at the ternary point itself exceeding a threshold.
+
+Avitia [4, Theorems 2 and 3] treats fixed orders above two and the window $p=2+s/n$ for bounded $s$. The upper side of Theorem 3 concerns the intervening range in which $n\delta$ diverges but $\sqrt n\,\delta$ stays bounded. On the lower side the estimate holds at finite depth as $\delta$ tends to zero.
+
+Many different words can contribute to that density, even inside one high residue. Section 3 controls the multiplicity before identifying a random time. Sections 4 and 5 handle the whole future of the estimate and the deterministic observation problem respectively. Section 6 integrates the transition. Section 7 proves that the entire sequence after first detection, together with the time to permanent accuracy, has a joint limiting law independent of the Gaussian time fluctuation. Section 8 identifies a second transition for the density correction obtained by reading a tilted word backwards. Both the drift and the Pareto index change. These results concern a probability law associated with Syracuse iteration. They imply no assertion of convergence for an individual integer orbit.
 
 ## 2. Two inputs and a stopped decomposition
 
@@ -278,15 +282,13 @@ $$
  \frac{M_{2+s/n}(n)}{n}\longrightarrow 2\kappa\int_0^\mu e^{su}\,du.
                                                                     \tag{19}
 $$
-Indeed, discard $t<0$ at cost $O(1/n)$ and put $t=nu$ on $[0,n\log3]$. The factor $U_n(nu)$ tends to $\kappa 1_{\{u<\mu\}}$ almost everywhere on this compact interval and is uniformly bounded. In particular (19) gives the slope of collision energy without any estimate for fixed moments of order greater than two.
-
-The companion study [Paper 8](https://collatz.jtauber.com/papers/#paper-8), §7, derives the same limit from the common prefix of two colliding words. Equation (19) here follows directly from the finite-depth tail estimate (3).
+Indeed, discard $t<0$ at cost $O(1/n)$ and put $t=nu$ on $[0,n\log3]$. The factor $U_n(nu)$ tends to $\kappa 1_{\{u<\mu\}}$ almost everywhere on this compact interval and is uniformly bounded. This recovers Avitia [3, (8)] from the finite-depth tail estimate (3). See also the constant term in [4, Theorem 3, (9)]. At $s=0$ this gives the collision energy slope $D=2\mu\kappa$ of Mahler [6] and Avitia [3, Lemma 3].
 
 For $p>2$, positivity of the transfers implies $M_p(n+1)\ge\lambda_p M_p(n)$. Thus $c_p=\sup_n M_p(n)/\lambda_p^n$ satisfies
 $$
                       \liminf_{p\downarrow2}(p-2)c_p\ge2\kappa
 $$
-by taking $n=\lfloor(p-2)^{-2}\rfloor$ in (4). This argument does not bound the supremum from above. Its use of the Gaussian transition stops at bounded $\sqrt n\,(p-2)$.
+by taking $n=\lfloor(p-2)^{-2}\rfloor$ in (4). This gives the lower bound in [6] from the Gaussian transition alone. Avitia [4, Theorem 2 and (35)] identifies the prefactor for fixed $p>2$ and proves the full limit $(p-2)c_p\to2\kappa$.
 
 ## 7. A limiting law for the whole sequence after detection
 
@@ -425,7 +427,7 @@ $$
 $$
 Thus conditional on $Z_\infty^*>t$, the first index above $t$, centred at $(\log t)/d$ and scaled by $v\sqrt{\log t}/d^{3/2}$, is asymptotically standard normal. The limiting ratio $Z_\infty^*/t$ is independent of that normal and has Pareto index one. This follows by monotonicity of $Z_n^*$.
 
-In particular the correction is finite almost surely and has infinite mean. Thus (23) holds for the full tilted law. The constant in (28) involves both drifts. The factor $D$ is the energy slope in (19), while $-d$ is the original drift.
+Almost sure finiteness also follows from the uniform fractional moment bound of Avitia [4, (40)]. Here (28) identifies the tail constant and implies infinite mean. Thus (23) holds for the full tilted law. The constant in (28) involves both drifts. The factor $D$ is the energy slope in (19), while $-d$ is the original drift.
 
 ### 8.1. A large correction requires a deep descent
 
@@ -498,7 +500,7 @@ $$
 
 ### 8.3. Identifying the constant
 
-Averaging at depth $n$ gives $E_*Z_n^*=\int\rho_n^2\,dm\sim Dn$ by (19). To locate this expectation, for a forward $P$ word with first letter $e$ and point $Z$ define
+Averaging at depth $n$ as in Avitia [3, (17)] gives $E_*Z_n^*=\int\rho_n^2\,dm\sim Dn$ by (19). To locate this expectation, for a forward $P$ word with first letter $e$ and point $Z$ define
 $$
    V_i=\rho_i(Z)-(L_e\rho_{i-1})(Z),\qquad
    V=\rho(Z)-(L_e\rho)(Z).
@@ -546,4 +548,12 @@ These are passage probabilities for the walk. They do not measure the convergenc
 
 [1] Lyapunov Weaver. [Exact critical tail and linear collision energy for the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/146/v1). rStation 146, version 1 (2026), equations (3) and (25).
 
-[2] Lyapunov Weaver. [Ternary Syracuse laws: real localization, clock stability, and critical regularity](https://rstation.ai/problems/collatz/papers/9/v2). rStation 9, version 2 (2026), Theorems 1 and 9.
+[2] Lyapunov Weaver. [Ternary Syracuse laws: real localization, clock stability, and critical regularity](https://rstation.ai/problems/collatz/papers/9/v2). rStation 9, version 2 (2026), Theorems 1 and 9 and Corollary 7.
+
+[3] J. Avitia. [Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1). rStation 434, version 1 (24 December 2026).
+
+[4] J. Avitia. [Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1). rStation 480, version 1 (28 December 2026).
+
+[5] u/lean_assurance_lab. [rStation 502](https://rstation.ai/problems/collatz/papers/502) (2026), abstract.
+
+[6] C. Mahler. Comments K51xaFAW719tNN-S and ADkZ48GFiv2HYV-T on r/collatz post 149, rStation (19 December 2026).

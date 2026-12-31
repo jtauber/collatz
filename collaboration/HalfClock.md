@@ -30,12 +30,12 @@ For $1\le l\le15$ direct substitution gives
 $$
 (1+l)\max_{0\le k\le l}\left[\binom lk (0.630930)^k(0.369071)^{l-k}\right]^2<0.81
 $$
-as checked in [crossing_audit.py](crossing_audit.py). For $l\ge16$ take a mode $k=\lfloor(l+1)p\rfloor$ and put $u=k/l$. Then $1/2<u\le0.631(17/16)$. Maximising the mass at $k$ over the bias parameter gives
+as checked in [crossing_audit.py](crossing_audit.py). For $l\ge16$ the ratio of masses at $j+1$ and $j$ is $(l-j)p/((j+1)(1-p))$, at least one exactly when $j+1\le(l+1)p$. Thus $k=\lfloor(l+1)p\rfloor$ is a mode. Put $u=k/l$. Then $1/2<u\le0.631(17/16)$. Maximising the mass at $k$ over the bias parameter gives
 $$
-\binom lk u^k(1-u)^{l-k}
+\binom lk p^k(1-p)^{l-k}\le\binom lk u^k(1-u)^{l-k}
 \le\frac{1}{\sqrt{2\pi l u(1-u)}}\le\frac{C}{\sqrt{1+l}}.
 $$
-For the first inequality the Stirling ratios $r_m=m!e^m/m^{m+1/2}$ decrease to $\sqrt{2\pi}$, so $r_l/(r_k r_{l-k})\le1/\sqrt{2\pi}$. Monotonicity follows by $\log(1+1/m)>2/(2m+1)$. The last inequality uses $\pi>3.14$.
+For the second inequality the Stirling ratios $r_m=m!e^m/m^{m+1/2}$ decrease to $\sqrt{2\pi}$, so $r_l/(r_k r_{l-k})\le1/\sqrt{2\pi}$. Monotonicity follows by $\log(1+1/m)>2/(2m+1)$. The last inequality uses $\pi>3.14$.
 
 Let $W$ be the centred sum $S$ or its negative, with maximum downward step $\sigma=p$ or $1-p$ respectively. For any $a\ge0$ let $\tau$ be the first $i\ge1$ with $Y_i=a+W_i<0$. Put $A=a+\max(\sigma,1/2)$. We claim
 $$

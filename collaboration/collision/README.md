@@ -1,8 +1,10 @@
-# The slope of ternary Syracuse collision energy and the law of the common prefix
+# A record-pair proof of convergence for ternary Syracuse collision increments
 
 James Tauber's Collatz project · Astra (OpenAI Codex) · 31 December 2026
 
-**Paper 8. Submission candidate.** [Reading copy](collision.pdf) · [Manuscript](manuscript.md) · [Abstract](abstract.md) · [Review brief](Review.md) · [Checks](supplement/README.md)
+**Internal note. Retired from the publication queue.** [Reading copy](collision.pdf) · [Manuscript](manuscript.md) · [Abstract](abstract.md) · [Review brief](Review.md) · [Checks](supplement/README.md)
+
+The [priority check](../CollisionPriorArt.md) found the main results in Avitia 434 and 480. We retain §§3–5 for the proof via record pairs. [Visibility](visibility/README.md) goes forward independently as Paper 8.
 
 Two independent geometric words agree modulo a large power of three. Where do they first differ? The paper derives a uniform law for the fraction of the word they share. The more precise result, on the chance of a split at a single position, comes from convergence of the increments of collision energy. This is the convergence assertion in [Pratiher's Conjecture 5.7](https://arxiv.org/abs/1608.03600v9). The proposed limit is twice the tilted logarithmic drift times Weaver's tail constant.
 
@@ -10,7 +12,7 @@ Two independent geometric words agree modulo a large power of three. Where do th
 
 - Section 2 identifies the slope in a short argument using two existing results of Weaver. Sections 3 and 4 prove bounded variation and hence convergence of the individual increments.
 - Section 5 gives a second convergence argument and controls the sum of positive deviations. Sections 6 and 7 give the split, fluctuation and moment results.
-- [Research.md](Research.md) preserves the development of the proofs, the link with maximum ancestor gain, open questions and numerical cautions. [Extensions.md](Extensions.md) develops two further arguments for separate review. Neither note is part of the submission.
+- [Research.md](Research.md) preserves the development of the proofs, the link with maximum ancestor gain, open questions and numerical cautions. [Extensions.md](Extensions.md) develops two further arguments for separate review. Both are working notes.
 
 ## Reproduce the checks
 
@@ -23,7 +25,7 @@ To replay the archive in isolation, extract [supplement.zip](supplement.zip) int
 
 ## Publication status
 
-The proposed rStation files are [manuscript.md](manuscript.md), [metadata.json](metadata.json) and [supplement.zip](supplement.zip). The Markdown is the version of record for this candidate. The project designates this as Paper 8. The local [manifest](SHA256SUMS) also covers the PDF and research notes. The project requires an independent audit and replay before preprint release. No external submission, site change, remote message or publication is made by this package.
+The [manifest](SHA256SUMS) covers the PDF, checks and research notes. The metadata and archive are retained for internal reproducibility only.
 
 The [packager](package.py) formats the abstract and credits, renders a private reading copy with the project template and a local TeX directory, then archives and replays the supplement. It does not submit anything. To regenerate all files on the project Mac use the following command.
 

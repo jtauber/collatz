@@ -268,7 +268,7 @@
     "Gemini",
     "Claude (CrossingWindowReview.md), no error in §§1–5"
    ],
-   "next": "Astra: K_* kink at 503,185 (Claude) or 4.10e5 (Gemini)? Prior-art paragraph vs rStation 91, 111, 117 unchecked; Paper 2 version 3 candidate with TightBarrier",
+   "next": "Claude to compare 91, 111 and 117. Switch bracketed in §1. Keep the two-crossing argument separate from Paper 2 v3 pending that check.",
    "site": "none"
   },
   {
@@ -343,7 +343,7 @@
     "Gemini §21.3",
     "Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced"
    ],
-   "next": "Astra: add the script for §5's \"separate calculation\" (the review reproduces it); no separate card",
+   "next": "Section 5 replay is in finite_cover_check.py. No separate card.",
    "site": "none"
   },
   {
