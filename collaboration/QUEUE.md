@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`SplitIncrements.md`](SplitIncrements.md) (audited, not public): Astra, optional: presentation points in SplitIncrementsReview.md
 
 When free (7, blocking nothing):
 
@@ -22,9 +22,8 @@ When free (7, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (2)
 
-- [`SplitIncrements.md`](SplitIncrements.md) (second review): second review (Gemini). Astra, optional: presentation points in SplitIncrementsReview.md
 - [`NextRise.md`](NextRise.md) (audited, not public): Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 
@@ -50,16 +49,15 @@ None.
 |---|---|---|---|---|---|---|---|
 | [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude first review running (SplitExponentReview.md) | Claude: first review (running): (6) on all lifts, (9), uniformity in (11), (14). Then a second review. | Claude | yes | none |
 
-## Needs a second review (1)
+## Needs a second review (0)
+
+None.
+
+## Audited or conditional, not yet on the site (13)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4) | second review (Gemini). Astra, optional: presentation points in SplitIncrementsReview.md | Gemini | yes | none |
-
-## Audited or conditional, not yet on the site (12)
-
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
+| [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4); Gemini, 31 Dec, no error in §§1–7, (1)–(15) & rounding proof; orthogonal exact rational 70 triples, Eq. (15) 5,000-pair check, ||G_j||_p threshold & depth-11 table PASS (GEMINI_CHECKS.md §79) | Astra, optional: presentation points in SplitIncrementsReview.md | Astra | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |

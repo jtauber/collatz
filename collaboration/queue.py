@@ -12,6 +12,7 @@ does not show when the note is rendered:
     site: none | results#id | papers#paper-N | frontier#anchor
     kind: paper                (optional: a manuscript, not a note)
     collects: note paths       (optional, for a paper: the notes it gathers, separated by commas)
+    number: N                  (optional, for a paper: its site paper number, once it has one)
     -->
 
 Notes written before headers existed are described in queue.json instead; a header in the note
@@ -23,7 +24,8 @@ how far they have gone, from the site's own data (site/data/papers.json): on the
 card or the Frontier page), in a paper posted as a preprint and awaiting rStation, or in a paper
 published on rStation. A manuscript with `kind: paper` sits in its own column, "Paper in
 preparation", from the first draft through the review of the manuscript until it is posted as a
-preprint; the notes it `collects:` say so on their cards. It also lists any note by Astra that is in neither place, and says whether
+preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
+`number:` line or from a papers#paper-N on its site line, shows that number in a large circle. It also lists any note by Astra that is in neither place, and says whether
 each note is committed.
 
 A note that a card on the site's Results page cites (site/data/results.json) counts as on the site
@@ -47,7 +49,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
-KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects"}
+KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
@@ -73,7 +75,8 @@ def header(path: Path) -> dict | None:
             "claim": h.get("claim", ""), "promise": int(h["promise"]) if h.get("promise", "").isdigit() else None,
             "reviews": [r.strip() for r in h.get("reviews", "").split(";") if r.strip()],
             "next": h.get("next", ""), "site": h.get("site", "none"), "kind": h.get("kind", "note"),
-            "collects": [c.strip() for c in h.get("collects", "").split(",") if c.strip()], "source": "header"}
+            "collects": [c.strip() for c in h.get("collects", "").split(",") if c.strip()],
+            "number": h.get("number", "") if h.get("number", "").isdigit() else "", "source": "header"}
 
 
 def site_cards() -> dict[str, list[str]]:
@@ -335,6 +338,9 @@ background:color-mix(in srgb,var(--m) 25%,transparent)}
 .promise.unknown{color:var(--soft);letter-spacing:0}
 .author{padding:0 7px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
 .claim{margin:0 0 6px;font-size:.9rem}
+.head{display:flex;align-items:flex-start;gap:10px}
+.pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;margin:1px 0 6px;border-radius:50%;border:2.5px solid var(--c);
+background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .files,.next,.meta{margin:4px 0 0;font-size:.78rem;color:var(--soft)}
 .files a{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 ul.reviews{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
@@ -349,7 +355,7 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 @media (max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(4n)::after{display:none}}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
 .board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}}
-@media (forced-colors:active){.card.p5{border-width:4px}.card.p4{border-width:3px}.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
+@media (forced-colors:active){.pnum{border-color:CanvasText}.card.p5{border-width:4px}.card.p4{border-width:3px}.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
 """
 
 JS = """
@@ -420,14 +426,17 @@ def card(e: dict, stage: str) -> str:
     for r, badge, num in e.get("papers", []):
         if num:
             meta.append(f'rStation <a href="https://rstation.ai/problems/collatz/papers/{num}">{num}</a>')
-        elif badge:
-            meta.append(f"Paper {esc(r.removeprefix('paper-'))}: {esc(badge)}")
-    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"]]).lower()
+        elif badge not in ("", "preprint"):  # the circle gives the number and the column the stage
+            meta.append("Under review at rStation" if badge == "review" else f"Paper {esc(r.removeprefix('paper-'))}: {esc(badge)}")
+    numbers = list(dict.fromkeys(([str(e["number"])] if e.get("number") else []) + [r.removeprefix("paper-") for r, _, _ in e.get("papers", [])]))
+    circles = "".join(f'<span class="pnum" title="Site paper {esc(n)}" aria-label="Paper {esc(n)}">{esc(n)}</span>' for n in numbers)
+    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers)]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
     return (f'<li class="card{medal}" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
             f'data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
-            f'<p class="claim">{esc(e["claim"])}</p><p class="files">{files}</p>{reviews}{nxt}'
+            + (f'<div class="head">{circles}<p class="claim">{esc(e["claim"])}</p></div>' if circles else f'<p class="claim">{esc(e["claim"])}</p>')
+            + f'<p class="files">{files}</p>{reviews}{nxt}'
             + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</li>")
 
 

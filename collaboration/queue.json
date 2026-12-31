@@ -241,7 +241,8 @@
     "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
    "next": "Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)",
-   "site": "none"
+   "site": "none",
+   "number": "2"
   },
   {
    "paths": [
