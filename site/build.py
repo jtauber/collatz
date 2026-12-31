@@ -402,9 +402,14 @@ def results(name: str) -> str:
                          + "".join(f"<p>{x}</p>" for x in r.get("context", []))
                          + f'<p class="sure">{r["checked"]} {r["status"]}</p>'
                          f'<p class="links">Sources: {links}</p></li>')
+        # a short index by topic above the cards, so a reader can jump to one
+        topics: dict[str, list[str]] = {}
+        for r in data["results"]:
+            topics.setdefault(r["topic"], []).append(f'<li><a href="#{r["id"]}">{r["title"]}</a></li>')
+        index = "".join(f'<div><p class="kicker">{t}</p><ul>{"".join(items)}</ul></div>' for t, items in topics.items())
     except (OSError, ValueError, KeyError) as problem:
         raise SystemExit(f"Not built. {path.name} (results): {problem}")
-    return f'<ol class="papers">{"".join(cards)}</ol>'
+    return f'<nav class="result-index" aria-label="Results on this page">{index}</nav><ol class="papers">{"".join(cards)}</ol>'
 
 
 def proofs(name: str) -> str:
