@@ -53,3 +53,8 @@ Restated from rStation 493 v1 (Joseph Avitia, 29 December 2026), as read by Clau
 * **Change of sampling, Proposition 3.1 (17).** For V ≥ 0, E_*[1_{A_n}·V(w_n, Y_n)] = ∫ over {L = n} of G(y)²·V(W(y), y) dπ(y). Here * means p = p₀.
 
 So 493's G is our M. Its C is the integer-target constant for y/m(y) under the shortcut map.
+
+## Addendum, 31 Dec about 18:35 UTC: 178's orbit-counting lemma
+
+The proof of 178 v1 (14) contains the lemma behind transfer.md (2): in a union of N complete orbits, the number of states in an interval I is at most |T^b(I)| + 2Nb. I read it myself. So transfer.md (1), which combines this lemma with the first-passage count, rests on a known ingredient; the transfer card credits it. The full comparison of exits.md with 176 and 178 is in [ExitsPriorArt.md](ExitsPriorArt.md).
+
