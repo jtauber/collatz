@@ -1,0 +1,5 @@
+n=10 w=1: tail pairs 26, with P_(i,a) odd 24; all shifts have v2 = i and g_t = g_s(.+h); eight-lift sums zero; odd P: no zero, every orbit has length 2^(n+3-i) and >= 28 negative sites (claim: 2); even P with a zero somewhere: 2
+n=10 w=3: tail pairs 26, with P_(i,a) odd 24; all shifts have v2 = i and g_t = g_s(.+h); eight-lift sums zero; odd P: no zero, every orbit has length 2^(n+3-i) and >= 14 negative sites (claim: 2); even P with a zero somewhere: 2
+n=13 w=1: tail pairs 619, with P_(i,a) odd 592; all shifts have v2 = i and g_t = g_s(.+h); eight-lift sums zero; odd P: no zero, every orbit has length 2^(n+3-i) and >= 8 negative sites (claim: 2); even P with a zero somewhere: 27
+n=13 w=3: tail pairs 619, with P_(i,a) odd 592; all shifts have v2 = i and g_t = g_s(.+h); eight-lift sums zero; odd P: no zero, every orbit has length 2^(n+3-i) and >= 6 negative sites (claim: 2); even P with a zero somewhere: 27
+PASS

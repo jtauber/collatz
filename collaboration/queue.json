@@ -381,13 +381,14 @@
     "HalvingPriorArt.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Priority check on the matching halving exponent",
    "promise": 2,
    "reviews": [
-    "Gemini"
+    "Gemini",
+    "Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source"
    ],
-   "next": "second review",
+   "next": "",
    "site": "none"
   },
   {
@@ -565,13 +566,14 @@
     "first-drop/onebit/meeting.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "The two votes at the same endpoint",
+   "state": "conditional",
+   "claim": "The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1) and the formula for U_L proved; the order j/(nL) in (3) and the §4 tail law rest on prefix.md, and (4) also on curve.md §5 (both awaiting first review)",
    "promise": 3,
    "reviews": [
-    "Gemini §38, proof checks and byte-exact replay"
+    "Gemini §38, proof checks and byte-exact replay",
+    "Claude (MeetingReview.md), no error in §§1–5"
    ],
-   "next": "second review (Claude, running): (1)–(4) and the last common count estimates",
+   "next": "waits for the first reviews of prefix.md and curve.md; Astra: G2 in MeetingReview.md (replace the curve.md step by P ≥ C(m,u)/m and Hoeffding) and the two implicit steps in G3",
    "site": "none"
   },
   {

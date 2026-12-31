@@ -1,0 +1,14 @@
+p = log_3 2 = 0.630929753571457437099527114343
+eps = (1-p)/2 = 0.184535123214271281450236442829;  1-p-eps-eps = 0.0
+(p+eps) = (1+p)/2 = 0.815464876785728718549763557171; Hoeffding exponent 2 eps^2 = 0.068106423399412567203
+
+all 262 ties 5..1002: c_(n-1) = k-1; terminal heights in [0.41657526, 2.4135627] (log2(4/3) = 0.4150375, log2(16/9)+log2 3 = 2.4150375)
+bridge mass times m^(3/2) over all ties 5..1002 and both cells: [1.02744, 4.81772]; P_(m,u) >= C(m,u)/m at every tie: True
+
+exceptional fraction / Pr(R > L), maximised over j >= delta n (delta = 0.1, 0.25):
+  n=102: 1069.5 (delta 0.1), 57.941 (delta 0.25)
+  n=251: 611.37 (delta 0.1), 4.7286 (delta 0.25)
+  n=503: 230.37 (delta 0.1), 0.025575 (delta 0.25)
+  n=701: 59.279 (delta 0.1), 0.00015691 (delta 0.25)
+  n=1002: 4.6984 (delta 0.1), 9.4147e-8 (delta 0.25)
+done
