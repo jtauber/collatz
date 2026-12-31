@@ -1,0 +1,37 @@
+Exact twelfth moments and the section 4 sample bound, l <= 9
+  l=1: 2 classes, 0.0 s
+  l=2: 4 classes, 0.0 s
+  l=3: 7 classes, 0.0 s
+  l=4: 11 classes, 0.0 s
+  l=5: 17 classes, 0.0 s
+  l=6: 24 classes, 0.0 s
+  l=7: 33 classes, 0.0 s
+  l=8: 45 classes, 0.0 s
+  l=9: 58 classes, 0.2 s
+max W int|B|^12 over all classes and subclasses, l <= 9: 1.194e-02 (bound 64)
+max relative distance of E12 from an integer: 1.84e-15
+1725 grid tests; max sum/(W||D||^2 + 2||D|| ||D'||) = 1.0000; max sum/((1+24 pi l) W ||D||^2) = 0.0131
+
+Trivial bound W P m^11 >= W int|B|^12, worst class for each l <= 18
+  l= 1: max W P m^11 = 1.194e-02
+  l= 2: max W P m^11 = 1.425e-04
+  l= 3: max W P m^11 = 1.701e-06
+  l= 4: max W P m^11 = 2.225e-08
+  l= 5: max W P m^11 = 2.297e-08
+  l= 6: max W P m^11 = 6.493e-09
+  l= 7: max W P m^11 = 9.023e-10
+  l= 8: max W P m^11 = 8.769e-11
+  l= 9: max W P m^11 = 9.055e-11
+  l=10: max W P m^11 = 4.010e-11
+  l=11: max W P m^11 = 1.015e-11
+  l=12: max W P m^11 = 3.142e-12
+  l=13: max W P m^11 = 2.743e-12
+  l=14: max W P m^11 = 1.326e-12
+  l=15: max W P m^11 = 4.164e-13
+  l=16: max W P m^11 = 4.370e-13
+  l=17: max W P m^11 = 2.844e-13
+  l=18: max W P m^11 = 1.256e-13
+
+All assertions passed in 1.3 s.
+
+# /usr/bin/time -l (nice -n 10): 1.50 real 1.28 user 0.06 sys; peak RSS 42467328 bytes

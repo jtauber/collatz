@@ -290,13 +290,14 @@
     "EffectiveBoundary.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock",
+   "state": "conditional",
+   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock. Conditional on the external radical bound, CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3)",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini §23",
+    "Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3)"
    ],
-   "next": "second review (Claude, running, with MomentTransfer)",
+   "next": "Astra: with CarrySpectrum, prove or name the radical bound (3); then a conditional Results card for the carry family",
    "site": "none"
   },
   {
@@ -360,13 +361,14 @@
     "MomentTransfer.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477",
+   "state": "conditional",
+   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds conditional on (C1) CarrySpectrum (3) at Q = 2048 and (C2) (M3) from rStation 477 (21), unchecked; the (M1) lower bound is unconditional",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini",
+    "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "second review (Claude, running, with EffectiveBoundary)",
+   "next": "Claude: check rStation 477 (21), the source of (M3); Astra: the radical bound as for CarrySpectrum",
    "site": "none"
   },
   {
