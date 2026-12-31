@@ -1,0 +1,35 @@
+B: shape classes tested 131
+E: n=10 s=3 q=2 delta=1.0 x0=931152781: 226 shapes, max count/majorant 0.4200
+E: n=12 s=3 q=2 delta=1.0 x0=414927987: 847 shapes, max count/majorant 0.4207
+E: n=12 s=4 q=2 delta=1.5 x0=867344458: 674 shapes, max count/majorant 0.4253
+E: n=13 s=4 q=2 delta=2.0 x0=824697731: 1625 shapes, max count/majorant 0.4253
+E: n=14 s=4 q=2 delta=2.0 x0=359371426: 1748 shapes, max count/majorant 0.4251
+E: n=12 s=4 q=1 delta=1.0 x0=114011101: 164 shapes, max count/majorant 0.3452
+
+PASS     2046 ok   0 bad  A affine identity 2^l T^l x = 3^q x + F
+PASS    32766 ok   0 bad  A W >= max(2^l, 3^q)
+PASS    32766 ok   0 bad  A F <= l W
+PASS    32766 ok   0 bad  A F = 3^v F_L + 2^e F_R
+PASS    32766 ok   0 bad  A D = lambda v - r >= 0
+PASS    32766 ok   0 bad  A right part starts with a one (or is empty)
+PASS      626 ok   0 bad  A shape class is a Cartesian product
+PASS     4095 ok   0 bad  C F_R = 2^r sum 3^(m-1) 2^(-s_m) exactly
+PASS     4095 ok   0 bad  C last success at position r (no trailing zeros)
+PASS    13874 ok   0 bad  B F1+F2 determines source, left and gap sums
+PASS      131 ok   0 bad  B law 1: collisions <= binary source collision mod 2^l
+PASS      131 ok   0 bad  B law 2: collisions <= left mod 2^e times gap mod 3^v
+PASS      300 ok   0 bad  D source angle = sum of piece angles + suffix angle (mod 1)
+PASS    10568 ok   0 bad  E Fejer real part is real
+PASS     5284 ok   0 bad  E law 1: count <= Fejer majorant (signed)
+PASS     5284 ok   0 bad  E law 1: count <= Fejer majorant (absolute)
+PASS     5284 ok   0 bad  E law 2: count <= Fejer majorant (signed)
+PASS     5284 ok   0 bad  E law 2: count <= Fejer majorant (absolute)
+PASS    16764 ok   0 bad  E sampling inequality with 1/separation in place of W
+PASS     4372 ok   0 bad  E sampling inequality (separation >= 1/W)
+PASS      152 ok   0 bad  F C <= 2^j ((3/2)^w - 1)
+PASS      333 ok   0 bad  F images at time j fit in 2^(n+lambda w-j) + (3/2)^j + 2 integers
+
+Elapsed 3.6 s
+real 3.66
+user 3.51
+sys 0.06

@@ -8,10 +8,11 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (2)
+### Astra (3)
 
 - [`window-finite/`](window-finite/) (audited, not public): Astra: optional presentation fixes from WindowV3Review.md and re-freeze; then Claude bundles 518 v3 and Gemini replays; rStation at the slot after Paper 8 (James confirmed)
 - [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) (audited, not public): waits for the first reviews of prefix.md and curve.md; Astra: G2 in MeetingReview.md (replace the curve.md step by P ≥ C(m,u)/m and Hoeffding) and the two implicit steps in G3
+- [`FourPiece.md`](FourPiece.md) (on the site or in a paper): Astra: the two compressed steps filled in FourPieceReview.md (|d| < 2·3^(j−q); R_{m+j} ≤ K_m R_j)
 
 ### Gemini (3)
 
@@ -19,17 +20,16 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (17)
+### Claude (16)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
-- [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (first review): First review — verify both sides of the uniform total variation bound, including j close to n
+- [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (first review): first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it
 - [`CarryRenewal.md`](CarryRenewal.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`MultiPathCrossing.md`](MultiPathCrossing.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`MultiPathRecordTV.md`](MultiPathRecordTV.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`SingletonBarrier.md`](SingletonBarrier.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`FourPiece.md`](FourPiece.md) (second review): second review (Claude, running)
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review
 - [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (second review): second review
@@ -59,7 +59,7 @@ Nothing waiting.
 | [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | none | First review of §§2–6, especially the truncation in §4, the use of Avitia 480 (39) and the estimate following (42), and the Bayes limit with h observed trits. Check priority against later work. | either reviewer | yes | none |
 | [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the limiting phase curve and the passage to the distribution of population ratios | Claude | yes | none |
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the two-walk lower bound, jump sizes and box dimension 2/5 | Claude | yes | none |
-| [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | Gemini §38 checked ingredients for sharp.md only | First review — verify both sides of the uniform total variation bound, including j close to n | Claude | yes | none |
+| [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it | Claude | yes | none |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery | either reviewer | yes | none |
 | [`CarryRenewal.md`](CarryRenewal.md) | Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
 | [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) | A deep finite suffix certificate: 16-bit continuation uniformity at n = 512 | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
@@ -72,11 +72,10 @@ Nothing waiting.
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | First review — check the gap in the population ratios for all ties after 67 and both finite comparisons | either reviewer | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling | either reviewer | yes | none |
 
-## Needs a second review (7)
+## Needs a second review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`FourPiece.md`](FourPiece.md) | Four odd-count stops at a variable second observation time | 3 | Gemini | second review (Claude, running) | Claude | yes | none |
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | Claude | yes | none |
@@ -99,7 +98,7 @@ Nothing waiting.
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 
-## On the site or in a paper (23)
+## On the site or in a paper (24)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -112,6 +111,7 @@ Nothing waiting.
 | [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits |  | – | yes | results#survivor-sharp |
 | [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression: (A), (B) and the halving bound, §§1–5 with every constant (nontrivial t ≥ 1 only from log n ≈ 140,010) | 3 | Gemini; Claude (CrossingWindowReview.md), no error in §§1–5 |  | – | yes | results#crossing-window |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock. Uses the effective abc theorem log_radical_bound (openai/math d8a83e95f278, Lean; Sutherland's verification), CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) and using the published moment estimate 477 (21) | 3 | Gemini §23; Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3) |  | – | yes | results#carry-radical |
+| [`FourPiece.md`](FourPiece.md) | Four odd-count stops at a variable second observation time: 0.936602 at h = 12n using only the effective abc theorem (3) at Q = 2048; 0.933445 at 12n and 0.933441 at 16n with Q = 2^18 and the ternary value of Avitia 448 (26) (not recomputed here) | 3 | Gemini; Claude (FourPieceReview.md), no error in §§1–3 | Astra: the two compressed steps filled in FourPieceReview.md (|d| < 2·3^(j−q); R_{m+j} ≤ K_m R_j) | Astra | yes | results#carry-radical |
 | [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds use the effective abc theorem, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 |  | – | yes | results#carry-radical |
 | [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(6), with §4 (6) via the audited CrossingWindow | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment. | – | yes | results#carry-radical, results#crossing-window (cited by the card) |
 | [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, full second review (§64) |  | – | yes | results#survivor-bands |

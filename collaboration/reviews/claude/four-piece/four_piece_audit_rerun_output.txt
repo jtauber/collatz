@@ -1,0 +1,19 @@
+8190 exact checks of the cut and ternary identity
+9/9 3 steps, exponent ceiling in 1e-12 units 939842180721
+9/9 6 steps, exponent ceiling in 1e-12 units 938303071746
+9/9 9 steps, exponent ceiling in 1e-12 units 938261175768
+9/11 3 steps, exponent ceiling in 1e-12 units 938236431531
+9/11 6 steps, exponent ceiling in 1e-12 units 936644943814
+9/11 9 steps, exponent ceiling in 1e-12 units 936601237755
+16/25 3 steps, exponent ceiling in 1e-12 units 935975809221
+16/25 6 steps, exponent ceiling in 1e-12 units 933543595382
+16/25 9 steps, exponent ceiling in 1e-12 units 933444888174
+16/25 12 steps, exponent ceiling in 1e-12 units 933440871893
+2 9 local primitive upper in 1e-12 units 44635365
+3 9 local primitive upper in 1e-12 units 15353682232
+2 16 local primitive upper in 1e-12 units 15891804
+3 11 local primitive upper in 1e-12 units 8023040369
+Depth 25 at three is imported from 448 (26), never recomputed here.
+real 16.54
+user 15.94
+sys 0.25
