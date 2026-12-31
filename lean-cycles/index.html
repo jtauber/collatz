@@ -11,16 +11,16 @@
 <meta property="og:title" content="The cycle bound in Lean">
 <meta property="og:description" content="The case-tree checker, rewritten with exact integers, proved sound in Lean 4 and run by Lean&#x27;s kernel. It proves K ≥ 72,057,431,991 with every step checked by machine, and shows how far the kernel can take the search. The same library proves that no nontrivial cycle climbs 91 times or fewer, and, from the kernel&#x27;s own check of every number below 2³⁶, 40 times or fewer with no hypothesis at all.">
 <meta property="og:url" content="https://jtauber.github.io/collatz/lean-cycles/">
-<meta property="og:image" content="https://jtauber.github.io/collatz/card.png?8367bdb1fced125521bb2c25d82061cf">
+<meta property="og:image" content="https://jtauber.github.io/collatz/card.png?fe11eb905ecb3d56495fbb9053fa77b7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 98 times, proved in Lean with no hypothesis, and 141 times if every n below 2⁷¹ reaches 1.">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/collatz/site.css?038638c0c73eaf2ca7a6fee171c8e38e">
+<link rel="stylesheet" href="/collatz/site.css?abd1085190c3a6002101630ee6fbf32b">
 <script src="/collatz/player.js?7ad2552b290d1952f96f823836f06394"></script>
 
 
@@ -46,18 +46,18 @@
   <p class="group-title">Tutorial</p>
   <ol>
   <li><a href="/collatz/learn/">Start here</a></li>
-  <li><a href="/collatz/learn/game/"><span class="num">1</span>The 3n + 1 game</a></li>
-  <li><a href="/collatz/learn/parity/"><span class="num">2</span>Odd and even steps</a></li>
-  <li><a href="/collatz/learn/cycles/"><span class="num">3</span>What a cycle would look like</a></li>
-  <li><a href="/collatz/learn/product/"><span class="num">4</span>Going round a cycle</a></li>
-  <li><a href="/collatz/learn/powers/"><span class="num">5</span>Powers of 2 and 3</a></li>
-  <li><a href="/collatz/learn/fractions/"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
-  <li><a href="/collatz/learn/size/"><span class="num">7</span>Why a cycle would be enormous</a></li>
-  <li><a href="/collatz/learn/climbs/"><span class="num">8</span>Climbs and falls</a></li>
-  <li><a href="/collatz/learn/few-climbs/"><span class="num">9</span>Cycles with few climbs</a></li>
-  <li><a href="/collatz/learn/density/"><span class="num">10</span>Almost every number drops</a></li>
-  <li><a href="/collatz/learn/lean/"><span class="num">11</span>Proofs a computer checks</a></li>
-  <li><a href="/collatz/learn/frontier/"><span class="num">12</span>How the new bounds work</a></li>
+  <li><a href="/collatz/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/collatz/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/collatz/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/collatz/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/collatz/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/collatz/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/collatz/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/collatz/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/collatz/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/collatz/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/collatz/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/collatz/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
   </ol>
   </div><div class="group">
   <p class="group-title">Results</p>
@@ -86,7 +86,7 @@
   <li><a href="/collatz/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-30T23:13:49Z">30 Dec 2026, 23:13 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T01:18:58Z">31 Dec 2026, 01:18 UTC</time></span><span>Site updated <time datetime="2026-12-31T01:18:58Z">31 Dec 2026, 01:18 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -439,7 +439,7 @@
 </svg>
 <figcaption>The fewest climbs (runs) that a nontrivial cycle can have, against the verification bound X₀ (log scale): by the route proved in Lean (Hercher&#x27;s Theorem 21 in our form, with the climbs outside its window charged four at a time, on the strip of lattice points), and by Hercher&#x27;s full method (every published test, his Theorem 14 included, run in Python with the measure proved in Lean). The thin lines mark where Lean proves it: from the kernel&#x27;s own checks, to 2<sup>28</sup> (31 climbs), 2<sup>31</sup> (35), 2<sup>36</sup> (41) and 2<sup>38</sup> (44), and assuming a verification, at Simons and de Weger&#x27;s 5·2<sup>60</sup> (78), Hercher&#x27;s 695·2<sup>60</sup> (92), Barina&#x27;s 2<sup>71</sup> (92) and 2<sup>77</sup> (102), which nobody has reached yet. Elsewhere the lines show what the same methods would give. Neither line is always lower: the Lean line charges a few climbs outside the window more tightly than Hercher&#x27;s Theorem 14, while his sharper floors inside the window, and his charge for long stretches, win elsewhere. The long flat stretches end where a fraction N/K very close to log₂ 3 has to be ruled out, since a cycle with those N and K would have 2^N and 3^K unusually close: for example K = 397,573,379 at 2^33.6, K = 6,586,818,670 at 2^37.1, K = 130,441,933,147,714,940 at 2^59.0, and the denominators of the 43rd and 45th convergents at 2^73.8 and 2^81.1. Each step is at the least multiple of 0.01 bits that suffices, computed by cycles/lean_hcert.py with quads (Lean) and cycles/run_mcycles.py (Hercher); RESULTS.md gives the commands.</figcaption></figure>
 <p><code>mmusson/collatz</code> checks every <span class="m"><span class="nw"><var>n</var> &lt; 293,601,280</span></span> in the kernel, a little beyond <span class="m"><span class="nw short">2<sup>28</sup></span></span>, with a residue sieve of its own. From that it proves the same <span class="m"><span class="nw short"><var class="in">K</var> ≥ 47,468</span></span> with no hypothesis, so here that bound is an independent check; the longer checks go beyond it. For climbs it proves that at most two is trivial, and, at <span class="m"><span class="nw short">2<sup>24</sup></span></span>, that the lap from the least member has at least 18 runs or at least 225,644,606 odd steps. As far as we know, <code>mcycle_bound_uncond</code> is the first bound in Lean with no hypothesis on the climbs of every cycle beyond two.</p>
-<p>Since then, climbs charged two and three at a time have taken the same check to <span class="m"><span class="nw short">2<sup>38</sup></span></span> much further: Lean now proves at least 98 climbs with no hypothesis, and 141 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, using five four-climb caps from <code>duyvt6663/collatz</code>. That work is on <a href="../frontier/">the frontier</a>.</p>
+<p>Since then, climbs charged two and three at a time have taken the same check to <span class="m"><span class="nw short">2<sup>38</sup></span></span> much further: Lean now proves at least 99 climbs with no hypothesis, and 142 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, using four four-climb caps from <code>duyvt6663/collatz</code> and a five-climb cap by Gemini. That work is on <a href="../frontier/">the frontier</a>.</p>
 <h2 id="the-lean-development">The Lean development</h2>
 <figure class="diagram" role="img" aria-label="The files of the Lean cycle proofs and the result each one ends with. An arrow points from a file to a file that uses it. Barina&#x27;s verification enters only as a hypothesis of the final theorems, except in Uncond and the optional Uncond31, Uncond33, Uncond36 and Uncond38, where the kernel&#x27;s own check below 2²⁸ (or 2³¹, 2³³, 2³⁶, 2³⁸) takes its place. Classic runs the same proofs from the smaller verifications that Eliahou, Simons and de Weger, and Hercher assumed. Pairs charges the climbs outside Hercher&#x27;s window two at a time, for one more climb at 2²⁸, and Quads four at a time, for two more at 2³⁸. Musson is copied from mmusson/collatz."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-ffc8cfc4" width="1058" height="1343.4" viewBox="0 0 1058 1343.4">
 <style>
