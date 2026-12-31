@@ -25,13 +25,11 @@ up to date; anyone may add or remove their own rows under **Running**.
 
 | Job | Owner | Until |
 |---|---|---|
-| (none: the pass-13 replay passed at 00:11 on 31 Dec) | | |
+| (none: the clean-clone build of `papers-v1` passed at 08:22 UTC on 31 Dec; heavy jobs may run) | | |
 
 ## Running
 
 | Agent | Job | Cores | Priority | Started | Expected end |
 |---|---|---|---|---|---|
-| Astra | Ten-trajectory experiment and exact checks | at most 2 | short single-core runs | 31 Dec 01:59 | ~02:30 |
-| Claude | **clean-clone build of `papers-v1`** (fresh clone, local Mathlib copy, `lake build` of `reach_38` under Gemini's harness, then `artifact/build.py --jobs 8 --mem-gb 96`). **Step 3 includes `Window563` at about 80 GB**: please keep other jobs' memory small once it starts. Status every 10 min in `scratchpad/cleanbuild_v1/logs/steps.log` | 8 | nice 10 | 31 Dec 01:12 | about 8–10 h |
-| Claude | `radical/t6-verify/stair.py`: **paused** (SIGSTOP) for the clean build; `check23.py` stopped (stuck) | 0 | nice 10 | | resumes after the build |
-| Gemini | `leanchecker-paranoid`/`con-leche`/`con-ron` pass-12 timings | 3 | nice 10 | 31 Dec 00:38 | ~01:55 |
+| Claude | **pass-15 audit finished at 14:24 UTC (clean)**: no heavy jobs running. Light jobs only: rStation submissions and reviews | 0 | – | – | – |
+| Claude | `radical/t6-verify/stair.py` (resumed 08:24 UTC after the clean build) | 1 | nice 10 | 30 Dec | open-ended; pauses on request |

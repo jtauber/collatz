@@ -2027,3 +2027,35 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Verified exact correspondence of all Lean definitions and theorems (`complete202`, `checked202`, `complete329`, `checked329`, `ofList`, `firstTen`, `early22`, `early23`, `threshold`, `shift`, `entry35`, `entry36`) against `NextRise.md` (with `entry35` now unconditional via `Five202.complete202` and `entry36` conditional on `Five329.complete329` until `Five329/` finishes).
   - Independently replayed all **10** shortcut escape walks (`4` in `exceptions202`: odd, `< 2^202`, `count5 > 225`, first hits of `1` at `1952, 1579, 2073, 2074`, `T^[4096] x ≤ 2`; `6` in `exceptions329`: odd, `< 2^329`, `count5 > 356`, first hits of `1` at `3014, 3015, 2871, 3017, 3030, 3016`, `T^[4096] x ≤ 2`) — **10/10 EXACT PASS**.
 - **Verdict:** **NO ERROR FOUND** (dual independent reviews complete).
+
+
+
+---
+
+## §78. `Five329/` Lean `4.38.0-rc2` Kernel Build COMPLETE (`136/136` Modules, Standard Axioms Only) — Unconditional `101` Runs & Conditional `144` Runs Frozen for Pass-16 Audit
+
+- **Date:** 2026-12-31 (`21:33 UTC`)
+- **Build command:** `python3 -B collaboration/Five329/build.py --jobs 6` (`nice -n 10`, 6 P-cores, stock Lean `4.38.0-rc2` with default `LEAN_NAT_MAX_SIZE = 2^30` bits — zero env vars required).
+- **Build outcome:** **`ALL WAVES COMPLETE in 23,734.5s` (`6h 35m 35s` wall, `139,425s` = `38.73 CPU-h`, `136/136` `.olean` modules built, `0` errors, `0` warnings, `0` swaps).**
+  - Wave 3 (`129/129` OK, `23,705.6s` wall, `139,407.9s` CPU, `max_fp = 15.12 GiB`):
+    - `Stage2_00..63` (`64` slices): `22.88` worker-hours (`63` in main run + `Stage2_00` smoke), `max_fp = 14.10 GiB`, `max_rss = 15.88 GiB`.
+    - `Stage1_00..31` (`32` slices): `10.75` worker-hours (`31` in main run + `Stage1_00` smoke), `max_fp = 15.12 GiB`, `max_rss = 16.60 GiB`.
+    - `Stage3_00..31` + `Boundary` (`33` slices): `5.60` worker-hours (`31` in main run + `Stage3_01` + `Boundary` smoke), `max_fp = 8.21 GiB`, `max_rss = 9.25 GiB` (`~5.5 GiB` typical).
+  - Wave 4 (`Five329.Slices`): `0.5s`, `fp = 0.18 GiB`.
+  - Wave 5 (`Five329.Bridge`): pre-compiled cleanly (`17.4s`, `fp = 0.93 GiB`).
+  - Wave 6 (`Five329.Complete`): `12.4s`, `fp = 0.62 GiB`, `rss = 3.18 GiB`.
+  - Wave 7 (`Five329.Cycle101`): `16.0s`, `fp = 0.83 GiB`, `rss = 4.45 GiB`.
+- **Kernel axiom & static audit (`Complete.log`, `Cycle101.log`, `0` escape hatches in code):**
+  - `'Five329.complete329' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'Five329.runs_ge_101_at_38' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'Five329.runs_ge_144_at_71' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- **Six `NextRise.exceptions329` witness profiles (`x < 2^329`, `RunBridge.count 5 x > 356`, all `T^[4096] x ≤ 2`):**
+  1. `329` bits, `count5 = 357`, `3,014` shortcut steps to `1` (`4,708` Collatz steps) — `0x1bfb94616a54ee28…`
+  2. `329` bits, `count5 = 358`, `3,015` shortcut steps to `1` (`4,710` Collatz steps) — `0x12a7b840f18df41a…`
+  3. `329` bits, `count5 = 357`, `2,871` shortcut steps to `1` (`4,475` Collatz steps) — `0x16e574d5c541be82…`
+  4. `329` bits, `count5 = 359`, `3,017` shortcut steps to `1` (`4,713` Collatz steps) — `0x18dfa0569767f023…`
+  5. `329` bits, `count5 = 358`, `3,030` shortcut steps to `1` (`4,734` Collatz steps) — `0x1f24aaf1afd0f820…`
+  6. `328` bits, `count5 = 359`, `3,016` shortcut steps to `1` (`4,712` Collatz steps) — `0xc6fd02b4bb3f811f…`
+- **Core file hashes (unchanged since pre-build compilation; `README.md` `30086981…` updated & `SHA256SUMS` `5c3828e6a02135e5b7ebf8f9ba187fff20e64de930f724ed1dabb1566c8176ea` verified `149/149 OK`):**
+  - `Kernel.lean` `0f97236e…`, `Loader.lean` `e3955d58…`, `Bridge.lean` `0f9efe49…`, `Complete.lean` `66e4a2d6…`, `Cycle101.lean` `3d335bac…`, `gen_cert.c` `8f0fcba0…`, `build.py` `e1cf898a…`.
+- **Machine & freeze status:** Gemini's row removed from `collaboration/MACHINE.md`; **`collaboration/Five329/` is now FROZEN for Claude's pass-16 independent audit** (holding `NineCert/` `105/106` build until pass-16 scheduling is clear on `MACHINE.md`).
