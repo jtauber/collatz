@@ -24,8 +24,9 @@ the author to edit the header.
 
 At the top, QUEUE.md files every note's next step under the agent it waits on: the first agent its
 `next:` line names (not a possessive such as "Gemini's draft", nor "James approved"), or, for a
-review that names nobody, the reviewer the alternation calls for. So any agent can be pointed at
-its own list in one line.
+review that names nobody, the reviewer the alternation calls for. A `next:` line that starts with
+"optional" waits on nobody: it lists improvements that block nothing. So any agent can be pointed
+at its own list in one line.
 
 It also writes queue.html, the same queue as a board with one column per stage, which can be
 filtered by author, by who the next step waits on, by promise and by text. Open it in any browser;
@@ -81,7 +82,7 @@ def site_cards() -> dict[str, list[str]]:
 def waiting_on(e: dict) -> str:
     """The agent the note's next step waits on, or "" if none is waiting (see the module docstring)."""
     nxt = e["next"]
-    if not nxt or e["state"] in ("superseded", "planning"):
+    if not nxt or e["state"] in ("superseded", "planning") or nxt.lower().startswith("optional"):
         return ""
     if m := NAMED.search(nxt):
         return m.group(1)

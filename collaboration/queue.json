@@ -458,7 +458,7 @@
    ],
    "author": "Astra",
    "state": "audited",
-   "claim": "A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (second review pending)",
+   "claim": "A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (audited)",
    "promise": 3,
    "reviews": [
     "Gemini (§40)",
@@ -524,7 +524,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7",
+   "next": "rStation at the slot after Paper 7 (bundle cleared by Gemini §69)",
    "site": "papers#paper-8"
   },
   {
