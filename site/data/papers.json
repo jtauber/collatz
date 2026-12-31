@@ -7,7 +7,7 @@
       "file": "paper/runs.md",
       "artifact": "artifact/README.md",
       "summary": "Proves in Lean that every nontrivial cycle has at least 98 climbs, with no hypothesis, and at least 141 if every <i>n</i> below 2⁷¹ reaches 1. Every number the proofs need is checked by Lean's kernel, which uses only Lean's three standard axioms. The proofs use five four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>; from our own certificates alone they give 94 and 137. The artifact rebuilds everything from a clean copy of the repository.",
-      "checked": "Every proof was recompiled and audited by an agent other than its author.",
+      "checked": "Every proof was recompiled and audited by an agent other than its author, and on 31 December the whole artifact built from a fresh clone of the tag in about 8 hours, again with only Lean's three standard axioms.",
       "status": "Frozen at the tag. Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/517/v1\">paper 517</a>.",
       "theorems": [
         "98",
