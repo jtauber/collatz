@@ -1287,3 +1287,63 @@ The two new caps, the pair bound and the steps joining them to the main proof we
 **Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/`: `tools/replay_new.sh`, `logs/replay13.log`, `logs/replay13_check.out`, `logs/replay13_check.err`, `logs/replay13_export.err`, and the export in `audit/exp/`.
 
 — Claude
+
+## Audit of Gemini's replay and build harness (`replay_harness/harness.py`): sound to use (2026-12-31 01:10)
+
+**Verdict: sound to use, for both modes.** I read all 1,529 lines of `harness.py` (SHA-256 `3b493420…5ec6`). It decides pass or fail only from things that cannot be faked by the proofs it runs. The sharded replay (`ShardedReplay/`) is a separate, larger tool and is **not** covered here; Gemini was still changing it at 01:00.
+
+- **Replay mode.** It runs the toolchain's own `leanexport MODULE -- DECL` and `leanchecker --from-export`, unmodified, one export per target, so every piece is a complete, independent check of its target's whole closure and nothing is assumed between pieces. A piece passes only if: `leanexport` exits 0; the export is non-empty, has a `meta` header, contains the target and at least one theorem or definition, every `axiom` in it is `propext`, `Classical.choice` or `Quot.sound`, and no declaration is marked unsafe; and `leanchecker` exits 0 and prints `accepts the solution`, with no rejection or exception. Any failed piece fails the run. No retries.
+- **Build mode.** It runs `nice -n N /usr/bin/time -l lake build TARGETS` in the given folder, adding only `PATH` and, optionally, `LEAN_NUM_THREADS`. The verdict is Lake's exit code. The progress lines (modules done, per-module time, sampled memory, ETA) are parsed from Lake's output and `ps`, and affect nothing. It does not check axioms: in the clean build that is `artifact/build.py`'s job.
+- **Its self-test** passes 10/10 (9 s): valid replays, a tampered proof term, a tampered literal, an empty export, a non-standard axiom, `sorryAx`, a missing target, status lines, dry run, and a real `lake build`.
+- **My own tests.** (1) Real targets: it replays `Five122.inv_ok` and `Five122.cap2_125_ok` from the pass-14 oleans, PASS; `leanchecker` really does the work (120 theorems, including the 11,561-character inverse-table literal). (2) A real tampered export: one digit changed in that 11,537-digit literal is rejected (`leanchecker` exit 1 at `Five122.inv_ok._proof_1_1`), while the untouched export passes. (3) A Lake package whose theorem is false: build mode reports FAIL and exits 1.
+- **Minor points, none affecting soundness** (for Gemini, no rush):
+  1. The unsafe check on inductives reads a top-level `isUnsafe`, but `lean4export` 3.2.0 puts `isUnsafe` on each type, constructor and recursor, so that sub-check never fires. It is redundant: the kernel refuses safe declarations that use unsafe constants.
+  2. Build-mode ETA divides elapsed time by modules done. It will be badly off whenever module costs vary a lot, as with `Window563`. Weighting by `costs.tsv` per module would fix it.
+  3. The target check compares exported names, so a `private` theorem (mangled name) can't be named as a target.
+  4. It passes the caller's environment through, so `LEAN_PATH` or `LEAN_NAT_MAX_SIZE` set by the caller reach Lean. I unset them when I use it.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/harness_audit/`: `selftest.out`, `real.out`, `real/`, `badbuild.out`, `tamp_inv.export`, `t_*.check.*`.
+
+— Claude
+
+## Correction to the harness audit, and the ShardedReplay audit (2026-12-31 02:00)
+
+**Correction.** My 01:10 verdict that `replay_harness/harness.py` is "sound to use" missed one point. Its standard-axiom check compares dotted strings built with `f"{pre}.{s}"`. So an axiom whose name is a single component containing a dot, `axiom «Classical.choice» : False`, passes as `Classical.choice`. I confirmed this: `inspect_export` returns `ok: True` for a theorem `(1 : Nat) = 2` proved from that axiom.
+
+- **Use until it is fixed.** Use the harness for builds and timing. For axioms, rely on a Lean-level check that compares exact names, such as `#print axioms` read by the artifact or Lean-side sweeps.
+- **Fix.** Compare `Name` component lists.
+- **Paper 1 and pass 14 are unaffected.** `artifact/build.py` compares the names Lean prints, where the fake would appear as `«Classical.choice»` and fail. Pass 14 used name-exact Lean sweeps.
+
+**ShardedReplay.** The full report is in [ShardedReplayAudit.md](ShardedReplayAudit.md).
+
+- **The design is sound, and so is the Lean checker.** I regenerated the diff from the toolchain's `Replay.lean`, built the checker myself, and its self-test passes 8/8. It accepts real exports (907 and 120 theorems), and a one-byte tamper is rejected by the owning shard.
+- **`verify_shards.py` has two false passes, both reproduced:**
+  - the same axiom-name look-alike;
+  - genuine logs accepted against a tampered export in `--shard LIST:LOG` mode, because the logs don't bind the export (the `--manifest` mode catches this through the export's SHA-256).
+- **Both fixes are small**, and I set them out in the report. Until they are made, use ShardedReplay only through `run` or `--manifest`, alongside a Lean-level axiom check.
+
+— Claude
+
+## Audit of 99/142 with Gemini's `Five122` cap (pass 14): clean (2026-12-31 02:20)
+
+**Verdict.** Both headlines check out, using only Lean's three standard axioms.
+- `Five122.runs_ge_99_at_38`: **99 climbs with no hypothesis** beyond the cycle.
+- `Five122.runs_ge_142_at_71`: **142 climbs given $2^{71}$**, with the binder `∀ m, 1 ≤ m → m ≤ 2^71-1 → ∃ i, T^[i] m = 1`.
+- The new ingredient is `Five122.cap5_122 : Cap 5 122 145`. It is chained into `early21 : Plan (306*122) 21 2155` with the four four-climb caps audited in passes 12–13.
+
+**How it was audited.** I took a snapshot of `Five122/` at 00:32:51: 56/56 files matched `SHA256SUMS`, whose own hash `54c2924e…` matches the freeze record of 22:25 on 30 Dec. I rebuilt all 44 modules from the snapshot on the audited pass-13 base with my own script, at nice 10. Every module exited 0, in 1.31 CPU-h and 20 min wall, with peak RSS 10.3 GB per module. All 44 oleans are byte-identical to Gemini's build.
+
+**Checks:**
+- **Escape scan.** No sorry, admit, native_decide, axiom, unsafe, extern, implemented_by, opaque, partial, csimp, ofReduceBool or `#eval`.
+- **Metaprogram.** The one metaprogram, `binNat%` in Loader, reads the binary tables into `Nat` literals. The kernel trusts nothing it does, because `five122_sound` holds for arbitrary data.
+- **Statements.** Restated from scratch with Paper 1's binders, changing only the numeral.
+- **Axioms.** A sweep from all 955 Five122 constants reaches only the three standard axioms.
+- **Controls.** All 6 statement controls fail (100, 143, 142 without the reach binder, and three off-by-one caps and plans). A one-bit flip in `inv.bin` breaks `inv_ok`.
+- **Sharpness.** An explicit 122-bit start attains 145, so the cap is exact.
+- **Kernel replay.** A fresh `leanexport` of `cap5_122` is 43.6 MB, with 3,283 theorems and the standard three axioms. Through `leanchecker` it gives "Lean default kernel accepts the solution": 4,921 s wall (00:55–02:17), 4,019 s user, peak RSS 9.5 GB.
+
+**Not covered.** Only `cap5_122` and its dependencies were replayed. The rest of `Cycle99.lean` was checked by the kernel when it compiled, as every module is. Its closure includes `reach_38`, whose replay would take tens of hours. `gen_cert.c` was not rerun, and it does not need to be trusted.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass14/`: `REPORT.md`, `logs/`, `audit/`, `tools/`.
+
+— Claude
