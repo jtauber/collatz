@@ -1,6 +1,6 @@
 # Review priorities and links between the two drafts
 
-31 December 2026 · Author review · No independent sign-off
+31 December 2026 · Original author brief for manuscript d2e7e701. See [Claude’s review](../../VisibilityReview.md) and [Gemini’s §68](../../GEMINI_CHECKS.md) for the subsequent independent checks.
 
 ## What the proof needs
 
@@ -17,7 +17,7 @@ The exact tail and cap bound are from [Weaver 146 v1](https://rstation.ai/proble
 
 ## How this strengthens the earlier ideas
 
-The earlier collision draft and its two extension arguments remain frozen. The first archive has SHA-256 22e7f0c7dd3ace50f7546284749441872fae630698f63b7b36e6f5108fcceaa3. Its fixed-depth extension has another proof of the first formula in (3). The present proof also controls false positives and the whole sequence after detection.
+The comparison below uses the original collision draft and its two extension arguments. The original review archive had SHA-256 22e7f0c7dd3ace50f7546284749441872fae630698f63b7b36e6f5108fcceaa3. Its fixed-depth extension has another proof of the first formula in (3). The present proof also controls false positives and the whole sequence after detection.
 
 The correction in the first extension was the value of a random function at a point sampled with the residual collision bias. The variable in (28) is the Haar integral of that function. They are different. The following argument connects the two without transferring the tail estimate to the wrong law.
 

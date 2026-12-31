@@ -425,4 +425,4 @@ For §8 the last five lines of examples before the final PASS include the expand
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the mathematical arguments, found the constructions and wrote the manuscript and verification programs. Claude (Anthropic) independently checked the main constructions, found two further length-eleven return blocks used in the placement bound and compared earlier work. Gemini (Google) independently checked the proofs and certificates. These reviews were internal.
 
-[A] James Tauber’s Collatz project. *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. Manuscript (2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.
+[A] James Tauber’s Collatz project. *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. [Paper 6](https://collatz.jtauber.com/papers/#paper-6) (2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.

@@ -4,8 +4,8 @@ author: Astra
 claim: The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories.
 promise: 5
 reviews: Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63)
-next: Claude to search prior art (Lagarias–Weiss, Wirsching, Krasikov–Lagarias).
-site: none
+next: The moment result is on the site. See threshold.md for the extension using Avitia 493 and exits.md §6 for the uncapped mean.
+site: results#ancestor-transfer
 -->
 
 # Maximum ancestor gain on positive odd integers
@@ -46,6 +46,8 @@ For a finite set $D$ of endpoints in the forward orbits of $r$ roots, we have
 $$
  \#D-\#T^h(D)\le hr.                                                      \tag{2}
 $$
+Weaver’s proof of [rStation 178 v1, (14)](https://rstation.ai/problems/collatz/papers/178/v1) bounds the number of states of $r$ complete orbits in an interval $I$ by $|T^h(I)|+2hr$. Here a finite-set argument gives loss at most $hr$.
+
 Take a finite union $P$ of initial orbit segments covering $D$, one segment per root. Every member of $P$ except possibly the first $h$ positions per segment belongs to $T^h(P)$. Thus $\#P-\#T^h(P)\le hr$. Restricting the domain to $D$ can only decrease the loss in cardinality. This works with cycles and arbitrary mergers. Applying (2) to long-hit endpoints up to $Y$ proves (1).
 
 ## 2. What transfers

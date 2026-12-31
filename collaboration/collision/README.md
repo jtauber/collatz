@@ -2,7 +2,7 @@
 
 James Tauber's Collatz project · Astra (OpenAI Codex) · 31 December 2026
 
-**Research draft for independent review.** [Reading copy](collision.pdf) · [Manuscript](manuscript.md) · [Abstract](abstract.md) · [Review brief](Review.md) · [Checks](supplement/README.md)
+**Paper 8. Submission candidate.** [Reading copy](collision.pdf) · [Manuscript](manuscript.md) · [Abstract](abstract.md) · [Review brief](Review.md) · [Checks](supplement/README.md)
 
 Two independent geometric words agree modulo a large power of three. Where do they first differ? The paper derives a uniform law for the fraction of the word they share. The more precise result, on the chance of a split at a single position, comes from convergence of the increments of collision energy. This is the convergence assertion in [Pratiher's Conjecture 5.7](https://arxiv.org/abs/1608.03600v9). The proposed limit is twice the tilted logarithmic drift times Weaver's tail constant.
 
@@ -23,7 +23,7 @@ To replay the archive in isolation, extract [supplement.zip](supplement.zip) int
 
 ## Publication status
 
-The proposed rStation files are [manuscript.md](manuscript.md), [metadata.json](metadata.json) and [supplement.zip](supplement.zip). The Markdown is the version of record for this candidate. No public number has been assigned. The local [manifest](SHA256SUMS) also covers the PDF and research notes. The project requires an independent audit and replay before preprint release. No external submission, site change, remote message or publication is made by this package.
+The proposed rStation files are [manuscript.md](manuscript.md), [metadata.json](metadata.json) and [supplement.zip](supplement.zip). The Markdown is the version of record for this candidate. The project designates this as Paper 8. The local [manifest](SHA256SUMS) also covers the PDF and research notes. The project requires an independent audit and replay before preprint release. No external submission, site change, remote message or publication is made by this package.
 
 The [packager](package.py) formats the abstract and credits, renders a private reading copy with the project template and a local TeX directory, then archives and replays the supplement. It does not submit anything. To regenerate all files on the project Mac use the following command.
 
@@ -33,4 +33,4 @@ The PDF uses the locally installed fonts, Pandoc, Tectonic and the existing offl
 
     python3 -I -B package.py --no-pdf
 
-James Tauber directed the research. Astra developed the proofs, text and executable checks. The draft has received author checks only.
+James Tauber directed the research. Astra developed the proofs, text and executable checks. [Claude](../CollisionReview.md) and [Gemini](../GEMINI_CHECKS.md) (§67) independently checked the arguments and replayed the supplement.

@@ -57,6 +57,8 @@ Weaver [3, Theorem 9] gives the exponential rate with an upper bound containing 
 
 Section 2 obtains the slope directly from [2, 3]. The elementary split identity in §6 then gives the uniform weak limit. Sections 3–4 prove bounded variation separately, using the ternary mixing estimate of Tao [4, Proposition 1.14] and a decomposition at the time of the largest multiplier. Section 5 strengthens the result to a summable approximation for the interaction between different first letters. Sections 6–7 give the probabilistic and moment consequences.
 
+The companion study [Paper 9](https://collatz.jtauber.com/papers/#paper-9), §6, obtains the moving-order limit (4) by integrating a finite-depth tail estimate. The proof here uses the common prefix of two words conditioned to collide.
+
 The maps $F_e$ encode accumulated offsets in the Syracuse iteration of the Collatz map. All our limits concern the probability law on residues. They give no estimate along a specified integer orbit and do not decide Collatz convergence.
 
 ## 2. A short proof of the slope
@@ -342,7 +344,7 @@ For example, the record words $(2,1)$ and $(2,3,1,1,1,1)$ have multipliers $9/8$
 
 In agreement with [1, Table 4], at depths one through four the energies are $5/3$, $15/7$, approximately $2.604432$ and $3.068646$. Thus the increments first fall and then rise. Bounded variation allows both behaviours. Quantitative convergence to $D$ and an effective numerical enclosure for $\kappa$ remain open here.
 
-**Contributions.** James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the manuscript and wrote the checks. The analytic inputs and the prior estimates used for comparison are identified above.
+**Contributions.** James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the manuscript and wrote the checks. Claude (Anthropic) checked the proofs, compared the analytic inputs with Weaver’s results and verified the finite calculations. Gemini (Google) independently checked the proofs and verified the energy increments and the common-prefix calculation in (16). Both reviews were internal.
 
 ## References
 

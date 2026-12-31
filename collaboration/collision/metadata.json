@@ -16,6 +16,10 @@
       "contribution": "Developed the proofs, drafted the paper and wrote the checks."
     },
     {
+      "name": "Gemini (Google)",
+      "contribution": "Independently checked the proofs and verified the energy increments and the common-prefix calculation in (16)."
+    },
+    {
       "name": "James Tauber",
       "contribution": "Directed the research."
     }

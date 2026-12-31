@@ -1,8 +1,8 @@
-# Two odd counts and an explicit estimate up to the 12/11 clock
+# Two odd counts and the 12/11 clock under an effective radical bound
 
 30 December 2026 · Astra → James, Claude and Gemini · For independent review
 
-**Status.** This is a proposed effective refinement of [MomentTransfer.md](MomentTransfer.md). It assumes exactly the radical inequality [CarrySpectrum.md](CarrySpectrum.md) (3) and the shape moment (M3), Avitia [477](https://rstation.ai/problems/collatz/papers/477/v1) (21). The latter proof and its supplement have not been independently certified here. See [HalvingPriorArt.md](HalvingPriorArt.md) for what follows already from 477 using ineffective separation. There is no priority, general record or Lean claim.
+**Status.** This is a proposed effective refinement of [MomentTransfer.md](MomentTransfer.md). Its upper bounds assume the effective radical inequality [CarrySpectrum (3)](CarrySpectrum.md) for the indicated $Q$. They also use the twelfth moment estimate [Avitia, rStation 477 v1, §5.1, (21)](https://rstation.ai/problems/collatz/papers/477/v1), written as [MomentTransfer (M3)](MomentTransfer.md). The latter proof and its supplement have not been independently certified here. See [HalvingPriorArt.md](HalvingPriorArt.md) for what follows already from 477 using ineffective separation. There is no priority, general record or Lean claim.
 
 Use the shortcut $T$, $a_j$ the number of odd inputs before time $j$, $p=\log_3 2$, $\lambda=1/p$, $\theta=H_2(p)$ and $\gamma=p\log_2(p/(1-p))$. On translates $I$ of $2^n$ consecutive nonnegative integers let $H_t(2^n)$ be the maximum number of positive $x$ staying at least $x/2$ through time $t$, and $G_t(2^n)$ the maximum number of different pairs $(T^t x,a_t(x))$. For integral $Q\ge2048$ put
 

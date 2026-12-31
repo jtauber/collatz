@@ -30,4 +30,4 @@ The proposed submission consists of manuscript.md, metadata.json and supplement.
 
 The supplement order and timestamps are fixed. A regenerated PDF can have a different timestamp or font subset. Use the --no-pdf option only when the reading copy is still current.
 
-This is an author-checked draft. Independent review and independent replay remain outstanding. There is no public number or submission. The results describe random laws and give no conclusion for any prescribed Collatz orbit.
+This is the candidate for the project's Paper 9. [Claude](../../VisibilityReview.md) and [Gemini](../../GEMINI_CHECKS.md) (§68) independently checked the arguments and replayed the supplement. Both identified the same sign correction in the proof of (28a). The statement of Theorem 9 is unchanged. The results describe random laws and give no conclusion for any prescribed Collatz orbit.

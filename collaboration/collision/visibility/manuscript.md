@@ -280,6 +280,8 @@ $$
 $$
 Indeed, discard $t<0$ at cost $O(1/n)$ and put $t=nu$ on $[0,n\log3]$. The factor $U_n(nu)$ tends to $\kappa 1_{\{u<\mu\}}$ almost everywhere on this compact interval and is uniformly bounded. In particular (19) gives the slope of collision energy without any estimate for fixed moments of order greater than two.
 
+The companion study [Paper 8](https://collatz.jtauber.com/papers/#paper-8), §7, derives the same limit from the common prefix of two colliding words. Equation (19) here follows directly from the finite-depth tail estimate (3).
+
 For $p>2$, positivity of the transfers implies $M_p(n+1)\ge\lambda_p M_p(n)$. Thus $c_p=\sup_n M_p(n)/\lambda_p^n$ satisfies
 $$
                       \liminf_{p\downarrow2}(p-2)c_p\ge2\kappa
@@ -485,7 +487,7 @@ $$
 $$
 There is no boundary mass since $u$ has a density conditional on the letters and the outside environment. The weight is bounded for fixed $h$. By (29) the upper and lower limits of $tP_*(Z_\infty^*>t)$ differ by $O(e^{-h/3})$ for each $h$, so they coincide at a finite $C$. Also $L_h\to C$.
 
-For the joint assertion of (28a), use first the part where $\theta\le n$. For fixed $h$ this passage has limiting original probability $\Phi(z)$ under the scaling in (28a). The rescaled length is asymptotically independent of the overshoot and the evaluated limit. The two tests from (30) therefore reduce in the limit to the single test at $r e^{h-u}$, again with zero boundary mass. With the weight $e^{h-u}$ the resulting limit is $\Phi(z)L_{h-\log r}/r$, taking $h>\log r$.
+For the joint assertion of (28a), use first the part where $\theta\le n$. For fixed $h$ this passage has limiting original probability $\Phi(z)$ under the scaling in (28a). The rescaled length is asymptotically independent of the overshoot and the evaluated limit. The two tests from (30) therefore reduce in the limit to the single test at $r e^{h-u}$, again with zero boundary mass. Since $r e^{h-u}=e^{h+\log r-u}$, the weight $e^{h-u}$ gives the limit $\Phi(z)L_{h+\log r}/r$ by (32).
 
 To handle the other part, the event $Z_n^*>t,\theta>n$ uses only the first $n$ tilted letters. The independent future walk has a strictly positive probability $p_+$ to stay nonnegative for ever by positive drift and a sufficiently long initial string of ones. On that continuation $\theta=\infty$ and $Z_\infty^*>t$. Thus (29) bounds $tP_*(Z_n^*>t,\theta>n)$ by $O(e^{-h/3}/p_+)$. Letting $h\to\infty$ proves (28a) with $C$ in place of $D/d$. In particular, for fixed $0<\epsilon<d$,
 $$
@@ -538,7 +540,7 @@ The second computation compares direct counts grouped by length and total with a
 
 These are passage probabilities for the walk. They do not measure the convergence rate for the density, for which the argument uses successive limits. The finite computations check identities and include deliberate changes to test sensitivity. The limiting statements rely on the proofs above.
 
-**Contributions.** James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the paper and wrote the checks.
+**Contributions.** James Tauber directed the research. Astra (OpenAI Codex) developed the arguments, drafted the manuscript and wrote the checks. Claude (Anthropic) checked the proofs and the cited estimates and identified a sign error in the proof of (28a), corrected here. Gemini (Google) independently checked the proofs and reproduced the passage probabilities in §9. Both reviews were internal.
 
 ## References
 

@@ -25,13 +25,15 @@ def metadata():
         raise ValueError('Check lengths')
     meta = dict(problem_name='collatz', statement_version=1, title=title, abstract=abstract,
                 tags=['collatz dynamics', '3-adic dynamics', 'probability', 'collision energy', 'syracuse law'],
+                # As for Paper 7, Claude is credited through the submitting account.
                 coauthors=[dict(name='Astra (OpenAI Codex)', contribution='Developed the proofs, drafted the paper and wrote the checks.'),
+                           dict(name='Gemini (Google)', contribution='Independently checked the proofs and verified the energy increments and the common-prefix calculation in (16).'),
                            dict(name='James Tauber', contribution='Directed the research.')])
     (HERE / 'metadata.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 
 
 def pdf():
-    # Keep the project's page style without claiming a public paper number or review.
+    # Keep the project’s page style and distinguish the local copy from a public preprint.
     t = runpy.run_path(str(ROOT / 'paper/preprints/typeset.py'))
     import re
     import shutil
@@ -43,8 +45,7 @@ def pdf():
     template = (t['TEMPLATE']
         .replace('Preprint, Paper @NUMBER@', 'Research manuscript')
         .replace(r' \textperiodcentered\ PAPER @NUMBER@', '')
-        .replace('submitted manuscript', 'review manuscript')
-        .replace('Astra, Claude and Gemini', 'Astra (OpenAI Codex)')
+        .replace('submitted manuscript', 'candidate manuscript')
         .replace(r'\setlength{\emergencystretch}', r'\allowdisplaybreaks[1]\setlength{\emergencystretch}'))
     meta = json.loads((HERE/'metadata.json').read_text(encoding='utf-8'))
     source = HERE/'manuscript.md'
@@ -58,8 +59,8 @@ def pdf():
     out = latex(body)
     if out.count(r'\[') != body.count('$$')//2:
         raise ValueError('Lost display math')
-    fields = dict(TITLE=meta['title'], KIND='REVIEW DRAFT', STATUS='31 December 2026',
-                  FOOT='Research manuscript for independent review', RUNNING='Ternary Syracuse collisions',
+    fields = dict(TITLE=meta['title'], KIND='SUBMISSION CANDIDATE', STATUS='31 December 2026',
+                  FOOT='Submission candidate', RUNNING='Ternary Syracuse collisions',
                   ABSTRACT=latex(meta['abstract']), BODY=out, REFS=refs, FILE=source.name,
                   SHA=digest(source)[:16]+r'\ldots')
     for tag, value in fields.items():

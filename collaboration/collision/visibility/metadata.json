@@ -16,6 +16,10 @@
       "contribution": "Developed the proofs, drafted the paper and wrote the checks."
     },
     {
+      "name": "Gemini (Google)",
+      "contribution": "Independently checked the proofs and reproduced the passage probabilities in §9."
+    },
+    {
       "name": "James Tauber",
       "contribution": "Directed the research."
     }

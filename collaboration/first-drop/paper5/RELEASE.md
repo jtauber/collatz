@@ -23,13 +23,13 @@ The 27 December Research Crafter estimate W9985 (1), if correct, would already i
 
 ## Checks and rebuilding
 
-I extracted the public ZIP into a fresh directory, verified the digests and ran `python3 -B supplement/verify.py`. All four runs matched their transcripts, including nine complete examples and eight explicit width witnesses. The 23 PDF link destinations match the manuscript URLs. All pages were rendered for visual inspection.
+I extracted the public ZIP into a fresh directory, verified the digests and ran `python3 -B supplement/verify.py`. All four runs matched their transcripts, including nine complete examples and eight explicit width witnesses. Reference [22] now links to the project’s Paper 5. The present note is site Paper 6.
 
 In this working directory, `python3 -B typeset.py` rebuilds the reading copy with Pandoc and cached Tectonic packages. The PDF uses local fonts and a build timestamp. `python3 -B build_release.py` checks the manuscript, creates both archives and replays the public one. The ZIP entries have fixed dates. With identical inputs the packaging step yields identical bytes. For the individual digests see [SHA256SUMS](release/SHA256SUMS).
 
 | File | SHA-256 |
 |---|---|
-| `paper5-release.zip` | `4bcace1209cf4a12d68f02782a7709ec2fc8111e32be49586e65455a05c7ea7c` |
+| `paper5-release.zip` | `e6ddd71f2b373d036d1ddcdf0ba79f92e07a1f3db816eec29f34b2efb7fd4587` |
 | `release/supplement.zip` | `d324f132f83d4bcc8c51e0bf76793554be6c2b681865ea3f93e01f5593296c56` |
-| `release/paper5.pdf` | `f2b30bf48e48bb97ad56f28722733d009809a2539fd0cc9b9f1178f4ea96f9b9` |
+| `release/paper5.pdf` | `a8488afc5761e1fe3aa7a0ad209118aaefdb0d6d796162bba8d1e2b789d57fd1` |
 | `release/metadata.json` | `fcb019845ab8cee830d173e5fcac227327f4fbe639616c0997931a8f3f257e2f` |
