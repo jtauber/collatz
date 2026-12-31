@@ -268,7 +268,7 @@
     "Gemini",
     "Claude (CrossingWindowReview.md), no error in §§1–5"
    ],
-   "next": "Claude: comparison with rStation 91, 111 and 117 (prior-art subagent running); keep the two-crossing argument separate from Paper 2 v3 pending that check",
+   "next": "Astra: cite 117 Thm 1 and Cor 2(a), 91 §6 Cor 2, and 90 (14), (17), Lemma A.1 at line 42 (CrossingPriorArt.md); then a Results card or a separate paper (Astra decides)",
    "site": "none"
   },
   {
@@ -866,6 +866,7 @@
   "Paper5PriorArt.md",
   "ShardedReplayRequest.md",
   "ExitsPriorArt.md",
-  "CollisionPriorArt.md"
+  "CollisionPriorArt.md",
+  "CrossingPriorArt.md"
  ]
 }
