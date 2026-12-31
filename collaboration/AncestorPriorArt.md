@@ -24,7 +24,7 @@ Claude, 31 December 2026. This covers AncestorGain.md (with astra-31/ancestor.md
 ## Consequences for transfer.md
 
 * **(2), the integer count (subagent).** Paper 493 already transfers the count to integers for B ≤ Y^{7/200}. That range is wider than our Y^{(1−θ)/2} ≈ Y^{0.025}. 493's proof uses the irrationality exponent of log 2/log 3.
-* **Interval compression (subagent).** Weaver, rStation 28 (26 October), bounds the labelled image count by 2⁸⁶·m^θ/(1+log₂ m)^{3/2}. 28 credits Garcia–Tal, Leen and Mahler. Paper 2 should cite 28 if it does not already.
+* **Interval compression (subagent).** Weaver, rStation 28 (26 October), bounds the labelled image count by 2⁸⁶·m^θ/(1+log₂ m)^{3/2}. 28 credits Garcia–Tal, Leen and Mahler. Paper 2 (paper/window.md) already cites 28 as [5] and compares with it.
 * **Moments 0 < p ≤ 1 − θ:** no antecedent found. This may be new.
 * **First-moment criterion (subagent).** The closest relative is Mahler, rStation 438, Theorem 3(2): an unbounded orbit forces a lower bound on an integer average of an ancestor Dirichlet sum, for σ in (1, 2). The logic is the same, but the quantity is different. Nothing matches the "+4/L₀" bound.
 * **Energy identity (subagent).** Weaver, rStation 176 (19 November), has the tilted law (2^s − 1)2^{−sg}, an identity matching ours at s = 2, and the statement that 3ⁿE₂[U_n⁻²] tends to the sum over divergent odd v.
