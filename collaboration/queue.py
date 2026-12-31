@@ -34,7 +34,8 @@ kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting 
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
-from the last ACTIVE_MINUTES that are not yet committed. Like everything on the board, this is as
+from the last ACTIVE_MINUTES that are not yet committed; such a guess marks at most one card per
+agent, the one edited most recently. Like everything on the board, this is as
 of the moment queue.py last ran. It also lists any note by Astra that is in neither place, and says whether
 each note is committed.
 
@@ -137,7 +138,7 @@ def waiting_on(e: dict) -> str:
     return ""
 
 
-ACTIVE_MINUTES = 90  # uncommitted edits this recent mean someone is working on the note now
+ACTIVE_MINUTES = 30  # uncommitted edits this recent mean someone is working on the note now
 
 
 def git_changes() -> tuple[set[str], set[str]]:
@@ -209,6 +210,7 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
         writing = e["state"] in ("in progress", "draft") and (not named or named.group(1) == author)
         e["active_doing"] = "writing" if writing else doing(e["next"], "working")
+        e["active_mtime"] = max(recent)
         return f"edited {max(1, round(age))} min ago, not yet committed", named.group(1) if named else author, True
     return "", "", False
 
@@ -280,6 +282,16 @@ def main() -> None:
         n_un = sum(f in untracked for f in fs)
         e["committed"] = "yes" if n_un == 0 else ("no" if n_un == len(fs) else f"{len(fs) - n_un} of {len(fs)} files")
         e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now, machine)
+    # An agent works on one thing at a time: of the cards guessed from recent edits, each agent keeps
+    # only the most recently edited one (several drafts saved together and then left do not all pulse).
+    latest: dict[str, dict] = {}
+    for e in entries:
+        if e["active_guess"] and "active_mtime" in e:
+            if e["active_who"] not in latest or e["active_mtime"] > latest[e["active_who"]]["active_mtime"]:
+                latest[e["active_who"]] = e
+    for e in entries:
+        if e["active_guess"] and "active_mtime" in e and latest[e["active_who"]] is not e:
+            e["active"], e["active_who"], e["active_guess"] = "", "", False
 
     # notes that mention Astra near the top but are in neither queue.json nor a header
     stray = []
