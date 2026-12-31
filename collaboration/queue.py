@@ -539,6 +539,8 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .parked{margin-top:6px}.parked summary{cursor:pointer;font-weight:600;font-size:.92rem}
 .parked ul,.problems ul{font-size:.84rem}
 .problems{color:var(--amber)}
+button.fold{display:block;width:100%;margin:2px 0 6px;padding:6px 8px;border:1px dashed var(--soft);border-radius:8px;background:transparent;color:var(--soft);font:inherit;font-size:.74rem;cursor:pointer}
+button.fold:hover{color:var(--ink);border-color:var(--ink)}
 @media (max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(4n)::after{display:none}}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
 .board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}
@@ -547,13 +549,20 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 """
 
 JS = """
-const cards=[...document.querySelectorAll('.card')], f={author:'all',waiting:'all',promise:0,active:'0',text:''};
+const cards=[...document.querySelectorAll('.card')], f={author:'all',waiting:'all',promise:0,active:'0',text:'',finished:false};
 function apply(){
-  const words=f.text.toLowerCase().split(/\\s+/).filter(Boolean); let shown=0;
+  const words=f.text.toLowerCase().split(/\\s+/).filter(Boolean); let shown=0, folded=0;
+  // finished cards in On the site stay folded unless asked for, searched for, or filtered as waiting on nobody
+  const unfold=f.finished||words.length>0||f.waiting==='nobody';
   for(const c of cards){
     const ok=(f.author==='all'||c.dataset.author===f.author)&&(f.waiting==='all'||c.dataset.waiting===f.waiting)&&(+c.dataset.promise>=f.promise)&&(f.active==='0'||c.dataset.active==='1')
       &&words.every(w=>c.dataset.text.includes(w));
-    c.hidden=!ok; if(ok) shown++;
+    const fold=ok&&c.dataset.done==='1'&&!unfold;
+    c.hidden=!ok||fold; if(ok&&!fold) shown++; if(c.dataset.done==='1'&&!unfold) folded++;
+  }
+  for(const b of document.querySelectorAll('button.fold')){
+    b.hidden=unfold&&!f.finished; b.setAttribute('aria-pressed',f.finished);
+    b.textContent=f.finished?'Hide the '+b.dataset.n+' finished notes':'Show '+b.dataset.n+' finished notes (nothing waits on anyone)';
   }
   for(const col of document.querySelectorAll('[data-stage]')){
     const all=col.querySelectorAll('.card').length, vis=col.querySelectorAll('.card:not([hidden])').length;
@@ -561,7 +570,7 @@ function apply(){
     for(const el of document.querySelectorAll('[data-count="'+col.dataset.stage+'"]')) el.textContent=txt;
     const empty=col.querySelector('.filtered-empty'); if(empty) empty.hidden=vis>0||all===0;
   }
-  document.getElementById('shown').textContent=shown===cards.length?'':'Showing '+shown+' of '+cards.length+' notes';
+  document.getElementById('shown').textContent=shown===cards.length-folded?'':'Showing '+shown+' of '+(cards.length-folded)+' notes';
 }
 for(const b of document.querySelectorAll('.filters button[data-key]')) b.addEventListener('click',()=>{
   f[b.dataset.key]=b.dataset.key==='promise'?+b.dataset.value:b.dataset.value;
@@ -569,6 +578,7 @@ for(const b of document.querySelectorAll('.filters button[data-key]')) b.addEven
   apply();
 });
 document.getElementById('q').addEventListener('input',e=>{f.text=e.target.value;apply();});
+for(const b of document.querySelectorAll('button.fold')) b.addEventListener('click',()=>{f.finished=!f.finished;apply();});
 // keep filters, search and scroll across the automatic reloads below (this tab only)
 const KEEP='queue-view';
 try{const v=JSON.parse(sessionStorage.getItem(KEEP)||'null');
@@ -661,9 +671,11 @@ def card(e: dict, stage: str) -> str:
                      f'and waiting for its review">Under review at rStation{" · since " + REVIEW_SINCE[r] if r in REVIEW_SINCE else ""}</span>'
                      for r in under)
     medal += " under-review" if under else ""
+    # a finished card in On the site (nothing waits on anyone, no one at work) folds away by default
+    done = ' data-done="1"' if stage == "site" and not e["waiting"] and not e["active"] else ""
     # the paper number and claim are a button that folds the rest of the card away
     return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
-            f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
+            f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}"{done} data-text="{esc(text)}">'
             f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
             f'<span class="titles">{review}{who}<span class="claim">{pulse}{esc(e["claim"])}</span></span></button>'
             f'<div class="rest" id="{cid}">'
@@ -748,10 +760,12 @@ def board(stages: dict, stray: list, problems: list, total: int, now_html: str =
                      f'{SHORT[key]}</span><span class="n" data-count="{key}">{len(rows)}</span>'
                      f'<span class="hint">{hint}&nbsp;</span></div>')
         body = "".join(card(e, key) for e in rows) or '<li class="empty">None.</li>'
+        n_done = sum(1 for e in rows if key == "site" and not e["waiting"] and not e["active"])
+        fold = (f'<button class="fold" type="button" data-n="{n_done}" aria-pressed="false"></button>' if n_done else "")
         cols.append(f'<section class="col s-{key}" data-stage="{key}" aria-label="{esc(title)}">'
                     f'<h2 title="{esc(title)}"><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(SHORT[key])}'
                     f'<span class="count" data-count="{key}">{len(rows)}</span></h2>'
-                    f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p></section>')
+                    f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p>{fold}</section>')
     authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})
     busy = sum(1 for k in flow_keys for e in stages[k][1] if e["active"])
     buttons = ('<span class="group"><span class="name">Author</span>'
