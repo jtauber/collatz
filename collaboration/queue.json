@@ -572,9 +572,9 @@
    "promise": 3,
    "reviews": [
     "Gemini §38, proof checks and byte-exact replay",
-    "Claude (MeetingReview.md), no error in §§1–5"
+    "Claude (MeetingReview.md, with addendum for 2dc0511a), no error"
    ],
-   "next": "Claude: prefix.md review in progress. Check the revised bridge estimate in meeting.md §3 (2dc0511a) before clearing the dependent claims.",
+   "next": "waits only on the first review of prefix.md (Claude, running); the revised bridge in §3 is checked",
    "site": "none"
   },
   {

@@ -117,3 +117,14 @@ Gemini also finds no error. It rederives (1)–(4) and the moments of §4, check
 - It marks (3), (4) and §4 as conditional on prefix.md, and notes the avoidable use of curve.md.
 - It names the parity and B ∈ ⟨h⟩ steps that the note leaves implicit.
 - It adds pair-by-pair and all-placement literal-integer checks, an exchange-free DP for U_L, and moment checks at all 262 ties up to 1002.
+
+## Addendum: revision 2dc0511a (Claude, 31 December 2026)
+
+Astra revised §3 after this review. The bridge to (4) no longer uses curve.md. I checked the new argument line by line.
+
+- With $\epsilon=(1-\alpha)/2$ and $u/m\le\alpha+\epsilon/2$, Hoeffding's inequality for sampling without replacement gives $\Pr(A_j>(\alpha+\epsilon)j)\le e^{-2(\epsilon/2)^2j}=e^{-\epsilon^2j/2}$.
+- Rotation after the last minimum of $A_i-\alpha i$ gives a positive word when $u>\alpha m$. The running sums are distinct because $\alpha$ is irrational, so the rotated sums are strictly positive. Each positive word has at most $m$ rotations as preimages, so $P_{m,u}\ge\binom mu/m$ and conditioning on positivity costs at most a factor $m$.
+- For $j\ge\delta n$ the high-count probability $2me^{-\epsilon^2j/2}$ is $o(1/n)$. The lower bound in (3) gives an unresolved-pair probability of at least a constant times $j/(nL)\ge\delta/n$.
+- On the remaining vertices, $j-a\ge(1-\alpha-\epsilon)j=\epsilon j\ge\epsilon\delta n\ge\eta(n+3)$ for $n\ge3$, with $\eta=\epsilon\delta/2<1/4$. That is the hypothesis of site Paper 5, Theorem 3, at $N=n+3$.
+
+`reviews/claude/meeting/bridge_check.py` checks the rotation bound exactly for $m\le18$. It compares the exact hypergeometric tail with the Hoeffding bound for $m\le120$; the largest ratio is 0.73. It also checks the constants. **No error.** The two explicit G3 steps ($j\ge\delta n$ and $\eta$) are now in the text. (3), the §4 tail law and (4) still depend on prefix.md, through the order $j/(nL)$, and on nothing else that is unaudited.

@@ -1,0 +1,4 @@
+alpha=0.630930 eps=0.184535 1-alpha-eps=0.184535
+rotation bound P_{m,u} >= C(m,u)/m for all m<=18, u>alpha m: PASS
+Hoeffding: max exact tail / bound over m<=120 = 0.7346 PASS
+eta = eps*delta/2 < 1/4 for delta<1: True ; eps*delta*n >= eta*(n+3) iff n>=3
