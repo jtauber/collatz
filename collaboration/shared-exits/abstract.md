@@ -1,0 +1,9 @@
+Start at every positive odd integer up to a cap $Y$ and record the first odd value above it, if one occurs. All starts with a given exit form its tree. How large can a tree be if it misses one of the classes $5\bmod32$ and $21\bmod128$ in the upper half of the interval?
+
+For a given tree let $a$ be its proportion of all odd starts and $d$ the smaller of its proportions within the two samples. We prove
+$$
+ a\ll d(1+\log(1/d))^2+Y^{-0.055},
+$$
+taking the first term to be zero at $d=0$. We also compare the distributions that record the number of odd steps and the number of halvings at the exit. At $Y=2^{512}$ a tree containing at least $2^{-23}$ of all odd starts must contain one start from each sample agreeing on both counts. This threshold follows by counting parity prefixes, without enumerating the tree.
+
+The finite comparisons use an elementary height estimate and a finite residue cover. Under a separate first-landing hypothesis, a single unbounded orbit forces the largest shared exit to retain a positive proportion of both samples at every sufficiently large cap. We give a converse under a uniform entrance hypothesis. The estimates leave boundedness open.
