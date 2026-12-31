@@ -18,7 +18,7 @@ Nothing waiting.
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (21)
+### Claude (20)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
@@ -37,7 +37,6 @@ Nothing waiting.
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (second review): second review (Claude, running): the full-period construction, including the odd crossing in §5
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
 - [`window-finite/`](window-finite/) (audited, not public): Paper 2 v3 freeze b6178d99: Claude reviewing the integrated changes and §7 (running), then the bundle; Gemini replays the final bundle; rStation 518 v3 at the slot after Paper 8 (James confirmed)
-- [`CrossingWindow.md`](CrossingWindow.md) (audited, not public): Claude to prepare a Results card for (A), the record version and the halving bound with the onset caveat. Comparison with 90, 91, 111 and 117 added to §1. No separate submission planned.
 - [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
 - [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
 - [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
@@ -89,13 +88,12 @@ Nothing waiting.
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting | Gemini: second review (replay needs about 4.5 GB); Astra: presentation points in OnebitReview.md; then the one-bit Results card | Gemini | yes | none |
 
-## Audited or conditional, not yet on the site (9)
+## Audited or conditional, not yet on the site (8)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed | Paper 2 v3 freeze b6178d99: Claude reviewing the integrated changes and §7 (running), then the bundle; Gemini replays the final bundle; rStation 518 v3 at the slot after Paper 8 (James confirmed) | Claude | yes | none |
-| [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression: (A), (B) and the halving bound, §§1–5 with every constant (nontrivial t ≥ 1 only from log n ≈ 140,010) | 3 | Gemini; Claude (CrossingWindowReview.md), no error in §§1–5 | Claude to prepare a Results card for (A), the record version and the halving bound with the onset caveat. Comparison with 90, 91, 111 and 117 added to §1. No separate submission planned. | Claude | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31 | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error | used by TightBarrier §4 (t < 32 case); no separate card | – | yes | none |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant: §§1–4, (1)–(5), (S), threshold n = 329, clock 0.64251n | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error in §§1–3; §4 and (5) via CrossingWindowReview.md |  | – | yes | none |
@@ -103,7 +101,7 @@ Nothing waiting.
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 
-## On the site or in a paper (22)
+## On the site or in a paper (23)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -114,9 +112,10 @@ Nothing waiting.
 | [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Uses the effective abc theorem (3), EffectiveABC log_radical_bound, proved in Lean in openai/math d8a83e95f278 (Sutherland's verification) | 4 | Gemini §22; Claude (CarrySpectrumReview.md), no error; 93 checks pass |  | – | yes | results#carry-radical |
 | [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini §58; Claude (SurvivorReview.md), no error; constants recomputed to 60 digits; continuum and walk checks agree |  | – | yes | results#survivor-sharp |
 | [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits |  | – | yes | results#survivor-sharp |
+| [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression: (A), (B) and the halving bound, §§1–5 with every constant (nontrivial t ≥ 1 only from log n ≈ 140,010) | 3 | Gemini; Claude (CrossingWindowReview.md), no error in §§1–5 |  | – | yes | results#crossing-window |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock. Uses the effective abc theorem log_radical_bound (openai/math d8a83e95f278, Lean; Sutherland's verification), CarrySpectrum (3), at η = 1/Q (Q ≥ 2048 in §§1–2, Q = 65536 in §3) and using the published moment estimate 477 (21) | 3 | Gemini §23; Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3) |  | – | yes | results#carry-radical |
 | [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds use the effective abc theorem, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 |  | – | yes | results#carry-radical |
-| [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(6), with §4 (6) via the audited CrossingWindow | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment. | – | yes | results#carry-radical (cited by the card) |
+| [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(6), with §4 (6) via the audited CrossingWindow | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment. | – | yes | results#carry-radical, results#crossing-window (cited by the card) |
 | [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, full second review (§64) |  | – | yes | results#survivor-bands |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); with rStation 493 (same constant, threshold.md) 0.4271 < C < 0.5391; no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 |  | – | yes | results#ancestor-constant |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
