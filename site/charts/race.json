@@ -254,6 +254,15 @@
       "checked": "yes",
       "note": "their 852-bit cap, with our own two-climb bound at 858 bits as its premise, covers eight climbs where six cost more before",
       "when": "2026-12-30 09:29"
+    },
+    {
+      "label": "Five122",
+      "file": "Five122/Complete.lean, Five122/Cycle99.lean",
+      "none": 99,
+      "given71": 142,
+      "checked": "yes",
+      "note": "Gemini's five-climb cap: below 2¹²², five climbs take at most 145 odd steps, one more climb than the first four-climb cap for one more odd step",
+      "when": "2026-12-30 20:51"
     }
   ],
   "records": [

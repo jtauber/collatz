@@ -24,8 +24,8 @@ W, H = 1200, 630
 
 # The headline bounds, as on the overview's tiles: (number, colour, what it counts).
 STATS = [
-    ("98", "rose", "climbs in any nontrivial cycle, proved in Lean, no hypothesis"),
-    ("141", "amber", "climbs, proved in Lean, if every <i>n</i> below 2<sup>71</sup> reaches 1"),
+    ("99", "rose", "climbs in any nontrivial cycle, proved in Lean, no hypothesis"),
+    ("142", "amber", "climbs, proved in Lean, if every <i>n</i> below 2<sup>71</sup> reaches 1"),
 ]
 
 START = 27  # the trajectory drawn behind the text

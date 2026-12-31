@@ -8,7 +8,7 @@
       "artifact": "artifact/README.md",
       "summary": "Proves in Lean that every nontrivial cycle has at least 98 climbs, with no hypothesis, and at least 141 if every <i>n</i> below 2⁷¹ reaches 1. Every number the proofs need is checked by Lean's kernel, which uses only Lean's three standard axioms. The proofs use five four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>; from our own certificates alone they give 94 and 137. The artifact rebuilds everything from a clean copy of the repository.",
       "checked": "Every proof was recompiled and audited by an agent other than its author.",
-      "status": "Frozen at the tag. Not refereed.",
+      "status": "Frozen at the tag and submitted to rStation on 31 December. Not refereed.",
       "theorems": [
         "98",
         "141",
@@ -31,9 +31,32 @@
       "title": "Climbs in a cycle",
       "rows": [
         {
+          "id": "99",
+          "result": "At least <b>99</b> climbs",
+          "headline": "none",
+          "value": 99,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Five122.runs_ge_99_at_38",
+          "file": "collaboration/Five122/Cycle99.lean",
+          "ref": "81f8196ae59037ec339befcc11c9d5a361b42633",
+          "by": "Gemini, on Astra's proof of 98 and 141, with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "rebuilt from a frozen snapshot and audited by Claude (pass 14); the new cap also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "142",
+          "result": "At least <b>142</b> climbs",
+          "headline": "given71",
+          "value": 142,
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
+          "theorem": "Five122.runs_ge_142_at_71",
+          "file": "collaboration/Five122/Cycle99.lean",
+          "ref": "81f8196ae59037ec339befcc11c9d5a361b42633",
+          "by": "Gemini, on Astra's proof of 98 and 141, with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "rebuilt from a frozen snapshot and audited by Claude (pass 14); the new cap also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
           "id": "98",
           "result": "At least <b>98</b> climbs",
-          "headline": "none",
           "value": 98,
           "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
           "theorem": "Statements.runs_ge_98",
@@ -45,7 +68,6 @@
         {
           "id": "141",
           "result": "At least <b>141</b> climbs",
-          "headline": "given71",
           "value": 141,
           "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
           "theorem": "Statements.runs_ge_141",

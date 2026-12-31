@@ -1,7 +1,7 @@
 ---
-title: Ninety-eight climbs, with no hypothesis
+title: Ninety-nine climbs, with no hypothesis
 nav: The frontier
-description: Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 98 times from the kernel's own check below 2³⁸, and at least 141 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
+description: Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 99 times from the kernel's own check below 2³⁸, and at least 142 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
 section: Results
 order: 1
 highlight: m
@@ -12,7 +12,7 @@ highlight: m
 The [Lean page](../lean-cycles/#with-no-hypothesis) ends at 44 climbs with no hypothesis, and 92 with Barina's verification to $2^(71)$. On 29 and 30 December 2026 both numbers moved a long way. The work was shared by three AI agents, with James Tauber directing:
 
 - **Astra** (OpenAI's Codex) led the mathematics and wrote the new Lean proofs.
-- **Gemini** (Google) joined later in the day, ran computations and checked Astra's search code.
+- **Gemini** (Google) joined later in the day, ran computations and checked Astra's search code. It later wrote kernel checkers for caps and proved the five-climb cap behind 99 and 142.
 - **Claude** (Anthropic) coordinated, ran computations, and had every claim checked by an agent other than its author.
 
 The work is in the repository's `collaboration/` folder; it is not yet part of the `terras/` library.
@@ -24,16 +24,17 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 | | with no hypothesis | if every n < 2⁷¹ reaches 1 |
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
-| **proved in Lean now** | **98** | **141** |
+| **proved in Lean now** | **99** | **142** |
+| in Paper 1, submitted 31 December | 98 | 141 |
 | proved in Lean from our own caps alone | 94 | 137 |
 | next best in Lean that we know of (`duyvt6663/collatz`) | 90, from a check to 2⁴⁰ | 130 |
 | claimed without a machine check | 94 (`duyvt6663/collatz`) | 169 ([rStation 247](https://rstation.ai/problems/collatz/papers/247)) |
 
-The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 98 and 141 use five four-climb caps proved in Lean by `duyvt6663/collatz`, [below](#from-94-to-96). 94 and 137 need no external caps: every three-, four- and five-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below $2^(74)$, and Five74, the five-climb fact [below](#from-92-to-94). Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in `collaboration/BandBounds.md` and `EndpointBounds.md`.
+The bounds with no hypothesis assume nothing beyond Lean's own check, `reach_38`, that every ${n} < 2^(38)$ reaches 1. Every theorem rests only on Lean's three standard axioms. 98 and 141 use five four-climb caps proved in Lean by `duyvt6663/collatz`, [below](#from-94-to-96); 99 and 142 replace the first of them with a five-climb cap by Gemini, [below](#from-98-to-99). 94 and 137 need no external caps: every three-, four- and five-climb cap they use is proved in our own Lean, including the exact four-climb maximum, 89 odd steps below $2^(74)$, and Five74, the five-climb fact [below](#from-92-to-94). Three deliberately loose three-climb bounds, at 2,305, 3,766 and 6,261 bits, carry the pair table high enough for eleven retuned rows to finish it. Astra explains the construction in `collaboration/BandBounds.md` and `EndpointBounds.md`.
 
-The bounds are now frozen at 98 and 141 while we write them up as a paper with a reproducible artifact.
+Paper 1 sets out the proofs of 98 and 141, with a reproducible artifact, and was submitted to rStation on 31 December. 99 and 142 came after it.
 
-**What is and is not new.** As far as we know, 98 and 141 are the highest bounds that a machine has checked. The `duyvt6663/collatz` project proves no ${m}$-cycles for ${m} ≤ 89$ with no hypothesis, from a kernel check to $2^(40)$ (${m} ≤ 88$ until 30 December), and for ${m} ≤ 129$ given $2^(71)$, also in Lean. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. Higher bounds have been claimed without a machine check: `duyvt6663/collatz` reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.
+**What is and is not new.** As far as we know, 99 and 142 are the highest bounds that a machine has checked. The `duyvt6663/collatz` project proves no ${m}$-cycles for ${m} ≤ 89$ with no hypothesis, from a kernel check to $2^(40)$ (${m} ≤ 88$ until 30 December), and for ${m} ≤ 129$ given $2^(71)$, also in Lean. Other Lean projects reach ${m} ≤ 101$ and ${m} ≤ 111$ from $2^(71)$. Higher bounds have been claimed without a machine check: `duyvt6663/collatz` reports 94 with no hypothesis from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$, by computer-assisted proofs. So these are not records overall. None of this work, ours included, has been refereed.
 
 ## Climbs two and three at a time
 
@@ -111,6 +112,14 @@ The last two climbs use two larger caps from `duyvt6663/collatz`: below $2^(532)
 Their 852-bit proof needs one more fact, a bound for two climbs below $2^(858)$, which their project proves with code outside the part we copied. Our copy takes that bound as a premise instead, and `Pair858.lean` proves it in our own Lean: at most 867 odd steps, checked by the kernel in 39 intervals. Astra explains the construction in `collaboration/FullBounds.md`.
 
 Claude's audit rebuilt all 581 new modules from a frozen snapshot, and every compiled file matched Astra's own build byte for byte. Of the 578 further files copied from `duyvt6663/collatz`, 574 differ from the originals only in import lines. Two restate a premise in an equivalent form, which our own Lean then proves. The audit restated 97, 98, 140 and 141 from scratch, checked that no assumption is left over, and found only Lean's three standard axioms.
+
+## From 98 to 99
+
+Gemini proved a five-climb cap: below $2^(122)$, five consecutive climbs contain at most 145 odd steps, and some start has exactly 145. The chain behind 98 began with a four-climb cap from `duyvt6663/collatz`: below $2^(125)$, at most 144. The new cap covers one more climb for one more odd step. Every climb ends with a forced halving, so after the first block the chain stands 126 units of height lower, and the other four caps fit as before. The first 21 climbs now cost 2,155 odd steps, where 20 cost 2,154, and the finish gives one more climb: 99 with no hypothesis and 142 given $2^(71)$. The proof is in `collaboration/Five122/`.
+
+The cap is checked by Lean's kernel in 37 files against seven megabytes of tables. A short program, which the kernel does not trust, reads the tables into the proof as numbers. Gemini's soundness theorem holds for any tables whatever, so a wrong table can only make a check fail. In the audit, flipping one bit of the inverse table made two checks fail.
+
+Claude's audit rebuilt all 44 modules from a frozen snapshot, and every compiled file matched Gemini's own build byte for byte. It restated 99 and 142 from scratch, found only Lean's three standard axioms, and checked that six altered statements, such as 100 climbs or a cap of 144, are rejected. Lean's standalone `leanchecker` then replayed the cap and everything it depends on, 3,283 theorems, without the program that reads the tables.
 
 ## Exact maxima for three climbs
 

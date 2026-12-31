@@ -29,7 +29,7 @@ You need school algebra: powers, fractions, and rearranging an equation. Logarit
 <li><a href="few-climbs/">Cycles that climb only a few times</a><span class="what">A deep theorem about logarithms, and a finite search, rule out cycles with few climbs.</span></li>
 <li><a href="density/">Almost every number drops</a><span class="what">Counting patterns of parities proves that almost every start falls below itself.</span></li>
 <li><a href="lean/">Proofs a computer checks</a><span class="what">What Lean is, what its kernel checks, and how a computation becomes part of a proof.</span></li>
-<li><a href="frontier/">How the new bounds work</a><span class="what">Caps on blocks of climbs, a fair-share argument, and how they give 98 and 141 climbs.</span></li>
+<li><a href="frontier/">How the new bounds work</a><span class="what">Caps on blocks of climbs, a fair-share argument, and how they give 99 and 142 climbs.</span></li>
 </ol>
 
 The [glossary](glossary/) collects the terms in one place.

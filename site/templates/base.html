@@ -31,7 +31,7 @@
   {% for group in nav %}<div class="group">
   {% if group.title %}<p class="group-title">{{ group.title }}</p>{% endif %}
   <ol>
-  {% for item in group["items"] %}<li><a href="{{ calc_url(item.url) }}"{% if item.url == url %} aria-current="page"{% endif %}>{% if item.lesson %}<span class="num">{{ item.lesson }}</span>{% endif %}{{ item.title }}</a></li>
+  {% for item in group["items"] %}<li><a href="{{ calc_url(item.url) }}"{% if item.lesson %} class="numbered"{% endif %}{% if item.url == url %} aria-current="page"{% endif %}>{% if item.lesson %}<span class="num">{{ item.lesson }}</span>{% endif %}{{ item.title }}</a></li>
   {% endfor %}</ol>
   </div>{% endfor %}
   <p class="updated"><span>Page updated {{ updated | stamp }}</span><span>Site updated {{ site_updated | stamp }}</span></p>

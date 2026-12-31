@@ -82,7 +82,7 @@ SOURCE_URL = "https://github.com/jtauber/collatz"
 SITE_NAME = "The 3n + 1 problem"
 ORIGIN = "https://jtauber.github.io"  # where deploy.sh publishes; link previews need full addresses
 CARD_ALT = ("The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle "
-            "climbs at least 98 times, proved in Lean with no hypothesis, and 141 times if every n below 2⁷¹ reaches 1.")
+            "climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1.")
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
 parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
@@ -333,9 +333,10 @@ def latest_bounds() -> dict[str, int]:
     return {s["key"]: data["milestones"][-1][s["key"]] for s in data["series"]}
 
 
-def at_tag(data: dict, file: str) -> str:
-    """A link to a file of the repository as it is at the papers' tag."""
-    return f'<a href="{SOURCE_URL}/blob/{data["tag"]}/{file}"><code>{html.escape(file)}</code></a>'
+def at_tag(data: dict, file: str, ref: str | None = None) -> str:
+    """A link to a file of the repository as it is at the papers' tag, or at `ref` for a result
+    that came after the papers."""
+    return f'<a href="{SOURCE_URL}/blob/{ref or data["tag"]}/{file}"><code>{html.escape(file)}</code></a>'
 
 
 def papers(name: str) -> str:
@@ -385,7 +386,7 @@ def proofs(name: str) -> str:
                     seen.add(f'paper-{r["paper"]}')
                 body += (f'<tr{anchor}><td><span class="what">{r["result"]}</span>'
                          f'<span class="hyp">Hypothesis: {r["hypothesis"]}</span>{paper}</td>'
-                         f'<td><code>{html.escape(r["theorem"])}</code> in {at_tag(data, r["file"])}'
+                         f'<td><code>{html.escape(r["theorem"])}</code> in {at_tag(data, r["file"], r.get("ref"))}'
                          f'<span class="who">Proof by {r["by"]}. Independent check: {r["checked"]}.</span></td></tr>')
         if missing := set(latest) - seen:
             raise ValueError(f"no row for the headline series {', '.join(sorted(missing))}")
