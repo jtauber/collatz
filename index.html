@@ -102,7 +102,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T22:02:20Z">31 Dec 2026, 22:02 UTC</time></span><span>Site updated <time datetime="2026-12-31T22:05:24Z">31 Dec 2026, 22:05 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T22:42:18Z">31 Dec 2026, 22:42 UTC</time></span><span>Site updated <time datetime="2026-12-31T22:42:18Z">31 Dec 2026, 22:42 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -180,6 +180,7 @@
 <li><strong><a href="results/#crossing-window">Two crossings</a>, audited.</strong> After Paper 2’s barrier, the next parities stay close to fair coin flips over a window of order <span class="m"><span class="nw long">(log <var>n</var>)<sup>2</sup>/(log log <var>n</var>)</span></span>, wider than Paper 2’s by a factor of order log <span class="m"><span class="nw short"><var>n</var></span></span>.</li>
 <li><strong><a href="results/#split-recovery">Locating a collision split</a>, audited.</strong> When two random Syracuse histories give the same residue modulo <span class="m"><span class="nw short">3<sup><var>n</var></sup></span></span>, even the best rule guesses exactly where they split with a probability that tends to a constant strictly between 0 and 1. With only <span class="m"><span class="nw short"><var>h</var></span></span> of the <span class="m"><span class="nw short"><var>n</var></span></span> digits it falls in proportion to <span class="m"><span class="nw short"><var>h</var>/<var>n</var></span></span>.</li>
 <li><strong><a href="results/#split-increments">More guesses for the split</a>, audited.</strong> With a list of <span class="m"><span class="nw short"><var>d</var></span></span> guesses instead of one, the chance of including the split has an exact second term, and differences in <span class="m"><span class="nw short"><var>h</var></span></span> cancel the constant. A list that grows slowly succeeds with chance about <span class="m"><span class="nw short"><var>h</var>/<var>n</var></span></span>; doing better needs a list whose length grows in proportion to <span class="m"><span class="nw short"><var>n</var></span></span>.</li>
+<li><strong><a href="results/#split-exponent">How many guesses the split needs</a>, audited.</strong> Even the best list of <span class="m"><span class="nw short"><var>d</var></span></span> guesses misses the split with probability at least <span class="m"><span class="nw short">0.905<sup><var>d</var></sup></span></span> for large <span class="m"><span class="nw short"><var>d</var></span></span>, at every depth. Bringing the chance of a miss below <span class="m"><span class="nw short">2<sup>−<var>m</var></sup></span></span> therefore takes at least about 6.95<span class="m"><span class="nw short"><var>m</var></span></span> guesses.</li>
 <li><strong><a href="results/#one-bit">One parity</a>, audited.</strong> At every tied date from 5 to 70, knowing the last parity as well as the number of odd steps improves a forecast of a first fall at some position of the interval. Whether it does at every late tie is open.</li>
 </ul>
 <h2 id="the-lean-library">The Lean library</h2>
