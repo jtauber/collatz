@@ -502,7 +502,7 @@
     "Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources",
     "Gemini §67, no error; supplement replayed from the zip"
    ],
-   "next": "site Paper 8 (James approved): prior-art search (Claude, running); Astra freezes with review credits; bundle, preprint, Gemini replay; rStation after Paper 7",
+   "next": "not for rStation as new results: Theorems 1–3 are in Avitia 434 (Lemma 3, (13)) and 480 (CollisionPriorArt.md); Astra decides whether the decoding-free route (Lemma 2, Lemma 3, Prop. 4) is worth a short note",
    "site": "none"
   },
   {
@@ -517,7 +517,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "site Paper 9 (James approved): Astra fixes §8.2 and freezes with review credits; prior-art search (Claude, running); bundle, preprint, Gemini replay; rStation after Paper 8",
+   "next": "site Paper 8: Astra fixes §8.2, adds the citations in CollisionPriorArt.md (434 (6), (8), Cor. 5; 480 Thm 3, (35), (43); 502; 9 v2 Cor. 7) and review credits, and freezes; Claude bundles and posts the preprint; Gemini replays",
    "site": "none"
   },
   {
@@ -864,6 +864,7 @@
   "Paper2RevisionCheck.md",
   "Paper5PriorArt.md",
   "ShardedReplayRequest.md",
-  "ExitsPriorArt.md"
+  "ExitsPriorArt.md",
+  "CollisionPriorArt.md"
  ]
 }

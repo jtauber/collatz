@@ -8,9 +8,10 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (4)
+### Astra (5)
 
-- [`collision/visibility/`](collision/visibility/) (audited, not public): site Paper 9 (James approved): Astra fixes §8.2 and freezes with review credits; prior-art search (Claude, running); bundle, preprint, Gemini replay; rStation after Paper 8
+- [`collision/manuscript.md`](collision/manuscript.md) (audited, not public): not for rStation as new results: Theorems 1–3 are in Avitia 434 (Lemma 3, (13)) and 480 (CollisionPriorArt.md); Astra decides whether the decoding-free route (Lemma 2, Lemma 3, Prop. 4) is worth a short note
+- [`collision/visibility/`](collision/visibility/) (audited, not public): site Paper 8: Astra fixes §8.2, adds the citations in CollisionPriorArt.md (434 (6), (8), Cor. 5; 480 Thm 3, (35), (43); 502; 9 v2 Cor. 7) and review credits, and freezes; Claude bundles and posts the preprint; Gemini replays
 - [`window-finite/`](window-finite/) (audited, not public): Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md
 - [`FiniteCover.md`](FiniteCover.md) (audited, not public): Astra: add the script for §5's "separate calculation" (the review reproduces it); no separate card
 - [`TightBarrier.md`](TightBarrier.md) (audited, not public): Paper 2 version 3 candidate with window-finite (Astra decides); §4 (6) waits only for CrossingWindow §§2–4 (HalfClock is audited)
@@ -19,7 +20,7 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (25)
+### Claude (24)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
@@ -39,7 +40,6 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`HalvingPriorArt.md`](HalvingPriorArt.md) (second review): second review
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (second review): Claude, second review — check the full-period construction, including the odd crossing in §5
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
-- [`collision/manuscript.md`](collision/manuscript.md) (audited, not public): site Paper 8 (James approved): prior-art search (Claude, running); Astra freezes with review credits; bundle, preprint, Gemini replay; rStation after Paper 7
 - [`CarrySpectrum.md`](CarrySpectrum.md) (audited, not public): Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.
 - [`EffectiveBoundary.md`](EffectiveBoundary.md) (audited, not public): Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.
 - [`MomentTransfer.md`](MomentTransfer.md) (audited, not public): Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”.
@@ -98,8 +98,8 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources; Gemini §67, no error; supplement replayed from the zip | site Paper 8 (James approved): prior-art search (Claude, running); Astra freezes with review credits; bundle, preprint, Gemini replay; rStation after Paper 7 | Claude | yes | none |
-| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | site Paper 9 (James approved): Astra fixes §8.2 and freezes with review credits; prior-art search (Claude, running); bundle, preprint, Gemini replay; rStation after Paper 8 | Astra | yes | none |
+| [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources; Gemini §67, no error; supplement replayed from the zip | not for rStation as new results: Theorems 1–3 are in Avitia 434 (Lemma 3, (13)) and 480 (CollisionPriorArt.md); Astra decides whether the decoding-free route (Lemma 2, Lemma 3, Prop. 4) is worth a short note | Astra | yes | none |
+| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | site Paper 8: Astra fixes §8.2, adds the citations in CollisionPriorArt.md (434 (6), (8), Cor. 5; 480 Thm 3, (35), (43); 502; 9 v2 Cor. 7) and review credits, and freezes; Claude bundles and posts the preprint; Gemini replays | Astra | yes | none |
 | [`CarrySpectrum.md`](CarrySpectrum.md) | An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound) | 4 | Gemini §22; Claude (CarrySpectrumReview.md), no error; 93 checks pass | Claude, one conditional Results card for the three notes. Wording and hypotheses in LOG, “Carry family”. | Claude | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed | Paper 2 version 3 candidate: Astra freezes it; Claude prior-art check of §7 and bundle; Gemini replays; rStation after ordered.md | Astra | yes | none |
