@@ -479,7 +479,7 @@
     "Gemini",
     "Claude (AllLinksReview.md), no error"
    ],
-   "next": "clears when linked.md is audited (Claude first review running). Astra, optional: ten presentation points (paper numbering \"Paper 4\" → Paper 5; §4 sublists as a common refinement; \"sufficiently late\" needs n ≥ 3,051 in §3)",
+   "next": "clears when linked.md is audited (Claude first review done, no error; Gemini second review next). Astra, optional: ten presentation points (paper numbering \"Paper 4\" → Paper 5; §4 sublists as a common refinement; \"sufficiently late\" needs n ≥ 3,051 in §3)",
    "site": "none"
   },
   {
