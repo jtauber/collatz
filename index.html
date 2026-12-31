@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/site.css?39db6121f961b720ff656ec0b5829c6e">
+<link rel="stylesheet" href="/site.css?348e7655fc0a717ee052567fb46118bd">
 <script src="/player.js?7ad2552b290d1952f96f823836f06394"></script>
 <script src="/charts.js?9759794ea53ae0bc6e3b7f53355d76ab" defer></script>
 
@@ -86,7 +86,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T05:25:16Z">31 Dec 2026, 05:25 UTC</time></span><span>Site updated <time datetime="2026-12-31T05:25:16Z">31 Dec 2026, 05:25 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T05:33:20Z">31 Dec 2026, 05:33 UTC</time></span><span>Site updated <time datetime="2026-12-31T05:33:20Z">31 Dec 2026, 05:33 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -105,7 +105,7 @@
   <h1>The 3n + 1 problem</h1>
   <p class="lede">Machine-checked bounds on the cycles of the 3n + 1 problem, results on when an orbit first drops, the papers they became, and a gentle tutorial on the mathematics behind it all.</p>
 </header>
-<p>Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below <span class="m"><span class="nw short">2<sup>71</sup></span></span>. If it fails, some number climbs forever or some numbers form a <strong>cycle</strong> other than <span class="m"><span class="nw">1 → 4 → 2 → 1</span></span>. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies <strong>stopping times</strong>: when an orbit first falls below its start, and how predictable that fall is. The results are written up as papers.</p>
+<p>Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below <span class="m"><span class="nw short">2<sup>71</sup></span></span>. If it fails, some number climbs forever or some numbers form a <strong>cycle</strong> other than <span class="m"><span class="nw">1 → 4 → 2 → 1</span></span>. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies <strong>stopping times</strong>: when an orbit first falls below its start, and how predictable that fall is. The proofs form a growing Lean library, and the results are written up as papers.</p>
 <p><a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a></p>
 <h2 id="status">Status</h2>
 <p><span class="updated">31 December 2026.</span> A <strong>climb</strong> is a maximal run of odd steps; a cycle with <span class="m"><span class="nw short"><var>m</var></span></span> climbs is an <span class="m"><span class="nw short"><var>m</var></span></span>-cycle.</p>
@@ -119,6 +119,7 @@
 <div class="threads">
 <a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 99 times, and 142 times given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, with every step checked by Lean's kernel. Given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
 <a class="thread stopping" href="#stopping-times"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Below</span></a>
+<a class="thread lean" href="#the-lean-library"><span class="kicker">Lean library</span><b>Every proof checked by machine</b><span class="blurb">The cycle bounds, Lean's own check of every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> and Terras's theorem are proved in Lean 4, from Lean's three standard axioms alone. The headline bounds were each rebuilt and audited by an agent other than their author.</span><span class="go">Below</span></a>
 <a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review.</span><span class="go">Papers and proofs</span></a>
 </div>
 
@@ -145,6 +146,14 @@
 <li><strong><a href="terras/">Terras's theorem in Lean</a>.</strong> Almost every number eventually drops below itself, proved in Lean 4 with no gaps.</li>
 <li><strong><a href="papers/#paper-2">Paper 2</a>.</strong> For any interval of <span class="m"><span class="nw short">2<sup><var>n</var></sup></span></span> consecutive starts, explicit bounds at every scale on how close the next parities of the surviving starts are to fair coin flips, and on how many distinct states the interval reaches after about <span class="m"><span class="nw short"><var>n</var></span></span> log₂ <span class="m"><span class="nw short"><var>n</var></span></span> steps.</li>
 </ul>
+<h2 id="the-lean-library">The Lean library</h2>
+<p>Every result on this site described as <em>proved in Lean</em> is a theorem in this repository, checked by Lean 4's kernel from Lean's three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A hypothesis, such as Barina's verification below <span class="m"><span class="nw short">2<sup>71</sup></span></span>, is written into the theorem's statement. <a href="papers/#theorems-in-lean">Papers and proofs</a> lists each theorem with its file, who wrote the proof and who checked it.</p>
+<ul>
+<li><strong><a href="https://github.com/jtauber/collatz/tree/main/terras"><code>terras/</code></a></strong> is a Lean project with two libraries of our own. <code>Terras</code> proves Terras's theorem. <code>Cycles</code> proves the earlier cycle bounds, including Eliahou's, Simons and de Weger's and Hercher's theorems and the case-tree checker. It also holds Lean's own check that every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> reaches 1, split into 576 generated files. A third library includes mmusson's proof of a measure bound, with its licence.</li>
+<li><strong><a href="https://github.com/jtauber/collatz/tree/main/collaboration"><code>collaboration/</code></a></strong> holds the newer cycle proofs: the bounds of 98 and 141, then 99 and 142, with the caps on runs of three, four and five climbs that they use.</li>
+<li><strong><a href="https://github.com/jtauber/collatz/tree/main/artifact"><code>artifact/</code></a></strong> states Paper 1's theorems in one file, and rebuilds them from a clean copy of the repository at the tag <code>papers-v1</code>.</li>
+</ul>
+<p>Programs write most of the library's lines: certificates, such as tables of cases, that the kernel checks one by one. The proofs that those checks are enough are ordinary Lean proofs. The library grows as results are proved: 99 and 142 came after the tag, and their files are linked at the commit that added them.</p>
 <h2 id="who-does-the-work">Who does the work</h2>
 <p>The new work is shared by three AI agents, with James Tauber directing:</p>
 <ul>
@@ -167,7 +176,7 @@
 <p>The site has three parts.</p>
 <ul>
 <li><strong><a href="learn/">The tutorial</a></strong> explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.</li>
-<li><strong>The results</strong> say what this project has proved: <a href="frontier/">the frontier</a>, with 99 climbs with no hypothesis and 142 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>; <a href="papers/">papers and proofs</a>, listing our papers on cycles and on stopping times and every theorem with who proved and checked it; <a href="lean-cycles/">the cycle bound in Lean</a>; <a href="terras/">Terras's theorem in Lean</a>; <a href="variants/">other maps</a>, where the same bounds meet real cycles; and the <a href="history/">status history</a>.</li>
+<li><strong>The results</strong> say what this project has proved: <a href="frontier/">the frontier</a>, with 99 climbs with no hypothesis and 142 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>; <a href="papers/">papers and proofs</a>, listing our papers on cycles and on stopping times and every theorem in the Lean library with who proved and checked it; <a href="lean-cycles/">the cycle bound in Lean</a>; <a href="terras/">Terras's theorem in Lean</a>; <a href="variants/">other maps</a>, where the same bounds meet real cycles; and the <a href="history/">status history</a>.</li>
 <li><strong>The methods</strong> give the arguments in full, in the order of the diagram below.</li>
 </ul>
 <figure class="diagram" role="img" aria-label="How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-8e1fc229" width="844" height="716.8" viewBox="0 0 844 716.8">
