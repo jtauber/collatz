@@ -34,3 +34,22 @@ Claude, 31 December 2026. This covers AncestorGain.md (with astra-31/ancestor.md
 The Lagarias–Weiss paper itself (only summaries were read), Wirsching's book, the ZIP attached to post 94, 493 §§12–13 (where q is certified), the Lagarias bibliographies after 2009, and about half of rStation's paper list.
 
 Classical heuristics with the exponent 2, which cover only the random-walk model (subagent): Lagarias–Weiss (1992), Theorems 2.3–2.4; Kontorovich–Lagarias, arXiv:0910.1944, §4.3; Rozier, arXiv:1510.01610, Theorem 4.1.
+
+## Paper 493: local reference for its Theorem B
+
+Restated from rStation 493 v1 (Joseph Avitia, 29 December 2026), as read by Claude on 31 December. Notation is as in 493. Equation numbers are 493's.
+
+* **Map (§1.1).** The shortcut map on positive integers: T(x) = x/2 for even x, and T(x) = (3x+1)/2 for odd x. All clocks count shortcuts.
+* **Least ancestor (1).** m(y) = min{z ≥ 1 : T^j z = y for some j ≥ 0}. So m(y) ≤ y, and j = 0 is allowed.
+* **Sampling (§1.1).** P_Y is uniform on [Y, 2Y) ∩ ℕ, with Y a positive integer. This means all integers, odd and even.
+* **Constants (2).** d = log 3, a = log 2, p₀ = 3/4, μ = p₀d − a (natural logarithms).
+* **Normalised frequency (6).** f_Y(B) = B²·P_Y{B·m(y) < y}, for a fixed factor B > 1.
+* **Range (7).** Integer B → ∞ with B ≤ Y^{7/200}.
+* **Theorem B.** With no upper bound on the incoming clock, f_Y(B) → C = q/(2μ), and 0.4070 < C < 0.5391. §9 says the proof rests on the numerical bounds of §12, and that at the least source log(y/m(y)) differs from the log of the gain by O(l/F) on the retained sample.
+* **Words (12).** For a word w of n letters with k(w) ones: g_w = 3^{k(w)}·2^{−n}, c_w = Σ over j < n with e_j = 1 of 1/(3·g_{w<j}), F_w(x) = g_w·(x + c_w), and N_w = 3^{k(w)}·c_w. For the empty word, g = 1 and c = 0.
+* **Undoing letters on Z₃ (§3.1).** Undo a zero by y ↦ 2y. Undo a one by y ↦ (2y − 1)/3, allowed when y ≡ 2 (mod 3). A word w is legal at y if it can be undone, last letter first. Equivalently, 2ⁿy ≡ N_w (mod 3^{k(w)}) (13). At a positive integer target, a legal inverse y/g_w − c_w is a positive integer with the right parity.
+* **Selection (§3.2).** W(y) is the legal word with the largest gain, and among ties the largest c_w. Then G(y) = g_{W(y)}, L(y) = |W(y)| and R(y) = k(W(y)). The selection is consistent: if W(y) = wv, then W(F_v⁻¹y) = w.
+* **The tilted path (15)–(16).** Take Y₀ Haar on Z₃, and independent letters ξ_i equal to 1 with probability p. Set w_n = ξ₁⋯ξ_n and Y_n = F_{w_n}(Y₀). Let A_n = {W(Y_n) = w_n} and A_∞ = ∩A_n. Then q(p) = P_p(A_∞) and q = q(p₀). A₀ = {G(Y₀) = 1}.
+* **Change of sampling, Proposition 3.1 (17).** For V ≥ 0, E_*[1_{A_n}·V(w_n, Y_n)] = ∫ over {L = n} of G(y)²·V(W(y), y) dπ(y). Here * means p = p₀.
+
+So 493's G is our M. Its C is the integer-target constant for y/m(y) under the shortcut map.
