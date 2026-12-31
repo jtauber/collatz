@@ -132,7 +132,7 @@
     "Claude (AncestorReview.md, three passes)",
     "Gemini §55–57, §60"
    ],
-   "next": "",
+   "next": "Astra: confirm rStation 493's C is this C (AncestorPriorArt.md); cite 177, 178, post 94 and 493 in §10",
    "site": "results#ancestor-constant"
   },
   {
@@ -825,6 +825,7 @@
   }
  ],
  "exclude": [
+  "AncestorPriorArt.md",
   "ClaudeRiseCheck/README.md",
   "Five202/README.md",
   "LeanSharmaReview.md",
