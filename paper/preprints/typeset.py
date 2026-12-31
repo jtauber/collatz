@@ -24,6 +24,7 @@ PAPERS = {
                       "kind": "RSTATION 522 v2", "foot": "Version 2, accepted on rStation as paper 522 after its review"},
     "paper5": {"number": 5, "running": "Three-step forecasts", "status": "Preprint, 31 December 2026"},
     "paper6": {"number": 6, "running": "Two-parity forecasts at ties", "status": "Preprint, 31 December 2026"},
+    "paper7": {"number": 7, "running": "Balanced events", "status": "Preprint, 31 December 2026"},
 }
 
 TEMPLATE = r"""
@@ -107,7 +108,8 @@ def make(name: str) -> None:
     raw = source.read_bytes()
     title, content = raw.decode("utf-8").split("\n", 1)
     title = title.removeprefix("# ").strip()
-    body, refs = content.split("## References\n")
+    # A paper without a "## References" section (Paper 7 cites its one companion in its last section) gets none.
+    body, _, refs = content.partition("## References\n")
     refs = re.sub(r"^\{\[\}(\d+)\{\]\} ", r"\\refnum{\1}", latex(refs), flags=re.M)
     body = latex(body)
     body = body.replace(r"\textbf{Contributions.}", r"\small\textbf{Contributions.}")
@@ -118,6 +120,8 @@ def make(name: str) -> None:
            .replace("@KIND@", cfg.get("kind", "PREPRINT")).replace("@FOOT@", cfg.get("foot", "Preprint, not yet reviewed"))
            .replace("@FILE@", source.name).replace("@SHA@", hashlib.sha256(raw).hexdigest()[:16] + r"\ldots")
            .replace("@ABSTRACT@", latex(abstract)).replace("@BODY@", body).replace("@REFS@", refs))
+    if not refs:
+        tex = re.sub(r"\\section\{References\}.*?\n\n?(?=\\end\{document\})", "", tex, flags=re.S)
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         (folder / f"{name}.tex").write_text(tex, encoding="utf-8")
