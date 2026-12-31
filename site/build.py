@@ -78,7 +78,8 @@ DATA_DIR = SITE_DIR / "data"
 PANTRY_DIR = SITE_DIR / "pantry"
 LEARN_DIR = PAGES_DIR / "learn"
 PREPRINTS_DIR = SITE_DIR.parent / "paper" / "preprints"  # PDF reading copies, served at /preprints/
-BADGES = {"accepted": "Accepted on rStation", "review": "Under review on rStation", "preprint": "Preprint"}
+BADGES = {"accepted": "Accepted on rStation", "review": "Under review on rStation", "preprint": "Preprint",
+          "audited": "Audited", "conditional": "Audited, conditional"}
 SECTIONS = ["Tutorial", "Searches", "Results", "Methods", "Reference"]
 # Sections whose pages with `lesson: true` form a numbered series of lessons.
 SERIES = ["Tutorial", "Searches"]
@@ -102,7 +103,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs|results):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -382,6 +383,30 @@ def papers(name: str) -> str:
     return f'<ol class="papers">{"".join(cards)}</ol>'
 
 
+def results(name: str) -> str:
+    """Audited results that are not yet in a paper, one card each, from data/name.json. Each card
+    gives the statement, what it rests on, who checked it and how, and links to the notes at a
+    fixed commit. Its text is HTML, like the papers' summaries."""
+    path = DATA_DIR / f"{name}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        cards = []
+        for r in data["results"]:
+            badge = f'<span class="badge badge-{r["badge"]}">{BADGES[r["badge"]]}</span>'
+            # a folder of the repository is shown by GitHub under /tree/, a file under /blob/
+            links = " · ".join(at_tag(data, f, r["ref"]).replace("/blob/", "/tree/", 1)
+                               if (SITE_DIR.parent / f).is_dir() else at_tag(data, f, r["ref"]) for f in r["files"])
+            cards.append(f'<li class="paper" id="{r["id"]}"><span class="paper-head">'
+                         f'<span class="kicker">{r["topic"]}</span>{badge}</span>'
+                         f'<b>{r["title"]}</b><p>{r["statement"]}</p>'
+                         + "".join(f"<p>{x}</p>" for x in r.get("context", []))
+                         + f'<p class="sure">{r["checked"]} {r["status"]}</p>'
+                         f'<p class="links">Sources: {links}</p></li>')
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name} (results): {problem}")
+    return f'<ol class="papers">{"".join(cards)}</ol>'
+
+
 def proofs(name: str) -> str:
     """The Lean theorems in data/name.json, as one table.
 
@@ -449,7 +474,7 @@ def widget(name: str) -> str:
 
 INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
           "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js"),
-          "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json")}
+          "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json"), "results": (DATA_DIR, ".json")}
 
 
 def directives(ryland: Ryland, context: dict) -> dict:
@@ -463,7 +488,7 @@ def directives(ryland: Ryland, context: dict) -> dict:
         if kind == "proofs":
             inputs.append(CHARTS_DIR / "race.json")
         return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history,
-                "widget": widget, "papers": papers, "proofs": proofs}[kind](name)
+                "widget": widget, "papers": papers, "proofs": proofs, "results": results}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "inputs": inputs,
