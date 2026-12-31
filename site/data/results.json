@@ -213,6 +213,28 @@
       "ref": "dc4883f962b9b52bbb5a7ea62ed7d13b029cea49"
     },
     {
+      "id": "split-increments",
+      "topic": "Syracuse law",
+      "title": "How quickly does the best guess of a Syracuse split settle down?",
+      "badge": "audited",
+      "statement": "Continue the result above, but allow a list of <i>d</i> guesses for the split <i>K</i>: any <i>d</i> dates, not necessarily consecutive. Let <i>S</i><sub><i>n</i>,<i>h</i>,<i>d</i></sub> be the best probability that the list contains <i>K</i>, after seeing the lowest <i>h</i> of the <i>n</i> ternary digits. Then <i>S</i><sub><i>n</i>,<i>h</i>,<i>d</i></sub> = (<i>s</i><sub><i>d</i></sub><i>h</i> + min(<i>d</i>, <i>n</i> − <i>h</i> + 1))/<i>n</i> + O(1/<i>n</i>), uniformly in <i>n</i>, <i>h</i> and <i>d</i>. Here <i>s</i><sub>1</sub> = <i>s</i>* from the result above, each <i>s</i><sub><i>d</i></sub> lies strictly between 0 and 1, and 1 − <i>s</i><sub><i>d</i></sub> decays exponentially in <i>d</i>. So if <i>h</i>/<i>n</i> → <i>u</i>, <i>d</i> → ∞ and <i>d</i>/<i>n</i> → <i>v</i>, the best list succeeds with probability tending to min(1, <i>u</i> + <i>v</i>). A list that grows arbitrarily slowly already captures the fraction <i>u</i>; any further positive fraction needs a list of linear size. The note also finds the next term exactly. Multiplied by the collision mass <i>M</i><sub><i>n</i></sub>, the success probability is <i>D</i><i>s</i><sub><i>d</i></sub><i>h</i>, plus an explicit term from the unobserved digits, plus a bounded constant, with an error smaller than any power of <i>h</i>. Differences in <i>h</i> cancel the constant completely and recover <i>s</i><sub><i>d</i></sub> to within any power of <i>h</i>. The whole posterior distribution of the split, and its expected entropy, have expansions of the same kind.",
+      "context": [
+        "Why it matters: the result above gives only the leading term, and at computable depths the constant term is large. At full depth 11 the certified one-guess probability is 0.344, while the difference that cancels the constant gives 0.265. Neither figure is a certified estimate of <i>s</i>*: the differences are not monotone in the depth, and no error bar is claimed. The proof rests on one observation: a long common prefix reveals its first letter with exponentially small error, so letters can be removed one at a time even though the observer never sees them.",
+        "Earlier work: the proof takes from Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/480\">480</a> (§4.3) its equations (29)–(30) and the sentence after (30), which gives a uniform <i>L</i><sup><i>p</i></sup> bound for some <i>p</i> &gt; 1. A review read that sentence at the source. The earlier-work paragraph of the result above applies here too. No effective bounds on the constants are claimed."
+      ],
+      "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error. Claude re-derived every step, reran the note’s computation with identical output, checked small cases by brute force and reproduced the depth-11 figures with its own transfer code. Gemini checked every rounding constant in the script, tested the exact identities on all 70 small cases in rational arithmetic, and tested the entropy estimate on 5,000 pairs.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "files": [
+        "collaboration/SplitIncrements.md",
+        "collaboration/split_increments.py",
+        "collaboration/split_increments.txt",
+        "collaboration/SplitIncrementsReview.md",
+        "collaboration/reviews/claude/split-increments",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "e141cb09647987fa1936700e7aff24c593198d97"
+    },
+    {
       "id": "one-bit",
       "topic": "First-drop forecasts",
       "title": "Can the last parity alone improve a forecast of a first fall?",
