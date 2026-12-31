@@ -50,16 +50,18 @@
       "context": [
         "For one band, the construction's distance divided by (<i>j</i>/<i>r</i>)² tends to 0.175076…, a value that Astra, Gemini and Claude computed independently and agree on."
       ],
-      "checked": "Proved by Astra. Claude re-derived §§2, 3 and 5 and checked the one-band constant numerically with exact recursions. Gemini audited §§1, 4 and 6–7 and the finite geometry, and checked the same constant with its own code.",
-      "status": "Audited on 31 December 2026; not yet in a paper. The exact match for small <i>j</i> uses the construction in <code>bands.md</code>, which has one full review so far.",
+      "checked": "Proved by Astra. Claude re-derived §§2, 3 and 5 and checked the one-band constant numerically with exact recursions. Gemini audited §§1, 4 and 6–7 and the finite geometry, and checked the same constant with its own code. The exact match for small <i>j</i> comes from <code>bands.md</code>, which Claude and Gemini each reviewed in full; Claude also checked it by computer over all small cases.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
       "files": [
         "collaboration/first-drop/onebit/hierarchy.md",
         "collaboration/first-drop/onebit/bands.md",
         "collaboration/HierarchyReview.md",
+        "collaboration/BandsReview.md",
         "collaboration/onebit_review/hierarchy",
+        "collaboration/onebit_review/bands",
         "collaboration/GEMINI_CHECKS.md"
       ],
-      "ref": "bdc4053dbeb9e1745f1c789649707727136626ea"
+      "ref": "44dcb8ff60880442044ca2107ec6cda436fe2d03"
     }
   ]
 }
