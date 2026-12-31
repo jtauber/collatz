@@ -27,7 +27,7 @@ preparation", from the first draft through the review of the manuscript until it
 preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
 `number:` line or from a papers#paper-N on its site line, shows that number in a large circle.
 On the board each card folds: click its number and claim to see only those, or use Collapse all;
-the browser remembers which cards are folded. A card that is being worked on pulses: its `next:`
+the browser remembers which cards are folded. The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
 from the last ACTIVE_MINUTES that are not yet committed. Like everything on the board, this is as
 of the moment queue.py last ran. It also lists any note by Astra that is in neither place, and says whether
@@ -190,6 +190,17 @@ def main() -> None:
         if e.get("site_from_cards") and e["source"] == "header":
             # the card is live but the author's header predates it, so its next: line is stale too
             e["waiting"], e["todo"] = e.get("author", "Astra"), f"set the header's site: line to {e['site']} and bring its next: line up to date"
+
+    for e in entries:  # a paper's site number(s), from its number: line or its papers#paper-N
+        e["numbers"] = list(dict.fromkeys(([str(e["number"])] if e.get("number") else [])
+                                          + [r.removeprefix("paper-") for r, _, _ in e["papers"]]))
+    # The next paper due at rStation: of the papers whose next step is a submission, the one that
+    # waits on no other paper in that list ("at the slot after Paper 7" waits on Paper 7).
+    due = [e for e in entries if e["numbers"] and re.search(r"\bsubmit\b", e["next"], re.I) and "rStation" in e["next"]]
+    pending = {n for e in due for n in e["numbers"]}
+    for e in due:
+        after = re.search(r"after Paper (\d+)", e["next"])
+        e["next_up"] = not after or after.group(1) not in pending
 
     drafts = [x for x in entries if x.get("kind") == "paper" and x["state"] not in ("superseded", "planning")]
     for x in drafts:
@@ -387,6 +398,12 @@ transform:rotate(45deg);transition:transform .15s}
 50%{border-color:var(--link);background:color-mix(in srgb,var(--link) 36%,var(--panel));
 box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
+/* the next paper due at rStation: only its number pulses */
+.pnum.next-up{animation:numpulse 1.4s ease-in-out infinite}
+@keyframes numpulse{50%{transform:scale(1.14);background:color-mix(in srgb,var(--c) 55%,var(--panel));
+box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent),0 0 14px 3px color-mix(in srgb,var(--c) 50%,transparent)}}
+@media (prefers-reduced-motion:reduce){.pnum.next-up{animation:none;background:color-mix(in srgb,var(--c) 45%,var(--panel));
+box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}}
 .who{flex:none;align-self:flex-start;padding:1px 8px;border-radius:999px;border:1.5px solid var(--link);background:var(--link);color:var(--panel);
 font-size:.74rem;font-weight:700;line-height:1.4}
 .who.guess{background:transparent;color:var(--link);border-style:dashed}
@@ -507,8 +524,10 @@ def card(e: dict, stage: str) -> str:
             meta.append(f'rStation <a href="https://rstation.ai/problems/collatz/papers/{num}">{num}</a>')
         elif badge not in ("", "preprint"):  # the circle gives the number and the column the stage
             meta.append("Under review at rStation" if badge == "review" else f"Paper {esc(r.removeprefix('paper-'))}: {esc(badge)}")
-    numbers = list(dict.fromkeys(([str(e["number"])] if e.get("number") else []) + [r.removeprefix("paper-") for r, _, _ in e.get("papers", [])]))
-    circles = "".join(f'<span class="pnum" title="Site paper {esc(n)}" aria-label="Paper {esc(n)}">{esc(n)}</span>' for n in numbers)
+    numbers = e["numbers"]
+    up = " next-up" if e.get("next_up") else ""
+    note = ", the next paper due at rStation" if up else ""
+    circles = "".join(f'<span class="pnum{up}" title="Site paper {esc(n)}{note}" aria-label="Paper {esc(n)}{note}">{esc(n)}</span>' for n in numbers)
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers)]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
     medal += " active" if e["active"] else ""
