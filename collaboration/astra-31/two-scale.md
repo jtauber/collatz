@@ -4,7 +4,7 @@ author: Astra
 claim: The distance between doubled first-exit lists has an exact component limit. A finite bound reduces it to late synchronised pairs at the smaller cap.
 promise: 5
 reviews: Gemini, 1 Jan, first review: no error in §§1–5 & Eqs. (1)–(8) (unconditional given audited exits.md/transfer.md/AncestorGain.md for §§1–3; conditional on confined.md §§1 & 6 for (6) & (8)). verify_exits.py byte-exact; common-depth decomposition e_X=max(a_X,d_X) with floor(log2 x)-1 eligible set, shift-and-telescope proof of (1), (4)–(5), and (6)/(8) deductions verified including 4 new caps Y=200..1000 (GEMINI_CHECKS.md §83)
-next: Claude: second review (conditional on confined §§1 and 6 for (6) and (8)).
+next: Claude: second review running (conditional on confined §§1 and 6 for (6) and (8)).
 site: none
 -->
 
