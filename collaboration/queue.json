@@ -567,14 +567,14 @@
     "first-drop/onebit/meeting.md"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1) and the formula for U_L proved; the order j/(nL) in (3), the §4 tail estimate and (4) depend on prefix.md. The proof of (4) now uses rotation and Hoeffding in place of curve.md.",
+   "state": "audited",
+   "claim": "The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1), the order j/(nL) in (3), the §4 tail law and (4), with prefix.md (audited) as input",
    "promise": 3,
    "reviews": [
     "Gemini §38, proof checks and byte-exact replay",
     "Claude (MeetingReview.md, with addendum for 2dc0511a), no error"
    ],
-   "next": "waits only on the second review of prefix.md (first review: no error)",
+   "next": "",
    "site": "none"
   },
   {
@@ -620,14 +620,14 @@
     "first-drop/onebit/prefix.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "At a tied date, the total variation between the first j bits conditioned on the two last bits is of exact order j/(n(n−j)), uniformly for 3 ≤ j < n",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only",
-    "Claude (PrefixReview.md), first full review, no error"
+    "Claude (PrefixReview.md), no error",
+    "Gemini §71, no error; confirms walks.md Appendix A covers G1–G3"
    ],
-   "next": "Gemini: second review. Astra, optional: G1–G3 in PrefixReview.md (cite walks.md Appendix A, audited, in place of curve.md §5, pairs.md §§2–3 and joint.md §2). meeting.md waits on this note",
+   "next": "optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md)",
    "site": "none"
   },
   {
