@@ -68,6 +68,7 @@
   <li><a href="/terras/">Terras's theorem in Lean</a></li>
   <li><a href="/stopping/">Stopping times</a></li>
   <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
   <li><a href="/history/">Status history</a></li>
   </ol>
   </div><div class="group">
@@ -87,7 +88,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-31T14:28:20Z">31 Dec 2026, 14:28 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:43:24Z">31 Dec 2026, 14:43 UTC</time></span><span>Site updated <time datetime="2026-12-31T14:43:24Z">31 Dec 2026, 14:43 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -143,11 +144,11 @@
 </ul>
 <p>Proved or computed here: every bound and every count on these pages (apart from the roadmap estimates), the case-tree proof at <span class="m"><span class="nw short">2<sup>71</sup></span></span>, Terras's theorem, the bounds <span class="m"><span class="nw"><var>K</var> ≥ 72,057,431,991</span></span> and <span class="m"><span class="nw short"><var>m</var> ≥ 92</span></span> in Lean (and, if every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>77</sup></span></span> reaches 1, <span class="m"><span class="nw long"><var>K</var> ≥ 890,638,885,193</span></span> and <span class="m"><span class="nw short"><var>m</var> ≥ 102</span></span>), and the whole study of <a href="../variants/">other maps</a>.</p>
 <h2 id="discrepancies-found-in-the-literature">Discrepancies found in the literature</h2>
-<p>Reproducing Simons and de Weger's tables turned up three small discrepancies. None affects any conclusion.</p>
+<p>Reproducing the tables in Simons and de Weger's revised version 1.44 (2010) of their Acta Arithmetica paper turned up three small discrepancies. None affects any conclusion, and Hercher's later bounds make all three moot. We have not found them noted elsewhere.</p>
 <ol>
-<li><strong>Lemma 18 counts only primitive lattice points</strong>, that is, points with <span class="m"><span class="nw">gcd(<var>K</var>, <var>N</var>) = 1</span></span>. Nothing appears to rule out a cycle with <span class="m"><span class="nw">gcd(<var>K</var>, <var>N</var>) &gt; 1</span></span>. For <span class="m"><span class="nw short"><var>m</var> = 77</span></span>, for example, the point <span class="m"><span class="nw long"><var>K</var> = 260,883,866,295,429,880</span></span> also satisfies Corollary 5 and Lemma 7 and is not listed. It falls once <span class="m"><span class="nw"><var>X</var>₀ ≥ 18.6·2<sup>60</sup></span></span>, which today's <span class="m"><span class="nw short"><var>X</var>₀</span></span> easily exceeds, so nothing downstream changes. The code includes non-primitive points.</li>
+<li><strong>Lemma 18 appears to list only primitive lattice points</strong>, that is, points with <span class="m"><span class="nw">gcd(<var>K</var>, <var>N</var>) = 1</span></span>; the paper describes a brute-force search and does not say. Nothing appears to rule out a cycle with <span class="m"><span class="nw">gcd(<var>K</var>, <var>N</var>) &gt; 1</span></span>. For <span class="m"><span class="nw short"><var>m</var> = 77</span></span>, for example, the point <span class="m"><span class="nw long"><var>K</var> = 260,883,866,295,429,880</span></span>, twice a listed candidate, also satisfies Corollary 5 and Lemma 7 and is not listed. It falls once <span class="m"><span class="nw"><var>X</var>₀ ≥ 18.6·2<sup>60</sup></span></span>, which today's <span class="m"><span class="nw short"><var>X</var>₀</span></span> easily exceeds, so nothing downstream changes. The code includes non-primitive points.</li>
 <li><strong>Lemma 18(c), <span class="m"><span class="nw short"><var>m</var> = 80</span></span>:</strong> there are 13 primitive candidates, not 12. The largest <span class="m"><span class="nw short"><var>K</var></span></span> and the threshold at which it falls agree with the paper, so this is most likely a typo.</li>
-<li><strong>The lower bound <span class="m"><span class="nw"><var>K</var> ≥ 1.1173·10<sup>17</sup></span></span></strong> in Lemma 18(c) and Theorem 3(d) is valid but not sharp. That point violates Corollary 5 for every <span class="m"><span class="nw short"><var>m</var> ≤ 100</span></span>. The smallest surviving <span class="m"><span class="nw short"><var>K</var></span></span> is 117,972,833,293,231,014.</li>
+<li><strong>The lower bound <span class="m"><span class="nw"><var>K</var> ≥ 1.1173·10<sup>17</sup></span></span></strong> in Lemma 18(c) and Theorem 3(d) is valid but not sharp. That point violates Corollary 5 for every <span class="m"><span class="nw short"><var>m</var> ≤ 100</span></span>. The smallest surviving <span class="m"><span class="nw short"><var>K</var></span></span> is 117,972,833,293,231,014, the paper's own smallest candidate for <span class="m"><span class="nw short"><var>m</var> = 76</span></span> and 77 in Lemma 18(b).</li>
 </ol>
 <h2 id="tests">Tests</h2>
 <p><code>python3 -m unittest discover -s tests -v</code> runs 71 tests in about 40 seconds. They check the reproduced numbers against the literature, some of them at smaller sizes than the full runs (Steiner's search to <span class="m"><span class="nw short"><var>K</var> = 1000</span></span>, for instance, and Eliahou's length formula to <span class="m"><span class="nw short">2·10<sup>8</sup></span></span>). They also check the Python and Rust provers against each other, the census against an independent cycle finder, and the stopping-time counts against direct iteration.</p>

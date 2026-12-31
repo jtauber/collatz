@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What came before · The 3n + 1 problem</title>
+<meta name="description" content="For each result this project calls new, the closest earlier work we found, what is ours, and how we searched.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="What came before">
+<meta property="og:description" content="For each result this project calls new, the closest earlier work we found, what is ours, and how we searched.">
+<meta property="og:url" content="https://collatz.jtauber.com/prior-art/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">What came before</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/" aria-current="page">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:43:24Z">31 Dec 2026, 14:43 UTC</time></span><span>Site updated <time datetime="2026-12-31T14:43:24Z">31 Dec 2026, 14:43 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  
+  <h1>What came before</h1>
+  <p class="lede">For each result this project calls new, the closest earlier work we found, what is ours, and how we searched.</p>
+</header>
+<p>The <a href="../">overview</a> lists seven things that may be new here. On 31 December 2026 we searched for earlier work on each of them. There were seven separate searches covering arXiv, Google Scholar, zbMATH, MathOverflow, OEIS, GitHub, the <a href="https://rstation.ai/problems/collatz">rStation</a> archive and the Collatz Open Research Map. Afterwards we read the key sources ourselves. This page records what turned up.</p>
+<p>The search was not exhaustive. Some databases refused automated queries, and we read most of rStation's 520 or so Collatz papers only by title. If you know of earlier work we have missed, please <a href="https://github.com/jtauber/collatz/issues">open an issue</a>.</p>
+<h2 id="the-highest-machine-checked-bounds-on-cycles">The highest machine-checked bounds on cycles</h2>
+<p><strong>Ours.</strong> Lean proves that any nontrivial cycle has at least 100 climbs, using nothing but Lean's three standard axioms and its own check of every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span>. Adding Barina's check below <span class="m"><span class="nw short">2<sup>71</sup></span></span> as the only hypothesis, it proves at least 143. See <a href="../frontier/">the frontier</a>.</p>
+<p><strong>Elsewhere.</strong> Here "at least <span class="m"><span class="nw short"><var>m</var></span></span> climbs" is the same as "no <span class="m"><span class="nw short"><var>m</var>′</span></span>-cycle for <span class="m"><span class="nw short"><var>m</var>′ &lt; <var>m</var></span></span>".</p>
+<ul>
+<li><code>duyvt6663/collatz</code> (Lean):</li>
+<li>90 climbs with no hypothesis, from a kernel check to <span class="m"><span class="nw short">2<sup>40</sup></span></span>, merged on 30 December;</li>
+<li>130 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>;</li>
+<li>a pull request for 94, with a kernel check to <span class="m"><span class="nw short">2<sup>43</sup></span></span>, was still open on 31 December.</li>
+<li><code>Polik9000/Collatz-conjecture</code> (Lean): 119 climbs, with Barina's check as the only hypothesis, merged on 26 December.</li>
+<li><code>LeeMarshall1113/collatz-m-cycles</code> (Lean): 112 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>.</li>
+<li><code>justinalick/collatz-m-cycles-101-lean</code> (Lean): 102, given <span class="m"><span class="nw short">2<sup>71</sup></span></span> and Rhin's bound as a further hypothesis.</li>
+<li><strong>Lean theorems that assume outside results.</strong> Some Lean statements claim more but take the output of outside programs as hypotheses, so they are not checked end to end. One example is <code>waydelyle/collatz-nontrivial-cycle-bounds-m196</code>, whose README describes its Lean theorems as conditional reductions to records computed in C++.</li>
+<li><strong>Proofs no machine has checked.</strong> These claim more still:</li>
+<li>Hercher (2023): 92;</li>
+<li><a href="https://rstation.ai/problems/collatz/papers/206">rStation papers 206</a> and <a href="https://rstation.ai/problems/collatz/papers/247">247</a>: 167 and 169 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>;</li>
+<li>Gu's Zenodo preprint of 15 December: 170.</li>
+</ul>
+<p><strong>So</strong> 100 and 143 are the highest bounds we found that a machine has checked from the standard axioms. They are not records overall.</p>
+<h2 id="an-exact-cap-for-a-climb-that-lands-low">An exact cap for a climb that lands low</h2>
+<p><strong>Ours.</strong> In the one cycle shape left at 76 climbs, a climb that lands below <span class="m"><span class="nw short">2<sup>48</sup></span></span> has at most 50 odd steps. Exactly two landings reach 50, and both go on to 1. Lean's kernel proves it (<a href="../frontier/#landing-low-backwards">more</a>).</p>
+<p><strong>Elsewhere.</strong> Two sources bound such a climb analytically, using the identity that <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span> and Bugeaud and Laurent's estimate:
+- <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a>, Corollary 4.3 and Lemma 4.7, which also combines such bounds across cuts at low points;
+- Ali's preprint in <code>Abd0r/collatz-m-cycles-launch-gate</code> (28 November), Proposition 3.</p>
+<p>Exact maxima for climbs running <em>forward</em> from a low start are older. Examples are Marshall's <span class="m"><span class="nw short"><var>B</var>_(<var>r</var>)(<var>N</var>)</span></span> in <code>LeeMarshall1113/collatz-m-cycles</code> and Alick's two-climb bound. That is a different quantity. We found no earlier exact value for a landing cap. The two landings appear nowhere we searched, including OEIS.</p>
+<h2 id="a-96-bit-dictionary-filter">A 96-bit dictionary filter</h2>
+<p><strong>Ours.</strong> A cycle with 76 or 77 climbs would make one of 192.7 billion 96-bit windows match one of a few thousand dictionary words, and none does (<a href="../frontier/#two-climbs-and-a-96-bit-filter">more</a>). No bound on the overview depends on it.</p>
+<p><strong>Elsewhere.</strong>
+- <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a>, Section 5, tests the top bits of a value against one word, or the word just below it, at a time.
+- <code>LeeMarshall1113/collatz-m-cycles</code> has matched many windows at once since October, to exclude cycles (<code>METHOD.md</code> and <code>b3join.py</code>). It joins two sorted lists, with every carry checked exactly. Its windows are 2-adic, on powers of 2/3, with no modulus <span class="m"><span class="nw short">3<sup><var>n</var></sup></span></span>.
+- Saye (2022) searched the trailing ternary digits of powers of 2, which are 3-adic residues, against a single digit condition.</p>
+<p>What we have not seen elsewhere is a many-word dictionary run over windows of the 3-adic residues of powers of 2.</p>
+<h2 id="explicit-constants-for-starts-that-have-not-yet-dropped">Explicit constants for starts that have not yet dropped</h2>
+<p><strong>Ours.</strong> <a href="../papers/#paper-2">Paper 2</a> proves constants that are explicit at every scale. The setting is starts in any <span class="m"><span class="nw short">2<sup><var>n</var></sup></span></span> consecutive integers that pass a survival barrier, and the bounds cover the next parity bits and the number of distinct states reached after about <span class="m"><span class="nw short"><var>n</var></span></span> log₂ <span class="m"><span class="nw short"><var>n</var></span></span> steps. It also gives an exact certified computation of the five-bit case at <span class="m"><span class="nw short"><var>n</var> = 512</span></span>.</p>
+<p><strong>Elsewhere.</strong>
+- <a href="https://rstation.ai/problems/collatz/papers/28/v3">rStation paper 28</a>, version 3, Theorem 1, already gives an explicit compression bound at every scale, at a clock of about <span class="m"><span class="nw short"><var>n</var><sup>2</sup></span></span> steps. Paper 2 shortens the clock and reduces the constant by a factor of <span class="m"><span class="nw short">2<sup>23</sup></span></span>.
+- Stronger rates exist in rStation papers 117, 436, 448, 484 and 498. As Paper 2 says, their constants are ineffective, only effective in principle, or not stated numerically.</p>
+<p><strong>Limits.</strong> Paper 2's own scope note sets these out:
+- The survival barrier allows a logarithmic slack and is checked at chunk endpoints, so it is not the strict stopping-time test.
+- The all-scale bound on the next bits becomes informative only at astronomically large <span class="m"><span class="nw short"><var>n</var></span></span>. At <span class="m"><span class="nw short"><var>n</var> = 512</span></span>, only the certified computation is.</p>
+<h2 id="an-exact-answer-for-one-more-parity">An exact answer for one more parity</h2>
+<p><strong>Ours.</strong> <a href="../papers/#paper-3">Paper 3</a>: among starts that have not fallen below themselves in 512 steps, the order of the last 178 parities gives exactly no improvement in forecasting a fall by step 528. A 179th can help, but only in one history.</p>
+<p><strong>Elsewhere.</strong> Earlier work compares such observations with a fair coin model, on average and in the limit:
+- rStation papers 87 and 89–91 (Weaver and Wren);
+- 436, 473 and 477 (Avitia).</p>
+<p>None gives an exact decision at a fixed size. The agreement of the two stopping times that Paper 3 uses goes back to Terras, and Rozier and Terracol check it much further. We found nothing earlier on the 178/179 threshold.</p>
+<h2 id="a-proof-of-sharmas-hypothesis-62">A proof of Sharma's Hypothesis 6.2</h2>
+<p><strong>Ours.</strong> The <a href="../papers/#paper-4">Sharma paper</a> gives a direct proof with an explicit rate. It shows that the first <span class="m"><span class="nw short"><var>j</var></span></span> of <span class="m"><span class="nw short"><var>r</var></span></span> halving counts lie within a constant multiple of <span class="m"><span class="nw short"><var>j</var>/<var>r</var></span></span> of their limit, and no closer, uniformly down to <span class="m"><span class="nw short"><var>j</var> = 2</span></span>. A Lean proof of the hypothesis itself is in <a href="https://github.com/jtauber/collatz/tree/main/collaboration/Sharma"><code>collaboration/Sharma/</code></a>.</p>
+<p><strong>Elsewhere.</strong>
+- Sharma (<a href="https://arxiv.org/abs/2612.47507">arXiv:2612.47507</a>) noted that the hypothesis should follow from local limit theory for walks killed below zero.
+- Grama and Xiao (<a href="https://arxiv.org/abs/2509.14009">arXiv:2509.14009</a>, 2025, Theorem 3.1) prove a local limit theorem of that kind for walks on a shifted lattice, from any starting point. It gives the hypothesis. Used with growing prefixes it also gives a total variation bound of order <span class="m"><span class="nw long"><var>j</var>/<var>r</var> + <var>r</var><sup>−1/32</sup> log <var>r</var></span></span>. That second term is still about 9 at <span class="m"><span class="nw short"><var>r</var> = 10<sup>6</sup></span></span>.
+- Diaconis and Freedman's <span class="m"><span class="nw short"><var>k</var>/<var>n</var></span></span> bound for finite exchangeable sequences (1980) is the classical analogue of the <span class="m"><span class="nw short"><var>j</var>/<var>r</var></span></span> scale.</p>
+<p>Version 2 of our paper credits all three. We found no earlier statement of the sharp <span class="m"><span class="nw short"><var>j</var>/<var>r</var></span></span> scale.</p>
+<h2 id="small-corrections-to-simons-and-de-weger">Small corrections to Simons and de Weger</h2>
+<p><strong>Ours.</strong> We reproduced the tables of Simons and de Weger's <em>Theoretical and computational bounds for m-cycles of the 3n + 1 problem</em> in its revised version 1.44 (2010), not the 2005 journal version. It turned up three minor discrepancies (<a href="../certainty/#discrepancies-found-in-the-literature">more</a>).</p>
+<p><strong>Elsewhere.</strong> We found none of them noted anywhere. We looked at:
+- de Weger's list of errata, which covers other papers;
+- Hercher (2023) and its corrigendum;
+- Lagarias's annotated bibliography;
+- the zbMATH review.</p>
+<p>Hercher's later bounds make all three moot.</p>
+<footer class="pager">
+  <a class="prev" href="/variants/"><span>Previous</span>Other maps</a>
+  <a class="next" href="/history/"><span>Next</span>Status history</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>
