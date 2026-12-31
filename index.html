@@ -66,6 +66,7 @@
   <li><a href="/papers/">Papers and proofs</a></li>
   <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
   <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
   <li><a href="/variants/">Other maps</a></li>
   <li><a href="/history/">Status history</a></li>
   </ol>
@@ -86,7 +87,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T05:33:20Z">31 Dec 2026, 05:33 UTC</time></span><span>Site updated <time datetime="2026-12-31T05:33:20Z">31 Dec 2026, 05:33 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T06:01:01Z">31 Dec 2026, 06:01 UTC</time></span><span>Site updated <time datetime="2026-12-31T06:01:01Z">31 Dec 2026, 06:01 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -118,7 +119,7 @@
 
 <div class="threads">
 <a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 99 times, and 142 times given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, with every step checked by Lean's kernel. Given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
-<a class="thread stopping" href="#stopping-times"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Below</span></a>
+<a class="thread stopping" href="stopping/"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Stopping times</span></a>
 <a class="thread lean" href="#the-lean-library"><span class="kicker">Lean library</span><b>Every proof checked by machine</b><span class="blurb">The cycle bounds, Lean's own check of every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> and Terras's theorem are proved in Lean 4, from Lean's three standard axioms alone. The headline bounds were each rebuilt and audited by an agent other than their author.</span><span class="go">Below</span></a>
 <a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review.</span><span class="go">Papers and proofs</span></a>
 </div>
@@ -144,7 +145,7 @@
 <p>The <strong>stopping time</strong> of a start is the number of steps until its orbit first falls below the start. Terras proved in 1976 that almost every start has a finite stopping time, and the <a href="learn/density/">tutorial</a> explains why: the parities of an orbit behave like fair coin flips, and an orbit stays up only if more than about 63% of its steps are odd, which becomes rare.</p>
 <ul>
 <li><strong><a href="terras/">Terras's theorem in Lean</a>.</strong> Almost every number eventually drops below itself, proved in Lean 4 with no gaps.</li>
-<li><strong><a href="papers/#paper-2">Paper 2</a>.</strong> For any interval of <span class="m"><span class="nw short">2<sup><var>n</var></sup></span></span> consecutive starts, explicit bounds at every scale on how close the next parities of the surviving starts are to fair coin flips, and on how many distinct states the interval reaches after about <span class="m"><span class="nw short"><var>n</var></span></span> log₂ <span class="m"><span class="nw short"><var>n</var></span></span> steps.</li>
+<li><strong><a href="stopping/">Paper 2</a>.</strong> For any interval of <span class="m"><span class="nw short">2<sup><var>n</var></sup></span></span> consecutive starts, explicit bounds at every scale on how close the next parities of the surviving starts are to fair coin flips, and on how many distinct states the interval reaches after about <span class="m"><span class="nw short"><var>n</var></span></span> log₂ <span class="m"><span class="nw short"><var>n</var></span></span> steps.</li>
 </ul>
 <h2 id="the-lean-library">The Lean library</h2>
 <p>Every result on this site described as <em>proved in Lean</em> is a theorem in this repository, checked by Lean 4's kernel from Lean's three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A hypothesis, such as Barina's verification below <span class="m"><span class="nw short">2<sup>71</sup></span></span>, is written into the theorem's statement. <a href="papers/#theorems-in-lean">Papers and proofs</a> lists each theorem with its file, who wrote the proof and who checked it.</p>
@@ -176,7 +177,7 @@
 <p>The site has three parts.</p>
 <ul>
 <li><strong><a href="learn/">The tutorial</a></strong> explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.</li>
-<li><strong>The results</strong> say what this project has proved: <a href="frontier/">the frontier</a>, with 99 climbs with no hypothesis and 142 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>; <a href="papers/">papers and proofs</a>, listing our papers on cycles and on stopping times and every theorem in the Lean library with who proved and checked it; <a href="lean-cycles/">the cycle bound in Lean</a>; <a href="terras/">Terras's theorem in Lean</a>; <a href="variants/">other maps</a>, where the same bounds meet real cycles; and the <a href="history/">status history</a>.</li>
+<li><strong>The results</strong> say what this project has proved: <a href="frontier/">the frontier</a>, with 99 climbs with no hypothesis and 142 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>; <a href="papers/">papers and proofs</a>, listing our papers on cycles and on stopping times and every theorem in the Lean library with who proved and checked it; <a href="lean-cycles/">the cycle bound in Lean</a>; <a href="terras/">Terras's theorem in Lean</a>; <a href="stopping/">stopping times and Paper 2</a>; <a href="variants/">other maps</a>, where the same bounds meet real cycles; and the <a href="history/">status history</a>.</li>
 <li><strong>The methods</strong> give the arguments in full, in the order of the diagram below.</li>
 </ul>
 <figure class="diagram" role="img" aria-label="How the results depend on each other. Filled boxes are ideas, dashed boxes are facts taken from elsewhere, and outlined boxes in rose are results."><svg xmlns="http://www.w3.org/2000/svg" class="sv-d-8e1fc229" width="844" height="716.8" viewBox="0 0 844 716.8">

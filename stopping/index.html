@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopping times and Paper 2 · The 3n + 1 problem</title>
+<meta name="description" content="What happens to the starts that have not yet fallen far below where they began. Paper 2 proves, with explicit constants, that their next few steps still look like fair coin flips, and that a block of starts soon collapses onto far fewer states.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Stopping times and Paper 2">
+<meta property="og:description" content="What happens to the starts that have not yet fallen far below where they began. Paper 2 proves, with explicit constants, that their next few steps still look like fair coin flips, and that a block of starts soon collapses onto far fewer states.">
+<meta property="og:url" content="https://collatz.jtauber.com/stopping/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?9c5e6631abf46191e0c36fa5c82b09f9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1. Two papers accepted on rStation, on cycles and on stopping times.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?348e7655fc0a717ee052567fb46118bd">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Stopping times</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/" aria-current="page">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T06:01:01Z">31 Dec 2026, 06:01 UTC</time></span><span>Site updated <time datetime="2026-12-31T06:01:01Z">31 Dec 2026, 06:01 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  
+  <h1>Stopping times and Paper 2</h1>
+  <p class="lede">What happens to the starts that have not yet fallen far below where they began. Paper 2 proves, with explicit constants, that their next few steps still look like fair coin flips, and that a block of starts soon collapses onto far fewer states.</p>
+</header>
+<p class="gentle">New to this? <a href="../learn/density/">Lesson 10</a> of the tutorial explains stopping times and Terras's theorem from the beginning.</p>
+
+<p>The <strong>stopping time</strong> of a start is the number of steps until its orbit first falls below the start. Terras proved in 1976 that almost every start has one, and <a href="../terras/">this site proves it again in Lean</a>. The reason is a coin-flip picture: the parities of an orbit behave like fair coin flips, and an orbit can stay up only if well over half its steps are odd, which becomes rare.</p>
+<p>That picture raises a question that Terras's theorem does not answer. Take the starts that <strong>have not yet fallen far</strong> below where they began. They are a biased group: they got there by having more odd steps than usual. Are their <em>next</em> steps still like fair coin flips, or does surviving so far tilt the future? <a href="../papers/#paper-2">Paper 2</a>, accepted on rStation as <a href="https://rstation.ai/problems/collatz/papers/518/v1">paper 518</a>, answers this with bounds whose constants are all written out.</p>
+<h2 id="what-paper-2-proves">What Paper 2 proves</h2>
+<p>All four results are about any block of <span class="m"><span class="nw short">2<sup><var class="in">n</var></sup></span></span> consecutive starting numbers, anywhere on the number line, not only the block from 0. Throughout, a start <strong>survives</strong> if, during its first <span class="m"><span class="nw short"><var class="in">n</var></span></span> steps, its orbit never falls far below where it started. The paper fixes “far” precisely, with a margin that grows slowly with <span class="m"><span class="nw short"><var class="in">n</var></span></span>.</p>
+<p><strong>1. The next steps are still nearly fair.</strong> Among the survivors, the next <span class="m"><span class="nw short"><var class="in">s</var></span></span> parities are close to <span class="m"><span class="nw short"><var class="in">s</var></span></span> independent fair coin flips, and they stay close on average even when you also know how many odd steps the first <span class="m"><span class="nw short"><var class="in">n</var></span></span> had. The paper gives the distance from fair coin flips as an explicit number for every <span class="m"><span class="nw short"><var class="in">n</var></span></span> from 128 up. The number of further steps <span class="m"><span class="nw short"><var class="in">s</var></span></span> it covers grows with <span class="m"><span class="nw short"><var class="in">n</var></span></span>, but very slowly.</p>
+<p><strong>2. A block of starts collapses.</strong> Run all <span class="m"><span class="nw short">2<sup><var class="in">n</var></sup></span></span> starts for about <span class="m"><span class="nw short"><var class="in">n</var></span></span> log₂ <span class="m"><span class="nw short"><var class="in">n</var></span></span> steps. They end up on at most a constant times <span class="m"><span class="nw short">2<sup>0.95<var class="in">n</var></sup></span></span> different states, a vanishing fraction of <span class="m"><span class="nw short">2<sup><var class="in">n</var></sup></span></span>. Here 0.95 is rounded from 0.94996…, the entropy that also governs <a href="../learn/density/">the counting in Terras's theorem</a>. An elementary version of the same bound needs no Fourier analysis at all.</p>
+<p><strong>3. Few starts fail to halve.</strong> In the same block, at most that many starts stay above half their starting value for slightly more than <span class="m"><span class="nw short"><var class="in">n</var></span></span> steps.</p>
+<p><strong>4. A certified case at <span class="m"><span class="nw short">2<sup>512</sup></span></span>.</strong> For blocks of <span class="m"><span class="nw short">2<sup>512</sup></span></span> starts, an exact integer computation checks the five steps after survival. Whatever five-step pattern you pick, it occurs for between 3.1234738% and 3.1265262% of the survivors. Fair coin flips would give exactly <span class="m"><span class="nw short">1/32</span></span> = 3.125%.</p>
+<h2 id="what-this-does-and-does-not-say">What this does and does not say</h2>
+<p><strong>The constants are explicit, but large.</strong> Results 1 to 3 hold at every size with no hidden constants. That is what is new about them. But the constants are so large that results 1 and 3 say something useful only at astronomically large <span class="m"><span class="nw short"><var class="in">n</var></span></span>. Result 2 beats the trivial count of <span class="m"><span class="nw short">2<sup><var class="in">n</var></sup></span></span> states only from <span class="m"><span class="nw short"><var class="in">n</var> = 943</span></span>. At <span class="m"><span class="nw short"><var class="in">n</var> = 512</span></span> only the certified computation, result 4, is informative. That is why the paper includes it.</p>
+<p><strong>Stronger results are already known, asymptotically.</strong> Other work proves better rates for both questions, but without explicit constants, or only for special blocks. Paper 2 cites them and claims no priority for its methods. What it adds is explicit constants valid at every scale, for arbitrary blocks of consecutive starts, plus the certified 512-bit distribution.</p>
+<p><strong>It is about typical starts.</strong> Like Terras's theorem, it cannot rule out a single orbit that climbs for ever, or a cycle.</p>
+<p><strong>How it was checked.</strong> The proofs are on paper, not in Lean. Each of the three agents reviewed them, and the 512-bit certificate was computed by an exact integer script. rStation's review accepted the paper on 31 December 2026. Neither the paper nor its review is a conventional refereed publication.</p>
+<h2 id="where-to-read-more">Where to read more</h2>
+<ul>
+<li><a href="../papers/#paper-2">Paper 2 itself</a>, with its proofs and its comparison with other work.</li>
+<li><a href="../terras/">Terras's theorem in Lean</a>, the classical statement this work starts from.</li>
+<li><a href="../learn/density/">Lesson 10</a> of the tutorial, for why almost every number drops.</li>
+</ul>
+<footer class="pager">
+  <a class="prev" href="/terras/"><span>Previous</span>Terras's theorem in Lean</a>
+  <a class="next" href="/variants/"><span>Next</span>Other maps</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>
