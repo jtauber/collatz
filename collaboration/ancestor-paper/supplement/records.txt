@@ -1,0 +1,9 @@
+bits 2 suffix restrictions checked both ways 322
+bits 2 J 7 s 1/3 accepted intervals 11 ceiling in billionths 1647629624 cap 33/20
+bits 2 J 7 s 103/200 accepted intervals 8 ceiling in billionths 1647407546 cap 33/20
+R 36/25 reciprocal exceeds 430264547 billionths
+bits 10 suffix restrictions checked both ways 328704
+bits 10 J 9 s 49/100 accepted intervals 297 ceiling in billionths 1592989493 cap 1593/1000
+bits 10 J 9 s 103/200 accepted intervals 313 ceiling in billionths 1592989278 cap 1593/1000
+R 3/2 reciprocal exceeds 430059193 billionths
+PASS

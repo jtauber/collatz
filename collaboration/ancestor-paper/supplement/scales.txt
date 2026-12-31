@@ -1,0 +1,4 @@
+Short lists and Haar profiles: 104 caps, 1303 levels
+Delta_2(11) = 699/45356
+Two-cap comparisons: 507 including 35 with caps Y and Y^2
+PASS
