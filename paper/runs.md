@@ -1,5 +1,7 @@
 <!--
-DRAFT for James's review. Not submitted; submitting needs James's explicit OK.
+VERSION 2 DRAFT (31 Dec 2026) for James's review. Version 1 is rStation paper 517, frozen at the tag
+papers-v1. Version 2 makes the reviewer's four presentation fixes; no theorem or number changes.
+Submitting needs James's explicit OK.
 Headline: the audited 98/141 (pass 13, 30 Dec 2026), frozen for this paper; 94/137 from our own
 certificates alone (pass 11). Sections 3.3-6 and Appendix A are Astra's (collaboration/Runs98Draft.md), merged 30 Dec;
 Table 1 and the numbers of Sections 4.4-6.2 recomputed independently by Claude. Second
@@ -79,11 +81,11 @@ Every headline theorem was recompiled from a snapshot by an agent other than its
 
 Other projects formalize Hercher's frame under hypotheses (`moreisee`, `azadveersingh/hercher-lean`, `PhilNorfleet/Hercher2023_lean`), or bound the number of odd steps in a cycle (`visvirial/collatz-conjecture-lean`, at least 10,781,274 with no hypothesis). Our proofs use mmusson's irrationality measure [19] in place of Rhin's [6], which is not in Lean. A different observable appears in `pml777/collatz-cycle-bound` [21], which claims at least 256 runs of equal halving counts, that is, maximal cyclic groups of odd terms followed by the same number of halvings; its Lean files check the deduction and the arithmetic of its tables, while its numerical searches and analytic inputs are outside Lean.
 
-**What we take from earlier work.** Several ideas in Sections 4 and 5 appear in rStation paper 206 [7]. These are the chain of minima with tables for several consecutive runs (its §3 and §5), and the 3-adic bound on the run that enters a low start (its Lemma 4.2), which we replace by an exact finite bound, checked exhaustively for the one cycle shape that needs it. Paper 206 also cuts the cycle at low points and restarts the chain (its Corollaries 4.3 and 4.4); papers 71 [22], 143 [23], 277 [18] and 421 [15] do the same. Its cycle-only tables ([6, Lemma 4.10]) bound runs only from starts that lie on a cycle, which is also the idea behind our escape bounds (Section 4.2). Height chains for blocks of runs appear in [6, §3] and in rStation papers 57 and 74. The exact four-run maximum of Section 4.3 agrees with an independent Python computation by njacklin [24]. Ours is kernel-checked.
+**What we take from earlier work.** Several ideas in Sections 4 and 5 appear in rStation paper 206 [7]. These are the chain of minima with tables for several consecutive runs (its §3 and §5), and the 3-adic bound on the run that enters a low start (its Lemma 4.2), which we replace by an exact finite bound, checked exhaustively for the one cycle shape that needs it. Paper 206 also cuts the cycle at low points and restarts the chain (its Corollaries 4.3 and 4.4); papers 71 [22], 143 [23], 277 [18] and 421 [15] do the same. Its cycle-only tables ([7, Lemma 4.10]) bound runs only from starts that lie on a cycle, which is also the idea behind our escape bounds (Section 4.2). Height chains for blocks of runs appear in [7, §3] and in rStation papers 57 and 74. The exact four-run maximum of Section 4.3 agrees with an independent Python computation by njacklin [24]. Ours is kernel-checked.
 
 **Certificates from `duyvt6663/collatz`.** Theorems 1 and 2 rest on five four-run caps proved in Lean in [10]: below $2^{125}$, $2^{203}$, $2^{333}$, $2^{532}$ and $2^{852}$, four consecutive runs contain at most 144, 223, 354, 554 and 879 odd steps. These bounds and their proofs, the FourRise certificates developed by Nguyen Khanh Linh, belong to that project. We copied the 703 files behind them, at commit 759ef7f and under its MIT licence, into `collaboration/RiseSource/`. Apart from renamed imports, the port repairs proofs in eight files for Lean v4.38.0-rc2 and changes one premise, in two further files: the 852-bit proof uses a two-run bound below $2^{858}$ that [10] proves with code outside the copied files, and we prove that bound with our own certificate (`Pair858.lean`). A short induction (`ThreeCaps.lean`) shows that their step count equals ours, so their caps become statements about our runs.
 
-**What is new here.** Every step is machine-checked, including the convergence check below $2^{38}$. Theorem 3 shows how far our own certificates go. This is made possible by the methods of Section 1, which keep the certificates small enough for the kernel. Fractional heights also appear in [15], in units of $1/200$ bit, and bounds that hold only on a cycle in [7]. We know of no earlier use of the skipped group of Section 4.2, of the trade-off of Section 4.5 as a way to regroup certificates, or of the endpoint lemma in the form of Section 5.3. Our search has limits, though, and we do not claim priority.
+**What is new here.** Every step is machine-checked, including the convergence check below $2^{38}$. Theorem 3 shows how far our own certificates go. This is made possible by the methods of Section 1, which keep the certificates small enough for the kernel. Fractional heights also appear in [15], in units of $1/200$ bit, and bounds that hold only on a cycle in [7]. We know of no earlier use of the skipped group of Section 4.2 or of the trade-off of Section 4.5 as a way to regroup certificates. The endpoint lemma of Section 5.3 is a special case of the two-arc exclusion in [7, Lemma 4.7]. What is ours there is only its combination with the incoming envelope and the two-cut argument. Our search has limits, and we claim no priority, for these or for the chain-of-minima and two-arc ideas themselves.
 
 ## 3. Setting
 
@@ -276,7 +278,7 @@ $$
 2^j t\equiv -2^{-4096i}\pmod{3^{2645}},\qquad 2^j t<2^{4160}.
 $$
 
-The kernel checks the least residue on the right for $623\cdot4096=2{,}551{,}808$ consecutive values of $i$ starting at zero. Each exceeds $2^{4160}$, and $623\cdot4096^2>P$ (`DescentCheck.lean`, `DescentTable.lean`). Thus a run landing below $2^{64}$ costs at most 2,644 odd steps (`short_landing` in `Reverse.lean`). This is a finite form of [6, Lemma 4.2]. For general bounds on linear forms in $3$-adic logarithms see [26]. The fixed period lets us check the possible lengths directly.
+The kernel checks the least residue on the right for $623\cdot4096=2{,}551{,}808$ consecutive values of $i$ starting at zero. Each exceeds $2^{4160}$, and $623\cdot4096^2>P$ (`DescentCheck.lean`, `DescentTable.lean`). Thus a run landing below $2^{64}$ costs at most 2,644 odd steps (`short_landing` in `Reverse.lean`). This is a finite form of [7, Lemma 4.2]. For general bounds on linear forms in $3$-adic logarithms see [26]. The fixed period lets us check the possible lengths directly.
 
 Following [7], we count from the run that *lands* at a low start. A forward bound $F_B$ from that start, with $B\le64$, gives $2644+F_B(j-1)$ for $j$ runs beginning one run earlier (`incoming_envelope` in `EndpointGap.lean`).
 
@@ -286,7 +288,7 @@ Following [7], we count from the run that *lands* at a low start. A forward boun
 
 *Proof.* Cut the period at the two marks. The first arc costs at most $F(q)$. Extend the second from $m-q$ to $d$ terms. Its sum can only grow, so it costs at most $F(d)$. This contradicts the total $K$. $\square$
 
-The lemma needs no monotonicity of $F$ (`incompatible_endpoints` in `EndpointGap.lean`). We mark position $i$ when the start $s_{i+1}$ at which run $i$ lands is low.
+The lemma needs no monotonicity of $F$ (`incompatible_endpoints` in `EndpointGap.lean`). It is the two-arc case of the arc exclusion in [7, Lemma 4.7], which rules out a set of low positions when the bounds on the arcs between them sum to less than $K$. Here each arc is bounded from its marked end by a forward envelope that includes the incoming run (Section 5.2). The two cuts below then leave one short contiguous arc. We mark position $i$ when the start $s_{i+1}$ at which run $i$ lands is low.
 
 Below $2^{49}$, three runs on this cycle cost at most 47 odd steps (`prefix49` in `ShortBlocks.lean`). Below $2^{43}$, four cost at most 59 (`Quad43.lean`). The resulting heights are at most 22,492 and 22,499 respectively, both below $306\cdot74$. Including the incoming run gives the two bounds
 
@@ -316,7 +318,17 @@ The short arc is charged for the entire early and middle blocks, even though it 
 
 ### 5.4 The charge
 
-Write $g_i=(1-(2/3)^{k_i})/s_i$. On any arc of $u$ runs, `arcCharge_le` in `Charge.lean` bounds $N\sum g_i$ by $\mathrm{arcCharge}(u)/324$. This is at most $(97u+49+16(u\bmod2))/162$. The proof uses unreachability in the merge argument `run_alt`. Knowing only that each start is at least $N$ would not justify that step.
+Write $g_i=(1-(2/3)^{k_i})/s_i$. On any arc of $u$ runs, `arcCharge_le` in `Charge.lean` bounds $N\sum g_i$ by $\mathrm{arcCharge}(u)/324$. This is at most $(97u+49+16(u\bmod2))/162$. The bound comes from a potential that telescopes along the arc. Put $e=1/N$, $a_i=1/s_i$ and $u_i=(2/3)^{k_i}$, so that $g_i=(1-u_i)a_i$ and every $a_i\le e$. Each run either halves at least twice, so that $s_i\ge2N$ and $2a_i\le e$ (Hercher's Lemma 9 [3]), or halves once, and then the block equation gives $a_{i+1}\le2u_ia_i$ (`run_alt`). Moreover a run of three odd steps from a start below $10N/9$ lands below $2N$ (`three_short`). Define
+$$
+\Phi(a,z)=\begin{cases}\max(-z,\ 162a-32e-z), & 2a\le e,\\ \max(48e-z,\ 81a-32e+z), & 2a>e.\end{cases}
+$$
+For $0\le z\le16e$, a case analysis on $k_i\ge4$, $k_i\le2$ and $k_i=3$ gives
+$$
+162\,g_i+\Phi(a_{i+1},16e-z)\le 97e+\Phi(a_i,z)
+$$
+(`reserve_step` and `reserve_run` in `Charge.lean`). Along an arc, let $z$ alternate between $0$ and $16e$, so that it is $0$ after the last run. Summing, the intermediate potentials cancel. The last one, $\Phi(a,0)$, is nonnegative. The first is at most $49e+z$, where $z=16e$ only for an arc of odd length. Hence $162\sum g_i\le(97u+49+16(u\bmod2))\,e$ (`arc_with_reserve`). Around a whole cycle the constant choice $z=8e$ cancels exactly and gives $97/162$ per run (`cycleCharge_le`).
+
+The proof uses unreachability in the merge argument `run_alt`. Knowing only that each start is at least $N$ would not justify that step.
 
 The high starts cost at most $92/2048$ in all. If five starts remain, one endpoint costs at most $1/32$. Removing it leaves a single arc of four starts. In every case the remaining arc costs at most $\mathrm{arcCharge}(4)/324=437/162$. Hence by (3.1),
 
@@ -393,7 +405,7 @@ For the 137-run bound, take $n=136$ and the second set of allowances in Section 
 - **Escape hatches.** It scanned every source in the closure for `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `extern` and `addDecl`, for redefinitions of the core names, and for options other than heartbeat, recursion-depth and exponentiation limits and `Elab.async`. It found none. Metaprogramming occurs only in the ported files, as described above.
 - **Kernel replay.** The three smaller ported caps and their whole dependency trees (42,684 theorems) were exported and rechecked by Lean's standalone `leanchecker`, with no elaborator and no trust in compiled files. So were the 532- and 852-bit caps, with `Pair858` and the steps that join them to the main proof (476,024 theorems, about 8.6 hours of processor time).
 - **Recomputation.** It recomputed the pair rows and the height chain, and confirmed that each row's groups, and each part of the five-run classification (757 group lemmas), appear exactly once in the closure.
-- **Record.** The audit record, with SHA-256 hashes of every source, is in `collaboration/CLAUDE_CHECKS.md` [29].
+- **Record.** The audit record, with SHA-256 hashes of every source, is in `collaboration/CLAUDE_CHECKS.md` [29]. The raw outputs and logs of the final pass (pass 13), of the two `leanchecker` replays and of the earlier checks the record cites are archived beside the source manifest in `artifact/audit/`. The supplement carries the main ones under `audit/`.
 
 **Independent numerics.** The checks that do not go through Lean:
 
@@ -418,7 +430,7 @@ The arithmetic of Sections 4.5 and 5.3 was recomputed in exact integer arithmeti
 
 ## 9. Reproducibility
 
-Everything is in the public repository [29], at the tag `papers-v1`. The proofs are in `collaboration/` and the supporting library is in `terras/`. The folder `artifact/` holds the reproduction kit:
+Everything is in the public repository [29], at the tag `papers-v1` (commit `29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b`). The audit archive `artifact/audit/` was added after the tag, at commit `e34f2c579660d8d629592e0865c180f4cf3f0b4a`, which changes no source file. The proofs are in `collaboration/` and the supporting library is in `terras/`. The folder `artifact/` holds the reproduction kit:
 
 - `Statements.lean` restates Theorems 1, 2 and 3 from scratch, in terms of `T` and `runs` alone, proves each by the library theorem, checks the definitions it relies on, and prints the axioms;
 - `build.py` compiles exactly the 1,073 modules of `collaboration/` in their import closure, with `lean -o` and no Lake, then checks `Statements.lean`;
@@ -432,6 +444,12 @@ python3 artifact/build.py                                # over 21 CPU hours
 ```
 
 A successful run ends by printing that all four statements depend only on `propext`, `Classical.choice` and `Quot.sound`. The numbers in Sections 4 and 5 can be recomputed outside Lean with `band_plan.py`, `late_pairs.py`, `entry_audit.py` and `runs98_audit.py` in `collaboration/`; the last also checks Table 1 against this paper's text. These use only Python, and three further checks use C or C++ with GMP. The audit scripts and logs are under `collaboration/` [29].
+
+**Three kinds of evidence.** They should be kept apart.
+
+1. *Reported audits* (Section 7). An agent other than the author rebuilt the closure from frozen snapshots, but reused compiled files that were byte-identical to earlier verified builds. These are reports, with raw outputs in `artifact/audit/`, not builds from scratch.
+2. *Source reproducibility.* `MANIFEST.sha256` fixes the 1,718 sources, and `build.py --check-manifest` checks any copy against it. The rStation reviewer of version 1 confirmed that all 1,718 entries match the tag.
+3. *A fresh build from scratch.* [[FRESHBUILD]]
 
 ## Contributors
 

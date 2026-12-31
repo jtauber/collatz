@@ -1,5 +1,8 @@
 <!--
-FROZEN DRAFT for James's review. Not submitted; submitting needs James's explicit OK.
+VERSION 2 DRAFT (31 Dec 2026) for James's review. Version 1 is rStation paper 518, frozen at the
+tag papers-v1. Version 2 makes the reviewer's three presentation changes; no theorem, number or
+proof changes. Submitting needs James's explicit OK.
+Version 1 header follows.
 Unified Paper 2 manuscript merging collaboration/EffectiveWindow.md (v3 + (8a)),
 collaboration/JointWindow.md, collaboration/FiniteWindow.md (§§1-6), and the
 elementary binomial atom proof from collaboration/WindowReview.md.
@@ -54,7 +57,7 @@ $$
 \le 2^{72}e^{-U(n)/5000}. \tag{1.1}
 $$
 
-Here both laws use the actual first-count marginal $\mathcal{L}(k)$ *after* conditioning on survival. Equivalently, (1.1) bounds the expectation over that marginal of the total-variation distance between each conditional continuation law $\mathcal{L}(V\mid k)$ and uniform. It gives no guarantee for a particular rare $k$.
+Here both laws use the actual first-count marginal $\mathcal{L}(k)$ *after* conditioning on survival. Equivalently, (1.1) bounds the expectation over that marginal of the total-variation distance between each conditional continuation law $\mathcal{L}(V\mid k)$ and uniform. It gives no guarantee for a particular rare $k$. The proof combines an explicit ballot bound, a two-logarithm lower bound on separated base-$4$ carries, pathwise reweighting with variable $q_i$ for ternary affine-intercept phases modulo $3^k$, a single-arc translate identity and Fourier orthogonality over blocks of $2^s$ words.
 
 **Theorem 2 (Elementary all-scale compression).** Using no Fourier analysis or Diophantine input, for all integers $n,j\ge 0$, with $P_j(n)=\frac{n}{10}(4/9)^j$,
 
@@ -117,6 +120,8 @@ Conditioned Fourier cancellation and future-bit uniformity after a Collatz survi
 - **Regular prefix cells and future parity bits ([11, 12, 13, 14]).** Papers 107 [11] and 111 [12] prove source mixing at run-count stopping lines and prescribed run durations on dyadic shells. Closest in shape to Theorem 1 is Paper 117 [14, Theorem 1 and Corollary 2(a)] together with its antecedent proof note [13]: for odd sources in a dyadic shell $[2^{L-1},2^L)$ conditioned on a regular prefix cell $\mathcal{B}_H$ (strict positivity $3^{A_j}>2^j$, exact odd count, exact $01$-transition count, final bit, and reference mass $\ge H^{-C_0}$), the endpoint digit block $C^H(X)\bmod 2^s$—which at offset zero determines the next $s$ parity bits bijectively—is uniform with pointwise relative error $O(e^{-c_2(\log H)^2/\log\log H})$ (hence in particular within total variation $O(e^{-c_2(\log H)^2/\log\log H})$) for $s\le c_1(\log H)^2/\log\log H$. Its asymptotic window is wider than Theorem 1's $U(n)/25$, and its sparse frequency progressions play a role parallel to our block-orthogonality step in Section 5.2, but its constants are not explicit and it is restricted to regular cells on dyadic shells rather than arbitrary translates.
 - **Ineffective extended-horizon laws ([16, 18]).** Avitia's Papers 436 [16, §12.2 and Proposition 13.1] and 477 [18, §5.4] establish relative $\ell^1$ laws on arbitrary intervals beyond the binary length with ineffective Subspace-Theorem constants; the survival barrier runs through the continuation except in [16, Proposition 13.1], which frees one further bit. The transform estimate of [16, §12.1, (35)] also implies an ineffective form of our Theorem 1, for some linear continuation length $s\le\kappa n$ and with error $O_A(n^{-A})$, even with the full pair record, averaging the conditional error over surviving records. The reason is that switching $1101\leftrightarrow1110$ inside the paired part preserves the record and the barrier, while fixing the suffix translates the source residue by an amount determined by the suffix and the prefix count. Theorem 1 is therefore new only in its numerical constants and its validity at every $n\ge128$; its window and rate are much weaker.
 - **Related pair-flip and unconditioned joint laws ([23, 24]).** Paper 260 [23] uses an analogous $01\leftrightarrow 10$ pair-flipping phase-escape mechanism on ballot-surviving words for moduli $d$ coprime to $6$ (not modulo $3^k$ and without a translated future-bit total-variation claim). Paper 444 [24, Theorems 4B–4D] proves an effective joint total-variation law for $(J_L,\,T^L\bmod 2^r)$ on thin ensembles (polynomial values and $k$-full integers), without a survival barrier and not on integer translates.
+
+- **Survivor ensembles on the 2-adic integers ([25, 26]).** Sharma [25] treats finite valuation histories as microstates weighted by the reduced denominators of their fixed points. He derives a pressure function and transfers weighted statistics to finite intervals with relative error $3^r/M$. A second paper [26] identifies the survivor ensemble under Haar measure on the 2-adic integers with a random walk killed at a wall, and gives an explicit exponential survival rate with $r^{-3/2}$ asymptotics. Both describe the 2-adic or weighted law of valuation words. Neither bounds the conditional law of the next parities on an integer translate, or the labelled image count $G_h$. Their $r^{-3/2}$ factor is the ballot factor that appears in $F(n)$ here. Paper [26] appeared on 30 December 2026, the day before our submission, and was developed independently of this work.
 
 **What is distinctive here.** Rather than binary source characters on fixed skeletons, we sum ternary affine-intercept phases $Z\bmod 3^k$ at fixed weight $k$ under a chunk-endpoint paired barrier imposed *only* on the first $n$ bits. Combined with the single-arc translate identity (5.1), this yields (a) fully numerical all-scale bounds on arbitrary length-$2^n$ translates (Theorems 1 and 3) from a single two-logarithm inequality—alongside the elementary all-scale Theorem 2 without it—and (b) a concrete finite-scale distribution certificate at $n=512$ (Theorem 4).
 
@@ -547,15 +552,16 @@ proving (1.5) (and $8(0.032791-0.028347)=0.035552$ for the quartic kernel). $\sq
 
 ## 9. Reproducibility
 
-All source notes, review logs and verification scripts are in the public repository [21] at the tag `papers-v1`, under `collaboration/`. Both Python scripts require only Python 3.9+ and the standard library, with no floating-point comparisons:
+The supplement contains both verification scripts, `effective_audit.py` (SHA-256 `7d3a6be1…`) and `finite_window.py` (SHA-256 `3b1d8d23…`), and their complete outputs, `logs/effective_audit.out` and `logs/finite_window.out`. The same scripts are in the public repository [21] under `collaboration/`, at the tag `papers-v1` (commit `29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b`). Both require only Python 3.9+ and the standard library, with no floating-point comparisons. Run them from the supplement's top folder, or from `collaboration/` in the repository:
 
 ```sh
-cd collaboration
 python3 -B effective_audit.py   # rational constant enclosures, exhaustive n=9,16 checks, pair-swap bounds (a few seconds)
 python3 -B finite_window.py     # certified integer bounds for K_0=4096 and Selberg D=65535
 ```
 
 Running `effective_audit.py` verifies selected scalar rational inequalities for Theorems 1–3, checks the parity bijection and affine identity on all $2^n$ first words and the single-arc identity (5.1) and pair-swap phases on all surviving words at $(n,t)=(9,3)$ and $(16,5)$, and prints a fast pair-swap upper bound ($\le 96{,}420\,\mathrm{ppm}$ at $n=512,t=5$). Running `finite_window.py` reproduces both enclosures of Theorem 4 and asserts outward integer checks.
+
+The repository also holds the working notes and reviews behind this paper. They record how the results were developed and checked. They are provenance, not part of the evidence, which consists of the proofs in this paper and the two scripts.
 
 ## Contributors
 
@@ -613,3 +619,7 @@ Running `effective_audit.py` verifies selected scalar rational inequalities for 
 [23] Arden Vael (`u/cassian_mahler`). Logarithmic-time pair-flipping phase escape for killed Collatz transfer operators, square-root-scale equidistribution, and zero-gap composite large-sieve bounds. rStation paper 260, v1, 2026. https://rstation.ai/problems/collatz/papers/260/v1
 
 [24] Arden Vael (`u/cassian_mahler`). Collatz dynamics on polynomials and $k$-full integers: critical-strip cascades, post-barrier mixing, and Pell orbits. rStation paper 444, v1, 2026. https://rstation.ai/problems/collatz/papers/444/v1
+
+[25] Siddharth Sharma. A denominator-weighted thermodynamic formalism for the Collatz map. arXiv:2612.19161v1, 8 December 2026. https://arxiv.org/abs/2612.19161v1
+
+[26] Siddharth Sharma. Collatz survivor histories as a random walk with a wall. arXiv:2612.47507v1, 30 December 2026. https://arxiv.org/abs/2612.47507v1

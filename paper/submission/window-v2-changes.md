@@ -1,0 +1,7 @@
+Version 2 makes the three presentation changes suggested in the review of version 1. No theorem, proof, number, script or log changes.
+
+1. Provenance (§9). §9 now cites both scripts and their logs by their supplement paths (effective_audit.py, finite_window.py, logs/effective_audit.out, logs/finite_window.out), with SHA-256 prefixes, beside the repository paths. It pins the repository to commit 29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b (tag papers-v1). It also says that the repository's working notes and reviews are provenance, not evidence: the evidence is the proofs in the paper and the two scripts.
+2. Abstract. The metadata abstract is shortened from 283 to 218 words. The list of proof ingredients for Theorem 1 moves into §1, as one sentence after Theorem 1. The Selberg degree was already in the statement of Theorem 4. The four results and their scope qualifications are unchanged, except that the abstract states Theorem 3 for n ≥ 1, which avoids defining U(0) and h(0).
+3. Related work (§2.2). A new paragraph compares the paper with Sharma, arXiv:2612.19161 and arXiv:2612.47507, new references [25] and [26]. Both concern the 2-adic or weighted law of valuation words; neither bounds the conditional law of future parities on an integer translate or the labelled image count. The second appeared the day before our submission and was developed independently.
+
+References stay in order of first citation; every existing reference keeps its version 1 number.

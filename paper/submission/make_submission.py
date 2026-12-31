@@ -23,6 +23,7 @@ PROBLEM = "collatz"
 STATEMENT_VERSION = 1
 PAPERS = {
     "runs": {
+        "paper_id": "collatz_517",
         "manuscript": "paper/runs.md",
         "abstract": "paper/abstract.md",
         "tags": [
@@ -53,9 +54,21 @@ PAPERS = {
             ("artifact/MANIFEST.sha256", "artifact/MANIFEST.sha256"),
             ("artifact/costs.tsv", "artifact/costs.tsv"),
             ("collaboration/runs98_audit.py", "checks/runs98_audit.py"),
-        ],
+        ] + [(f"artifact/audit/{f}", f"audit/{f}") for f in (
+            # Version 2: the main raw outputs of the final audit; the full archive is artifact/audit/.
+            "README.md",
+            "pass13/REPORT.md", "pass13/logs/summary.tsv", "pass13/logs/build_summary.txt",
+            "pass13/audit/Audit13.lean", "pass13/logs/Audit13b.out",
+            "pass13/audit/NegControls13.lean", "pass13/logs/NegControls13.out",
+            "pass13/audit/KernelNeg13.lean", "pass13/logs/KernelNeg13.out",
+            "pass13/audit/Reach13.lean", "pass13/logs/Reach13.out",
+            "pass13/logs/provenance13.txt", "pass13/logs/escape_scan.txt", "pass13/logs/classify.txt",
+            "pass13/tools/replay_new.sh", "pass13/logs/replay13.log", "pass13/logs/replay13_check.out",
+            "pass12/REPORT.md", "pass12/logs/replay_caps.log", "pass12/logs/replay_check.out",
+        )],
     },
     "window": {
+        "paper_id": "collatz_518",
         "manuscript": "paper/window.md",
         "abstract": "paper/window-abstract.md",
         "tags": [
@@ -96,6 +109,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=sorted(PAPERS), help="runs (Paper 1) or window (Paper 2)")
     parser.add_argument("--draft", action="store_true", help="allow [[...]] placeholders")
+    parser.add_argument("--revision", metavar="CHANGES.md",
+                        help="build a new version of the accepted paper: adds paper_id and this change_summary")
     args = parser.parse_args()
     cfg = PAPERS[args.paper]
     out = HERE / args.paper
@@ -134,6 +149,9 @@ def main() -> None:
         "tags": cfg["tags"],
         "coauthors": cfg["coauthors"],
     }
+    if args.revision:
+        metadata["paper_id"] = cfg["paper_id"]
+        metadata["change_summary"] = (ROOT / args.revision).read_text(encoding="utf-8").strip()
     (out / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     zip_path = out / "supplement.zip"
