@@ -21,8 +21,9 @@ When free (6, blocking nothing):
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (4)
+### Gemini (5)
 
+- [`SplitIncrements.md`](SplitIncrements.md) (first review): First review. Check in particular the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6.
 - [`NextRise.md`](NextRise.md) (second review): second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved
 - [`window-finite/`](window-finite/) (audited, not public): Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
@@ -36,9 +37,11 @@ When free (6, blocking nothing):
 
 Nothing waiting.
 
-## Needs a first review (0)
+## Needs a first review (1)
 
-None.
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude first review running (SplitIncrementsReview.md) | First review. Check in particular the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. | Gemini | yes | none |
 
 ## Needs a second review (2)
 
