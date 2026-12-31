@@ -22,12 +22,12 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 ### Claude (11)
 
-- [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
-- [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
+- [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): first review (Claude, running): the phase curve and the passage to population ratios
+- [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5
 - [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (first review): first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it
-- [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review
-- [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review
-- [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (second review): second review
+- [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review (Claude, running)
+- [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review (Claude, running)
+- [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (second review): second review (Claude, running)
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
 - [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) (audited, not public): waits only on the first review of prefix.md (Claude, running); the revised bridge in §3 is checked
 - [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
@@ -50,8 +50,8 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the limiting phase curve and the passage to the distribution of population ratios | Claude | yes | none |
-| [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the two-walk lower bound, jump sizes and box dimension 2/5 | Claude | yes | none |
+| [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): the phase curve and the passage to population ratios | Claude | yes | none |
+| [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5 | Claude | yes | none |
 | [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it | Claude | yes | none |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery | either reviewer | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
@@ -65,9 +65,9 @@ Nothing waiting.
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated | Gemini, second review; Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4) | Gemini | yes | none |
-| [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review | Claude | yes | none |
-| [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | Claude | yes | none |
-| [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | Claude | yes | none |
+| [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review (Claude, running) | Claude | yes | none |
+| [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review (Claude, running) | Claude | yes | none |
+| [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review (Claude, running) | Claude | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting | Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card | Gemini | yes | none |
 

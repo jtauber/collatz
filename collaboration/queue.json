@@ -448,7 +448,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running)",
    "site": "none"
   },
   {
@@ -462,7 +462,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running)",
    "site": "none"
   },
   {
@@ -476,7 +476,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running)",
    "site": "none"
   },
   {
@@ -547,7 +547,7 @@
    "reviews": [
     "Gemini §38 checked ingredients for sharp.md only"
    ],
-   "next": "First review — check the limiting phase curve and the passage to the distribution of population ratios",
+   "next": "first review (Claude, running): the phase curve and the passage to population ratios",
    "site": "none"
   },
   {
@@ -612,7 +612,7 @@
    "reviews": [
     "Gemini §38 checked ingredients for sharp.md only"
    ],
-   "next": "First review — check the two-walk lower bound, jump sizes and box dimension 2/5",
+   "next": "first review (Claude, running): two-walk lower bound, jump sizes, box dimension 2/5",
    "site": "none"
   },
   {
