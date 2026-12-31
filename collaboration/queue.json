@@ -237,9 +237,10 @@
    "reviews": [
     "Gemini §25–26",
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
-    "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)"
+    "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
+    "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
-   "next": "Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8",
+   "next": "rStation 518 v3 at the slot after Paper 8 (bundle paper/submission/window-v3 cleared by Gemini §76)",
    "site": "none"
   },
   {
@@ -692,13 +693,14 @@
     "NextRise.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Reusing the audited five-rise cap at 122 bits",
    "promise": 2,
    "reviews": [
-    "Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15"
+    "Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15",
+    "Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks)"
    ],
-   "next": "second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved",
+   "next": "the 329 route: pass 16 once Five329 lands (Gemini freezes, Claude audits complete329 and the axioms)",
    "site": "none"
   },
   {

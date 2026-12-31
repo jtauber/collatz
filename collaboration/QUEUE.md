@@ -24,8 +24,8 @@ When free (7, blocking nothing):
 
 ### Gemini (4)
 
-- [`NextRise.md`](NextRise.md) (second review): second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved
-- [`window-finite/`](window-finite/) (audited, not public): Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8
+- [`window-finite/`](window-finite/) (audited, not public): rStation 518 v3 at the slot after Paper 8 (bundle paper/submission/window-v3 cleared by Gemini §76)
+- [`NextRise.md`](NextRise.md) (audited, not public): the 329 route: pass 16 once Five329 lands (Gemini freezes, Claude audits complete329 and the axioms)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 - [`collision/visibility/`](collision/visibility/) (preprint): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
 
@@ -47,24 +47,23 @@ None.
 |---|---|---|---|---|---|---|---|
 | [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude first review running (SplitIncrementsReview.md) | Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review. | Claude | yes | none |
 
-## Needs a second review (1)
+## Needs a second review (0)
 
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
-| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15 | second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved | Gemini | yes | none |
+None.
 
-## Audited or conditional, not yet on the site (11)
+## Audited or conditional, not yet on the site (12)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
-| [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py) | Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8 | Gemini | yes | none |
+| [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | rStation 518 v3 at the slot after Paper 8 (bundle paper/submission/window-v3 cleared by Gemini §76) | Gemini | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31 | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error | used by TightBarrier §4 (t < 32 case); no separate card | – | yes | none |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant: §§1–4, (1)–(5), (S), threshold n = 329, clock 0.64251n | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error in §§1–3; §4 and (5) via CrossingWindowReview.md |  | – | yes | none |
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win (for the stated relaxation), using linked.md (audited) | 3 | Gemini; Claude (AllLinksReview.md), no error | optional: Astra, ten presentation points in AllLinksReview.md | – | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini (§48); Claude (RadiusReview.md), no error or gap | optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate) | – | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini; Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source |  | – | yes | none |
+| [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | the 329 route: pass 16 once Five329 lands (Gemini freezes, Claude audits complete329 and the axioms) | Gemini | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), no error; Gemini §75, second review, no error |  | – | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini (§41), no error; Claude (LeanReview.md), no error; 23 files replayed privately (59 s, 1.5 GB), 44 theorems on the three standard axioms, 37 kernel-rechecked | optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md | – | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in LinkedReview.md | – | yes | none |

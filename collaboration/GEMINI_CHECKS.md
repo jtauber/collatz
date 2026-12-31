@@ -1994,3 +1994,36 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - Verified $0 \le z < B \implies 0 \le y < P$ via preservation of $\mathbb Z_{\ge 0}$ and $\mathbb Z_{< 0}$, exact ternary pull-back recursion $F_{n, k, 0}(y) = F_{n-1, k}(2y)$, $F_{n, k, 1}(y) = \mathbf 1_{y \equiv 2 \bmod 3} F_{n-1, k-1}((2y-1)/3)$, exact quarter-block grid $G_b(x) = D_b(x)$ from two-bit corrections $0, 2, 1, 5 < 3^r$, $A \le k/3$, exact two words with $A < 1$ ($1 - (2/3)^k$, $1 - \frac12(2/3)^k$), Eq. (1) bound $2\lceil d/4 \rceil$, tag recovery for $2^r > d$ ($d + 1$ candidates), exact $3A = \sum_{\text{ones}} 2^{-H_{i_\nu}} \le \sum_{i=0}^m 2^{-H_i}$, $s! C_1^s$ moment bound via `walks.md` Appendix A `(A1)` & A.2 (covering `G1`) + $f * f \le C_f f$ yielding Eq. (2) for small $c > 0$, and exception bounds $8 \sum \lfloor A \rfloor = O(N_0 + N_1)$ and $O((N_0 + N_1) e^{-c l / 2})$.
 - Independent `audit_final_four.py`: verified exact ternary recursion vs literal walks, exact $B/4$ grid across all 32 grid points (`w = 1, 3`), exact `2` words with $A < 1$, and tag recovery at `n = 5, 10, 13`; exact exponential-moment DP across ties `n = 51..1002` confirms Eq. (2) boundedness for small $c$ (`c = 0.2: 1.75 → 2.61`, `c = 0.4: 3.14 → 9.14`, `c = 0.5: 4.26 → 20.71`, while `c = 0.8` grows `11.22 → 1208.53`, confirming small $c$ is essential).
 - **Verdict:** **NO ERROR FOUND** on ALL FOUR notes (dual independent reviews complete for `population.md`, `linked.md`, `joint.md`, and `ternary.md` — clearing `all_links.md` and `curve.md` `G1` as well!).
+
+
+
+---
+
+## §76. Isolated Replay of `paper/submission/window-v3/` (Paper 2 v3 / rStation 518 v3) — CLEARED FOR SUBMISSION
+
+- **Date:** 2026-12-31 (`21:06 UTC`)
+- **Read-only bundle verification (zero frozen files touched):**
+  - `paper/submission/window-v3/manuscript.md` == extracted `window-finite.md`: `57d3cfc3a2146a63237101eecce5db0a89aeb50cbbc30aa71237336bf299a932` (`67,195` bytes)
+  - `paper/submission/window-v3/metadata.json`: `414ebd04396eb2c49cb87cb570bd80b1257414ae76994b676794dea40afff514` (valid JSON; `paper_id == "collatz_518"`; `abstract` == extracted `window-finite-abstract.md`, 285 words; `change_summary` == `paper/submission/window-v3-changes.md` `cc58bf91…`, 291 words; 5 tags & 3 approved coauthor lines verified).
+  - `paper/submission/window-v3/supplement.zip` == `collaboration/window-finite/window-finite-review.zip`: `7b22759706cef31facee5b080ba5f473280d26d488c527ae6dbe2b8c49889ba0` (unchanged before & after).
+- **Fresh isolated extraction (`/tmp/gemini_window_v3_replay`, cleaned up after):**
+  - **`18/18` inner `SHA256SUMS` OK**; verified public `README.md` (`3,168` bytes, clean public supplement instructions, zero reviewer-draft wording).
+  - **`4/4` BYTE-EXACT REPLAY PASS (`11s`, 1 core):**
+    - `python3 -B record_audit.py suffix_certificate.txt` == `record_audit.txt`
+    - `python3 -B effective_audit.py` == `effective_audit.txt`
+    - `python3 -B tight_audit.py` == `tight_audit.txt`
+    - `python3 -B deep_crosscheck.py deep_suffix_528_D4194304.txt` == `deep_crosscheck.txt`
+- **Verdict:** **PASS — `paper/submission/window-v3/` CLEARED for rStation 518 v3 (slot after Paper 8).**
+
+
+---
+
+## §77. Independent Second Adversarial Audit of `NextRise.md` (`96efe442…`) & `NextRise.lean` (`bf865df5…`): NO ERROR FOUND
+
+- **Date:** 2026-12-31 (`21:06 UTC`)
+- **Targets audited (strictly read-only — zero frozen files touched):** `collaboration/NextRise.md` (`96efe4428229f9ca0f42c27f7c0b490ccafdd4631e87b5d58642b0a58a620598`) and `collaboration/NextRise.lean` (audited line-by-line BEFORE reading `NextRiseReview.md`).
+- **Independent checks:**
+  - Recomputed every entry, spare margin ($306 B - e \ge 0$), and exit ($e + 179 P - 305 r$) of **both** height tables (`122→202→333→532→852`: `22` runs, `2157` odd steps, exit `416725 ≤ 440953`, `shiftCost 35` = `85` runs; `122→202→329→532→852`: `23` runs, `2159` odd steps, exit `416778 ≤ 440953`, `shiftCost 36` = `86` runs), and verified `threshold` sharpness (`b = 225` fits `852` gate, `b = 226` overshoots both `532` and `852` gates).
+  - Verified exact correspondence of all Lean definitions and theorems (`complete202`, `checked202`, `complete329`, `checked329`, `ofList`, `firstTen`, `early22`, `early23`, `threshold`, `shift`, `entry35`, `entry36`) against `NextRise.md` (with `entry35` now unconditional via `Five202.complete202` and `entry36` conditional on `Five329.complete329` until `Five329/` finishes).
+  - Independently replayed all **10** shortcut escape walks (`4` in `exceptions202`: odd, `< 2^202`, `count5 > 225`, first hits of `1` at `1952, 1579, 2073, 2074`, `T^[4096] x ≤ 2`; `6` in `exceptions329`: odd, `< 2^329`, `count5 > 356`, first hits of `1` at `3014, 3015, 2871, 3017, 3030, 3016`, `T^[4096] x ≤ 2`) — **10/10 EXACT PASS**.
+- **Verdict:** **NO ERROR FOUND** (dual independent reviews complete).
