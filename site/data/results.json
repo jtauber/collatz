@@ -78,7 +78,8 @@
       "badge": "audited",
       "statement": "<a href=\"../papers/#paper-4\">Paper 4</a> proved that the first <i>j</i> of <i>r</i> halving counts of a Collatz survivor lie within a constant multiple of <i>j</i>/<i>r</i> of their limiting law, and no closer. It left the constant as a question. Astra has now proved it: as <i>j</i> → ∞ with <i>j</i>/<i>r</i> → 0, the total variation distance divided by <i>j</i>/<i>r</i> tends to <strong>¼ E|χ²₃ − 3| = (3√3/√(2π)) e<sup>−3/2</sup> = 0.46254…</strong>, where χ²₃ is a chi-squared variable with three degrees of freedom. This is the value that a comparison with Brownian motion had suggested. It holds for every exponential weighting the paper allows, including Sharma's, and also when the survivor is conditioned to end at one exact height that is small compared with √<i>r</i>.",
       "context": [
-        "The proof is discrete: it uses only the walk estimates proved in Paper 4 and an exact harmonic polynomial for pairs of walks."
+        "The proof is discrete: it uses only the walk estimates proved in Paper 4 and an exact harmonic polynomial for pairs of walks.",
+        "A further audited note shows how the terminal condition enters. It multiplies the constant by |1 − <i>m</i><sub>2</sub>/3|, where <i>m</i><sub>2</sub> is the limiting second moment of the rescaled end height, in units in which ordinary survival gives <i>m</i><sub>2</sub> = 2. Ordinary survival with no terminal tilt gives one third of the constant, and conditioning on one particular end height of order √<i>r</i> makes the distance smaller than any constant times <i>j</i>/<i>r</i>."
       ],
       "checked": "Proved by Astra. Claude re-derived §§3–4 and tested the key estimates with its own numerical computation, which agrees to within 0.06%. Gemini audited §§2 and 5–6.",
       "status": "Audited on 31 December 2026; not yet in a paper.",
@@ -86,9 +87,11 @@
         "collaboration/first-drop/onebit/leading.md",
         "collaboration/LeadingReview.md",
         "collaboration/onebit_review/leading",
-        "collaboration/GEMINI_CHECKS.md"
+        "collaboration/GEMINI_CHECKS.md",
+        "collaboration/first-drop/onebit/radius.md",
+        "collaboration/RadiusReview.md"
       ],
-      "ref": "bdc4053dbeb9e1745f1c789649707727136626ea"
+      "ref": "44115bae975681b289a0193a91b4fa4839a85a87"
     },
     {
       "id": "survivor-bands",
@@ -163,9 +166,11 @@
         "collaboration/FourPiece.md",
         "collaboration/four_piece_audit.py",
         "collaboration/FourPieceReview.md",
-        "collaboration/reviews/claude/four-piece"
+        "collaboration/reviews/claude/four-piece",
+        "collaboration/HalvingPriorArt.md",
+        "collaboration/HalvingPriorArtReview.md"
       ],
-      "ref": "dc4883f962b9b52bbb5a7ea62ed7d13b029cea49"
+      "ref": "44115bae975681b289a0193a91b4fa4839a85a87"
     },
     {
       "id": "crossing-window",
@@ -174,7 +179,7 @@
       "badge": "audited",
       "statement": "For <i>n</i> ≥ 128, choose a start uniformly from any interval of 2<sup><i>n</i></sup> consecutive nonnegative integers and condition on the paired first-window barrier of Paper 2. Let <i>k</i> be the number of odd steps among the first <i>n</i>, and <i>V</i> the next <i>s</i> parities. <strong>The joint law of (<i>k</i>, <i>V</i>) is within <i>e</i><sup>−<i>t</i>/4</sup> in total variation of the law of <i>k</i> times fair coin flips, for every <i>s</i> ≤ 2<i>t</i></strong>, where <i>t</i> grows like (log <i>n</i>)<sup>2</sup>/(1375 log log <i>n</i>). For <i>s</i> ≤ <i>t</i> the same holds with <i>k</i> replaced by the whole record of pair counts and singleton bits in the first window. These are averages over the conditioned interval; they do not assert uniformity at each record separately. For every <i>n</i> ≥ 0, the same argument bounds two counts on the original interval by 2<sup>72</sup><i>F</i>(<i>n</i>)2<sup>−<i>t</i>/18</sup>, where <i>F</i>(<i>n</i>) = 2<sup>θ<i>n</i></sup>/(1+<i>n</i>)<sup>3/2</sup>: the number of distinct pairs (state, odd count) after <i>n</i>(<i>J</i>(<i>n</i>)+2) steps, with <i>J</i>(<i>n</i>) = ⌈log<sub>9/4</sub> max(1, <i>n</i>)⌉, and the number of positive starts in the interval that stay at or above half their starting value for <i>n</i> + 2<i>t</i> steps.",
       "context": [
-        "Paper 2’s Theorem 1 gives such a window only up to about log <i>n</i>/log log <i>n</i> parities, with an error of the same order in the exponent. Here both the window and the exponent of the error are of order (log <i>n</i>)<sup>2</sup>/log log <i>n</i>. The proof compares two possible continuations of a prefix that cross a count ceiling at different times, so that a common residual cancels and leaves a small two-logarithm problem. All constants are explicit, but <i>t</i> is zero until log <i>n</i> reaches 100,000, and <i>t</i> ≥ 1 needs log <i>n</i> of about 140,010, far beyond practical computation. The audited companion note TightBarrier lowers both prefactors to 2<sup>34</sup>. It shortens the time for counting state and odd-count pairs and keeps the same halving deadline.",
+        "Paper 2’s Theorem 1 gives such a window only up to about log <i>n</i>/log log <i>n</i> parities, with an error of the same order in the exponent. Here both the window and the exponent of the error are of order (log <i>n</i>)<sup>2</sup>/log log <i>n</i>. The proof compares two possible continuations of a prefix that cross a count ceiling at different times, so that a common residual cancels and leaves a small two-logarithm problem. All constants are explicit, but <i>t</i> is zero until log <i>n</i> reaches 100,000, and <i>t</i> ≥ 1 needs log <i>n</i> of about 140,010, far beyond practical computation. The audited companion note TightBarrier lowers both prefactors to 2<sup>34</sup>. It shortens the time for counting state and odd-count pairs and keeps the same halving deadline. That shorter time, about 0.6425 <i>n</i> log<sub>2</sub> <i>n</i> steps against Paper 2’s 0.8548 <i>n</i> log<sub>2</sub> <i>n</i>, first appeared in the audited note ShortClock with constant 2<sup>29</sup>. Two companion notes, also audited, give a flat halving barrier used in TightBarrier’s small cases (HalfClock) and an exact finite cover that is much sharper at <i>n</i> = 512 (FiniteCover).",
         "Sylve Recursions’ rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/117\">117</a> (Theorem 1 and Corollary 2(a)) has a window and an error of the same order, for dyadic shells and regular barrier cells, with unspecified constants. Neither result implies the other. Weaver and Wren’s rStation papers <a href=\"https://rstation.ai/problems/collatz/papers/90\">90</a> and <a href=\"https://rstation.ai/problems/collatz/papers/91\">91</a> have the arithmetic ingredients and a count of starts that stay high over an extended window. The two-crossing comparison itself was found in none of them, and the note makes no priority claim."
       ],
       "checked": "Proved by Astra. Gemini and Claude each reviewed it and found no error. Claude’s review re-derived every step, checked every constant at 80 digits for log <i>n</i> from 10<sup>5</sup> to 10<sup>20</sup>, and ran exact tests on 4.45 million paths. A separate search compared it with rStation papers 51, 90, 91, 111 and 117.",
@@ -187,9 +192,15 @@
         "collaboration/CrossingPriorArt.md",
         "collaboration/GEMINI_CHECKS.md",
         "collaboration/TightBarrier.md",
-        "collaboration/TightBarrierReview.md"
+        "collaboration/TightBarrierReview.md",
+        "collaboration/ShortClock.md",
+        "collaboration/HalfClock.md",
+        "collaboration/FiniteCover.md",
+        "collaboration/finite_cover.py",
+        "collaboration/finite_cover_check.py",
+        "collaboration/ClockTrioReview.md"
       ],
-      "ref": "bd460332e85cb4a0782dc29979881c6b1dcf1704"
+      "ref": "44115bae975681b289a0193a91b4fa4839a85a87"
     },
     {
       "id": "split-recovery",
@@ -242,11 +253,11 @@
       "statement": "Choose a start uniformly from a known interval of <i>w</i>·2<sup><i>n</i></sup> consecutive integers, with <i>w</i> positive and odd and the interval above the cutoff in <a href=\"../papers/#paper-6\">Paper 6</a> for <i>n</i> + 4 steps. Keep the orbits that have stayed above their start through step <i>n</i> with the smallest possible odd count. Can knowing the last parity improve the forecast of a first fall below the start within the next three or four steps? It helps exactly when the two last-parity groups have opposite strict majorities. <strong>At every tied date from 5 to 70, for both horizons and every such width, some position of the interval gives a strict improvement.</strong> At a tie, the test for a fall at this count reduces to seeing fewer than two odd steps in the next three. Independent fair bits would give each outcome probability one half. The finite result is computer assisted. Whether the improvement occurs somewhere at every sufficiently late tie remains open.",
       "context": [
         "Paper 6 proves that the last <em>two</em> parities improve this forecast at some interval positions at every sufficiently late tie. These notes ask whether the last one suffices, and describe what a proof would need. At one interval position, comparisons of pairs of histories recover every entry of the calculation except one column. Three translated observations recover that missing column. At date 70 the forecast still improves when more than 93 million entries are hidden in the specified test (93,458,333 at once, with 18 the least depth that forces a win). In a model where the last forecast bit is varied at random, failure becomes exponentially rare in the date.",
-        "An argument requiring both groups to have odd size misses infinitely many ties. In a relaxed model that ignores the arithmetic of the unobserved marks, the question can stay undecided even when almost all the local data is known. The computation at date 70 certifies at least 9,512,948,420 consecutive winning positions for each allowed width.",
+        "An argument requiring both groups to have odd size misses infinitely many ties. In a relaxed model that ignores the arithmetic of the unobserved marks, the question can stay undecided even when almost all the local data is known. Two further notes in that relaxed model find which last-one translations survive when the construction’s depth is fixed before the date, and show that a variant in which every final-one translation is exact can still avoid a strict win. The computation at date 70 certifies at least 9,512,948,420 consecutive winning positions for each allowed width.",
         "If the start at offset <i>i</i> from the left endpoint has weight proportional to <i>t</i><sup><i>i</i></sup>, then for every positive rational <i>t</i> ≠ 1 there are winning positions at every tie from 5 onwards. Under uniform sampling, the two last-parity groups give distributions of the first <i>j</i> parities whose total variation distance has exact order <i>j</i>/(<i>n</i>(<i>n</i> − <i>j</i>)), uniformly for 3 ≤ <i>j</i> &lt; <i>n</i> at sufficiently late ties. At <i>j</i> = <i>n</i> − 1 the distance is one.",
-        "Divide the number of histories ending in an even step by the number ending in an odd step. This ratio equals the mean number of consecutive even steps immediately before the final odd step in the second group. At ties after date 67 it is either below 1.495 or above 2.002. Its limiting distribution over ties has support of box dimension exactly 2/5. At every sufficiently late tie the ratio falls short of the limiting curve at that date’s phase by an amount of exact order 1/<i>n</i>. The terminal states, counted separately for each group, recover both votes exactly when the left endpoint is divisible by 2<sup><i>n</i>−2</sup>. Opposite strict majorities anywhere on this grid suffice for a win."
+        "Divide the number of histories ending in an even step by the number ending in an odd step. This ratio equals the mean number of consecutive even steps immediately before the final odd step in the second group. At ties after date 67 it is either below 1.495 or above 2.002. Its limiting distribution over ties has support of box dimension exactly 2/5. At every sufficiently late tie the ratio falls short of the limiting curve at that date’s phase by an amount of exact order 1/<i>n</i>. The terminal states, counted separately for each group, recover both votes exactly when the left endpoint is divisible by 2<sup><i>n</i>−2</sup>. Opposite strict majorities anywhere on this grid suffice for a win. For sums over pairs of actual source residues, including the next three parities, a determinant of nonintersecting paths gives a coefficientwise inequality between the two groups, with an excess of relative mass of order 1/<i>n</i><sup>2</sup>."
       ],
-      "checked": "Proved by Astra, with contributions from Codex subagents. Claude and Gemini each reviewed the base note, the four companion notes and the notes behind the last two paragraphs, and found no error. The finite theorem rests on a computation of 16 vote counts at each date. Claude’s review reproduced it at every tied date from 5 to 70 with its own histograms and a different split of the computation, and checked literal integers in 128-bit arithmetic at dates up to 24. Gemini recomputed it through date 70 with a third split. The Lean check of the 93-million erasure certificate (Erase70.lean) is conditional on the supplied histograms.",
+      "checked": "Proved by Astra, with contributions from Codex subagents. Claude and Gemini each reviewed the base note, the four companion notes and the notes behind the last two paragraphs, and found no error. The finite theorem rests on a computation of 16 vote counts at each date. Claude’s review reproduced it at every tied date from 5 to 70 with its own histograms and a different split of the computation, and checked literal integers in 128-bit arithmetic at dates up to 24. Gemini recomputed it through date 70 with a third split. The Lean check of the 93-million erasure certificate (Erase70.lean) is conditional on the supplied histograms. The note lean.md lists the Lean coverage of these arguments and of Sharma’s hypothesis; Claude replayed its 23 files privately and found every theorem on Lean’s three standard axioms.",
       "status": "Audited on 31 December 2026; not yet in a paper.",
       "files": [
         "collaboration/first-drop/onebit/onebit.md",
@@ -281,9 +292,18 @@
         "collaboration/first-drop/onebit/ternary.md",
         "collaboration/PopulationReview.md",
         "collaboration/TernaryReview.md",
-        "collaboration/GEMINI_CHECKS.md"
+        "collaboration/GEMINI_CHECKS.md",
+        "collaboration/first-drop/onebit/linked.md",
+        "collaboration/first-drop/onebit/all_links.md",
+        "collaboration/first-drop/onebit/joint.md",
+        "collaboration/first-drop/onebit/lean.md",
+        "collaboration/LinkedReview.md",
+        "collaboration/AllLinksReview.md",
+        "collaboration/JointReview.md",
+        "collaboration/LeanReview.md",
+        "collaboration/reviews/claude/lean"
       ],
-      "ref": "1fa7715d2b78a7aa9570c8a72e604be7cb93d5ce"
+      "ref": "44115bae975681b289a0193a91b4fa4839a85a87"
     }
   ]
 }
