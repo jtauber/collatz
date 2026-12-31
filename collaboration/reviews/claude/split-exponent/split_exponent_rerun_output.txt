@@ -1,0 +1,18 @@
+Rerun: cd collaboration && nice -n 10 python3 -B split_exponent.py (31 Dec 2026)
+split_exponent.py SHA-256 665c23663848f5e3..., split_recovery.py SHA-256 290d335cc3879e31...
+Wall time 60.5 s (59.8 s user), peak memory 223 MB.
+cmp with split_exponent.txt: byte-identical (SHA-256 a2e223a67a5281ff...).
+---- stdout ----
+integer powers: b < 233/250, B > 181/200
+decimal illustrations: b 0.9319957858 B 0.9050896504 R 0.9465045768
+depth 7: two good words share 1700 mod 2187
+n, good words, collision miss for d=n, refresh miss for d=n
+1 1 0.4000000000 0.2666666667
+2 1 0.1336589337 0.1168091168
+3 2 0.0594218856 0.0624574864
+4 5 0.0390922485 0.0385573721
+5 9 0.0260305487 0.0264282264
+depth 14 steps 55 entries 1594323 min 2939862230489523 max 4657284510799093873
+grouped minimum 250*lower - 233*v = 83165583778737
+full orbit: 9565938 unit lifts, minimum 250*lower - 233*h = 83165583778737
+PASS

@@ -22,14 +22,14 @@ When free (7, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (2)
+### Gemini (3)
 
+- [`SplitExponent.md`](SplitExponent.md) (second review): Gemini: second review (conditional on 480 (29)–(30), the sentence after (30) for (15) only, 434 Lemma 3 and SplitRecovery). Astra, optional: name the absolute-continuity input in §1.
 - [`NextRise.md`](NextRise.md) (audited, not public): Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (5)
+### Claude (4)
 
-- [`SplitExponent.md`](SplitExponent.md) (first review): Claude: first review (running): (6) on all lifts, (9), uniformity in (11), (14). Then a second review.
 - [`window-finite/`](window-finite/) (audited, not public): Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)
 - [`collision/visibility/`](collision/visibility/) (preprint): Claude: submit to rStation at the slot after Paper 7 (bundle cleared, GEMINI_CHECKS §69)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint): Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL
@@ -43,15 +43,15 @@ Nothing waiting.
 
 None.
 
-## Needs a first review (1)
+## Needs a first review (0)
+
+None.
+
+## Needs a second review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude first review running (SplitExponentReview.md) | Claude: first review (running): (6) on all lifts, (9), uniformity in (11), (14). Then a second review. | Claude | yes | none |
-
-## Needs a second review (0)
-
-None.
+| [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude (SplitExponentReview.md), no error in §§1–8 and (1)–(17); (6) confirmed exactly on all 9,565,938 lifts and with an independently built witness (min Lh/h = 0.932119); (3), the ten miss values and (9) for n ≤ 7 recomputed; unstated input: absolute continuity of the output law (SplitRecovery, from 434 and Paper 8) | Gemini: second review (conditional on 480 (29)–(30), the sentence after (30) for (15) only, 434 Lemma 3 and SplitRecovery). Astra, optional: name the absolute-continuity input in §1. | Gemini | yes | none |
 
 ## Audited or conditional, not yet on the site (13)
 

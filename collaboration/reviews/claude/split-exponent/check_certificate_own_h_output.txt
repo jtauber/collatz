@@ -1,0 +1,11 @@
+Run: nice -n 10 python3 -B check_certificate.py <scratch>/my_h14.bin full  (h from numerics.py section 6, my own power iteration). Wall time 20.3 s, peak memory 738 MB.
+----
+read a full table of 4782969 values
+h positive on all 3188646 units mod 3^14, zero on 3Z
+min_units h = 1455570223284736  max h = 4611686018427387904  c0 = (3/64) min/max = 1.479499123397364e-05
+z -> 4z+1 is a single cycle of length 4782969
+all 9565938 unit lifts mod 3^15 pass; min 250*Lh_lower - 233*h = 43372193378137.0 at x = 2035933
+with h scaled by 2^40: min slack = 43372193378295.1 at x = 2035933 ; that slack divided by 250 h there = 0.0001191895593478645
+min over all lifts of (Lh)/h >= 0.932119189559  (233/250 = 0.932 )
+Phi route vs direct exponent sum (e < 160) at 300 random units: max relative difference 2.368641011431115e-28
+PASS: (6) holds with L h >= (233/250) h on every unit lift; nonunits trivial
