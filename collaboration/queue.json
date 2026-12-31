@@ -118,8 +118,11 @@
     "Claude (ClaudeRiseCheck/Audit105.lean)",
     "Gemini §56, §60"
    ],
-   "next": "Lean proofs of test7 and test53 (Gemini, after Five329)",
-   "site": "frontier#toward-105"
+   "next": "Gemini: Lean proofs of test7 and test53 in NineCert/ (→ 105 and 106); then Claude audits them after pass 16",
+   "site": "frontier#toward-105",
+   "work": [
+    "NineCert"
+   ]
   },
   {
    "paths": [
@@ -707,7 +710,11 @@
     "Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks)"
    ],
    "next": "Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)",
-   "site": "none"
+   "site": "none",
+   "work": [
+    "Five329",
+    "pass-16"
+   ]
   },
   {
    "paths": [
@@ -910,5 +917,25 @@
   "CollisionPriorArt.md",
   "CrossingPriorArt.md",
   "AncestorPaperPriorArt.md"
+ ],
+ "tasks": [
+  {
+   "agent": "Claude",
+   "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
+   "state": "waiting",
+   "when": "after NineCert and pass 16"
+  },
+  {
+   "agent": "Gemini",
+   "task": "Replay the Paper 9 bundle",
+   "state": "waiting",
+   "when": "when Astra's manuscript is built into paper/submission/paper9/"
+  },
+  {
+   "agent": "Claude",
+   "task": "Build and review the Paper 9 bundle",
+   "state": "waiting",
+   "when": "when Astra offers the manuscript for review"
+  }
  ]
 }

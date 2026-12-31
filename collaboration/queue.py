@@ -13,6 +13,7 @@ does not show when the note is rendered:
     kind: paper                (optional: a manuscript, not a note)
     collects: note paths       (optional, for a paper: the notes it gathers, separated by commas)
     number: N                  (optional, for a paper: its site paper number, once it has one)
+    work: names                (optional: folders or words that MACHINE.md jobs on this note mention)
     -->
 
 Notes written before headers existed are described in queue.json instead; a header in the note
@@ -27,7 +28,11 @@ preparation", from the first draft through the review of the manuscript until it
 preprint; the notes it `collects:` say so on their cards. A paper with a site number, from its
 `number:` line or from a papers#paper-N on its site line, shows that number in a large circle.
 On the board each card folds: click its number and claim to see only those, or use Collapse all;
-the browser remembers which cards are folded. The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
+the browser remembers which cards are folded. A strip at the top, "At work now", lists for each agent its running jobs (from MACHINE.md, and
+cards being worked on), the rStation submissions it has scheduled, and tasks that are not notes,
+kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
+A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
+The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
 from the last ACTIVE_MINUTES that are not yet committed. Like everything on the board, this is as
 of the moment queue.py last ran. It also lists any note by Astra that is in neither place, and says whether
@@ -49,12 +54,13 @@ it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
 import hashlib, html, json, re, subprocess, sys, time
+from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
-KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number"}
+KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
@@ -81,7 +87,8 @@ def header(path: Path) -> dict | None:
             "reviews": [r.strip() for r in h.get("reviews", "").split(";") if r.strip()],
             "next": h.get("next", ""), "site": h.get("site", "none"), "kind": h.get("kind", "note"),
             "collects": [c.strip() for c in h.get("collects", "").split(",") if c.strip()],
-            "number": h.get("number", "") if h.get("number", "").isdigit() else "", "source": "header"}
+            "number": h.get("number", "") if h.get("number", "").isdigit() else "",
+            "work": [w.strip() for w in h.get("work", "").split(",") if w.strip()], "source": "header"}
 
 
 def site_cards() -> dict[str, list[str]]:
@@ -142,12 +149,44 @@ def git_changes() -> tuple[set[str], set[str]]:
     return {f for xy, f in rows if xy == "??"}, {f for xy, f in rows if xy != "??"}
 
 
-def activity(e: dict, files: list[str], changed: set[str], now: float) -> tuple[str, str, bool]:
+def plain(text: str) -> str:
+    """Markdown table text as plain text: links to their words, no bold or code marks."""
+    return re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)).strip()
+
+
+def machine_rows() -> list[dict]:
+    """The jobs under Running in MACHINE.md, where each agent records its heavy jobs: agent, job,
+    cores and expected end. A row with no cores is a status line, not a job, and is skipped."""
+    path = HERE / "MACHINE.md"
+    if not path.exists():
+        return []
+    rows, part = [], path.read_text(encoding="utf-8").partition("## Running")[2]
+    for line in part.splitlines():
+        if line.startswith("## "):
+            break
+        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        if not line.startswith("|") or len(cells) < 6 or cells[0] not in AGENTS or plain(cells[2]) in ("0", "", "–", "-"):
+            continue
+        bold = re.match(r"\s*\*\*(.+?)\*\*", cells[1])
+        rows.append({"agent": cells[0], "job": plain(cells[1]), "title": plain(bold.group(1) if bold else cells[1]),
+                     "cores": plain(cells[2]), "end": plain(cells[5])})
+    return rows
+
+
+def short(text: str, n: int = 110) -> str:
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
+
+
+def activity(e: dict, files: list[str], changed: set[str], now: float, machine: list[dict] = ()) -> tuple[str, str, bool]:
     """Why the note counts as being worked on right now ("" if it does not), who is at work, and
     whether that agent is only inferred: git cannot say who made uncommitted edits, so for those the
     note's author is shown as a guess."""
     if e["state"] in ("superseded", "planning"):
         return "", "", False
+    for row in machine:  # a running job in MACHINE.md whose title (its bold part) names one of the note's work folders
+        if any(w.lower() in row["title"].lower() for w in e.get("work", [])):
+            e["active_job"] = row["job"]
+            return short(row["job"], 90), row["agent"], False
     if re.search(r"\brunning\b", e["next"], re.I):
         m = NAMED.search(e["next"])
         return "next step running", m.group(1) if m else e.get("author", "Astra"), not m
@@ -211,6 +250,7 @@ def main() -> None:
 
     untracked, edited = git_changes()
     now = time.time()
+    machine = machine_rows()
     problems, covered = [], set()
     problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
                  for e in entries if e["state"] == "in paper" and not e["papers"]]
@@ -222,7 +262,7 @@ def main() -> None:
         covered.update(fs)
         n_un = sum(f in untracked for f in fs)
         e["committed"] = "yes" if n_un == 0 else ("no" if n_un == len(fs) else f"{len(fs) - n_un} of {len(fs)} files")
-        e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now)
+        e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now, machine)
 
     # notes that mention Astra near the top but are in neither queue.json nor a header
     stray = []
@@ -308,7 +348,7 @@ def main() -> None:
     if problems:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    page = board(stages, stray, problems, len(entries))
+    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", [])))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
@@ -398,6 +438,17 @@ transform:rotate(45deg);transition:transform .15s}
 50%{border-color:var(--link);background:color-mix(in srgb,var(--link) 36%,var(--panel));
 box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
+.now{margin:0 20px 16px;padding:10px 14px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.now h2{margin:0 0 8px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.now .agent{display:grid;grid-template-columns:5.2rem 1fr;gap:10px;align-items:start;margin-bottom:6px}
+.now .who{justify-self:start;margin-top:1px}
+.now .who.off{background:transparent;color:var(--soft);border-color:var(--line)}
+.now ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.86rem}
+.now li.run .pulse{animation:dot 1.5s ease-in-out infinite}
+@keyframes dot{50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--link) 35%,transparent)}}
+.now .clock{display:inline-block;width:.6rem;margin:0 7px 0 1px;color:var(--soft)}
+.now .soft,.now .idle{color:var(--soft);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.now li.run .pulse{animation:none}}
 /* the next paper due at rStation: only its number pulses */
 .pnum.next-up{animation:numpulse 1.4s ease-in-out infinite}
 @keyframes numpulse{50%{transform:scale(1.14);background:color-mix(in srgb,var(--c) 55%,var(--panel));
@@ -550,7 +601,56 @@ def card(e: dict, stage: str) -> str:
             + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</div></li>")
 
 
-def board(stages: dict, stray: list, problems: list, total: int) -> str:
+def submissions(entries: list[dict]) -> list[tuple[str, str]]:
+    """The rStation submission queue, in order, from the paper cards: (what, when). The first time
+    comes from its next: line; each later paper waits for the one before to be accepted, and the
+    platform allows one submission every four hours, so later times are the earliest possible."""
+    due = [e for e in entries if e.get("next_up") is not None]
+    by_after = {m.group(1): e for e in due if (m := re.search(r"after Paper (\d+)", e["next"]))}
+    order = [e for e in due if e.get("next_up")]
+    while order and (nxt := next((by_after[n] for n in order[-1]["numbers"] if n in by_after), None)) and nxt not in order:
+        order.append(nxt)
+    out, start = [], None
+    for k, e in enumerate(order):
+        m = re.search(r"at (\d\d):(\d\d) UTC", e["next"])
+        if k == 0 and m:
+            start = datetime.now(timezone.utc).replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+        when = (start + timedelta(hours=4 * k)).strftime("%H:%M UTC") if start else ""
+        label = f"Submit Paper {e['numbers'][0]} to rStation" + (" (version 3)" if "v3" in e["next"] else "")
+        out.append((label, when if k == 0 else (f"{when} at the earliest, if the one before is accepted" if when else "after the one before is accepted")))
+    return out
+
+
+def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
+    """The strip at the top of the board: what each agent is doing now and what is lined up next.
+    Running: jobs in MACHINE.md, and cards being worked on that no such job covers. Scheduled: the
+    rStation submissions. Queued: the tasks listed in queue.json that are not notes."""
+    esc = html.escape
+    now, later = {a: [] for a in AGENTS}, {a: [] for a in AGENTS}
+    for r in machine:
+        now[r["agent"]].append((short(r["job"]), f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
+    for e in entries:
+        if e.get("active") and not e.get("active_job"):
+            now[e["active_who"]].append((short(e["claim"], 90), f"{e['claim']} ({e['active']})", e["active_guess"]))
+    for what, when in submissions(entries):
+        later["Claude"].append((what, when, "scheduled"))
+    for t in tasks:
+        if t.get("state") in ("queued", "waiting", "scheduled") and t.get("agent") in AGENTS:
+            later[t["agent"]].append((t["task"], t.get("when", ""), t["state"]))
+    rows = []
+    for a in ("Claude", "Astra", "Gemini", "James"):
+        if not now[a] and not later[a] and a == "James":
+            continue
+        items = "".join(f'<li class="run" title="{esc(tip)}"><span class="pulse" aria-hidden="true"></span>{esc(text)}'
+                        f'{" <span class=soft>(a guess, from recent edits)</span>" if guess else ""}</li>' for text, tip, guess in now[a])
+        items += "".join(f'<li class="later"><span class="clock" aria-hidden="true">◷</span>{esc(text)}'
+                         f'{f" <span class=soft>· {esc(state)}{(chr(32) + esc(when)) if when else ''}</span>"}</li>' for text, when, state in later[a])
+        idle = "" if now[a] else '<li class="idle">Nothing running</li>'
+        rows.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{idle}{items}</ul></div>')
+    return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(rows)}</section>'
+
+
+def board(stages: dict, stray: list, problems: list, total: int, now_html: str = "") -> str:
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
     flow_keys = ["progress", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
@@ -608,7 +708,7 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
             f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
             f'Each card says what the note claims, who has checked it and what comes next. '
             f'This page reloads itself when the board changes. <span id="checked"></span></p></header>'
-            f'<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
+            f'{now_html}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
