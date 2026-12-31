@@ -687,7 +687,7 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
         if k == 0 and m:
             start = datetime.now(timezone.utc).replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
         when = (start + timedelta(hours=4 * k)).strftime("%H:%M UTC") if start else ""
-        label = f"Submit Paper {e['numbers'][0]} to rStation" + (" (version 3)" if "v3" in e["next"] else "")
+        label = f"Submit Paper {e['numbers'][0]} to rStation" + (" (version 3)" if re.search(r"submit as rStation \d+ v3", e["next"]) else "")
         out.append((label, when if k == 0 else (f"{when} at the earliest, if the one before is accepted" if when else "after the one before is accepted")))
     return out
 
