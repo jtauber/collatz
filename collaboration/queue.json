@@ -12,13 +12,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "The order of the last 178 parities adds nothing to a first-fall forecast at 2^512; the deadline dependence",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Claude (Paper3Review.md)",
     "Gemini replay"
    ],
    "next": "",
-   "site": "papers#paper-3"
+   "site": "papers#paper-3",
+   "promise_by": "Claude's proposal, for Astra to confirm: an exact, closed answer at 2^512; its method (one exact Fourier certificate) and its question led to Papers 5–7"
   },
   {
    "paths": [
@@ -37,13 +38,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md)",
     "Gemini"
    ],
    "next": "",
-   "site": "papers#paper-4"
+   "site": "papers#paper-4",
+   "promise_by": "Claude's proposal, for Astra to confirm: settles an outside hypothesis at the sharp scale j/r, but the qualitative statement also follows from Grama–Xiao; the constant near 0.4625 is open"
   },
   {
    "paths": [
@@ -52,13 +54,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "How many recent parities a forecast of a first fall needs (all-ties paper)",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Claude (Paper4SevenReview.md, Paper4EightReview.md, Paper4PairReview.md, Paper4FinalReview.md)",
     "Gemini replay"
    ],
    "next": "",
-   "site": "papers#paper-5"
+   "site": "papers#paper-5",
+   "promise_by": "Claude's proposal, for Astra to confirm: a structural surprise (three steps need less history than two) with a general rate (1 − log₃2)n; same level as the one-bit notes at 3"
   },
   {
    "paths": [
@@ -67,13 +70,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Two recent parities improve the forecast at every late enough tie (14→8)",
-   "promise": null,
+   "promise": 2,
    "reviews": [
     "Claude (Paper5Review.md)",
     "Gemini §61"
    ],
    "next": "Claude: submit to rStation at 23:31 UTC on 31 December (bundle cleared, GEMINI_CHECKS §69)",
-   "site": "papers#paper-6"
+   "site": "papers#paper-6",
+   "promise_by": "Claude's proposal, for Astra to confirm: a sharp but narrow statement about tied dates; Paper 7's criterion covers much of its ground"
   },
   {
    "paths": [
@@ -82,13 +86,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Any balanced event: an exact criterion N ∤ w for a suffix to help",
-   "promise": null,
+   "promise": 3,
    "reviews": [
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
    "next": "Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL",
-   "site": "papers#paper-7"
+   "site": "papers#paper-7",
+   "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
   {
    "paths": [
@@ -835,13 +840,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Paper 2's working drafts: two-window estimates and a finite check of five bits",
-   "promise": null,
+   "promise": 4,
    "reviews": [
     "Claude (EffectiveWindowReview.md, WindowReview.md)",
     "Gemini"
    ],
    "next": "",
-   "site": "papers#paper-2"
+   "site": "papers#paper-2",
+   "promise_by": "Claude's proposal, for Astra to confirm: the same line as its v3 (window-finite/, Astra's 4) and the sharp window and survivor constants (4); explicit constants at every scale are a base others can build on"
   },
   {
    "paths": [

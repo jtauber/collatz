@@ -4,8 +4,25 @@
     {
       "name": "docs",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "site/output"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "site/output"
+      ],
       "port": 8765
+    },
+    {
+      "name": "board",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-B",
+        "collaboration/board_server.py",
+        "8766"
+      ],
+      "port": 8766
     }
   ]
 }

@@ -10,3 +10,4 @@ paper/submission/runs/
 paper/submission/window/
 # the review board, rebuilt by collaboration/queue.py; a local view, not part of the record
 collaboration/queue.html
+collaboration/queue-stamp.js

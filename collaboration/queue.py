@@ -48,7 +48,7 @@ filtered by author, by who the next step waits on, by promise and by text. Open 
 it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
-import html, json, re, subprocess, sys, time
+import hashlib, html, json, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -295,7 +295,16 @@ def main() -> None:
     if problems:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    (HERE / "queue.html").write_text(board(stages, stray, problems, len(entries)), encoding="utf-8")
+    page = board(stages, stray, problems, len(entries))
+    # The stamp ignores the build time and the ages of recent edits, so the open page reloads
+    # only when something it shows has really changed.
+    stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
+    page = page.replace("<body>", f'<body data-stamp="{stamp}">', 1)
+    old = (HERE / "queue.html").read_text(encoding="utf-8") if (HERE / "queue.html").exists() else ""
+    if f'data-stamp="{stamp}"' not in old:
+        (HERE / "queue.html").write_text(page, encoding="utf-8")
+    checked = datetime.now(timezone.utc).strftime("%H:%M UTC")
+    (HERE / "queue-stamp.js").write_text(f"window.queueStamp&&queueStamp({json.dumps(stamp)},{json.dumps(checked)});\n", encoding="utf-8")
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     for p in problems:
@@ -369,13 +378,15 @@ background:color-mix(in srgb,var(--m) 25%,transparent)}
 transform:rotate(45deg);transition:transform .15s}
 .card.collapsed .chev{transform:rotate(-45deg);margin-top:.3rem}
 .card.collapsed .rest{display:none}
-.pulse{display:inline-block;width:.6rem;height:.6rem;margin:0 7px 0 1px;border-radius:50%;background:var(--link);vertical-align:1px;
-animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--link) 65%,transparent)}100%{box-shadow:0 0 0 .6rem transparent}}
-.card.active{animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--link) 35%,transparent)}}
+.pulse{display:inline-block;width:.6rem;height:.6rem;margin:0 7px 0 1px;border-radius:50%;background:var(--link);vertical-align:1px}
+/* a card being worked on breathes: border, background and halo swell to the activity colour and back */
+.card.active{border-width:3px;animation:breathe 1.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{border-color:color-mix(in srgb,var(--link) 45%,var(--line))}
+50%{border-color:var(--link);background:color-mix(in srgb,var(--link) 36%,var(--panel));
+box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
-@media (prefers-reduced-motion:reduce){.pulse,.card.active{animation:none}.card.active{box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
+background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
 .pnum{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
@@ -419,6 +430,17 @@ for(const b of document.querySelectorAll('.filters button[data-key]')) b.addEven
   apply();
 });
 document.getElementById('q').addEventListener('input',e=>{f.text=e.target.value;apply();});
+// keep filters, search and scroll across the automatic reloads below (this tab only)
+const KEEP='queue-view';
+try{const v=JSON.parse(sessionStorage.getItem(KEEP)||'null');
+  if(v){Object.assign(f,v.f);document.getElementById('q').value=f.text;
+    for(const o of document.querySelectorAll('.filters button[data-key]')) o.setAttribute('aria-pressed',String(f[o.dataset.key])===o.dataset.value);
+    apply();addEventListener('load',()=>scrollTo(v.x,v.y));}}catch(e){}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(KEEP,JSON.stringify({f,x:scrollX,y:scrollY}));}catch(e){}});
+// reload when queue.py has written a board that differs from this one; it rewrites queue-stamp.js on every run
+window.queueStamp=(s,at)=>{const el=document.getElementById('checked');if(el) el.textContent='Checked for changes at '+at+'.';
+  if(s!==document.body.dataset.stamp&&document.activeElement?.id!=='q') location.reload();};
+setInterval(()=>{const s=document.createElement('script');s.src='queue-stamp.js?'+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s);},20000);
 // folding: click a card's number and claim to show or hide the rest; remembered in this browser
 const FOLD='queue-collapsed'; let folded;
 try{folded=new Set(JSON.parse(localStorage.getItem(FOLD)||'[]'));}catch(e){folded=new Set();}
@@ -452,8 +474,9 @@ def site_link(site: str) -> str:
 def card(e: dict, stage: str) -> str:
     esc = html.escape
     p = e["promise"]
-    promise = (f'<span class="promise" title="Promise {p} of 5" aria-label="Promise {p} of 5">'
-               f'{"●" * p}<span class="off">{"●" * (5 - p)}</span></span>' if p
+    by = f" ({e['promise_by']})" if e.get("promise_by") else ""
+    promise = (f'<span class="promise" title="Promise {p} of 5{esc(by)}" aria-label="Promise {p} of 5{esc(by)}">'
+               f'{"●" * p}<span class="off">{"●" * (5 - p)}</span>{"<sup>?</sup>" if by else ""}</span>' if p
                else '<span class="promise unknown">promise not set</span>' if stage in ("first", "second") else "<span></span>")
     files = ", ".join(f'<a href="{esc(note_url(e, x))}">{esc(x)}</a>' for x in e["paths"][:3])
     if len(e["paths"]) > 3:
@@ -554,7 +577,8 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
             f'<header><p class="kicker">The 3n + 1 problem · collaboration</p><h1>Review queue</h1>'
             f'<p class="sub">{total} research notes, built {built} by <code>queue.py</code> from the notes\' status headers '
             f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
-            f'Each card says what the note claims, who has checked it and what comes next.</p></header>'
+            f'Each card says what the note claims, who has checked it and what comes next. '
+            f'This page reloads itself when the board changes. <span id="checked"></span></p></header>'
             f'<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
