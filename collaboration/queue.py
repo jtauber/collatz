@@ -106,6 +106,9 @@ def site_cards() -> dict[str, list[str]]:
     return found
 
 
+REVIEW_SINCE: dict[str, str] = {}  # "paper-6" -> "23:31 UTC": when a paper under review at rStation went in
+
+
 def paper_status() -> dict[str, tuple[str, str | None]]:
     """Each site paper's badge and rStation number, from the site's own data: "paper-6" -> ("preprint", None)."""
     found: dict[str, tuple[str, str | None]] = {}
@@ -114,6 +117,8 @@ def paper_status() -> dict[str, tuple[str, str | None]]:
         for p in json.loads(path.read_text(encoding="utf-8"))["papers"]:
             num = re.findall(r"rstation\.ai/problems/collatz/papers/(\d+)", p.get("status", ""))
             found[f"paper-{p['number']}"] = (p.get("badge", ""), num[0] if num else None)
+            if p.get("badge") == "review" and (at := re.search(r"\bat (\d\d:\d\d) UTC", p.get("status", ""))):
+                REVIEW_SINCE[f"paper-{p['number']}"] = at.group(1) + " UTC"
     return found
 
 
@@ -403,7 +408,7 @@ SITE = "https://collatz.jtauber.com"
 ICONS = {"progress": "dash", "first": "ring", "second": "half", "audited": "dot", "site": "full",
          "paper": "sqdash", "preprint": "sq", "rstation": "sqfull", "parked": "ring"}
 SHORT = {"progress": "In progress", "first": "First review", "second": "Second review", "audited": "Audited, not public",
-         "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint", "rstation": "On rStation", "parked": "Parked"}
+         "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint, awaiting rStation", "rstation": "On rStation", "parked": "Parked"}
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
@@ -434,6 +439,13 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .s-progress{--c:var(--soft)}.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-site{--c:var(--green)}
 .s-paper{--c:var(--amber)}.s-preprint{--c:var(--dusk)}.s-rstation{--c:var(--link)}.s-parked{--c:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px;font-size:.86rem}
+.legend{margin:-4px 0 12px;color:var(--soft);font-size:.8rem}
+.legend b{color:var(--ink);font-weight:600}
+/* the paper route starts at Bundle and replay: a dashed line in the gap before it, on the tiles and the columns */
+.tile.s-paper,.col.s-paper{position:relative}
+.col.s-paper{margin-left:12px}
+.tile.s-paper::before{content:"";position:absolute;top:0;bottom:0;left:-12px;border-left:2px dashed var(--soft)}
+.col.s-paper::before{content:"";position:absolute;top:0;bottom:0;left:-12px;border-left:2px dashed var(--soft)}
 .filters .group{display:flex;align-items:center;gap:4px}
 .filters .name{margin-right:4px;color:var(--soft)}
 .filters button{font:inherit;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
@@ -494,6 +506,8 @@ box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}}
 .who{flex:none;align-self:flex-start;padding:1px 8px;border-radius:999px;border:1.5px solid var(--link);background:var(--link);color:var(--panel);
 font-size:.68rem;font-weight:700;line-height:1.4}
 .who.guess{background:transparent;color:var(--link);border-style:dashed}
+.rev{flex:none;padding:1px 8px;border-radius:999px;background:var(--amber);color:var(--panel);font-size:.68rem;font-weight:700;line-height:1.4}
+.card.under-review{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--panel))}
 @media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
 background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
@@ -512,7 +526,8 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .problems{color:var(--amber)}
 @media (max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(4n)::after{display:none}}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
-.board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}}
+.board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}
+.tile.s-paper::before,.col.s-paper::before{display:none}.col.s-paper{margin-left:0}}
 @media (forced-colors:active){.pnum{border-color:CanvasText}.card.p5{border-width:4px}.card.p4{border-width:3px}.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
 """
 
@@ -626,11 +641,16 @@ def card(e: dict, stage: str) -> str:
            f'{" (git cannot say who made the edits; this is the agent the next step names, or else the author)" if guess else ""}">'
            f'{esc(e["active_who"])}{"?" if guess else ""} · {esc(e.get("active_doing", "working"))}</span>' if e["active"] else "")
     cid = "card-" + re.sub(r"[^a-z0-9]+", "-", e["paths"][0].lower()).strip("-")
+    under = [r for r, badge, _ in e["papers"] if badge == "review"]
+    review = "".join(f'<span class="rev" title="Submitted to rStation{" at " + REVIEW_SINCE[r] if r in REVIEW_SINCE else ""} '
+                     f'and waiting for its review">Under review at rStation{" · since " + REVIEW_SINCE[r] if r in REVIEW_SINCE else ""}</span>'
+                     for r in under)
+    medal += " under-review" if under else ""
     # the paper number and claim are a button that folds the rest of the card away
     return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
             f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
-            f'<span class="titles">{who}<span class="claim">{pulse}{esc(e["claim"])}</span></span></button>'
+            f'<span class="titles">{review}{who}<span class="claim">{pulse}{esc(e["claim"])}</span></span></button>'
             f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="files">{files}</p>{reviews}{nxt}'
@@ -757,6 +777,10 @@ def board(stages: dict, stray: list, problems: list, total: int, now_html: str =
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
+            f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '
+            f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
+            f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '
+            f'<b>Preprint, awaiting rStation</b> and <b>On rStation</b>.</p>'
             f'<main class="board">{"".join(cols)}</main>{parked_html}{extra}'
             f'<script>{JS}</script></body></html>\n')
 

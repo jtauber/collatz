@@ -240,7 +240,7 @@
    ],
    "author": "Astra",
    "state": "audited",
-   "claim": "Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation",
+   "claim": "Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation",
    "promise": 4,
    "reviews": [
     "Gemini §25–26",
@@ -250,7 +250,8 @@
    ],
    "next": "Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)",
    "site": "none",
-   "number": "2"
+   "number": "2",
+   "kind": "paper"
   },
   {
    "paths": [
