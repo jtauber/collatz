@@ -1,0 +1,24 @@
+E_11 = [Fraction(9, 68)], E_22 = [Fraction(3, 46), Fraction(3, 58)], Delta_2(11) = 699/45356
+beta_k: two formulas agree and beta_k <= 3^(-delta k) for k = 1..40
+pairs checked: 507 (35 with m = Y); max bulk/(r_Y+r_mY) = 0.1714; max |Delta - eligible|/(eps_Y+eps_mY) = 0.0485
+  Y=11 m=2: Delta=0.015411, D_Y+D_mY=0.197570, eps_Y+eps_mY=2.083934
+  Y=100 m=2: Delta=0.033202, D_Y+D_mY=0.204757, eps_Y+eps_mY=1.617187
+  Y=160 m=2: Delta=0.027541, D_Y+D_mY=0.216156, eps_Y+eps_mY=1.466637
+  Y=160 m=7: Delta=0.047518, D_Y+D_mY=0.211743, eps_Y+eps_mY=1.356613
+  Y=128 m=128: Delta=0.022719, D_Y+D_mY=0.168821, eps_Y+eps_mY=1.220219
+cap 9: n=2, eligible words 3, ||F_Y - F^(n)||_1 = 0.057572 <= (2/Y) sum 3^k beta_k = 1.333333; integral F^(n) = B_n = 0.118260656532; worst pointwise ratio 0.200
+cap 26: n=2, eligible words 3, ||F_Y - F^(n)||_1 = 0.020900 <= (2/Y) sum 3^k beta_k = 0.461538; integral F^(n) = B_n = 0.118260656532; worst pointwise ratio 0.400
+cap 27: n=3, eligible words 6, ||F_Y - F^(n)||_1 = 0.049935 <= (2/Y) sum 3^k beta_k = 1.069444; integral F^(n) = B_n = 0.127116815158; worst pointwise ratio 0.230
+cap 80: n=3, eligible words 6, ||F_Y - F^(n)||_1 = 0.013315 <= (2/Y) sum 3^k beta_k = 0.360938; integral F^(n) = B_n = 0.127116815158; worst pointwise ratio 0.444
+cap 81: n=4, eligible words 13, ||F_Y - F^(n)||_1 = 0.015079 <= (2/Y) sum 3^k beta_k = 1.043981; integral F^(n) = B_n = 0.132657795824; worst pointwise ratio 0.261
+cap 100: n=4, eligible words 13, ||F_Y - F^(n)||_1 = 0.022215 <= (2/Y) sum 3^k beta_k = 0.845625; integral F^(n) = B_n = 0.132657795824; worst pointwise ratio 0.290
+cap 242: n=4, eligible words 13, ||F_Y - F^(n)||_1 = 0.006489 <= (2/Y) sum 3^k beta_k = 0.349432; integral F^(n) = B_n = 0.132657795824; worst pointwise ratio 0.471
+cap 243: n=5, eligible words 25, ||F_Y - F^(n)||_1 = 0.010142 <= (2/Y) sum 3^k beta_k = 0.801119; integral F^(n) = B_n = 0.136535305985; worst pointwise ratio 0.277
+cap 500: n=5, eligible words 25, ||F_Y - F^(n)||_1 = 0.007202 <= (2/Y) sum 3^k beta_k = 0.389344; integral F^(n) = B_n = 0.136535305985; worst pointwise ratio 0.535
+cap 728: n=5, eligible words 25, ||F_Y - F^(n)||_1 = 0.003939 <= (2/Y) sum 3^k beta_k = 0.267406; integral F^(n) = B_n = 0.136535305985; worst pointwise ratio 0.485
+cap 729: n=6, eligible words 55, ||F_Y - F^(n)||_1 = 0.004638 <= (2/Y) sum 3^k beta_k = 0.774852; integral F^(n) = B_n = 0.139263245744; worst pointwise ratio 0.284
+cap 1000: n=6, eligible words 55, ||F_Y - F^(n)||_1 = 0.004299 <= (2/Y) sum 3^k beta_k = 0.564867; integral F^(n) = B_n = 0.139263245744; worst pointwise ratio 0.662
+cap 2186: n=6, eligible words 55, ||F_Y - F^(n)||_1 = 0.002008 <= (2/Y) sum 3^k beta_k = 0.258402; integral F^(n) = B_n = 0.139263245744; worst pointwise ratio 0.492
+cap 2187: n=7, eligible words 140, ||F_Y - F^(n)||_1 = 0.003063 <= (2/Y) sum 3^k beta_k = 0.807112; integral F^(n) = B_n = 0.141223408150; worst pointwise ratio 0.288
+elapsed 1 s
+PASS

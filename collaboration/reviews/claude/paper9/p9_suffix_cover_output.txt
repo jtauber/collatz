@@ -1,0 +1,11 @@
+d>=3, s=1/3: bound 0.493589427 (< 1593/1000: True)
+d>=3, s=103/200: bound -0.819105981 (< 1593/1000: True)
+b=2 J=7 R0=1: max letters read 8 (<= 18: True)
+b=10 J=9 R0=36/25: max letters read 18 (<= 18: True)
+restrictions written: 329026
+b=2 J=7 R0=1 s=1/3: live residues 1, sup of finite part 1.6011744110 at residue 0, d=0.18106996; tail 0.0181235765; total 1.6192979874; cap 33/20 margin 3.070e-02; below cap: True
+b=2 J=7 R0=1 s=103/200: live residues 1, sup of finite part 1.5931107376 at residue 0, d=0.29629630; tail 0.0145966519; total 1.6077073894; cap 33/20 margin 4.229e-02; below cap: True
+b=10 J=9 R0=36/25 s=49/100: live residues 38, sup of finite part 1.5878570848 at residue 128, d=0.26683412; tail 0.0037253244; total 1.5915824091; cap 1593/1000 margin 1.418e-03; below cap: True
+b=10 J=9 R0=36/25 s=103/200: live residues 38, sup of finite part 1.5880494795 at residue 512, d=0.26773735; tail 0.0036339040; total 1.5916833835; cap 1593/1000 margin 1.317e-03; below cap: True
+elapsed 20.9 s
+PASS

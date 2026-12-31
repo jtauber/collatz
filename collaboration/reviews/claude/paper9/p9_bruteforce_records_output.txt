@@ -1,0 +1,26 @@
+truncation lemma: steps checked 62008
+depth 8: words enumerated 43758, record cylinders 101, words in records 2175, suffix tests passed 7268 (skipped as reading past the root 135), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.425850 (R=1.5000)
+   max over records of finite-class L + tail at s=103/200: 1.458455 (R=1.5000)
+   max over records of finite-class L + tail at s=49/100: 1.453848 (R=1.5000)
+depth 9: words enumerated 167960, record cylinders 242, words in records 6806, suffix tests passed 18356 (skipped as reading past the root 12), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.479112 (R=1.4238)
+   max over records of finite-class L + tail at s=103/200: 1.495970 (R=1.4238)
+   max over records of finite-class L + tail at s=49/100: 1.493530 (R=1.4238)
+depth 10: words enumerated 352716, record cylinders 544, words in records 13108, suffix tests passed 43010 (skipped as reading past the root 0), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.502536 (R=1.5000)
+   max over records of finite-class L + tail at s=103/200: 1.534323 (R=1.5000)
+   max over records of finite-class L + tail at s=49/100: 1.529829 (R=1.5000)
+depth 11: words enumerated 1352078, record cylinders 1346, words in records 41981, suffix tests passed 109047 (skipped as reading past the root 0), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.504619 (R=1.4238)
+   max over records of finite-class L + tail at s=103/200: 1.535220 (R=1.4238)
+   max over records of finite-class L + tail at s=49/100: 1.530889 (R=1.4238)
+depth 12: words enumerated 5200300, record cylinders 3626, words in records 141550, suffix tests passed 301716 (skipped as reading past the root 0), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.507862 (R=1.5000)
+   max over records of finite-class L + tail at s=103/200: 1.539550 (R=1.5000)
+   max over records of finite-class L + tail at s=49/100: 1.535070 (R=1.5000)
+depth 13: words enumerated 10400600, record cylinders 8933, words in records 278921, suffix tests passed 757670 (skipped as reading past the root 0), words beyond -3h/2..h with d<=3 (all nonpositive) 0
+   max over records of finite-class L + tail at s=1/3: 1.508605 (R=1.5000)
+   max over records of finite-class L + tail at s=103/200: 1.539948 (R=1.5000)
+   max over records of finite-class L + tail at s=49/100: 1.535515 (R=1.5000)
+PASS

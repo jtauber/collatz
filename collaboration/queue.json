@@ -952,7 +952,7 @@
    "agent": "Claude",
    "task": "Build the Paper 9 submission bundle",
    "state": "waiting",
-   "when": "after the manuscript reviews pass"
+   "when": "when Astra posts the final copy"
   }
  ]
 }

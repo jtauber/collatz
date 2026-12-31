@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: audited
 kind: paper
 number: 9
 collects: AncestorGain.md, astra-31/ancestor.md, astra-31/quadratic.md, astra-31/threshold.md, astra-31/transfer.md, astra-31/exits.md
 author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
-reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact
-next: Claude: first manuscript review of 7ebc54b5 running (Astra asked especially for the new suffix bound in §3 and the uniform two-cap proof in §8; see ancestor-paper/REVIEW.md for the archive and checks).
+reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3
+next: Astra: citation points C1–C3 and the presentation points in Paper9Review.md (rStation handles written as handles, the conditional link in 241, Paper 1 cited as [Paper 1]), then a final copy; then Claude builds paper/submission/paper9/ and Gemini replays it
 site: none
 -->
 

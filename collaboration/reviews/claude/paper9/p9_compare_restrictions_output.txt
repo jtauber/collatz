@@ -1,0 +1,2 @@
+restrictions compared: 329026; identical in all three: 329026; impossible: 57075
+PASS
