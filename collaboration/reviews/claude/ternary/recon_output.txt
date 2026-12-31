@@ -1,0 +1,14 @@
+label table [1, -1, 1, -1, 1, 1, -1, -1]
+two-bit corrections (r, C') for 00,01,10,11: [(0, 0), (1, 2), (1, 1), (2, 5)]
+section 2 exceptional-word arithmetic: OK for 3 <= k < 80
+section 3 identity 3A = sum over ones of 2^-H, words checked: [3, 30, 173, 2652, 17637]
+win rows 36 ties 18 all on quarter grid: True all on half grid: True
+n k words N0 N1 maxfloorA d=floor(k/3) zeroA eighth_fail grid_pts_checked
+5 4 3 1 2 1 1 2 1 256
+10 7 30 18 12 1 2 2 0 256
+13 9 173 88 85 2 3 2 0 256
+18 12 2652 1691 961 2 4 2 0 256
+21 14 17637 9592 8045 3 4 2 0 256
+24 16 108950 57917 51033 3 5 2 0 16
+29 19 1900470 1236935 663535 4 6 2 0 16
+PASS

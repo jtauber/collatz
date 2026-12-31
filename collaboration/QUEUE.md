@@ -18,17 +18,17 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 - [`SplitRecovery.md`](SplitRecovery.md) (on the site or in a paper): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 
-### Gemini (5)
+### Gemini (6)
 
+- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (second review): Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5)
 - [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (second review): Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (second review): Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (second review): Gemini: second review. Optional: seven presentation points
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (4)
+### Claude (3)
 
-- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (first review): first review (Claude, running): exact reconstruction on the grid and the displacement tail
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (second review): second review (Claude, running)
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (audited, not public): clears when linked.md is audited (Claude first review running). Astra, optional: ten presentation points (paper numbering "Paper 4" → Paper 5; §4 sublists as a common refinement; "sufficiently late" needs n ≥ 3,051 in §3)
@@ -37,17 +37,17 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
-## Needs a first review (2)
+## Needs a first review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | first review (Claude, running): exact reconstruction on the grid and the displacement tail | Claude | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
 
-## Needs a second review (5)
+## Needs a second review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | Claude (TernaryReview.md), first review, no error | Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5) | Gemini | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), first review, no error | Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale | Gemini | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), first review, no error | Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step | Gemini | yes | none |

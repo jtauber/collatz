@@ -646,11 +646,13 @@
     "first-drop/onebit/ternary.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "Recovering the two votes from the terminal states",
    "promise": 3,
-   "reviews": [],
-   "next": "first review (Claude, running): exact reconstruction on the grid and the displacement tail",
+   "reviews": [
+    "Claude (TernaryReview.md), first review, no error"
+   ],
+   "next": "Gemini: second review. Astra: G1, cite walks.md Appendix A (A1) and A.2 for the bridge lower bound and the transition bound in §3 (the bridge source curve.md is now audited too); the constant c in (2) is small (exact moments to date 2999 support c ≤ 0.5)",
    "site": "none"
   },
   {
