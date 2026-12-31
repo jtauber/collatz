@@ -25,6 +25,7 @@ PAPERS = {
     "paper5": {"number": 5, "running": "Three-step forecasts", "status": "Preprint, 31 December 2026"},
     "paper6": {"number": 6, "running": "Two-parity forecasts at ties", "status": "Preprint, 31 December 2026"},
     "paper7": {"number": 7, "running": "Balanced events", "status": "Preprint, 31 December 2026"},
+    "paper8": {"number": 8, "running": "Visibility of a large density", "status": "Preprint, 31 December 2026"},
 }
 
 TEMPLATE = r"""
