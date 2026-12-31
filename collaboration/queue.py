@@ -25,8 +25,8 @@ the author to edit the header.
 At the top, QUEUE.md files every note's next step under the agent it waits on: the first agent its
 `next:` line names (not a possessive such as "Gemini's draft", nor "James approved"), or, for a
 review that names nobody, the reviewer the alternation calls for. A `next:` line that starts with
-"optional" waits on nobody: it lists improvements that block nothing. So any agent can be pointed
-at its own list in one line.
+"optional" waits on nobody: it lists improvements that block nothing, filed under the agent it
+names as "When free". So any agent can be pointed at its own list in one line.
 
 It also writes queue.html, the same queue as a board with one column per stage, which can be
 filtered by author, by who the next step waits on, by promise and by text. Open it in any browser;
@@ -201,6 +201,12 @@ def main() -> None:
             continue
         out += [f"### {a.capitalize() if a == 'either reviewer' else a} ({len(rows)})", ""]
         out += [f"- [`{e['paths'][0]}`]({e['paths'][0]}) ({SHORT[e['stage']].lower()}): {e.get('todo') or e['next']}" for e in rows] or ["Nothing waiting."]
+        spare = [e for e in entries if "stage" in e and (e["next"] or "").lower().startswith("optional")
+                 and (m := NAMED.search(e["next"])) and m.group(1) == a]
+        if spare:
+            out += ["", f"When free ({len(spare)}, blocking nothing):", ""]
+            out += [f"- [`{e['paths'][0]}`]({e['paths'][0]}): {e['next']}"
+                    for e in sorted(spare, key=lambda e: (promise(e), e["paths"][0]))]
         out.append("")
     out += body
     left = [e for e in entries if id(e) not in placed]

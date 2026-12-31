@@ -12,6 +12,18 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
+When free (9, blocking nothing):
+
+- [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md): optional: Astra, ten presentation points in AllLinksReview.md
+- [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md): optional: Astra, G1 can now cite population.md (audited; PopulationReview.md confirms all three facts), and seven presentation points
+- [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md): optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark
+- [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md): optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate)
+- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md): optional: Astra, the citation gaps and presentation points in TernaryReview.md
+- [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
+- [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md): optional: Astra, the citation gaps and presentation points in JointReview.md
+- [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
+- [`first-drop/onebit/population.md`](first-drop/onebit/population.md): optional: Astra, the citation gaps and presentation points in PopulationReview.md
+
 ### Gemini (3)
 
 - [`window-finite/`](window-finite/) (audited, not public): Gemini: replay the exact bundle paper/submission/window-v3 (manuscript 57d3cfc3, metadata 414ebd04, supplement 7b227597); then 518 v3 at the slot after Paper 8
@@ -74,7 +86,7 @@ Nothing waiting.
 | [`FourPiece.md`](FourPiece.md) | Four odd-count stops at a variable second observation time: 0.936602 at h = 12n using only the effective abc theorem (3) at Q = 2048; 0.933445 at 12n and 0.933441 at 16n with Q = 2^18 and the ternary value of Avitia 448 (26) (not recomputed here) | 3 | Gemini; Claude (FourPieceReview.md), no error in §§1–3 |  | – | yes | results#carry-radical |
 | [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds use the effective abc theorem, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 |  | – | yes | results#carry-radical |
 | [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(6), with §4 (6) via the audited CrossingWindow | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment. | – | yes | results#carry-radical, results#crossing-window (cited by the card) |
-| [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Claude (CurveReview.md), no error; Gemini §74, no error | optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points | – | yes | results#one-bit |
+| [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Claude (CurveReview.md), no error; Gemini §74, no error | optional: Astra, G1 can now cite population.md (audited; PopulationReview.md confirms all three facts), and seven presentation points | – | yes | results#one-bit |
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (audited) | 3 | Gemini (§40); Claude (EnergyReview.md), no error or gap |  | – | yes | results#one-bit |
 | [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) | The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1), the order j/(nL) in (3), the §4 tail law and (4), with prefix.md (audited) as input | 3 | Gemini §38, proof checks and byte-exact replay; Claude (MeetingReview.md, with addendum for 2dc0511a), no error |  | – | yes | results#one-bit |
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | On every compact [A,H] in (0,∞) the ratio error is of exact order 1/m and every jump of exact order m^(−5/2); at late ties the ratio sits below its limit by exact order 1/n; jump totals M^(−3/2); Hausdorff dimension ≤ 2/5 and box dimension exactly 2/5. Uses curve.md §§2, 4–6 | 3 | Claude (PairsReview.md), no error; Gemini §74, no error | optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark | – | yes | results#one-bit |

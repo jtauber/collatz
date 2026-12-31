@@ -551,7 +551,7 @@
     "Claude (CurveReview.md), no error",
     "Gemini §74, no error"
    ],
-   "next": "optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points",
+   "next": "optional: Astra, G1 can now cite population.md (audited; PopulationReview.md confirms all three facts), and seven presentation points",
    "site": "results#one-bit"
   },
   {
