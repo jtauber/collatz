@@ -251,9 +251,9 @@ euleri-derivation{margin:0}
 .proofs .src{display:block;margin-top:.2rem;font-size:.82rem}
 .proofs b{color:var(--ink);font-weight:600}
 @media (max-width:640px){.proofs tr:not(.group){display:block;border-bottom:1px solid rgb(var(--tint) / .25)}.proofs td{display:block;width:auto!important;border:0;padding:.3rem 0}.proofs thead{display:none}}
-.threads{display:grid;gap:.8rem;margin:1.4rem 0 1.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.threads{display:grid;gap:.8rem;margin:1.4rem 0 1.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
 .thread{display:flex;flex-direction:column;gap:.25rem;padding:.95rem 1.05rem;border-radius:10px;border:1px solid rgb(var(--tint) / .35);border-top:3px solid var(--teal);background:rgb(var(--tint) / .08);color:var(--soft);text-decoration:none}
-.thread.cycles{border-top-color:var(--rose)}.thread.writing{border-top-color:var(--amber)}
+.thread.cycles{border-top-color:var(--rose)}.thread.writing{border-top-color:var(--amber)}.thread.lean{border-top-color:var(--green)}
 .thread:hover{background:rgb(var(--tint) / .16)}
 .thread .kicker{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .thread b{font-size:1.05rem;font-weight:500;color:var(--ink)}

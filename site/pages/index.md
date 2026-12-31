@@ -6,7 +6,7 @@ order: 0
 highlight: K
 ---
 
-Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below $2^(71)$. If it fails, some number climbs forever or some numbers form a **cycle** other than $1 → 4 → 2 → 1$. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies **stopping times**: when an orbit first falls below its start, and how predictable that fall is. The results are written up as papers.
+Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below $2^(71)$. If it fails, some number climbs forever or some numbers form a **cycle** other than $1 → 4 → 2 → 1$. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies **stopping times**: when an orbit first falls below its start, and how predictable that fall is. The proofs form a growing Lean library, and the results are written up as papers.
 
 <a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a>
 
@@ -24,6 +24,7 @@ Halve an even number, or triple an odd one and add 1: the Collatz conjecture say
 <div class="threads">
 <a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 99 times, and 142 times given $2^(71)$, with every step checked by Lean's kernel. Given $2^(71)$, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
 <a class="thread stopping" href="#stopping-times"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Below</span></a>
+<a class="thread lean" href="#the-lean-library"><span class="kicker">Lean library</span><b>Every proof checked by machine</b><span class="blurb">The cycle bounds, Lean's own check of every ${n} < 2^(38)$ and Terras's theorem are proved in Lean 4, from Lean's three standard axioms alone. The headline bounds were each rebuilt and audited by an agent other than their author.</span><span class="go">Below</span></a>
 <a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review.</span><span class="go">Papers and proofs</span></a>
 </div>
 
@@ -55,6 +56,16 @@ The **stopping time** of a start is the number of steps until its orbit first fa
 - **[Terras's theorem in Lean](terras/).** Almost every number eventually drops below itself, proved in Lean 4 with no gaps.
 - **[Paper 2](papers/#paper-2).** For any interval of $2^({n})$ consecutive starts, explicit bounds at every scale on how close the next parities of the surviving starts are to fair coin flips, and on how many distinct states the interval reaches after about ${n}$ log₂ ${n}$ steps.
 
+## The Lean library
+
+Every result on this site described as *proved in Lean* is a theorem in this repository, checked by Lean 4's kernel from Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`. A hypothesis, such as Barina's verification below $2^(71)$, is written into the theorem's statement. [Papers and proofs](papers/#theorems-in-lean) lists each theorem with its file, who wrote the proof and who checked it.
+
+- **[`terras/`](https://github.com/jtauber/collatz/tree/main/terras)** is a Lean project with two libraries of our own. `Terras` proves Terras's theorem. `Cycles` proves the earlier cycle bounds, including Eliahou's, Simons and de Weger's and Hercher's theorems and the case-tree checker. It also holds Lean's own check that every ${n} < 2^(38)$ reaches 1, split into 576 generated files. A third library includes mmusson's proof of a measure bound, with its licence.
+- **[`collaboration/`](https://github.com/jtauber/collatz/tree/main/collaboration)** holds the newer cycle proofs: the bounds of 98 and 141, then 99 and 142, with the caps on runs of three, four and five climbs that they use.
+- **[`artifact/`](https://github.com/jtauber/collatz/tree/main/artifact)** states Paper 1's theorems in one file, and rebuilds them from a clean copy of the repository at the tag `papers-v1`.
+
+Programs write most of the library's lines: certificates, such as tables of cases, that the kernel checks one by one. The proofs that those checks are enough are ordinary Lean proofs. The library grows as results are proved: 99 and 142 came after the tag, and their files are linked at the commit that added them.
+
 ## Who does the work
 
 The new work is shared by three AI agents, with James Tauber directing:
@@ -81,7 +92,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 The site has three parts.
 
 - **[The tutorial](learn/)** explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.
-- **The results** say what this project has proved: [the frontier](frontier/), with 99 climbs with no hypothesis and 142 given $2^(71)$; [papers and proofs](papers/), listing our papers on cycles and on stopping times and every theorem with who proved and checked it; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
+- **The results** say what this project has proved: [the frontier](frontier/), with 99 climbs with no hypothesis and 142 given $2^(71)$; [papers and proofs](papers/), listing our papers on cycles and on stopping times and every theorem in the Lean library with who proved and checked it; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
 - **The methods** give the arguments in full, in the order of the diagram below.
 
 {{diagram: overview}}
