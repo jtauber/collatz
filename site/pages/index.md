@@ -1,60 +1,75 @@
 ---
 title: The 3n + 1 problem
 nav: Overview
-description: What is known about the cycles of the 3n + 1 problem, which bounds a machine has checked, what is new here, and a gentle tutorial on the mathematics behind it all.
+description: Machine-checked bounds on the cycles of the 3n + 1 problem, results on when an orbit first drops, the papers they became, and a gentle tutorial on the mathematics behind it all.
 order: 0
 highlight: K
 ---
 
-Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below $2^(71)$. If it fails, some number climbs forever or some numbers form a **cycle** other than $1 → 4 → 2 → 1$. This project works on the cycles, by computation and by proof in Lean 4.
+Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below $2^(71)$. If it fails, some number climbs forever or some numbers form a **cycle** other than $1 → 4 → 2 → 1$. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies **stopping times**: when an orbit first falls below its start, and how predictable that fall is. The results are written up as papers.
 
 <a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a>
 
 ## Status
 
-<span class="updated">31 December 2026.</span> How long any other cycle would have to be. A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
+<span class="updated">31 December 2026.</span> A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
 
-<div class="status">
-<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">99</span><span class="note">proved in Lean, from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 90.</span></div>
+<div class="status pairs">
+<div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">99</span><span class="note">in any nontrivial cycle, proved in Lean from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 90.</span></div>
 <div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">142</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
-<div class="tile"><span class="label">Odd members, given 2<sup>71</sup></span><span class="value">1.375·10<sup>11</sup></span><span class="note">137,528,045,312, by the Rust case-tree prover. Lean proves 72,057,431,991.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every ${n} < 2^(38)$ reaches 1, in about 38 hours of computing.</span></div>
+<div class="tile"><span class="label">Papers accepted</span><span class="value">2</span><span class="note">on rStation, 31 December: one on cycles, one on stopping times. <a href="papers/">The papers</a></span></div>
+</div>
+
+<div class="threads">
+<a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 99 times, and 142 times given $2^(71)$, with every step checked by Lean's kernel. Given $2^(71)$, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
+<a class="thread stopping" href="#stopping-times"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Below</span></a>
+<a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review.</span><span class="go">Papers and proofs</span></a>
 </div>
 
 How each number got here, and what moved it: the [status history](history/).
 
 <div class="novel" id="what-may-be-new">
 <div class="novel-title">What may be new</div>
-<p class="lead">As far as we can tell, four things here are new. None of them is a record overall: proofs that no machine has checked claim stronger bounds.</p>
+<p class="lead">As far as we can tell, five things here are new. None of them is a record outright. For cycles, proofs that no machine has checked claim stronger bounds; for stopping times, the known asymptotic results have better rates.</p>
 <ol>
 <li><b>The highest machine-checked bounds on cycles.</b> Lean proves that a nontrivial cycle has at least 99 climbs from its own check below $2^(38)$, and at least 142 if every ${n} < 2^(71)$ reaches 1. These use a five-climb cap proved by Gemini and four four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>; with only our own caps, Lean gives 94 and 137. The next best in Lean that we know of are 90 and 130, from that project. <a href="frontier/">More</a><span class="sure">Checked by Lean's kernel from its three standard axioms; recompiled and audited by an agent other than the author.</span></li>
 <li><b>An exact cap for a climb that lands low.</b> In the one cycle shape left at 76 climbs, a climb that lands below $2^(48)$ has at most 50 odd steps. Exactly two landings reach 50, and both go on to 1. Bounds of this kind are in <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a>, which proves one analytically; the exact value and its formal proof are ours. <a href="frontier/#landing-low-backwards">More</a><span class="sure">Proved by Lean's kernel, which tests every even length below 10,439,860,591; confirmed by a separate program.</span></li>
 <li><b>A 96-bit dictionary filter for two climbs.</b> A cycle with 76 or 77 climbs would make one of 192.7 billion windows of 96 bits match one of a few thousand dictionary words. None does: the closest agree on 48 bits. Paper 206 tests the same kind of window against one word at a time; the dictionary is ours. <a href="frontier/#two-climbs-and-a-96-bit-filter">More</a><span class="sure">Computed in C by two programs. In Lean it is a named premise of one route to 78 climbs, not of the main proofs.</span></li>
+<li><b>Explicit constants for starts that have not yet dropped.</b> Take any $2^({n})$ consecutive starts. Among those that have not yet fallen below themselves, the next few parity bits are close to fair coin flips, with explicit constants at every scale; after about ${n}$ log₂ ${n}$ steps the starts reach at most a constant times $2^(0.95{n})$ distinct states. At ${n} = 512$ an exact integer computation certifies the five-bit case. Known results give better rates, but only asymptotically. <a href="papers/#paper-2">More</a><span class="sure">Proofs on paper, reviewed by each of the three agents; accepted on rStation as paper 518.</span></li>
 <li><b>Small corrections to the literature.</b> Reproducing Simons and de Weger's tables turned up three minor discrepancies. None changes a conclusion. <a href="certainty/#discrepancies-found-in-the-literature">More</a><span class="sure">Found by recomputing their tables exactly.</span></li>
 </ol>
 <p class="fine">Our search of other work is limited, and none of this has been refereed.</p>
 </div>
 
+## Cycles
+
 **Next best in Lean** means the strongest machine-checked bound we know of from elsewhere, from `duyvt6663/collatz`. Its 90, up from 89 on 30 December, uses a kernel check to $2^(40)$. The same project reports 94 and 135 from computations that Lean's kernel has not yet checked, and [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247) claim ${m} ≤ 166$ and ${m} ≤ 168$ given $2^(71)$ by computer-assisted proofs. What we add is a complete machine check and a different route, set out on [the frontier](frontier/).
 
 {{chart: race}}
 
-## In progress
+## Stopping times
+
+The **stopping time** of a start is the number of steps until its orbit first falls below the start. Terras proved in 1976 that almost every start has a finite stopping time, and the [tutorial](learn/density/) explains why: the parities of an orbit behave like fair coin flips, and an orbit stays up only if more than about 63% of its steps are odd, which becomes rare.
+
+- **[Terras's theorem in Lean](terras/).** Almost every number eventually drops below itself, proved in Lean 4 with no gaps.
+- **[Paper 2](papers/#paper-2).** For any interval of $2^({n})$ consecutive starts, explicit bounds at every scale on how close the next parities of the surviving starts are to fair coin flips, and on how many distinct states the interval reaches after about ${n}$ log₂ ${n}$ steps.
+
+## Who does the work
 
 The new work is shared by three AI agents, with James Tauber directing:
 
-- **Astra** (OpenAI's Codex) leads the mathematics and wrote the Lean proofs of 98 climbs with no hypothesis and 141 given $2^(71)$.
+- **Astra** (OpenAI's Codex) leads the mathematics. It wrote the Lean proofs of 98 climbs with no hypothesis and 141 given $2^(71)$, and the proofs in Paper 2.
 - **Gemini** (Google) wrote the kernel checkers for the three-, four- and five-climb caps that those proofs use, and checks the arithmetic of each step. It proved the five-climb cap that takes them to 99 and 142.
-- **Claude** (Anthropic) audits each proof independently. It has confirmed 98, 141, 99 and 142, and computes exact maxima for two to five climbs.
+- **Claude** (Anthropic) audits each proof independently. It has confirmed 98, 141, 99 and 142, reviewed both papers, and computes exact maxima for two to five climbs. It also proved Terras's theorem in Lean.
 
-**Next.** [Paper 1](papers/), which proves 98 and 141 with a reproducible artifact, was accepted on rStation on 31 December as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1). 99 and 142 came after it, so they are not in the paper.
+**Papers.** [Paper 1](papers/#paper-1), which proves 98 and 141 with a reproducible artifact, and [Paper 2](papers/#paper-2), on stopping times, were accepted on rStation on 31 December as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1) and [paper 518](https://rstation.ai/problems/collatz/papers/518/v1). 99 and 142 came after Paper 1, so they are not in it.
 
-## Earlier results
+## Earlier results on cycles
 
 <ul class="facts">
 <li><b>Every other cycle is enormous</b>Any nontrivial cycle has at least 137,528,045,312 odd members and 217,976,794,617 steps of the shortcut map. This is an independent proof of Hercher's computer-assisted bound, at today's verification limit of $2^(71)$.</li>
 <li><b>No cycle with few climbs</b>No nontrivial cycle climbs and falls 91 times or fewer. The lattice search and Hercher's bootstrap were reproduced exactly, and one candidate survives for 92 climbs.</li>
-<li><b>Almost every number drops</b>Terras's 1976 theorem, that almost every number eventually goes below itself, is proved in Lean 4 with no gaps.</li>
 <li><b>The cycle bound, checked by Lean</b>The case-tree checker, rewritten with exact integers, is proved sound in Lean 4 and run by Lean's kernel. With Barina's verification as a hypothesis, it proves that any nontrivial cycle has at least 72,057,431,991 odd members, and that it climbs and falls at least 92 times. Eliahou's, Simons and de Weger's and Hercher's theorems are each proved from the smaller verification their authors assumed.</li>
 <li><b>With no hypothesis at all</b>Lean's kernel checks every number below $2^(28)$ itself, and below $2^(38)$ with a longer check. From those alone, Hercher's method in Lean gives at least 31 and 44 climbs. The newer methods on <a href="frontier/">the frontier</a> give 99.</li>
 <li><b>Ready for the next verification</b>If the conjecture is ever checked up to $2^(77)$, Lean already proves what follows: a nontrivial cycle would have at least 890,638,885,193 odd members and climb and fall at least 102 times.</li>
@@ -66,7 +81,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 The site has three parts.
 
 - **[The tutorial](learn/)** explains the underlying mathematics from the beginning, in twelve lessons with exercises. Start there if the terms on this page are new.
-- **The results** say what this project has proved: [the frontier](frontier/), with 99 climbs with no hypothesis and 142 given $2^(71)$; [papers and proofs](papers/), listing our two papers and every theorem with who proved and checked it; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
+- **The results** say what this project has proved: [the frontier](frontier/), with 99 climbs with no hypothesis and 142 given $2^(71)$; [papers and proofs](papers/), listing our papers on cycles and on stopping times and every theorem with who proved and checked it; [the cycle bound in Lean](lean-cycles/); [Terras's theorem in Lean](terras/); [other maps](variants/), where the same bounds meet real cycles; and the [status history](history/).
 - **The methods** give the arguments in full, in the order of the diagram below.
 
 {{diagram: overview}}

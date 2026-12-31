@@ -2,8 +2,8 @@
 
 > This file records the reproduction of the published bounds and the work that followed, up to
 > Hercher's m ≤ 91 in Lean. For the current Lean bounds on climbs, see the Results table in the
-> [README](README.md) and the [status on the site](https://jtauber.github.io/collatz/), with its
-> [history](https://jtauber.github.io/collatz/history/).
+> [README](README.md) and the [status on the site](https://collatz.jtauber.com/), with its
+> [history](https://collatz.jtauber.com/history/).
 
 Status as of 2026-12-29. Code: `cycles/` (Python, standard library only) and `tsum-rs/`
 (Rust, no dependencies); tests: `python3 -m unittest discover -s tests -v` (71 tests, about 40 s).

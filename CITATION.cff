@@ -16,7 +16,7 @@ abstract: >-
   repository also contains a Lean proof of Terras's density theorem, a Rust cycle-length
   prover and documentation.
 repository-code: "https://github.com/jtauber/collatz"
-url: "https://jtauber.github.io/collatz/"
+url: "https://collatz.jtauber.com/"
 license: MIT
 keywords:
   - Collatz conjecture

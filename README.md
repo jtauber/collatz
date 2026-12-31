@@ -1,7 +1,7 @@
 # The 3n + 1 problem: cycles, stopping times and machine-checked proofs
 
 Lower bounds on the size of a nontrivial cycle of the Collatz map, computed in Python and
-Rust and proved in Lean 4. **The site at [jtauber.github.io/collatz](https://jtauber.github.io/collatz/)
+Rust and proved in Lean 4. **The site at [collatz.jtauber.com](https://collatz.jtauber.com/)
 explains the mathematics behind every result**, with a twelve-lesson tutorial, diagrams and
 step-by-step derivations.
 
@@ -27,7 +27,7 @@ up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 9
 strongest bounds whose proofs a machine has checked completely. Each was recompiled from a
 frozen snapshot and audited by an agent other than its author. The next best in Lean are in
 [duyvt6663/collatz](https://github.com/duyvt6663/collatz): 90 climbs from a kernel check to 2⁴⁰,
-and 130 given 2⁷¹. The site's [overview](https://jtauber.github.io/collatz/) says what may be
+and 130 given 2⁷¹. The site's [overview](https://collatz.jtauber.com/) says what may be
 new here, and [RESULTS.md](RESULTS.md) has the full findings, including three minor
 discrepancies in the literature.
 
@@ -83,7 +83,7 @@ site/deploy.sh                                           # build for /collatz/ a
 
 The Lean m-cycle bounds use the measure from [mmusson/collatz](https://github.com/mmusson/collatz).
 Some of the newer methods build on [rStation paper 206](https://rstation.ai/problems/collatz/papers/206).
-The site's [references page](https://jtauber.github.io/collatz/references/) lists the papers and
+The site's [references page](https://collatz.jtauber.com/references/) lists the papers and
 the other Lean projects.
 
 ## Licence

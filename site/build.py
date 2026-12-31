@@ -9,8 +9,8 @@
 """Build the documentation site with Ryland, Sauvignon and Euleri.
 
     uv run site/build.py                        writes site/output/, served from /
-    uv run site/build.py --url-root /collatz/   for a site served under /collatz/
-                                                (GitHub Pages; see deploy.sh)
+                                                (as at collatz.jtauber.com; see deploy.sh)
+    uv run site/build.py --url-root /sub/       for a site served under a path, /sub/
 
 Euleri and Sauvignon are read from checkouts beside this repository
 (../euleri and ../sauvignon; see the script header above).
@@ -80,12 +80,13 @@ SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
 WIDGETS = {"trajectory": "27", "shortcut": "7"}  # each widget and the start it shows first
 SOURCE_URL = "https://github.com/jtauber/collatz"
 SITE_NAME = "The 3n + 1 problem"
-ORIGIN = "https://jtauber.github.io"  # where deploy.sh publishes; link previews need full addresses
+ORIGIN = "https://collatz.jtauber.com"  # where deploy.sh publishes; link previews need full addresses
 CARD_ALT = ("The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle "
-            "climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1.")
+            "climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1. "
+            "Two papers accepted on rStation, on cycles and on stopping times.")
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
-parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /collatz/")
+parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /sub/")
 parser.add_argument("--drafts", action="store_true", help="also build pages marked draft: true (never for deploys)")
 ARGS = parser.parse_args()
 URL_ROOT = "/" + ARGS.url_root.strip("/") + "/"
@@ -347,7 +348,10 @@ def papers(name: str) -> str:
         data = json.loads(path.read_text(encoding="utf-8"))
         cards = []
         for p in data["papers"]:
-            links = [f'Read it: {at_tag(data, p["file"])}']
+            if "file" in p:
+                links = [f'Read it: {at_tag(data, p["file"])}']
+            else:  # a paper not in the repository: its rStation page carries the text and supplement
+                links = [f'Read it: <a href="{html.escape(p["url"])}">on rStation</a>']
             if "artifact" in p:
                 links.append(f'Check it: {at_tag(data, p["artifact"])}')
             if p["theorems"]:

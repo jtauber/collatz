@@ -3,7 +3,9 @@
 #
 #     site/deploy.sh            build, commit to gh-pages, push to origin
 #
-# Pages serves that branch at https://jtauber.github.io/collatz/. The build runs
+# Pages serves that branch at https://collatz.jtauber.com/, the custom domain named
+# in the CNAME file written below; the old address, https://jtauber.github.io/collatz/,
+# redirects there. DNS has a CNAME record from collatz.jtauber.com to jtauber.github.io. The build runs
 # here, not in GitHub Actions, because it needs the Euleri and Sauvignon
 # checkouts beside this repository. The working tree and the current branch are
 # not touched: the commit is made with a temporary index.
@@ -13,8 +15,9 @@ root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 out="$root/site/output"
 cd "$root"
 
-uv run site/build.py --url-root /collatz/
+uv run site/build.py
 touch "$out/.nojekyll"    # serve the files as they are, without Jekyll
+echo collatz.jtauber.com > "$out/CNAME"    # the custom domain; Pages reads it from the branch
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
