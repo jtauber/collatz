@@ -439,7 +439,7 @@ transform:rotate(45deg);transition:transform .15s}
 box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px color-mix(in srgb,var(--link) 45%,transparent)}}
 .busy{color:var(--link);font-weight:600}
 .now{margin:0 20px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
- display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:4px 18px;align-items:start}
+ display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 18px;align-items:start}
 .now h2{margin:3px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);
  writing-mode:vertical-rl;transform:rotate(180deg);align-self:stretch;text-align:center}
 .now .agent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;min-width:0}
