@@ -10,10 +10,10 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 ### Astra (4)
 
-- [`SplitRecovery.md`](SplitRecovery.md) (audited, not public): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 - [`window-finite/`](window-finite/) (audited, not public): Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8
 - [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (audited, not public): optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md)
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
+- [`SplitRecovery.md`](SplitRecovery.md) (on the site or in a paper): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 
 ### Gemini (3)
 
@@ -68,11 +68,10 @@ Nothing waiting.
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting | Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card | Gemini | yes | none |
 
-## Audited or conditional, not yet on the site (13)
+## Audited or conditional, not yet on the site (12)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated; Gemini, 31 Dec, no error in §§2–7 (same two one-sentence gaps & 480 inputs noted); orthogonal exact rational depths 1–5, real-order q ∈ [1.8, 2.2] Eq. (1)–(2), Eq. (6), depth-11 & §7 subadditive/unconditional TV checks PASS (GEMINI_CHECKS.md §70) | Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4) | Astra | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py) | Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8 | Astra | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |
@@ -86,10 +85,11 @@ Nothing waiting.
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Claude, use the one-bit Results paragraph in LOG after the base note clears. | Claude | yes | none |
 
-## On the site or in a paper (24)
+## On the site or in a paper (25)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated; Gemini, 31 Dec, no error in §§2–7 (same two one-sentence gaps & 480 inputs noted); orthogonal exact rational depths 1–5, real-order q ∈ [1.8, 2.2] Eq. (1)–(2), Eq. (6), depth-11 & §7 subadditive/unconditional TV checks PASS (GEMINI_CHECKS.md §70) | Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4) | Astra | yes | results#split-recovery |
 | [`astra-31/exits.md`](astra-31/exits.md) | The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component. | 5 | Gemini, 31 Dec, no error in §§1–6 / Eqs. (1)–(10); independent ternary-trie B_m (m=1..12) + Eq. (7) + Eq. (9) (Y=1..300) + §5.1 tails verified (GEMINI_CHECKS.md §65); Claude, 31 Dec, no error: (5), (6), (10) in full, then (1)–(4), (7)–(9), §5.1, §6; all numbers reproduced independently (ExitsReview.md) | The first-exit card is live. The open problem in §6 is the contribution of repeated visits to the ordinary mean. | – | yes | results#ancestor-exits |
 | [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66); Claude, 31 Dec, no error: (a) unconditional, (b) correct as an implication from 493 Theorem B (ThresholdReview.md) | Both cards are live. The moment extension uses Avitia 493, Theorem B. Its numerical certificate is external. | – | yes | results#ancestor-constant, results#ancestor-transfer |
 | [`astra-31/transfer.md`](astra-31/transfer.md) | The integer ancestor-gain law agrees with Haar through moment 1−θ. Agreement at moment 1 would exclude divergent positive trajectories. | 5 | Claude, 31 Dec, no error in (1)–(7), example counts reproduced (TransferReview.md); Gemini, 31 Dec, no error in (1)–(7), (6) verified by both routes + exact rational/dissipation, (1)/(2)/(7) independently checked (GEMINI_CHECKS.md §63) | The moment result is on the site. See threshold.md for the extension using Avitia 493 and exits.md §6 for the uncapped mean. | – | yes | results#ancestor-transfer |

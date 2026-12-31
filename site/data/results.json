@@ -165,7 +165,7 @@
         "collaboration/FourPieceReview.md",
         "collaboration/reviews/claude/four-piece"
       ],
-      "ref": "e9930970f6ca1f61def1d90cc05c64bbdaadbef1"
+      "ref": "dc4883f962b9b52bbb5a7ea62ed7d13b029cea49"
     },
     {
       "id": "crossing-window",
@@ -190,6 +190,27 @@
         "collaboration/TightBarrierReview.md"
       ],
       "ref": "bd460332e85cb4a0782dc29979881c6b1dcf1704"
+    },
+    {
+      "id": "split-recovery",
+      "topic": "Syracuse law",
+      "title": "How exactly can the split of two colliding Syracuse histories be located?",
+      "badge": "audited",
+      "statement": "Take two independent random Syracuse histories, each a string of exponents <i>e</i> ≥ 1 with probabilities 2<sup>−<i>e</i></sup>, conditioned on giving the same residue modulo 3<sup><i>n</i></sup>. Let <i>K</i> be the number of initial exponents they share, capped at <i>n</i>. Reveal <i>h</i> of the common ternary digits, starting from the low end, and let <i>S</i><sub><i>n</i>,<i>h</i></sub> be the best possible probability of guessing <i>K</i> exactly. <strong>There is a constant <i>s</i><sub>*</sub> with 0 &lt; <i>s</i><sub>*</sub> &lt; 1 such that <i>S</i><sub><i>n</i>,<i>h</i></sub> ~ <i>s</i><sub>*</sub><i>h</i>/<i>n</i> as <i>n</i> ≥ <i>h</i> → ∞.</strong> So even with all <i>n</i> digits, no fixed finite list of guesses succeeds with probability tending to one, and the remaining entropy of the split tends to a finite positive constant. The proof finds the limiting law of the whole posterior distribution of the split, viewed from the true split.",
+      "context": [
+        "Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/434\">434</a> (Theorem 1) recovers the split up to a logarithmic error, and his paper <a href=\"https://rstation.ai/problems/collatz/papers/480\">480</a> (Theorem 5) makes the error exponentially tight, even given the split. Those bound the error of particular rules. This result measures what remains for the best rule: exact recovery fails with a probability bounded away from zero. The proof takes 480’s interaction and decoding estimates as inputs: (29)–(30), (37), (39), and a bound inside the proof of (40). A review found none of these results in 434, 480 or the eleven later rStation papers that cite them, up to paper 522; rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/474\">474</a> studies a related question for a different model. arXiv was not searched.",
+        "Exact computation gives the best success with all digits as 0.516 at depth 2, 0.412 at depth 5 and 0.350 at depth 10. With the first half of the digits it is 0.467, 0.319 and 0.256. These figures do not estimate <i>s</i><sub>*</sub> with a certified error. The value of <i>s</i><sub>*</sub> and any rate of convergence are open. The note also finds the limit of <i>n</i> times the total-variation distance between the law of <i>K</i> and the uniform law. Paper 8 studies a related reversed construction."
+      ],
+      "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error. Claude’s review re-derived every step and checked the table by two separate exact methods. Gemini’s checked further cases exactly, including depth 11. Both reviews found the same two small gaps, each closed by one sentence. The inputs from rStation paper 480 are used as stated; nobody here has rechecked their proofs.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "files": [
+        "collaboration/SplitRecovery.md",
+        "collaboration/split_recovery.py",
+        "collaboration/SplitRecoveryReview.md",
+        "collaboration/reviews/claude/split-recovery",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "dc4883f962b9b52bbb5a7ea62ed7d13b029cea49"
     }
   ]
 }

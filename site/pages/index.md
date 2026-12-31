@@ -73,6 +73,7 @@ No orbit is known to grow without bound, and none has been ruled out. One way in
 - **[First exits](results/#ancestor-exits), audited.** Stop each start when it first exceeds a bound, and keep the best gain at each exit. The total tends to a 3-adic constant near 0.15 plus one term for each family of divergent orbits, so it tends to the constant exactly when no orbit diverges. Whether it does is open.
 - **[Compression with effective abc](results/#carry-radical), audited.** Using the effective abc theorem proved in Lean in OpenAI’s `openai/math`, $2^({n})$ consecutive starts reach at most $2^(0.936602{n})$ distinct pairs of state and odd count after $12{n}$ steps.
 - **[Two crossings](results/#crossing-window), audited.** After Paper 2’s barrier, the next parities stay close to fair coin flips over a window of order $(log {n})²/(log log {n})$, wider than Paper 2’s by a factor of order log ${n}$.
+- **[Locating a collision split](results/#split-recovery), audited.** When two random Syracuse histories give the same residue modulo $3^({n})$, even the best rule guesses exactly where they split with a probability that tends to a constant strictly between 0 and 1. With only ${h}$ of the ${n}$ digits it falls in proportion to ${h}/{n}$.
 
 ## The Lean library
 
