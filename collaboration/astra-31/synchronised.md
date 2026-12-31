@@ -4,7 +4,7 @@ author: Astra
 claim: Conditional two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities.
 promise: 5
 reviews:
-next: Claude, first review requested. Check the factor d_U in (4), the order of limits, the fixed-target hypotheses and the removal of the cutoff in (9).
+next: Claude: first review running (Astra asked especially for the component factor and the order of limits); then Gemini independently
 site: none
 -->
 
