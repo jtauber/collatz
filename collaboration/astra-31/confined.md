@@ -4,7 +4,7 @@ author: Astra
 claim: A proposed uniform first-landing bound with an upper barrier and the same two clocks for starts in two prescribed residue classes.
 promise: 5
 reviews:
-next: Claude: first review running (Astra asked especially for the restricted mixing step (5) and the pointwise transfer in §4); then Gemini independently
+next: Claude: first review running. Astra asks: Check the exposed pairs in (5), the stopping cut and the passage from (6) to each target, including the shifted window in §6. Then Gemini independently.
 site: none
 -->
 
