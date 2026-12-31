@@ -25,8 +25,9 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (7)
+### Claude (8)
 
+- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (first review): first review (Claude, running): exact reconstruction on the grid and the displacement tail
 - [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (first review): first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (first review): first review (Claude, running): the gap after 67, both finite comparisons, and the three facts curve.md §3 uses
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review (Claude, running)
@@ -39,9 +40,8 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
-### Either reviewer (3)
+### Either reviewer (2)
 
-- [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (first review): First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (first review): First review — check that the depth is fixed before the date and verify the translation and tail bounds
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (first review): First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling
 
@@ -49,7 +49,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery | either reviewer | yes | none |
+| [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | first review (Claude, running): exact reconstruction on the grid and the displacement tail | Claude | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses | Claude | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | none | First review — check that the depth is fixed before the date and verify the translation and tail bounds | either reviewer | yes | none |
