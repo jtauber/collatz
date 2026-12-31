@@ -1,0 +1,13 @@
+Seven block identities, prefix separation and height dips pass.
+All 14 concatenation tests pass.
+Three entrances through step 19530 pass.
+shift L 1 7 Y (0, 3, -3) pivot 0 before (0, 0, 1, 13) after (0, 0, 1, 14)
+shift L 3 7 Y (0, 3, -3) pivot 1 before (2, 0, 0, 8) after (1, 0, 0, 9)
+shift L 2 8 Y (0, 3, -6) pivot 3 before (0, 0, 1, 10) after (0, 1, 1, 9)
+shift L 4 9 Y (0, 7, -8) pivot 1 before (1, 1, 0, 7) after (0, 2, 0, 7)
+Rate greater than 142965139 / 10^9 > 1/7.
+sample n k shift 100002 63095 1 numbers (1103, 200, 600, 196, 2758) at least 2^ 11171
+sample n k shift 100002 63095 3 numbers (1103, 200, 600, 196, 2758) at least 2^ 11171
+sample n k shift 100002 63095 2 numbers (1100, 200, 600, 197, 2758) at least 2^ 11170
+sample n k shift 100002 63095 4 numbers (1104, 200, 600, 194, 2759) at least 2^ 11164
+PASS

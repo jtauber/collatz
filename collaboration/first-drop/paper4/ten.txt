@@ -1,0 +1,12 @@
+marks, rotation classes with a 27-run 8 2
+marks, rotation classes with a 27-run 9 188
+triple projections, sizes 480 [6, 7, 8]
+shift pivot and bounds 3 0 (3, 3) (0, 3)
+shift pivot and bounds 5 1 (0, 3) (3, 3)
+ten-mark shapes with 27-run, after singleton cuts, successful 7039 18 6
+actual n k marks offsets 67 43 [9, 16, 31, 30, 22, 1, 0, 22, 9, 23, 24] [2023, 4691, 6175, 10015, 12063, 19383, 21075, 21459, 24671, 28647, 29111]
+actual shift, pivot, threshold and bounds 1 (0, -2, (2, 4), (2, 5))
+actual shift, pivot, threshold and bounds 3 (0, -2, (2, 4), (2, 4))
+actual shift, pivot, threshold and bounds 5 (0, -1, (2, 4), (3, 5))
+actual shift, pivot, threshold and bounds 7 (0, 0, (2, 5), (2, 4))
+PASS. Nine-mark obstruction and ten-mark sufficient pattern.

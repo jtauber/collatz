@@ -1,0 +1,55 @@
+up block 271/171, survivors at 20 bits 27328 isolated offsets (0, 4, 36, 100, 172, 192, 204)
+bridge 104 steps, return 8/5, permutation (0, 1, 5, 2, 4, 3, 6)
+r t f 8f-5t 171t-271f 0 406 257 26 -221
+r t f 8f-5t 171t-271f 1 458 290 30 -272
+r t f 8f-5t 171t-271f 2 319 202 21 -193
+r t f 8f-5t 171t-271f 3 395 250 25 -205
+r t f 8f-5t 171t-271f 4 471 298 29 -217
+r t f 8f-5t 171t-271f 5 300 190 20 -190
+r t f 8f-5t 171t-271f 6 344 218 24 -254
+r t f 8f-5t 171t-271f 7 404 256 28 -292
+r t f 8f-5t 171t-271f 8 273 173 19 -200
+r t f 8f-5t 171t-271f 9 285 181 23 -316
+r t f 8f-5t 171t-271f 10 361 229 27 -328
+r t f 8f-5t 171t-271f 11 461 292 31 -301
+r t f 8f-5t 171t-271f 12 346 219 22 -183
+shift 1 decreasing sites (21, 16, 11, 5, 63, 58, 53, 47, 42, 37, 35)
+shift 3 decreasing sites (15, 10, 5, 0, 59, 53, 47, 42, 37, 32, 27)
+up 187/118, isolated offsets (0, 4, 52, 84, 100, 192, 228, 292)
+bridge 64 steps, down 8/5, permutation (0, 1, 2, 5, 3, 4, 6, 7)
+shift 1 bounds by q mod 3 48 36 48
+shift 3 bounds by q mod 3 128 36 144
+shift 5 bounds by q mod 3 128 36 144
+shift 7 bounds by q mod 3 48 36 48
+r t f 8f-5t 118t-187f 0 748 472 36 0
+r t f 8f-5t 118t-187f 1 768 485 40 -71
+r t f 8f-5t 118t-187f 2 884 558 44 -34
+r t f 8f-5t 118t-187f 3 399 252 21 -42
+r t f 8f-5t 118t-187f 4 515 325 25 -5
+r t f 8f-5t 118t-187f 5 551 348 29 -58
+r t f 8f-5t 118t-187f 6 440 278 24 -66
+r t f 8f-5t 118t-187f 7 572 361 28 -11
+r t f 8f-5t 118t-187f 8 632 399 32 -37
+phase shift 0 1 bounds (2, 4) (2, 5)
+phase shift 0 7 bounds (1, 4) (2, 4)
+phase shift 1 1 bounds (3, 4) (2, 5)
+phase shift 1 7 bounds (1, 4) (2, 4)
+phase shift 2 1 bounds (3, 4) (2, 5)
+phase shift 2 7 bounds (1, 4) (2, 4)
+r t f 8f-5t d worst-c worst-s
+0 708 447 36 -45 305 482
+1 645 407 31 1 346 547
+2 892 563 44 -25 505 799
+3 781 493 39 -33 399 631
+4 889 561 43 -5 481 761
+5 949 599 47 -31 522 826
+6 878 554 42 6 493 780
+7 839 529 37 79 452 715
+8 1038 655 50 -1 558 883
+length, weight, initial copies, choices 187 118 35 16
+length, weight, initial copies, choices 271 171 31 64
+PASS. Uniform odd-cell endings and both families of returns.
+real 2.77
+user 2.71
+sys 0.02
+exit=0

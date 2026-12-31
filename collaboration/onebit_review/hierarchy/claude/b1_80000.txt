@@ -1,0 +1,13 @@
+r=80000 R=240000 cbar=0.405241  band z=471.0001,470.0001 (y=2.9909,2.9782)  w=0.36304
+E_gamma|P_2| = 6.954459  => predicted (r/j)^2 TV -> 0.173861
+j=1  max |LR-1| = 2.22e-16  (exact match expected)  Doob mass 1.000000000000
+j=2  max |LR-1| = 4.22e-15  (exact match expected)  Doob mass 1.000000000000
+j=3  max |LR-1| = 4.22e-15  (exact match expected)  Doob mass 1.000000000000
+j=   50  TV=4.7372e-08  (r/j)^2 TV=0.12127  E_nu|(r/j)^2(LR-1) - pred| = 0.19557   Doob mass 1.000000000
+j=  100  TV=2.1059e-07  (r/j)^2 TV=0.13478  E_nu|(r/j)^2(LR-1) - pred| = 0.15184   Doob mass 1.000000000
+j=  200  TV=9.1422e-07  (r/j)^2 TV=0.14627  E_nu|(r/j)^2(LR-1) - pred| = 0.11521   Doob mass 1.000000000
+j=  400  TV=3.8785e-06  (r/j)^2 TV=0.15514  E_nu|(r/j)^2(LR-1) - pred| = 0.08584   Doob mass 1.000000000
+j=  800  TV=1.6194e-05  (r/j)^2 TV=0.16194  E_nu|(r/j)^2(LR-1) - pred| = 0.06326   Doob mass 1.000000000
+j= 1600  TV=6.7112e-05  (r/j)^2 TV=0.16778  E_nu|(r/j)^2(LR-1) - pred| = 0.04709   Doob mass 1.000000000
+j= 3200  TV=2.7799e-04  (r/j)^2 TV=0.17375  E_nu|(r/j)^2(LR-1) - pred| = 0.03921   Doob mass 1.000000000
+j= 6400  TV=1.1632e-03  (r/j)^2 TV=0.18175  E_nu|(r/j)^2(LR-1) - pred| = 0.04583   Doob mass 1.000000000

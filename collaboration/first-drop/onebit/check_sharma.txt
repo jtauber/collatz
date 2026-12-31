@@ -1,0 +1,59 @@
+Lean (version 4.38.0-rc2, arm64-apple-darwin24.6.0, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+Checking WalkCone
+'OneBit.Cone.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Cone.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkTransfer
+'OneBit.Cone.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkGeometric
+'OneBit.Geometric.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.rangeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkSurvivor
+'OneBit.Geometric.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.lift_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.lift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkReduction
+'OneBit.Geometric.sharma_of_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkOrder
+WalkOrder.lean:12:14: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OneBit.Geometric.pin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.tilt_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkWindow
+WalkWindow.lean:81:41: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OneBit.Geometric.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkRecord
+'OneBit.Geometric.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkPin
+'OneBit.Geometric.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkSharma
+'OneBit.Geometric.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkOvershoot
+'OneBit.Geometric.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkExit
+'OneBit.Geometric.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.exit_certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharmaRL
+'Sharma.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.h_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.hypothesis_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharmaPrefix
+'Sharma.int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.partition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting the theorem and correspondence lemmas
+Lean default kernel accepts the solution
+PASS

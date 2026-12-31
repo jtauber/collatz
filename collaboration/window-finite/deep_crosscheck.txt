@@ -1,0 +1,21 @@
+480 frequency/count pairs matched exactly across 15 fields.
+All also consistent with separate 72-bit enclosures.
+n 516 s 12 mean word error 238548 mean TV 488544575 TV through 73 795612286 (1e-12 units)
+n 514 s 14 mean word error 238533 mean TV 1954055651 TV through 73 3031945862 (1e-12 units)
+All 16-bit supplement bounds passed.
+16-H(V|O) in 1e-12 bits at most 176338808
+s=16 all displayed numbers rounded up in units of 10^-12.
+through 69 omitted 23636335 one word 243076 TV 7965102688 relative 15930205375
+through 71 omitted 1988671 one word 259506 TV 8503486624 relative 17006973248
+through 73 omitted 116852 one word 351468 TV 11516898454 relative 23033796908
+through 74 omitted 24432 one word 518500 TV 16990193791 relative 33980387582
+through 75 omitted 4588 one word 965240 TV 31628967302 relative 63257934604
+through 76 omitted 768 one word 2221086 TV 72780545988 relative 145561091976
+through 78 omitted 15 one word 17664745 TV 578838336859 relative 1157676673717
+n 512 s 16 mean word error 238518 mean TV 7815738094 TV through 73 11516898454 (1e-12 units)
+n 511 s 17 mean word error 238510 mean TV 15630977737 TV through 73 22445677994 (1e-12 units)
+n 510 s 18 mean word error 238503 mean TV 31261025814 TV through 73 43753890340 (1e-12 units)
+n 509 s 19 mean word error 238496 mean TV 62520067029 TV through 73 85283014685 (1e-12 units)
+n 508 s 20 mean word error 238488 mean TV 125036185216 TV through 73 166164698601 (1e-12 units)
+n 506 s 22 mean word error 238473 mean TV 500113948787 TV through 73 629555251782 (1e-12 units)
+n 504 s 24 mean word error 238459 mean TV 2000335649131 TV through 73 2381245468685 (1e-12 units)

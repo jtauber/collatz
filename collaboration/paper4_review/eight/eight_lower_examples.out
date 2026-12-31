@@ -1,0 +1,29 @@
+up 187/118, isolated offsets (0, 4, 52, 84, 100, 192, 228, 292)
+bridge 64 steps, down 8/5, permutation (0, 1, 2, 5, 3, 4, 6, 7)
+shift 1 bounds by q mod 3 48 36 48
+shift 3 bounds by q mod 3 128 36 144
+shift 5 bounds by q mod 3 128 36 144
+shift 7 bounds by q mod 3 48 36 48
+r c s 0 305 482
+r c s 1 346 547
+r c s 2 401 634
+r c s 3 401 634
+r c s 4 481 761
+r c s 5 295 466
+r c s 6 493 780
+r c s 7 452 715
+r c s 8 560 886
+sample r i n p q 0 38122 60424 318 31
+sample r i n p q 1 38052 60313 318 25
+sample r i n p q 2 38464 60966 321 25
+sample r i n p q 3 41271 65415 344 45
+sample r i n p q 4 38575 61142 321 28
+sample r i n p q 5 38505 61031 322 31
+sample r i n p q 6 38086 60367 317 26
+sample r i n p q 7 38016 60256 317 17
+sample r i n p q 8 46444 73614 386 59
+PASS. Lower-phase uniform classes [0, 1, 4, 6, 7]
+real 6.50
+user 4.09
+sys 0.01
+exit=0

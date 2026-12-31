@@ -1,0 +1,5 @@
+ties in [60231, 100000]: 10414 {'odd k, odd mixed': 2535, 'even k': 5205, 'odd k, even mixed': 2674}
+census total and first two rows reproduced
+real 0.97
+user 0.83
+sys 0.01

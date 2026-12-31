@@ -1,0 +1,5 @@
+For the ternary Syracuse law, let $\rho_n$ be its density modulo $3^n$ relative to Haar probability and put $E_n=\int\rho_n^2$. We prove the convergence assertion of Pratiher's Conjecture 5.7. The increments of $E_n$ have bounded total variation and converge to $2(\log 3-\frac43\log 2)\kappa$, where $\kappa$ is Weaver's inverse-square tail constant. We also obtain a summable bound on positive deviations from the limit. The slope of $E_n$ follows separately by conditional Jensen and a moment estimate above order two.
+
+We split each word at its largest real multiplier. Grouping pairs of record words by their longest common prefix controls the variation of the resulting inner products.
+
+For two independent words conditioned to give the same residue modulo $3^n$, the length of their common prefix, capped at $n$, approaches the discrete uniform law in total variation. The chance of a split after $k$ letters is asymptotic to $1/n$ whenever $n-k$ tends to infinity. We derive Gaussian fluctuations of the logarithmic density around a random centre, a limit for moments of order $2+s/n$, and a finite positive prefactor for every fixed order above two.

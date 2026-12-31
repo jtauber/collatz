@@ -1,0 +1,14 @@
+Identity through degree 2048
+Odd rows by n-m [(1, 424), (2, 183), (3, 108), (4, 186)]
+Distinct dates certified by the three-bit construction 565
+Dates passing the separate two-bit parity test 423
+First ten of the latter [5, 13, 18, 21, 29, 32, 37, 48, 78, 86]
+Four-bit recurrence checked for X from 10 to 3248
+B q dimension_U nullity first_b date 4 53 44 12 5 10
+B q dimension_U nullity first_b date 12 306 254 72 13 21
+B q dimension_U nullity first_b date 41 306 254 58 48 78
+B q dimension_U nullity first_b date 100 665 552 113 100 159
+n L ell period disagreements for widths B,3B,5B,7B 10 3 5 8192 5712 3400 3400 5712
+n L ell period disagreements for widths B,3B,5B,7B 10 4 4 8192 4192 2320 2320 4192
+n L ell period disagreements for widths B,3B,5B,7B 13 3 8 65536 36432 44704 44704 36432
+PASS

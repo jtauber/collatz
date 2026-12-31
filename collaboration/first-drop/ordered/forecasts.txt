@@ -1,0 +1,7 @@
+truth table 0xf period 2 comparisons 220
+truth table 0x33 period 4 comparisons 396
+truth table 0x55 period 8 comparisons 748
+truth table 0x1 period 8 comparisons 748
+truth table 0x17 period 8 comparisons 748
+truth table 0xf1 period 8 comparisons 748
+PASS. 3608 count-specific comparisons over all placements.

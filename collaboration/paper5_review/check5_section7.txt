@@ -1,0 +1,9 @@
+P1 ok: dates 2..20000: exactly the five increment patterns, in theta order [(1, 2, 2, 3), (1, 1, 2, 3), (1, 1, 2, 2), (0, 1, 2, 2), (0, 1, 1, 2)]; (0,1,2,2) exactly at the 5237 tied dates; theta ranges within the stated cutpoints
+P2 ok: fair drop counts at k, k+1, k+2 match the table for h = 3 and 4; k+3 and above never drop; exactly-half counts only in the tied pattern at count k
+P3 ok: at every non-tied pattern and h = 3, 4: no p_h(n,k) = 1/2 and the last barrier increase is at n+2 or later, so Paper 4 Theorem 2's hypotheses hold at every non-tied date
+P4: tied dates up to 20000: 5237, density 0.26186 vs (2 - gamma)/gamma = 0.26186
+P5 ok: the six mergers happen at the listed steps with equal states and equal odd counts [2389, 6713, 13423, 19908, 26464, 32198]
+ALL §7-§8 CHECKS PASSED
+real 2.42
+user 2.37
+sys 0.02

@@ -1,0 +1,4 @@
+n=10 k=7 Q=2^13 qualifying starts per period=320 checks={'T2': 3145728, 'T3': 49152, 'T4': 49152, 'T5_hyp': 1615, 'T5_win': 1615}
+n=13 k=9 Q=2^16 qualifying starts per period=1600 checks={'T2': 1152000, 'T3': 18000, 'T4': 18000, 'T5_hyp': 82, 'T5_win': 82}
+n=18 k=12 Q=2^21 qualifying starts per period=31040 checks={'T2': 1152000, 'T3': 18000, 'T4': 18000, 'T5_hyp': 1017, 'T5_win': 1017}
+ALL FRAMEWORK CHECKS PASSED

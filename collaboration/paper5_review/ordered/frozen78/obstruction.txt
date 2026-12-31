@@ -1,0 +1,5 @@
+n 6 h 10 w 2 d 511 period 65536 wins by count {}
+n 6 h 10 w 1 d 511 period 65536 wins by count {5: 57384, 4: 53216}
+n 6 h 10 w 2 d 1 period 65536 wins by count {}
+n 6 h 10 w 2 d 15 period 65536 wins by count {4: 116}
+PASS. All placements, all counts, full history.

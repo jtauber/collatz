@@ -1,0 +1,3 @@
+1984 weighted buckets agree within 2e-15.
+Largest absolute discrepancy in units of 1e-18, rounded up: 1813
+8190 small words agree under both source formulas.

@@ -1,0 +1,4 @@
+n=6 h=10 w=2 d=1 winning counts []
+n=6 h=10 w=2 d=15 winning counts [4]
+n=6 h=10 w=2 d=511 winning counts []
+PASS. 2000 cases, including 1218 with a winning count.

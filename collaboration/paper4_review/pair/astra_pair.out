@@ -1,0 +1,22 @@
+up 187/118, isolated offsets (0, 4, 52, 84, 100, 192, 228, 292)
+bridge 64 steps, down 8/5, permutation (0, 1, 2, 5, 3, 4, 6, 7)
+r t f 8f-5t 118t-187f 0 748 472 36 0
+r t f 8f-5t 118t-187f 1 768 485 40 -71
+r t f 8f-5t 118t-187f 2 884 558 44 -34
+r t f 8f-5t 118t-187f 3 399 252 21 -42
+r t f 8f-5t 118t-187f 4 515 325 25 -5
+r t f 8f-5t 118t-187f 5 551 348 29 -58
+r t f 8f-5t 118t-187f 6 440 278 24 -66
+r t f 8f-5t 118t-187f 7 572 361 28 -11
+r t f 8f-5t 118t-187f 8 632 399 32 -37
+phase shift 0 1 bounds (2, 4) (2, 5)
+phase shift 0 7 bounds (1, 4) (2, 4)
+phase shift 1 1 bounds (3, 4) (2, 5)
+phase shift 1 7 bounds (1, 4) (2, 4)
+phase shift 2 1 bounds (3, 4) (2, 5)
+phase shift 2 7 bounds (1, 4) (2, 4)
+PASS. Both phases, shift +/-1, no population hypothesis.
+real 0.17
+user 0.16
+sys 0.00
+exit=0

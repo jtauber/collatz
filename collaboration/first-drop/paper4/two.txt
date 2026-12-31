@@ -1,0 +1,25 @@
+b from 3 to 2048 tie dates 849
+(11, 10=01, 00) parities [((0, 0, 0), 195), ((0, 0, 1), 139), ((0, 1, 0), 202), ((0, 1, 1), 130), ((1, 0, 0), 47), ((1, 0, 1), 45), ((1, 1, 0), 53), ((1, 1, 1), 38)]
+One-bit certificates 247 first ten [18, 24, 29, 32, 37, 48, 62, 86, 94, 108]
+Two-bit swaps 423 extra dates from one bit 45
+Union 468 first ten extra [24, 62, 108, 517, 555, 612, 761, 910, 975, 994]
+i from 6 to 2044 low and high hits 32 22
+First three triples [[102, 105, 108], [308, 311, 314], [438, 441, 444]]
+All three dates miss both tests at i = []
+b from 3 to 4096 tie dates 1699
+(11, 10=01, 00) parities [((0, 0, 0), 363), ((0, 0, 1), 297), ((0, 1, 0), 351), ((0, 1, 1), 271), ((1, 0, 0), 99), ((1, 0, 1), 113), ((1, 1, 0), 109), ((1, 1, 1), 96)]
+One-bit certificates 464 first ten [18, 24, 29, 32, 37, 48, 62, 86, 94, 108]
+Two-bit swaps 827 extra dates from one bit 113
+Union 940 first ten extra [24, 62, 108, 517, 555, 612, 761, 910, 975, 994]
+i from 6 to 4092 low and high hits 91 72
+First three triples [[102, 105, 108], [308, 311, 314], [438, 441, 444]]
+All three dates miss both tests at i = [2696, 3549]
+Sign 1 points 19683 gaps left after (1, 2, 4, 5, 8, 10) [1133, 391, 116, 12, 1, 0]
+Sign -1 points 19683 gaps left after (1, 2, 4, 5, 8, 10) [1133, 434, 133, 9, 1, 0]
+Three shifts n Q width multiplier minimum per cycle total 5 256 1 53 212
+Three shifts n Q width multiplier minimum per cycle total 5 256 3 53 212
+Three shifts n Q width multiplier minimum per cycle total 5 256 5 53 212
+Three shifts n Q width multiplier minimum per cycle total 5 256 7 53 212
+Sparse n Q prefixes minimum per cycle total at width B 24 134217728 17637 30 75968072
+Literal one-bit n Q placements for B,3B,5B,7B 18 2097152 702720 602480 602480 702720
+PASS

@@ -1,0 +1,5 @@
+1. c(n-3) = k-2 and c(n-1) = k-1 at all 785 ties up to 3000
+2. incidence holds in all 81 (tie, cutoff) cases with 10 <= n <= 44
+3. reconstruction exact and bound (2) holds in 138 cases at ties 10..24 (138 singleton splits)
+4. max over L of (P(n-L,k)/N0) / ((1+L) q^(L-1)) at ties 40..1200: from 0.347 to 0.463
+PASS

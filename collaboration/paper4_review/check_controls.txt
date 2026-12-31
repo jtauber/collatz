@@ -1,0 +1,2 @@
+w=1 sigma=3: wrong rules caught {'sign of sigma': 83, '3Y -> Y': 80} (must be > 0); endpoints with no win among translates: 0/2000
+w=3 sigma=1: wrong rules caught {'sign of sigma': 69, '3Y -> Y': 66} (must be > 0); endpoints with no win among translates: 0/2000

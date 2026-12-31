@@ -1,0 +1,9 @@
+input-gap radius time weight p q distinct-residues
+1 1 395 247 8 19 6
+2 2 454 283 4 25 10
+-3 5 626 392 10 17 22
+9 10 938 587 5 25 42
+-73 16 1356 849 8 25 66
+100003 32 2308 1443 7 25 130
+1208925819614629174706177 9 1102 642 5 26 38
+PASS. Both signs, zero gaps, common counts and every suffix.

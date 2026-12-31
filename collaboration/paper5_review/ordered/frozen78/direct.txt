@@ -1,0 +1,5 @@
+Direct differences 19/12: 531441 of 531441
+Three blocks from 9 cover [-16,16]. Row minima 2134 and 76
+Direct differences 16/10: 59049 of 59049
+Direct differences 18/12: 531441 of 531441
+PASS. Direct modular trajectories.

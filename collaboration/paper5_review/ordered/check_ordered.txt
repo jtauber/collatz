@@ -1,0 +1,28 @@
+== A. Section 2 identities by brute force (m=6, L=4)
+  168 (label, u, r, w) cases; 0 windows with marks in columns A,B,A; all cross pairs comparable (lemma applies) on 0; a winning stage on 0
+  lemma core (opposite signs across columns A, B in some stage, N not dividing w): 0/0 windows
+== A. Section 2 identities by brute force (m=8, L=5)
+  18 (label, u, r, w) cases; 256 windows with marks in columns A,B,A; all cross pairs comparable (lemma applies) on 0; a winning stage on 0
+  lemma core (opposite signs across columns A, B in some stage, N not dividing w): 256/256 windows
+== B. Section 4 bookkeeping
+  N=2^1: T0=4 down=0 L=136 (31N+80=142) final radius 29.1 > 4N=8
+  N=2^2: T0=7 down=1 L=190 (31N+80=204) final radius 34.2 > 4N=16
+  N=2^4: T0=26 down=3 L=545 (31N+80=576) final radius 87.8 > 4N=64
+  N=2^8: T0=410 down=47 L=7709 (31N+80=8016) final radius 1175.2 > 4N=1024
+  N=2^12: T0=6554 down=754 L=122324 (31N+80=127056) final radius 18256.4 > 4N=16384
+  N=2^16: T0=104858 down=12064 L=1956170 (31N+80=2031696) final radius 290280.9 > 4N=262144
+  worst suffix ratio over all N: 0.6880 (note's bound 45/64 = 0.7031)
+== D. Section 5 end to end
+  head: offsets [0, 4, 12] weights 65, outputs z+9, z, z+9
+  19/12 choices staying in 2..20 per input gap: [2237, 2579, 3334, 2498, 3069, 2376, 4044, 2676, 3027, 2978, 3661, 3003, 3256, 2724, 4771, 2812, 2915, 2134, 2400]
+  19/12 choices returning to 9 per input gap:   [305, 478, 566, 431, 500, 541, 1115, 597, 568, 506, 514, 410, 238, 167, 178, 188, 137, 121, 76]
+  p= 1 q= 0: m=825 u=525 log2(3^u/2^m)=7.105  window departures [0, 4, 12], marks y+9, y, y+9: True
+  p= 1 q= 0: m=825 u=525 log2(3^u/2^m)=7.105  window departures [0, 4, 12], marks y+9, y, y+9: True
+  p= 2 q= 3: m=868 u=552 log2(3^u/2^m)=6.899  window departures [0, 4, 12], marks y+9, y, y+9: True
+  p= 3 q=20: m=1023 u=649 log2(3^u/2^m)=5.641  window departures [0, 4, 12], marks y+9, y, y+9: True
+  p=10 q=58: m=1460 u=923 log2(3^u/2^m)=2.920  window departures [0, 4, 12], marks y+9, y, y+9: True
+  p= 4 q=59: m=1354 u=856 log2(3^u/2^m)=2.728  window departures [0, 4, 12], marks y+9, y, y+9: True
+  6 distinct bases from 6 distinct choice sequences
+== E. Section 5 constants, exhaustively
+  8,075,466 (N, n, j) cases: min p = 17, min q = 22
+ALL CHECKS PASSED

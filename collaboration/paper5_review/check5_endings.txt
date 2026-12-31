@@ -1,0 +1,8 @@
+E1 ok: nine endings in classes 0..8, D <= 79, 8f-5t <= 50, rows end at common + Y_b; table matches the note
+E2 ok: forward bridge after 315 copies; 3^(c+1) <= 2^(s+3) for every post-bridge suffix, 8 <= q <= 60, all rows, all nine endings (largest 3^(c+1)/2^(s+3) = 0.9990); period 24, 15 ones; worst ratio per class over q = 8..13 equals the note's 3^c/2^s
+E3 ok: 62786 ties in [60231, 300000]; two bits, pair.md endings: min p 317, min q 22; §4 endings: min p 316, min q 14; p > n/190 - 3 and 187p <= m at all
+E3 ok: three bits, 59626 ties in [72300, 300000]: 13p = 8k-5n+31-(8f-5t), min p 265 (>= 265), p > n/275, min q 15 (>= 13), 271p <= n-3 at all
+ALL ENDING CHECKS PASSED
+real 4.26
+user 4.18
+sys 0.03

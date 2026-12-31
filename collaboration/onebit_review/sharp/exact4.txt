@@ -1,0 +1,3 @@
+as stated    tests 5607  with nonzero negative term 4216  failures 0
+no-negative  tests 5607  with nonzero negative term 4216  failures 4216
+nonstrict    tests 5607  with nonzero negative term 4215  failures 3679

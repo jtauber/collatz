@@ -1,0 +1,2 @@
+480 frequency/count pairs matched exactly across 17 fields.
+All also consistent with separate 72-bit enclosures.

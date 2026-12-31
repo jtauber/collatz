@@ -1,0 +1,3 @@
+(d) band sets with fewer than ceil(d/2) bands: 750; centroid on the boundary: 750
+(j, r) cases: 60; targets checked: 362
+PASS

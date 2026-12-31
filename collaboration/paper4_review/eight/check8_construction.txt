@@ -1,0 +1,19 @@
+C1 ok: of the 805 offsets in [-256, 548] exactly J survive 187 steps, each 118/187 with T^187(U+j) = O+j
+C2 ok: bridge 64 steps to Z_b/13 (b = pi^8 a), 8-step return, pi = (3 5 4), integer joins
+C3 ok: nine endings exact; (p, q) integral with p >= 316, q >= 9 at every i in [38000, 200000] (min p 316, min q 11)
+C4 ok: forward bridge after 315 copies; (3) for every suffix after the bridge, 8 <= q <= 30, all rows and endings
+C5 ok: d_t bounds by (sigma; q mod 3 = 0, 1, 2): 1: 48 36 48; 3: 128 36 144; 5: 128 36 144; 7: 48 36 48
+C6 ok: r=0 i=38102 n=60392 p=318 q=27 parities(10,00)=(0,0): eight rows positive through m=60390 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (9 s)
+C6 ok: r=1 i=38042 n=60297 p=319 q=28 parities(10,00)=(1,1): eight rows positive through m=60295 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (11 s)
+C6 ok: r=2 i=38090 n=60373 p=318 q=21 parities(10,00)=(1,1): eight rows positive through m=60371 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (10 s)
+C6 ok: r=3 i=38025 n=60270 p=317 q=33 parities(10,00)=(1,0): eight rows positive through m=60268 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (9 s)
+C6 ok: r=4 i=38078 n=60354 p=319 q=33 parities(10,00)=(1,1): eight rows positive through m=60352 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (11 s)
+C6 ok: r=5 i=38018 n=60259 p=318 q=28 parities(10,00)=(1,0): eight rows positive through m=60257 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (11 s)
+C6 ok: r=6 i=38066 n=60335 p=317 q=33 parities(10,00)=(1,1): eight rows positive through m=60333 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (10 s)
+C6 ok: r=7 i=38001 n=60232 p=318 q=26 parities(10,00)=(1,1): eight rows positive through m=60230 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (10 s)
+C6 ok: r=8 i=38054 n=60316 p=316 q=33 parities(10,00)=(1,0): eight rows positive through m=60314 with weight i+1 and ordered marks; 797 other offsets fail by step 187 (9 s)
+ALL CONSTRUCTION CHECKS PASSED
+real 95.30
+user 39.99
+sys 0.17
+exit=0

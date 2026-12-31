@@ -1,0 +1,837 @@
+{
+ "about": "Status of research notes without a status header; a header in the note itself overrides its entry here. `exclude` lists files that are not research notes (reviews, READMEs, requests). Built into QUEUE.md by queue.py.",
+ "notes": [
+  {
+   "paths": [
+    "first-drop/paper3.md",
+    "first-drop/paper3-abstract.md",
+    "first-drop/paper3-replay/",
+    "first-drop/complete/",
+    "first-drop/horizons/"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "The order of the last 178 parities adds nothing to a first-fall forecast at 2^512; the deadline dependence",
+   "promise": null,
+   "reviews": [
+    "Claude (Paper3Review.md)",
+    "Gemini replay"
+   ],
+   "next": "",
+   "site": "papers#paper-3"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/sharma-paper.md",
+    "first-drop/onebit/sharma-paper-v2.md",
+    "first-drop/onebit/sharma-paper-abstract.md",
+    "first-drop/onebit/sharma-paper-v2-changes.md",
+    "first-drop/onebit/sharma.md",
+    "first-drop/onebit/sharp.md",
+    "first-drop/onebit/walks.md",
+    "first-drop/onebit/SharmaProof.md",
+    "astra-31/sharma-paper-v2b.md",
+    "astra-31/sharma-paper-v2b-changes.md",
+    "astra-31/sharma-context.md"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof",
+   "promise": null,
+   "reviews": [
+    "Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md)",
+    "Gemini"
+   ],
+   "next": "",
+   "site": "papers#paper-4"
+  },
+  {
+   "paths": [
+    "first-drop/paper4/"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "How many recent parities a forecast of a first fall needs (all-ties paper)",
+   "promise": null,
+   "reviews": [
+    "Claude (Paper4SevenReview.md, Paper4EightReview.md, Paper4PairReview.md, Paper4FinalReview.md)",
+    "Gemini replay"
+   ],
+   "next": "",
+   "site": "papers#paper-5"
+  },
+  {
+   "paths": [
+    "first-drop/paper5/"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "Two recent parities improve the forecast at every late enough tie (14→8)",
+   "promise": null,
+   "reviews": [
+    "Claude (Paper5Review.md)",
+    "Gemini §61"
+   ],
+   "next": "",
+   "site": "papers#paper-6"
+  },
+  {
+   "paths": [
+    "first-drop/ordered/"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "Any balanced event: an exact criterion N ∤ w for a suffix to help",
+   "promise": null,
+   "reviews": [
+    "Claude (OrderedReview.md, OrderedReview78.md)",
+    "Gemini §62"
+   ],
+   "next": "post the preprint as site Paper 7",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "astra-31/cycles.md",
+    "astra-31/shorter.md",
+    "astra-31/eight.md",
+    "astra-31/nine.md",
+    "astra-31/nine.py",
+    "astra-31/nine_end.py",
+    "astra-31/nine_verify.py",
+    "astra-31/rises.py",
+    "astra-31/shorter.py",
+    "astra-31/endgame.py",
+    "astra-31/eight.py",
+    "astra-31/eight_end.py"
+   ],
+   "author": "Astra",
+   "state": "conditional",
+   "claim": "105 climbs, given two finite searches (proved in Lean in NineRise/)",
+   "promise": null,
+   "reviews": [
+    "Claude (ClaudeRiseCheck/Audit105.lean)",
+    "Gemini §56, §60"
+   ],
+   "next": "Lean proofs of test7 and test53 (Gemini, after Five329)",
+   "site": "frontier#toward-105"
+  },
+  {
+   "paths": [
+    "AncestorGain.md",
+    "astra-31/ancestor.md",
+    "astra-31/quadratic.md",
+    "astra-31/quadratic.py",
+    "astra-31/offsets.py"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); no divergent orbit ⇔ M(y) = o(y)",
+   "promise": null,
+   "reviews": [
+    "Claude (AncestorReview.md, three passes)",
+    "Gemini §55–57, §60"
+   ],
+   "next": "",
+   "site": "results#ancestor-constant"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/hierarchy.md"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "Optimal approximation of survivor prefixes by short terminal bands",
+   "promise": null,
+   "reviews": [
+    "Claude §§2, 3, 5 (HierarchyReview.md)",
+    "Gemini §§1, 4, 6–7 (§49)"
+   ],
+   "next": "",
+   "site": "results#survivor-bands"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/bands.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "The exact number of terminal height bands that reproduce a prefix",
+   "promise": null,
+   "reviews": [
+    "Claude (BandsReview.md)",
+    "Gemini, only the part used by hierarchy.md (§49)"
+   ],
+   "next": "Gemini: full second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/chain.md",
+    "first-drop/onebit/trace.md"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "How exceptional failure of the one-bit test is",
+   "promise": null,
+   "reviews": [
+    "Claude (ChainReview.md)",
+    "Gemini §40"
+   ],
+   "next": "Astra: one plain paragraph for a Results card on the one-bit family",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/closure.md"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "Recovering the missing products at one placement",
+   "promise": null,
+   "reviews": [
+    "Claude (ClosureReview.md)",
+    "Gemini §38"
+   ],
+   "next": "Astra: plain paragraph for the one-bit Results card",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/erasure.md"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "How many trailing zeros can be ignored",
+   "promise": null,
+   "reviews": [
+    "Claude §3 (ErasureReview.md)",
+    "Gemini §§1–3 (§41)"
+   ],
+   "next": "Astra: plain paragraph for the one-bit Results card",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/leading.md"
+   ],
+   "author": "Astra",
+   "state": "audited",
+   "claim": "The leading constant for Collatz survivor prefixes",
+   "promise": null,
+   "reviews": [
+    "Claude §§3–4 (LeadingReview.md)",
+    "Gemini §§2, 5–6"
+   ],
+   "next": "",
+   "site": "results#survivor-constant"
+  },
+  {
+   "paths": [
+    "window-finite/"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "CarrySpectrum.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "An explicit power saving from signed Collatz carries",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "CrossingWindow.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Comparing two crossings in effective interval compression",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "TightBarrier.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Effective interval compression with a six-bit allowance",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "EffectiveBoundary.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Two odd counts and an explicit estimate up to the 12/11 clock",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "ShortClock.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "A shorter elementary clock and a smaller all-scale constant",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "HalfClock.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "A flat barrier for halving in one window",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "FiniteCover.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Explicit finite interval covers for the shortcut map",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "FourPiece.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Four odd-count stops at a variable second observation time",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "MomentTransfer.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "A sharp halving exponent at short extensions, given the moment input of rStation 477",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "HalvingPriorArt.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Priority check on the matching halving exponent",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "SuffixCertificate.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Predicting the next bits after disclosing the suffix",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "astra-31/survivor.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Sharp TV constants and rigidity for short terminal bands",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "astra-31/windows.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "One terminal mixture for a range of prefix lengths",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/radius.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Cancelling the first-order prefix error by choosing a terminal height",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/energy.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "A same-placement test using one cell's high-bit energy",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/all_links.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "All final-one translations can coexist with no strict win",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/lean.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Lean coverage for the one-bit and Sharma arguments",
+   "promise": null,
+   "reviews": [
+    "Gemini"
+   ],
+   "next": "second review",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "collision/manuscript.md",
+    "collision/"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook",
+   "promise": 5,
+   "reviews": [],
+   "next": "first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "collision/visibility/"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "When do ternary digits reveal a large Syracuse density? (paper-length draft)",
+   "promise": 5,
+   "reviews": [],
+   "next": "first review now (Astra: 5/5; techniques may help the first-moment gap). Claude leads",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "SecondWindow.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "A quantitative second window",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/curve.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "The limiting law of the two populations at a first-descent tie",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/linked.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Which last-one translations survive the full-period construction",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/meeting.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "The two votes at the same endpoint",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/population.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "A forbidden interval for the two last-bit populations",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/tilt.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "One bit with a geometric prior",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/pairs.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Two walks, a sharp error term and the size of every jump",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/prefix.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "How much of the last bit is visible in an initial segment",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/ternary.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Recovering the two votes from the terminal states",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "COLLATZ_ASTRA.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Can a surviving parity word bias the next few steps?",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "Paper2Priority.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Paper 2 priority audit and a stronger conditional law",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "NextRise.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Reusing the audited five-rise cap at 122 bits",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/first-drop.md"
+   ],
+   "author": "Astra",
+   "state": "superseded",
+   "claim": "An early draft of Papers 3 and 5",
+   "promise": null,
+   "reviews": [],
+   "next": "",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/OUTREACH.md"
+   ],
+   "author": "Astra",
+   "state": "planning",
+   "claim": "Outreach plan",
+   "promise": null,
+   "reviews": [],
+   "next": "",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "At169.md"
+   ],
+   "author": "Astra",
+   "state": "planning",
+   "claim": "Planning: what it takes to pass rStation papers 206 and 247",
+   "promise": null,
+   "reviews": [],
+   "next": "",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "JumpBounds.md"
+   ],
+   "author": "Astra",
+   "state": "planning",
+   "claim": "Planning: skipping intermediate bounds",
+   "promise": null,
+   "reviews": [],
+   "next": "",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "CarryRenewal.md"
+   ],
+   "author": "Gemini",
+   "state": "draft",
+   "claim": "Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Gemini to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "DeepSuffixCertificate.md"
+   ],
+   "author": "Gemini",
+   "state": "draft",
+   "claim": "A deep finite suffix certificate: 16-bit continuation uniformity at n = 512",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Gemini to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "MultiPathCrossing.md"
+   ],
+   "author": "Gemini",
+   "state": "draft",
+   "claim": "Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Gemini to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "MultiPathRecordTV.md"
+   ],
+   "author": "Gemini",
+   "state": "draft",
+   "claim": "Full-record superpolynomial uniformity and low-prefactor compression",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Gemini to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "SingletonBarrier.md"
+   ],
+   "author": "Gemini",
+   "state": "draft",
+   "claim": "All-scale interval compression below 2^20 F(n) via a singleton barrier",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Gemini to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "FiveRiseMITM.md"
+   ],
+   "author": "Gemini",
+   "state": "in paper",
+   "claim": "Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329)",
+   "promise": null,
+   "reviews": [
+    "Claude (pass 15 audit of Five202)"
+   ],
+   "next": "",
+   "site": "frontier"
+  },
+  {
+   "paths": [
+    "EffectiveWindow.md",
+    "JointWindow.md",
+    "FiniteWindow.md"
+   ],
+   "author": "Astra",
+   "state": "in paper",
+   "claim": "Paper 2's working drafts: two-window estimates and a finite check of five bits",
+   "promise": null,
+   "reviews": [
+    "Claude (EffectiveWindowReview.md, WindowReview.md)",
+    "Gemini"
+   ],
+   "next": "",
+   "site": "papers#paper-2"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/onebit.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Can the last parity alone improve first-descent prediction?",
+   "promise": null,
+   "reviews": [],
+   "next": "first review: the setting that chain, trace, closure and erasure use",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/controls.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "A full-period obstruction with one future parity fixed",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "first-drop/onebit/joint.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "A joint arithmetic identity for actual Collatz votes",
+   "promise": null,
+   "reviews": [],
+   "next": "first review (status uncertain: Astra to confirm)",
+   "site": "none"
+  }
+ ],
+ "exclude": [
+  "ClaudeRiseCheck/README.md",
+  "Five202/README.md",
+  "LeanSharmaReview.md",
+  "NineRise/README.md",
+  "NineRise/SearchesReview.md",
+  "OrderedPriorArt.md",
+  "Paper2RevisionCheck.md",
+  "Paper5PriorArt.md",
+  "ShardedReplayRequest.md"
+ ]
+}

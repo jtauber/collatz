@@ -1,0 +1,4 @@
+dates 18 grids 20 width classes 40
+positive certificates 37 integer refills 40 including genuine grid failures 3
+independent hidden histograms 43
+PASS

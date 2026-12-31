@@ -1,0 +1,25 @@
+P1 ok: DP parities match brute force for every length <= 20
+P2 ok: DG = E for a + b <= 3000; X/D = dG/G + dE/E to degree 60, split by height sign; X/D coefficient is [(a-1) & b == 0]
+P3 ok: 14231 indices i <= 120000 satisfy (1); each gives a tied date; 9869 of them are >= 38000; largest gap 58
+P4 ok: Proposition holds at all 81996 N in [38000, 120000) with a known next index (largest used fraction of the allowed range 0.0000); cover: 19683 points, gap 160
+P5 ok: 95 of s < 400 give strip witnesses a = 2^s + 1 with (a-1) & b = 0
+ALL PARITY CHECKS PASSED
+        6.49 real         6.23 user         0.02 sys
+            37486592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2992  page reclaims
+                  41  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                3636  involuntary context switches
+         89585336593  instructions retired
+         21384915908  cycles elapsed
+            28950960  peak memory footprint
+exit=0

@@ -1,0 +1,17 @@
+depth  cap_mass  energy  increment
+1 1/2 1.666666667 0.666666667
+2 3/8 2.142857143 0.476190476
+3 3/8 2.604431823 0.461574680
+4 11/32 3.068646232 0.464214408
+5 11/32 3.534161151 0.465514920
+6 169/512 4.000329912 0.466168761
+7 323/1024 4.465821342 0.465491430
+marked decompositions, signed sum, orthogonality and moments through depth 7
+infinite-alphabet branches and split distribution through depth 5
+energy PASS
+record counts 1 1 2 3 7 12 30 85 173 476 961 2652
+shared nonrecord witness (2,1) and (2,3,1,1,1,1), coefficient 15/16 vs 3/4
+positive identities 78 nonempty interactions 55 record-only mismatches 44 omitted-base mismatches 78
+signed identities 78 nonempty interactions 55 record-only mismatches 44 omitted-base mismatches 78
+signed identities 78 nonempty interactions 8 record-only mismatches 6 omitted-base mismatches 12
+records PASS

@@ -1,0 +1,4 @@
+verified odd count 8717 all cells even, marks [(27, 21), (6887, 58), (16551, 50), (20895, 59), (22779, 12), (28671, 56), (33471, 25), (47015, 3), (51359, 55), (57343, 9), (62687, 32)]
+stage sizes [8220, 6860, 9664, 4344, 1884, 5892, 4800, 13544, 4344, 5984, 5344, 11041]
+shift 1 stages (0, 4, 7, 11) coset and lower bound (1, 2) (5, 4) winning placements >= 1884
+shift 3 stages (0, 2, 6, 7, 11) coset and lower bound (4, 2) (4, 2) winning placements >= 4800

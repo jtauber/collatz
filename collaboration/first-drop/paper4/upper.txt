@@ -1,0 +1,11 @@
+Window, 19-step loop, 120-step bridge, 5-step loop pass.
+k mod 3, t f P Q 0 231 145 75 89
+  full example n k p q 14040 8859 699 29
+k mod 3, t f P Q 1 228 143 74 91
+  full example n k p q 13818 8719 688 27
+k mod 3, t f P Q 2 230 144 73 96
+  full example n k p q 13872 8753 691 26
+branch sign, stage, residue, lower sum 1 0 5 4
+  explicit bounds on residue 5 [0, 2, 0, 0, 2, 0, 0, 0]
+branch sign, stage, residue, lower sum -1 1 5 4
+  explicit bounds on residue 5 [0, 0, 2, 2, 0, 0, 0, 0]

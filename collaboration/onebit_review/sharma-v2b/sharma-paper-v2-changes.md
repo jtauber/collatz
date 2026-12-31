@@ -1,0 +1,1 @@
+Section 8 describes an independent Lean proof of the fixed-prefix ratio limit and the corresponding prefix probabilities. Section 9 updates the reproduction instructions and credits. The supplement adds fourteen Lean modules, a kernel replay, its transcript, a checksum manifest and a combined Python and Lean check. The theorem statements and quantitative arguments are unchanged.

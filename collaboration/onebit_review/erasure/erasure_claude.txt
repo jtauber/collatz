@@ -1,0 +1,20 @@
+1. lambda = 0.2494434671  d = 2.6494203581  (numerical -phi' = 2.64942036)  1/(4d) = 0.09436
+2. obstruction (4): 20000 random grids, all 16 (g, w) pairs, no strict win; G >= 0 with mass M
+3. 305 ties in [40, 1200]
+   type-one roots / N in [0.2991, 0.4521];  type-two roots / N in [0.1877, 0.2998]
+   max over r<60 of A_r / (N (1+r)(1-alpha)^r): from 1.0000 to 1.4802
+   log2(M/sqrt N) - [(1/4)log2 n - d(L - lambda n)] for n >= 200, |L - lambda n| <= 15: [-8.925, -1.356]
+   first tie: [-8.872, -2.054];  last tie: [-3.266, -2.295]
+PASS
+4. n =   102: excess at L = round(lambda n) is -1.385
+4. n =   216: excess at L = round(lambda n) is -1.567
+4. n =   330: excess at L = round(lambda n) is -2.006
+4. n =   444: excess at L = round(lambda n) is -2.247
+4. n =   560: excess at L = round(lambda n) is -1.470
+4. n =   674: excess at L = round(lambda n) is -1.922
+4. n =   788: excess at L = round(lambda n) is -2.103
+4. n =   904: excess at L = round(lambda n) is -1.381
+4. n =  1018: excess at L = round(lambda n) is -1.572
+4. n =  1132: excess at L = round(lambda n) is -2.003
+4. n =  1200: excess at L = round(lambda n) is -2.295
+   n >= 400: range [-2.307, -1.356]

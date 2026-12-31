@@ -1,0 +1,4 @@
+n 5 s 3 hidden 3 translates 256 observations 1024
+n 6 s 4 hidden 4 translates 1024 observations 6144
+n 7 s 3 hidden 5 translates 1024 observations 7168
+n 8 s 3 hidden 6 translates 2048 observations 16384

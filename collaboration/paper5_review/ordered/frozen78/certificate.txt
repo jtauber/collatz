@@ -1,0 +1,15 @@
+102-step positive offsets, weights, states [(0, 65, 991507586719487529035848376810), (4, 65, 991507586719487529035848376801), (12, 65, 991507586719487529035848376810)]
+return 11 7 gap 9, residues (1854, 1086, 1598, 1982)
+return 8 5 gap 9, residues (156, 157)
+19-step paths, input gaps 2..20
+  to 2..20 [2237, 2579, 3334, 2498, 3069, 2376, 4044, 2676, 3027, 2978, 3661, 3003, 3256, 2724, 4771, 2812, 2915, 2134, 2400]
+  to 9     [305, 478, 566, 431, 500, 541, 1115, 597, 568, 506, 514, 410, 238, 167, 178, 188, 137, 121, 76]
+cyclic cover 19 12 words 34849 residues 531441 minimum required difference 1572864
+cyclic cover 16 10 words 5670 residues 59049 minimum required difference 98304
+cyclic cover 18 12 words 17255 residues 531441 minimum required difference -2097152
+seed 1 size 16 min 2 max 18
+seed 2 size 35 min -7 max 28
+seed 3 size 54 min -16 max 37
+onset and exponent inequalities passed
+gap 1 to 9, entrance cap and middle at 240 steps passed
+PASS. All finite obligations.

@@ -1,0 +1,28 @@
+Head, spacing, two loops, bridge and labels pass.
+L r t f 5 2 44 27 Y (0, 6, 4, 9, 1, 10)
+  shift 1 pivot 0 before (3, 0, 0, 30) after (2, 0, 1, 32)
+  shift 2 pivot 3 before (0, 0, 1, 22) after (5, 1, 0, 22)
+  shift 3 pivot 0 before (0, 0, 0, 22) after (0, 0, 1, 22)
+  literal n k p q 17010 10733 864 33
+L r t f 5 2 36 22 Y (0, 6, 4, 9, 1, 10)
+  shift 1 pivot 0 before (3, 0, 0, 30) after (2, 0, 1, 32)
+  shift 2 pivot 3 before (0, 0, 1, 22) after (5, 1, 0, 22)
+  shift 3 pivot 0 before (0, 0, 0, 22) after (0, 0, 1, 22)
+  literal n k p q 17007 10731 864 34
+L r t f 5 2 47 29 Y (0, -3, 3, 6, -1, 8)
+  shift 1 pivot 0 before (3, 0, 0, 31) after (0, 0, 1, 33)
+  shift 3 pivot 0 before (1, 0, 0, 22) after (1, 0, 1, 22)
+  literal n k p q 17018 10738 864 34
+L r t f 5 2 89 56 Y (0, -2, 6, 18, -5, 4)
+  shift 2 pivot 3 before (4, 1, 0, 20) after (4, 0, 0, 20)
+  literal n k p q 17018 10738 861 37
+L r t f 7 3 29 18 Y (0, 3, 7, 16, 1, 10)
+  shift 4 pivot 1 before (2, 1, 0, 13) after (2, 1, 1, 11)
+  literal n k p q 17007 10731 864 35
+L r t f 7 3 21 13 Y (0, 3, 7, 12, 1, 16)
+  shift 4 pivot 1 before (3, 2, 1, 9) after (2, 1, 1, 12)
+  literal n k p q 17018 10738 865 35
+L r t f 7 3 32 20 Y (0, 7, 4, 16, -3, 13)
+  shift 4 pivot 1 before (0, 2, 1, 13) after (0, 2, 0, 11)
+  literal n k p q 17010 10733 864 35
+PASS. All four shifts and all three count classes.

@@ -1,0 +1,17 @@
+T1 ok: r=0 n=60237 k=38006 p=317 q=31 (lower phase): 282 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (7 s)
+T1 ok: r=1 n=60313 k=38054 p=318 q=25 (lower phase): 283 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (7 s)
+T1 ok: r=2 n=60413 k=38117 p=317 q=30 (lower phase, old endings failed here): 282 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (7 s)
+T1 ok: r=3 n=60863 k=38401 p=320 q=30 (lower phase, old endings failed here): 285 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (7 s)
+T1 ok: r=4 n=60378 k=38095 p=317 q=26 (lower phase): 282 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (8 s)
+T1 ok: r=5 n=60283 k=38035 p=316 q=30 (lower phase, old endings failed here): 281 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (13 s)
+T1 ok: r=6 n=60359 k=38083 p=317 q=25 (lower phase): 282 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (13 s)
+T1 ok: r=7 n=60256 k=38018 p=317 q=17 (lower phase): 282 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (9 s)
+T1 ok: r=8 n=61104 k=38553 p=320 q=28 (lower phase, old endings failed here): 285 random returns (16 of 16 used); eight rows positive through m, weight k-1, marks in order (9 s)
+T2 ok: n=60413 p=317: three sequences (random / last copy changed / all U) all valid; starts equal mod 2^187; 2-adic valuations of the differences 59111 (in [187(p-1), 187p)), 6564, 6564, all < m = 60411; the three placement sets (25,760 each) are pairwise disjoint mod Q
+T3 ok: n=72316 k=45627 (lower phase) p=265 q=19: 234 random returns (64 of 64 used); seven rows positive through n-3, weight k-1, marks a translate of Y; a second sequence differing in the last copy is also valid, equal mod 2^271, distinct mod 2^(n-3) (16 s)
+T3 ok: n=72300 k=45617 (upper phase) p=265 q=17: 234 random returns (62 of 64 used); seven rows positive through n-3, weight k-1, marks a translate of Y; a second sequence differing in the last copy is also valid, equal mod 2^271, distinct mod 2^(n-3) (19 s)
+ALL REAL-TRAJECTORY CHECKS PASSED
+real 159.74
+user 83.96
+sys 0.45
+exit=0

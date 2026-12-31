@@ -1,0 +1,7 @@
+Bridge distributions 21218 endpoint comparisons 17993
+Positive drift rotation tests 2860
+Direct switch translations 5864 bad pair identities 939
+Cutoffs 10 through 1024, distinct dates 195
+Of these, certified with three bits 176
+First ten three-bit dates [10, 13, 18, 21, 24, 29, 32, 37, 48, 56]
+PASS

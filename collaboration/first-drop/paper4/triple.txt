@@ -1,0 +1,11 @@
+Window, 19-step loop, 120-step bridge, 5-step loop pass.
+k mod 3 0 t f 137 86 P Q 57 101
+  sample n k p q 13807 8712 693 24
+k mod 3 1 t f 266 168 P Q 80 91
+  sample n k p q 13804 8710 685 28
+k mod 3 2 t f 125 79 P Q 58 90
+  sample n k p q 13810 8714 693 27
+shift 1, pivot (0,0), before and after [(5, 0, 0, 29), (5, 0, 0, 29)]
+minimum-gap representatives 1421827 long orbits 42
+shift 3, orders tested 30240 no single seed covers a coset
+PASS. Shift 1 proved. Shift 3 obstruction applies only to the stated method.

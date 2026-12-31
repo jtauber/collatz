@@ -1,0 +1,24 @@
+Left 1647 suffix of 1 zeros, population and drops 18 9
+Left 2031 suffix of 0 zeros, population and drops 30 8
+Left 2031 suffix of 2 zeros, population and drops 6 4
+[(2031, 1), (2239, 1), (2431, 0), (2587, 1), (2663, 0), (2975, 1)]
+n j survivors 6 9 8
+Exhaustive agreement at every suffix length.
+n j survivors 8 13 19
+Exhaustive agreement at every suffix length.
+n j survivors 10 12 64
+L 0 mean 113/128 gain 0 strict signs True
+L 1 mean 113/128 gain 0 strict signs False
+L 2 mean 7237/8192 gain 5/8192 strict signs False
+L 3 mean 58779/65536 gain 923/65536 strict signs False
+L 4 mean 29657/32768 gain 729/32768 strict signs False
+L 5 mean 60979/65536 gain 3123/65536 strict signs False
+L 6 mean 121/128 gain 1/16 strict signs False
+L 7 mean 1 gain 15/128 strict signs False
+L 8 mean 1 gain 15/128 strict signs False
+L 9 mean 1 gain 15/128 strict signs False
+L 10 mean 1 gain 15/128 strict signs False
+Exhaustive agreement at every suffix length.
+n j survivors 11 16 128
+Exhaustive agreement at every suffix length.
+PASS

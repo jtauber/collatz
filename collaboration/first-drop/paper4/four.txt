@@ -1,0 +1,23 @@
+Window, 19-step loop, 120-step bridge, 5-step loop pass.
+t f 138 87 count mod 3 2 P Q 61 87 Y (0, 1, 19, 18, 6, 13)
+  shift 1 before (1, 0, 0, 31) after (1, 0, 1, 30)
+  shift 3 before (1, 0, 0, 22) after (1, 0, 1, 22)
+  sample n k p q 13002 8204 650 26
+t f 363 229 count mod 3 0 P Q 96 89 Y (0, 1, 18, 19, 6, 13)
+  shift 1 before (1, 0, 0, 31) after (0, 0, 1, 33)
+  shift 3 before (1, 0, 0, 22) after (1, 0, 1, 22)
+  sample n k p q 13008 8208 639 24
+t f 322 203 count mod 3 1 P Q 89 91 Y (0, 1, 19, 18, 6, 13)
+  shift 1 before (1, 0, 0, 31) after (1, 0, 1, 30)
+  shift 3 before (1, 0, 0, 22) after (1, 0, 1, 22)
+  sample n k p q 13005 8206 641 24
+t f 281 177 count mod 3 2 P Q 82 93 Y (0, 4, 7, 10, 3, 6)
+  shift 2 before (1, 1, 0, 20) after (1, 1, 1, 20)
+  sample n k p q 13306 8396 659 24
+t f 297 187 count mod 3 0 P Q 84 95 Y (0, 4, 6, 10, 3, 7)
+  shift 2 before (1, 1, 0, 20) after (1, 1, 1, 20)
+  sample n k p q 13303 8394 658 24
+t f 94 59 count mod 3 1 P Q 53 91 Y (0, 3, 6, 10, 4, 7)
+  shift 2 before (2, 0, 1, 20) after (2, 0, 0, 20)
+  sample n k p q 13300 8392 668 26
+PASS. Four parities for shifts 1, 2, 3 in all three count classes.

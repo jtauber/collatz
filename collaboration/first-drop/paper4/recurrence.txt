@@ -1,0 +1,12 @@
+All 65,536 offsets, both loops, the bridge and three endings pass.
+Numerators below 26036920 positive through 25 449276 max per class 6 at [712, 3000, 3949, 6027, 6477]
+i m p q r 10000 15849 778 34 517 marks [0, 24, 13, 3, 10, 21]
+i m p q r 10001 15851 787 36 338 marks [0, 24, 13, 3, 10, 21]
+i m p q r 10002 15852 789 34 311 marks [0, 24, 13, 3, 10, 21]
+type shift 1 1 missing pair [2, 11]
+type shift 2 8 missing pair [11, 14]
+type shift 2 29 missing pair [2, 31]
+finite i n type shift 848 1346 1 16 marks [18, 19, 25, 7, 17, 28, 26, 4, 15]
+finite i n type shift 1060 1682 2 27 marks [1, 11, 0, 30, 3, 22, 29, 19, 8]
+finite i n type shift 1113 1766 1 28 marks [30, 27, 5, 29, 8, 19, 6, 16]
+PASS

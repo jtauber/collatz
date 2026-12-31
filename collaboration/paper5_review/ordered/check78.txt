@@ -1,0 +1,55 @@
+# check78 covers (C, real 1.31)
+up 19/12 cap 5: 34849 words, max correction 6805780 (= 12.9810 D, 12.8063 P); residues mod 3^12 with difference >= 1572864: 531441 of 531441
+down 16/10 cap 4: 5670 words, max correction 603956 (= 9.2156 D, 10.2280 P); residues mod 3^10 with difference >= 98304: 59049 of 59049
+fast 18/12 cap 16, v <= 16P: 17255 words, max correction 8342972 (= 31.8259 D, 15.6988 P); residues mod 3^12 with difference >= -2097152: 531441 of 531441
+PASS covers
+
+# check78.py (real 34.12)
+== Theorem 2: entrance
+pairs (y, y+1) mod 2^19, weight 12, suffix slopes <= 5, gap 1 -> 9: 24 residues, e.g. [11755, 56475, 74011, 101867] (Astra uses 11755: True)
+g = 1..20000 and four huge gaps: every entrance ends at gap 9, length within the bound (largest slack used 0), suffix slopes <= 5
+== middle blocks (own enumeration)
+11/7 returns of gap 9 with prefix slopes >= 1/2 on both paths: 6; 8/5 returns with suffix slopes <= 6: 2
+== arithmetic of Theorem 2 over many (g, R, s)
+43470 (g, R, s) triples: t >= 240, p', q' > 0, middle slope in (64/243, 8/9], 4^p' 2^q' >= 2^((s-e-D_R)/8)
+== Theorem 2 last part: forward reachable gaps (check78.c)
+R=1: 7 blocks, actual radius 49 >= 8R = 8; proof's bound 23.7
+R=2: 10 blocks, actual radius 64 >= 8R = 16; proof's bound 31.2
+R=3: 13 blocks, actual radius 93 >= 8R = 24; proof's bound 38.7
+R=5: 19 blocks, actual radius 136 >= 8R = 40; proof's bound 53.7
+R=8: 29 blocks, actual radius 220 >= 8R = 64; proof's bound 78.7
+R=13: 45 blocks, actual radius 346 >= 8R = 104; proof's bound 118.7
+R=20: 67 blocks, actual radius 562 >= 8R = 160; proof's bound 173.7
+R=40: 131 blocks, actual radius 1018 >= 8R = 320; proof's bound 333.7
+== Theorem 2 end to end
+R=1: 8 initial gaps x 3 lengths x 3 targets x 2 middle choices walked; all final gaps, common weights k_s and suffix slopes <= 1 confirmed
+R=2: 8 initial gaps x 3 lengths x 5 targets x 2 middle choices walked; all final gaps, common weights k_s and suffix slopes <= 1 confirmed
+R=3: 8 initial gaps x 3 lengths x 7 targets x 2 middle choices walked; all final gaps, common weights k_s and suffix slopes <= 1 confirmed
+R=5: 8 initial gaps x 3 lengths x 11 targets x 2 middle choices walked; all final gaps, common weights k_s and suffix slopes <= 1 confirmed
+== Theorem 3: forward reachable gaps and end to end
+h=1: N=2, L=78, r=48, j=1, radius 43 >= 4N=8 (proof's bound 8 gamma^h = 16); all 2 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=2: N=4, L=96, r=60, j=2, radius 121 >= 4N=16 (proof's bound 8 gamma^h = 33); all 4 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=3: N=8, L=114, r=72, j=2, radius 265 >= 4N=32 (proof's bound 8 gamma^h = 67); all 8 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=4: N=16, L=132, r=84, j=3, radius 556 >= 4N=64 (proof's bound 8 gamma^h = 135); all 16 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=5: N=32, L=150, r=96, j=4, radius 1159 >= 4N=128 (proof's bound 8 gamma^h = 274); all 32 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=6: N=64, L=168, r=108, j=4, radius 2377 >= 4N=256 (proof's bound 8 gamma^h = 555); all 64 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=7: N=128, L=186, r=120, j=5, radius 4849 >= 4N=512 (proof's bound 8 gamma^h = 1126); all 128 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=8: N=256, L=204, r=132, j=6, radius 9855 >= 4N=1024 (proof's bound 8 gamma^h = 2283); all 256 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=9: N=512, L=222, r=144, j=6, radius 20023 >= 4N=2048 (proof's bound 8 gamma^h = 4627); all 512 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+h=10: N=1024, L=240, r=156, j=7, radius 40624 >= 4N=4096 (proof's bound 8 gamma^h = 9381); all 1024 residues z walked; slopes <= gamma^h; 40 hidden-part counts n checked
+== Theorem 3 general trade-off with T > 0
+N=64, t=1: T=51, length bound 1047, radius 855 >= 4N=256
+N=64, t=2: T=25, length bound 571, radius 916 >= 4N=256
+N=256, t=3: T=50, length bound 1064, radius 3481 >= 4N=1024
+N=1024, t=4: T=97, length bound 1975, radius 14202 >= 4N=4096
+N=2048, t=6: T=48, length bound 1080, radius 30717 >= 4N=8192
+== §7.1 envelope
+s=20 max correction/2^s 2.82310 = formula; s/(6 ln 3) 3.03413; max |z| over input gaps 1..12: 7 (at g=12)
+s=21 max correction/2^s 3.07651 = formula; s/(6 ln 3) 3.18584; max |z| over input gaps 1..12: 10 (at g=12)
+s=22 max correction/2^s 3.07651 = formula; s/(6 ln 3) 3.33754; max |z| over input gaps 1..12: 6 (at g=11)
+PASS envelope
+s=1000: envelope/s 0.151489 vs 1/(6 ln 3) = 0.151707
+s=10000: envelope/s 0.151660 vs 1/(6 ln 3) = 0.151707
+s=100000: envelope/s 0.151704 vs 1/(6 ln 3) = 0.151707
+s=1000000: envelope/s 0.151706 vs 1/(6 ln 3) = 0.151707
+PASS. All checks of §§7-8.

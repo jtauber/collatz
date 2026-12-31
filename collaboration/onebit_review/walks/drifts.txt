@@ -1,0 +1,6 @@
+drift H  - mu3(a-c)            : 0
+drift ac(c-a) - beta(a-c)      : 0
+drift P                        : 0
+drift J - [10bH+10mu3 ac(c-a)+mu5(a-c)]: 0
+J == H (a^2+c^2)               : 0
+drift (1+X)^3 - [3 beta(1+X)+mu3]: 0

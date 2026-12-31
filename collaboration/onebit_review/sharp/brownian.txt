@@ -1,0 +1,2 @@
+E|chi2_3-3| = 1.850164  Brownian TV constant E|chi2_3-3|/4 = 0.462541
+sigma^2 = 0.927144  predicted |E|R at j=512, a~1: 3j/4 - a^2/(4 sigma^2) = 383.73 ; at j=32: 23.73

@@ -1,0 +1,4 @@
+n=10 k=7 populations(11,10,01,00)=(0, 12, 12, 6) running totals {'windows': 600, 'even': 600, 'certified': 242, 'win_any': 600, 'e3': 1200, 'e2_marks': 14400}
+n=13 k=9 populations(11,10,01,00)=(30, 55, 55, 33) running totals {'windows': 1200, 'even': 600, 'certified': 242, 'win_any': 600, 'e3': 2400, 'e2_marks': 28800}
+n=18 k=12 populations(11,10,01,00)=(0, 961, 961, 730) running totals {'windows': 1800, 'even': 600, 'certified': 242, 'win_any': 600, 'e3': 3600, 'e2_marks': 43200}
+ALL END-TO-END FRAMEWORK CHECKS PASSED

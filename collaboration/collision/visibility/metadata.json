@@ -1,0 +1,23 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "When do ternary digits reveal a large Syracuse density?",
+  "abstract": "How many ternary digits reveal a large value of the Syracuse density? We condition Haar measure on a density greater than T. The time of first exceeding a fixed fraction of T is asymptotically Gaussian after centring and scaling. The additional number of digits needed for all later estimates to be accurate on the scale T has a limiting law. We construct the joint limit of that delay and the entire sequence of estimates after first detection, with convergence in distribution for the supremum norm. The Gaussian time fluctuation is independent of this pair. The final density divided by T has a Pareto limit of index two.\n\nThe proof uses Weaver's exact tail and third moment estimate for the capped law. An integrated excess identity isolates a single dominant prefix even when its ternary image overlaps many others. We derive the finite-depth tail, a total variation profile and moment asymptotics above order two through the inverse square root scale.\n\nReading tilted prefixes backwards gives a second passage law for the ratio of the total cell density to the sampled prefix's contribution. We identify its exact inverse linear tail. Its Gaussian passage time depends on the magnitude of the original negative drift, whereas detection of a high density depends on the positive tilted drift.",
+  "tags": [
+    "collatz dynamics",
+    "3-adic dynamics",
+    "probability",
+    "renewal theory",
+    "syracuse law"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the proofs, drafted the paper and wrote the checks."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ]
+}

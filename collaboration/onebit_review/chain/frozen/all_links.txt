@@ -1,0 +1,11 @@
+stride 1 width 1 vectors [(1, 0), (-1, -1), (1, 0), (-1, 1), (0, -1), (1, 1), (0, -1), (-1, 1)]
+stride 1 width 3 vectors [(1, 0), (-1, -1), (0, 0), (0, 0), (1, 1), (0, -1), (0, 1), (-1, 0)]
+stride 3 width 1 vectors [(1, 1), (0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (0, 0), (0, 0)]
+stride 3 width 3 vectors [(1, 0), (-1, 1), (0, -1), (-1, -1), (0, -1), (-1, 1), (1, 0), (1, 1)]
+tail 4 00101 2 t 1
+tail 13 10010 4 t 3
+date 5 nontrivial links 1
+date 10 nontrivial links 18
+date 13 nontrivial links 88
+date 18 nontrivial links 1691
+PASS (finite checks only)

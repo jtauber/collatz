@@ -1,0 +1,116 @@
+kappa 1.584962500721  p 0.630929753571  lam 0.303621102775 (theta_* log2 = 0.303621102775)  sigma^2 0.927143627971
+U computed at 132 lattice points (NU=200000, CAPK=4000); U(0)=1.000000000000
+
+harmonicity U(a) = sum_l p q^(l-1) U(a+kappa-l) [l with a+kappa-l >= 0]
+  a=  0.58496  U=1.584962499  harmonic sum=1.584962484  rel diff 9.4e-09
+  a=  0.75489  U=1.723038939  harmonic sum=1.723038887  rel diff 3.0e-08
+  a=  3.67970  U=4.610688387  harmonic sum=4.610688239  rel diff 3.2e-08
+  a=  7.01955  U=7.899589877  harmonic sum=7.899589456  rel diff 5.3e-08
+  a= 11.69925  U=12.514552391  harmonic sum=12.514551253  rel diff 9.1e-08
+  a= 23.39850  U=24.050393014  harmonic sum=24.050388810  rel diff 1.7e-07
+  a= 35.09775  U=35.585864533  harmonic sum=35.585855351  rel diff 2.6e-07
+
+(1): err(r) = [H_{r-j}(a)/H_r(0)]/U(a) - 1 over windows r in [R,2R); scaled = max|err| sqrt(r)/(1+a)
+     control: wrong phase H_{r-j}(a)/H_{r+1}(0) * ((r+1)/r)^1.5
+  prefix j=1 K=1 a=0.58496 U=1.584962
+    r in [   64,  128): max|err| 8.833e-10  scaled 0.000  | control max|err| 7.094e-02 | (5) scaled 1.452
+    r in [  128,  256): max|err| 8.833e-10  scaled 0.000  | control max|err| 4.787e-02 | (5) scaled 1.261
+    r in [  256,  512): max|err| 8.833e-10  scaled 0.000  | control max|err| 3.460e-02 | (5) scaled 1.010
+    r in [  512, 1024): max|err| 8.833e-10  scaled 0.000  | control max|err| 2.840e-02 | (5) scaled 0.765
+    r in [ 1024, 2048): max|err| 8.833e-10  scaled 0.000  | control max|err| 2.520e-02 | (5) scaled 0.550
+    r in [ 2048, 4096): max|err| 8.833e-10  scaled 0.000  | control max|err| 2.354e-02 | (5) scaled 0.396
+    r in [ 4096, 8192): max|err| 8.834e-10  scaled 0.000  | control max|err| 2.267e-02 | (5) scaled 0.280
+    r in [ 8192,16384): max|err| 8.834e-10  scaled 0.000  | control max|err| 2.223e-02 | (5) scaled 0.193
+    r in [16384,32768): max|err| 8.834e-10  scaled 0.000  | control max|err| 2.201e-02 | (5) scaled 0.129
+  prefix j=3 K=4 a=0.75489 U=1.723039
+    r in [   64,  128): max|err| 3.294e-02  scaled 0.150  | control max|err| 1.040e-01 | (5) scaled 1.340
+    r in [  128,  256): max|err| 1.743e-02  scaled 0.112  | control max|err| 6.541e-02 | (5) scaled 1.164
+    r in [  256,  512): max|err| 9.075e-03  scaled 0.083  | control max|err| 4.356e-02 | (5) scaled 0.931
+    r in [  512, 1024): max|err| 4.653e-03  scaled 0.060  | control max|err| 3.299e-02 | (5) scaled 0.705
+    r in [ 1024, 2048): max|err| 2.361e-03  scaled 0.043  | control max|err| 2.754e-02 | (5) scaled 0.506
+    r in [ 2048, 4096): max|err| 1.189e-03  scaled 0.031  | control max|err| 2.473e-02 | (5) scaled 0.365
+    r in [ 4096, 8192): max|err| 5.970e-04  scaled 0.022  | control max|err| 2.328e-02 | (5) scaled 0.257
+    r in [ 8192,16384): max|err| 2.991e-04  scaled 0.015  | control max|err| 2.254e-02 | (5) scaled 0.178
+    r in [16384,32768): max|err| 1.497e-04  scaled 0.011  | control max|err| 2.216e-02 | (5) scaled 0.119
+  prefix j=8 K=9 a=3.67970 U=4.610688
+    r in [   64,  128): max|err| 5.272e-02  scaled 0.090  | control max|err| 3.430e-02 | (5) scaled 0.698
+    r in [  128,  256): max|err| 2.687e-02  scaled 0.065  | control max|err| 2.520e-02 | (5) scaled 0.620
+    r in [  256,  512): max|err| 1.371e-02  scaled 0.047  | control max|err| 2.170e-02 | (5) scaled 0.501
+    r in [  512, 1024): max|err| 6.954e-03  scaled 0.034  | control max|err| 2.175e-02 | (5) scaled 0.381
+    r in [ 1024, 2048): max|err| 3.509e-03  scaled 0.024  | control max|err| 2.177e-02 | (5) scaled 0.276
+    r in [ 2048, 4096): max|err| 1.762e-03  scaled 0.017  | control max|err| 2.178e-02 | (5) scaled 0.199
+    r in [ 4096, 8192): max|err| 8.832e-04  scaled 0.012  | control max|err| 2.178e-02 | (5) scaled 0.141
+    r in [ 8192,16384): max|err| 4.421e-04  scaled 0.009  | control max|err| 2.178e-02 | (5) scaled 0.099
+    r in [16384,32768): max|err| 2.211e-04  scaled 0.006  | control max|err| 2.178e-02 | (5) scaled 0.067
+  prefix j=12 K=12 a=7.01955 U=7.899590
+    r in [   64,  128): max|err| 2.974e-01  scaled 0.297  | control max|err| 2.837e-01 | (5) scaled 0.563
+    r in [  128,  256): max|err| 1.649e-01  scaled 0.233  | control max|err| 1.627e-01 | (5) scaled 0.538
+    r in [  256,  512): max|err| 8.797e-02  scaled 0.176  | control max|err| 9.390e-02 | (5) scaled 0.452
+    r in [  512, 1024): max|err| 4.567e-02  scaled 0.129  | control max|err| 5.725e-02 | (5) scaled 0.351
+    r in [ 1024, 2048): max|err| 2.332e-02  scaled 0.093  | control max|err| 3.741e-02 | (5) scaled 0.258
+    r in [ 2048, 4096): max|err| 1.178e-02  scaled 0.066  | control max|err| 2.742e-02 | (5) scaled 0.187
+    r in [ 4096, 8192): max|err| 5.924e-03  scaled 0.047  | control max|err| 2.244e-02 | (5) scaled 0.133
+    r in [ 8192,16384): max|err| 2.970e-03  scaled 0.034  | control max|err| 2.048e-02 | (5) scaled 0.094
+    r in [16384,32768): max|err| 1.487e-03  scaled 0.024  | control max|err| 2.114e-02 | (5) scaled 0.065
+  prefix j=20 K=20 a=11.69925 U=12.514552
+    r in [   64,  128): max|err| 6.586e-01  scaled 0.416  | control max|err| 6.519e-01 | (5) scaled 0.498
+    r in [  128,  256): max|err| 4.141e-01  scaled 0.369  | control max|err| 4.111e-01 | (5) scaled 0.509
+    r in [  256,  512): max|err| 2.358e-01  scaled 0.297  | control max|err| 2.393e-01 | (5) scaled 0.469
+    r in [  512, 1024): max|err| 1.267e-01  scaled 0.226  | control max|err| 1.373e-01 | (5) scaled 0.383
+    r in [ 1024, 2048): max|err| 6.582e-02  scaled 0.166  | control max|err| 7.886e-02 | (5) scaled 0.290
+    r in [ 2048, 4096): max|err| 3.356e-02  scaled 0.120  | control max|err| 4.870e-02 | (5) scaled 0.213
+    r in [ 4096, 8192): max|err| 1.695e-02  scaled 0.085  | control max|err| 3.314e-02 | (5) scaled 0.153
+    r in [ 8192,16384): max|err| 8.514e-03  scaled 0.061  | control max|err| 2.530e-02 | (5) scaled 0.109
+    r in [16384,32768): max|err| 4.266e-03  scaled 0.043  | control max|err| 2.131e-02 | (5) scaled 0.076
+  prefix j=40 K=40 a=23.39850 U=24.050393
+    r in [   64,  128): max|err| 9.919e-01  scaled 0.420  | control max|err| 9.917e-01 | (5) scaled 0.302
+    r in [  128,  256): max|err| 9.067e-01  scaled 0.450  | control max|err| 9.056e-01 | (5) scaled 0.457
+    r in [  256,  512): max|err| 6.836e-01  scaled 0.448  | control max|err| 6.838e-01 | (5) scaled 0.480
+    r in [  512, 1024): max|err| 4.332e-01  scaled 0.402  | control max|err| 4.400e-01 | (5) scaled 0.466
+    r in [ 1024, 2048): max|err| 2.460e-01  scaled 0.323  | control max|err| 2.552e-01 | (5) scaled 0.396
+    r in [ 2048, 4096): max|err| 1.313e-01  scaled 0.244  | control max|err| 1.445e-01 | (5) scaled 0.308
+    r in [ 4096, 8192): max|err| 6.790e-02  scaled 0.178  | control max|err| 8.305e-02 | (5) scaled 0.228
+    r in [ 8192,16384): max|err| 3.452e-02  scaled 0.128  | control max|err| 5.070e-02 | (5) scaled 0.165
+    r in [16384,32768): max|err| 1.739e-02  scaled 0.091  | control max|err| 3.418e-02 | (5) scaled 0.118
+  prefix j=60 K=60 a=35.09775 U=35.585865
+    r in [   64,  128): max|err| 9.999e-01  scaled 0.311  | control max|err| 9.999e-01 | (5) scaled 0.166
+    r in [  128,  256): max|err| 9.968e-01  scaled 0.414  | control max|err| 9.967e-01 | (5) scaled 0.346
+    r in [  256,  512): max|err| 9.345e-01  scaled 0.459  | control max|err| 9.345e-01 | (5) scaled 0.460
+    r in [  512, 1024): max|err| 7.319e-01  scaled 0.459  | control max|err| 7.351e-01 | (5) scaled 0.474
+    r in [ 1024, 2048): max|err| 4.767e-01  scaled 0.423  | control max|err| 4.819e-01 | (5) scaled 0.460
+    r in [ 2048, 4096): max|err| 2.747e-01  scaled 0.344  | control max|err| 2.850e-01 | (5) scaled 0.390
+    r in [ 4096, 8192): max|err| 1.478e-01  scaled 0.262  | control max|err| 1.615e-01 | (5) scaled 0.302
+    r in [ 8192,16384): max|err| 7.670e-02  scaled 0.192  | control max|err| 9.206e-02 | (5) scaled 0.224
+    r in [16384,32768): max|err| 3.905e-02  scaled 0.138  | control max|err| 5.541e-02 | (5) scaled 0.162
+
+(2): TV(mu_r^(j), nu^(j)) and TV*sqrt(r/(j+1)); also sum_K F_j(K) U(a_K) (= 1 if U harmonic)
+  j= 1  sum F U = 0.999999999
+      r=  256  mu mass 1.000000000000  TV 4.417e-10  TV*sqrt(r/(j+1)) 0.0000
+      r= 1024  mu mass 1.000000000000  TV 4.417e-10  TV*sqrt(r/(j+1)) 0.0000
+      r= 4096  mu mass 1.000000000000  TV 4.417e-10  TV*sqrt(r/(j+1)) 0.0000
+      r=16384  mu mass 1.000000000000  TV 4.417e-10  TV*sqrt(r/(j+1)) 0.0000
+  j= 2  sum F U = 0.999999990
+      r=  256  mu mass 1.000000000000  TV 1.449e-03  TV*sqrt(r/(j+1)) 0.0134
+      r= 1024  mu mass 1.000000000000  TV 3.771e-04  TV*sqrt(r/(j+1)) 0.0070
+      r= 4096  mu mass 1.000000000000  TV 9.534e-05  TV*sqrt(r/(j+1)) 0.0035
+      r=16384  mu mass 1.000000000000  TV 2.390e-05  TV*sqrt(r/(j+1)) 0.0018
+  j= 4  sum F U = 0.999999945
+      r=  256  mu mass 1.000000000000  TV 4.348e-03  TV*sqrt(r/(j+1)) 0.0311
+      r= 1024  mu mass 1.000000000000  TV 1.131e-03  TV*sqrt(r/(j+1)) 0.0162
+      r= 4096  mu mass 1.000000000000  TV 2.860e-04  TV*sqrt(r/(j+1)) 0.0082
+      r=16384  mu mass 1.000000000000  TV 7.171e-05  TV*sqrt(r/(j+1)) 0.0041
+  j= 8  sum F U = 0.999999869
+      r=  256  mu mass 1.000000000000  TV 9.457e-03  TV*sqrt(r/(j+1)) 0.0504
+      r= 1024  mu mass 1.000000000000  TV 2.450e-03  TV*sqrt(r/(j+1)) 0.0261
+      r= 4096  mu mass 1.000000000000  TV 6.188e-04  TV*sqrt(r/(j+1)) 0.0132
+      r=16384  mu mass 1.000000000000  TV 1.551e-04  TV*sqrt(r/(j+1)) 0.0066
+  j=16  sum F U = 0.999999582
+      r=  256  mu mass 1.000000000000  TV 2.103e-02  TV*sqrt(r/(j+1)) 0.0816
+      r= 1024  mu mass 1.000000000000  TV 5.387e-03  TV*sqrt(r/(j+1)) 0.0418
+      r= 4096  mu mass 1.000000000000  TV 1.357e-03  TV*sqrt(r/(j+1)) 0.0211
+      r=16384  mu mass 1.000000000000  TV 3.397e-04  TV*sqrt(r/(j+1)) 0.0105
+  j=32  sum F U = 0.999998800
+      r=  256  mu mass 1.000000000000  TV 4.647e-02  TV*sqrt(r/(j+1)) 0.1294
+      r= 1024  mu mass 1.000000000000  TV 1.161e-02  TV*sqrt(r/(j+1)) 0.0647
+      r= 4096  mu mass 1.000000000000  TV 2.903e-03  TV*sqrt(r/(j+1)) 0.0323
+      r=16384  mu mass 1.000000000000  TV 7.257e-04  TV*sqrt(r/(j+1)) 0.0162

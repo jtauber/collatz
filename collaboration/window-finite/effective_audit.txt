@@ -1,0 +1,6 @@
+Scalar inequalities passed using rational enclosures.
+n=9 t=3: 512 survivors, all phases checked.
+n=16 t=5: 65399 survivors, all phases checked.
+n=128 t=3: one selected continuation per weight in any translate takes <= 847248 ppm of survivors.
+n=256 t=4: one selected continuation per weight in any translate takes <= 274943 ppm of survivors.
+n=512 t=5: one selected continuation per weight in any translate takes <= 96420 ppm of survivors.

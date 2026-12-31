@@ -1,0 +1,4 @@
+S2 ok: at every tie the step-j barriers need (0, 1, 2, 2) further ones, for every theta in the open interval
+S3 ok: all 12 (q mod 3, sigma) rows of §3's table reproduced: same z, same (class, sum) in both branches
+S5 ok: at n = 110000, 9p > 2544.67 > 2538 and 9q > 63.351 > 63, every gamma bound in the right direction; the code's q test (universal.py line 162) is this inequality with denominators cleared
+ALL PROSE CHECKS PASSED

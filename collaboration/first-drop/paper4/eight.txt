@@ -1,0 +1,26 @@
+up 187/118, isolated offsets (0, 4, 52, 84, 100, 192, 228, 292)
+bridge 64 steps, down 8/5, permutation (0, 1, 2, 5, 3, 4, 6, 7)
+r t f 8f-5t 118t-187f 0 708 447 36 -45
+r t f 8f-5t 118t-187f 1 418 264 22 -44
+r t f 8f-5t 118t-187f 2 737 465 35 11
+r t f 8f-5t 118t-187f 3 725 458 39 -96
+r t f 8f-5t 118t-187f 4 435 275 25 -95
+r t f 8f-5t 118t-187f 5 567 358 29 -40
+r t f 8f-5t 118t-187f 6 790 499 42 -93
+r t f 8f-5t 118t-187f 7 556 351 28 -29
+r t f 8f-5t 118t-187f 8 958 605 50 -91
+shift 1 bounds by q mod 3 48 36 48
+shift 3 bounds by q mod 3 128 36 144
+shift 5 bounds by q mod 3 128 36 144
+shift 7 bounds by q mod 3 48 36 48
+dyadic cover, points 19683 maximum circular gap 160
+sample r i n p q 0 38102 60392 318 27
+sample r i n p q 1 38760 61435 325 30
+sample r i n p q 2 38213 60568 319 22
+sample r i n p q 3 38143 60457 318 33
+sample r i n p q 4 38088 60370 319 35
+sample r i n p q 5 38249 60625 320 27
+sample r i n p q 6 38430 60912 320 35
+sample r i n p q 7 38355 60793 321 26
+sample r i n p q 8 38059 60324 316 34
+PASS. Eight isolated trajectories, nine classes, all odd widths.

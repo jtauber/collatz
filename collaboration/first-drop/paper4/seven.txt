@@ -1,0 +1,31 @@
+up block 271/171, survivors at 20 bits 27328 isolated offsets (0, 4, 36, 100, 172, 192, 204)
+bridge 104 steps, return 8/5, permutation (0, 1, 5, 2, 4, 3, 6)
+r t f 8f-5t 171t-271f 0 406 257 26 -221
+r t f 8f-5t 171t-271f 1 458 290 30 -272
+r t f 8f-5t 171t-271f 2 319 202 21 -193
+r t f 8f-5t 171t-271f 3 395 250 25 -205
+r t f 8f-5t 171t-271f 4 471 298 29 -217
+r t f 8f-5t 171t-271f 5 300 190 20 -190
+r t f 8f-5t 171t-271f 6 344 218 24 -254
+r t f 8f-5t 171t-271f 7 404 256 28 -292
+r t f 8f-5t 171t-271f 8 273 173 19 -200
+r t f 8f-5t 171t-271f 9 285 181 23 -316
+r t f 8f-5t 171t-271f 10 361 229 27 -328
+r t f 8f-5t 171t-271f 11 461 292 31 -301
+r t f 8f-5t 171t-271f 12 346 219 22 -183
+shift 1 decreasing sites (21, 16, 11, 5, 63, 58, 53, 47, 42, 37, 35)
+shift 3 decreasing sites (15, 10, 5, 0, 59, 53, 47, 42, 37, 32, 27)
+sample r n k p q 12 72316 45627 265 19
+sample r n k p q 9 72335 45639 265 29
+sample r n k p q 6 72354 45651 265 24
+sample r n k p q 3 72373 45663 265 20
+sample r n k p q 0 72392 45675 265 21
+sample r n k p q 10 72427 45697 265 31
+sample r n k p q 7 72446 45709 265 28
+sample r n k p q 4 72465 45721 265 22
+sample r n k p q 1 72484 45733 265 26
+sample r n k p q 11 72503 45745 265 28
+sample r n k p q 8 72522 45757 266 20
+sample r n k p q 5 72541 45769 266 19
+sample r n k p q 2 72560 45781 266 19
+PASS. Seven marks, two endpoints, all odd widths.

@@ -1,0 +1,11 @@
+allowed words: up 34849, down 5670
+seed 1: size 16, min 2, max 18
+seed 2: size 35, min -7, max 28
+seed 3: size 54, min -16, max 37
+N= 2: T0=  4 down= 0 L=  136 r=   84  actual radius    49, note's bound K=   29.14 (min slack 4.78), need 4N=8  ok
+N= 4: T0=  7 down= 1 L=  190 r=  118  actual radius    64, note's bound K=   34.24 (min slack 4.78), need 4N=16  ok
+N= 8: T0= 13 down= 1 L=  304 r=  190  actual radius   121, note's bound K=   55.76 (min slack 4.78), need 4N=32  ok
+N=16: T0= 26 down= 3 L=  545 r=  342  actual radius   209, note's bound K=   87.77 (min slack 4.78), need 4N=64  ok
+N=32: T0= 52 down= 6 L= 1030 r=  648  actual radius   400, note's bound K=  159.47 (min slack 4.78), need 4N=128  ok
+N=64: T0=103 down=12 L= 1981 r= 1248  actual radius   772, note's bound K=  295.62 (min slack 4.78), need 4N=256  ok
+PART C PASSED

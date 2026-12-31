@@ -1,0 +1,36 @@
+# Review priorities and links between the two drafts
+
+31 December 2026 · Author review · No independent sign-off
+
+## What the proof needs
+
+The exact tail and cap bound are from [Weaver 146 v1](https://rstation.ai/problems/collatz/papers/146/v1), equations (25) and (3). The last step in §8.3 uses the ordered interaction integral in the same paper, equations (19)–(25). In [Weaver 9 v2](https://rstation.ai/problems/collatz/papers/9/v2), Theorem 1 concerns conditioning the real affine series to be large. Our experiment conditions Haar measure on a high value of its ternary density. Check these different sampling measures carefully when comparing statements. No claim of priority relies on a search being exhaustive.
+
+1. **Counting versus union.** In (9), a small integral of the defect pays for excess multiplicity. The exact limiting tail then pays for points with no witness. The defect on its own does not bound the number of missed points just above the threshold. In (12), normalise by the Haar measure of the original event, even when testing a higher threshold.
+2. **The stopping rule.** In (14), the true witness is only known at infinite depth. The disjoint selection events in §4.2 are measurable at their own test depths because the ordering is by length first. Localise the maximal inequality only on these events. The estimate (16) needs the entire selection event, including its part outside the conditioning event.
+3. **Order of limits.** To obtain a prescribed error choose h, then the delay, then a lower bound for T. Equation (15) is inadequate with an arbitrary simultaneous choice of these parameters. In §5.1 the conditional expectation identity is used on the measured event at deterministic n. It would require a new argument at a time chosen using future observations.
+4. **Moving moments.** In §6 the maximum estimate is for the centred walk and the endpoint bound on the density is $3^n$. The domination on the upper side uses bounded $\sqrt n\,\delta$. The pole lower bound uses the supremum over depths. An upper bound for that supremum would need uniform control at larger depths.
+5. **Reversed sampling.** In Lemma 7, one reversed path may contribute several lengths. The bound on the second moment of the visit count is essential both in the renewal calculation and in passing to a random evaluation depth. Equation (22) has lattice spacing $\log2$. Averages over lengths use the irrational rotation before the spacing cancels.
+6. **Infinite profiles.** Lemma 8 proves integrability for almost every environment under the ascending passage law before taking Haar martingale limits. No integrability over environments is assumed. The common scale in (25) has a continuous conditional law. The supremum norm controls the entire tail of the sequence, so the final accuracy time is continuous away from threshold ties. The total variation Cauchy argument concerns the auxiliary limiting measures only.
+7. **The second passage.** In (29) the cap depends on the multiplier band. The first-visit argument runs forward under the original path law after reversing each length separately. A band has bounded expected future visit count because the original drift is negative. Average over lengths before taking a tail limit. In (30) the inside word is held fixed and the outside tilted environment is independent. In (31) the downward overshoot is unbounded, requiring the geometric tail cutoff. A fixed reversed prefix and a random depth cannot be interchanged just by asserting independence. The visit-count argument in §8.2 is designed for precisely this issue.
+8. **Identifying the coefficient.** In (34) the previous reversed word removes the first forward letter. Averaged absolute convergence of the marked integrand follows from convergence of the means in Cesàro average and domination of the minimum. This uses the slope from (19) and the limiting ordered interaction. There is no assumption of convergence of individual energy increments. The two estimates on the clipped mean use opposite sides of the second transition. Check especially the scale $D/d$ and the factor $1/r$ in (28a).
+
+## How this strengthens the earlier ideas
+
+The earlier collision draft and its two extension arguments remain frozen. The first archive has SHA-256 22e7f0c7dd3ace50f7546284749441872fae630698f63b7b36e6f5108fcceaa3. Its fixed-depth extension has another proof of the first formula in (3). The present proof also controls false positives and the whole sequence after detection.
+
+The correction in the first extension was the value of a random function at a point sampled with the residual collision bias. The variable in (28) is the Haar integral of that function. They are different. The following argument connects the two without transferring the tail estimate to the wrong law.
+
+Given a length-k common prefix in the collision experiment and a remaining depth r, take the word in reversed coordinates, independently of the residual point. The density at the collision divided by the prefix gain is exactly $(E_r X_k)(Y_r)$, where $Y_r$ has the distinct-first-letter density in equation (21) of the collision draft. By (28) the full tilted environment almost surely has $\int X_\infty\,dm<\infty$. Equation (23) and Haar martingale convergence therefore give $(E_r X_k)(y)\to X_\infty(y)$ as $k,r\to\infty$ for product-almost every environment and Haar point. If the convergence of the residual densities in the earlier draft is confirmed, total variation permits the replacement of $Y_r$ by the limiting point of density $J/D$, which is absolutely continuous. Approximation by the last fixed number of shared letters then makes this correction independent of the limiting Gaussian fluctuation and of the uniform shared fraction. This avoids any interchange of an unbounded environment mean with an infinite-depth limit.
+
+## Questions worth retaining
+
+- Does the limiting delay in Theorem 6 have a finite mean or an explicit tail? Tightness and weak convergence do not give convergence of means.
+- What is the tail at the interaction-biased residual point? Theorem 9 answers the integrated question only.
+- Can one obtain a uniform upper bound giving the matching pole of the fixed-order moment constants? The part beyond the Gaussian range remains open here.
+- Can one control the larger of the two record lengths in the earlier interaction decomposition? A bound on their difference alone leaves the two-sided energy remainder open. Competitor words in one cell can have affine inverse maps close to one another modulo long powers of three. No uniform separation or independence of repeated tests has been established.
+- The two normal limits are distributional. Control at a single integer time would require better errors than the successive limits used here.
+
+## Publication checks
+
+Review the manuscript and all three proposed submission files against the hashes. Replay the supplement from a fresh extraction. Verify that the citations, contribution statement, tags and abstract suit the target venue. The earlier manuscript should receive its own review. The second paper can be reviewed without accepting the first. Neither paper has been submitted or published by this work.

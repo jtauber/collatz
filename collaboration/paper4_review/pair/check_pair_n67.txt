@@ -1,0 +1,8 @@
+N1 ok: n = 67, k = 43 is a tie
+N2 ok: populations at count k by suffix (11, 10, 01, 00) = (0, 13759389839553008, 13759389839553008, 13637513278994096), all even
+N3 ok: departures at offsets [2023, 4691, 6175, 10015, 12063, 19383, 21075, 21459, 24671, 28647, 29111], marks [9, 16, 31, 30, 22, 1, 0, 22, 9, 23, 24]; stage lengths [2024, 2668, 1484, 3840, 2048, 7320, 1692, 384, 3212, 3976, 464, 2592], shortest 384
+N4 ok: sigma = 1: pivot 0, z = -2, contradictions (2, 4) (2, 5)
+N4 ok: sigma = 3: pivot 0, z = -2, contradictions (2, 4) (2, 4)
+N4 ok: sigma = 5: pivot 0, z = -1, contradictions (2, 4) (3, 5)
+N4 ok: sigma = 7: pivot 0, z = 0, contradictions (2, 5) (2, 4)
+ALL n = 67 CHECKS PASSED

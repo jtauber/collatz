@@ -1,0 +1,8 @@
+S1 ok: at all 4 ties n <= 18, (P00, P01, P10, P11) = (N(k), N(k-1), N(k-1), N(k-2)) by brute force, and my parity recursion gives N mod 2
+S2: 10414 ties in [60231, 100000]: even k 5205, odd mixed 2535, odd extreme with old test 1508, odd extreme needing new endings 206 (by class r: {2: 46, 3: 49, 5: 54, 8: 57}), all even 960
+S2: first dates [60237, 60232, 60264, 60283, 60251]
+S2 ok: matches the note: 9,454 covered, 960 open (all four populations even), first open n = 60251
+ALL CENSUS CHECKS PASSED
+real 5.73
+user 5.60
+sys 0.04

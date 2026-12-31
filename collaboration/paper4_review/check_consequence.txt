@@ -1,0 +1,2 @@
+ok to n=60000: ties <=> c(n+3)-c(n+1)=2; non-ties have J >= n+2 and no p_3 = 1/2; ties have exactly one half count (k) and c(n+4)=c(n+3)
+tie density 0.26188 vs 2 log_3 2 - 1 = 0.26186; gaps {3: 9278, 5: 6431}

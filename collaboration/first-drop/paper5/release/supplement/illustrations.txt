@@ -1,0 +1,10 @@
+horizon 3 out of 64: 47 47 50 count seven (drop, stay): [(4, 2), (8, 4), (5, 7), (0, 0)]
+horizon 4 out of 64: 47 47 50 count seven (drop, stay): [(4, 2), (8, 4), (5, 7), (0, 0)]
+step, odd count, first offset, second offset
+3784 2389 896 1092
+10639 6713 740 1172
+21272 13423 356 1284
+31552 19908 292 1508
+41941 26464 100 1492
+51031 32198 0 1380
+14 positive paths, 8 final states, all 1559 other starts excluded by step 43.

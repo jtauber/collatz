@@ -1,0 +1,3 @@
+determinants 4591 with nonzero negative term 2696
+prefix cylinders by total length 16736
+PASS

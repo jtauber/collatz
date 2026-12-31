@@ -1,0 +1,26 @@
+C1 ok: of the 805 offsets in [-256, 548] exactly J survive 187 steps, each 118/187 with T^187(U+j) = O+j
+C2 ok: bridge 64 steps to Z_b/13 (b = pi^8 a), 8-step return, pi = (3 5 4), integer joins
+K2 ok: nine endings, rows end at common + Y_b; (r, t, f, 8f-5t, d) = [(0, 748, 472, 36, 0), (1, 768, 485, 40, -71), (2, 884, 558, 44, -34), (3, 399, 252, 21, -42), (4, 515, 325, 25, -5), (5, 551, 348, 29, -58), (6, 440, 278, 24, -66), (7, 572, 361, 28, -11), (8, 632, 399, 32, -37)]
+K3 ok: 36600 ties in [60231, 200000], (p, q) integral with p >= 315, q >= 8 at all (min p 317, min q 22); counts by (k mod 2, xi > 0) {(0, False): 7493, (0, True): 10807, (1, False): 7492, (1, True): 10808}
+K3 ok: even-k ties: 18300, each n = floor(k gamma) - 1, gaps [3, 13, 16], density 0.13093 vs 1/gamma - 1/2 = 0.13093; first [60237, 60240, 60256]
+K4 ok: forward bridge after 315 copies; every post-bridge suffix has 3^(c+1) <= 2^(s+3) for 8 <= q <= 40, all rows and endings (largest 3^(c+1)/2^(s+3) = 0.9990); repeat part has period 24 with 15 ones
+K5 ok: r=0 xi>0 n=60392 k=38104 p=318 q=22 (q mod 3 = 1): eight rows positive through m with weight k-1, marks [0, 31, 9, 26, 10, 4, 29, 27]; 797 others fail by 187 (5 s)
+K5 ok: r=0 xi<0 n=60237 k=38006 p=317 q=26 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (5 s)
+K5 ok: r=1 xi>0 n=60289 k=38039 p=317 q=30 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=1 xi<0 n=60313 k=38054 p=317 q=33 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=2 xi>0 n=60373 k=38092 p=317 q=26 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=2 xi<0 n=60397 k=38107 p=317 q=29 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=3 xi>0 n=60270 k=38027 p=319 q=27 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=3 xi<0 n=60294 k=38042 p=319 q=30 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=4 xi>0 n=60354 k=38080 p=319 q=23 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (6 s)
+K5 ok: r=4 xi<0 n=60378 k=38095 p=319 q=26 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (6 s)
+K5 ok: r=5 xi>0 n=60251 k=38015 p=318 q=29 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (6 s)
+K5 ok: r=5 xi<0 n=60275 k=38030 p=318 q=32 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (6 s)
+K5 ok: r=6 xi>0 n=60335 k=38068 p=319 q=30 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (5 s)
+K5 ok: r=6 xi<0 n=60359 k=38083 p=319 q=33 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=7 xi>0 n=60232 k=38003 p=318 q=24 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=7 xi<0 n=60256 k=38018 p=318 q=27 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=8 xi>0 n=60308 k=38051 p=318 q=26 (q mod 3 = 2): eight rows positive through m with weight k-1, marks [0, 31, 9, 4, 26, 10, 29, 27]; 797 others fail by 187 (4 s)
+K5 ok: r=8 xi<0 n=60340 k=38071 p=318 q=30 (q mod 3 = 0): eight rows positive through m with weight k-1, marks [0, 31, 9, 10, 4, 26, 29, 27]; 797 others fail by 187 (4 s)
+ALL PAIR CONSTRUCTION CHECKS PASSED
+exit=0

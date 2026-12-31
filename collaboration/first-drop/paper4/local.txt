@@ -1,0 +1,15 @@
+All local shifts checked. Eight-mark sets 64 pairs [[(5, 13)], [(16, 24)], [(3, 27)], [(2, 6), (2, 26), (6, 14)]]
+n k parities 4275 2698 (1, 0, 0)
+window -32768 294911 surviving (offset, weight, state mod 32) [(13343, 2697, 17), (24575, 2697, 25), (59871, 2697, 8), (76187, 2697, 0), (76711, 2698, 26), (81055, 2697, 16), (135015, 2697, 26), (151387, 2697, 15), (186111, 2697, 18), (217339, 2700, 17), (237415, 2697, 7)]
+width 1 uncovered edges [28, 30, 31] run starts at 1 placements >= 11232
+width 3 uncovered edges [0, 2, 3] run starts at 5 placements >= 46112
+width 5 uncovered edges [20, 22, 23] run starts at 25 placements >= 46112
+width 7 uncovered edges [24, 26, 27] run starts at 29 placements >= 11232
+n k parities 5630 3553 (1, 0, 0)
+window -32768 294911 surviving (offset, weight, state mod 32) [(13343, 3552, 25), (24575, 3552, 10), (59871, 3552, 27), (76187, 3552, 16), (76711, 3554, 6), (77983, 3552, 20), (81055, 3553, 15), (135015, 3552, 21), (151387, 3552, 29), (186111, 3552, 2), (217339, 3552, 18), (237415, 3552, 19)]
+width 1 uncovered edges [5, 6, 9] run starts at 10 placements >= 1796
+width 3 uncovered edges [2] run starts at 7 placements >= 1796
+width 5 uncovered edges [30] run starts at 31 placements >= 1796
+width 7 uncovered edges [25, 26, 29] run starts at 30 placements >= 1796
+triples 91 of which parity misses [(4272, 4275, 4278), (5624, 5627, 5630)]
+PASS

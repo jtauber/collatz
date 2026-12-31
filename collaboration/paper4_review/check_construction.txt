@@ -1,0 +1,10 @@
+C1 ok: seven returns 271/171; direct scan of 2097357 offsets finds exactly J (1 s)
+C2 ok: bridge, 8-step return with pi^3 = 1, integer joins
+C3 ok: 13 endings; (6) solvable with p >= 265, q >= 13 at all 33440 tied n in [72300, 200000] (min p 265, min q 15)
+C4 ok: forward bridge after 265 copies; every terminal segment after the bridge for 13 <= q <= 30, all 13 endings
+C5 ok: hypothesis holds for sigma 1, 3, 5, 7; control: 2000/2000 random 7-mark sets fail it
+C6 ok: n=72300 k=45617 (upper phase, k odd) r=12 p=265 q=17: seven starts positive through n-3, weight k-1, marks a translate of (2)
+C6 ok: n=72308 k=45622 (lower phase, k even) r=12 p=265 q=18: seven starts positive through n-3, weight k-1, marks a translate of (2)
+C6 ok: n=72311 k=45624 (upper phase, k even) r=9 p=265 q=26: seven starts positive through n-3, weight k-1, marks a translate of (2)
+C6 ok: n=72316 k=45627 (lower phase, k odd) r=12 p=265 q=19: seven starts positive through n-3, weight k-1, marks a translate of (2)
+ALL CONSTRUCTION CHECKS PASSED

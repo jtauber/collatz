@@ -1,0 +1,8 @@
+R1 two bits ok: 16 returns distinct mod 2^187, all exact at offsets (0, 4, 52, 84, 100, 192, 228, 292) with weight 118; barrier (1) holds with d=35; least d per word: max 35, min 0, first word 0
+R2 three bits ok: 64 returns distinct mod 2^271, all exact at offsets (0, 4, 36, 100, 172, 192, 204) with weight 171; barrier (1) holds with d=31; least d per word: max 31, min 0, first word 0
+R4 two bits lift ok: u + 2^t z keeps the 187 bits and adds 3^118 z (integer and odd-denominator z)
+R4 three bits lift ok: u + 2^t z keeps the 271 bits and adds 3^171 z (integer and odd-denominator z)
+C1 ok: of the 805 offsets in [-256, 548] exactly J survive 187 steps, each 118/187 with T^187(U+j) = O+j
+C1 ok: seven returns 271/171; direct scan of 2097357 offsets finds exactly J (1 s)
+R5 ok: the first copy (the original U) isolates its window in both constructions
+ALL RETURN CHECKS PASSED

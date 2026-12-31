@@ -1,0 +1,13 @@
+harmonic P: worst |E P(u+xi,v+eta) - P(u,v)| over 1000 points = 2.27e-13
+Q  u=0.3000 m=2  l=  200  lower 43.667045  upper 52.373159  mid 47.893450  P(S_l) 3.573e-04
+Q  u=0.3000 m=2  l=  400  lower 44.656416  upper 50.809617  mid 47.669457  P(S_l) 9.032e-05
+Q  u=0.3000 m=2  l=  600  lower 45.085499  upper 50.112567  mid 47.556509  P(S_l) 4.036e-05
+Q  u=0.3000 m=2  l=  800  lower 45.353708  upper 49.710286  mid 47.500024  P(S_l) 2.278e-05
+Q  u=0.3000 m=2  l= 1000  lower 45.532691  upper 49.427806  mid 47.454665  P(S_l) 1.459e-05
+Q  u=0.3000 m=2  l= 1200  lower 45.664891  upper 49.220691  mid 47.421457  P(S_l) 1.014e-05
+Q  u=0.3000 m=2  l= 1400  lower 45.770382  upper 49.060550  mid 47.397191  P(S_l) 7.448e-06
+Q  u=0.3000 m=2  l= 1600  lower 45.853005  upper 48.930554  mid 47.375783  P(S_l) 5.705e-06
+Q  u=0.3000 m=2  l= 1800  lower 45.923978  upper 48.826415  mid 47.360965  P(S_l) 4.512e-06
+Q  u=0.3000 m=2  l= 2000  lower 45.982531  upper 48.735223  mid 47.346071  P(S_l) 3.654e-06
+Q  u=0.3000 m=2  l= 2200  lower 46.032839  upper 48.657675  mid 47.333610  P(S_l) 3.021e-06
+Q  u=0.3000 m=2  l= 2400  lower 46.077795  upper 48.589815  mid 47.323136  P(S_l) 2.537e-06

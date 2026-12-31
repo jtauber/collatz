@@ -1,0 +1,30 @@
+O3 ok: g values [-3, -1, 1, 3]; every column has zero class sums; rank 28 for all 8 x 4 (p, w); sign triples at (0, v, v+1) over 480 cases: sizes [6, 7, 8]
+O1/O2 ok: 7 marks: 0 translation classes with a 27-run; each has a separated (u, v, v+1) at distance >= 12; 0 explicit no-win assignments built and checked
+O1/O2 ok: 8 marks: 2 translation classes with a 27-run; each has a separated (u, v, v+1) at distance >= 12; 12 explicit no-win assignments built and checked
+O1/O2 ok: 9 marks: 188 translation classes with a 27-run; each has a separated (u, v, v+1) at distance >= 12; 1128 explicit no-win assignments built and checked
+O2 ok: 2999 random lists of <= 9 marks without a 27-run: two-zero assignments built and checked
+O4: ten marks: 7039 classes with a 27-run; 18 survive the singleton-pair cut at distance >= 5
+O4: class (0, 1, 2, 3, 4, 7, 11, 16, 25, 26): 66 (u, v) pairs, 39360 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 13, 20, 25): 66 (u, v) pairs, 83788 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 16, 18, 25): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 16, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 18, 20, 25): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 20, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 10, 11, 20, 25, 29): 66 (u, v) pairs, 39360 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 11, 16, 18, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 11, 16, 23, 25, 26): 66 (u, v) pairs, 83788 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 4, 11, 18, 20, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 2, 3, 10, 11, 12, 13, 20, 25): 44 (u, v) pairs, 245868 orders survive every pair-split test
+O4: class (0, 1, 2, 8, 9, 10, 18, 19, 23, 24): 66 (u, v) pairs, 12240 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 14, 16, 25, 26): 88 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 14, 20, 25, 26): 88 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 16, 18, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 16, 22, 25, 26): 88 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 18, 20, 25, 26): 66 (u, v) pairs, 0 orders survive every pair-split test
+O4: class (0, 1, 3, 4, 10, 11, 20, 22, 25, 26): 88 (u, v) pairs, 0 orders survive every pair-split test
+O4 ok: exactly six classes keep orders, and they are the six listed in §6 (all ten marks distinct)
+ALL OBSTRUCTION CHECKS PASSED
+real 45.43
+user 18.03
+sys 0.10
+exit=0

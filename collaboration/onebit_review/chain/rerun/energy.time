@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/jtauber/Development/AI/collatz/collaboration/onebit_review/chain/rerun/energy.py", line 84, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jtauber/Development/AI/collatz/collaboration/onebit_review/chain/rerun/energy.py", line 55, in main
+    for row in Path(__file__).with_name("split.txt").read_text().splitlines():
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/jtauber/Development/AI/collatz/collaboration/onebit_review/chain/rerun/split.txt'
+real 0.03
+user 0.02
+sys 0.00

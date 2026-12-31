@@ -1,0 +1,4 @@
+forward mean 0 var beta rho beta - 1 drift of K: 0
+reversed mean 0 var beta rho 1 - beta drift of K: 0
+forward exit states 12143 max K at exit 0.0
+reversed exit states 7336 max K at exit 0.0

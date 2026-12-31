@@ -1,0 +1,64 @@
+forward walk: +0.5850 w.p. 0.6309, -1.0000
+  u=  0.05 gap=  1*kappa  W=1.616e+01  sup U(1+t)^2/W 0.1335  sup V(1+t)^1.5/W 0.2480
+  u=  0.05 gap=  2*kappa  W=7.402e+01  sup U(1+t)^2/W 0.1450  sup V(1+t)^1.5/W 0.2422
+  u=  0.05 gap=  5*kappa  W=7.487e+02  sup U(1+t)^2/W 0.1568  sup V(1+t)^1.5/W 0.2648
+  u=  0.05 gap= 20*kappa  W=3.684e+04  sup U(1+t)^2/W 0.0827  sup V(1+t)^1.5/W 0.1698
+  u=  0.05 gap= 80*kappa  W=2.194e+06  sup U(1+t)^2/W 0.0025  sup V(1+t)^1.5/W 0.0157
+  u=  0.50 gap=  1*kappa  W=3.363e+01  sup U(1+t)^2/W 0.1464  sup V(1+t)^1.5/W 0.2518  (A5) interior*t^2/W at t=400: 0.1399
+  u=  0.50 gap=  2*kappa  W=1.370e+02  sup U(1+t)^2/W 0.1595  sup V(1+t)^1.5/W 0.2663  (A5) interior*t^2/W at t=400: 0.1526
+  u=  0.50 gap=  5*kappa  W=1.224e+03  sup U(1+t)^2/W 0.1681  sup V(1+t)^1.5/W 0.2844  (A5) interior*t^2/W at t=400: 0.1613
+  u=  0.50 gap= 20*kappa  W=5.478e+04  sup U(1+t)^2/W 0.0866  sup V(1+t)^1.5/W 0.1790  (A5) interior*t^2/W at t=400: 0.0841
+  u=  0.50 gap= 80*kappa  W=3.167e+06  sup U(1+t)^2/W 0.0026  sup V(1+t)^1.5/W 0.0167
+  u=  2.00 gap=  1*kappa  W=1.654e+02  sup U(1+t)^2/W 0.1857  sup V(1+t)^1.5/W 0.3102  (A5) interior*t^2/W at t=400: 0.1704
+  u=  2.00 gap=  2*kappa  W=5.380e+02  sup U(1+t)^2/W 0.1960  sup V(1+t)^1.5/W 0.3285  (A5) interior*t^2/W at t=400: 0.1800
+  u=  2.00 gap=  5*kappa  W=3.617e+03  sup U(1+t)^2/W 0.1987  sup V(1+t)^1.5/W 0.3385  (A5) interior*t^2/W at t=400: 0.1830
+  u=  2.00 gap= 20*kappa  W=1.244e+05  sup U(1+t)^2/W 0.0967  sup V(1+t)^1.5/W 0.2038  (A5) interior*t^2/W at t=400: 0.0912
+  u=  2.00 gap= 80*kappa  W=6.557e+06  sup U(1+t)^2/W 0.0030  sup V(1+t)^1.5/W 0.0194
+  u=  8.00 gap=  1*kappa  W=2.957e+03  sup U(1+t)^2/W 0.2277  sup V(1+t)^1.5/W 0.3930  (A5) interior*t^2/W at t=400: 0.2127
+  u=  8.00 gap=  2*kappa  W=7.350e+03  sup U(1+t)^2/W 0.2235  sup V(1+t)^1.5/W 0.3885  (A5) interior*t^2/W at t=400: 0.2091
+  u=  8.00 gap=  5*kappa  W=3.129e+04  sup U(1+t)^2/W 0.2046  sup V(1+t)^1.5/W 0.3656  (A5) interior*t^2/W at t=400: 0.1921
+  u=  8.00 gap= 20*kappa  W=5.771e+05  sup U(1+t)^2/W 0.0841  sup V(1+t)^1.5/W 0.1935  (A5) interior*t^2/W at t=400: 0.0801
+  u=  8.00 gap= 80*kappa  W=2.244e+07  sup U(1+t)^2/W 0.0030  sup V(1+t)^1.5/W 0.0202
+  u= 30.00 gap=  1*kappa  W=1.018e+05  sup U(1+t)^2/W 0.0759  sup V(1+t)^1.5/W 0.1777  (A5) interior*t^2/W at t=400: 0.0733
+  u= 30.00 gap=  2*kappa  W=2.188e+05  sup U(1+t)^2/W 0.0718  sup V(1+t)^1.5/W 0.1706  (A5) interior*t^2/W at t=400: 0.0694
+  u= 30.00 gap=  5*kappa  W=6.687e+05  sup U(1+t)^2/W 0.0602  sup V(1+t)^1.5/W 0.1501  (A5) interior*t^2/W at t=400: 0.0582
+  u= 30.00 gap= 20*kappa  W=5.773e+06  sup U(1+t)^2/W 0.0225  sup V(1+t)^1.5/W 0.0737
+  u= 30.00 gap= 80*kappa  W=1.171e+08  sup U(1+t)^2/W 0.0013  sup V(1+t)^1.5/W 0.0103
+  u=120.00 gap=  1*kappa  W=5.727e+06  sup U(1+t)^2/W 0.0016  sup V(1+t)^1.5/W 0.0111
+  u=120.00 gap=  2*kappa  W=1.168e+07  sup U(1+t)^2/W 0.0016  sup V(1+t)^1.5/W 0.0109
+  u=120.00 gap=  5*kappa  W=3.090e+07  sup U(1+t)^2/W 0.0015  sup V(1+t)^1.5/W 0.0103
+  u=120.00 gap= 20*kappa  W=1.603e+08  sup U(1+t)^2/W 0.0009  sup V(1+t)^1.5/W 0.0067
+  u=120.00 gap= 80*kappa  W=1.402e+09  sup U(1+t)^2/W 0.0001  sup V(1+t)^1.5/W 0.0014
+reversed walk: +1.0000 w.p. 0.3691, -0.5850
+  u=  0.05 gap=  1*kappa  W=1.616e+01  sup U(1+t)^2/W 0.0582  sup V(1+t)^1.5/W 0.1281
+  u=  0.05 gap=  2*kappa  W=7.402e+01  sup U(1+t)^2/W 0.0744  sup V(1+t)^1.5/W 0.1268
+  u=  0.05 gap=  5*kappa  W=7.487e+02  sup U(1+t)^2/W 0.0973  sup V(1+t)^1.5/W 0.1655
+  u=  0.05 gap= 20*kappa  W=3.684e+04  sup U(1+t)^2/W 0.0586  sup V(1+t)^1.5/W 0.1204
+  u=  0.05 gap= 80*kappa  W=2.194e+06  sup U(1+t)^2/W 0.0018  sup V(1+t)^1.5/W 0.0114
+  u=  0.50 gap=  1*kappa  W=3.363e+01  sup U(1+t)^2/W 0.0540  sup V(1+t)^1.5/W 0.0984  (A5) interior*t^2/W at t=400: 0.0497
+  u=  0.50 gap=  2*kappa  W=1.370e+02  sup U(1+t)^2/W 0.0745  sup V(1+t)^1.5/W 0.1256  (A5) interior*t^2/W at t=400: 0.0686
+  u=  0.50 gap=  5*kappa  W=1.224e+03  sup U(1+t)^2/W 0.0951  sup V(1+t)^1.5/W 0.1619  (A5) interior*t^2/W at t=400: 0.0877
+  u=  0.50 gap= 20*kappa  W=5.478e+04  sup U(1+t)^2/W 0.0559  sup V(1+t)^1.5/W 0.1155  (A5) interior*t^2/W at t=400: 0.0528
+  u=  0.50 gap= 80*kappa  W=3.167e+06  sup U(1+t)^2/W 0.0017  sup V(1+t)^1.5/W 0.0110
+  u=  2.00 gap=  1*kappa  W=1.654e+02  sup U(1+t)^2/W 0.1469  sup V(1+t)^1.5/W 0.2473  (A5) interior*t^2/W at t=400: 0.1356
+  u=  2.00 gap=  2*kappa  W=5.380e+02  sup U(1+t)^2/W 0.1601  sup V(1+t)^1.5/W 0.2703  (A5) interior*t^2/W at t=400: 0.1478
+  u=  2.00 gap=  5*kappa  W=3.617e+03  sup U(1+t)^2/W 0.1736  sup V(1+t)^1.5/W 0.2974  (A5) interior*t^2/W at t=400: 0.1607
+  u=  2.00 gap= 20*kappa  W=1.244e+05  sup U(1+t)^2/W 0.0924  sup V(1+t)^1.5/W 0.1947  (A5) interior*t^2/W at t=400: 0.0875
+  u=  2.00 gap= 80*kappa  W=6.557e+06  sup U(1+t)^2/W 0.0029  sup V(1+t)^1.5/W 0.0188
+  u=  8.00 gap=  1*kappa  W=2.957e+03  sup U(1+t)^2/W 0.2091  sup V(1+t)^1.5/W 0.3622  (A5) interior*t^2/W at t=400: 0.1962
+  u=  8.00 gap=  2*kappa  W=7.350e+03  sup U(1+t)^2/W 0.2072  sup V(1+t)^1.5/W 0.3612  (A5) interior*t^2/W at t=400: 0.1945
+  u=  8.00 gap=  5*kappa  W=3.129e+04  sup U(1+t)^2/W 0.1936  sup V(1+t)^1.5/W 0.3464  (A5) interior*t^2/W at t=400: 0.1824
+  u=  8.00 gap= 20*kappa  W=5.771e+05  sup U(1+t)^2/W 0.0828  sup V(1+t)^1.5/W 0.1903  (A5) interior*t^2/W at t=400: 0.0792
+  u=  8.00 gap= 80*kappa  W=2.244e+07  sup U(1+t)^2/W 0.0030  sup V(1+t)^1.5/W 0.0200
+  u= 30.00 gap=  1*kappa  W=1.018e+05  sup U(1+t)^2/W 0.0762  sup V(1+t)^1.5/W 0.1778  (A5) interior*t^2/W at t=400: 0.0738
+  u= 30.00 gap=  2*kappa  W=2.188e+05  sup U(1+t)^2/W 0.0722  sup V(1+t)^1.5/W 0.1707  (A5) interior*t^2/W at t=400: 0.0699
+  u= 30.00 gap=  5*kappa  W=6.687e+05  sup U(1+t)^2/W 0.0606  sup V(1+t)^1.5/W 0.1502  (A5) interior*t^2/W at t=400: 0.0586
+  u= 30.00 gap= 20*kappa  W=5.773e+06  sup U(1+t)^2/W 0.0226  sup V(1+t)^1.5/W 0.0739
+  u= 30.00 gap= 80*kappa  W=1.171e+08  sup U(1+t)^2/W 0.0013  sup V(1+t)^1.5/W 0.0103
+  u=120.00 gap=  1*kappa  W=5.727e+06  sup U(1+t)^2/W 0.0016  sup V(1+t)^1.5/W 0.0111
+  u=120.00 gap=  2*kappa  W=1.168e+07  sup U(1+t)^2/W 0.0016  sup V(1+t)^1.5/W 0.0109
+  u=120.00 gap=  5*kappa  W=3.090e+07  sup U(1+t)^2/W 0.0015  sup V(1+t)^1.5/W 0.0103
+  u=120.00 gap= 20*kappa  W=1.603e+08  sup U(1+t)^2/W 0.0009  sup V(1+t)^1.5/W 0.0067
+  u=120.00 gap= 80*kappa  W=1.402e+09  sup U(1+t)^2/W 0.0001  sup V(1+t)^1.5/W 0.0014
+
+OVERALL (t <= 400, all starts, both directions): sup U(1+t)^2/W = 0.2277, sup V(1+t)^1.5/W = 0.3930, min (A5) interior*t^2/W = 0.0497

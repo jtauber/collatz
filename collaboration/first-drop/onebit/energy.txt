@@ -1,0 +1,26 @@
+g w 1 1 even [1, 0, 0, -1] odd [0, -1, 1, 0] Gram [2, -1, 0, 1]
+g w 1 3 even [1, -1, 0, 0] odd [0, 0, 1, 1] Gram [2, 1, 0, -1]
+g w 3 1 even [1, -1, 0, 0] odd [0, 0, -1, -1] Gram [2, 1, 0, -1]
+g w 3 3 even [0, -1, 1, 0] odd [-1, -2, -2, -1] Gram [10, 7, 0, -7]
+energy n x/B bit 24 1/2 0 65614 > 18846
+orientation n x/B bit j margin 24 1/2 0 0 93
+orientation n x/B bit j margin 24 1/2 0 1 67
+orientation n x/B bit j margin 24 1/2 0 2 1
+energy n x/B bit 24 1/2 1 92366 > 83878
+orientation n x/B bit j margin 24 1/2 1 0 113
+orientation n x/B bit j margin 24 1/2 1 3 50
+orientation n x/B bit j margin 37 0/1 0 3 992
+orientation n x/B bit j margin 43 0/1 0 2 2884
+energy n x/B bit 51 0/1 0 15508011923434 > 2127597677594
+orientation n x/B bit j margin 51 0/1 0 0 323785
+orientation n x/B bit j margin 51 0/1 0 1 388092
+orientation n x/B bit j margin 51 0/1 0 2 846574
+orientation n x/B bit j margin 51 0/1 0 3 367393
+energy n x/B bit 51 0/1 1 4531576506344 > 569123542844
+orientation n x/B bit j margin 51 0/1 1 3 417494
+energy n x/B bit 62 1/2 0 2158867532355778 > 930031519456502
+orientation n x/B bit j margin 62 1/2 0 1 4842561
+orientation n x/B bit j margin 62 1/2 0 2 6557216
+energy n x/B bit 70 0/1 0 100957767667802406 > 75773466310709338
+orientation n x/B bit j margin 70 0/1 0 1 69409400
+energy [24, 51, 62, 70] orientation [24, 37, 43, 51, 62, 70]

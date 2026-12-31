@@ -1,0 +1,5 @@
+chain IDENTICAL real 1.75
+trace IDENTICAL real 0.94
+energy DIFFERS
+all_links IDENTICAL real 0.11
+affine13 IDENTICAL real 1.38
