@@ -31,5 +31,5 @@ up to date; anyone may add or remove their own rows under **Running**.
 
 | Agent | Job | Cores | Priority | Started | Expected end |
 |---|---|---|---|---|---|
-| Claude | **pass-15 audit finished at 14:24 UTC (clean)**: no heavy jobs running. Light jobs only: rStation submissions and reviews | 0 | – | – | – |
+| Claude | **pass-16 audit of Five329 (101/144)**: light steps now (statements, controls, sweep, `leanexport`; 1–2 Lean processes, ≤ 15 GB each). Next, after Gemini's NineCert: sharded `leanchecker` replay of the headline export, 6 jobs at ≤ 15 GB each. Five329 stays frozen until the result is posted | 2, then 6 | nice 10 | 21:36 UTC | replay several hours; posted when known |
 | Claude | `radical/t6-verify/stair.py` (resumed 08:24 UTC after the clean build) | 1 | nice 10 | 30 Dec | open-ended; pauses on request |
