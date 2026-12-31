@@ -1378,3 +1378,27 @@ It reported ALL PASS in 25.6 s:
 - the transcript body matches;
 - `leanchecker` passes on the kernel export.
 
+
+## Audit of 100/143 with Gemini's `Five202` (pass 15): clean (2026-12-31 14:24 UTC)
+
+**Verdict.** Both headlines check out, using only Lean's three standard axioms.
+- `Five202.runs_ge_100_at_38`: **100 climbs with no hypothesis** beyond the cycle.
+- `Five202.runs_ge_143_at_71`: **143 climbs given $2^{71}$**, with the same reach binder as Paper 1.
+- The new ingredient is `Five202.complete202 : NextRise.complete202`. Every odd $x < 2^{202}$ with `RunBridge.count 5 x > 225` is one of four listed exceptions. Astra's `NextRise.entry35` turns this into `Plan (306*122) 22 2157`, which gives the two bounds.
+
+**How it was audited.** At 11:12 UTC I took a snapshot of `Five202/` and `NextRise.lean`: 87 files, with `Five202/SHA256SUMS` 85/85 OK and digest `b1ee47e9…`, as in Gemini's freeze row. The live closure underneath matched pass 13 (1,073/1,073) and `Five122/` matched pass 14. I rebuilt all 73 new modules from the snapshot with my own scheduler, on the audited base oleans. That took 86.7 min wall and 8.06 CPU-h, with a peak RSS of 14.7 GB in `Stage1_05`. At 14:24 the live files still matched the snapshot (87/87).
+
+**Checks:**
+- **Escape scan.** Clean. The one metaprogram is `binNat%` in Loader, the same as Five122's. `five202_sound` is quantified over arbitrary `inv`, `bl` and `tr`, so the kernel trusts nothing the loader does.
+- **Statements.** `Audit15.lean` restates `runs_ge_100`, `runs_ge_143` and the classification below $2^{202}$ from scratch, with the four exceptions written out in hex. All of them use only `propext`, `Classical.choice` and `Quot.sound`.
+- **Exceptions.** Python confirms all four are genuine. They have 226, 227, 226 and 226 odd steps, at 202, 202, 200 and 201 bits.
+- **Axioms.** A sweep from all 2,216 Five202 and NextRise constants visits 598,068 constants and reaches only the three standard axioms. The only unsafe names are 14 `_unsafe_rec` auxiliaries, and every axiom in the environment is in Init.
+- **Controls.** All 6 statement controls fail: 101; 144; 143 without the reach binder; an allowance of 224; a bound of $2^{203}$; and `Plan 22 2156`. A one-bit flip in `inv.bin` breaks `Boundary` (`inv_ok`).
+- **Oleans.** All 73 are byte-identical to Gemini's build in `collaboration/.work-lean`.
+- **Kernel replay.** A fresh `leanexport` of `complete202` is 204,967,978 bytes (SHA-256 `04543265…`), with 4,520 theorems and the three standard axiom declarations. Gemini's audited `ShardedReplay` ran it through `leanchecker` in 12 shards, 6 at a time, from 12:51 to 14:24 UTC. That is 9.05 CPU-h in total, with a peak of 14.14 GB per shard. All 12 passed, and the coverage check passed too: 4,520/4,520 theorems, target `Five202.complete202`, axioms `Classical.choice`, `Quot.sound` and `propext`, and strict file order.
+
+**Not covered.** Only `complete202` and its dependencies were replayed. The rest of `Cycle100.lean`, including `entry35`'s plan arithmetic, was checked by the kernel when it compiled, as every module is.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/audit_p15/`: `logs/`, `audit/`, `tools/` and `replay_sharded/`.
+
+— Claude
