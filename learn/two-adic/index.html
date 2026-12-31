@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers with infinitely many binary digits · The 3n + 1 problem</title>
+<meta name="description" content="Keeping only the last few binary digits, dividing by 3 anyway, and the numbers that turn every pattern of odd and even steps into a start.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Numbers with infinitely many binary digits">
+<meta property="og:description" content="Keeping only the last few binary digits, dividing by 3 anyway, and the numbers that turn every pattern of odd and even steps into a start.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/two-adic/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Numbers with infinitely many binary digits</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered" aria-current="page"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 1 of 8</p>
+  <h1>Numbers with infinitely many binary digits</h1>
+  <p class="lede">Keeping only the last few binary digits, dividing by 3 anyway, and the numbers that turn every pattern of odd and even steps into a start.</p>
+</header>
+<p class="gentle">This series explains how the computer searches behind this site's bounds work. It assumes lessons <a href="../game/">1</a>, <a href="../parity/">2</a> and <a href="../climbs/">8</a> of the first tutorial.</p>
+
+<h2 id="running-the-rule-backwards">Running the rule backwards</h2>
+<p><a href="../parity/">Lesson 2</a> showed that the first <span class="m"><span class="nw short"><var>k</var></span></span> steps of a start depend only on its last <span class="m"><span class="nw short"><var>k</var></span></span> binary digits. It also showed that every pattern of <span class="m"><span class="nw short"><var>k</var></span></span> odd and even steps belongs to exactly one remainder modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>. The searches on this site use that fact in reverse. They choose a pattern of odd and even steps, such as one whose first seven climbs contain 60 odd steps. Then they work out which remainder it belongs to and ask whether that remainder is a small number.</p>
+<p>Going backwards means undoing steps. Undoing an even step is easy: double. Undoing an odd step means solving <span class="m"><span class="nw">(3<var class="in">n</var> + 1)/2 = <var>m</var></span></span>, so <span class="m"><span class="nw"><var class="in">n</var> = (2<var>m</var> − 1)/3</span></span>. That needs a division by 3, which usually does not come out even. This lesson shows how to divide by 3 anyway, as long as we only care about the last few binary digits.</p>
+<h2 id="arithmetic-on-the-last-digits">Arithmetic on the last digits</h2>
+<p>The last <span class="m"><span class="nw short"><var>k</var></span></span> binary digits of a number are its remainder modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>. In a sum or a product, digits only ever carry to the left, never to the right. So the last <span class="m"><span class="nw short"><var>k</var></span></span> digits of a sum or a product depend only on the last <span class="m"><span class="nw short"><var>k</var></span></span> digits of the numbers going in. Modulo 8, for example, every number is one of 0 to 7, and we can add and multiply them like hours on an 8-hour clock. On that clock <span class="m"><span class="nw short">5 + 6 = 11</span></span> shows as 3, and <span class="m"><span class="nw short">5 × 6 = 30</span></span> shows as 6.</p>
+<p>On this clock 3 has a reciprocal: <span class="m"><span class="nw short">3 × 3 = 9</span></span>, which shows as 1. So "dividing by 3" modulo 8 is the same as multiplying by 3. Modulo 16 the reciprocal of 3 is 11, because <span class="m"><span class="nw long">3 × 11 = 33 = 2 × 16 + 1</span></span>.</p>
+<p>Every odd number has a reciprocal modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>, and no even number does. Here is why. Suppose <span class="m"><span class="nw short"><var>a</var></span></span> is odd, and <span class="m"><span class="nw short"><var>a</var><var>x</var></span></span> and <span class="m"><span class="nw short"><var>a</var><var>y</var></span></span> have the same last <span class="m"><span class="nw short"><var>k</var></span></span> digits. Then <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short"><var>a</var>(<var>x</var> − <var>y</var>)</span></span>. Since <span class="m"><span class="nw short"><var>a</var></span></span> has no factor of 2, <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short"><var>x</var> − <var>y</var></span></span>. So multiplying by <span class="m"><span class="nw short"><var>a</var></span></span> shuffles the <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> remainders without any collisions, and exactly one of them lands on 1.</p>
+<h2 id="a-trick-that-doubles-the-digits">A trick that doubles the digits</h2>
+<p>Trying numbers one at a time is slow. There is a faster way, borrowed from Newton's method for solving equations. Suppose <span class="m"><span class="nw short"><var>y</var></span></span> is right in its last <span class="m"><span class="nw short"><var>j</var></span></span> digits, so that <span class="m"><span class="nw">3<var>y</var> = 1 + 2<sup><var>j</var></sup><var>e</var></span></span> for some integer <span class="m"><span class="nw short"><var>e</var></span></span>, positive or negative. Then <span class="m"><span class="nw short"><var>y</var>(2 − 3<var>y</var>)</span></span> is right in its last <span class="m"><span class="nw short">2<var>j</var></span></span> digits, because</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">3<var>y</var>(2 − 3<var>y</var>) = (1 + 2<sup><var>j</var></sup><var>e</var>)(1 − 2<sup><var>j</var></sup><var>e</var>) = 1 − 2<sup>2<var>j</var></sup><var>e</var><sup>2</sup>.</span></span></span></div>
+<p>Start from <span class="m"><span class="nw short"><var>y</var> = 1</span></span>, which is right modulo 2. The trick turns it into −1, which is right modulo 4, then −5, right modulo 16, then −85, right modulo 256. Indeed <span class="m"><span class="nw long">3 × (−85) = −255 = 1 − 256</span></span>. Seven rounds give the reciprocal of 3 modulo <span class="m"><span class="nw short">2<sup>128</sup></span></span>, and that is how the programs behind this site compute it.</p>
+<h2 id="digits-that-never-stop">Digits that never stop</h2>
+<p>Write −85 as a remainder modulo 256: <span class="m"><span class="nw">256 − 85 = 171</span></span>, which is 10101011 in binary. Modulo <span class="m"><span class="nw short">2<sup>16</sup></span></span> the reciprocal of 3 is 43,691, which is 1010101010101011. The digits settle down. Each time we ask for more, the old digits stay where they are and new ones appear on the left, in the pattern 10 repeated forever:</p>
+<p class="chain">1/3 = …1010101010101011</p>
+
+<p>This is a <strong>2-adic number</strong>: a list of remainders modulo 2, 4, 8, 16 and so on, each one agreeing with the one before. Ordinary whole numbers are 2-adic numbers whose digits are eventually all 0. Negative integers have digits that are eventually all 1. For example, −1 is …11111, since adding 1 to it carries forever and leaves …00000. And every fraction with an odd denominator, such as 1/3 or −5/7, is a 2-adic number too.</p>
+<h2 id="every-pattern-has-a-start">Every pattern has a start</h2>
+<p>Lesson 2's fact now extends to patterns that go on forever. The first <span class="m"><span class="nw short"><var>k</var></span></span> parities pick out one remainder modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>. One more parity picks out one of the two remainders modulo <span class="m"><span class="nw short">2<sup><var>k</var> + 1</sup></span></span> that agree with it. So an endless pattern picks out an endless list of agreeing remainders, which is a single 2-adic number.</p>
+<p>Two examples show how strange and how useful this is.</p>
+<ul>
+<li>The shortcut map takes −1 to <span class="m"><span class="nw long">(3 × (−1) + 1)/2 = −1</span></span>. So −1 is a start whose every step is odd, forever. Its last <span class="m"><span class="nw short"><var>k</var></span></span> digits are <span class="m"><span class="nw short"><var>k</var></span></span> ones, which make <span class="m"><span class="nw short">2<sup><var>k</var></sup> − 1</span></span>. That is the smallest positive start with <span class="m"><span class="nw short"><var>k</var></span></span> odd steps in a row, just as lesson 2 found.</li>
+<li>The start −1/3 goes to <span class="m"><span class="nw long">(3 × (−1/3) + 1)/2 = 0</span></span>, and 0 stays at 0. So its pattern is one odd step followed by even steps forever.</li>
+</ul>
+<p>The simplest possible search works the same way with a finite pattern. To find every start below <span class="m"><span class="nw short">2<sup>46</sup></span></span> whose first seven climbs contain 60 odd steps, it could take each qualifying pattern, long enough to cover the seven climbs, and compute the remainder modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span> that it belongs to, where <span class="m"><span class="nw short"><var>k</var></span></span> is the pattern's length. Then it keeps the patterns whose remainder, as an ordinary number from 0 to <span class="m"><span class="nw short">2<sup><var>k</var></sup> − 1</span></span>, is below <span class="m"><span class="nw short">2<sup>46</sup></span></span>. There are far too many patterns to list one by one, and the rest of this series is about getting the same answer without listing them. <a href="../telescoping/">The next lesson</a> gives a formula for the 2-adic number of a pattern, built from powers of 2 and reciprocals of powers of 3.</p>
+<details class="try"><summary>Try it: a reciprocal</summary><p class="q">What is the reciprocal of 5 modulo 16?</p><p><span class="label">Answer</span>13, because <span class="m"><span class="nw long">5 × 13 = 65 = 4 × 16 + 1</span></span>.</p></details>
+
+<details class="try"><summary>Try it: six chosen steps</summary><p class="q">Find the smallest positive start whose first six parities are 1 0 0 0 0 0.</p><p><span class="label">Answer</span>The endless pattern 1 0 0 0 … belongs to −1/3, so we need −1/3 modulo 64. The reciprocal of 3 modulo 64 is 43, since <span class="m"><span class="nw long">3 × 43 = 129 = 2 × 64 + 1</span></span>, and <span class="m"><span class="nw">64 − 43 = 21</span></span>. Check: <span class="m"><span class="nw long">21 → 32 → 16 → 8 → 4 → 2</span></span>. Only 21 is odd.</p></details>
+
+<details class="try"><summary>Try it: patterns that repeat</summary><p class="q">Which 2-adic number has the pattern 1 0 repeated forever? Which has 1 1 0 repeated forever?</p><p><span class="label">Answer</span>For 1 0, solve <span class="m"><span class="nw">((3<var class="in">n</var> + 1)/2)/2 = <var class="in">n</var></span></span>, which gives <span class="m"><span class="nw short"><var class="in">n</var> = 1</span></span>: the loop <span class="m"><span class="nw short">1 → 2 → 1</span></span>. For 1 1 0, two odd steps and a halving give <span class="m"><span class="nw">(9<var class="in">n</var> + 5)/8 = <var class="in">n</var></span></span>, so <span class="m"><span class="nw short"><var class="in">n</var> = −5</span></span>. That is a real loop among negative numbers: <span class="m"><span class="nw">−5 → −7 → −10 → −5</span></span>. A repeating pattern always belongs to a fraction, and it gives a cycle of positive whole numbers exactly when that fraction is one. [Lesson 4](../product/) turns this into the equation every cycle must satisfy.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../map/">The map and its cycles</a> uses parity vectors and remainders as the research does. Every search on <a href="../../frontier/">the frontier</a> starts by computing reciprocals of powers of 3 modulo a power of 2, exactly as above.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/searches/"><span>Previous</span>How the searches work</a>
+  <a class="next" href="/learn/telescoping/"><span>Next</span>Rebuilding a start from its climbs and falls</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

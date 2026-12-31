@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a small gap to a big cycle · The 3n + 1 problem</title>
+<meta name="description" content="Two neighbouring fractions with a cross product of 1 turn an upper bound on the gap into a lower bound on the number of odd steps, one convergent at a time.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="From a small gap to a big cycle">
+<meta property="og:description" content="Two neighbouring fractions with a cross product of 1 turn an upper bound on the gap into a lower bound on the number of odd steps, one convergent at a time.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/small-gap/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">From a small gap to a big cycle</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered" aria-current="page"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 6 of 8</p>
+  <h1>From a small gap to a big cycle</h1>
+  <p class="lede">Two neighbouring fractions with a cross product of 1 turn an upper bound on the gap into a lower bound on the number of odd steps, one convergent at a time.</p>
+</header>
+<h2 id="two-facts-to-play-against-each-other">Two facts to play against each other</h2>
+<p>As in <a href="../few-climbs/">lesson 9</a> of the first tutorial, a cycle with <span class="m"><span class="nw short"><var>N</var></span></span> steps, <span class="m"><span class="nw short"><var>K</var></span></span> of them odd, has a gap</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ = <var>N</var> ln 2 − <var>K</var> ln 3</span></span></span></div>
+<p>which is positive and adds up what its odd members cost, as in <a href="../cost/">lesson 5</a>. That lesson's methods bound Λ from above: if the starts are high, Λ is tiny. This lesson turns a small Λ into a large <span class="m"><span class="nw short"><var>K</var></span></span>. Then a large <span class="m"><span class="nw short"><var>K</var></span></span> forces more of the starts to be high, which makes the bound on Λ smaller still. Repeating this pushes <span class="m"><span class="nw short"><var>K</var></span></span> up in jumps.</p>
+<h2 id="two-neighbouring-fractions">Two neighbouring fractions</h2>
+<p>Write <span class="m"><span class="nw long">λ(<var>a</var>, <var>b</var>) = <var>a</var> ln 2 − <var>b</var> ln 3</span></span> for any pair of whole numbers. Take two pairs <span class="m"><span class="nw short">(<var>A</var>, <var>B</var>)</span></span> and <span class="m"><span class="nw short">(<var>C</var>, <var>D</var>)</span></span> with these properties:</p>
+<ul>
+<li>they are on opposite sides of the line: <span class="m"><span class="nw">λ(<var>A</var>, <var>B</var>) &gt; 0</span></span> and <span class="m"><span class="nw">λ(<var>C</var>, <var>D</var>) &lt; 0</span></span>;</li>
+<li>their cross product is 1: <span class="m"><span class="nw short"><var>A</var><var>D</var> − <var>B</var><var>C</var> = 1</span></span>.</li>
+</ul>
+<p>Neighbouring convergents of <span class="m"><span class="nw short">log₂ 3</span></span> always have both properties, as in <a href="../fractions/">lesson 6</a> of the first tutorial. For example <span class="m"><span class="nw">(<var>A</var>, <var>B</var>) = (8, 5)</span></span> and <span class="m"><span class="nw">(<var>C</var>, <var>D</var>) = (19, 12)</span></span>: <span class="m"><span class="nw long">8 × 12 − 5 × 19 = 1</span></span>, <span class="m"><span class="nw">λ(8, 5) ≈ 0.0521</span></span> and <span class="m"><span class="nw long">λ(19, 12) ≈ −0.0136</span></span>.</p>
+<p>Because the cross product is 1, every pair <span class="m"><span class="nw short">(<var>N</var>, <var>K</var>)</span></span> can be written in exactly one way as</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(<var>N</var>, <var>K</var>) = <var>u</var>(<var>A</var>, <var>B</var>) + <var>v</var>(<var>C</var>, <var>D</var>)</span></span></span></div>
+<p>with integers <span class="m"><span class="nw short"><var>u</var> = <var>N</var><var>D</var> − <var>K</var><var>C</var></span></span> and <span class="m"><span class="nw short"><var>v</var> = <var>A</var><var>K</var> − <var>B</var><var>N</var></span></span>, which may be negative. And λ is additive, so</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ = <var>u</var> λ(<var>A</var>, <var>B</var>) + <var>v</var> λ(<var>C</var>, <var>D</var>)</span></span></span></div>
+<h2 id="the-jump">The jump</h2>
+<p>Now suppose that <span class="m"><span class="nw">Λ &lt; λ(<var>A</var>, <var>B</var>)</span></span>. Which <span class="m"><span class="nw short"><var>u</var></span></span> and <span class="m"><span class="nw short"><var>v</var></span></span> are possible?</p>
+<ul>
+<li>If <span class="m"><span class="nw short"><var>v</var> ≤ 0</span></span>, the second term is not negative. Since <span class="m"><span class="nw short"><var>N</var> = <var>u</var><var>A</var> + <var>v</var><var>C</var></span></span> is positive, <span class="m"><span class="nw short"><var>u</var></span></span> must be at least 1, so <span class="m"><span class="nw short">Λ ≥ λ(<var>A</var>, <var>B</var>)</span></span>. That is ruled out.</li>
+<li>So <span class="m"><span class="nw short"><var>v</var> ≥ 1</span></span>. The second term is then negative, and Λ is positive, so <span class="m"><span class="nw short"><var>u</var></span></span> is at least 1 as well.</li>
+</ul>
+<p>Then <span class="m"><span class="nw long"><var>K</var> = <var>u</var><var>B</var> + <var>v</var><var>D</var> ≥ <var>B</var> + <var>D</var></span></span>. <strong>A gap smaller than <span class="m"><span class="nw short">λ(<var>A</var>, <var>B</var>)</span></span> forces at least <span class="m"><span class="nw short"><var>B</var> + <var>D</var></span></span> odd steps.</strong> Here <span class="m"><span class="nw short"><var>B</var> + <var>D</var></span></span> is the denominator of the fraction <span class="m"><span class="nw">(<var>A</var> + <var>C</var>)/(<var>B</var> + <var>D</var>)</span></span>, which lies between the two. With neighbouring convergents of <span class="m"><span class="nw short">log₂ 3</span></span>, each use of the argument moves <span class="m"><span class="nw short"><var>K</var></span></span> past the next fraction in a sequence that closes in on <span class="m"><span class="nw short">log₂ 3</span></span>, roughly one convergent at a time.</p>
+<p>The convergents grow very unevenly. Their denominators run 1, 1, 2, 5, 12, 41, 53, 306, 665, 15,601, …, and much later 397,573,379, then 6,189,245,291 and 6,586,818,670, then 65,470,613,321 and 137,528,045,312. A single step can multiply <span class="m"><span class="nw short"><var>K</var></span></span> by almost ten.</p>
+<h2 id="allowing-for-multiples">Allowing for multiples</h2>
+<p>Sometimes the bound on Λ is not quite below <span class="m"><span class="nw short">λ(<var>A</var>, <var>B</var>)</span></span>, but below a small multiple <span class="m"><span class="nw short"><var>R</var> λ(<var>A</var>, <var>B</var>)</span></span>. Suppose also that <span class="m"><span class="nw short"><var>D</var></span></span> is at least <span class="m"><span class="nw short">(<var>R</var> − 1)<var>B</var></span></span>. A negative <span class="m"><span class="nw short"><var>v</var></span></span> is still impossible: then <span class="m"><span class="nw short"><var>u</var><var>B</var> = <var>K</var> − <var>v</var><var>D</var></span></span> is more than <span class="m"><span class="nw short"><var>D</var></span></span>, which is at least <span class="m"><span class="nw short">(<var>R</var> − 1)<var>B</var></span></span>, so <span class="m"><span class="nw short"><var>u</var> ≥ <var>R</var></span></span> and Λ would be at least <span class="m"><span class="nw short"><var>R</var> λ(<var>A</var>, <var>B</var>)</span></span>. So either <span class="m"><span class="nw short"><var>v</var> ≥ 1</span></span>, and <span class="m"><span class="nw short"><var>K</var> ≥ <var>B</var> + <var>D</var></span></span> as before, or <span class="m"><span class="nw short"><var>v</var> = 0</span></span> and <span class="m"><span class="nw short"><var>u</var> &lt; <var>R</var></span></span>. In the second case <span class="m"><span class="nw short">(<var>N</var>, <var>K</var>)</span></span> is exactly <span class="m"><span class="nw short"><var>u</var></span></span> times <span class="m"><span class="nw short">(<var>A</var>, <var>B</var>)</span></span>. That fixes the numbers of steps and odd steps; it does not mean the cycle repeats a shorter one. If <span class="m"><span class="nw short"><var>u</var> ≥ 2</span></span>, the cycle has at least <span class="m"><span class="nw short">2<var>B</var></span></span> odd steps, and that larger <span class="m"><span class="nw short"><var>K</var></span></span> gives a smaller bound on Λ, which finishes it off. Lean's version of this is <code>jump_or_multiple</code> in <code>Shapes.lean</code>.</p>
+<h2 id="the-one-shape-left">The one shape left</h2>
+<p>In Paper 1 the jumps run like this. The floor at <span class="m"><span class="nw short">2<sup>38</sup></span></span> and the charge of lesson 5 give <span class="m"><span class="nw"><var>K</var> ≥ 397,573,379</span></span>. With that, the methods of <a href="../high-arcs/">lesson 7</a> bring the bound on Λ below <span class="m"><span class="nw short">9λ(<var>A</var>, <var>B</var>)</span></span>, where</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(<var>A</var>, <var>B</var>) = (10,439,860,591, 6,586,818,670)</span></span></span></div>
+<p>is a convergent of <span class="m"><span class="nw short">log₂ 3</span></span>. Its neighbour is <span class="m"><span class="nw long">(<var>C</var>, <var>D</var>) = (103,768,467,013, 65,470,613,321)</span></span>. That leaves three cases.</p>
+<ul>
+<li><span class="m"><span class="nw short">(<var>N</var>, <var>K</var>)</span></span> is <span class="m"><span class="nw short">2(<var>A</var>, <var>B</var>)</span></span>, <span class="m"><span class="nw short">3(<var>A</var>, <var>B</var>)</span></span>, and so on up to <span class="m"><span class="nw short">8(<var>A</var>, <var>B</var>)</span></span>. These have at least <span class="m"><span class="nw short">2<var>B</var></span></span> odd steps, and a second test with that larger <span class="m"><span class="nw short"><var>K</var></span></span> rules them out.</li>
+<li><span class="m"><span class="nw long"><var>K</var> ≥ <var>B</var> + <var>D</var> = 6,586,818,670 + 65,470,613,321 = 72,057,431,991</span></span>. From there the jumps continue until <span class="m"><span class="nw short"><var>K</var></span></span> would have to exceed the upper bound from Baker's method, in <a href="../few-climbs/">lesson 9</a> of the first tutorial. So no such cycle exists.</li>
+<li><span class="m"><span class="nw short">(<var>N</var>, <var>K</var>)</span></span> is exactly <span class="m"><span class="nw short">(<var>A</var>, <var>B</var>)</span></span>. Then Λ is exactly <span class="m"><span class="nw short">λ(<var>A</var>, <var>B</var>)</span></span>, and there is nothing to jump over.</li>
+</ul>
+<p>The last case is the resisting shape of lesson 5. It is why that lesson's bill had to come in below <span class="m"><span class="nw long">2<sup>38</sup>λ(<var>A</var>, <var>B</var>) = 2.78262…</span></span>.</p>
+<details class="try"><summary>Try it: splitting a pair</summary><p class="q">Write <span class="m"><span class="nw short">(27, 17)</span></span> as <span class="m"><span class="nw long"><var>u</var>(8, 5) + <var>v</var>(19, 12)</span></span>.</p><p><span class="label">Answer</span><span class="m"><span class="nw long"><var>u</var> = 27 × 12 − 17 × 19 = 1</span></span> and <span class="m"><span class="nw long"><var>v</var> = 8 × 17 − 5 × 27 = 1</span></span>. So <span class="m"><span class="nw long">(27, 17) = (8, 5) + (19, 12)</span></span>, and indeed <span class="m"><span class="nw long">λ(27, 17) = λ(8, 5) + λ(19, 12) ≈ 0.0386</span></span>.</p></details>
+
+<details class="try"><summary>Try it: the trivial cycle</summary><p class="q">The cycle <span class="m"><span class="nw short">1 → 2 → 1</span></span> of the shortcut map has <span class="m"><span class="nw short"><var>N</var> = 2</span></span> and <span class="m"><span class="nw short"><var>K</var> = 1</span></span>. What is Λ, and is it below <span class="m"><span class="nw short">λ(8, 5)</span></span>?</p><p><span class="label">Answer</span><span class="m"><span class="nw long">Λ = 2 ln 2 − ln 3 = ln(4/3) ≈ 0.288</span></span>, which is the cost <span class="m"><span class="nw short">ln(1 + 1/3)</span></span> of its one odd member. It is far above <span class="m"><span class="nw">λ(8, 5) ≈ 0.052</span></span>, so the jump says nothing. Low members make Λ large, which is why the floor matters.</p></details>
+
+<details class="try"><summary>Try it: the first jump</summary><p class="q">What is the smallest <span class="m"><span class="nw short"><var>K</var></span></span> for which some <span class="m"><span class="nw short"><var>N</var></span></span> gives <span class="m"><span class="nw long">0 &lt; Λ &lt; λ(8, 5)</span></span>?</p><p><span class="label">Answer</span>The jump says <span class="m"><span class="nw"><var>K</var> ≥ 5 + 12 = 17</span></span>, and 17 is attained: <span class="m"><span class="nw">λ(27, 17) ≈ 0.0386</span></span>. For each smaller <span class="m"><span class="nw short"><var>K</var></span></span>, the best <span class="m"><span class="nw short"><var>N</var></span></span> is the smallest one that makes Λ positive, and in every case that Λ is at least <span class="m"><span class="nw short">λ(8, 5)</span></span>.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Paper 1, Section 5.1, gives every jump with its bound on Λ (<code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>). <a href="../../frontier/#one-shape-left">The frontier</a> tells how the resisting shape was found.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/cost/"><span>Previous</span>What a cycle costs</a>
+  <a class="next" href="/learn/high-arcs/"><span>Next</span>Pigeonholes and high arcs</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

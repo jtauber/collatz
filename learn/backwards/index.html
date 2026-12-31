@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching backwards · The 3n + 1 problem</title>
+<meta name="description" content="A climb that lands low leaves a fingerprint, a power of 3 dividing a number built from where it lands. Checking billions of possible falls at once, one residue per stride, bounds the climb without knowing where it started.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Searching backwards">
+<meta property="og:description" content="A climb that lands low leaves a fingerprint, a power of 3 dividing a number built from where it lands. Checking billions of possible falls at once, one residue per stride, bounds the climb without knowing where it started.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/backwards/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Searching backwards</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered" aria-current="page"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 8 of 8</p>
+  <h1>Searching backwards</h1>
+  <p class="lede">A climb that lands low leaves a fingerprint, a power of 3 dividing a number built from where it lands. Checking billions of possible falls at once, one residue per stride, bounds the climb without knowing where it started.</p>
+</header>
+<h2 id="the-climb-just-before-a-low-start">The climb just before a low start</h2>
+<p><a href="../high-arcs/">Lesson 7</a> cut cycles just before a low start. The climb that lands at that low start can be long, and the forward envelopes of <a href="../envelopes/">lesson 4</a> cannot bound it, because they need to know that the climb starts low, and this one may start high. So we bound it from the other end, from where it lands.</p>
+<h2 id="a-fingerprint">A fingerprint</h2>
+<p><a href="../climbs/">Lesson 8</a> of the first tutorial showed that a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps from <span class="m"><span class="nw"><var>x</var> = <var>a</var> · 2<sup><var>k</var></sup> − 1</span></span> ends at <span class="m"><span class="nw short"><var>a</var> · 3<sup><var>k</var></sup> − 1</span></span>. Suppose <span class="m"><span class="nw short"><var>l</var></span></span> halvings then take it to <span class="m"><span class="nw short"><var>t</var></span></span>, the start of the next climb. Then <span class="m"><span class="nw"><var>a</var> · 3<sup><var>k</var></sup> − 1 = 2<sup><var>l</var></sup><var>t</var></span></span>, so</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>l</var></sup><var>t</var> + 1 = <var>a</var> · 3<sup><var>k</var></sup></span></span></span></div>
+<p><strong>If a climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps is followed by <span class="m"><span class="nw short"><var>l</var></span></span> halvings to <span class="m"><span class="nw short"><var>t</var></span></span>, then <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span>.</strong> This involves only <span class="m"><span class="nw short"><var>t</var></span></span> and <span class="m"><span class="nw short"><var>l</var></span></span>, not the start of the climb.</p>
+<p>For example, <span class="m"><span class="nw">7 → 11 → 17 → 26</span></span> is a climb of three odd steps, and one halving lands at 13. Indeed <span class="m"><span class="nw long">2 × 13 + 1 = 27 = 3<sup>3</sup></span></span>.</p>
+<h2 id="turning-it-round">Turning it round</h2>
+<p>Now fix <span class="m"><span class="nw short"><var>k</var></span></span> and ask which landings are possible. Dividing by <span class="m"><span class="nw short">2<sup><var>l</var></sup></span></span> modulo <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span>, the condition says <span class="m"><span class="nw short"><var>t</var> ≡ −1/2<sup><var>l</var></sup></span></span> modulo <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span>. For each <span class="m"><span class="nw short"><var>l</var></span></span> there is exactly one remainder that <span class="m"><span class="nw short"><var>t</var></span></span> must have. If the smallest number with that remainder is larger than every landing we care about, then no climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps can be followed by exactly <span class="m"><span class="nw short"><var>l</var></span></span> halvings to such a landing.</p>
+<p>For <span class="m"><span class="nw short"><var>k</var> = 3</span></span>, the required remainders modulo 27 for <span class="m"><span class="nw"><var>l</var> = 0, 1, 2, …</span></span> are 26, 13, 20, 10, 5, 16, 8, 4, 2, 1, 14, … and they repeat every 18 values of <span class="m"><span class="nw short"><var>l</var></span></span>. So a climb of three odd steps can land at 1 only after 9 halvings, or 27, or 45, and so on. Indeed <span class="m"><span class="nw long">151 → 227 → 341 → 512</span></span>, and nine halvings take 512 to 1.</p>
+<h2 id="how-many-halvings">How many halvings?</h2>
+<p>The test needs a limit on <span class="m"><span class="nw short"><var>l</var></span></span>. In the resisting shape of <a href="../cost/">lesson 5</a>, a cycle has exactly <span class="m"><span class="nw">10,439,860,591</span></span> steps, and <span class="m"><span class="nw short"><var>l</var></span></span> is less than that. So there are about 10.4 billion values of <span class="m"><span class="nw short"><var>l</var></span></span> to check. For each one, is the required remainder modulo <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span> at least the landing limit?</p>
+<p>With landings below <span class="m"><span class="nw short">2<sup>64</sup></span></span> and <span class="m"><span class="nw short"><var>k</var> = 2,645</span></span>, the answer is yes for every <span class="m"><span class="nw short"><var>l</var></span></span>. A longer climb would make <span class="m"><span class="nw short">3<sup>2645</sup></span></span> divide <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span> as well, so it is ruled out too. So in that shape, <strong>a climb that lands below <span class="m"><span class="nw short">2<sup>64</sup></span></span> has at most 2,644 odd steps</strong>, wherever it started. That is lemma <code>short_landing</code> in <code>Reverse.lean</code>, and it is the backward bound that lesson 7's cuts use.</p>
+<h2 id="one-residue-per-stride">One residue per stride</h2>
+<p>Ten billion multiplications modulo a number of more than 4,000 bits would be slow in Lean's kernel. The proof saves work by grouping the values of <span class="m"><span class="nw short"><var>l</var></span></span> into strides of 4,096. Write <span class="m"><span class="nw short"><var>l</var> = <var>L</var> + <var>i</var></span></span>, with <span class="m"><span class="nw short"><var>L</var></span></span> a multiple of 4,096 and <span class="m"><span class="nw short"><var>i</var></span></span> from 0 to 4,095. Then the condition becomes</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup><var>i</var></sup><var>t</var> ≡ −1/2<sup><var>L</var></sup> mod 3<sup>2645</sup></span></span></span></div>
+<p>The left side is less than <span class="m"><span class="nw short">2<sup>4095 + 64</sup></span></span>, which is smaller than <span class="m"><span class="nw short">3<sup>2645</sup></span></span>, a number with 4,193 binary digits. So the left side must actually equal the remainder on the right, as whole numbers, not just modulo <span class="m"><span class="nw short">3<sup>2645</sup></span></span>. If that remainder is at least <span class="m"><span class="nw short">2<sup>4160</sup></span></span>, no <span class="m"><span class="nw short"><var>i</var></span></span> in the whole stride works. One comparison clears 4,096 values of <span class="m"><span class="nw short"><var>l</var></span></span>. The proof works down through the strides: multiplying the remainder for one stride by <span class="m"><span class="nw short">2<sup>4096</sup></span></span> gives the remainder for the stride before it. That is about 2.55 million comparisons, which the kernel checks in about a minute.</p>
+<p>Why such a large <span class="m"><span class="nw short"><var>k</var></span></span>? A remainder that behaved like a random number below <span class="m"><span class="nw short">3<sup>2645</sup></span></span> would be below <span class="m"><span class="nw short">2<sup>4160</sup></span></span> with probability about <span class="m"><span class="nw short">2<sup>−32</sup></span></span>. Over 2.55 million strides that predicts about 0.0005 failures, so the test should pass, and it did. With a much smaller <span class="m"><span class="nw short"><var>k</var></span></span>, failures would be expected, and the bound would not follow.</p>
+<h2 id="sharper-with-smaller-landings">Sharper with smaller landings</h2>
+<p>Astra has since run the same search with landings below <span class="m"><span class="nw short">2<sup>48</sup></span></span>. The most odd steps is then exactly 50, and only two landings reach it, with <span class="m"><span class="nw"><var>l</var> = 3,070,318,014</span></span> and <span class="m"><span class="nw"><var>l</var> = 8,448,114,174</span></span>. Both landings go on to 1, so on a cycle the bound is 49. A separate check walked through all 10.4 billion values of <span class="m"><span class="nw short"><var>l</var></span></span>, one halving at a time modulo <span class="m"><span class="nw short">3<sup>50</sup></span></span>, and found the same two.</p>
+<p>The idea of bounding the incoming climb backwards is not ours: <a href="https://rstation.ai/problems/collatz/papers/206">rStation paper 206</a> uses it with an analytic bound, as does Ali's launch-gate preprint (<code>Abd0r/collatz-m-cycles-launch-gate</code>). What is new here is the exact finite version, checked in Lean.</p>
+<details class="try"><summary>Try it: a fingerprint</summary><p class="q">Follow 15 through its first climb and fall. What are <span class="m"><span class="nw short"><var>k</var></span></span>, <span class="m"><span class="nw short"><var>l</var></span></span> and <span class="m"><span class="nw short"><var>t</var></span></span>, and does the fingerprint hold?</p><p><span class="label">Answer</span><span class="m"><span class="nw long">15 → 23 → 35 → 53 → 80</span></span> is a climb of <span class="m"><span class="nw short"><var>k</var> = 4</span></span>, and <span class="m"><span class="nw long">80 → 40 → 20 → 10 → 5</span></span> is <span class="m"><span class="nw short"><var>l</var> = 4</span></span> halvings to <span class="m"><span class="nw short"><var>t</var> = 5</span></span>. Indeed <span class="m"><span class="nw long">2<sup>4</sup> × 5 + 1 = 81 = 3<sup>4</sup></span></span>.</p></details>
+
+<details class="try"><summary>Try it: landing at 1</summary><p class="q">Using the list of remainders, can a climb of three odd steps followed by two halvings land at 1?</p><p><span class="label">Answer</span>No. For <span class="m"><span class="nw short"><var>l</var> = 2</span></span> the landing must leave remainder 20 when divided by 27, and 1 does not. Directly: <span class="m"><span class="nw">2<sup>2</sup> × 1 + 1 = 5</span></span>, which 27 does not divide.</p></details>
+
+<details class="try"><summary>Try it: the stride size</summary><p class="q">Why can the strides not be much longer than 4,096 with <span class="m"><span class="nw short"><var>k</var> = 2,645</span></span>?</p><p><span class="label">Answer</span>The trick needs <span class="m"><span class="nw">2<sup><var>i</var></sup><var>t</var> &lt; 3<sup>2645</sup></span></span> for every <span class="m"><span class="nw short"><var>i</var></span></span> in the stride and every landing below <span class="m"><span class="nw short">2<sup>64</sup></span></span>. Since <span class="m"><span class="nw short">3<sup>2645</sup></span></span> lies between <span class="m"><span class="nw short">2<sup>4192</sup></span></span> and <span class="m"><span class="nw short">2<sup>4193</sup></span></span>, it is enough that <span class="m"><span class="nw short"><var>i</var> + 64</span></span> stays at most 4,192, so a stride can be about 4,129 long at most. Longer strides would also make each comparison more likely to fail.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../frontier/#landing-low-backwards">The frontier</a> tells how this bound carried the Lean proof to 76 climbs. The proof is in <code>collaboration/Descent.lean</code> and <code>collaboration/Reverse.lean</code> in <a href="https://github.com/jtauber/collatz">the repository</a>.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/high-arcs/"><span>Previous</span>Pigeonholes and high arcs</a>
+  <a class="next" href="/frontier/"><span>Next</span>Ninety-nine climbs, with no hypothesis</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

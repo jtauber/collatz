@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet in the middle · The 3n + 1 problem</title>
+<meta name="description" content="Splitting the formula of lesson 2 into two halves, sorting one half, and looking the other up, so that hundreds of trillions of pairs never have to be tried.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Meet in the middle">
+<meta property="og:description" content="Splitting the formula of lesson 2 into two halves, sorting one half, and looking the other up, so that hundreds of trillions of pairs never have to be tried.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/meet-in-the-middle/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Meet in the middle</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered" aria-current="page"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 3 of 8</p>
+  <h1>Meet in the middle</h1>
+  <p class="lede">Splitting the formula of lesson 2 into two halves, sorting one half, and looking the other up, so that hundreds of trillions of pairs never have to be tried.</p>
+</header>
+<h2 id="a-search-too-big-to-do-directly">A search too big to do directly</h2>
+<p>Here is a real question from this project. Which odd starts below <span class="m"><span class="nw short">2<sup>46</sup></span></span> have at least 60 odd steps in their first seven climbs? One of Astra's newest arguments needs to know that every such start reaches 1. Then on a cycle, which never reaches 1, seven climbs from below <span class="m"><span class="nw short">2<sup>46</sup></span></span> contain at most 59 odd steps. <a href="../envelopes/">Lesson 4</a> shows how bounds like that are used. (Claude has checked Astra's argument by hand and with independent programs. Its Lean proof is still in progress, so the site does not count it yet.)</p>
+<p>There are about 35 trillion odd starts below <span class="m"><span class="nw short">2<sup>46</sup></span></span>. Following each one for seven climbs would take days of computing. Listing the patterns instead is no better. A qualifying pattern has up to thirteen switches, spread over a hundred or so steps, and there are far too many ways to place them. The way out is to split each pattern in two and handle the halves separately.</p>
+<h2 id="splitting-the-sum">Splitting the sum</h2>
+<p>Lesson 2 wrote <span class="m"><span class="nw short"><var>x</var> + 1</span></span> as a sum with one term for each switch. Cut it after the first three climbs and falls:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>x</var> + 1 = <var>L</var> + 2<sup><var class="f">f</var></sup><var>R</var></span></span></span></div>
+<ul>
+<li>The <strong>left half</strong> <span class="m"><span class="nw short"><var>L</var></span></span> is the sum of the six terms from the first three climbs and falls. Here <span class="m"><span class="nw"><var class="f">f</var> = <var>l</var>₁ + <var>l</var>₂ + <var>l</var>₃</span></span> is the number of halvings in those three falls.</li>
+<li>The <strong>right half</strong> <span class="m"><span class="nw short"><var>R</var></span></span> is the sum of the later terms, divided by <span class="m"><span class="nw short">2<sup><var class="f">f</var></sup></span></span>. Every later switch is at position <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ₋₁</span></span> or <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ</span></span>, which is <span class="m"><span class="nw short"><var class="f">f</var></span></span> plus a number that does not depend on the first three falls. So <span class="m"><span class="nw short"><var>R</var></span></span> depends only on the later climbs and falls, measured from where the third fall ends.</li>
+</ul>
+<p>The two halves can be listed separately. Every left half has its six switches below position 46. There are 8,145,060 ways to place them. Every right half is a choice of up to six more switch positions, and there are 68,543,140 of those. That list is a little larger than it needs to be, which is safe: it can only add candidates. Trying every pair would mean <span class="m"><span class="nw short">5.6 × 10<sup>14</sup></span></span> combinations, nearly a week of computing even at a billion a second. The method below takes 11 seconds.</p>
+<h2 id="what-a-match-looks-like">What a match looks like</h2>
+<p>Which pairs fit together? Every start we want has <span class="m"><span class="nw short"><var>s</var>₇ ≥ 60</span></span>, and each of the falls 4, 5 and 6 has at least one halving. So the formula is exact modulo <span class="m"><span class="nw short">2<sup>63 + <var class="f">f</var></sup></span></span>, and after dividing by <span class="m"><span class="nw short">2<sup><var class="f">f</var></sup></span></span> the right half matters only modulo <span class="m"><span class="nw short">2<sup>63</sup></span></span>.</p>
+<p>Now use the size of the start. A start on this branch has <span class="m"><span class="nw"><var>x</var> + 1 &lt; 2<sup>46</sup></span></span>: the only odd start with <span class="m"><span class="nw"><var>x</var> + 1 = 2<sup>46</sup></span></span> is odd for its first 46 steps, has no switches there, and is checked directly. So the digits of <span class="m"><span class="nw short"><var>x</var> + 1</span></span> above the last <span class="m"><span class="nw short"><var class="f">f</var></span></span> form a number below <span class="m"><span class="nw short">2<sup>46 − <var class="f">f</var></sup></span></span>. Those digits are the left half's digits above the last <span class="m"><span class="nw short"><var class="f">f</var></span></span>, plus <span class="m"><span class="nw short"><var>R</var></span></span>. Call the left half's part <span class="m"><span class="nw short"><var>L</var>′</span></span>. Then a match needs</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(<var>L</var>′ + <var>R</var>) mod 2<sup>63</sup> &lt; 2<sup>46 − <var class="f">f</var></sup></span></span></span></div>
+<p>So for each left half, the right halves that fit lie in <strong>one interval</strong> of width <span class="m"><span class="nw short">2<sup>46 − <var class="f">f</var></sup></span></span> among the <span class="m"><span class="nw short">2<sup>63</sup></span></span> possible values, which may wrap round from the top to 0. Most intervals are empty.</p>
+<h2 id="sort-once-look-up-many-times">Sort once, look up many times</h2>
+<p>Finding the right halves in an interval is like finding words in a dictionary between two given words. Sort the 68.5 million right halves once. Then, for each left half, a binary search finds the start of its interval in about 26 comparisons, and we read off the entries until the interval ends. The work is roughly the size of each list, not their product.</p>
+<p>In today's run that produced 4,858,179 candidate pairs. Each was turned back into a start and followed forward, step by step, for seven climbs, and 2,900 different starts passed. The direct checks of the next section found 336, and 51 of those were also among the 2,900. Together that is exactly <span class="m"><span class="nw long">2,900 + 336 − 51 = 3,185</span></span> starts, and every one of them reaches 1.</p>
+<h2 id="why-the-answer-can-be-trusted">Why the answer can be trusted</h2>
+<p>A search like this has two ways to go wrong. It can report a start that does not qualify, or it can miss one that does.</p>
+<ul>
+<li><strong>Nothing false gets through.</strong> Every candidate is checked by following the real map forward, so a mistake in the halves can only add candidates that are then thrown away.</li>
+<li><strong>Nothing is missed</strong> if two things hold. First, every qualifying start must fall into one of the cases. A start whose first 46 steps have fewer than six switches has no full left half, but then those few switches fix the start completely, as lesson 2 showed, so those patterns are checked directly. Second, no right half that a qualifying start could have may be left out of the list. The program lists every choice of positions, with no shortcuts. A right half can also rebuild a start whose real switches are not the chosen ones. That is how the join found 51 starts that the direct checks also found, and it does no harm, since every candidate is followed forward.</li>
+</ul>
+<p>As further checks, the program is compared with brute force at small sizes, where every start can be followed. And two programs written separately agree: Astra's in Python, which joins by buckets, and Claude's in C, which joins by sorting. Both find exactly the same 3,185 starts.</p>
+<p>The same idea gives Astra's nine-climb test, which adds conditions on where the climbs go: exactly 21 starts below <span class="m"><span class="nw short">2<sup>43</sup></span></span> qualify, and all reach 1. It also gives the five-climb results behind 99 and 100 climbs, which Gemini built. The project <code>LeeMarshall1113/collatz-m-cycles</code> uses a sorted join of two lists in its own cycle searches.</p>
+<details class="try"><summary>Try it: a small join</summary><p class="q">One list has 3, 17 and 40, and another has 90, 5, 64 and 31. Which pairs, one from each list, add up to a number from 70 to 79?</p><p><span class="label">Answer</span>Sort the second list: 5, 31, 64, 90. For 3 we need 67 to 76, and there is nothing there. For 17 we need 53 to 62, and there is nothing there either. For 40 we need 30 to 39, which gives 31. So the only pair is <span class="m"><span class="nw">40 + 31 = 71</span></span>. Three lookups did the work of twelve additions.</p></details>
+
+<details class="try"><summary>Try it: how wide?</summary><p class="q">A left half has <span class="m"><span class="nw short"><var class="f">f</var> = 10</span></span>. How wide is its interval, and how many of the 68.5 million right halves would you expect in it if they were spread evenly?</p><p><span class="label">Answer</span>The width is <span class="m"><span class="nw short">2<sup>36</sup></span></span> out of <span class="m"><span class="nw short">2<sup>63</sup></span></span>, a fraction <span class="m"><span class="nw short">2<sup>−27</sup></span></span>. So we expect <span class="m"><span class="nw">68.5 × 10<sup>6</sup>/2<sup>27</sup></span></span>, which is about 0.5. Most left halves find nothing at all.</p></details>
+
+<details class="try"><summary>Try it: the modulus</summary><p class="q">Why is the formula exact modulo <span class="m"><span class="nw short">2<sup>63 + <var class="f">f</var></sup></span></span> for every start we want?</p><p><span class="label">Answer</span>Lesson 2's formula through six climbs and falls is exact to the position of the next switch, which is where climb 7 ends: step <span class="m"><span class="nw short"><var>s</var>₇ + <var class="f">f</var>₆</span></span>. That is at least <span class="m"><span class="nw short">60 + <var class="f">f</var> + 3</span></span>, because <span class="m"><span class="nw short"><var>s</var>₇ ≥ 60</span></span> and falls 4, 5 and 6 add at least one halving each to the <span class="m"><span class="nw short"><var class="f">f</var></span></span> from the first three.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Claude's programs for this search, with their results and a script that rechecks every number in this series, are in <a href="https://github.com/jtauber/collatz/tree/main/collaboration/ClaudeRiseCheck"><code>collaboration/ClaudeRiseCheck/</code></a>. <a href="../../frontier/">The frontier</a> describes the five-climb searches.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/telescoping/"><span>Previous</span>Rebuilding a start from its climbs and falls</a>
+  <a class="next" href="/learn/envelopes/"><span>Next</span>Heights and envelopes</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

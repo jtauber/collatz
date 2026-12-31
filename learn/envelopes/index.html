@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heights and envelopes · The 3n + 1 problem</title>
+<meta name="description" content="How a search result about a few climbs becomes a bound on any number of climbs, by measuring numbers in 306ths of a bit and passing from one result to the next.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Heights and envelopes">
+<meta property="og:description" content="How a search result about a few climbs becomes a bound on any number of climbs, by measuring numbers in 306ths of a bit and passing from one result to the next.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/envelopes/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Heights and envelopes</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered" aria-current="page"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 4 of 8</p>
+  <h1>Heights and envelopes</h1>
+  <p class="lede">How a search result about a few climbs becomes a bound on any number of climbs, by measuring numbers in 306ths of a bit and passing from one result to the next.</p>
+</header>
+<h2 id="caps-that-allow-exceptions">Caps that allow exceptions</h2>
+<p><a href="../frontier/">Lesson 12</a> of the first tutorial introduced <strong>caps</strong>: from any odd start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>, the next <span class="m"><span class="nw short"><var>r</var></span></span> climbs contain at most <span class="m"><span class="nw short"><var>P</var></span></span> odd steps. Searches like the one in <a href="../meet-in-the-middle/">lesson 3</a> prove caps. A cap is only used on a cycle that avoids 1. So a cap may have exceptions, as long as every exception reaches 1. Three caps of this kind are used in the newest arguments:</p>
+<table>
+<thead>
+<tr>
+<th>starts below</th>
+<th>next climbs</th>
+<th>odd steps at most</th>
+<th>exceptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>46</sup></span></span></td>
+<td>7</td>
+<td>59</td>
+<td>3,185 starts, all reaching 1 (lesson 3)</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>49</sup></span></span></td>
+<td>3</td>
+<td>47</td>
+<td>starts listed by a search, all reaching 1</td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw short">2<sup>74</sup></span></span></td>
+<td>5</td>
+<td>90</td>
+<td>five starts, all reaching 1</td>
+</tr>
+</tbody>
+</table>
+<p>Allowing exceptions makes caps much tighter. Without them, the first row would need a price of 74, the most odd steps any start below <span class="m"><span class="nw short">2<sup>46</sup></span></span> actually has.</p>
+<h2 id="heights-briefly">Heights, briefly</h2>
+<p>Lesson 12 measured numbers by <strong>height</strong>, in units of 1/306 of a bit. A start <span class="m"><span class="nw short"><var>x</var></span></span> has height at most <span class="m"><span class="nw short"><var>h</var></span></span> when <span class="m"><span class="nw"><var>x</var> + 1 ≤ 2<sup><var>h</var>/306</sup></span></span>. So every start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span> has height at most <span class="m"><span class="nw short">306<var>B</var></span></span>. One odd step adds at most 179 units, and the halving after a climb takes away at least 305 for any number of at least 1,024. On a cycle that avoids 1, every number is far larger than that, because every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span> reaches 1. So after a block of <span class="m"><span class="nw short"><var>r</var></span></span> climbs with at most <span class="m"><span class="nw short"><var>P</var></span></span> odd steps, the next start has height at most</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>h</var> + 179<var>P</var> − 305<var>r</var></span></span></span></div>
+<p>Why 306? Each odd step multiplies <span class="m"><span class="nw short"><var>x</var> + 1</span></span> by exactly 3/2, and <span class="m"><span class="nw long">log₂(3/2) = 0.5849625…</span></span> bits. In 306ths of a bit that is <span class="m"><span class="nw short">178.9985…</span></span> units, just under 179, so rounding up costs almost nothing. The fraction 179/306 is a convergent of <span class="m"><span class="nw short">log₂(3/2)</span></span>, in the sense of <a href="../fractions/">lesson 6</a>. That makes it the best rounding available with a denominator of that size. In whole numbers the claim is that <span class="m"><span class="nw">3<sup>306</sup> &lt; 2<sup>485</sup></span></span>, which a computer checks at once.</p>
+<h2 id="envelopes">Envelopes</h2>
+<p>A cap covers a few climbs. An argument about cycles needs a bound for any number of climbs. An <strong>envelope</strong> for <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span> is a list of numbers <span class="m"><span class="nw long"><var>E</var>(1), <var>E</var>(2), <var>E</var>(3), …</span></span> such that any <span class="m"><span class="nw short"><var>j</var></span></span> consecutive climbs from a start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span> contain at most <span class="m"><span class="nw short"><var>E</var>(<var>j</var>)</span></span> odd steps, on any cycle that avoids 1.</p>
+<p>Envelopes are built by passing from one result to the next. Suppose a cap says that <span class="m"><span class="nw short"><var>r</var></span></span> climbs from below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span> contain at most <span class="m"><span class="nw short"><var>P</var></span></span> odd steps. Suppose also that the start after them has height at most <span class="m"><span class="nw short">306<var>B</var>′</span></span>, and that <span class="m"><span class="nw short"><var>E</var>′</span></span> is an envelope for <span class="m"><span class="nw short">2<sup><var>B</var>′</sup></span></span>. Then</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>E</var>(<var>j</var>) = <var>P</var> + <var>E</var>′(<var>j</var> − <var>r</var>)</span></span></span></div>
+<p>is an envelope for <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>. The first <span class="m"><span class="nw short"><var>r</var></span></span> climbs cost at most <span class="m"><span class="nw short"><var>P</var></span></span>, and the rest start low enough for <span class="m"><span class="nw short"><var>E</var>′</span></span>. If <span class="m"><span class="nw short"><var>j</var></span></span> is less than <span class="m"><span class="nw short"><var>r</var></span></span>, the cap still covers the whole block, because fewer climbs never contain more odd steps. Read <span class="m"><span class="nw short"><var>j</var> − <var>r</var></span></span> as 0 in that case, with <span class="m"><span class="nw short"><var>E</var>′(0) = 0</span></span>.</p>
+<h2 id="a-chain-from-46-bits-to-122">A chain from 46 bits to 122</h2>
+<p>Astra's newest arguments use the following chain, where <span class="m"><span class="nw short"><var>W</var></span></span> is an envelope for <span class="m"><span class="nw short">2<sup>122</sup></span></span>. <span class="m"><span class="nw short"><var>W</var></span></span> is itself a long chain of caps from <a href="../../papers/#paper-1">Paper 1</a>, and it allows at most 2,972,419 odd steps in the first 50 climbs.</p>
+<table>
+<thead>
+<tr>
+<th>envelope</th>
+<th>for starts below</th>
+<th>built from</th>
+<th>exit height</th>
+<th>room to spare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><span class="nw long"><var>Z</var>(<var>j</var>) = 90 + <var>W</var>(<var>j</var> − 5)</span></span></td>
+<td><span class="m"><span class="nw short">2<sup>74</sup></span></span></td>
+<td>the five-climb cap</td>
+<td>37,229</td>
+<td>103 units below <span class="m"><span class="nw short">306 × 122</span></span></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw long"><var>D</var>(<var>j</var>) = 59 + <var>Z</var>(<var>j</var> − 7)</span></span></td>
+<td><span class="m"><span class="nw short">2<sup>46</sup></span></span></td>
+<td>the seven-climb cap</td>
+<td>22,502</td>
+<td>142 units below <span class="m"><span class="nw short">306 × 74</span></span></td>
+</tr>
+<tr>
+<td><span class="m"><span class="nw long"><var>A</var>(<var>j</var>) = 47 + <var>Z</var>(<var>j</var> − 3)</span></span></td>
+<td><span class="m"><span class="nw short">2<sup>49</sup></span></span></td>
+<td>the three-climb cap</td>
+<td>22,492</td>
+<td>152 units below <span class="m"><span class="nw short">306 × 74</span></span></td>
+</tr>
+</tbody>
+</table>
+<p>Each exit height is <span class="m"><span class="nw">306<var>B</var> + 179<var>P</var> − 305<var>r</var></span></span>. For the seven-climb cap, for example, it is <span class="m"><span class="nw long">306 × 46 + 179 × 59 − 305 × 7 = 22,502</span></span>. That is below <span class="m"><span class="nw">306 × 74 = 22,644</span></span>, so the next start is below <span class="m"><span class="nw short">2<sup>74</sup></span></span>, where <span class="m"><span class="nw short"><var>Z</var></span></span> applies.</p>
+<p>The margins are small. With a price of 60 instead of 59, the seven-climb cap would exit 37 units too high, and the chain would break. The search of lesson 3 found exactly the price that fits.</p>
+<h2 id="lower-is-not-always-cheaper">Lower is not always cheaper</h2>
+<p>The envelope for a lower threshold is not always smaller. For one to five climbs, with <span class="m"><span class="nw short"><var>E</var>′(0) = 0</span></span> as above, <span class="m"><span class="nw short"><var>D</var></span></span> allows 59 odd steps and <span class="m"><span class="nw short"><var>Z</var></span></span> allows 90. (Lean's own versions keep larger constants for very short blocks, which only makes them weaker there.) But <span class="m"><span class="nw short"><var>W</var></span></span> allows the same 2,972,419 odd steps for anything up to 50 climbs, so from 13 to 55 climbs <span class="m"><span class="nw long"><var>D</var>(<var>j</var>) = 59 + <var>Z</var>(<var>j</var> − 7)</span></span> is exactly 59 more than <span class="m"><span class="nw short"><var>Z</var>(<var>j</var>)</span></span>. When a start is below both thresholds, an argument may use whichever envelope is smaller for each <span class="m"><span class="nw short"><var>j</var></span></span>. Astra's notes write this as <span class="m"><span class="nw short">min(<var>D</var>, <var>Z</var>)</span></span> or <span class="m"><span class="nw short">min(<var>A</var>, <var>Z</var>)</span></span>, since every start below <span class="m"><span class="nw short">2<sup>46</sup></span></span> is also below <span class="m"><span class="nw short">2<sup>74</sup></span></span>.</p>
+<details class="try"><summary>Try it: six climbs</summary><p class="q">The six-climb version of the test says that six climbs from below <span class="m"><span class="nw short">2<sup>45</sup></span></span> contain at most 59 odd steps, apart from starts that reach 1. Does it also lead into <span class="m"><span class="nw short"><var>Z</var></span></span>?</p><p><span class="label">Answer</span>Yes: <span class="m"><span class="nw long">306 × 45 + 179 × 59 − 305 × 6 = 22,501</span></span>, which is 143 units below <span class="m"><span class="nw short">306 × 74</span></span>.</p></details>
+
+<details class="try"><summary>Try it: the nine-climb entry</summary><p class="q">Astra's nine-climb test shows that, under its conditions, nine climbs from below <span class="m"><span class="nw short">2<sup>43</sup></span></span> contain at most 68 odd steps. Where does the next start land?</p><p><span class="label">Answer</span>At height at most <span class="m"><span class="nw long">306 × 43 + 179 × 68 − 305 × 9 = 22,585</span></span>. That is 59 units below <span class="m"><span class="nw short">306 × 74</span></span>, so <span class="m"><span class="nw long"><var>J</var>(<var>j</var>) = 68 + <var>Z</var>(<var>j</var> − 9)</span></span> is an envelope for those starts.</p></details>
+
+<details class="try"><summary>Try it: the best price</summary><p class="q">What is the largest price <span class="m"><span class="nw short"><var>P</var></span></span> for seven climbs from below <span class="m"><span class="nw short">2<sup>46</sup></span></span> that still lets the chain continue with <span class="m"><span class="nw short"><var>Z</var></span></span>?</p><p><span class="label">Answer</span>We need <span class="m"><span class="nw long">14,076 + 179<var>P</var> − 2,135 ≤ 22,644</span></span>, so <span class="m"><span class="nw">179<var>P</var> ≤ 10,703</span></span> and <span class="m"><span class="nw short"><var>P</var> ≤ 59</span></span>. The test's price of 59 is exactly the largest that works.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Paper 1 builds the envelope for <span class="m"><span class="nw short">2<sup>122</sup></span></span> in Sections 3.3 and 4, with the full height chain in its Appendix A (<code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>). <a href="../../frontier/">The frontier</a> shows which caps each bound uses.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/meet-in-the-middle/"><span>Previous</span>Meet in the middle</a>
+  <a class="next" href="/learn/cost/"><span>Next</span>What a cycle costs</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

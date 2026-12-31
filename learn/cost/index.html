@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a cycle costs · The 3n + 1 problem</title>
+<meta name="description" content="Every climb uses up a little of the gap between a power of 2 and a power of 3. High starts cost almost nothing, low ones cost up to one unit, and a careful budget can show that a cycle cannot pay.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="What a cycle costs">
+<meta property="og:description" content="Every climb uses up a little of the gap between a power of 2 and a power of 3. High starts cost almost nothing, low ones cost up to one unit, and a careful budget can show that a cycle cannot pay.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/cost/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">What a cycle costs</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered" aria-current="page"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 5 of 8</p>
+  <h1>What a cycle costs</h1>
+  <p class="lede">Every climb uses up a little of the gap between a power of 2 and a power of 3. High starts cost almost nothing, low ones cost up to one unit, and a careful budget can show that a cycle cannot pay.</p>
+</header>
+<h2 id="the-gap-as-a-budget">The gap as a budget</h2>
+<p><a href="../few-climbs/">Lesson 9</a> of the first tutorial measured how close <span class="m"><span class="nw short">2<sup><var>N</var></sup></span></span> is to <span class="m"><span class="nw short">3<sup><var>K</var></sup></span></span> for a cycle with <span class="m"><span class="nw short"><var>N</var></span></span> steps, <span class="m"><span class="nw short"><var>K</var></span></span> of them odd:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">Λ = <var>N</var> ln 2 − <var>K</var> ln 3</span></span></span></div>
+<p><a href="../product/">Lesson 4</a> showed where Λ comes from. Going round the cycle, each odd member <span class="m"><span class="nw short"><var class="in">n</var></span></span> contributes <span class="m"><span class="nw">ln(1 + 1/(3<var class="in">n</var>))</span></span>, and these contributions add up to exactly Λ. Think of Λ as a budget that the cycle's odd members spend.</p>
+<p>Group the odd members by climb, as <a href="../climbs/">lesson 8</a> did. A climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps from the start <span class="m"><span class="nw short"><var>x</var></span></span> passes through numbers that grow by about 3/2 each time. So its odd members contribute at most</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">(1 − (2/3)<sup><var>k</var></sup>)/<var>x</var></span></span></span></div>
+<p>which is always less than <span class="m"><span class="nw short">1/<var>x</var></span></span>. A short climb is cheap: one odd step from <span class="m"><span class="nw short"><var>x</var></span></span> costs about <span class="m"><span class="nw short">1/(3<var>x</var>)</span></span>. A long climb costs almost <span class="m"><span class="nw short">1/<var>x</var></span></span>.</p>
+<h2 id="scaling-by-the-floor">Scaling by the floor</h2>
+<p>Lean has checked that every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span> reaches 1, so every member of a nontrivial cycle is at least <span class="m"><span class="nw short">2<sup>38</sup></span></span>. It is convenient to measure costs in units of <span class="m"><span class="nw short">2<sup>−38</sup></span></span>, so define the <strong>scaled gap</strong> <span class="m"><span class="nw short">2<sup>38</sup>Λ</span></span>. In these units:</p>
+<ul>
+<li>every climb costs less than 1, since its start is at least <span class="m"><span class="nw short">2<sup>38</sup></span></span>;</li>
+<li>a climb from a start above <span class="m"><span class="nw short">2<sup><var>b</var></sup></span></span> costs less than <span class="m"><span class="nw short">2<sup>38 − <var>b</var></sup></span></span>. That is 1/32 above <span class="m"><span class="nw short">2<sup>43</sup></span></span>, 1/256 above <span class="m"><span class="nw short">2<sup>46</sup></span></span>, and <span class="m"><span class="nw short">2<sup>−26</sup></span></span>, about 0.000000015, above <span class="m"><span class="nw short">2<sup>64</sup></span></span>.</li>
+</ul>
+<p>So <strong>low starts are expensive and high starts are nearly free.</strong> Lessons 4 and 7 are about forcing starts to be high. This lesson is about adding up the bill.</p>
+<h2 id="low-starts-cannot-crowd-together">Low starts cannot crowd together</h2>
+<p>If every climb could cost nearly 1, a cycle of <span class="m"><span class="nw short"><var>m</var></span></span> climbs could spend almost <span class="m"><span class="nw short"><var>m</var></span></span> units. In fact it cannot. A climb is expensive only if it is long and starts near <span class="m"><span class="nw short">2<sup>38</sup></span></span>. If the fall after a long climb has only one halving, the next start is higher by a factor of about <span class="m"><span class="nw short">(3/2)<sup><var>k</var></sup>/2</span></span>, so the next climb is cheap. Expensive climbs therefore cannot follow one another for long.</p>
+<p>Paper 1 makes this exact, covering the other cases too, with a running balance carried from climb to climb in Lean's <code>Charge.lean</code>. The result is that <span class="m"><span class="nw short"><var>q</var></span></span> consecutive climbs cost at most</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>C</var>(<var>q</var>) = (97<var>q</var> + 49 + 16(<var>q</var> mod 2))/162</span></span></span></div>
+<p>That is 1 for one climb, 1.5 for two, about 2.198 for three and about 2.698 for four. In the long run the average is <span class="m"><span class="nw">97/162 ≈ 0.6</span></span> per climb rather than 1.</p>
+<h2 id="the-shape-that-nearly-slips-through">The shape that nearly slips through</h2>
+<p>Lesson 12 mentioned one shape that resists the simplest argument. It is a cycle with <span class="m"><span class="nw"><var>N</var> = 10,439,860,591</span></span> steps, of which <span class="m"><span class="nw"><var>K</var> = 6,586,818,670</span></span> are odd. The ratio <span class="m"><span class="nw short"><var>N</var>/<var>K</var></span></span> agrees with <span class="m"><span class="nw short">log₂ 3</span></span> to about 20 decimal places. Its scaled gap is</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw">2<sup>38</sup>Λ = 2.78262…</span></span></span></div>
+<p>To exclude it, we show that the climbs of such a cycle must spend less than that. Here is the bill from Astra's newest argument, for a cycle of at most 105 climbs. Claude has checked it by hand and with independent programs, and its Lean proof is still in progress. It uses facts about where the starts are, which lessons 7 and 8 provide. Those facts are limits on how many starts lie below each level: at most 4 below <span class="m"><span class="nw short">2<sup>43</sup></span></span>, and those within four consecutive climbs, at most 6 below <span class="m"><span class="nw short">2<sup>46</sup></span></span>, at most 10 below <span class="m"><span class="nw short">2<sup>49</sup></span></span> and at most 13 below <span class="m"><span class="nw short">2<sup>64</sup></span></span>. The bill fills those limits in the most expensive way:</p>
+<table>
+<thead>
+<tr>
+<th>where the starts are</th>
+<th>worst case</th>
+<th>cost each</th>
+<th>total at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>below <span class="m"><span class="nw short">2<sup>43</sup></span></span>, within four consecutive climbs</td>
+<td>4</td>
+<td>together <span class="m"><span class="nw short"><var>C</var>(4)</span></span></td>
+<td>≈ 2.69753</td>
+</tr>
+<tr>
+<td>from <span class="m"><span class="nw short">2<sup>43</sup></span></span> to <span class="m"><span class="nw short">2<sup>46</sup></span></span></td>
+<td>2</td>
+<td>1/32</td>
+<td>0.0625</td>
+</tr>
+<tr>
+<td>from <span class="m"><span class="nw short">2<sup>46</sup></span></span> to <span class="m"><span class="nw short">2<sup>49</sup></span></span></td>
+<td>4</td>
+<td>1/256</td>
+<td>0.015625</td>
+</tr>
+<tr>
+<td>from <span class="m"><span class="nw short">2<sup>49</sup></span></span> to <span class="m"><span class="nw short">2<sup>64</sup></span></span></td>
+<td>3</td>
+<td>1/2048</td>
+<td>≈ 0.00146</td>
+</tr>
+<tr>
+<td>above <span class="m"><span class="nw short">2<sup>64</sup></span></span></td>
+<td>92</td>
+<td><span class="m"><span class="nw short">2<sup>−26</sup></span></span></td>
+<td>≈ 0.0000014</td>
+</tr>
+<tr>
+<td><strong>all climbs</strong></td>
+<td></td>
+<td></td>
+<td><strong>less than 2.777123</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The total is less than 2.78262, so the cycle cannot pay its own gap. The margin is about 0.0055, less than a fifth of what a single start between <span class="m"><span class="nw short">2<sup>43</sup></span></span> and <span class="m"><span class="nw short">2<sup>46</sup></span></span> costs.</p>
+<p>Why is this the worst case? Charge each start in layers. Every start costs at most <span class="m"><span class="nw short">2<sup>−26</sup></span></span>. A start below <span class="m"><span class="nw short">2<sup>64</sup></span></span> costs at most <span class="m"><span class="nw">1/2048 − 2<sup>−26</sup></span></span> more, one below <span class="m"><span class="nw short">2<sup>49</sup></span></span> at most <span class="m"><span class="nw">1/256 − 1/2048</span></span> more, and one below <span class="m"><span class="nw short">2<sup>46</sup></span></span> at most <span class="m"><span class="nw">1/32 − 1/256</span></span> more. The starts below <span class="m"><span class="nw short">2<sup>43</sup></span></span>, at most four in a row, cost at most <span class="m"><span class="nw short"><var>C</var>(4)</span></span> between them. Adding up the layers with the limits above gives the same total, however the starts are actually arranged.</p>
+<details class="try"><summary>Try it: one odd step</summary><p class="q">A climb of one odd step on a cycle starts above <span class="m"><span class="nw short">2<sup>38</sup></span></span>. In scaled units, at most what can it cost? What about a climb of ten odd steps?</p><p><span class="label">Answer</span>Less than <span class="m"><span class="nw">1 − 2/3 = 1/3</span></span> for one step. For ten steps, less than <span class="m"><span class="nw long">1 − (2/3)<sup>10</sup> ≈ 0.983</span></span>. Long climbs that start near the floor are the expensive ones.</p></details>
+
+<details class="try"><summary>Try it: the average charge</summary><p class="q">Using <span class="m"><span class="nw short"><var>C</var>(<var>q</var>)</span></span>, what do ten consecutive climbs cost at most, and what is that per climb?</p><p><span class="label">Answer</span><span class="m"><span class="nw long"><var>C</var>(10) = (970 + 49)/162 = 1,019/162 ≈ 6.29</span></span>, about 0.63 per climb.</p></details>
+
+<details class="try"><summary>Try it: the price of a start</summary><p class="q">Why does a climb from a start above <span class="m"><span class="nw short">2<sup>46</sup></span></span> cost at most 1/256 in scaled units?</p><p><span class="label">Answer</span>It costs less than <span class="m"><span class="nw short">1/<var>x</var></span></span>, and <span class="m"><span class="nw short"><var>x</var> &gt; 2<sup>46</sup></span></span>. Scaling by <span class="m"><span class="nw short">2<sup>38</sup></span></span> gives less than <span class="m"><span class="nw long">2<sup>38 − 46</sup> = 2<sup>−8</sup> = 1/256</span></span>.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Paper 1, Section 5.4, gives the running balance behind <span class="m"><span class="nw short"><var>C</var>(<var>q</var>)</span></span> (<code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>). <a href="../../frontier/">The frontier</a> tells how each proof dealt with the resisting shape.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/envelopes/"><span>Previous</span>Heights and envelopes</a>
+  <a class="next" href="/learn/small-gap/"><span>Next</span>From a small gap to a big cycle</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

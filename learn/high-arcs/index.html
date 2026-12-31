@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigeonholes and high arcs · The 3n + 1 problem</title>
+<meta name="description" content="Every cycle has a point where each stretch of climbs before it carries at least its fair share of odd steps. From there, envelopes show that most starts are high, and two cuts show that the low ones must sit close together.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Pigeonholes and high arcs">
+<meta property="og:description" content="Every cycle has a point where each stretch of climbs before it carries at least its fair share of odd steps. From there, envelopes show that most starts are high, and two cuts show that the low ones must sit close together.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/high-arcs/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Pigeonholes and high arcs</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered" aria-current="page"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 7 of 8</p>
+  <h1>Pigeonholes and high arcs</h1>
+  <p class="lede">Every cycle has a point where each stretch of climbs before it carries at least its fair share of odd steps. From there, envelopes show that most starts are high, and two cuts show that the low ones must sit close together.</p>
+</header>
+<h2 id="where-are-the-low-starts">Where are the low starts?</h2>
+<p><a href="../cost/">Lesson 5</a> showed that low starts are expensive and high starts nearly free. To finish a bill like the one in that lesson, we need to know how many starts of a cycle can be low, and where they can be. This lesson gives two tools for that. Both are counting arguments of the pigeonhole kind: they say that something must happen somewhere, without saying where.</p>
+<h2 id="a-fair-share">A fair share</h2>
+<p>A cycle has <span class="m"><span class="nw short"><var>m</var></span></span> climbs with <span class="m"><span class="nw short"><var>K</var></span></span> odd steps in all, so the average climb has <span class="m"><span class="nw short"><var>K</var>/<var>m</var></span></span> odd steps. Unless all climbs are equal, some are longer than average and some shorter. <strong>There is always a point in the cycle where every stretch of climbs ending there has at least its fair share</strong>: for each <span class="m"><span class="nw short"><var>j</var></span></span> from 1 to <span class="m"><span class="nw short"><var>m</var></span></span>, the last <span class="m"><span class="nw short"><var>j</var></span></span> climbs before that point have at least <span class="m"><span class="nw short"><var>j</var><var>K</var>/<var>m</var></span></span> odd steps.</p>
+<p>To find the point, walk round the cycle keeping a running score. Each climb adds its number of odd steps and subtracts the average <span class="m"><span class="nw short"><var>K</var>/<var>m</var></span></span>. After a full circle the score is back where it started, because the climbs add up to exactly <span class="m"><span class="nw short"><var>K</var></span></span>. Stop where the score is highest. Any stretch of climbs ending there raised the score from its value at the start of the stretch to the highest value, so it carried at least the average.</p>
+<p>For example, take five climbs with 1, 4, 1, 1 and 3 odd steps. Then <span class="m"><span class="nw short"><var>K</var> = 10</span></span> and the average is 2. The running score is 0, −1, 1, 0, −1 and back to 0, and it is highest after the second climb. Going back from there, the last 1, 2, 3, 4 and 5 climbs have 4, 5, 8, 9 and 10 odd steps. Each is at least 2, 4, 6, 8 and 10.</p>
+<h2 id="starts-before-the-point-are-high">Starts before the point are high</h2>
+<p>Combine this with an envelope from <a href="../envelopes/">lesson 4</a>. Suppose <span class="m"><span class="nw short"><var>j</var></span></span> climbs from any start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span> contain at most <span class="m"><span class="nw short"><var>E</var>(<var>j</var>)</span></span> odd steps, and suppose <span class="m"><span class="nw"><var>E</var>(<var>j</var>) &lt; <var>j</var><var>K</var>/<var>m</var></span></span>. Then the start <span class="m"><span class="nw short"><var>j</var></span></span> climbs before the point cannot be below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>, because the <span class="m"><span class="nw short"><var>j</var></span></span> climbs from it have too many odd steps.</p>
+<p>Astra's newest argument shows how this goes. Claude has checked it by hand and with independent programs, and its Lean proof is still in progress. It considers a cycle of at most 105 climbs with, from the floor and the charge, at least 397,573,379 odd steps. A fair share is then over 3.78 million odd steps per climb. The envelope <span class="m"><span class="nw short"><var>D</var></span></span> of lesson 4 allows at most 2,972,568 odd steps in any stretch of up to 62 climbs from below <span class="m"><span class="nw short">2<sup>46</sup></span></span>. So the 62 starts before the point are all above <span class="m"><span class="nw short">2<sup>46</sup></span></span>, and each costs at most 1/256. The rest form one arc, which costs at most <span class="m"><span class="nw short"><var>C</var>(<var>m</var> − 62)</span></span>. That brings the bound on Λ below 10 times <span class="m"><span class="nw short">λ(<var>A</var>, <var>B</var>)</span></span>, the gap of the resisting shape, which is enough for <a href="../small-gap/">lesson 6</a> to make its first jump. (Paper 1's route reaches 9 times at this point.)</p>
+<h2 id="two-cuts">Two cuts</h2>
+<p>The second tool shows that the low starts must sit close together. Suppose <span class="m"><span class="nw short"><var>d</var></span></span> is less than <span class="m"><span class="nw short"><var>m</var></span></span>, every <span class="m"><span class="nw short"><var>d</var></span></span> consecutive starts include at least one below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>, and <span class="m"><span class="nw short">3<var>d</var> ≥ 2<var>m</var></span></span>. Then we can choose two low starts that split the cycle into two arcs, each of at most <span class="m"><span class="nw short"><var>d</var></span></span> climbs. One of the two arcs has at most <span class="m"><span class="nw short"><var>h</var></span></span> climbs, where <span class="m"><span class="nw short"><var>h</var></span></span> is <span class="m"><span class="nw short"><var>m</var>/2</span></span> rounded down. Each arc begins at a low start, so the envelope bounds its odd steps. Therefore</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>K</var> ≤ <var>E</var>(<var>d</var>) + <var>E</var>(<var>h</var>)</span></span></span></div>
+<p>If the envelope makes that impossible, the assumption was wrong: <strong>some <span class="m"><span class="nw short"><var>d</var></span></span> consecutive starts are all at least <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>.</strong> Then the low starts all fit in the other <span class="m"><span class="nw short"><var>m</var> − <var>d</var></span></span> positions. (When <span class="m"><span class="nw short"><var>d</var></span></span> is <span class="m"><span class="nw short"><var>m</var></span></span> or more, a single low start would give <span class="m"><span class="nw short"><var>K</var> ≤ <var>E</var>(<var>d</var>)</span></span>, so the same inequality shows that every start is high.) Lean's version is <code>high_arc</code> in <code>TwoCuts.lean</code>. It needs no assumption that the envelope grows steadily, because a shorter arc can always be counted as a longer one.</p>
+<p>For the resisting shape of lesson 5, Astra uses this at three thresholds. At most 6 starts are below <span class="m"><span class="nw short">2<sup>46</sup></span></span>, at most 10 below <span class="m"><span class="nw short">2<sup>49</sup></span></span> and at most 13 below <span class="m"><span class="nw short">2<sup>64</sup></span></span>. A further cut, using the nine-climb search of <a href="../meet-in-the-middle/">lesson 3</a>, shows that the starts below <span class="m"><span class="nw short">2<sup>43</sup></span></span> fit in four consecutive positions, so the charge <span class="m"><span class="nw short"><var>C</var>(4)</span></span> covers them. Those are the counts in lesson 5's bill. One detail is left for <a href="../backwards/">lesson 8</a>: each cut is made just before a climb that lands at a low start, and that climb is bounded backwards, not forwards.</p>
+<details class="try"><summary>Try it: find the point</summary><p class="q">Six climbs have 3, 1, 1, 2, 1 and 4 odd steps. Where is the point, and what are the stretches before it?</p><p><span class="label">Answer</span><span class="m"><span class="nw short"><var>K</var> = 12</span></span> and the average is 2. The running score is 0, 1, 0, −1, −1, −2, 0, highest after the first climb. Going back, the last 1 to 6 climbs have 3, 7, 8, 10, 11 and 12 odd steps, at least 2, 4, 6, 8, 10 and 12.</p></details>
+
+<details class="try"><summary>Try it: two cuts by hand</summary><p class="q">A cycle has 7 climbs, and every 5 consecutive starts include a low one. Why can the cycle be split at two low starts into arcs of at most 5 climbs?</p><p><span class="label">Answer</span>Number the positions 0 to 6 from a low start. Positions 2 to 6 include a low start; take the first, at <span class="m"><span class="nw short"><var>h</var></span></span>. If <span class="m"><span class="nw short"><var>h</var></span></span> is 5 or less, cutting at 0 and <span class="m"><span class="nw short"><var>h</var></span></span> gives arcs of <span class="m"><span class="nw short"><var>h</var></span></span> and <span class="m"><span class="nw short">7 − <var>h</var></span></span> climbs, both from 2 to 5. If <span class="m"><span class="nw short"><var>h</var> = 6</span></span>, positions 2 to 5 are all high, so the low start among positions 1 to 5 is at 1. Cutting at 1 and 6 gives arcs of 5 and 2. Lean's proof of the general case follows the same two steps.</p></details>
+
+<details class="try"><summary>Try it: a smaller share</summary><p class="q">In Astra's argument, why does it help to know that <span class="m"><span class="nw short"><var>K</var></span></span> is large?</p><p><span class="label">Answer</span>A larger <span class="m"><span class="nw short"><var>K</var></span></span> means a larger fair share per climb, so the envelope falls below it for more values of <span class="m"><span class="nw short"><var>j</var></span></span>. More starts before the point are then known to be high, the bill shrinks, and the next jump of lesson 6 follows.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Paper 1, Section 6.1, uses the same point, which it calls a profile endpoint (<code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>). Astra's argument will be published here once Lean has checked it.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/small-gap/"><span>Previous</span>From a small gap to a big cycle</a>
+  <a class="next" href="/learn/backwards/"><span>Next</span>Searching backwards</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

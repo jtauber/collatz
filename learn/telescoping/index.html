@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuilding a start from its climbs and falls · The 3n + 1 problem</title>
+<meta name="description" content="One formula gives the last digits of a start from the places where its steps switch between odd and even, with one power of 2 and one power of 3 for each switch.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Rebuilding a start from its climbs and falls">
+<meta property="og:description" content="One formula gives the last digits of a start from the places where its steps switch between odd and even, with one power of 2 and one power of 3 for each switch.">
+<meta property="og:url" content="https://collatz.jtauber.com/learn/telescoping/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?e915881d3f78b1899e8e69366f758b72">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Rebuilding a start from its climbs and falls</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered" aria-current="page"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  <p class="kicker">Searches · lesson 2 of 8</p>
+  <h1>Rebuilding a start from its climbs and falls</h1>
+  <p class="lede">One formula gives the last digits of a start from the places where its steps switch between odd and even, with one power of 2 and one power of 3 for each switch.</p>
+</header>
+<h2 id="from-a-pattern-to-a-number">From a pattern to a number</h2>
+<p><a href="../two-adic/">Lesson 1</a> showed that every pattern of odd and even steps belongs to exactly one 2-adic number. This lesson finds that number. The answer is a single formula, and every search in this series is built on it.</p>
+<p>Describe an odd start <span class="m"><span class="nw short"><var>x</var></span></span> by its climbs and falls, as in <a href="../climbs/">lesson 8</a> of the first tutorial. The first climb has <span class="m"><span class="nw short"><var>k</var>₁</span></span> odd steps and the first fall has <span class="m"><span class="nw short"><var>l</var>₁</span></span> halvings. Then come <span class="m"><span class="nw short"><var>k</var>₂</span></span> and <span class="m"><span class="nw short"><var>l</var>₂</span></span>, and so on. Keep running totals as well: <span class="m"><span class="nw short"><var>s</var>ᵢ</span></span> is the number of odd steps in the first <span class="m"><span class="nw short"><var>i</var></span></span> climbs, and <span class="m"><span class="nw short"><var class="f">f</var>ᵢ</span></span> is the number of halvings in the first <span class="m"><span class="nw short"><var>i</var></span></span> falls, with <span class="m"><span class="nw short"><var class="f">f</var>₀ = 0</span></span>. So climb <span class="m"><span class="nw short"><var>i</var></span></span> ends at step <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ₋₁</span></span>, and fall <span class="m"><span class="nw short"><var>i</var></span></span> ends at step <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ</span></span>.</p>
+<h2 id="one-climb-and-one-fall-backwards">One climb and one fall, backwards</h2>
+<p>Lesson 8 showed that an odd step multiplies <span class="m"><span class="nw short"><var>x</var> + 1</span></span> by exactly 3/2. So a climb of <span class="m"><span class="nw short"><var>k</var>₁</span></span> steps from <span class="m"><span class="nw short"><var>x</var></span></span> ends at <span class="m"><span class="nw short"><var>y</var></span></span> with <span class="m"><span class="nw long"><var>y</var> + 1 = (3/2)<sup><var>k</var>₁</sup>(<var>x</var> + 1)</span></span>. Then <span class="m"><span class="nw short"><var>l</var>₁</span></span> halvings take <span class="m"><span class="nw short"><var>y</var></span></span> to the next start <span class="m"><span class="nw short"><var>x</var>₁ = <var>y</var>/2<sup><var>l</var>₁</sup></span></span>.</p>
+<p>Run this backwards. Since <span class="m"><span class="nw short"><var>y</var> = 2<sup><var>l</var>₁</sup><var>x</var>₁</span></span>,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>x</var> + 1 = (2/3)<sup><var>k</var>₁</sup>(2<sup><var>l</var>₁</sup><var>x</var>₁ + 1)</span></span></span></div>
+<p>Now write <span class="m"><span class="nw short"><var>x</var>₁</span></span> as <span class="m"><span class="nw">(<var>x</var>₁ + 1) − 1</span></span> and multiply out:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>x</var> + 1 = (2<sup><var>k</var>₁</sup> − 2<sup><var>k</var>₁ + <var>l</var>₁</sup>)/3<sup><var>k</var>₁</sup> + (2<sup><var>k</var>₁ + <var>l</var>₁</sup>/3<sup><var>k</var>₁</sup>)(<var>x</var>₁ + 1)</span></span></span></div>
+<p>The first part depends only on <span class="m"><span class="nw short"><var>k</var>₁</span></span> and <span class="m"><span class="nw short"><var>l</var>₁</span></span>. The second part has <span class="m"><span class="nw short"><var>x</var>₁ + 1</span></span> in it, so we can do the same thing again, with the second climb and fall. Each time, a new term appears and the leftover part moves one climb further on. After <span class="m"><span class="nw short"><var>r</var></span></span> climbs and falls,</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>x</var> + 1 = ∑ (2<sup><var>s</var>ᵢ + <var class="f">f</var>ᵢ₋₁</sup> − 2<sup><var>s</var>ᵢ + <var class="f">f</var>ᵢ</sup>)/3<sup><var>s</var>ᵢ</sup> + (2<sup><var>s</var>ᵣ + <var class="f">f</var>ᵣ</sup>/3<sup><var>s</var>ᵣ</sup>)(<var>x</var>ᵣ + 1)</span></span></span></div>
+<p>where the sum runs over <span class="m"><span class="nw short"><var>i</var> = 1</span></span> to <span class="m"><span class="nw short"><var>r</var></span></span>. Pairs of terms cancel in a long chain as the leftover moves along, so formulas like this are called <strong>telescoping</strong>.</p>
+<h2 id="reading-the-formula">Reading the formula</h2>
+<p>The powers of 2 in the formula are exactly the places where the pattern switches.</p>
+<ul>
+<li>At step <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ₋₁</span></span> the steps switch from odd to even, because climb <span class="m"><span class="nw short"><var>i</var></span></span> has just ended. A switch of this kind at step <span class="m"><span class="nw short"><var>p</var></span></span> contributes <span class="m"><span class="nw short">+2<sup><var>p</var></sup></span></span>.</li>
+<li>At step <span class="m"><span class="nw short"><var>s</var>ᵢ + <var class="f">f</var>ᵢ</span></span> they switch back from even to odd, because fall <span class="m"><span class="nw short"><var>i</var></span></span> has just ended. A switch of this kind at step <span class="m"><span class="nw short"><var>p</var></span></span> contributes <span class="m"><span class="nw short">−2<sup><var>p</var></sup></span></span>.</li>
+<li>Each contribution is divided by 3 to the power of the number of odd steps so far. A fall has no odd steps, so both switches of the same climb-and-fall pair share the same power of 3.</li>
+</ul>
+<p>The leftover part is a multiple of <span class="m"><span class="nw short">2<sup><var>s</var>ᵣ + <var class="f">f</var>ᵣ</sup></span></span> times <span class="m"><span class="nw short"><var>x</var>ᵣ + 1</span></span>. Since <span class="m"><span class="nw short"><var>x</var>ᵣ + 1</span></span> is divisible by 2 to the length of the next climb, the leftover is divisible by 2 to the position of the next switch. So in the 2-adic arithmetic of lesson 1, <strong><span class="m"><span class="nw short"><var>x</var> + 1</span></span> is the signed sum over the switches, correct to as many binary digits as the position of the first switch left out.</strong> That is lesson 1's "every pattern has a start", made into something we can compute.</p>
+<h2 id="an-example">An example</h2>
+<p>Take <span class="m"><span class="nw short"><var>x</var> = 7</span></span>. Its parities are 1 1 1 0 1 0 0 1 0 0 0 1, counting from step 0:</p>
+<p class="chain">7 → 11 → 17 → 26 → 13 → 20 → 10 → 5 → 8 → 4 → 2 → 1</p>
+
+<p>It switches at steps 3, 4, 5, 7, 8 and 11. Use the first two climbs and falls. Their switches are at 3 and 4, with three odd steps before them, and at 5 and 7, with four. The next switch is at 8, so dropping the leftover part leaves a congruence modulo <span class="m"><span class="nw short">2<sup>8</sup> = 256</span></span>:</p>
+<div class="display"><span class="m"><span class="eq"><span class="nw"><var>x</var> + 1 ≡ (2<sup>3</sup> − 2<sup>4</sup>)/3<sup>3</sup> + (2<sup>5</sup> − 2<sup>7</sup>)/3<sup>4</sup> mod 256</span></span></span></div>
+<p>Modulo 256 the reciprocal of 27 is 19 and the reciprocal of 81 is 177, which lesson 1's methods find. So the sum is <span class="m"><span class="nw long">19 × (−8) + 177 × (−96) = −17,144</span></span>. Adding 67 × 256 gives 8, which is indeed <span class="m"><span class="nw short">7 + 1</span></span>.</p>
+<h2 id="why-this-is-what-a-search-needs">Why this is what a search needs</h2>
+<p>A search usually knows how many odd steps it wants but not where the switches fall. The formula turns each choice of switch positions into the last few digits of a start, with nothing more than additions and multiplications by stored reciprocals. Two features matter later.</p>
+<ul>
+<li><strong>Only the switches below the bit size count.</strong> If we only want starts below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>, only switches at positions below <span class="m"><span class="nw short"><var>B</var></span></span> affect <span class="m"><span class="nw short"><var>x</var> + 1</span></span> modulo <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>. A pattern whose first <span class="m"><span class="nw short"><var>B</var></span></span> steps have few switches therefore fixes the start completely, and it can be checked directly.</li>
+<li><strong>The sum splits.</strong> The terms from the first few climbs and falls can be computed on their own. The later terms all share a factor of 2 to the total length of the earlier falls. That split is the subject of <a href="../meet-in-the-middle/">lesson 3</a>.</li>
+</ul>
+<details class="try"><summary>Try it: one climb</summary><p class="q">What does the formula say when the pattern is a single climb of <span class="m"><span class="nw short"><var>k</var></span></span> odd steps, with no switch visible?</p><p><span class="label">Answer</span>The sum is empty, so <span class="m"><span class="nw short"><var>x</var> + 1</span></span> is 0 modulo <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>. In other words <span class="m"><span class="nw short"><var>x</var> + 1</span></span> is a multiple of <span class="m"><span class="nw short">2<sup><var>k</var></sup></span></span>, just as lesson 8 found.</p></details>
+
+<details class="try"><summary>Try it: a start from its pattern</summary><p class="q">Find the start below 128 whose first seven parities are 1 1 0 1 0 0 1.</p><p><span class="label">Answer</span>The switches are at 2 and 3, after two odd steps, and at 4 and 6, after three. The next switch is at 7 or later, so work modulo 128: <span class="m"><span class="nw long"><var>x</var> + 1 ≡ (2<sup>2</sup> − 2<sup>3</sup>)/3<sup>2</sup> + (2<sup>4</sup> − 2<sup>6</sup>)/3<sup>3</sup></span></span>. Modulo 128 the reciprocals of 9 and 27 are 57 and 19. That gives <span class="m"><span class="nw long">57 × (−4) + 19 × (−48) = −1,140</span></span>, which is 12 modulo 128. So <span class="m"><span class="nw short"><var>x</var> = 11</span></span>, and indeed <span class="m"><span class="nw long">11 → 17 → 26 → 13 → 20 → 10 → 5</span></span>.</p></details>
+
+<details class="try"><summary>Try it: the shared power of 3</summary><p class="q">In the formula, why does the even-to-odd switch at the end of fall <span class="m"><span class="nw short"><var>i</var></span></span> use <span class="m"><span class="nw short">3<sup><var>s</var>ᵢ</sup></span></span> and not <span class="m"><span class="nw short">3<sup><var>s</var>ᵢ₊₁</sup></span></span>?</p><p><span class="label">Answer</span>Each switch is divided by 3 to the number of odd steps before it. All the odd steps before the end of fall <span class="m"><span class="nw short"><var>i</var></span></span> are in the first <span class="m"><span class="nw short"><var>i</var></span></span> climbs, and there are <span class="m"><span class="nw short"><var>s</var>ᵢ</span></span> of them. The next climb has not started yet.</p></details>
+
+<div class="deeper"><span class="label">Going deeper</span><p>Gemini wrote the identity in this form for the five-climb searches behind 99 and 100 climbs, described on <a href="../../frontier/#from-99-to-100">the frontier</a>. <a href="../../map/">The map and its cycles</a> writes a cycle as a list of climbs and falls.</p></div>
+<footer class="pager">
+  <a class="prev" href="/learn/two-adic/"><span>Previous</span>Numbers with infinitely many binary digits</a>
+  <a class="next" href="/learn/meet-in-the-middle/"><span>Next</span>Meet in the middle</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>
