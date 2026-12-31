@@ -1831,3 +1831,30 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - **Independent numerical verification (`audit_collision_both.py`):**
   - Exact zero-truncation integer/rational DP (`d < ceil(4n/3)`) for `P_*(τ ≤ n)` at $B = e^{\mu n}$ reproduces **all 5/5 8-digit table entries verbatim** (`n = 12: 0.59531934`, `48: 0.55999505`, `192: 0.53231753`, `768: 0.51648797`, `1536: 0.51169890`) — **PASS**.
 - **Verdict:** **NO ERROR FOUND** affecting any stated result (one benign presentation slip `L_{h - log r} → L_{h + log r}` in §8.2 confirmed).
+
+
+---
+
+## §69. Final Submission Bundle Clearances — Site Papers 6 (`paper5`), 7 (`ordered`), and 8 (`visibility`): ALL THREE PASS
+
+- **Date:** 2026-12-31 (`19:08 UTC`)
+- **Zero frozen files modified (all checks strictly read-only).**
+
+### 1. Site Paper 6 (`paper/submission/paper5/`, re-frozen with stable site URL in `[22]`) — CLEARED
+- `manuscript.md` == `first-drop/paper5/release/manuscript.md` == `paper/preprints/paper6.md`: `64fe30301e896239fb3188b5f8d03e90fc3b7a96854aab8c8cc6ec21fd9252b3`
+- `metadata.json`: `fcb019845ab8cee830d173e5fcac227327f4fbe639616c0997931a8f3f257e2f` (byte-identical to §61)
+- `supplement.zip`: `573fac4d0dabddc87076ee59a29882aaf366fb6cfc717232f1d5749b49703c4a` (byte-identical to §61 full isolated `verify.py` PASS)
+- Diff against §61 copy (`a77b3b33…`): confirmed literally **one line** (`[22]` updated to `[Paper 5](https://collatz.jtauber.com/papers/#paper-5)`).
+
+### 2. Site Paper 7 (`paper/submission/ordered/`, re-frozen with stable site URL in `[A]`) — CLEARED
+- `manuscript.md` == `first-drop/ordered/manuscript.md` == `paper/preprints/paper7.md`: `f9642481b9d204feb9e111fea71d0c4b74abc93508ec7e5587dfaf52188f6c8d`
+- `metadata.json`: `9c661bad36a36d196216750b823cd04fd4a3862f2ce4a9158580f66ee6ae4b3b` (byte-identical to §62)
+- `supplement.zip`: `d9c0f594c33f8ccefc88b015d04b698a6826355eff1af35bc2bba3a782f6d4da` (byte-identical to §62 full isolated 8/8 byte-exact replay PASS)
+- Diff against §62 copy (`c99ee0f8…`): confirmed literally **one line** (`[A]` updated to `[Paper 6](https://collatz.jtauber.com/papers/#paper-6)`).
+
+### 3. Site Paper 8 (`paper/submission/visibility/`, frozen bundle) — CLEARED
+- `manuscript.md` == `collaboration/collision/visibility/manuscript.md`: `d53822abdf621038fc5f4899360b56efb4d236e7e5bd8b97f0f781b91fe9ad65`
+- `metadata.json` == `collaboration/collision/visibility/metadata.json`: `e470b65f9fd34f4bf8ab79907bb1e2f474540992e5e6c7780e3a339aa2d058c2` (parses cleanly; `abstract` matches `abstract.md` verbatim, 213 words; title `"When do ternary digits reveal a large Syracuse density?"`; 5 tags verified).
+- `supplement.zip` == `collaboration/collision/visibility/supplement.zip`: `90530b3bcf4b65a17d7cbba7dbbf8e60b1bcd5f4ed302c833be4755eac1f5575` (5 files: `README.md`, `digits.py`, `passage.py`, `verify.py`, `expected.txt`; unchanged before/after).
+- Verified diff vs §68 copy (`d2e7e701…`): confirms `(28a)` fix `L_{h+\log r}/r` (with `"taking h > \log r"` removed), Avitia [3]/[4] + 502 + Mahler [6] prior-art comparisons, review credits, and zero reference to the retired collision manuscript.
+- Fresh isolated unzip into `/tmp/gemini_paper8_replay` (cleaned up after) + `python3 -I -B verify.py`: **PASS** (`finite projections PASS`, `passage PASS`, `Transcript PASS`).

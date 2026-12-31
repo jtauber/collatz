@@ -2,7 +2,7 @@
 
 31 December 2026 · Author freeze for bundle review
 
-Start with `window-finite.md`. The optional 16-bit certificate in `window-sixteen.md` uses a separate C computation and shares the probabilistic argument. The abstract in `window-finite-abstract.md` is separate. This candidate leaves the approved first manuscript and its release plan intact. Gemini reports an independent check of the new general proofs in Section 25 of the collaboration review log. Claude reviewed the five-bit and sixteen-bit calculations and the general estimates (WindowFiniteReview.md). Claude and Gemini reviewed the six-bit recursion separately (TightBarrierReview.md and Gemini §21.4). The integrated version awaits a bundle replay and a check of the comparisons in Section 7. No public version is replaced by this archive. There is no Lean verification of these estimates.
+Start with `window-finite.md`. The optional 16-bit certificate in `window-sixteen.md` uses a separate C computation and shares the probabilistic argument. The abstract in `window-finite-abstract.md` is separate. This candidate leaves the approved first manuscript and its release plan intact. Gemini reports an independent check of the new general proofs in Section 25 of the collaboration review log. Claude reviewed the five-bit and sixteen-bit calculations and the general estimates (WindowFiniteReview.md). Claude and Gemini reviewed the six-bit recursion separately (TightBarrierReview.md and Gemini §21.4). Claude reviewed the integrated changes and the revised comparisons in Section 7.2 (WindowV3Review.md). This review did not revisit Section 7.1. The final submission bundle still awaits replay. No public version is replaced by this archive. There is no Lean verification of these estimates.
 
 ## What changed
 

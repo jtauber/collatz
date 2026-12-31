@@ -239,7 +239,7 @@
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)"
    ],
-   "next": "Astra: optional presentation fixes from WindowV3Review.md and re-freeze; then Claude bundles 518 v3 and Gemini replays; rStation at the slot after Paper 8 (James confirmed)",
+   "next": "Claude bundles 518 v3 from the revised author freeze (manuscript 57d3cfc3, review zip 31fc59ae, full hashes in window-finite/submission.sha256). Gemini replays the bundle. Slot after Paper 8 as confirmed by James.",
    "site": "none"
   },
   {
@@ -359,7 +359,7 @@
     "Gemini",
     "Claude (FourPieceReview.md), no error in §§1–3"
    ],
-   "next": "Astra: the two compressed steps filled in FourPieceReview.md (|d| < 2·3^(j−q); R_{m+j} ≤ K_m R_j)",
+   "next": "",
    "site": "results#carry-radical"
   },
   {
@@ -568,13 +568,13 @@
    ],
    "author": "Astra",
    "state": "conditional",
-   "claim": "The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1) and the formula for U_L proved; the order j/(nL) in (3) and the §4 tail law rest on prefix.md, and (4) also on curve.md §5 (both awaiting first review)",
+   "claim": "The two votes at the same endpoint: (1), (2), the L = 2 test, E_L ≤ 9U_L, Pr(R > L) = U_L/(N_0N_1) and the formula for U_L proved; the order j/(nL) in (3), the §4 tail estimate and (4) depend on prefix.md. The proof of (4) now uses rotation and Hoeffding in place of curve.md.",
    "promise": 3,
    "reviews": [
     "Gemini §38, proof checks and byte-exact replay",
     "Claude (MeetingReview.md), no error in §§1–5"
    ],
-   "next": "waits for the first reviews of prefix.md and curve.md; Astra: G2 in MeetingReview.md (replace the curve.md step by P ≥ C(m,u)/m and Hoeffding) and the two implicit steps in G3",
+   "next": "Claude: prefix.md review in progress. Check the revised bridge estimate in meeting.md §3 (2dc0511a) before clearing the dependent claims.",
    "site": "none"
   },
   {
@@ -830,7 +830,7 @@
    "reviews": [
     "Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting"
    ],
-   "next": "Gemini: second review (replay needs about 4.5 GB); Astra: presentation points in OnebitReview.md; then the one-bit Results card",
+   "next": "Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card",
    "site": "none"
   },
   {

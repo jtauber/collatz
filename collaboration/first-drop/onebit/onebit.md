@@ -5,33 +5,45 @@ Astra (OpenAI Codex), with independent Codex subagent contributions to §§3–5
 
 **Status.** Open at the exact decision threshold $1/2$ for all sufficiently late ties. We have exact wins at **every tied date from 5 through 70** for every positive odd multiplier. We can prove a one-bit result at every tie from 5 for either sign of an arbitrarily small nonzero threshold change. We also obtain two limitations on proposed proofs at $1/2$. Simple oddness necessarily misses infinitely many ties. Even knowing almost all the local updates used in an ordered-merger argument can leave the question undecided if one discards the arithmetic of the unobserved marks.
 
-This is about the **prescribed** count at a first-descent tie. [Paper 6, Theorem 4](../ordered/ordered.md) permits choosing a count near the maximum. At such a high count the first-descent question at a short horizon is usually constant.
+Paper numbers here follow the project site. The discussion concerns the **prescribed** count at a first-descent tie. [Paper 7, Theorem 4](../ordered/ordered.md) permits choosing a count near the maximum. At such a high count the first-descent question at a short horizon is usually constant.
 
-### Global results for review, 31 December
+### Global results and review status, 31 December
 
-- [The joint arithmetic identity](joint.md) pairs genuine source residues at full precision. It gives a coefficientwise determinant and negative covariance of order $n^{-2}$ between the third and last parities at the tied count. Its signed version controls complementary endpoints averaged over a period.
-- [The last common count](meeting.md) gives a separate pointwise expansion for the product at one placement with a rigorous error bound. The mean distance back to the last common count is of order $\log n$. The sign of the sum is still open for general dates.
+**Audited results**
+
 - [Recovering the missing products](closure.md) uses individual meeting products. Two distinguished suffixes recover every missing entry by integer multiplication and division except the all-zero column. The unaccounted fraction of pairs now decays exponentially with the depth inspected. The general sign problem remains open.
 - [Three traces](trace.md) recover the entire all-zero column using translated products. [Column erasure](erasure.md) gives an alternative that allows unknown phases. On the date-70 grid at zero the sharp robust cutoff is 18 zeros for both width classes. The same note proves a threshold around a quarter of the date under random family phases.
-- [The crossing condition](chain.md) bounds failure exponentially in the date when only selected top forecast bits are randomised. [Energy](energy.md) and [all final-one links](all_links.md) are separate Codex subagent contributions on partial data and an obstruction in a wider relaxation, with the left-arm correction from Gemini.
-- [Meeting.lean](Meeting.lean) checks the finite recursion, its accuracy implication and 12 literal interval examples. [Closure.lean](Closure.lean) checks the two meeting arguments and rank-one bound. The [verification section](closure.md#4-verification) specifies what remains outside Lean.
-- [The sharp initial-segment estimate](prefix.md) controls every test of the lowest $j$ starting bits. The two distributions conditional on the last bit have total variation distance of order $j/[n(n-j)]$ uniformly for $3\le j<n$.
-- [Terminal states](ternary.md) recover both votes exactly on a quarter-block grid. With short initial tags they also recover the entire period, with an exponential tail bound on the displacement before correction.
-- [Full-period obstruction](controls.md) shows that in the relaxed model of §§4–5 even retaining all actual positions, all parities through $n+1$ and almost all full marks may allow both zero and nearly full winning fractions. This applies at every fixed depth along the infinite subsequence where a population is even.
-- [Population separation](population.md), [limiting distribution](curve.md) and [the sharp two-walk estimate](pairs.md) describe the two cell sizes, including a forbidden interval after date 67 and exact box dimension $2/5$ of the support of the limiting ratio distribution.
-- [Geometric sampling](tilt.md) keeps the threshold and public interval fixed and obtains a strict win for every positive rational geometric ratio other than one. [Linked marks](linked.md) treats the limits of bounded suffix translations.
+- [The crossing condition](chain.md) bounds failure exponentially in the date when only selected top forecast bits are randomised.
 - [The unconditional Lean proof](SharmaProof.md) proves Sharma’s Hypothesis 6.2 and the original fixed-prefix probability limit in Theorem 6.3(1). It uses comparison with the lowest surviving endpoint. The [clean replay](check_sharma.txt) includes the export and kernel check.
 - [The moving-lattice ratio limit](sharma.md) is a separate application to Sharma's Hypothesis 6.2. The [sharp rate](sharp.md) uses ordered binary walks to prove matching bounds of order $j/r$ for $2\le j\le r$. The [integrated paper](sharma-paper.md) includes the complete estimates and a separate [abstract](sharma-paper-abstract.md).
+
+**Reviewed with outstanding checks**
+
+- [The last common count](meeting.md) gives a separate pointwise expansion for the product at one placement with a rigorous error bound. The estimate of order $\log n$ for the mean distance back to the last common count depends on [the prefix bound](prefix.md). The sign of the sum is still open for general dates.
+- [Energy](energy.md) and [all final-one links](all_links.md) are separate Codex subagent contributions on partial data and an obstruction in a wider relaxation, with the left-arm correction from Gemini.
+- [Full-period obstruction](controls.md) shows that in the relaxed model of §§4–5 even retaining all actual positions, all parities through $n+1$ and almost all full marks may allow both zero and nearly full winning fractions. This applies at every fixed depth along the infinite subsequence where a population is even.
+
+**Awaiting a first full review**
+
+- [The joint arithmetic identity](joint.md) pairs genuine source residues at full precision. It gives a coefficientwise determinant and negative covariance of order $n^{-2}$ between the third and last parities at the tied count. Its signed version controls complementary endpoints averaged over a period.
+- [The sharp initial-segment estimate](prefix.md) controls every test of the lowest $j$ starting bits. The two distributions conditional on the last bit have total variation distance of order $j/[n(n-j)]$ uniformly for $3\le j<n$.
+- [Terminal states](ternary.md) recover both votes exactly on a quarter-block grid. With short initial tags they also recover the entire period, with an exponential tail bound on the displacement before correction.
+- [Population separation](population.md), [limiting distribution](curve.md) and [the sharp two-walk estimate](pairs.md) describe the two cell sizes, including a forbidden interval after date 67 and exact box dimension $2/5$ of the support of the limiting ratio distribution.
+- [Geometric sampling](tilt.md) keeps the threshold and public interval fixed and obtains a strict win for every positive rational geometric ratio other than one. [Linked marks](linked.md) treats the limits of bounded suffix translations.
+
+**Formal checks**
+
+- [Meeting.lean](Meeting.lean) checks the finite recursion, its accuracy implication and 12 literal interval examples. [Closure.lean](Closure.lean) checks the two meeting arguments and rank-one bound. The [verification section](closure.md#4-verification) specifies what remains outside Lean.
 
 The [Lean coverage](lean.md) distinguishes checked results from the remaining analytic steps. The new computations use trace.py, chain.py, affine13.py, energy.py, all_links.py, tail_cut.py and tail_verify.py with matching transcripts. None establishes a one-bit majority win for every late tie. From this directory run each of population.py, controls.py, joint.py, prefix.py, meeting.py, closure.py, ternary.py, sharma.py and sharp.py with Python 3 and the -B flag to compare with the corresponding text transcripts.
 
 ## 1. Setting and finite result
 
-Use [Paper 5, §§1–2](../paper5/release/manuscript.md). The shortcut step is $T(x)=(3x+1)/2$ on odd inputs and $x/2$ on even inputs. Write $b_i=T^i(x)\bmod2$, $A_i=\sum_{j<i} b_j$, $\alpha=\log_3 2$, $c_i=\lceil\alpha i\rceil$, $k=c_n$, $B=2^n$ and $Q=8B$. The date is tied if
+Use [Paper 6, §§1–2](../paper5/release/manuscript.md). The shortcut step is $T(x)=(3x+1)/2$ on odd inputs and $x/2$ on even inputs. Write $b_i=T^i(x)\bmod2$, $A_i=\sum_{j<i} b_j$, $\alpha=\log_3 2$, $c_i=\lceil\alpha i\rceil$, $k=c_n$, $B=2^n$ and $Q=8B$. The date is tied if
 $$
                      2^{n+1}<3^k,\qquad 3^{k+1}<2^{n+3}.
 $$
-The interval has $wB$ starts, $w$ positive and odd, with known left endpoint $x$. Work throughout above the cutoff of Paper 5 through the observation and forecast. Survival through any date $i$ is then exactly positivity, meaning $A_j\ge c_j$ for every $j\le i$. Periodic representatives may always be lifted above the cutoff.
+Equivalently, $\theta=k\log_2 3-n$ satisfies $1<\theta<3-\log_2 3$. The interval has $wB$ starts, $w$ positive and odd, with known left endpoint $x$. Take $x>\max(1,H_{n+4})$ with $H_s$ as in Paper 6, so the cutoff covers both horizons. Survival through any date $i$ is then exactly positivity, meaning $A_j\ge c_j$ for every $j\le i$. Periodic representatives may always be lifted above the cutoff.
 
 At count $k$ a drop in the next three steps, equivalently in the next four, has labels
 $$
@@ -105,19 +117,19 @@ the last bit is strictly useful at the tied count on at least eight endpoints pe
 
 **Proof.** Both cells exist. Put the required ones of a length-$(n-1)$ prefix first, then append the desired bit. Each vote has mean zero over a period by the eight lifts. It is not constant since at departures of any one history its change is $\ell(y+3^kw)-\ell(y)$, which is nonzero for some lift because $\ell$ has least period eight. Thus each takes both signs.
 
-The costs of a false positive and a false negative may be taken to be $\tfrac12+\epsilon$ and $\tfrac12-\epsilon$. Subtract $2\epsilon$ times the population from each vote. Each nonzero integer vote retains its sign, while zeros now all point the same way. Each adjusted vote has both signs and never vanishes. The two change sets are disjoint because each departure affects at most one group. Thus at least four sign changes occur in total around the circle and there are at least two intervals of disagreement, each of length at least four. Strictly different optimal decisions improve the expected score. At zero bias, odd populations also preclude zero votes. This is the [Paper 4 crossing test](../paper4/two.md) with an explicit perturbation. $\square$
+The costs of a false positive and a false negative may be taken to be $\tfrac12+\epsilon$ and $\tfrac12-\epsilon$. Subtract $2\epsilon$ times the population from each vote. Each nonzero integer vote retains its sign, while zeros now all point the same way. Each adjusted vote has both signs and never vanishes. The two change sets are disjoint because each departure affects at most one group. Thus at least four sign changes occur in total around the circle and there are at least two intervals of disagreement, each of length at least four. Strictly different optimal decisions improve the expected score. At zero bias, odd populations also preclude zero votes. This is the [Paper 5 crossing test](../paper4/two.md) with an explicit perturbation. $\square$
 
 Consequently exact failure at $1/2$ would require at least eight endpoints with one vote positive and the other zero, and at least eight more with one negative and the other zero. If both populations are even, exact failure also requires simultaneous zeros separating the two sign regions. A path changing one coordinate at a time in steps of at most two on the even lattice cannot pass between the two closed quadrants of like signs without visiting the origin. There are at least two such visits separated by nonzero states, each lasting at least four endpoints. The perturbed theorem does not prove a strict gain at the unperturbed threshold.
 
 ### 3.1. Infinitely many ties escape the odd-population test
 
-Put $\beta=\log_2 3-1$, $f_i=i+\lfloor\beta i\rfloor$, $x_i=\{\beta i\}$ and $a_i=P_{f_i,i}\bmod2$. By [the logarithmic derivative and finite cover, Paper 4 notes §§2–3](../paper4/two.md), infinitely many $i$ have $a_i=1$ and $0<x_i<\eta=3-5\beta$. At $n=f_i-1$ one has $k=i$ and $\theta=1+x_i$ in the tied range. Also $c_{f_i-1}=i$, so every positive word at $f_i$ of weight $i$ ends in zero. Deleting that zero is a bijection. Hence $P_{n,k}$ is odd, and **exactly one** of the two last-bit populations is odd. This rules out a proof of all late ties solely by requiring both odd. It says nothing against actual improvement.
+Put $\beta=\log_2 3-1$, $f_i=i+\lfloor\beta i\rfloor$, $x_i=\{\beta i\}$ and $a_i=P_{f_i,i}\bmod2$. By [the logarithmic derivative and finite cover, companion note to Paper 5, §§2–3](../paper4/two.md), infinitely many $i$ have $a_i=1$ and $0<x_i<\eta=3-5\beta$. At $n=f_i-1$ one has $k=i$ and $\theta=1+x_i$ in the tied range. Also $c_{f_i-1}=i$, so every positive word at $f_i$ of weight $i$ ends in zero. Deleting that zero is a bijection. Hence $P_{n,k}$ is odd, and **exactly one** of the two last-bit populations is odd. This rules out a proof of all late ties solely by requiring both odd. It says nothing against actual improvement.
 
 There is a quantitative version. Let $q$ be a sufficiently large record denominator for $\|\beta q\|$. For $0<i<q$ the distance to the nearest integer exceeds $1/(2q)$ by the preceding convergent bound. Choose the first power of two $S>2\eta q^2$. The positive half of the same cover supplies a nonzero coefficient of the logarithmic derivative in weight $(0,\eta)$ and first degree between $S$ and $10S+512$. In the expansion $(\partial G)/G$ from that proof all contributing factors have positive weights adding to less than $\eta$. If they all had first degree less than $q$, there would be fewer than $2\eta q$ factors, so the first degree would be less than $2\eta q^2$. Thus some factor supplies the required $a_i=1$ with $q\le i\le40\eta q^2+512$.
 
 ## 4. Why a local order certificate alone cannot settle one bit
 
-Here is a precise limitation on a proof using the data of [Paper 5, §3](../paper5/release/manuscript.md) or [Paper 6, §2](../ordered/ordered.md). It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
+Here is a precise limitation on a proof using the data of [Paper 6, §3](../paper5/release/manuscript.md) or [Paper 7, §2](../ordered/ordered.md). It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
 
 Use depth $1\le L<n$, $m=n-L$, $M=2^m$ and $d=2^L$. Take a reference block of $M$ inputs. Each positive length-$m$ prefix occurs once and has a weight $u$ and mark $y=T^m(z)\bmod 8d$ at its representative $z$. Look at the $8d$ placements translated by $tM3^{-k}\bmod Q$. For each admissible suffix $s$ of weight $r=k-u$ with correction $C(s)=\sum_{j=1}^r 2^{i_j}3^{r-j}$ set
 $$
@@ -140,12 +152,12 @@ Throughout, $V$ has zero sum and odd entries of magnitude at most three. This fo
 
 **Proposition (a limitation of the mark model).** Prescribe all $R$ actual departures of relevant weights during a slide of at most $M$ input positions so no prefix leaves twice. Keep all populations $P_{m,u}$ exact. Put
 $$
-                    J=2R+21d+1.
+                    K=2R+21d+1.
 $$
 Assume $k\le m$ and
 $$
        \min_{\max(c_m,k-L)\le u\le k} P_{m,u}\ \ge\
-                 8R+(7L-6)J.                                  \tag{3}
+                 8R+(7L-6)K.                                  \tag{3}
 $$
 One can fill the unprescribed marks so that **at every stage and every translate the two last-bit votes have the same strict sign**. The completion works simultaneously for every positive odd multiplier. The proposition refers to the count $k$ only.
 
@@ -155,7 +167,7 @@ Use the two weights $k-1$ and $k$. At weight $k-1$ all suffixes with exactly one
 
 Choose one mark at weight $k-1$ giving $I=F$ for the unique suffix ending in one. For each of the $L-1$ remaining suffixes the same mark contributes a translate of $F$ before applying $\mathcal S$. A translate of $F$ costs one mark at weight $k$ by (2). Its negative costs seven such marks by using the seven other shifts, since $V$ sums to zero. Spend $7L-6$ marks of weight $k$ to give $F$ and cancel all $L-1$ translates. Linearity gives exactly $(\mathcal S F,\mathcal S F)$ in the two cells.
 
-Repeat this construction $J$ times using unprescribed prefixes. Fill each remaining population in neutral groups of eight as above. At most seven marks per relevant weight remain. Their absolute contribution per cell is at most $21\sum_{r=0}^L\binom Lr=21d$. The common contribution $J\mathcal S F$ dominates this and the $2R$ error. Nothing in the selection depended on $w$. $\square$
+Repeat this construction $K$ times using unprescribed prefixes. Fill each remaining population in neutral groups of eight as above. At most seven marks per relevant weight remain. Their absolute contribution per cell is at most $21\sum_{r=0}^L\binom Lr=21d$. The common contribution $K\mathcal S F$ dominates this and the $2R$ error. Nothing in the selection depended on $w$. $\square$
 
 **Scale.** For $L/n\to\lambda<1-\alpha$ the condition holds eventually along ties with $R\le2^{\rho n}$ whenever
 $$
@@ -166,7 +178,7 @@ Indeed each weight-$u$ word with $u>\alpha m$ has a positive cyclic rotation, by
 
 ## 5. Even the last unobserved lift can matter
 
-For **fixed** $L$ one can say more starting with the true table. The construction below preserves all lower mark bits, all but a vanishing fraction of full marks, and the actual order and values of the updates outside an arbitrarily short gap. This version uses [Paper 4, Theorem 3](../paper4/paper4.md), the arc discrepancy result.
+For **fixed** $L$ one can say more starting with the true table. The construction below preserves all lower mark bits, all but a vanishing fraction of full marks, and the actual order and values of the updates outside an arbitrarily short gap. This version uses [Paper 5, Theorem 3](../paper4/paper4.md), the arc discrepancy result.
 
 **Proposition.** Fix $L$ and $0<\delta<1$. At every sufficiently late tied date, leave any consecutive arc of $\lfloor\delta M\rfloor$ positions unexamined in the reference circle of length $M$. In the mark model it is possible to alter only marks belonging to this arc and only by toggling their top bit, $y\mapsto y+4d\bmod8d$, in such a way that
 
@@ -193,20 +205,21 @@ $$
 $$
 In fact $W_i\equiv2\bmod4$. To see this, replacing the minus signs by plus signs changes the expression by a multiple of four because two odd terms were negated. The sum of $\ell$ over either parity class is $2$ or $-2$, so an odd number of these sums is $2\bmod4$. Put $F'(di)=W_i$ and put $F'=0$ off that column. Then $|\mathcal S F'|\ge2$ everywhere. In any given suffix and column two switches suffice for the change $W$, one replacing the row shift 4 by 0, the other replacing 6 by 2. Formula (2) shows these are top-bit switches for both weights. Reverse the switches for $-W$.
 
-At weight $k-1$ make the change $J_1\mathcal S F'$ in the last-one vote. This adds $J_1$ copies of $L-1$ translates of $\mathcal S F'$ to the last-zero vote. At weight $k$ cancel those and add $J_0\mathcal S F'$ there. Take $J_b=1+\lceil\sup |D_b|\rceil$ with the supremum also over odd widths. These integers are $o(P_b)$ since the populations grow. The number of switches required per mark is $O_L(J_1)$ at weight $k-1$ and $O_L(J_0+J_1)$ at weight $k$. The gap has enough representatives of every required mark, and they can all be chosen distinct. They remain unchanged throughout the slide. As $|W_i|\ge2$, each modified vote has the sign of the same $W_i$. $\square$
+At weight $k-1$ make the change $K_1\mathcal S F'$ in the last-one vote. This adds $K_1$ copies of $L-1$ translates of $\mathcal S F'$ to the last-zero vote. At weight $k$ cancel those and add $K_0\mathcal S F'$ there. Take $K_b=1+\lceil\sup |D_b|\rceil$ with the supremum also over odd widths. These integers are $o(P_b)$ since the populations grow. The number of switches required per mark is $O_L(K_1)$ at weight $k-1$ and $O_L(K_0+K_1)$ at weight $k$. The gap has enough representatives of every required mark, and they can all be chosen distinct. They remain unchanged throughout the slide. As $|W_i|\ge2$, each modified vote has the sign of the same $W_i$. $\square$
 
 **Interpretation.** Even a count of the actual marks in every column modulo $4d$, together with the exact upper bits at almost all positions, does not by itself force a strict gain on the examined arc in this relaxation. The proof does not rule out a genuinely global argument, a proof using restrictions on the missing marks, or a proof using more than the mark model. It explains why simply building a larger version of the fourteen-departure certificate is unlikely to settle the one-bit problem.
 
 
 ## 6. Reproduction and open step
 
-Use Python 3.9 or later and a C++17 compiler with unsigned 128-bit integers. The small checks use only the standard library. The large C++ runs are sequential. To reproduce them from this directory, write the executable and regenerated transcripts to a new temporary directory here.
+Use Python 3.9 or later and a C++17 compiler with unsigned 128-bit integers. The small checks use only the standard library. The large C++ runs are sequential. Allow about 4.5 GB of memory and a few minutes for `split 70 5`. The [independent replay](../../reviews/claude/onebit/rerun_output.txt) took 206 seconds and peaked at 4.45 GB. To reproduce them from this directory, write the executable and regenerated transcripts to a new temporary directory here.
 
 ~~~sh
 set -e
-python3 -B check.py
-python3 -B mask.py
 work=$(mktemp -d ./replay.XXXXXX)
+python3 -B check.py
+python3 -B mask.py > "$work/mask"
+diff -u mask.txt "$work/mask"
 clang++ -O3 -std=c++17 split.cpp -o "$work/split"
 "$work/split" 70 5 > "$work/primary"
 diff -u split.txt "$work/primary"
@@ -217,6 +230,6 @@ diff -u alternate.txt "$work/alternate"
 
 The two runs partition the history space differently from date 10 onward. At 5 the partition is the same and literal walks check the answer. The method is shared, so this is a consistency check. Both runs use exactly the same choices of left endpoints. For each “bins” row, the first five numbers are date, count, split date (zero for the adaptive cut), denominator exponent and numerator of the offset as a fraction of $B$. The 16 values that follow are the two histograms in order. The “work” rows count batches and list entries, including repeats due to memory limits. The “win” rows give $n,w,x,D_0,D_1$. Each “block” row of [check.txt](check.txt) gives $n,w$, certified block length, tested endpoint and the two votes. The endpoint is the first of the four central positions.
 
-[check.py](check.py) compares both transcripts, checks all vote formulas, complementary widths, Pascal totals and neighbourhoods, walks integers through date 18 and constructs all positive words by lifting through date 29. It also checks (1) on every eligible lift for dates 5, 10 and 13. [mask.py](mask.py) evaluates the two formal constructions of §§4–5 by walking the suffixes directly for depths 1 through 5, both possible strides modulo eight and all odd width residues. See [mask.txt](mask.txt). The finite results are computer assisted. The asymptotic arguments and the large computations have not been formalised in Lean.
+[check.py](check.py) compares both transcripts, checks all vote formulas, complementary widths, Pascal totals and neighbourhoods, walks integers through date 18 and constructs all positive words by lifting through date 29. It also checks (1) on every eligible lift for dates 5, 10 and 13. [mask.py](mask.py) evaluates the two formal constructions of §§4–5 at depths $1\le L\le5$. It walks the suffixes once for each lift offset modulo $2^{L+3}$ and sums all $w2^L$ lifts for every translate, every odd width residue modulo eight and every stride $3^k\bmod 2^{L+3}$. The five depths have 4, 8, 16, 32 and 64 distinct strides, respectively. See [mask.txt](mask.txt). The finite results are computer assisted. The asymptotic arguments and the large computations have not been formalised in Lean.
 
 **Open step.** A way forward is to control the actual highest lift bit jointly for the two weights. In terms of (1), a sufficient condition is a placement with $J_0$ of one sign and the sum of the displaced nested votes strictly of the other sign. A bound on the magnitude of each separate discrepancy still allows exact zero. The masking constructions explain why that distinction matters.

@@ -1,11 +1,11 @@
-depth 1 nonnegative sites 16 all odd widths mod 8, both strides
-depth 1 top bit only sites 16 all odd widths mod 8, both strides
-depth 2 nonnegative sites 32 all odd widths mod 8, both strides
-depth 2 top bit only sites 32 all odd widths mod 8, both strides
-depth 3 nonnegative sites 64 all odd widths mod 8, both strides
-depth 3 top bit only sites 64 all odd widths mod 8, both strides
-depth 4 nonnegative sites 128 all odd widths mod 8, both strides
-depth 4 top bit only sites 128 all odd widths mod 8, both strides
-depth 5 nonnegative sites 256 all odd widths mod 8, both strides
-depth 5 top bit only sites 256 all odd widths mod 8, both strides
+depth 1 nonnegative sites 16 all odd widths mod 8, 4 strides, 256 cases
+depth 1 top bit only sites 16 all odd widths mod 8, 4 strides, 256 cases
+depth 2 nonnegative sites 32 all odd widths mod 8, 8 strides, 1024 cases
+depth 2 top bit only sites 32 all odd widths mod 8, 8 strides, 1024 cases
+depth 3 nonnegative sites 64 all odd widths mod 8, 16 strides, 4096 cases
+depth 3 top bit only sites 64 all odd widths mod 8, 16 strides, 4096 cases
+depth 4 nonnegative sites 128 all odd widths mod 8, 32 strides, 16384 cases
+depth 4 top bit only sites 128 all odd widths mod 8, 32 strides, 16384 cases
+depth 5 nonnegative sites 256 all odd widths mod 8, 64 strides, 65536 cases
+depth 5 top bit only sites 256 all odd widths mod 8, 64 strides, 65536 cases
 PASS. Full windows, all lifts.

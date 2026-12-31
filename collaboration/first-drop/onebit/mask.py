@@ -36,32 +36,48 @@ def form(L,top):
     return A,B
 
 
-def check(L,top):
-    A,B=form(L,top)
-    d=2**L
-    for mult in [1,3]:
-        for w in [1,3,5,7]:
-            for t in range(8*d):
-                score=[0,0]
-                for r,H in enumerate([A,B]):
-                    for y,num in H.items():
-                        # All w*d lifted inputs, including the other columns.
-                        for j in range(w*d):
-                            arg = y+(t+j*mult)*pow(3,-r,8*d)
-                            end,bits=walk(arg%(8*d),L)
-                            if sum(bits)==r:
-                                score[bits[-1]]+=num*label(end%8)
-                # Compare also to the closed-form single-column response.
-                j = -t*pow(mult,-1,d)%d
-                i = (t+mult*j)//d
-                def V(a):
-                    return sum(label((a+mult*z)%8) for z in range(w))
-                expected=V(i)+V(i+2)-V(i+4)-V(i+6) if top else V(i)
-                need(score == [expected]*2, (score,expected))
-                need(score[0]==score[1]!=0,(L,top,mult,w,t,score))
+def lift_votes(L, A, B):
+    # A lift at offset u = t + j*mult depends only on u modulo 8d.
+    Q = 8 << L
+    votes = [[0, 0] for _ in range(Q)]
+    for r, H in enumerate((A, B)):
+        scale = pow(3, -r, Q)
+        for u, pair in enumerate(votes):
+            for y, num in H.items():
+                end, bits = walk((y + u*scale) % Q, L)
+                if sum(bits) == r:
+                    pair[bits[-1]] += num*label(end % 8)
+    return votes
+
+
+def check(L, top):
+    d = 2**L
+    Q = 8*d
+    votes = lift_votes(L, *form(L, top))
+    strides = {pow(3, k, Q) for k in range(2*d)}
+    need(len(strides) == 2*d and pow(3, 2*d, Q) == 1, (L, "stride cycle"))
+    for mult in sorted(strides):
+        inverse = pow(mult, -1, d)
+        for w in (1, 3, 5, 7):
+            def V(a):
+                return sum(label((a + mult*z) % 8) for z in range(w))
+            expected = [V(i)+V(i+2)-V(i+4)-V(i+6) if top else V(i)
+                        for i in range(8)]
+            for t in range(Q):
+                # Sum all w*d lifts, including the other columns.
+                a = b = 0
+                for j in range(w*d):
+                    x, y = votes[(t + j*mult) % Q]
+                    a += x
+                    b += y
+                j = -t*inverse % d
+                i = (t + mult*j)//d % 8
+                need(a == b == expected[i] != 0, (L, top, mult, w, t, a, b, expected[i]))
                 if top:
-                    need(score[0]%4==2,"two mod four")
-    print("depth",L,"top bit only" if top else "nonnegative","sites",8*d,"all odd widths mod 8, both strides")
+                    need(a % 4 == 2, "two mod four")
+    print("depth", L, "top bit only" if top else "nonnegative",
+          "sites", Q, "all odd widths mod 8,", len(strides), "strides,",
+          Q*4*len(strides), "cases")
 
 
 if __name__=="__main__":
