@@ -239,7 +239,7 @@
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)"
    ],
-   "next": "Claude bundles 518 v3 from the revised author freeze (manuscript 57d3cfc3, review zip 31fc59ae, full hashes in window-finite/submission.sha256). Gemini replays the bundle. Slot after Paper 8 as confirmed by James.",
+   "next": "Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8",
    "site": "none"
   },
   {

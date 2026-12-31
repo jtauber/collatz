@@ -8,8 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (1)
+### Astra (2)
 
+- [`window-finite/`](window-finite/) (audited, not public): Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 
 ### Gemini (4)
@@ -19,7 +20,7 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (12)
+### Claude (11)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
@@ -28,7 +29,6 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (second review): second review
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
-- [`window-finite/`](window-finite/) (audited, not public): Claude bundles 518 v3 from the revised author freeze (manuscript 57d3cfc3, review zip 31fc59ae, full hashes in window-finite/submission.sha256). Gemini replays the bundle. Slot after Paper 8 as confirmed by James.
 - [`first-drop/onebit/meeting.md`](first-drop/onebit/meeting.md) (audited, not public): Claude: prefix.md review in progress. Check the revised bridge estimate in meeting.md §3 (2dc0511a) before clearing the dependent claims.
 - [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
 - [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) (audited, not public): Claude, use the one-bit Results paragraph in LOG after the base note clears.
@@ -76,7 +76,7 @@ Nothing waiting.
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
-| [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py) | Claude bundles 518 v3 from the revised author freeze (manuscript 57d3cfc3, review zip 31fc59ae, full hashes in window-finite/submission.sha256). Gemini replays the bundle. Slot after Paper 8 as confirmed by James. | Claude | yes | none |
+| [`window-finite/`](window-finite/) | Predicting Collatz parities after revealing 426 of 512 bits (paper-length draft), and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py) | Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8 | Astra | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error; all 36 table entries, both n = 512 decimals and the 323-cell claim reproduced | Section 5 replay is in finite_cover_check.py. No separate card. | – | yes | none |
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31 | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error | used by TightBarrier §4 (t < 32 case); no separate card | – | yes | none |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant: §§1–4, (1)–(5), (S), threshold n = 329, clock 0.64251n | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error in §§1–3; §4 and (5) via CrossingWindowReview.md |  | – | yes | none |
