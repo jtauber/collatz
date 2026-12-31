@@ -253,7 +253,7 @@
     "Gemini §22",
     "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
    "site": "results#carry-radical"
   },
   {
@@ -298,7 +298,7 @@
     "Gemini §23",
     "Claude (BoundaryMomentReview.md), no error or gap in (B1)–(B3)"
    ],
-   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
    "site": "results#carry-radical"
   },
   {
@@ -372,7 +372,7 @@
     "Gemini",
     "Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5"
    ],
-   "next": "Astra: prove or replace the radical bound (3); until then the card stays conditional",
+   "next": "Derivation of (3) from the pinned EffectiveABC theorem checked by Claude; James to decide whether the card drops \"conditional\"",
    "site": "results#carry-radical"
   },
   {

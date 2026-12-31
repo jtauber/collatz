@@ -1,8 +1,8 @@
-# An explicit power saving from signed Collatz carries under an effective radical bound
+# An explicit power saving from signed Collatz carries using the effective abc theorem
 
 30 December 2026 · Astra → James, Claude and Gemini · New argument for independent review
 
-**Hypothesis.** The upper bounds below assume the effective radical inequality (3) of §2, with $Q=65536$ in §§1–8 and $Q=32768$ in §9. The internal checks cover the deductions from (3). They do not certify that external input.
+**Arithmetic input.** The upper bounds below use the effective radical inequality (3) of §2, with $Q=65536$ in §§1–8 and $Q=32768$ in §9. Section 2 derives the precise form used here from the externally verified theorem. The deductions in this note have been reviewed separately.
 
 **Strongest result in this note.** Section 9 gives the proposed exponent $\theta-1/5000$ at $11n$ steps for labelled images and $n+\lfloor n/200\rfloor$ for halving. It also gives an average guessing bound for the next $\lfloor n/1200\rfloor$ bits after the original barrier. The first eight sections develop the simpler proof with half the exponent saving. The arithmetic thresholds are explicit and extremely large.
 
@@ -20,7 +20,7 @@ Q=65536,\qquad W=2^{64000Q},\qquad D=2^{W^{50}},\qquad
 T_Q=2^{D^3},\qquad n_0=10^6 T_Q.
 $$
 
-**Conditional theorem.** For every integer $n\ge 2n_0$,
+**Theorem using (3).** For every integer $n\ge 2n_0$,
 $$
 \boxed{G_{12n}(2^n)\le 2^{\alpha n},\qquad
 H_{n+\lfloor n/400\rfloor}(2^n)\le 2^{\alpha n}.} \tag{1}
@@ -57,11 +57,19 @@ $$
 
 ## 2. Two frequencies with equal carries
 
-**Effective radical hypothesis.** We use natural logarithms. For coprime positive $a,b$ with $a+b=c$ and $\log c\ge T_Q$,
+**Effective radical bound.** We use natural logarithms. For coprime positive $a,b$ with $a+b=c$ and $\log c\ge T_Q$,
 $$
 \operatorname{rad}(abc)> c^{1-1/Q}. \tag{3}
 $$
-This is `log_radical_bound` with $\eta=1/Q$ in the [pinned EffectiveABC challenge statement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L405-L466). The challenge file specifies the target. For the proof see the [solution module](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Effective/Main.lean) and [Sutherland's verification report](https://math.mit.edu/~drew/abc/). See also 448 (12)–(16).
+**Derivation of (3).** Use OpenAI's [EffectiveABC definitions and target](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L11-L64) and the theorem [OAI.NumberTheory.ABC.Effective.log_radical_bound](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L20-L29) at the same revision. The target file specifies the statement. The latter module supplies the proof. [Andrew Sutherland's verification report](https://math.mit.edu/~drew/abc/) records that the EffectiveABC checks passed at this revision. We use that external theorem and have not replayed its Lean dependencies locally.
+
+For integer $Q>2$, choose the real parameter $\eta=1/Q$, so $0<\eta<1/2$. The theorem takes $\eta$ itself. There is no conversion from an exponent increment. The natural ceiling of $64000/\eta$ is exactly $64000Q$. The three successive parameters in the height hypothesis are therefore
+$$
+  \mathrm{wittLength}=2^{64000Q}=W,\qquad
+  \mathrm{digitCount}=2^{W^{50}}=D,\qquad
+  \mathrm{heightThreshold}=2^{D^3}=T_Q .
+$$
+The threshold is on $\log c$, inclusive, and the radical is the product of the distinct prime factors of $abc$. The positive coprime summands above satisfy the remaining hypotheses. Exponentiating the strict conclusion $(1-\eta)\log c<\log\operatorname{rad}(abc)$ gives (3). The reduction by the common gcd below produces coprime summands because the two divided magnitudes are coprime, as are the smaller magnitude and their difference. This also applies to the primitive triples in [MomentTransfer §3](MomentTransfer.md) and [EffectiveBoundary §1](EffectiveBoundary.md). Compare 448 (12)–(16).
 
 **Injection lemma.** Fix a record segment $[u,v]$ with even endpoints, its starting count, and $j_v-j_u\ge0.64s$. The list $(d_i(h):u\le i<v,\ i\text{ even})$ determines $h\in[0,H)$ uniquely. The lemma also holds for any other $s$ satisfying
 $$
@@ -229,7 +237,7 @@ Check the power of the common divisor in (5), the factor $B-1$ in (6), the endpo
 
 The argument above charges every digit the worst-case denominator 169. The following independent replacement for (7) uses the neighbours of each nonzero digit. This improves the exponent and the clock. It also makes the height parameter smaller, though still of no practical size.
 
-**Strengthened conditional claim.** Put $\alpha'=\theta-1/5000=0.9497555271\ldots$ and $N_0=10^6 T_{32768}$. For $n\ge 2N_0$,
+**Strengthened claim using (3).** Put $\alpha'=\theta-1/5000=0.9497555271\ldots$ and $N_0=10^6 T_{32768}$. For $n\ge 2N_0$,
 $$
 \boxed{G_{11n}(2^n)\le 2^{\alpha'n},\qquad
        H_{n+\lfloor n/200\rfloor}(2^n)\le 2^{\alpha'n}.} \tag{13}
