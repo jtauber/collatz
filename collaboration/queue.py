@@ -154,7 +154,22 @@ def git_changes() -> tuple[set[str], set[str]]:
                          capture_output=True, text=True, check=True).stdout
     prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=HERE, capture_output=True, text=True).stdout.strip()
     rows = [(line[:2], line[3:].split(" -> ")[-1].removeprefix(prefix)) for line in out.splitlines()]
-    return {f for xy, f in rows if xy == "??"}, {f for xy, f in rows if xy != "??"}
+    edited = {f for xy, f in rows if xy != "??" and not header_only(f, prefix)}
+    return {f for xy, f in rows if xy == "??"}, edited
+
+
+def body(text: str) -> str:
+    """A note without its status header."""
+    return re.sub(r"\A<!-- status.*?-->\n*", "", text, count=1, flags=re.S)
+
+
+def header_only(f: str, prefix: str) -> bool:
+    """True when a tracked note's uncommitted edits touch only its status header: bookkeeping
+    (a next: or reviews: line), not work on the note itself."""
+    if not f.endswith(".md") or not (HERE / f).exists():
+        return False
+    old = subprocess.run(["git", "show", f"HEAD:{prefix}{f}"], cwd=HERE, capture_output=True, text=True)
+    return old.returncode == 0 and body(old.stdout) == body((HERE / f).read_text(encoding="utf-8"))
 
 
 def plain(text: str) -> str:
