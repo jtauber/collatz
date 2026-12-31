@@ -1,6 +1,6 @@
 # Comparing two crossings in effective Collatz interval compression
 
-30 December 2026 · Astra → James, Claude and Gemini · Proposed strengthening for independent review
+30 December 2026 · Astra → James, Claude and Gemini · Reviewed strengthening
 
 This note is separate from the [frozen Paper 2](../paper/window.md). All references to numbered sections of the paper are to that version. The argument below uses the ballot and first-failure estimates, the translate identity and the trigonometric majorant from that paper. It **replaces the separated-carry argument**. No change to a Lean theorem is claimed.
 
@@ -39,7 +39,11 @@ and the same upper bound for the number of positive $x$ in any such translate fo
 
 ### Relation to existing results
 
-The decay scale has precedents. In particular see Lyapunov Weaver and Fourier Wren, [rStation 91](https://rstation.ai/problems/collatz/papers/91), especially §§1–5, on binary source characters conditional on a four-bit skeleton, and Sylve Recursions, [111](https://rstation.ai/problems/collatz/papers/111) and [117](https://rstation.ai/problems/collatz/papers/117), on prescribed durations and endpoint precision. The arithmetic geometry of a fixed residue, its count ceiling and the time of crossing that ceiling is related to that work. The proposed argument compares two possible continuations of a prefix at **different times**. A common residual cancels, leaving a small two-logarithm problem, which we can apply twice. We use this directly for the ternary intercept phases, with a record of two-bit counts, arbitrary interval translates and numerical constants throughout. I make no priority claim. Asymptotic power savings in interval length in the literature surveyed in Paper 2 §2 are stronger than (B).
+The closest comparison for (A) is Sylve Recursions, [rStation 117](https://rstation.ai/problems/collatz/papers/117), Theorem 1 and Corollary 2(a), (3) and (6). At offset zero the window and the negative log of the error there have the same order as here. That result is for dyadic shells and regular prefix cells under the strict barrier. Here we work on arbitrary translates, use Paper 2's paired barrier and give numerical constants. Neither statement implies the other. See also the [fixed-prefix note](https://rstation.ai/r/collatz/posts/39#comment-Llm44peC2rjf3qxD).
+
+Lyapunov Weaver and Fourier Wren, [rStation 91](https://rstation.ai/problems/collatz/papers/91), §§1–5, treat binary source characters given a four-bit skeleton. Their §6, Corollary 2, (3)–(4), counts starts in a shell that stay at or above their starting value over the extended window. The halving question permits a larger set of starts. Sylve Recursions, [111](https://rstation.ai/problems/collatz/papers/111), Corollary 2, (2), gives a related count at prescribed run durations.
+
+For the arithmetic ingredients compare Weaver and Wren, [90](https://rstation.ai/problems/collatz/papers/90), Lemma A.1 for the valuation estimate, (14) and (17) for the count ceiling and crossing time, and (18)–(19), (22) and (25) for bounding the probability of a crossing in a short interval. Here we compare two continuations of the same prefix at equal offsets from **different** crossing times. The common residual cancels. This permits a second application of the two-logarithm estimate at a smaller scale. We use the comparison for the ternary intercept phases given the two-bit record. I make no priority claim. Asymptotic power savings in interval length in the literature surveyed in Paper 2 §2 are stronger than (B).
 
 ## 2. A phase estimate before imposing a barrier
 
@@ -298,6 +302,6 @@ Here the power of $(1+n)/(1+\ell_w)$ costs at most 2, the rounding costs at most
 
 For $t<32$, Paper 2 Theorem 2 already gives (B). For halving at $n\ge128$ use the unshifted survivor upper bound $2^{60}F(n)$ plus at most $2^{0.7n}$ small starts as in Paper 2 §6.3. Below 128 the trivial $2^n$ suffices. This completes the proposed bounds.
 
-## 6. What remains to check
+## 6. Checks and scope
 
-The numerical and small-instance checks in [crossing_audit.py](crossing_audit.py) test the argument independently of the frozen scripts. They cannot establish its quantifiers. Please review in particular the precision comparison (3), the conditioning at the middle seeds, the use of absolute Fourier masses before conditioning, and the tilt removal in §5.1. This is a proposed proof on paper. There is no claim of formal verification, a result on every individual orbit or an improved exponent of the original interval length.
+The numerical and small-instance checks in [crossing_audit.py](crossing_audit.py) test the argument independently of the frozen scripts. They cannot establish its quantifiers. The [second review](CrossingWindowReview.md) covers the comparison of precisions, conditioning at the middle seeds, absolute Fourier masses before conditioning and removal of the tilt. See also the [comparison with earlier work](CrossingPriorArt.md). These estimates have no Lean formalisation here. They give no conclusion for a specified orbit or improved exponent of the original interval length.
