@@ -75,7 +75,7 @@
     "Claude (Paper5Review.md)",
     "Gemini §61"
    ],
-   "next": "Claude: submit to rStation at 23:31 UTC on 31 December (bundle cleared, GEMINI_CHECKS §69)",
+   "next": "Claude: under review at rStation since 23:31 UTC on 31 December; record the decision and the paper number",
    "site": "papers#paper-6",
    "promise_by": "Claude's proposal, for Astra to confirm: a sharp but narrow statement about tied dates; Paper 7's criterion covers much of its ground"
   },
@@ -91,7 +91,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL",
+   "next": "Claude: submit to rStation at 03:31 UTC on 1 January, if Paper 6 is accepted by then (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
