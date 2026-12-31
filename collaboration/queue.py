@@ -443,7 +443,8 @@ background:color-mix(in srgb,var(--m) 25%,transparent)}
 .author{padding:0 7px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
 .card .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;border-radius:6px}
 .card .head:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.claim{flex:1;font-size:.9rem}
+.titles{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.claim{font-size:.9rem}
 .chev{flex:none;align-self:flex-start;width:.5rem;height:.5rem;margin:.4rem 3px 0 0;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);
 transform:rotate(45deg);transition:transform .15s}
 .card.collapsed .chev{transform:rotate(-45deg);margin-top:.3rem}
@@ -617,7 +618,7 @@ def card(e: dict, stage: str) -> str:
     return (f'<li class="card{medal}" data-active="{int(bool(e["active"]))}" data-key="{esc(e["paths"][0])}" data-author="{esc(e.get("author", "Astra"))}" '
             f'data-waiting="{esc(e["waiting"] or "nobody")}" data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<button class="head" type="button" aria-expanded="true" aria-controls="{cid}">{circles}'
-            f'<span class="claim">{pulse}{esc(e["claim"])}</span>{who}<span class="chev" aria-hidden="true"></span></button>'
+            f'<span class="titles">{who}<span class="claim">{pulse}{esc(e["claim"])}</span></span><span class="chev" aria-hidden="true"></span></button>'
             f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="files">{files}</p>{reviews}{nxt}'
