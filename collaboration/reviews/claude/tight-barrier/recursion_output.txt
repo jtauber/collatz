@@ -1,0 +1,14 @@
+j=1: max_m U_j(m)/RHS(5) = 5.7393e-04 at m=394; RHS(5) < 2^m from m=324; at m=640: 4.184e-04 (log2 U = 618.57, log2 RHS = 629.79)
+j=2: max_m U_j(m)/RHS(5) = 2.0449e-03 at m=619; RHS(5) < 2^m from m=227; at m=640: 1.360e-03 (log2 U = 610.78, log2 RHS = 620.30)
+j=3: max_m U_j(m)/RHS(5) = 2.7955e-03 at m=640; RHS(5) < 2^m from m=207; at m=640: 2.796e-03 (log2 U = 608.53, log2 RHS = 617.01)
+j=4: max_m U_j(m)/RHS(5) = 2.9384e-03 at m=622; RHS(5) < 2^m from m=201; at m=640: 2.234e-03 (log2 U = 607.08, log2 RHS = 615.89)
+j=5: max_m U_j(m)/RHS(5) = 3.0604e-03 at m=634; RHS(5) < 2^m from m=199; at m=640: 2.794e-03 (log2 U = 607.02, log2 RHS = 615.51)
+j=6: max_m U_j(m)/RHS(5) = 3.0613e-03 at m=629; RHS(5) < 2^m from m=198; at m=640: 3.016e-03 (log2 U = 607.00, log2 RHS = 615.37)
+Survivors at delta=0 against 1.1e6 F(n):
+  n=  128: survivors/(1.1e6 F(n)) = 1.5046e-03, survivors/F(n) = 1655.11
+  n=  256: survivors/(1.1e6 F(n)) = 2.8015e-03, survivors/F(n) = 3081.60
+  n=  512: survivors/(1.1e6 F(n)) = 4.2123e-03, survivors/F(n) = 4633.50
+  n= 1024: survivors/(1.1e6 F(n)) = 7.2738e-03, survivors/F(n) = 8001.18
+  n= 2048: survivors/(1.1e6 F(n)) = 1.1184e-02, survivors/F(n) = 12302.82
+  n= 3000: survivors/(1.1e6 F(n)) = 1.1195e-02, survivors/F(n) = 12314.07
+nice -n 10 python3 -B recursion.py  14.71s user 0.23s system 98% cpu 15.229 total

@@ -1,0 +1,104 @@
+Part A: lemma (1)
+   S a=    0: max_l P(tau>l)sqrt(1+l)/D = 0.2237; max_l moment/1.25(a+21) = 0.5352
+   S a=  0.5: max_l P(tau>l)sqrt(1+l)/D = 0.2287; max_l moment/1.25(a+21) = 0.5488
+   S a=    1: max_l P(tau>l)sqrt(1+l)/D = 0.2330; max_l moment/1.25(a+21) = 0.5606
+   S a=    2: max_l P(tau>l)sqrt(1+l)/D = 0.2398; max_l moment/1.25(a+21) = 0.5806
+   S a=    5: max_l P(tau>l)sqrt(1+l)/D = 0.2519; max_l moment/1.25(a+21) = 0.6232
+   S a=   10: max_l P(tau>l)sqrt(1+l)/D = 0.2570; max_l moment/1.25(a+21) = 0.6653
+   S a=   21: max_l P(tau>l)sqrt(1+l)/D = 0.2411; max_l moment/1.25(a+21) = 0.7100
+   S a=   50: max_l P(tau>l)sqrt(1+l)/D = 0.1692; max_l moment/1.25(a+21) = 0.7493
+   S a=  100: max_l P(tau>l)sqrt(1+l)/D = 0.1006; max_l moment/1.25(a+21) = 0.7703
+  -S a=    0: max_l P(tau>l)sqrt(1+l)/D = 0.2241; max_l moment/1.25(a+21) = 0.5361
+  -S a=  0.5: max_l P(tau>l)sqrt(1+l)/D = 0.2288; max_l moment/1.25(a+21) = 0.5488
+  -S a=    1: max_l P(tau>l)sqrt(1+l)/D = 0.2330; max_l moment/1.25(a+21) = 0.5605
+  -S a=    2: max_l P(tau>l)sqrt(1+l)/D = 0.2397; max_l moment/1.25(a+21) = 0.5801
+  -S a=    5: max_l P(tau>l)sqrt(1+l)/D = 0.2518; max_l moment/1.25(a+21) = 0.6224
+  -S a=   10: max_l P(tau>l)sqrt(1+l)/D = 0.2571; max_l moment/1.25(a+21) = 0.6648
+  -S a=   21: max_l P(tau>l)sqrt(1+l)/D = 0.2415; max_l moment/1.25(a+21) = 0.7098
+  -S a=   50: max_l P(tau>l)sqrt(1+l)/D = 0.1694; max_l moment/1.25(a+21) = 0.7493
+  -S a=  100: max_l P(tau>l)sqrt(1+l)/D = 0.1006; max_l moment/1.25(a+21) = 0.7703
+  worst ratio 0.7703 (claim: <= 1)
+Part B: estimate (2), max_k P(surv,a_n=k)/bound
+  n= 128 delta=  0.0000: 0.00176
+  n= 128 delta=  1.0000: 0.00168
+  n= 128 delta=  5.5624: 0.00136
+  n= 128 delta=  8.5333: 0.00119
+  n= 160 delta=  0.0000: 0.00221
+  n= 160 delta=  1.0000: 0.00210
+  n= 160 delta=  6.9530: 0.00160
+  n= 160 delta= 10.6667: 0.00137
+  n= 209 delta=  0.0000: 0.00290
+  n= 209 delta=  1.0000: 0.00276
+  n= 209 delta=  9.0824: 0.00192
+  n= 209 delta= 13.9333: 0.00158
+  n= 256 delta=  0.0000: 0.00354
+  n= 256 delta=  1.0000: 0.00339
+  n= 256 delta= 11.1248: 0.00217
+  n= 256 delta= 17.0667: 0.00174
+  n= 400 delta=  0.0000: 0.00540
+  n= 400 delta=  1.0000: 0.00523
+  n= 400 delta= 17.3825: 0.00272
+  n= 400 delta= 26.6667: 0.00200
+  n= 512 delta=  0.0000: 0.00670
+  n= 512 delta=  1.0000: 0.00652
+  n= 512 delta= 22.2496: 0.00297
+  n= 512 delta= 34.1333: 0.00207
+  worst ratio 0.00670 (claim: <= 1)
+Part C: survivors / bound (3), first-failure sum / (F(n)2^{-theta delta}) vs 3/16
+  n= 128 delta=  0.0000: survivors/bound 1.505e-03, failure sum 0.02784, classes 77
+  n= 128 delta=  1.0000: survivors/bound 1.049e-03, failure sum 0.04283, classes 77
+  n= 128 delta=  1.8912: survivors/bound 1.184e-03, failure sum 0.02854, classes 76
+  n= 128 delta=  5.5624: survivors/bound 7.021e-04, failure sum 0.04171, classes 74
+  n= 128 delta=  8.5333: survivors/bound 4.815e-04, failure sum 0.03813, classes 72
+  n= 129 delta=  0.0000: survivors/bound 1.280e-03, failure sum 0.04038, classes 78
+  n= 129 delta=  1.0000: survivors/bound 1.404e-03, failure sum 0.02786, classes 77
+  n= 129 delta=  1.9060: survivors/bound 1.013e-03, failure sum 0.04087, classes 77
+  n= 129 delta=  5.6059: survivors/bound 6.081e-04, failure sum 0.06120, classes 75
+  n= 129 delta=  8.6000: survivors/bound 4.230e-04, failure sum 0.05843, classes 73
+  n= 150 delta=  0.0000: survivors/bound 1.697e-03, failure sum 0.02776, classes 91
+  n= 150 delta=  1.0000: survivors/bound 1.185e-03, failure sum 0.04593, classes 91
+  n= 150 delta=  2.2163: survivors/bound 1.208e-03, failure sum 0.04615, classes 90
+  n= 150 delta=  6.5184: survivors/bound 8.754e-04, failure sum 0.03427, classes 87
+  n= 150 delta= 10.0000: survivors/bound 5.048e-04, failure sum 0.04427, classes 85
+  n= 160 delta=  0.0000: survivors/bound 1.307e-03, failure sum 0.04557, classes 98
+  n= 160 delta=  1.0000: survivors/bound 1.470e-03, failure sum 0.04020, classes 97
+  n= 160 delta=  2.3640: survivors/bound 1.417e-03, failure sum 0.03110, classes 96
+  n= 160 delta=  6.9530: survivors/bound 9.279e-04, failure sum 0.03000, classes 93
+  n= 160 delta= 10.6667: survivors/bound 4.963e-04, failure sum 0.04427, classes 91
+  n= 200 delta=  0.0000: survivors/bound 1.852e-03, failure sum 0.04122, classes 123
+  n= 200 delta=  1.0000: survivors/bound 2.097e-03, failure sum 0.02880, classes 122
+  n= 200 delta=  2.9550: survivors/bound 1.657e-03, failure sum 0.04176, classes 121
+  n= 200 delta=  8.6913: survivors/bound 1.127e-03, failure sum 0.02989, classes 117
+  n= 200 delta= 13.3333: survivors/bound 6.195e-04, failure sum 0.03263, classes 114
+  n= 209 delta=  0.0000: survivors/bound 1.653e-03, failure sum 0.04646, classes 129
+  n= 209 delta=  1.0000: survivors/bound 1.887e-03, failure sum 0.04154, classes 128
+  n= 209 delta=  3.0880: survivors/bound 1.434e-03, failure sum 0.04817, classes 127
+  n= 209 delta=  9.0824: survivors/bound 9.281e-04, failure sum 0.04581, classes 123
+  n= 209 delta= 13.9333: survivors/bound 4.922e-04, failure sum 0.04880, classes 120
+  n= 256 delta=  0.0000: survivors/bound 2.801e-03, failure sum 0.02840, classes 158
+  n= 256 delta=  1.0000: survivors/bound 1.969e-03, failure sum 0.04585, classes 158
+  n= 256 delta=  3.7824: survivors/bound 1.906e-03, failure sum 0.04102, classes 156
+  n= 256 delta= 11.1248: survivors/bound 1.181e-03, failure sum 0.03053, classes 151
+  n= 256 delta= 17.0667: survivors/bound 6.074e-04, failure sum 0.02992, classes 147
+  n= 300 delta=  0.0000: survivors/bound 2.914e-03, failure sum 0.04146, classes 186
+  n= 300 delta=  1.0000: survivors/bound 3.349e-03, failure sum 0.02655, classes 185
+  n= 300 delta=  4.4325: survivors/bound 2.574e-03, failure sum 0.03091, classes 183
+  n= 300 delta= 13.0369: survivors/bound 1.051e-03, failure sum 0.04381, classes 178
+  n= 300 delta= 20.0000: survivors/bound 5.626e-04, failure sum 0.02909, classes 173
+  n= 400 delta=  0.0000: survivors/bound 4.000e-03, failure sum 0.03814, classes 249
+  n= 400 delta=  1.0000: survivors/bound 4.632e-03, failure sum 0.02599, classes 248
+  n= 400 delta=  5.9101: survivors/bound 3.513e-03, failure sum 0.02535, classes 245
+  n= 400 delta= 17.3825: survivors/bound 1.282e-03, failure sum 0.03477, classes 238
+  n= 400 delta= 26.6667: survivors/bound 4.531e-04, failure sum 0.03425, classes 232
+  n= 512 delta=  0.0000: survivors/bound 4.212e-03, failure sum 0.04364, classes 320
+  n= 512 delta=  1.0000: survivors/bound 4.925e-03, failure sum 0.03778, classes 319
+  n= 512 delta=  7.5649: survivors/bound 3.545e-03, failure sum 0.03738, classes 315
+  n= 512 delta= 22.2496: survivors/bound 1.080e-03, failure sum 0.04686, classes 306
+  n= 512 delta= 34.1333: survivors/bound 3.405e-04, failure sum 0.03090, classes 298
+  n= 700 delta=  0.0000: survivors/bound 7.327e-03, failure sum 0.02611, classes 438
+  n= 700 delta=  1.0000: survivors/bound 5.301e-03, failure sum 0.04315, classes 438
+  n= 700 delta= 10.3426: survivors/bound 4.082e-03, failure sum 0.04535, classes 432
+  n= 700 delta= 30.4194: survivors/bound 1.168e-03, failure sum 0.03135, classes 419
+  n= 700 delta= 46.6667: survivors/bound 1.795e-04, failure sum 0.04154, classes 409
+  worst survivor ratio 7.327e-03 (claim <= 1); worst failure sum 0.06120 (claim < 0.1875); 9480 classes, all structural assertions passed
+nice -n 10 python3 -B dp_checks.py  9.54s user 0.16s system 97% cpu 9.896 total

@@ -1,0 +1,51 @@
+p=0.630929753571457 lambda=1.584962500721156 rho=0.584962500721156
+theta=0.949955527188331 gamma0=0.488077132093872
+PASS  0.9499<theta<0.95  
+PASS  gamma0<0.4881  0.48807713
+PASS  v=2theta>1.899  
+PASS  clock coefficient 0.64251...  0.6425110985
+PASS  2^22 F(n) < 2^n first at n=209  excess(208)=-0.02971 excess(209)=0.03066
+PASS  (1) moment inequality at a=0  slack 0.55560
+PASS  (1) derivative 1+4/(a+21) <= 1+4/21 < 1.25  
+PASS  sum min(1,D/sqrt j)/j <= 3+2 ln D at D=94.5  11.6744 vs 12.0972
+PASS  2*1.25*C = 4.5/2 with C=0.9  
+PASS  (1+m)(1+l-m) >= (1+l)^2/4, m=floor(l/2)  
+PASS  (1+l) atom^2 < 0.81 for 1<=l<=20000  max 0.79614 at l=1
+PASS  HalfClock large-l: 2*3.14*0.81*u(1-u) > 17/16  
+PASS  HalfClock large-l: u>1/2  
+PASS  4.5^2 C 3^1.5 < 95  94.6999
+PASS  6p<4, 7p<5, 2p/ln2<2  6p=3.7856 2p/ln2=1.82048
+PASS  rho^{-6p} < 7.62  7.612988
+PASS  -ln rho > 0.53  
+PASS  (25-6p)*0.53 > 1 (so (c+f)rho^f decreasing)  
+PASS  25-6p < 22  21.21442
+PASS  95*26*7.62*(22/0.41+0.59/0.41^2) < 1,100,000  1075988.4
+      (with exact rho: 1060609.3)
+PASS  3 < 2 lambda  
+PASS  9+2log2(1+n/2)+n/15 < n/4 at n=128  29.5781 vs 32
+PASS  ... and for 128<=n<200000  
+PASS  (3/2)^128+2 < 0.01 ln2 2^96  
+PASS  2^0.01 - 1 > 0.01 ln 2  
+PASS  1+2^-v(1+2/(v-1))+6^(1-v)/(v-1) < 2.1 at v=1.899  2.08680
+PASS  exact sum_{i=6}^n (1+r_i)^{-2theta} < 2.1 (n<3000 sample)  max 1.95261
+PASS  1+2^-theta < 1.52  1.51765
+PASS  (4/3)^1.5 < 1.54  1.53960
+PASS  2^-4.99theta < 0.0375  0.037414
+PASS  1.52*1.54*0.0375*2.1 < 3/16  0.18434 vs 0.1875
+PASS  2.045 gamma0 < 1  0.998118
+PASS  2.045 p/26 < 1/16  
+PASS  2.045 theta > 33/17  1.942659 vs 1.941176
+PASS  2.045*(17/50)/16 <= 1/15 (delta <= n/15 at j>=1)  
+PASS  1.1e6/(5*2^19) + (3/16)(50/17) < 1  0.971087
+PASS  5 Z(1/2) < 8  7.29204
+PASS  j=0: 2^n <= 5*2^19 F(n) Z(n/16) for n<1e5  max ratio 323.79
+PASS  n<128: 2^n <= 2^19 F(n)  max 2^n/F(n) = 2^16.856
+PASS  P_{J*(n)}(n) <= 1/2 (sampled n<1e6)  
+PASS  0.34^6/16 < 0.000097  0.00009655
+PASS  26/0.41+0.59/0.41^2 < 68  
+PASS  95*26*68 < 2^18  
+PASS  2^33+1+(3/16+24)2^22 < 2^34  
+PASS  theta/32 > 1/36  
+PASS  1/20-1/64-1/36 > 1/160 and 1-theta>1/20  
+PASS  gamma0/32 < 1/64  
+FAILURES: 0

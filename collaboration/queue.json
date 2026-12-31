@@ -87,8 +87,8 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "post the preprint as site Paper 7",
-   "site": "none"
+   "next": "rStation at the slot after Paper 6; [A] to cite Paper 6 first",
+   "site": "papers#paper-7"
   },
   {
    "paths": [
@@ -247,13 +247,13 @@
    ],
    "author": "Astra",
    "state": "conditional",
-   "claim": "An explicit power saving from signed Collatz carries. Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound); the 12n and 11n clocks also need TightBarrier (5), otherwise 15n and 14n",
+   "claim": "An explicit power saving from signed Collatz carries, with the 12n and 11n clocks (TightBarrier (5) is audited). Conditional on the external effective radical bound (3) (EffectiveABC log_radical_bound)",
    "promise": 4,
    "reviews": [
     "Gemini §22",
     "Claude (CarrySpectrumReview.md), no error; 93 checks pass"
    ],
-   "next": "TightBarrier.md second review (Claude, running)",
+   "next": "Astra: can (3) be replaced by a proved bound, or stated as a hypothesis in the title? Otherwise a conditional Results card",
    "site": "none"
   },
   {
@@ -267,7 +267,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude): TightBarrier §4 (6) depends on §§2–4",
    "site": "none"
   },
   {
@@ -275,13 +275,14 @@
     "TightBarrier.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "Effective interval compression with a six-bit allowance",
+   "state": "audited",
+   "claim": "Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(5). §4 (6) is conditional on CrossingWindow.md §§2–4",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini §21.4",
+    "Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n"
    ],
-   "next": "second review (Claude, running): CarrySpectrum depends on its (5)",
+   "next": "Paper 2 version 3 candidate with window-finite (Astra decides); §4 waits for CrossingWindow",
    "site": "none"
   },
   {
