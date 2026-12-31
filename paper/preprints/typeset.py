@@ -18,7 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 PAPERS = {
-    "paper3": {"number": 3, "running": "First-drop forecasts", "status": "Sent to rStation for review on 31 December 2026"},
+    "paper3": {"number": 3, "running": "First-drop forecasts", "status": "Accepted on rStation as paper 520, 31 December 2026",
+               "kind": "RSTATION 520", "foot": "Accepted on rStation as paper 520 after its review"},
     "paper4-sharma": {"number": 4, "running": "Survivor prefixes", "status": "Queued for rStation review, 31 December 2026"},
 }
 
@@ -50,9 +51,9 @@ TEMPLATE = r"""
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\color{accent}\footnotesize\bfseries COLLATZ\quad / \quad PREPRINT \textperiodcentered\ PAPER @NUMBER@}
+\fancyhead[L]{\sffamily\color{accent}\footnotesize\bfseries COLLATZ\quad / \quad @KIND@ \textperiodcentered\ PAPER @NUMBER@}
 \fancyhead[R]{\sffamily\color{ink}\footnotesize @RUNNING@}
-\fancyfoot[L]{\sffamily\color{ink}\footnotesize Preprint, not yet reviewed \textperiodcentered\ collatz.jtauber.com}
+\fancyfoot[L]{\sffamily\color{ink}\footnotesize @FOOT@ \textperiodcentered\ collatz.jtauber.com}
 \fancyfoot[R]{\sffamily\color{accent}\small\bfseries \thepage}
 \fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
 \titleformat{\section}{\color{ink}\large\sffamily\bfseries}{}{0pt}{}
@@ -63,7 +64,7 @@ TEMPLATE = r"""
 \raggedbottom
 \begin{document}
 \thispagestyle{first}
-{\sffamily\footnotesize\bfseries\color{accent}COLLATZ\quad / \quad PREPRINT \textperiodcentered\ PAPER @NUMBER@\hfill @STATUS@\par}
+{\sffamily\footnotesize\bfseries\color{accent}COLLATZ\quad / \quad @KIND@ \textperiodcentered\ PAPER @NUMBER@\hfill @STATUS@\par}
 {\color{accent}\hrule height 0.8pt}
 \vspace{11pt}
 {\raggedright\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont @TITLE@\par}
@@ -111,6 +112,7 @@ def make(name: str) -> None:
     abstract = json.loads((HERE / f"{name}-metadata.json").read_text(encoding="utf-8"))["abstract"]
     tex = (TEMPLATE.replace("@TITLE@", title).replace("@NUMBER@", str(cfg["number"]))
            .replace("@RUNNING@", cfg["running"]).replace("@STATUS@", cfg["status"])
+           .replace("@KIND@", cfg.get("kind", "PREPRINT")).replace("@FOOT@", cfg.get("foot", "Preprint, not yet reviewed"))
            .replace("@FILE@", source.name).replace("@SHA@", hashlib.sha256(raw).hexdigest()[:16] + r"\ldots")
            .replace("@ABSTRACT@", latex(abstract)).replace("@BODY@", body).replace("@REFS@", refs))
     with tempfile.TemporaryDirectory() as folder:

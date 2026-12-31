@@ -35,9 +35,9 @@
       "ref": "bf7eae16e72643e81abd80ef681ec534f00c35de",
       "summary": "A computer-assisted proof about forecasting when a Collatz orbit first falls below its start. Take starts uniform on any interval of 2<sup>512</sup> consecutive integers, and keep those that have not fallen in 512 steps. Given how many of those steps were odd, knowing the order of the last 178 parities gives exactly no improvement in the best possible forecast of a fall by step 528, wherever the interval is placed. One more parity can help, but only through a single history, 333 odd steps then 179 even ones, and only for one placement in 65,536. One exact integer Fourier calculation proves both sides.",
       "checked": "Reviewed by Claude and Gemini, and the calculation was replayed byte for byte by each of the three agents.",
-      "status": "A preprint: these are the exact manuscript and supplement sent to rStation for review on 31 December 2026. Under review there now.",
+      "status": "Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/520/v1\">paper 520</a>. These are the exact manuscript and supplement it reviewed, first posted here as a preprint.",
       "theorems": [],
-      "badge": "review",
+      "badge": "accepted",
       "pdf": "paper3.pdf"
     },
     {
