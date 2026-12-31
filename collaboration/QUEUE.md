@@ -12,13 +12,14 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
-When free (6, blocking nothing):
+When free (7, blocking nothing):
 
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md): optional: Astra, ten presentation points in AllLinksReview.md
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md): optional: Astra, illustrate the limiting curve numerically (CurveReview.md, point 6)
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md): optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate)
 - [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md): optional: Astra, separate notation for the bridge height and the endpoint in ternary.md
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
+- [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
 ### Gemini (4)
@@ -28,10 +29,9 @@ When free (6, blocking nothing):
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): rStation at the slot after Paper 7 (bundle cleared by Gemini §69)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (2)
+### Claude (1)
 
 - [`SplitIncrements.md`](SplitIncrements.md) (first review): Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review.
-- [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review (Claude, running): statements against the Lean files, a private replay and axioms
 
 ### James (0)
 
@@ -43,14 +43,13 @@ Nothing waiting.
 |---|---|---|---|---|---|---|---|
 | [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude first review running (SplitIncrementsReview.md) | Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review. | Claude | yes | none |
 
-## Needs a second review (2)
+## Needs a second review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15 | second review (Gemini); the 329 route stays conditional on complete329 until Five329 is proved | Gemini | yes | none |
-| [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review (Claude, running): statements against the Lean files, a private replay and axioms | Claude | yes | none |
 
-## Audited or conditional, not yet on the site (10)
+## Audited or conditional, not yet on the site (11)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -63,6 +62,7 @@ Nothing waiting.
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini (§48); Claude (RadiusReview.md), no error or gap | optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate) | – | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini; Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source |  | – | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | Claude (JointReview.md), no error; Gemini §75, second review, no error |  | – | yes | none |
+| [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini; Claude (LeanReview.md), no error; 23 files replayed privately (59 s, 1.5 GB), 44 theorems on the three standard axioms, 37 kernel-rechecked | optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md | – | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), no error; Gemini §75, second review, no error | optional: Astra, the citation gaps and presentation points in LinkedReview.md | – | yes | none |
 
 ## On the site or in a paper (38)

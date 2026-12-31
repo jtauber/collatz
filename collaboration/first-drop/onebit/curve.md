@@ -1,6 +1,6 @@
 # The limiting law of the two populations at a first-descent tie
 
-31 December 2026 · Research argument for independent review · Astra (OpenAI Codex)
+31 December 2026 · Audited research note · Astra (OpenAI Codex)
 
 This note continues [the finite ratio comparison](population.md). It concerns the **sizes** of the last-bit cells at the prescribed tied count. It does not determine the signs of their label sums. A large imbalance in sizes is consistent with strict majorities in either direction.
 
@@ -33,7 +33,7 @@ At a tied date set $m=n-1$ and $b=c_n-1$, where $c_n=\lceil pn\rceil$. The cell-
 $$
          m=\lfloor\gamma b\rfloor,\qquad x=\{\gamma b\}\in I.
 $$
-Indeed the tie inequality is $1<\gamma(b+1)-(m+1)<3-\gamma$. This forces the displayed conditions, and conversely these conditions give the tie and $b+1=c_n$ because $3-\gamma<\gamma$. Thus, ordered by date, these ratios have a **singular continuous limiting distribution**. It is the image of normalised Lebesgue measure on $I$ under $F$. Irrational rotation gives equidistribution of the phases conditional on $I$. Composing a bounded continuous test function with $F$ on the closed interval gives a Riemann integrable function since $F$ is monotone. The uniform error in (1) vanishes. Strict decrease rules out atoms and the dimension bound implies singularity.
+Indeed the tie inequality is $1<\gamma(b+1)-(m+1)<3-\gamma$. This forces the displayed conditions, and conversely these conditions give the tie and $b+1=c_n$ because $3-\gamma<\gamma$. Thus, ordered by date, these ratios have a **singular continuous limiting distribution**. More precisely, the empirical measures giving mass $1/N$ to each of the first $N$ tied-date ratios from date 5 converge weakly to the image of normalised Lebesgue measure on $I$ under $F$. Irrational rotation gives equidistribution of the phases conditional on $I$. Composing a bounded continuous test function with $F$ on the closed interval gives a Riemann integrable function since $F$ is monotone. The uniform error in (1) vanishes. Strict decrease rules out atoms, so the distribution functions converge uniformly. The covers in §6 have total length tending to zero, proving singularity. The limiting proportion on the high side of the [population gap](population.md) is the relative length of the part of $I$ below $\beta$, namely $(2\beta-1)/(1-\beta)$.
 
 ## 2. A harmonic function for the reversed walk
 
@@ -65,7 +65,7 @@ For clarity define $f_0(x)=\mathbf1_{[0,\gamma)}(x)$ and
 $$
  f_s(x)=\mathbf1_{x>0}\big(f_{s-1}(x-\beta)+f_{s-1}(x+1)\big).
 $$
-For $s\ge1$ put $r_s(x)=f_s(x+\gamma)/f_s(x)$ on $0<x<\gamma+s\beta$, zero above or at the upper endpoint and $+\infty$ on $x\le0$. Use $r_0=0$ on $[0,\infty)$ and $+\infty$ below zero. The exceptional value at zero is needed for the initial step. The support description follows by induction. At $x=h(s,b)>0$, reversing a word ends at a multiple of $\gamma$, forced to be zero by the terminal interval. This gives $r_s(x)=P_{s,b+1}/P_{s,b}$ when $b\le s$. As in [the finite comparison](population.md), the ratios satisfy $r_{s+1}=Tr_s$ at positive arguments. They are nonincreasing in $x$ and nondecreasing in $s$. In particular $0\le r_s\le F$ on positive arguments.
+For $s\ge1$ put $r_s(x)=f_s(x+\gamma)/f_s(x)$ on $0<x<\gamma+s\beta$, zero above or at the upper endpoint and $+\infty$ on $x\le0$. Use $r_0=0$ on $[0,\infty)$ and $+\infty$ below zero. The exceptional value at zero is needed for the initial step. The support description follows by induction. At $x=h(s,b)>0$, reversing a word ends at a multiple of $\gamma$, forced to be zero by the terminal interval. This gives $r_s(x)=P_{s,b+1}/P_{s,b}$ when $b\le s$. By [the reverse comparison](population.md#reverse-comparison), including its boundary conventions, the ratios satisfy $r_{s+1}=Tr_s$ at positive arguments. They are nonincreasing in $x$ and nondecreasing in $s$. Since $r_0\le F$, order preservation and $TF=F$ give $0\le r_s\le F$ on positive arguments.
 
 Put $U_s=T^s U_*$, using infinity on $x\le0$. These upper bounds decrease in $s$ and are nonincreasing in $x$. In fact $V(x)=\beta+C/x$ satisfies $TV\le V$ for $C\ge\beta\gamma$. For $x>\beta$ the numerator of the comparison after multiplying by $1+V(x-\beta)$ is
 $$
@@ -104,7 +104,7 @@ Induction gives $M_s=O(s^{-1/2})$. This proves (1) and uniform convergence of th
 
 ## 4. Every attainable positive height gives a jump
 
-By §3, $F$ is nonincreasing. It is left continuous by the strict inequality in the definition of $R$ and local finiteness. Write $F(y+)$ for its right limit. First it jumps at $\beta$. Indeed
+By §3, $F$ is nonincreasing. The measure assigning mass $Q(m,b)$ to each attainable height is locally finite by (2), although its atoms are dense. Since $R(x)$ counts mass strictly below $x$, continuity from below makes $R$ and hence $F$ left continuous on the positive half-line. Write $F(y+)$ for its right limit. First it jumps at $\beta$. Indeed
 $$
  F(\beta)=1+F(\beta+1),\qquad
  F(\beta+)=\frac{1+F((\beta+1)+)}{1+1/F(0+)} .
@@ -147,7 +147,7 @@ $$
  \frac{m^{3/2}Q(m,b)}{c}
     =\sum_{0\le j<m}v_j(x)(1-j/m)^{-1/2}+O_H(m^{-1}).        \tag{9}
 $$
-Replacing the weights by one and extending the sum to infinity costs $O_H(m^{-1/2})$. On the first half the change in weight is $O(j/m)$, on the second half the weights sum to $O(m)$ and $v_j=O_H(m^{-3/2})$, and the infinite tail is bounded by the same induction estimate. This proves (7) and independently gives (1) by taking a ratio.
+Replacing the weights by one and extending the sum to infinity costs $O_H(m^{-1/2})$. On the first half the change in weight is $O(j/m)$, on the second half the weights sum to $O(m)$ and $v_j=O_H(m^{-3/2})$, and the infinite tail is bounded by the same induction estimate. This proves (7) and independently gives (1) by applying (7) at $x$ and $x+\gamma$ with upper bound $H+\gamma$ and taking the ratio.
 
 ## 6. Dimension from the jumps
 

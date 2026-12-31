@@ -1,0 +1,51 @@
+== bare 'lean --version' via elan in /Users/jtauber/Development/AI/collatz/collaboration/first-drop/onebit
+error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+== lean.md command block, lean = /Users/jtauber/.elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean
+'OneBit.WalkCode.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.onto' depends on axioms: [propext]
+'OneBit.WalkDet.identity_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.free_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.harmonic_run' does not depend on any axioms
+'OneBit.WalkDrift.shiftedCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.factorSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.row_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.col_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.scan_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.injective' depends on axioms: [propext]
+'OneBit.Trace.injective_low' depends on axioms: [propext]
+'OneBit.Erase70.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Erase70.block17' depends on axioms: [propext]
+'OneBit.WalkRatio.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+== files left in the working copy (expect only the nine .lean files)
+Chain.lean
+Closure.lean
+Erase70.lean
+Meeting.lean
+Trace.lean
+WalkCode.lean
+WalkDet.lean
+WalkDrift.lean
+WalkRatio.lean
+PASS
+exit 0

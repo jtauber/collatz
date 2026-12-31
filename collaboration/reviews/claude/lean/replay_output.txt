@@ -1,0 +1,252 @@
+Toolchain: leanprover/lean4:v4.38.0-rc2
+Lean (version 4.38.0-rc2, arm64-apple-darwin24.6.0, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+Source: /Users/jtauber/Development/AI/collatz/collaboration/first-drop/onebit
+== SHA-256 of the copied sources
+319274588685fe1ec4248709fc9b32a310888286df1c8ddd8a85c9805196f9ed  WalkCone.lean
+98b94787ceed037eb44ed2667b574ca170c535e580f536c517044c91e30b5dbc  WalkTransfer.lean
+dc97dfeb2e4c77d3833c1532c9f52bf7e711a9a6e4d16ff33bcd7cefc9a14969  WalkGeometric.lean
+337f4c723d7667460585d471e2589e9240843274da7af0545d2925dab6f1477d  WalkSurvivor.lean
+dac87b159173e159270de6fe55d7f5cb711444225543698198dc9b4f2eb90f48  WalkReduction.lean
+f6706a0c5b0bcaadeca932ce57ba9f5e8499c9ab98929527213a1892581d4b83  WalkOrder.lean
+5053521377f245df6c241267c519c99c523532ac416e24e53e5706efad724322  WalkWindow.lean
+2d115e09d1a1bbf9716d68dd34000783d7888584d96bc959f10b2ff3b1422f2d  WalkRecord.lean
+d51f8bdc3405149ef59adbeccbd96db583a179d8c941d2bf5583a51fe19d5eaa  WalkPin.lean
+fb7cd6a4a6ea68ecc4b18fe56f5a19e569e24ef10ab501f2cd3f3782a5fdb82b  WalkSharma.lean
+56e9ee83fa0cc1b39f79b29ae37bfdc60e8bd01925db13720c5c1db6e5314b8f  WalkOvershoot.lean
+008fd64cd108e581d731b3b77cd09b7933b3a1089f743737a755e4e8a2c5b7a4  WalkExit.lean
+de6316999a8d1cb05e6979f83adfca3f9af0e29b037da435b693574333e027c5  SharmaRL.lean
+bfd04dc1952a3bf2ab76bc95b6b264cca9bcf3607720d9e686a7fce2e915ba22  SharmaPrefix.lean
+1c9da657ef7a8ce7de9d14f80f3a9f118388e246d38b341e7284763d9112fb1b  WalkCode.lean
+235d32744b1cfb3201bbc9f94e7b66be7c94ab79052a8cec28395292e6f0850c  WalkDet.lean
+1b9a872577088504fdaca83334bab590c2fa17f00c53f69ef786cc651d083b0c  WalkDrift.lean
+4c8f15e1351b5de1a4ce536741addda6242539bc7854e8e302d35d2844af27a0  Closure.lean
+89097d5656c12cd9eab2ebed598c1e853130ea743fe4e4506a4d911736039962  Meeting.lean
+bcc38b38265d095524ee74d4372dd97d0a5a32cc7b502d241426ee506738c6bf  Chain.lean
+2457a2e5652b43b3a7d7e3cafc7a8823dac1088cd285e752f440ec74e2b81d41  Trace.lean
+1ee0f76eb818aaf6093c06ec90a87c845a35196428c79b10612bf34d629028f9  Erase70.lean
+a0b9cda9ecb5249dea9d69cd3f103be1706a54bb50acddfbe4ce160a24422100  WalkRatio.lean
+== Compile, dependency order
+-- WalkCone
+'OneBit.Cone.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Cone.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkCone] exit 0, 3 s, peak RSS 1479 MB
+-- WalkTransfer
+'OneBit.Cone.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkTransfer] exit 0, 2 s, peak RSS 1341 MB
+-- WalkGeometric
+'OneBit.Geometric.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.rangeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkGeometric] exit 0, 2 s, peak RSS 1359 MB
+-- WalkSurvivor
+'OneBit.Geometric.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.lift_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.lift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkSurvivor] exit 0, 2 s, peak RSS 1485 MB
+-- WalkReduction
+'OneBit.Geometric.sharma_of_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkReduction] exit 0, 2 s, peak RSS 1497 MB
+-- WalkOrder
+WalkOrder.lean:12:14: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OneBit.Geometric.pin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.tilt_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkOrder] exit 0, 2 s, peak RSS 1476 MB
+-- WalkWindow
+WalkWindow.lean:81:41: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OneBit.Geometric.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkWindow] exit 0, 2 s, peak RSS 1460 MB
+-- WalkRecord
+'OneBit.Geometric.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkRecord] exit 0, 2 s, peak RSS 1479 MB
+-- WalkPin
+'OneBit.Geometric.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkPin] exit 0, 2 s, peak RSS 1464 MB
+-- WalkSharma
+'OneBit.Geometric.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkSharma] exit 0, 2 s, peak RSS 1506 MB
+-- WalkOvershoot
+'OneBit.Geometric.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkOvershoot] exit 0, 2 s, peak RSS 1509 MB
+-- WalkExit
+'OneBit.Geometric.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.exit_certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkExit] exit 0, 2 s, peak RSS 1469 MB
+-- SharmaRL
+'Sharma.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.h_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.hypothesis_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SharmaRL] exit 0, 2 s, peak RSS 1503 MB
+-- SharmaPrefix
+'Sharma.int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.partition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SharmaPrefix] exit 0, 2 s, peak RSS 1520 MB
+-- WalkCode
+'OneBit.WalkCode.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.onto' depends on axioms: [propext]
+[WalkCode] exit 0, 1 s, peak RSS 474 MB
+-- WalkDet
+'OneBit.WalkDet.identity_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.free_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.harmonic_run' does not depend on any axioms
+[WalkDet] exit 0, 2 s, peak RSS 489 MB
+-- WalkDrift
+'OneBit.WalkDrift.shiftedCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.factorSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkDrift] exit 0, 1 s, peak RSS 472 MB
+-- Closure
+'OneBit.Closure.row_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.col_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Closure] exit 0, 1 s, peak RSS 465 MB
+-- Meeting
+'OneBit.cases5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.scan_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.date5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Meeting] exit 0, 16 s, peak RSS 1472 MB
+-- Chain
+'OneBit.Chain.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Chain] exit 0, 1 s, peak RSS 463 MB
+-- Trace
+'OneBit.Trace.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.injective' depends on axioms: [propext]
+'OneBit.Trace.injective_low' depends on axioms: [propext]
+[Trace] exit 0, 1 s, peak RSS 471 MB
+-- Erase70
+'OneBit.Erase70.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Erase70.block17' depends on axioms: [propext]
+[Erase70] exit 0, 1 s, peak RSS 482 MB
+-- WalkRatio
+'OneBit.WalkRatio.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WalkRatio] exit 0, 2 s, peak RSS 1439 MB
+== Axioms of the main theorems (scratch files in the temp folder)
+'OneBit.scan_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.row_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.col_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.recover' depends on axioms: [propext]
+'OneBit.Closure.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.injective' depends on axioms: [propext]
+'OneBit.Trace.injective_low' depends on axioms: [propext]
+'OneBit.Erase70.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Erase70.block17' depends on axioms: [propext]
+'OneBit.WalkCode.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.onto' depends on axioms: [propext]
+'OneBit.WalkCode.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.ones' depends on axioms: [propext, Quot.sound]
+'OneBit.WalkCode.survival' depends on axioms: [propext]
+'OneBit.WalkCode.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.free_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.identity_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.shiftedCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.factorSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+[AxiomsStd] exit 0, 1 s, peak RSS 394 MB
+'Sharma.hypothesis_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.full_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.exit_certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkRatio.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+[AxiomsMath] exit 0, 3 s, peak RSS 1471 MB
+== Independent kernel replay (leanexport + leanchecker)
+leanexport AxiomsStd: 16991502 bytes
+Lean default kernel accepts the solution
+[leanchecker AxiomsStd] 17 s
+leanexport AxiomsMath: 84192143 bytes
+Lean default kernel accepts the solution
+[leanchecker AxiomsMath] 7 s
+== Axioms summary
+'OneBit.scan_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.cases13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.row_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.col_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.recover' depends on axioms: [propext]
+'OneBit.Closure.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Closure.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Chain.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Trace.injective' depends on axioms: [propext]
+'OneBit.Trace.injective_low' depends on axioms: [propext]
+'OneBit.Erase70.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Erase70.block17' depends on axioms: [propext]
+'OneBit.WalkCode.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.onto' depends on axioms: [propext]
+'OneBit.WalkCode.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.ones' depends on axioms: [propext, Quot.sound]
+'OneBit.WalkCode.survival' depends on axioms: [propext]
+'OneBit.WalkCode.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkCode.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.free_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDet.identity_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.shiftedCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.factorSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkDrift.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.hypothesis_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharma.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.full_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.sharmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.Geometric.exit_certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.WalkRatio.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS
+exit 0

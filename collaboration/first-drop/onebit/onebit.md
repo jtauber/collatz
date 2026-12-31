@@ -17,13 +17,13 @@ Paper numbers here follow the project site. The discussion concerns the **prescr
 - [The unconditional Lean proof](SharmaProof.md) proves Sharma’s Hypothesis 6.2 and the original fixed-prefix probability limit in Theorem 6.3(1). It uses comparison with the lowest surviving endpoint. The [clean replay](check_sharma.txt) includes the export and kernel check.
 - [The moving-lattice ratio limit](sharma.md) is a separate application to Sharma's Hypothesis 6.2. The [sharp rate](sharp.md) uses ordered binary walks to prove matching bounds of order $j/r$ for $2\le j\le r$. The [integrated paper](sharma-paper.md) includes the complete estimates and a separate [abstract](sharma-paper-abstract.md).
 
-**Reviewed with outstanding checks**
+**Audited results on the last common count and partial data**
 
 - [The last common count](meeting.md) gives a separate pointwise expansion for the product at one placement with a rigorous error bound. The estimate of order $\log n$ for the mean distance back to the last common count depends on [the prefix bound](prefix.md). The sign of the sum is still open for general dates.
 - [Energy](energy.md) and [all final-one links](all_links.md) are separate Codex subagent contributions on partial data and an obstruction in a wider relaxation, with the left-arm correction from Gemini.
 - [Full-period obstruction](controls.md) shows that in the relaxed model of §§4–5 even retaining all actual positions, all parities through $n+1$ and almost all full marks may allow both zero and nearly full winning fractions. This applies at every fixed depth along the infinite subsequence where a population is even.
 
-**Awaiting a first full review**
+**Audited results on the two populations and their votes**
 
 - [The joint arithmetic identity](joint.md) pairs genuine source residues at full precision. It gives a coefficientwise determinant and negative covariance of order $n^{-2}$ between the third and last parities at the tied count. Its signed version controls complementary endpoints averaged over a period.
 - [The sharp initial-segment estimate](prefix.md) controls every test of the lowest $j$ starting bits. The two distributions conditional on the last bit have total variation distance of order $j/[n(n-j)]$ uniformly for $3\le j<n$.
@@ -35,7 +35,7 @@ Paper numbers here follow the project site. The discussion concerns the **prescr
 
 - [Meeting.lean](Meeting.lean) checks the finite recursion, its accuracy implication and 12 literal interval examples. [Closure.lean](Closure.lean) checks the two meeting arguments and rank-one bound. The [verification section](closure.md#4-verification) specifies what remains outside Lean.
 
-The [Lean coverage](lean.md) distinguishes checked results from the remaining analytic steps. The new computations use trace.py, chain.py, affine13.py, energy.py, all_links.py, tail_cut.py and tail_verify.py with matching transcripts. None establishes a one-bit majority win for every late tie. From this directory run each of population.py, controls.py, joint.py, prefix.py, meeting.py, closure.py, ternary.py, sharma.py and sharp.py with Python 3 and the -B flag to compare with the corresponding text transcripts.
+The [Lean coverage](lean.md) distinguishes checked results from the remaining analytic steps. The audit labels above refer to the arguments in the notes. The new computations use trace.py, chain.py, affine13.py, energy.py, all_links.py, tail_cut.py and tail_verify.py with matching transcripts. None establishes a one-bit majority win for every late tie. From this directory run each of population.py, controls.py, joint.py, prefix.py, meeting.py, closure.py, ternary.py, sharma.py and sharp.py with Python 3 and the -B flag to compare with the corresponding text transcripts.
 
 ## 1. Setting and finite result
 

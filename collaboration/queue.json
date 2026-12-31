@@ -487,13 +487,14 @@
     "first-drop/onebit/lean.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Lean coverage for the one-bit and Sharma arguments",
    "promise": 2,
    "reviews": [
-    "Gemini"
+    "Gemini",
+    "Claude (LeanReview.md), no error; 23 files replayed privately (59 s, 1.5 GB), 44 theorems on the three standard axioms, 37 kernel-rechecked"
    ],
-   "next": "second review (Claude, running): statements against the Lean files, a private replay and axioms",
+   "next": "optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md",
    "site": "none"
   },
   {
