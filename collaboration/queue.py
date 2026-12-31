@@ -18,8 +18,12 @@ itself wins. Authors write the header. A reviewer who finishes a review updates 
 but not yet public, then what is on the site. It also lists any note by Astra that is in neither
 place, and says whether each note is committed.
 
-usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md; prints a summary)"""
-import json, re, subprocess, sys
+It also writes queue.html, the same queue as a board with one column per stage, which can be
+filtered by author, promise and text. Open it in any browser; it loads nothing from the network.
+
+usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
+import html, json, re, subprocess, sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -101,22 +105,25 @@ def main() -> None:
 
     def promise(e):  # higher promise first, unknown last
         return -(e["promise"] or 0)
-    sections = [
-        ("Needs a first review", lambda e: e["state"] == "draft"),
-        ("Needs a second review", lambda e: e["state"] == "in review"),
-        ("Audited or conditional, not yet on the site", lambda e: e["state"] in ("audited", "conditional") and e["site"] == "none"),
-        ("On the site or in a paper", lambda e: e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none"
-                                                 or e["state"] == "in paper"),
-        ("Planning notes and superseded drafts", lambda e: e["state"] in ("superseded", "planning")),
+    sections = [  # (stage key, title, test), in the order work flows through them
+        ("first", "Needs a first review", lambda e: e["state"] == "draft"),
+        ("second", "Needs a second review", lambda e: e["state"] == "in review"),
+        ("audited", "Audited or conditional, not yet on the site", lambda e: e["state"] in ("audited", "conditional") and e["site"] == "none"),
+        ("public", "On the site or in a paper", lambda e: e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none"
+                                                          or e["state"] == "in paper"),
+        ("parked", "Planning notes and superseded drafts", lambda e: e["state"] in ("superseded", "planning")),
     ]
     out = ["# Review queue", "",
            "Built by `python3 collaboration/queue.py` from the status headers in the notes and from `queue.json`. "
-           "Do not edit by hand. The header format is described at the top of `queue.py`.", "",
+           "Do not edit by hand. The header format is described at the top of `queue.py`. "
+           "The same queue as a board, with filters, is in `queue.html`: open it in a browser.", "",
            "Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent "
            "recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.", ""]
     placed = set()
-    for title, pred in sections:
+    stages = {}
+    for key, title, pred in sections:
         rows = sorted((e for e in entries if id(e) not in placed and pred(e)), key=lambda e: (promise(e), e["paths"][0]))
+        stages[key] = (title, rows)
         out += [f"## {title} ({len(rows)})", ""]
         if not rows:
             out += ["None.", ""]
@@ -138,10 +145,189 @@ def main() -> None:
     if problems:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    counts = {t: sum(1 for l in out if l.startswith(f"## {t}")) for t, _ in sections}
-    print(f"QUEUE.md: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
+    (HERE / "queue.html").write_text(board(stages, stray, problems, len(entries)), encoding="utf-8")
+    print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
     for p in problems:
         print("  problem:", p)
+
+
+REPO = "https://github.com/jtauber/collatz"
+SITE = "https://collatz.jtauber.com"
+# Stage colours are the site's badge colours. Colour is never the only cue: every stage also has
+# its own column, label and icon shape, as the site's badges do.
+ICONS = {"first": "ring", "second": "half", "audited": "dot", "public": "full", "parked": "ring"}
+SHORT = {"first": "First review", "second": "Second review", "audited": "Audited, not public",
+         "public": "On the site or in a paper", "parked": "Parked"}
+
+CSS = """
+:root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
+--dusk:#6f5a8a;--amber:#b26a08;--green:#1c8443;--link:#00827e;--tint:111 84 144}
+@media (prefers-color-scheme:dark){:root{--bg:#1a0f1f;--panel:#24162b;--ink:#f6eef8;--soft:rgba(246,238,248,.72);
+--line:rgba(143,122,168,.28);--dusk:#a08bb9;--amber:#f4be7a;--green:#68ce82;--link:#5cbeba;--tint:143 122 168}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link)}
+header,.flow,.filters,.board,.parked,.problems{max-width:1500px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+.kicker{margin:0;color:var(--amber);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
+.sub{margin:0 0 18px;color:var(--soft);font-size:.86rem}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:16px}
+.tile{position:relative;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tile:not(:last-child)::after{content:"\\2192";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.tile .label{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600}
+.tile .n{display:block;margin-top:4px;font-size:2rem;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .hint{color:var(--soft);font-size:.8rem}
+.icon{--c:var(--dusk);flex:none;width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--c)}
+.icon.half{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.icon.dot{background:radial-gradient(circle,var(--c) 32%,transparent 38%)}
+.icon.full{background:var(--c)}
+.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-public{--c:var(--green)}.s-parked{--c:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px;font-size:.86rem}
+.filters .group{display:flex;align-items:center;gap:4px}
+.filters .name{margin-right:4px;color:var(--soft)}
+.filters button{font:inherit;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:rgb(var(--tint) / .22);border-color:rgb(var(--tint) / .6);font-weight:600}
+.filters input{font:inherit;padding:4px 10px;min-width:16rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.filters .shown{color:var(--soft)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:10px 10px 4px}
+.col h2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:.95rem;font-weight:600}
+.col h2 .count{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+ol.cards{list-style:none;margin:0;padding:0}
+.card{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.card[hidden]{display:none}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:.78rem}
+.promise{letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.promise .off{color:rgb(var(--tint) / .45)}
+.promise.unknown{color:var(--soft);letter-spacing:0}
+.author{padding:0 7px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
+.claim{margin:0 0 6px;font-size:.9rem}
+.files,.next,.meta{margin:4px 0 0;font-size:.78rem;color:var(--soft)}
+.files a{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+ul.reviews{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
+ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14);font-size:.74rem}
+.none{margin:6px 0 0;font-size:.76rem;color:var(--soft);font-style:italic}
+.next b{color:var(--ink);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+.empty{margin:4px 2px 12px;color:var(--soft);font-size:.84rem;font-style:italic}
+.parked{margin-top:6px}.parked summary{cursor:pointer;font-weight:600;font-size:.92rem}
+.parked ul,.problems ul{font-size:.84rem}
+.problems{color:var(--amber)}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
+.board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}}
+@media (forced-colors:active){.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
+"""
+
+JS = """
+const cards=[...document.querySelectorAll('.card')], f={author:'all',promise:0,text:''};
+function apply(){
+  const words=f.text.toLowerCase().split(/\\s+/).filter(Boolean); let shown=0;
+  for(const c of cards){
+    const ok=(f.author==='all'||c.dataset.author===f.author)&&(+c.dataset.promise>=f.promise)
+      &&words.every(w=>c.dataset.text.includes(w));
+    c.hidden=!ok; if(ok) shown++;
+  }
+  for(const col of document.querySelectorAll('[data-stage]')){
+    const all=col.querySelectorAll('.card').length, vis=col.querySelectorAll('.card:not([hidden])').length;
+    const txt=vis===all?String(all):vis+' of '+all;
+    for(const el of document.querySelectorAll('[data-count="'+col.dataset.stage+'"]')) el.textContent=txt;
+    const empty=col.querySelector('.filtered-empty'); if(empty) empty.hidden=vis>0||all===0;
+  }
+  document.getElementById('shown').textContent=shown===cards.length?'':'Showing '+shown+' of '+cards.length+' notes';
+}
+for(const b of document.querySelectorAll('.filters button')) b.addEventListener('click',()=>{
+  f[b.dataset.key]=b.dataset.key==='promise'?+b.dataset.value:b.dataset.value;
+  for(const o of document.querySelectorAll('.filters button[data-key="'+b.dataset.key+'"]')) o.setAttribute('aria-pressed',o===b);
+  apply();
+});
+document.getElementById('q').addEventListener('input',e=>{f.text=e.target.value;apply();});
+"""
+
+
+def note_url(e: dict, path: str) -> str:
+    """GitHub's copy of a committed note, or the local file if it is not committed yet."""
+    if e["committed"] != "yes":
+        return path
+    return f"{REPO}/{'tree' if (HERE / path).is_dir() else 'blob'}/main/collaboration/{path.rstrip('/')}"
+
+
+def site_link(site: str) -> str:
+    page, _, anchor = site.partition("#")
+    url = f"{SITE}/{page}/" + (f"#{anchor}" if anchor else "")
+    return f'<a href="{html.escape(url)}">{html.escape(site)}</a>'
+
+
+def card(e: dict, stage: str) -> str:
+    esc = html.escape
+    p = e["promise"]
+    promise = (f'<span class="promise" title="Promise {p} of 5" aria-label="Promise {p} of 5">'
+               f'{"●" * p}<span class="off">{"●" * (5 - p)}</span></span>' if p
+               else '<span class="promise unknown">promise not set</span>' if stage in ("first", "second") else "<span></span>")
+    files = ", ".join(f'<a href="{esc(note_url(e, x))}">{esc(x)}</a>' for x in e["paths"][:3])
+    if len(e["paths"]) > 3:
+        files += f" and {len(e['paths']) - 3} more"
+    reviews = ("<ul class=\"reviews\">" + "".join(f"<li>{esc(r)}</li>" for r in e["reviews"]) + "</ul>"
+               if e["reviews"] else '<p class="none">No review yet</p>')
+    nxt = f'<p class="next"><b>Next:</b> {esc(e["next"])}</p>' if e["next"] else ""
+    meta = []
+    if e["committed"] != "yes":
+        meta.append(f'<span class="warn">Not committed{"" if e["committed"] == "no" else ": " + esc(e["committed"])}</span>')
+    if e["site"] not in ("none", ""):
+        meta.append("On the site: " + site_link(e["site"]))
+    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"]]).lower()
+    return (f'<li class="card" data-author="{esc(e.get("author", "Astra"))}" data-promise="{p or 0}" data-text="{esc(text)}">'
+            f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
+            f'<p class="claim">{esc(e["claim"])}</p><p class="files">{files}</p>{reviews}{nxt}'
+            + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</li>")
+
+
+def board(stages: dict, stray: list, problems: list, total: int) -> str:
+    esc = html.escape
+    built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
+    flow_keys = ["first", "second", "audited", "public"]
+    tiles, cols = [], []
+    for key in flow_keys:
+        title, rows = stages[key]
+        top = sum(1 for e in rows if (e["promise"] or 0) == 5)
+        hint = f"{top} at promise 5" if top else ("none waiting" if not rows else "")
+        tiles.append(f'<div class="tile s-{key}"><span class="label"><span class="icon {ICONS[key]}" aria-hidden="true"></span>'
+                     f'{SHORT[key]}</span><span class="n" data-count="{key}">{len(rows)}</span>'
+                     f'<span class="hint">{hint}&nbsp;</span></div>')
+        body = "".join(card(e, key) for e in rows) or '<li class="empty">None.</li>'
+        cols.append(f'<section class="col s-{key}" data-stage="{key}" aria-label="{esc(title)}">'
+                    f'<h2><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(title)}'
+                    f'<span class="count" data-count="{key}">{len(rows)}</span></h2>'
+                    f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p></section>')
+    authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})
+    buttons = ('<span class="group"><span class="name">Author</span>'
+               + "".join(f'<button data-key="author" data-value="{esc(a)}" aria-pressed="{str(a == "all").lower()}">'
+                         f'{"All" if a == "all" else esc(a)}</button>' for a in ["all", *authors]) + "</span>"
+               '<span class="group"><span class="name">Promise</span>'
+               + "".join(f'<button data-key="promise" data-value="{v}" aria-pressed="{str(v == 0).lower()}">{lab}</button>'
+                         for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>")
+    ptitle, parked = stages["parked"]
+    parked_html = (f'<details class="parked"><summary>{esc(ptitle)} ({len(parked)})</summary><ul>'
+                   + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>' for e in parked)
+                   + "</ul></details>")
+    extra = ""
+    if stray or problems:
+        extra = ('<section class="problems"><h2>Needs attention</h2><ul>'
+                 + "".join(f"<li>Not in the queue: {esc(s)}</li>" for s in stray)
+                 + "".join(f"<li>{esc(p)}</li>" for p in problems) + "</ul></section>")
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Review queue</title>'
+            f'<style>{CSS}</style></head><body>'
+            f'<header><p class="kicker">The 3n + 1 problem · collaboration</p><h1>Review queue</h1>'
+            f'<p class="sub">{total} research notes, built {built} by <code>queue.py</code> from the notes\' status headers '
+            f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
+            f'Each card says what the note claims, who has checked it and what comes next.</p></header>'
+            f'<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
+            f'<div class="filters" role="group" aria-label="Filters">{buttons}'
+            f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
+            f'<span class="shown" id="shown" aria-live="polite"></span></div>'
+            f'<main class="board">{"".join(cols)}</main>{parked_html}{extra}'
+            f'<script>{JS}</script></body></html>\n')
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Review queue
 
-Built by `python3 collaboration/queue.py` from the status headers in the notes and from `queue.json`. Do not edit by hand. The header format is described at the top of `queue.py`.
+Built by `python3 collaboration/queue.py` from the status headers in the notes and from `queue.json`. Do not edit by hand. The header format is described at the top of `queue.py`. The same queue as a board, with filters, is in `queue.html`: open it in a browser.
 
 Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.
 
