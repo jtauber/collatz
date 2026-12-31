@@ -268,9 +268,11 @@ SHORT = {"progress": "In progress", "first": "First review", "second": "Second r
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
---dusk:#6f5a8a;--amber:#b26a08;--green:#1c8443;--link:#00827e;--tint:111 84 144}
+--dusk:#6f5a8a;--amber:#b26a08;--green:#1c8443;--link:#00827e;--tint:111 84 144;
+--gold:#c79a12;--silver:#7a8794;--bronze:#a8642e}
 @media (prefers-color-scheme:dark){:root{--bg:#1a0f1f;--panel:#24162b;--ink:#f6eef8;--soft:rgba(246,238,248,.72);
---line:rgba(143,122,168,.28);--dusk:#a08bb9;--amber:#f4be7a;--green:#68ce82;--link:#5cbeba;--tint:143 122 168}}
+--line:rgba(143,122,168,.28);--dusk:#a08bb9;--amber:#f4be7a;--green:#68ce82;--link:#5cbeba;--tint:143 122 168;
+--gold:#e8c04a;--silver:#b9c2cc;--bronze:#d38b55}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--link)}
@@ -306,6 +308,10 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 ol.cards{list-style:none;margin:0;padding:0}
 .card{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .card[hidden]{display:none}
+.card.p5,.card.p4,.card.p3{border-width:2px;border-color:var(--m);background:color-mix(in srgb,var(--m) 9%,var(--panel))}
+.p5{--m:var(--gold)}.p4{--m:var(--silver)}.p3{--m:var(--bronze)}
+.medal{display:inline-block;width:.7rem;height:.7rem;margin-right:3px;vertical-align:-1px;border-radius:3px;border:2px solid var(--m);
+background:color-mix(in srgb,var(--m) 25%,transparent)}
 .card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:.78rem}
 .promise{letter-spacing:.12em;color:var(--ink);white-space:nowrap}
 .promise .off{color:rgb(var(--tint) / .45)}
@@ -326,7 +332,7 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 @media (max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(4n)::after{display:none}}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tile::after{display:none}
 .board{grid-template-columns:1fr;overflow:visible}.filters input{min-width:0;flex:1 1 100%}}
-@media (forced-colors:active){.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
+@media (forced-colors:active){.card.p5{border-width:4px}.card.p4{border-width:3px}.icon{border-color:CanvasText}.icon.full,.icon.half,.icon.dot{background:CanvasText}}
 """
 
 JS = """
@@ -396,7 +402,8 @@ def card(e: dict, stage: str) -> str:
         elif badge:
             meta.append(f"Paper {esc(r.removeprefix('paper-'))}: {esc(badge)}")
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"]]).lower()
-    return (f'<li class="card" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
+    medal = f" p{p}" if p and p >= 3 else ""
+    return (f'<li class="card{medal}" data-author="{esc(e.get("author", "Astra"))}" data-waiting="{esc(e["waiting"] or "nobody")}" '
             f'data-promise="{p or 0}" data-text="{esc(text)}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
             f'<p class="claim">{esc(e["claim"])}</p><p class="files">{files}</p>{reviews}{nxt}'
@@ -436,7 +443,9 @@ def board(stages: dict, stray: list, problems: list, total: int) -> str:
                                             if any(e["waiting"] == a for k in flow_keys for e in stages[k][1])]]) + "</span>"
                '<span class="group"><span class="name">Promise</span>'
                + "".join(f'<button data-key="promise" data-value="{v}" aria-pressed="{str(v == 0).lower()}">{lab}</button>'
-                         for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>")
+                         for v, lab in [(0, "All"), (3, "3+"), (4, "4+"), (5, "5")]) + "</span>"
+               '<span class="group legend" aria-label="Card borders show promise">'
+               '<span class="medal p5"></span>5 <span class="medal p4"></span>4 <span class="medal p3"></span>3</span>')
     ptitle, parked = stages["parked"]
     parked_html = (f'<details class="parked"><summary>{esc(ptitle)} ({len(parked)})</summary><ul>'
                    + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>' for e in parked)
