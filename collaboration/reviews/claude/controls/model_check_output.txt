@@ -1,0 +1,10 @@
+{'n': 5, 'L': 1, 'k': 4, 'g': 1, 'pops': (1, 2), 'prefixes': 3, 'assignments': 7, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 84, 3: 60}, 'min_wins': [24, 24], 'swaps': 0}
+{'n': 10, 'L': 1, 'k': 7, 'g': 3, 'pops': (18, 12), 'prefixes': 38, 'assignments': 7, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 4556, 3: 3608}, 'min_wins': [3300, 2264], 'swaps': 6}
+{'n': 10, 'L': 2, 'k': 7, 'g': 3, 'pops': (18, 12), 'prefixes': 19, 'assignments': 7, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 4556, 3: 3608}, 'min_wins': [1876, 244], 'swaps': 5}
+{'n': 10, 'L': 3, 'k': 7, 'g': 3, 'pops': (18, 12), 'prefixes': 13, 'assignments': 5, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 4556, 3: 3608}, 'min_wins': [2792, 980], 'swaps': 2}
+{'n': 13, 'L': 1, 'k': 9, 'g': 3, 'pops': (88, 85), 'prefixes': 226, 'assignments': 5, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 22460, 3: 19396}, 'min_wins': [14860, 19396], 'swaps': 6}
+{'n': 13, 'L': 2, 'k': 9, 'g': 3, 'pops': (88, 85), 'prefixes': 128, 'assignments': 5, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 22460, 3: 19396}, 'min_wins': [22404, 15204], 'swaps': 6}
+{'n': 13, 'L': 3, 'k': 9, 'g': 3, 'pops': (88, 85), 'prefixes': 64, 'assignments': 4, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 22460, 3: 19396}, 'min_wins': [22460, 19396], 'swaps': 6}
+{'n': 18, 'L': 1, 'k': 12, 'g': 1, 'pops': (1691, 961), 'prefixes': 4228, 'assignments': 3, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 702720, 3: 602480}, 'min_wins': [571496, 602480], 'swaps': 1}
+{'n': 18, 'L': 2, 'k': 12, 'g': 1, 'pops': (1691, 961), 'prefixes': 2114, 'assignments': 3, 'true_strict_win': {1: True, 3: True}, 'wins_first': {1: 702720, 3: 602480}, 'min_wins': [686112, 602480], 'swaps': 1}
+PASS

@@ -838,13 +838,14 @@
     "first-drop/onebit/controls.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "A full-period obstruction with one future parity fixed",
+   "state": "audited",
+   "claim": "A full-period obstruction with one future parity fixed: with marks moved only within their class mod 2d, at every late enough tie with an even population some assignment changes o(P_{m,u}) prefixes per weight and leaves no strict win; both populations odd forces a strict win; §6 strict disagreement on 1−o(1) of endpoints. Non-vacuity rests on onebit §3.1",
    "promise": 2,
    "reviews": [
-    "Gemini §38, proof checks and byte-exact replay"
+    "Gemini §38, proof checks and byte-exact replay",
+    "Claude (ControlsReview.md), no error"
    ],
-   "next": "second review (Claude, running): the full-period construction, including the odd crossing in §5",
+   "next": "optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md",
    "site": "none"
   },
   {

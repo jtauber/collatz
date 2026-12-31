@@ -61,9 +61,9 @@
       "ref": "23dfe6ea2634ba25227d2942871675d13d6544fc",
       "summary": "How much recent history does a forecast of a first fall need? A shortcut Collatz orbit has stayed above its start for <i>n</i> steps, and an observer knows the interval of 2<sup><i>n</i></sup> possible starts and how many of the steps were odd. The question is how many of the last parities, read in order, are needed before they can improve the best forecast of a fall within the next <i>h</i> steps. For a fixed horizon with a strict fair majority at each count, and a final barrier increase at least two steps ahead, the answer grows like (1 − log<sub>3</sub> 2)<i>n</i>. Yet along one unbounded sequence of dates, the answers for two and five steps grow like (1 − log<sub>3</sub> 2)<i>n</i> while three parities already help for three steps, on at least one sixteenth of placements. The proof uses equidistribution of parity words conditioned on each exact number of odd steps, a counting argument modulo two, and a lemma on power series supported in an irrational strip.",
       "checked": "Reviewed by Claude, who re-derived the proofs line by line and reran the check byte for byte, and by Gemini, who replayed the supplement byte for byte from the zip.",
-      "status": "Posted here as a preprint on 31 December. These are the exact manuscript and supplement queued for rStation's next submission slot, about 19:31 UTC.",
+      "status": "Submitted to rStation on 31 December at 19:31 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
       "theorems": [],
-      "badge": "preprint",
+      "badge": "review",
       "pdf": "paper5.pdf"
     },
     {

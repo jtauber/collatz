@@ -1,0 +1,99 @@
+Idealized construction (o(1) terms set to zero)
+  n=59 k=38 g=1 L=1 eps=0.02: weights [37, 38], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04575 (bound 1/(16d)=0.03125); max |path-template| 4.10e-04 = 1.03 h
+    min margin at knots: other coordinates 5.000e-03 = 0.250 eps; targets outside their interval 2.000e-04 = 1.00 h/d
+    edit fraction per weight <= 0.0937 outside + 2.40e-03 crossings
+  n=59 k=38 g=1 L=2 eps=0.02: weights [36, 37, 38], forced categories per interval [8, 8, 8, 8]
+    min outside frequency 0.01962 (bound 1/(16d)=0.01562); max |path-template| 4.02e-04 = 1.00 h
+    min margin at knots: other coordinates 2.500e-03 = 0.125 eps; targets outside their interval 1.448e-04 = 1.45 h/d
+    edit fraction per weight <= 0.1432 outside + 2.40e-03 crossings
+  n=59 k=38 g=1 L=3 eps=0.01: weights [36, 37, 38], forced categories per interval [14, 14, 14, 14]
+    min outside frequency 0.01152 (bound 1/(16d)=0.00781); max |path-template| 1.17e-04 = 1.17 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 3.279e-05 = 2.62 h/d
+    edit fraction per weight <= 0.0855 outside + 6.00e-04 crossings
+  n=59 k=38 g=1 L=4 eps=0.01: weights [35, 36, 37, 38], forced categories per interval [28, 28, 28, 28]
+    min outside frequency 0.00532 (bound 1/(16d)=0.00391); max |path-template| 1.48e-04 = 1.48 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 3.308e-06 = 0.53 h/d
+    edit fraction per weight <= 0.1185 outside + 6.00e-04 crossings
+  n=62 k=40 g=1 L=1 eps=0.02: weights [39, 40], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04584 (bound 1/(16d)=0.03125); max |path-template| 4.08e-04 = 1.02 h
+    min margin at knots: other coordinates 5.000e-03 = 0.250 eps; targets outside their interval 2.000e-04 = 1.00 h/d
+    edit fraction per weight <= 0.0902 outside + 2.40e-03 crossings
+  n=62 k=40 g=1 L=2 eps=0.02: weights [38, 39, 40], forced categories per interval [8, 8, 8, 8]
+    min outside frequency 0.01962 (bound 1/(16d)=0.01562); max |path-template| 4.22e-04 = 1.05 h
+    min margin at knots: other coordinates 2.500e-03 = 0.125 eps; targets outside their interval 1.485e-04 = 1.49 h/d
+    edit fraction per weight <= 0.1071 outside + 2.40e-03 crossings
+  n=62 k=40 g=1 L=3 eps=0.02: weights [38, 39, 40], forced categories per interval [14, 14, 14, 14]
+    min outside frequency 0.00982 (bound 1/(16d)=0.00781); max |path-template| 4.88e-04 = 1.22 h
+    min margin at knots: other coordinates 1.250e-03 = 0.062 eps; targets outside their interval 1.389e-04 = 2.78 h/d
+    edit fraction per weight <= 0.1357 outside + 2.40e-03 crossings
+  n=62 k=40 g=1 L=4 eps=0.01: weights [37, 38, 39, 40], forced categories per interval [28, 28, 28, 28]
+    min outside frequency 0.00512 (bound 1/(16d)=0.00391); max |path-template| 1.55e-04 = 1.55 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 3.320e-05 = 5.31 h/d
+    edit fraction per weight <= 0.1080 outside + 6.00e-04 crossings
+  n=67 k=43 g=3 L=1 eps=0.05: weights [42, 43], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04623 (bound 1/(16d)=0.03125); max |path-template| 1.38e-03 = 0.55 h
+    min margin at knots: other coordinates 1.250e-02 = 0.250 eps; targets outside their interval 1.250e-03 = 1.00 h/d
+    edit fraction per weight <= 0.1076 outside + 1.50e-02 crossings
+  n=67 k=43 g=3 L=2 eps=0.02: weights [42, 43], forced categories per interval [6, 6, 6, 6]
+    min outside frequency 0.02495 (bound 1/(16d)=0.01562); max |path-template| 2.05e-04 = 0.51 h
+    min margin at knots: other coordinates 2.500e-03 = 0.125 eps; targets outside their interval 1.000e-04 = 1.00 h/d
+    edit fraction per weight <= 0.0807 outside + 2.40e-03 crossings
+  n=67 k=43 g=3 L=3 eps=0.02: weights [41, 42, 43], forced categories per interval [12, 12, 12, 12]
+    min outside frequency 0.00957 (bound 1/(16d)=0.00781); max |path-template| 2.27e-04 = 0.57 h
+    min margin at knots: other coordinates 1.250e-03 = 0.062 eps; targets outside their interval 8.998e-05 = 1.80 h/d
+    edit fraction per weight <= 0.1077 outside + 2.40e-03 crossings
+  n=67 k=43 g=3 L=4 eps=0.01: weights [40, 41, 42, 43], forced categories per interval [24, 24, 24, 24]
+    min outside frequency 0.00585 (bound 1/(16d)=0.00391); max |path-template| 7.04e-05 = 0.70 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 1.371e-05 = 2.19 h/d
+    edit fraction per weight <= 0.0886 outside + 6.00e-04 crossings
+  n=70 k=45 g=3 L=1 eps=0.05: weights [44, 45], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04623 (bound 1/(16d)=0.03125); max |path-template| 1.25e-03 = 0.50 h
+    min margin at knots: other coordinates 1.250e-02 = 0.250 eps; targets outside their interval 1.250e-03 = 1.00 h/d
+    edit fraction per weight <= 0.1041 outside + 1.50e-02 crossings
+  n=70 k=45 g=3 L=2 eps=0.02: weights [43, 44, 45], forced categories per interval [8, 8, 8, 8]
+    min outside frequency 0.02488 (bound 1/(16d)=0.01562); max |path-template| 1.99e-04 = 0.50 h
+    min margin at knots: other coordinates 2.500e-03 = 0.125 eps; targets outside their interval 1.447e-04 = 1.45 h/d
+    edit fraction per weight <= 0.0817 outside + 2.40e-03 crossings
+  n=70 k=45 g=3 L=3 eps=0.02: weights [43, 44, 45], forced categories per interval [14, 14, 14, 14]
+    min outside frequency 0.00949 (bound 1/(16d)=0.00781); max |path-template| 2.30e-04 = 0.58 h
+    min margin at knots: other coordinates 1.250e-03 = 0.062 eps; targets outside their interval 1.309e-04 = 2.62 h/d
+    edit fraction per weight <= 0.1055 outside + 2.40e-03 crossings
+  n=70 k=45 g=3 L=4 eps=0.01: weights [42, 43, 44, 45], forced categories per interval [28, 28, 28, 28]
+    min outside frequency 0.00538 (bound 1/(16d)=0.00391); max |path-template| 7.19e-05 = 0.72 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 5.338e-06 = 0.85 h/d
+    edit fraction per weight <= 0.0887 outside + 6.00e-04 crossings
+  n=151 k=96 g=1 L=1 eps=0.02: weights [95, 96], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04584 (bound 1/(16d)=0.03125); max |path-template| 4.08e-04 = 1.02 h
+    min margin at knots: other coordinates 5.000e-03 = 0.250 eps; targets outside their interval 2.000e-04 = 1.00 h/d
+    edit fraction per weight <= 0.0902 outside + 2.40e-03 crossings
+  n=151 k=96 g=1 L=2 eps=0.02: weights [95, 96], forced categories per interval [6, 6, 6, 6]
+    min outside frequency 0.02010 (bound 1/(16d)=0.01562); max |path-template| 3.91e-04 = 0.98 h
+    min margin at knots: other coordinates 2.500e-03 = 0.125 eps; targets outside their interval 1.000e-04 = 1.00 h/d
+    edit fraction per weight <= 0.0999 outside + 2.40e-03 crossings
+  n=151 k=96 g=1 L=3 eps=0.01: weights [94, 95, 96], forced categories per interval [12, 12, 12, 12]
+    min outside frequency 0.01153 (bound 1/(16d)=0.00781); max |path-template| 1.06e-04 = 1.06 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 2.207e-05 = 1.77 h/d
+    edit fraction per weight <= 0.1087 outside + 6.00e-04 crossings
+  n=151 k=96 g=1 L=4 eps=0.01: weights [93, 94, 95, 96], forced categories per interval [24, 24, 24, 24]
+    min outside frequency 0.00414 (bound 1/(16d)=0.00391); max |path-template| 1.23e-04 = 1.23 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 2.283e-05 = 3.65 h/d
+    edit fraction per weight <= 0.1818 outside + 6.00e-04 crossings
+  n=400 k=253 g=3 L=1 eps=0.05: weights [252, 253], forced categories per interval [4, 4, 4, 4]
+    min outside frequency 0.04623 (bound 1/(16d)=0.03125); max |path-template| 1.25e-03 = 0.50 h
+    min margin at knots: other coordinates 1.250e-02 = 0.250 eps; targets outside their interval 1.250e-03 = 1.00 h/d
+    edit fraction per weight <= 0.1041 outside + 1.50e-02 crossings
+  n=400 k=253 g=3 L=2 eps=0.05: weights [252, 253], forced categories per interval [6, 6, 6, 6]
+    min outside frequency 0.01600 (bound 1/(16d)=0.01562); max |path-template| 1.15e-03 = 0.46 h
+    min margin at knots: other coordinates 6.250e-03 = 0.125 eps; targets outside their interval 6.250e-04 = 1.00 h/d
+    edit fraction per weight <= 0.2021 outside + 1.50e-02 crossings
+  n=400 k=253 g=3 L=3 eps=0.02: weights [251, 252, 253], forced categories per interval [12, 12, 12, 12]
+    min outside frequency 0.01043 (bound 1/(16d)=0.00781); max |path-template| 1.99e-04 = 0.50 h
+    min margin at knots: other coordinates 1.250e-03 = 0.062 eps; targets outside their interval 8.662e-05 = 1.73 h/d
+    edit fraction per weight <= 0.0932 outside + 2.40e-03 crossings
+  n=400 k=253 g=3 L=4 eps=0.01: weights [250, 251, 252, 253], forced categories per interval [24, 24, 24, 24]
+    min outside frequency 0.00609 (bound 1/(16d)=0.00391); max |path-template| 5.57e-05 = 0.56 h
+    min margin at knots: other coordinates 6.250e-04 = 0.062 eps; targets outside their interval 1.400e-05 = 2.24 h/d
+    edit fraction per weight <= 0.0705 outside + 6.00e-04 crossings
+section 5 synchronization rule: no strict disagreement in random monotone trials
+PASS

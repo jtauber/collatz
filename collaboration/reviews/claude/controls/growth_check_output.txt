@@ -1,0 +1,11 @@
+flip inequality and rotation bound hold for 1 <= m <= 420; min m*P/binom = 1.0000 at m=1 u=1
+ties up to 420: 110, first few [2, 5, 10, 13, 18, 21, 24, 29, 32, 37, 40, 43]
+L=1: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 2.0000
+L=2: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 2.0000
+L=3: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 7.0000
+L=4: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 18.0000
+L=5: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 15.7273
+L=6: max over ties n<=420 of P_{m,u}/N_b over contributing weights = 88.0000
+ties 2..3000 by population parity: {'both odd': 228, 'bit0 odd only': 177, 'bit1 odd only': 161, 'both even': 220}
+largest ties <= 3000 with an even population: [2985, 2988, 2991, 2996, 2999]
+PASS
