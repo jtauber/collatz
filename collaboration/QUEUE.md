@@ -34,13 +34,13 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 |---|---|---|---|---|---|---|
 | [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources | second review (Gemini) | yes | none |
 | [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source | Astra: fix the §8.2 slip; second review (Gemini) | yes | none |
-| [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression | 3 | Gemini | second review (Claude): TightBarrier §4 (6) depends on §§2–4 | yes | none |
-| [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock | 3 | Gemini | second review | yes | none |
-| [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini | second review | yes | none |
+| [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression | 3 | Gemini | second review (Claude, running): TightBarrier §4 (6) depends on §§2–4 | yes | none |
+| [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock | 3 | Gemini | second review (Claude, running, with MomentTransfer) | yes | none |
+| [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini | second review (Claude, running, with ShortClock and HalfClock) | yes | none |
 | [`FourPiece.md`](FourPiece.md) | Four odd-count stops at a variable second observation time | 3 | Gemini | second review | yes | none |
-| [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window | 3 | Gemini | second review | yes | none |
-| [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477 | 3 | Gemini | second review | yes | none |
-| [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant | 3 | Gemini | second review | yes | none |
+| [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window | 3 | Gemini | second review (Claude, running, with ShortClock and FiniteCover) | yes | none |
+| [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477 | 3 | Gemini | second review (Claude, running, with EffectiveBoundary) | yes | none |
+| [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant | 3 | Gemini | second review (Claude, running, with HalfClock and FiniteCover) | yes | none |
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review | yes | none |
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | yes | none |

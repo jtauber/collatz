@@ -267,7 +267,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review (Claude): TightBarrier §4 (6) depends on §§2–4",
+   "next": "second review (Claude, running): TightBarrier §4 (6) depends on §§2–4",
    "site": "none"
   },
   {
@@ -296,7 +296,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running, with MomentTransfer)",
    "site": "none"
   },
   {
@@ -310,7 +310,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running, with HalfClock and FiniteCover)",
    "site": "none"
   },
   {
@@ -324,7 +324,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running, with ShortClock and FiniteCover)",
    "site": "none"
   },
   {
@@ -338,7 +338,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running, with ShortClock and HalfClock)",
    "site": "none"
   },
   {
@@ -366,7 +366,7 @@
    "reviews": [
     "Gemini"
    ],
-   "next": "second review",
+   "next": "second review (Claude, running, with EffectiveBoundary)",
    "site": "none"
   },
   {
