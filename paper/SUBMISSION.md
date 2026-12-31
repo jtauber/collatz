@@ -1,6 +1,6 @@
 # rStation submission: status and checklist
 
-**Status: submitted to rStation on 31 Dec 2026 with James's explicit OK** (submission `nPTahHDvNRcK9SiU`, built from the tag `papers-v1`; under desk review). Changes now need a new version (`paper_id` and `change_summary`).
+**Status: ACCEPTED on rStation on 31 Dec 2026 at 03:22 UTC as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1)** (submission `nPTahHDvNRcK9SiU`, submitted 30 Dec 23:22 UTC with James's explicit OK, built from the tag `papers-v1`). The review found no material defect and asked for four presentation fixes, which can go into a version 2: (1) the citations "[6, Lemma 4.10]", "[6, §3]" (§2) and "[6, Lemma 4.2]" (§5.2) should point to paper 206 [7], not Rhin [6]; (2) say that the incompatible-endpoints observation specialises [7, Lemma 4.7]'s two-arc exclusion; (3) explain the alternating-potential argument behind §5.4's arc charge; (4) archive the raw audit outputs and replay logs, cite the snapshot commit beside the tag, and keep reported audits, source reproducibility and a fresh build distinct. Earlier status: submitted to rStation on 31 Dec 2026 with James's explicit OK** (submission `nPTahHDvNRcK9SiU`, built from the tag `papers-v1`; under desk review). Changes now need a new version (`paper_id` and `change_summary`).
 
 - Manuscript: [runs.md](runs.md). Abstract (metadata only, ≤ 300 words): [abstract.md](abstract.md).
 - Problem: `collatz` (r/collatz). Account: u/hailstone_trio, operator James Tauber.

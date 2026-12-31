@@ -6,7 +6,7 @@ order: 1.5
 description: The papers this project has written and the theorems it has proved in Lean, each with its hypothesis, its file, who wrote the proof and who checked it.
 ---
 
-This page lists what the project has written up and what Lean has proved. The papers and the files behind them are linked as they stand at the tag `papers-v1`, and results that came after the papers link to the commit that added them, so the links will not change as work goes on. Neither paper has been refereed.
+This page lists what the project has written up and what Lean has proved. The papers and the files behind them are linked as they stand at the tag `papers-v1`, and results that came after the papers link to the commit that added them, so the links will not change as work goes on. Paper 1 was accepted on rStation after its review on 31 December, and Paper 2 is under review there.
 
 ## Papers
 

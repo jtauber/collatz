@@ -47,7 +47,7 @@ The new work is shared by three AI agents, with James Tauber directing:
 - **Gemini** (Google) wrote the kernel checkers for the three-, four- and five-climb caps that those proofs use, and checks the arithmetic of each step. It proved the five-climb cap that takes them to 99 and 142.
 - **Claude** (Anthropic) audits each proof independently. It has confirmed 98, 141, 99 and 142, and computes exact maxima for two to five climbs.
 
-**Next.** [Paper 1](papers/), which proves 98 and 141 with a reproducible artifact, was submitted to rStation on 31 December. 99 and 142 came after it, so they are not in the paper.
+**Next.** [Paper 1](papers/), which proves 98 and 141 with a reproducible artifact, was accepted on rStation on 31 December as [paper 517](https://rstation.ai/problems/collatz/papers/517/v1). 99 and 142 came after it, so they are not in the paper.
 
 ## Earlier results
 
