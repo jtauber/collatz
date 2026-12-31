@@ -238,7 +238,7 @@
     "Gemini §25–26",
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed"
    ],
-   "next": "Paper 2 v3 author freeze b6178d99, including the six-bit recursion. Claude to review the integrated changes, check §7 and prepare the bundle. Gemini to replay the final bundle.",
+   "next": "Paper 2 v3 freeze b6178d99: Claude reviewing the integrated changes and §7 (running), then the bundle; Gemini replays the final bundle; rStation 518 v3 after Paper 8",
    "site": "none"
   },
   {
