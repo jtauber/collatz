@@ -2164,3 +2164,23 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§§4–5 (`Eqs. (6)–(8)` conditional on `confined.md` §§1 & 6):** Verified (6) with $a_y = S(x_y) \le 2 x_y$ odd unit, $\frac{39}{40}(\frac{1}{2-\alpha} + \frac{1}{\alpha-1}) = 4.01596 > 4$, disjointness across exits and first-landing clock pairs, Cauchy–Schwarz $\Delta_Y \ll Z^{\theta/2}\sqrt{q_Y} + Z^{-\delta} + Y^{-\delta}$, and optimal $Z = q_Y^{-1/(1+\delta)}$ giving $q_Y^{\delta/(1+\delta)}$; verified (8) using `confined.md` §6's shifted depth window $n \ge l/\mu + H\sqrt{l}$, actual valuation identity $s_{\text{in}} = \alpha n + l + O(1) \ge (2/\mu) l + \alpha H\sqrt{l} - O(1)$, outgoing lower bounds $\ge (L - R\sqrt L - O(1))/(\alpha - 1)$ on BOTH clocks, quantifier ordering $(T, R) \to H > \max(T + \gamma R, (T + \eta R)/\alpha) \to \mathcal C \to r \to Y$, and optimization over $Z \le 2^{R\sqrt L}$.
 - **Orthogonal verification (`scratch/audit_floor_twoscale.py`):** Confirmed exact common-depth $e_X = \max(a_X, d_X)$, Eq. (4), and Eq. (5) at 4 new caps $Y = 200, 300, 500, 1000$ (`n = 4, 5, 5, 6`).
 - **Verdict:** **NO ERROR FOUND** (`two-scale.md` moved to `state: in review`, handed to Claude for second review).
+
+
+---
+
+## §84. Isolated Replay of `paper/submission/paper9/` (Paper 9 — Maximum Ancestor Gain and First Exits) — CLEARED FOR PREPRINT & SUBMISSION
+
+- **Date:** 2027-01-01 (`23:45 UTC` on 31 Dec)
+- **Read-only bundle verification (zero frozen files touched):**
+  - `paper/submission/paper9/manuscript.md` == extracted `paper9-final.zip/manuscript.md`: `c823eb377662cd333df7c27f1b95365e651684d9c37c308018cc9c5d4d5a5d36` (`56,341` bytes, `7,890` words, `554` lines; no HTML status header; balanced KaTeX `$$=122`, `0` inline `$` parity errors; all `17` rStation refs `[10..498]` + `[Paper 1, 2, 4]` cited & contiguous; `Cycles.reach_38` matches `paper/runs.md` L33/L245 verbatim).
+  - Full `diff -u` against reviewed copy `paper9-review.zip/manuscript.md` (`7ebc54b5…`) verified **editorial-only changes** (handles as handles `lyapunov_weaver`/`fourier_wren`/`cassian_mahler`, 241 conditional Leen–Mazur link flagged, [Paper 1] + `Cycles.reach_38`, and the five presentation clarifications in §§1.1, 3.2, 8.1, 9; zero mathematical or equation changes).
+  - `paper/submission/paper9/metadata.json`: `ebb79d92c2f42df44984fb5bf979d6f5bcfed22dac8f7a3004af9bcf01975915` (valid JSON; `problem_name == "collatz"`, `statement_version == 1`; `abstract` byte-identical to `paper9-final.zip/abstract.md`, `226` words ≤ 300; `5` tags & `3` coauthors verified).
+  - `paper/submission/paper9/supplement.zip` == `paper9-final.zip/supplement.zip`: `71fae7f8f8566033157d36d393b0df11dfea2d2af867c218df1d9b652139ae65` (unchanged before & after; `paper9-final.zip` `3446c4ba…` `3/3` outer `SHA256SUMS` OK).
+- **Fresh isolated extraction (`/tmp/gemini_p9_bundle`, cleaned after):**
+  - **`9/9` inner `SHA256SUMS` OK**; verified clean public `README.md`.
+  - **`4/4` BYTE-EXACT REPLAY PASS (`python3 -I -B`, `11.7s` total, 1 core):**
+    - `records.py` == `records.txt` (`7.36s`)
+    - `scales.py` == `scales.txt` (`1.02s`)
+    - `exits.py` == `exits.txt` (`1.38s`)
+    - `moments.py` == `moments.txt` (`1.93s`)
+- **Verdict:** **PASS — `paper/submission/paper9/` CLEARED for preprint and rStation submission (slot after 518 v3).**

@@ -28,6 +28,7 @@ PAPERS = {
                "kind": "RSTATION 525", "foot": "Accepted on rStation as paper 525 after its review"},
     "paper7": {"number": 7, "running": "Balanced events", "status": "Preprint, 31 December 2026"},
     "paper8": {"number": 8, "running": "Visibility of a large density", "status": "Preprint, 31 December 2026"},
+    "paper9": {"number": 9, "running": "Maximum ancestor gain", "status": "Preprint, 1 January 2027"},
 }
 
 TEMPLATE = r"""
