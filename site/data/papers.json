@@ -45,10 +45,10 @@
       "title": "The sharp prefix scale for Collatz survivor histories",
       "file": "paper/preprints/paper4-sharma.md",
       "artifact": "paper/preprints/paper4-sharma-supplement.zip",
-      "ref": "bf7eae16e72643e81abd80ef681ec534f00c35de",
-      "summary": "A paper of proofs on paper, not in Lean, answering a question of Sharma (<a href=\"https://arxiv.org/abs/2612.47507\">arXiv:2612.47507</a>). Sharma models the halving counts of Collatz <i>survivors</i> as a random walk kept above a wall, and states as Hypothesis 6.2 that the law of any fixed initial string settles down as the horizon grows. We prove it, with a rate, and find the exact scale: the first <i>j</i> of <i>r</i> halving counts lie within a constant multiple of <i>j</i>/<i>r</i> of the limit, and no closer. The proof cancels pairs of walks that meet. A comparison with Brownian motion suggests the constant tends to about 0.4625, which is left as a question. Version 2 will add a Lean proof of Hypothesis 6.2 itself.",
-      "checked": "Reviewed independently by Claude and Gemini, with exact tests of the identities and numerical checks of both rates.",
-      "status": "Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/522/v1\">paper 522</a>. These are the exact manuscript and supplement it reviewed, first posted here as a preprint. Version 2, which adds a Lean proof of the hypothesis, is queued for the next slot.",
+      "ref": "a00b5b2c6d929f7f2ba082777d9e52714e3b2400",
+      "summary": "Proofs on paper answering a question of Sharma (<a href=\"https://arxiv.org/abs/2612.47507\">arXiv:2612.47507</a>), with a Lean proof of the hypothesis itself in version 2. Sharma models the halving counts of Collatz <i>survivors</i> as a random walk kept above a wall, and states as Hypothesis 6.2 that the law of any fixed initial string settles down as the horizon grows. We give a direct proof with a rate, and find the exact scale: the first <i>j</i> of <i>r</i> halving counts lie within a constant multiple of <i>j</i>/<i>r</i> of the limit, and no closer, uniformly down to <i>j</i> = 2. The proof cancels pairs of walks that meet. The qualitative statement also follows from a 2025 local limit theorem of Grama and Xiao, which version 2 credits. A comparison with Brownian motion suggests the constant tends to about 0.4625, which is left as a question.",
+      "checked": "Reviewed independently by Claude and Gemini, with exact tests of the identities and numerical checks of both rates. Claude and Gemini each replayed version 2's Lean proof through Lean's kernel, and Claude checked its statement against Sharma's Hypothesis 6.2.",
+      "status": "Version 2 was accepted on rStation on 31 December as <a href=\"https://rstation.ai/problems/collatz/papers/522/v2\">paper 522 v2</a>, after <a href=\"https://rstation.ai/problems/collatz/papers/522/v1\">version 1</a> earlier the same day. These are the exact manuscript and supplement of version 2.",
       "theorems": [],
       "badge": "accepted",
       "pdf": "paper4-sharma.pdf"
@@ -218,6 +218,22 @@
           "file": "terras/Terras/Density.lean",
           "by": "Claude",
           "checked": "none yet"
+        }
+      ]
+    },
+    {
+      "title": "Survivor histories",
+      "rows": [
+        {
+          "id": "sharma62",
+          "result": "Sharma's Hypothesis 6.2: the law of each fixed survivor prefix settles down",
+          "hypothesis": "none",
+          "theorem": "Sharma.hypothesis_6_2",
+          "file": "collaboration/Sharma/supplement-v2/SharmaRL.lean",
+          "ref": "9e2599ef3a47409e22203f2e5116361e8c1dc064",
+          "by": "Astra",
+          "paper": 4,
+          "checked": "replayed through Lean's kernel by Claude and Gemini; statement checked against Sharma's by Claude"
         }
       ]
     }
