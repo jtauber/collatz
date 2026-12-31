@@ -39,7 +39,8 @@ is broken stops the build instead of shipping.
 
 The navigation is grouped by each page's section (frontmatter `section`, in the order
 of SECTIONS); a page with no section comes first. The tutorial lessons are in
-pages/learn/, served under /learn/, and are numbered in the navigation by their order.
+pages/learn/, served under /learn/, and are numbered in the navigation by their order
+within each series (SERIES): the first tutorial, then the series on searches.
 
 A page with `draft: true` in its frontmatter is left out of the build, and so out of
 deploy.sh, unless --drafts is given.
@@ -78,7 +79,9 @@ PANTRY_DIR = SITE_DIR / "pantry"
 LEARN_DIR = PAGES_DIR / "learn"
 PREPRINTS_DIR = SITE_DIR.parent / "paper" / "preprints"  # PDF reading copies, served at /preprints/
 BADGES = {"accepted": "Accepted on rStation", "review": "Under review on rStation", "preprint": "Preprint"}
-SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
+SECTIONS = ["Tutorial", "Searches", "Results", "Methods", "Reference"]
+# Sections whose pages with `lesson: true` form a numbered series of lessons.
+SERIES = ["Tutorial", "Searches"]
 WIDGETS = {"trajectory": "27", "shortcut": "7"}  # each widget and the start it shows first
 SOURCE_URL = "https://github.com/jtauber/collatz"
 SITE_NAME = "The 3n + 1 problem"
@@ -633,10 +636,11 @@ def main() -> None:
     pages = [p for p in pages if ARGS.drafts or not p["frontmatter"].get("draft")]
     check_tiles(pages)
     pages.sort(key=place)
-    lessons = [p for p in pages if p["frontmatter"].get("lesson")]
-    for i, page in enumerate(lessons, 1):
-        page["kicker"] = f"Tutorial · lesson {i} of {len(lessons)}"
-        page["lesson"] = i
+    for series in SERIES:
+        lessons = [p for p in pages if p["frontmatter"].get("lesson") and p["frontmatter"].get("section") == series]
+        for i, page in enumerate(lessons, 1):
+            page["kicker"] = f"{series} · lesson {i} of {len(lessons)}"
+            page["lesson"] = i
     ryland.add_filter("sup", sup)
     ryland.add_filter("stamp", stamp)
     ryland.add_template_global("social", social)

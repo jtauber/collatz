@@ -32,7 +32,7 @@ You need school algebra: powers, fractions, and rearranging an equation. Logarit
 <li><a href="frontier/">How the new bounds work</a><span class="what">Caps on blocks of climbs, a fair-share argument, and how they give 100 and 143 climbs.</span></li>
 </ol>
 
-The [glossary](glossary/) collects the terms in one place.
+The [glossary](glossary/) collects the terms in one place. A second series, [how the searches work](searches/), takes the ideas of lesson 12 further, in eight more lessons.
 
 ## Symbols
 
