@@ -1,0 +1,9 @@
+t -> 0 by linear Richardson 2 f(0.01) - f(0.02):
+  j=  50  optimal 0.09929  simultaneous 0.12266
+  j= 100  optimal 0.10979  simultaneous 0.13541
+  j= 200  optimal 0.11770  simultaneous 0.14615
+  j= 400  optimal 0.12371  simultaneous 0.15429
+fit a + b/sqrt(j) + c/j on j=(50, 100, 200): optimal      a = 0.13847 (note: 0.1400452), b = -0.310, c = 0.236
+fit a + b/sqrt(j) + c/j on j=(50, 100, 200): simultaneous a = 0.17794 (note: 0.1750764), b = -0.508, c = 0.830
+fit a + b/sqrt(j) + c/j on j=(100, 200, 400): optimal      a = 0.13966 (note: 0.1400452), b = -0.339, c = 0.403
+fit a + b/sqrt(j) + c/j on j=(100, 200, 400): simultaneous a = 0.17585 (note: 0.1750764), b = -0.458, c = 0.535

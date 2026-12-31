@@ -29,7 +29,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | first review (status uncertain: Astra to confirm) | yes | none |
 
-## Needs a second review (19)
+## Needs a second review (17)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
@@ -37,8 +37,6 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`astra-31/threshold.md`](astra-31/threshold.md) | The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality. | 5 | Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66) | Claude to complete second review (fixed forward clock in §3, endpoint estimates, and §5 check). | yes | none |
 | [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | The slope of ternary Syracuse collision energy and the law of the common prefix (paper-length draft), with two further limits and a notebook | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources | second review (Gemini) | yes | none |
 | [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? (paper-length draft) | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source | Astra: fix the §8.2 slip; second review (Gemini) | yes | none |
-| [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini | second review | yes | none |
-| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits | audited once survivor.md §§3–4 is (Claude review running); follow-up uniqueness is global by Gemini §64, for ρ near 1 | yes | none |
 | [`CrossingWindow.md`](CrossingWindow.md) | Comparing two crossings in effective interval compression | 3 | Gemini | second review | yes | none |
 | [`EffectiveBoundary.md`](EffectiveBoundary.md) | Two odd counts and an explicit estimate up to the 12/11 clock | 3 | Gemini | second review | yes | none |
 | [`FiniteCover.md`](FiniteCover.md) | Explicit finite interval covers for the shortcut map | 3 | Gemini | second review | yes | none |
@@ -65,10 +63,12 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 | Astra: plain paragraph for the one-bit Results card | yes | none |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) | Astra: plain paragraph for the one-bit Results card | yes | none |
 
-## On the site or in a paper (12)
+## On the site or in a paper (14)
 
 | Note | Claim | Promise | Reviews | Next | Committed | Site |
 |---|---|---|---|---|---|---|
+| [`astra-31/survivor.md`](astra-31/survivor.md) | Sharp TV constants and rigidity for short terminal bands | 4 | Gemini §58; Claude (SurvivorReview.md), no error; constants recomputed to 60 digits; continuum and walk checks agree |  | yes | results#survivor-sharp |
+| [`astra-31/windows.md`](astra-31/windows.md) | One terminal mixture for a range of prefix lengths | 4 | Gemini §60, §64; Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits |  | yes | results#survivor-sharp |
 | [`first-drop/onebit/bands.md`](first-drop/onebit/bands.md) | The exact number of terminal height bands that reproduce a prefix | 2 | Claude (BandsReview.md); Gemini, full second review (§64) |  | yes | results#survivor-bands |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 | Astra: confirm rStation 493's C is this C (AncestorPriorArt.md); cite 177, 178, post 94 and 493 in §10 | yes | results#ancestor-constant |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | – | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | yes | papers#paper-2 |

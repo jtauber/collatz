@@ -1,0 +1,14 @@
+quadrature check: max |E_gamma[L_y - 1]| at t=0.02: 2.82e-15
+
+b = 1 (one atom).  Expected limits: optimal 0.1400451838, at y=3 0.1750764498
+  t=0.04   optimal TV/t^2=0.1442923 at y=2.96800 (y-3)/t=-0.8001;  y=3: TV/t^2=0.1805360
+  t=0.02   optimal TV/t^2=0.1421385 at y=2.98412 (y-3)/t=-0.7942;  y=3: TV/t^2=0.1777749
+  t=0.01   optimal TV/t^2=0.1410844 at y=2.99209 (y-3)/t=-0.7910;  y=3: TV/t^2=0.1764180
+  t=0.005  optimal TV/t^2=0.1405630 at y=2.99605 (y-3)/t=-0.7895;  y=3: TV/t^2=0.1757453
+
+b = 2 (two atoms).  Expected limits: optimal 0.0168115675, Gauss rule 0.0535473847
+  t=0.08  optimal TV/t^4=0.0193144 at y=(1.7795,7.9031) w=0.8007;  Gauss rule TV/t^4=0.0617151
+  t=0.04  optimal TV/t^4=0.0180027 at y=(1.8089,8.0342) w=0.8087;  Gauss rule TV/t^4=0.0574526
+  t=0.02  optimal TV/t^4=0.0173930 at y=(1.8234,8.0986) w=0.8125;  Gauss rule TV/t^4=0.0554576
+
+total time 47s

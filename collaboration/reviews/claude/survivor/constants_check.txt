@@ -1,0 +1,39 @@
+P_k exact: P_2 = x^2-10x+15; ||P_k||^2 = (2k+1)! for k<=6; orthogonal
+c_k exact: leading coefficient 1/(2k+1)!, gamma-mean delta_{k0} for k<=6
+b=1: degree-2 moment difference -(2b+1)! = -6; c = 1/20 = 0.05
+b=2: degree-4 moment difference -(2b+1)! = -120; c = 1/3024 = 0.000330688
+b=3: degree-6 moment difference -(2b+1)! = -5040; c = 1/1235520 = 8.09376e-07
+
+b=1 (d=2), 0.3s
+  a_i      = ['2.62638107885712']
+  roots    = ['1.14285442262', '6.23076449853']
+  optimal constant (c/2) min int|R| = 0.1400451838344607309454847
+  via 2c w(x)|R'(x)|/sqrt(2pi)       = 0.1400451838344607309454847
+  relative spread of w|R'| over roots = 3.439e-55
+  simultaneous constant (c/2) int|P_d| = 0.17507644977069891538
+  ratio optimal/simultaneous = 0.7999087485
+
+b=2 (d=4), 0.5s
+  a_i      = ['68.3629229546311', '59.8913043290449', '13.9672080946806']
+  roots    = ['0.757588092496', '3.23014173909', '5.67110130714', '12.3739607666']
+  optimal constant (c/2) min int|R| = 0.0168115674991381276219570
+  via 2c w(x)|R'(x)|/sqrt(2pi)       = 0.0168115674991381276219570
+  relative spread of w|R'| over roots = 4.449e-57
+  simultaneous constant (c/2) int|P_d| = 0.05354738468638120483
+  ratio optimal/simultaneous = 0.3139568365
+
+b=3 (d=6), 0.9s
+  a_i      = ['3465.90165348114', '4756.28117119498', '2124.28644214281', '404.862210206095', '33.4158907990376']
+  roots    = ['0.570399647872', '2.24686405884', '3.95928325301', '7.71833292167', '11.1418490136', '18.947380306']
+  optimal constant (c/2) min int|R| = 0.0016502077331521926580166
+  via 2c w(x)|R'(x)|/sqrt(2pi)       = 0.0016502077331521926580166
+  relative spread of w|R'| over roots = 1.743e-56
+  simultaneous constant (c/2) int|P_d| = 0.01552770973549406864
+  ratio optimal/simultaneous = 0.1062750245
+
+Derivative-free checks
+  b=1 golden section: a* = 2.62638107886, (c/2)F = 0.140045183834461
+  b=2: 40 random perturbations of size 1e-3, smallest increase = 2.034e-13 (positive means local minimum)
+  b=3: 40 random perturbations of size 1e-3, smallest increase = 2.069e-13 (positive means local minimum)
+
+total time 7.0s

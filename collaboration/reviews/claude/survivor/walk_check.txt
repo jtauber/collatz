@@ -1,0 +1,16 @@
+# cc -O2 -o walk_check walk_check.c -lm; for each (j, r=j/t): nice -n 10 ./walk_check j r 400000
+# (sanity: j=20 r=500 with n=1e5 and n=4e5 agree to 7 digits: D1=1.449192e-04 vs 1.449193e-04)
+j=50 r=1250 n=400000 t=0.04000 levels=30 width=516 masscheck=1.2e-15 D1=1.724840e-04 D1/t^2=0.107802 y*=2.8413  SIM=2.129202e-04 SIM/t^2=0.133075 ySIM=2.8643 ratio=0.8101 real 2.89 user 2.81 sys 0.03 
+j=50 r=2500 n=400000 t=0.02000 levels=30 width=714 masscheck=1.1e-15 D1=4.156847e-05 D1/t^2=0.103921 y*=2.8920  SIM=5.134039e-05 SIM/t^2=0.128351 ySIM=2.9037 ratio=0.8097 real 2.94 user 2.85 sys 0.03 
+j=50 r=5000 n=400000 t=0.01000 levels=30 width=993 masscheck=2.0e-15 D1=1.016052e-05 D1/t^2=0.101605 y*=2.9258  SIM=1.255037e-05 SIM/t^2=0.125504 ySIM=2.9317 ratio=0.8096 real 3.09 user 2.99 sys 0.04 
+j=100 r=2500 n=400000 t=0.04000 levels=59 width=743 masscheck=1.5e-15 D1=1.872632e-04 D1/t^2=0.117040 y*=2.8747  SIM=2.318073e-04 SIM/t^2=0.144880 ySIM=2.9037 ratio=0.8078 real 2.97 user 2.92 sys 0.02 
+j=100 r=5000 n=400000 t=0.02000 levels=59 width=1022 masscheck=2.0e-15 D1=4.548116e-05 D1/t^2=0.113703 y*=2.9169  SIM=5.621029e-05 SIM/t^2=0.140526 ySIM=2.9317 ratio=0.8091 real 3.25 user 3.15 sys 0.04 
+j=100 r=10000 n=400000 t=0.01000 levels=59 width=1417 masscheck=2.4e-15 D1=1.117458e-05 D1/t^2=0.111746 y*=2.9441  SIM=1.379678e-05 SIM/t^2=0.137968 ySIM=2.9516 ratio=0.8099 real 4.12 user 3.99 sys 0.05 
+j=200 r=5000 n=400000 t=0.04000 levels=117 width=1080 masscheck=2.2e-15 D1=1.988182e-04 D1/t^2=0.124261 y*=2.9015  SIM=2.477076e-04 SIM/t^2=0.154817 ySIM=2.9317 ratio=0.8026 real 3.73 user 3.61 sys 0.05 
+j=200 r=10000 n=400000 t=0.02000 levels=117 width=1475 masscheck=3.0e-15 D1=4.848157e-05 D1/t^2=0.121204 y*=2.9364  SIM=6.030042e-05 SIM/t^2=0.150751 ySIM=2.9516 ratio=0.8040 real 5.46 user 5.30 sys 0.06 
+j=200 r=20000 n=400000 t=0.01000 levels=117 width=2033 masscheck=3.1e-15 D1=1.194531e-05 D1/t^2=0.119453 y*=2.9581  SIM=1.484489e-05 SIM/t^2=0.148449 ySIM=2.9657 ratio=0.8047 real 10.31 user 10.05 sys 0.10 
+j=400 r=10000 n=400000 t=0.04000 levels=234 width=1592 masscheck=3.2e-15 D1=2.075197e-04 D1/t^2=0.129700 y*=2.9210  SIM=2.591924e-04 SIM/t^2=0.161995 ySIM=2.9516 ratio=0.8006 real 8.28 user 8.06 sys 0.09 
+j=400 r=20000 n=400000 t=0.02000 levels=234 width=2150 masscheck=3.0e-15 D1=5.075011e-05 D1/t^2=0.126875 y*=2.9503  SIM=6.332515e-05 SIM/t^2=0.158313 ySIM=2.9657 ratio=0.8014 real 18.37 user 17.84 sys 0.22 
+j=400 r=40000 n=400000 t=0.01000 levels=234 width=2940 masscheck=4.2e-15 D1=1.252951e-05 D1/t^2=0.125295 y*=2.9688  SIM=1.563034e-05 SIM/t^2=0.156303 ySIM=2.9757 ratio=0.8016 real 47.01 user 45.72 sys 0.55 
+j=800 r=20000 n=400000 t=0.04000 levels=468 width=2384 masscheck=3.5e-15 D1=2.140222e-04 D1/t^2=0.133764 y*=2.9348  SIM=2.674731e-04 SIM/t^2=0.167171 ySIM=2.9657 ratio=0.8002 real 36.72 user 35.78 sys 0.39 
+j=800 r=40000 n=400000 t=0.02000 levels=468 width=3174 masscheck=4.4e-15 D1=5.243178e-05 D1/t^2=0.131079 y*=2.9609  SIM=6.551407e-05 SIM/t^2=0.163785 ySIM=2.9757 ratio=0.8003 real 95.63 user 93.54 sys 0.88 

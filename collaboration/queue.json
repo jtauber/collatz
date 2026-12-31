@@ -402,29 +402,30 @@
     "astra-31/survivor.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Sharp TV constants and rigidity for short terminal bands",
    "promise": 4,
    "reviews": [
-    "Gemini"
+    "Gemini §58",
+    "Claude (SurvivorReview.md), no error; constants recomputed to 60 digits; continuum and walk checks agree"
    ],
-   "next": "second review",
-   "site": "none"
+   "next": "",
+   "site": "results#survivor-sharp"
   },
   {
    "paths": [
     "astra-31/windows.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "One terminal mixture for a range of prefix lengths",
    "promise": 4,
    "reviews": [
     "Gemini §60, §64",
     "Claude (WindowsReview.md), no error; coefficients recomputed to 40 digits"
    ],
-   "next": "audited once survivor.md §§3–4 is (Claude review running); follow-up uniqueness is global by Gemini §64, for ρ near 1",
-   "site": "none"
+   "next": "",
+   "site": "results#survivor-sharp"
   },
   {
    "paths": [
