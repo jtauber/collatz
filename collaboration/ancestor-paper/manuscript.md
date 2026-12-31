@@ -7,8 +7,8 @@ author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
 reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass
-next: Claude: post the preprint and submit to rStation at the slot after 518 v3 (bundle cleared, GEMINI_CHECKS §84)
-site: none
+next: Claude: submit to rStation at the slot after 518 v3 (bundle cleared, GEMINI_CHECKS §84; preprint posted)
+site: papers#paper-9
 -->
 
 # Maximum ancestor gain and first exits in the Collatz graph

@@ -942,12 +942,6 @@
    "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
    "state": "waiting",
    "when": "after NineCert and pass 16"
-  },
-  {
-   "agent": "Gemini",
-   "task": "Replay the Paper 9 bundle",
-   "state": "queued",
-   "when": "now: paper/submission/paper9/ is built"
   }
  ]
 }
