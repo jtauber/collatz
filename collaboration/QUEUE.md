@@ -20,16 +20,11 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (16)
+### Claude (11)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
 - [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (first review): first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it
-- [`CarryRenewal.md`](CarryRenewal.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`MultiPathCrossing.md`](MultiPathCrossing.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`MultiPathRecordTV.md`](MultiPathRecordTV.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`SingletonBarrier.md`](SingletonBarrier.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review
 - [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (second review): second review
@@ -52,7 +47,7 @@ Nothing waiting.
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (first review): First review — check the gap in the population ratios for all ties after 67 and both finite comparisons
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (first review): First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling
 
-## Needs a first review (15)
+## Needs a first review (10)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -61,12 +56,7 @@ Nothing waiting.
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the two-walk lower bound, jump sizes and box dimension 2/5 | Claude | yes | none |
 | [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it | Claude | yes | none |
 | [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) | Recovering the two votes from the terminal states | 3 | none | First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery | either reviewer | yes | none |
-| [`CarryRenewal.md`](CarryRenewal.md) | Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
-| [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) | A deep finite suffix certificate: 16-bit continuation uniformity at n = 512 | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
-| [`MultiPathCrossing.md`](MultiPathCrossing.md) | Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
-| [`MultiPathRecordTV.md`](MultiPathRecordTV.md) | Full-record superpolynomial uniformity and low-prefactor compression | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
-| [`SingletonBarrier.md`](SingletonBarrier.md) | All-scale interval compression below 2^20 F(n) via a singleton barrier | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | First review — check coefficientwise cancellation on genuine residues and the order of the excess mass | either reviewer | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | none | First review — check that the depth is fixed before the date and verify the translation and tail bounds | either reviewer | yes | none |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | First review — check the gap in the population ratios for all ties after 67 and both finite comparisons | either reviewer | yes | none |
@@ -127,13 +117,18 @@ Nothing waiting.
 | [`first-drop/paper4/`](first-drop/paper4/) | How many recent parities a forecast of a first fall needs (all-ties paper) | – | Claude (Paper4SevenReview.md, Paper4EightReview.md, Paper4PairReview.md, Paper4FinalReview.md); Gemini replay |  | – | yes | papers#paper-5 |
 | [`first-drop/paper5/`](first-drop/paper5/) | Two recent parities improve the forecast at every late enough tie (14→8) | – | Claude (Paper5Review.md); Gemini §61 |  | – | yes | papers#paper-6 |
 
-## Planning notes and superseded drafts (8)
+## Planning notes and superseded drafts (13)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`collision/manuscript.md`](collision/manuscript.md), [`collision/`](collision/) | A record-pair proof of convergence for collision increments: an internal alternative proof; the theorems are Avitia 434 and 480 (CollisionPriorArt.md) | 5 | Claude (CollisionReview.md), no error; cited Weaver 146 and 9 inputs checked against the sources; Gemini §67, no error; supplement replayed from the zip |  | – | yes | none |
+| [`CarryRenewal.md`](CarryRenewal.md) | Zero-carry gap amplification and a 1/2500 explicit power saving at clock 9n (superseded by Paper 2 v3 and the carry family; parked at Gemini's request) | 2 | none |  | – | yes | none |
+| [`DeepSuffixCertificate.md`](DeepSuffixCertificate.md) | A deep finite suffix certificate: 16-bit continuation uniformity at n = 512 (superseded by Paper 2 v3 and the carry family; parked at Gemini's request) | 2 | none |  | – | yes | none |
+| [`MultiPathCrossing.md`](MultiPathCrossing.md) | Multi-path two-crossing comparisons: superpolynomial onset and larger Bugeaud–Laurent savings (superseded by Paper 2 v3 and the carry family; parked at Gemini's request) | 2 | none |  | – | yes | none |
+| [`MultiPathRecordTV.md`](MultiPathRecordTV.md) | Full-record superpolynomial uniformity and low-prefactor compression (superseded by Paper 2 v3 and the carry family; parked at Gemini's request) | 2 | none |  | – | yes | none |
 | [`Paper2Priority.md`](Paper2Priority.md) | Paper 2 priority audit and a stronger conditional law | 2 | Gemini §24.2 checked §§1–2; Claude checked §1 (Paper2RevisionCheck.md) | Attribution incorporated in Paper 2. Use window-finite §§2 and 7 for the revision. | – | yes | none |
 | [`SecondWindow.md`](SecondWindow.md) | A quantitative second window | 2 | none | Theorem 3 of the published Paper 2 gives an explicit estimate at a shorter clock. See also window-finite Theorem 4. | – | yes | none |
+| [`SingletonBarrier.md`](SingletonBarrier.md) | All-scale interval compression below 2^20 F(n) via a singleton barrier (superseded by Paper 2 v3 and the carry family; parked at Gemini's request) | 2 | none |  | – | yes | none |
 | [`COLLATZ_ASTRA.md`](COLLATZ_ASTRA.md) | Can a surviving parity word bias the next few steps? | 1 | none |  | – | yes | none |
 | [`At169.md`](At169.md) | Planning: what it takes to pass rStation papers 206 and 247 | – | none |  | – | yes | none |
 | [`JumpBounds.md`](JumpBounds.md) | Planning: skipping intermediate bounds | – | none |  | – | yes | none |
