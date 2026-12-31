@@ -87,7 +87,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-31T06:01:01Z">31 Dec 2026, 06:01 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-30T18:01:59Z">30 Dec 2026, 18:01 UTC</time></span><span>Site updated <time datetime="2026-12-31T06:12:15Z">31 Dec 2026, 06:12 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -197,7 +197,7 @@
     <text x="13" y="115" text-anchor="middle" dominant-baseline="central" transform="rotate(270 13 115)" class="sv-axistitle">least possible K</text>
   </g>
 </svg>
-<figcaption>Eliahou&#x27;s lower bound on K, the number of odd members of any nontrivial cycle, as the verification bound X₀ grows (log scale). It moves in jumps, because it is always the denominator of a fraction just above log₂ 3: it stays at 72,057,431,991 from 2^67.56 to 2^71.88. The case-tree prover reaches the next step, 137,528,045,312, already at 2^71.</figcaption></figure>
+<figcaption>Eliahou&#x27;s lower bound on K, the number of odd members of any nontrivial cycle, as the verification bound X₀ grows (log scale). It moves in jumps, because it is always the denominator of a fraction just above log₂ 3: it stays at 72,057,431,991 from 2<sup>67.56</sup> to 2<sup>71.88</sup>. The case-tree prover reaches the next step, 137,528,045,312, already at 2<sup>71</sup>.</figcaption></figure>
 <p>The current step is long: <span class="m"><span class="nw long">114,208,327,604/72,057,431,991</span></span> is the answer for every verification bound from about <span class="m"><span class="nw short">2<sup>67.56</sup></span></span> to <span class="m"><span class="nw short">2<sup>71.88</sup></span></span>. Checking more numbers, up to <span class="m"><span class="nw short">2<sup>71.88</sup></span></span>, would not by itself move the bound at all.</p>
 <h2 id="doing-better-than-every-member-is-big">Doing better than "every member is big"</h2>
 <p>The window used only one fact: every member is bigger than <span class="m"><span class="nw short"><var class="in">X</var>₀</span></span>. But most members of a cycle are much bigger than that. Within a climb, each odd step multiplies the number by about 3/2, so only the first few members of each climb can be anywhere near <span class="m"><span class="nw short"><var class="in">X</var>₀</span></span>. The average of the factors is then much closer to 1 than the worst case, and the window is narrower.</p>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://collatz.jtauber.com/sitemap.xml
