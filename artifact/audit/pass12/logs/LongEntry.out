@@ -1,0 +1,4 @@
+'Trade.exchangeRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.balancedTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.firstTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]

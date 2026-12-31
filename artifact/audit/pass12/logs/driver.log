@@ -1,0 +1,261 @@
+[11:33:42] LEAN_PATH=/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass12/build:/Users/jtauber/Development/AI/collatz/terras/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/Qq/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/aesop/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/batteries/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/importGraph/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/mathlib/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/plausible/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/proofwidgets/.lake/build/lib/lean
+[11:33:42] Lean (version 4.38.0-rc2, arm64-apple-darwin24.6.0, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+[11:33:42] todo 128 modules; done(reused) 364
+[11:33:42] compiling LongEntry pid=54145 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:42] compiling RiseSource.Compute pid=54150 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:47] RiseSource.Compute exit=0 real=0.34s user=0.09s maxrss=0.4GB foot=0.1GB warnings=0 errors=0
+[11:33:47] compiling RiseSource.Lookup pid=54164 (j2, est 8GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:52] LongEntry exit=0 real=7.34s user=4.44s maxrss=3.8GB foot=0.6GB warnings=0 errors=0
+[11:33:52] RiseSource.Lookup exit=0 real=0.33s user=0.12s maxrss=0.4GB foot=0.1GB warnings=0 errors=0
+[11:33:52] compiling RiseSource.Generate pid=54172 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:52] compiling RiseSource.Search pid=54177 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:57] RiseSource.Generate exit=0 real=0.71s user=0.19s maxrss=0.8GB foot=0.2GB warnings=0 errors=0
+[11:33:57] RiseSource.Search exit=0 real=0.33s user=0.11s maxrss=0.4GB foot=0.1GB warnings=0 errors=0
+[11:33:57] compiling RiseSource.Batch pid=54185 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:33:57] compiling RiseSource.Arithmetic pid=54190 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:02] RiseSource.Batch exit=0 real=0.69s user=0.24s maxrss=0.8GB foot=0.2GB warnings=0 errors=0
+[11:34:02] RiseSource.Arithmetic exit=0 real=1.20s user=0.51s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:34:02] compiling RiseSource.Size125 pid=54199 (j2, est 8GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:02] compiling RiseSource.Join pid=54204 (j2, est 8GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:07] RiseSource.Join exit=0 real=1.14s user=0.38s maxrss=1.0GB foot=0.2GB warnings=0 errors=0
+[11:34:07] compiling RiseSource.Replay pid=54215 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:12] RiseSource.Replay exit=0 real=1.12s user=0.28s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:34:12] compiling RiseSource.Index pid=54222 (j2, est 8GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:17] RiseSource.Index exit=0 real=1.02s user=0.31s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:34:17] compiling RiseSource.Verify pid=54230 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:22] RiseSource.Verify exit=0 real=1.27s user=0.57s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:34:22] compiling RiseSource.Slice pid=54238 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:27] RiseSource.Slice exit=0 real=0.32s user=0.15s maxrss=0.4GB foot=0.1GB warnings=0 errors=0
+[11:34:27] compiling RiseSource.SliceGen pid=54248 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:32] RiseSource.SliceGen exit=0 real=0.70s user=0.24s maxrss=0.8GB foot=0.2GB warnings=0 errors=0
+[11:34:32] compiling RiseSource.Masks203 pid=54256 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:37] RiseSource.Masks203 exit=0 real=1.04s user=0.49s maxrss=0.8GB foot=0.3GB warnings=0 errors=0
+[11:34:37] compiling RiseSource.SliceBatch pid=54271 (j2, est 8GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:34:42] RiseSource.SliceBatch exit=0 real=0.67s user=0.36s maxrss=0.8GB foot=0.2GB warnings=0 errors=0
+[11:34:42] compiling RiseSource.Entry203 pid=54280 (j2, est 8GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:35:17] RiseSource.Entry203 exit=0 real=30.23s user=28.78s maxrss=1.1GB foot=0.5GB warnings=0 errors=0
+[11:35:17] compiling RiseSource.Band203Part01 pid=54370 (j2, est 8GB, avail 87.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:35:53] RiseSource.Band203Part01 exit=0 real=30.69s user=29.12s maxrss=1.1GB foot=0.5GB warnings=0 errors=0
+[11:35:53] compiling RiseSource.Band203Part02 pid=54525 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:36:28] RiseSource.Band203Part02 exit=0 real=34.82s user=33.15s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:36:28] compiling RiseSource.Band203Part03 pid=54694 (j2, est 8GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:37:03] RiseSource.Band203Part03 exit=0 real=32.22s user=30.61s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:37:03] compiling RiseSource.Band203Part04 pid=54730 (j2, est 8GB, avail 87.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:37:43] RiseSource.Band203Part04 exit=0 real=36.50s user=34.97s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:37:43] compiling RiseSource.Band203Part05 pid=54834 (j2, est 8GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:38:18] RiseSource.Band203Part05 exit=0 real=33.72s user=32.57s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:38:18] compiling RiseSource.Band203Part06 pid=55033 (j2, est 8GB, avail 87.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:38:28] compiling RiseSource.Band203Part07 pid=55069 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:38:28] compiling RiseSource.Band203Part08 pid=55076 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:38:58] RiseSource.Band203Part06 exit=0 real=39.65s user=38.02s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:38:58] compiling RiseSource.Band203Part09 pid=55128 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:39:13] RiseSource.Band203Part07 exit=0 real=42.31s user=40.52s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:39:13] compiling RiseSource.Band203Part10 pid=55294 (j2, est 4GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:39:18] RiseSource.Band203Part08 exit=0 real=46.57s user=44.71s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:39:18] compiling RiseSource.Band203Part11 pid=55313 (j2, est 4GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:39:53] RiseSource.Band203Part09 exit=0 real=50.33s user=48.37s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:39:54] compiling RiseSource.Band203Part12 pid=55839 (j2, est 4GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:09] RiseSource.Band203Part10 exit=0 real=51.45s user=49.54s maxrss=1.0GB foot=0.4GB warnings=0 errors=0
+[11:40:09] compiling RiseSource.Band203Part13 pid=55863 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:19] RiseSource.Band203Part11 exit=0 real=58.41s user=56.27s maxrss=1.1GB foot=0.5GB warnings=0 errors=0
+[11:40:19] compiling RiseSource.SliceBits pid=55883 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:24] RiseSource.SliceBits exit=0 real=0.44s user=0.26s maxrss=0.4GB foot=0.1GB warnings=0 errors=0
+[11:40:24] compiling RiseSource.SliceIndex pid=55897 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:29] RiseSource.SliceIndex exit=0 real=1.08s user=0.35s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:29] compiling RiseSource.SliceAlign pid=55908 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:34] RiseSource.SliceAlign exit=0 real=1.22s user=0.35s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:34] compiling RiseSource.SliceGroup pid=55917 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:39] RiseSource.SliceGroup exit=0 real=1.23s user=0.38s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:39] compiling RiseSource.SliceBounds pid=55927 (j2, est 4GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:44] RiseSource.SliceBounds exit=0 real=1.10s user=0.35s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:44] compiling RiseSource.SliceEdge pid=55955 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:49] RiseSource.SliceEdge exit=0 real=1.02s user=0.30s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:49] compiling RiseSource.SliceSound pid=55964 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:54] RiseSource.SliceSound exit=0 real=1.32s user=0.52s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:54] compiling RiseSource.Normalize pid=55973 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:59] RiseSource.Band203Part12 exit=0 real=60.86s user=58.28s maxrss=1.1GB foot=0.4GB warnings=0 errors=0
+[11:40:59] RiseSource.Normalize exit=0 real=1.24s user=0.41s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:40:59] compiling RiseSource.Dyadic pid=55982 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:40:59] compiling RiseSource.Size333.Aligned pid=55989 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:04] RiseSource.Dyadic exit=0 real=1.62s user=0.91s maxrss=1.1GB foot=0.3GB warnings=0 errors=0
+[11:41:04] RiseSource.Size333.Aligned exit=0 real=0.63s user=0.20s maxrss=0.8GB foot=0.2GB warnings=0 errors=0
+[11:41:04] compiling RiseSource.DyadicSearch pid=56015 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:05] compiling RiseSource.Attained pid=56022 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:10] RiseSource.DyadicSearch exit=0 real=1.37s user=0.44s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:41:10] RiseSource.Attained exit=0 real=1.19s user=0.24s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:41:10] compiling RiseSource.Size333.Pieces pid=56031 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:15] RiseSource.Size333.Pieces exit=0 real=1.28s user=0.40s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:41:15] compiling RiseSource.Size333.Boundary pid=56051 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:20] RiseSource.Size333.Boundary exit=0 real=1.54s user=0.56s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:41:20] compiling RiseSource.Size333.Prefix333 pid=56062 (j2, est 4GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:20] compiling RiseSource.Size333.Grid pid=56069 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:25] RiseSource.Band203Part13 exit=0 real=75.15s user=71.80s maxrss=1.1GB foot=0.5GB warnings=0 errors=0
+[11:41:25] RiseSource.Size333.Grid exit=0 real=1.24s user=0.35s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:41:25] compiling RiseSource.Grid203 pid=56083 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:25] compiling RiseSource.Size333.Scale1 pid=56090 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:30] RiseSource.Size125 exit=0 real=446.46s user=431.47s maxrss=1.2GB foot=0.6GB warnings=0 errors=0
+[11:41:30] RiseSource.Grid203 exit=0 real=0.60s user=0.12s maxrss=0.7GB foot=0.2GB warnings=0 errors=0
+[11:41:30] RiseSource.Size333.Scale1 exit=0 real=1.12s user=0.21s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:41:30] compiling RiseSource.Cap125 pid=56098 (j2, est 4GB, avail 87.0GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:30] compiling RiseSource.Cap203 pid=56104 (j2, est 4GB, avail 87.0GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:30] compiling RiseSource.Size333.Scale1Keys pid=56111 (j2, est 4GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:35] RiseSource.Size333.Prefix333 exit=0 real=11.36s user=9.94s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:41:35] RiseSource.Cap125 exit=0 real=1.23s user=0.22s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:41:35] RiseSource.Cap203 exit=0 real=1.18s user=0.22s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:41:35] compiling RiseSource.Size333.Scale1Part01 pid=56118 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:35] compiling RiseSource.Size333.Scale1Part02 pid=56124 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:35] compiling RiseSource.Size333.Scale1Part03 pid=56132 (j2, est 4GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:40] RiseSource.Size333.Scale1Part03 exit=0 real=2.85s user=1.73s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:41:40] compiling RiseSource.Size333.Scale2 pid=56141 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:45] RiseSource.Size333.Scale2 exit=0 real=1.41s user=0.45s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:41:45] compiling RiseSource.Size333.Scale2Keys pid=56154 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:41:55] RiseSource.Size333.Scale1Part02 exit=0 real=19.55s user=17.84s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:41:56] compiling RiseSource.Size333.Scale2Part01 pid=56166 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:01] RiseSource.Size333.Scale1Keys exit=0 real=30.21s user=27.83s maxrss=1.9GB foot=1.0GB warnings=0 errors=0
+[11:42:01] RiseSource.Size333.Scale1Part01 exit=0 real=20.80s user=18.97s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:42:01] compiling RiseSource.Size333.Scale1Proof pid=56175 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:01] compiling RiseSource.Size333.Scale2Part02 pid=56182 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:06] RiseSource.Size333.Scale1Proof exit=0 real=1.38s user=0.23s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:42:06] compiling RiseSource.Size333.Scale2Part03 pid=56196 (j2, est 4GB, avail 85.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:16] RiseSource.Size333.Scale2Keys exit=0 real=29.40s user=27.57s maxrss=1.8GB foot=0.9GB warnings=0 errors=0
+[11:42:16] compiling RiseSource.Size333.Scale4 pid=56207 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:21] RiseSource.Size333.Scale4 exit=0 real=1.44s user=0.46s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:42:21] compiling RiseSource.Size333.Scale4Keys pid=56215 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:26] RiseSource.Size333.Scale2Part01 exit=0 real=28.20s user=26.25s maxrss=1.4GB foot=0.5GB warnings=0 errors=0
+[11:42:26] RiseSource.Size333.Scale2Part03 exit=0 real=16.84s user=15.32s maxrss=1.4GB foot=0.5GB warnings=0 errors=0
+[11:42:26] compiling RiseSource.Size333.Scale4Part01 pid=56228 (j2, est 4GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:26] compiling RiseSource.Size333.Scale4Part02 pid=56235 (j2, est 4GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:31] RiseSource.Size333.Scale2Part02 exit=0 real=26.47s user=24.45s maxrss=1.4GB foot=0.4GB warnings=0 errors=0
+[11:42:31] compiling RiseSource.Size333.Scale2Proof pid=56257 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:36] RiseSource.Size333.Scale2Proof exit=0 real=1.13s user=0.23s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:42:36] compiling RiseSource.Size333.Scale4Part03 pid=56265 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:42:51] RiseSource.Size333.Scale4Keys exit=0 real=29.31s user=26.94s maxrss=1.8GB foot=0.9GB warnings=0 errors=0
+[11:42:51] compiling RiseSource.Size333.Scale4Part04 pid=56525 (j2, est 4GB, avail 86.0GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:06] RiseSource.Size333.Scale4Part02 exit=0 real=39.62s user=37.33s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:43:06] RiseSource.Size333.Scale4Part04 exit=0 real=14.09s user=12.65s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:43:06] compiling RiseSource.Size333.Scale8 pid=56660 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:07] compiling RiseSource.Size333.Scale16 pid=56668 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:12] RiseSource.Size333.Scale4Part01 exit=0 real=41.17s user=38.65s maxrss=1.6GB foot=0.6GB warnings=0 errors=0
+[11:43:12] RiseSource.Size333.Scale8 exit=0 real=1.24s user=0.47s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:43:12] RiseSource.Size333.Scale16 exit=0 real=1.16s user=0.45s maxrss=1.2GB foot=0.3GB warnings=0 errors=0
+[11:43:12] compiling RiseSource.Size333.Scale8Keys pid=56676 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:12] compiling RiseSource.Size333.Scale8Part01 pid=56682 (j2, est 4GB, avail 86.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:12] compiling RiseSource.Size333.Scale8Part02 pid=56689 (j2, est 4GB, avail 86.0GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:17] RiseSource.Size333.Scale4Part03 exit=0 real=36.43s user=34.06s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:43:17] compiling RiseSource.Size333.Scale4Proof pid=56699 (j2, est 4GB, avail 85.0GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:22] RiseSource.Size333.Scale4Proof exit=0 real=1.12s user=0.23s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:43:22] compiling RiseSource.Size333.Scale8Part03 pid=56710 (j2, est 4GB, avail 85.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:43:42] RiseSource.Size333.Scale8Keys exit=0 real=28.20s user=26.02s maxrss=1.8GB foot=0.9GB warnings=0 errors=0
+[11:43:42] compiling RiseSource.Size333.Scale8Part04 pid=56841 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:07] RiseSource.Size333.Scale8Part01 exit=0 real=52.82s user=49.96s maxrss=1.7GB foot=0.7GB warnings=0 errors=0
+[11:44:07] RiseSource.Size333.Scale8Part02 exit=0 real=53.68s user=50.91s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:44:07] compiling RiseSource.Size333.Scale8Part05 pid=56872 (j2, est 4GB, avail 86.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:07] compiling RiseSource.Size333.Scale16Keys pid=56879 (j2, est 4GB, avail 86.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:17] RiseSource.Size333.Scale8Part03 exit=0 real=51.94s user=49.12s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:44:17] compiling RiseSource.Size333.Scale16Part01 pid=56889 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:32] RiseSource.Size333.Scale8Part04 exit=0 real=47.68s user=45.13s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:44:32] compiling RiseSource.Size333.Scale16Part02 pid=56919 (j2, est 4GB, avail 85.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:37] RiseSource.Size333.Scale8Part05 exit=0 real=29.68s user=27.44s maxrss=1.6GB foot=0.6GB warnings=0 errors=0
+[11:44:37] RiseSource.Size333.Scale16Keys exit=0 real=26.00s user=23.78s maxrss=1.8GB foot=0.9GB warnings=0 errors=0
+[11:44:37] compiling RiseSource.Size333.Scale8Proof pid=56930 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:37] compiling RiseSource.Size333.Scale16Part03 pid=56937 (j2, est 4GB, avail 86.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:44:42] RiseSource.Size333.Scale8Proof exit=0 real=1.35s user=0.23s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:44:43] compiling RiseSource.Size333.Scale16Part04 pid=56948 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:45:18] RiseSource.Size333.Scale16Part01 exit=0 real=55.53s user=52.54s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:45:18] compiling RiseSource.Size333.Scale16Part05 pid=56997 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:45:43] RiseSource.Size333.Scale16Part02 exit=0 real=68.04s user=64.70s maxrss=1.7GB foot=0.7GB warnings=0 errors=0
+[11:45:43] compiling RiseSource.Size333.Scale16Part06 pid=57018 (j2, est 4GB, avail 85.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:45:48] RiseSource.Size333.Scale16Part03 exit=0 real=67.61s user=64.19s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:45:48] compiling RiseSource.Size333.Scale16Part07 pid=57032 (j2, est 4GB, avail 86.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:45:53] RiseSource.Size333.Scale16Part04 exit=0 real=66.48s user=63.23s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:45:53] compiling RiseSource.Size333.Scale16Part08 pid=57046 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:45:58] RiseSource.Size333.Scale16Part08 exit=0 real=1.68s user=1.07s maxrss=1.5GB foot=0.5GB warnings=0 errors=0
+[11:45:58] compiling RiseSource.Size333.Scale32 pid=57055 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:03] RiseSource.Size333.Scale32 exit=0 real=1.36s user=0.41s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:46:03] compiling RiseSource.Size333.Scale32Keys pid=57067 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:23] RiseSource.Size333.Scale16Part05 exit=0 real=63.00s user=59.56s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:46:23] compiling RiseSource.Size333.Scale32Part01 pid=57089 (j2, est 4GB, avail 86.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:28] RiseSource.Size333.Scale32Keys exit=0 real=21.23s user=19.39s maxrss=1.7GB foot=0.8GB warnings=0 errors=0
+[11:46:28] compiling RiseSource.Size333.Scale32Part02 pid=57101 (j2, est 4GB, avail 86.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:38] RiseSource.Size333.Scale16Part07 exit=0 real=47.63s user=44.72s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:46:38] compiling RiseSource.Size333.Scale32Part03 pid=57112 (j2, est 4GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:43] RiseSource.Size333.Scale16Part06 exit=0 real=56.14s user=52.76s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:46:43] compiling RiseSource.Size333.Scale16Proof pid=57120 (j2, est 4GB, avail 86.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:46:48] RiseSource.Size333.Scale16Proof exit=0 real=1.16s user=0.21s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:46:49] compiling RiseSource.Size333.Scale32Part04 pid=57133 (j2, est 4GB, avail 86.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:47:14] RiseSource.Size333.Scale32Part02 exit=0 real=41.41s user=38.81s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:47:14] compiling RiseSource.Size333.Scale32Part05 pid=57164 (j2, est 4GB, avail 87.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:47:24] RiseSource.Size333.Scale32Part01 exit=0 real=59.17s user=55.79s maxrss=1.6GB foot=0.6GB warnings=0 errors=0
+[11:47:24] compiling RiseSource.Size333.Scale32Part06 pid=57182 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:47:49] RiseSource.Size333.Scale32Part03 exit=0 real=69.74s user=66.11s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:47:49] compiling RiseSource.Size333.Scale32Part07 pid=57223 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:47:54] RiseSource.Size333.Scale32Part04 exit=0 real=63.45s user=60.11s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:47:54] compiling RiseSource.Size333.Scale32Part08 pid=57232 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:48:29] RiseSource.Size333.Scale32Part05 exit=0 real=72.45s user=68.71s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:48:29] RiseSource.Size333.Scale32Part06 exit=0 real=64.35s user=60.83s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:48:29] compiling RiseSource.Size333.Scale32Part09 pid=57392 (j2, est 4GB, avail 88.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:48:29] compiling RiseSource.Size333.Scale32Part10 pid=57399 (j2, est 4GB, avail 88.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:48:54] RiseSource.Size333.Scale32Part07 exit=0 real=64.80s user=61.41s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:48:54] compiling RiseSource.Size333.Scale32Part11 pid=57419 (j2, est 4GB, avail 87.8GB, LEAN_NAT_MAX_SIZE=unset)
+[11:48:59] RiseSource.Size333.Scale32Part08 exit=0 real=64.98s user=61.59s maxrss=1.6GB foot=0.6GB warnings=0 errors=0
+[11:48:59] compiling RiseSource.Size333.Scale64 pid=57431 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:04] RiseSource.Size333.Scale64 exit=0 real=1.34s user=0.39s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:49:04] compiling RiseSource.Size333.Scale64Keys pid=57449 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:19] RiseSource.Size333.Scale32Part11 exit=0 real=20.67s user=19.13s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:49:19] RiseSource.Size333.Scale64Keys exit=0 real=13.88s user=13.01s maxrss=1.6GB foot=0.6GB warnings=0 errors=0
+[11:49:19] compiling RiseSource.Size333.Scale64Part01 pid=57462 (j2, est 4GB, avail 88.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:20] compiling RiseSource.Size333.Scale64Part02 pid=57469 (j2, est 4GB, avail 88.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:25] RiseSource.Size333.Scale32Part10 exit=0 real=55.14s user=52.32s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:49:25] compiling RiseSource.Size333.Scale64Part03 pid=57482 (j2, est 4GB, avail 88.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:30] RiseSource.Size333.Scale32Part09 exit=0 real=59.17s user=56.12s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:49:30] compiling RiseSource.Size333.Scale32Proof pid=57490 (j2, est 4GB, avail 88.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:49:35] RiseSource.Size333.Scale32Proof exit=0 real=0.63s user=0.19s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:49:35] compiling RiseSource.Size333.Scale64Part04 pid=57501 (j2, est 4GB, avail 88.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:50:10] RiseSource.Size333.Scale64Part02 exit=0 real=45.47s user=42.85s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:50:10] RiseSource.Size333.Scale64Part03 exit=0 real=44.04s user=41.74s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:50:10] compiling RiseSource.Size333.Scale64Part05 pid=57539 (j2, est 4GB, avail 89.4GB, LEAN_NAT_MAX_SIZE=unset)
+[11:50:10] compiling RiseSource.Size333.Scale64Part06 pid=57546 (j2, est 4GB, avail 89.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:50:20] RiseSource.Size333.Scale64Part04 exit=0 real=43.51s user=41.48s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:50:20] compiling RiseSource.Size333.Scale64Part07 pid=57808 (j2, est 4GB, avail 88.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:50:50] RiseSource.Size333.Scale64Part06 exit=0 real=39.15s user=37.18s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:50:50] compiling RiseSource.Size333.Scale64Part08 pid=58053 (j2, est 4GB, avail 88.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:50:55] RiseSource.Size333.Scale64Part05 exit=0 real=41.79s user=39.68s maxrss=1.3GB foot=0.4GB warnings=0 errors=0
+[11:50:55] compiling RiseSource.Size333.Scale64Part09 pid=58062 (j2, est 4GB, avail 87.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:51:00] RiseSource.Size333.Scale64Part01 exit=0 real=98.07s user=93.60s maxrss=1.6GB foot=0.7GB warnings=0 errors=0
+[11:51:00] compiling RiseSource.Size333.Scale64Part10 pid=58070 (j2, est 4GB, avail 87.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:51:05] RiseSource.Size333.Scale64Part07 exit=0 real=43.19s user=40.71s maxrss=1.5GB foot=0.5GB warnings=0 errors=0
+[11:51:05] compiling RiseSource.Size333.Scale64Part11 pid=58088 (j2, est 4GB, avail 88.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:51:55] RiseSource.Size333.Scale64Part08 exit=0 real=61.02s user=58.90s maxrss=1.5GB foot=0.5GB warnings=0 errors=0
+[11:51:55] RiseSource.Size333.Scale64Part09 exit=0 real=58.02s user=56.01s maxrss=1.5GB foot=0.5GB warnings=0 errors=0
+[11:51:55] RiseSource.Size333.Scale64Part10 exit=0 real=54.85s user=53.01s maxrss=1.4GB foot=0.5GB warnings=0 errors=0
+[11:51:55] RiseSource.Size333.Scale64Part11 exit=0 real=47.06s user=45.32s maxrss=1.4GB foot=0.5GB warnings=0 errors=0
+[11:51:55] compiling RiseSource.Size333.Scale64Part12 pid=58558 (j2, est 4GB, avail 90.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:51:56] compiling RiseSource.Size333.Scale64Part13 pid=58563 (j2, est 4GB, avail 90.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:51:56] compiling RiseSource.Size333.Scale128 pid=58569 (j2, est 4GB, avail 90.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:01] RiseSource.Size333.Scale128 exit=0 real=1.37s user=0.30s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:52:01] compiling RiseSource.Size333.Scale128Keys pid=58683 (j2, est 4GB, avail 89.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:01] compiling RiseSource.Size333.Scale128Part01 pid=58691 (j2, est 4GB, avail 89.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:06] RiseSource.Size333.Scale64Part13 exit=0 real=9.75s user=8.55s maxrss=1.4GB foot=0.4GB warnings=0 errors=0
+[11:52:06] compiling RiseSource.Size333.Scale128Part02 pid=58714 (j2, est 4GB, avail 89.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:11] RiseSource.Size333.Scale128Keys exit=0 real=7.17s user=5.92s maxrss=1.4GB foot=0.4GB warnings=0 errors=0
+[11:52:11] compiling RiseSource.Size333.Scale128Part03 pid=58829 (j2, est 4GB, avail 89.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:41] RiseSource.Size333.Scale128Part02 exit=0 real=34.97s user=33.77s maxrss=1.3GB foot=0.3GB warnings=0 errors=0
+[11:52:41] compiling RiseSource.Size333.Scale128Part04 pid=59144 (j2, est 4GB, avail 89.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:46] RiseSource.Size333.Scale64Part12 exit=0 real=47.28s user=45.73s maxrss=1.4GB foot=0.5GB warnings=0 errors=0
+[11:52:46] RiseSource.Size333.Scale128Part03 exit=0 real=34.18s user=33.11s maxrss=1.3GB foot=0.3GB warnings=0 errors=0
+[11:52:46] compiling RiseSource.Size333.Scale64Proof pid=59198 (j2, est 4GB, avail 89.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:46] compiling RiseSource.Size333.Scale128Part05 pid=59205 (j2, est 4GB, avail 89.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:52:51] RiseSource.Size333.Scale64Proof exit=0 real=0.72s user=0.18s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:52:51] RiseSource.Size333.Scale128Part05 exit=0 real=2.25s user=1.77s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:53:11] RiseSource.Size333.Scale128Part04 exit=0 real=27.00s user=25.95s maxrss=1.3GB foot=0.3GB warnings=0 errors=0
+[11:54:01] RiseSource.Size333.Scale128Part01 exit=0 real=116.86s user=115.11s maxrss=1.5GB foot=0.6GB warnings=0 errors=0
+[11:54:01] compiling RiseSource.Size333.Scale128Proof pid=59426 (j2, est 4GB, avail 90.2GB, LEAN_NAT_MAX_SIZE=unset)
+[11:54:06] RiseSource.Size333.Scale128Proof exit=0 real=1.06s user=0.18s maxrss=1.1GB foot=0.2GB warnings=0 errors=0
+[11:54:06] compiling RiseSource.Size333.Complete pid=59432 (j2, est 4GB, avail 90.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:54:11] RiseSource.Size333.Complete exit=0 real=1.05s user=0.20s maxrss=1.2GB foot=0.2GB warnings=0 errors=0
+[11:54:11] compiling ThreeCaps pid=59453 (j2, est 8GB, avail 90.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:54:16] ThreeCaps exit=0 real=3.45s user=0.90s maxrss=3.1GB foot=0.6GB warnings=0 errors=0
+[11:54:16] compiling DirectBounds pid=59466 (j2, est 8GB, avail 90.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:54:31] DirectBounds exit=0 real=10.62s user=8.19s maxrss=3.9GB foot=0.6GB warnings=0 errors=0
+[11:54:31] DONE failed=[] blocked=[]
+PASS12 BUILD EXIT 0

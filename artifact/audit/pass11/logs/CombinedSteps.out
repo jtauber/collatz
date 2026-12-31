@@ -1,0 +1,5 @@
+Trade.combined (h₁ : ok 601374787 919094643 3 1 = true) (h₂ : ok 601374787 919094643 3 2 = true)
+  (h₃ : ok 1139015114 2041666041 2 1 = true) (five : Five74) {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+  (hnt : ∀ (i : ℕ), T^[i] x ≠ 1) :
+  94 ≤ runs p x ∧ ((∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) → 137 ≤ runs p x)
+'Trade.combined' depends on axioms: [propext, Classical.choice, Quot.sound]

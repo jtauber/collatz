@@ -1,0 +1,35 @@
+--- upstream-renamed/Size852/Complete.lean
++++ snap/RiseSource/Size852/Complete.lean
+@@ -1,7 +1,6 @@
+ import RiseSource.Size852.Prefix852
+ import RiseSource.PureBridge
+-import RiseSource.Size852.Pair858Cert
+ import RiseSource.Size852.Fall2Proof
+ import RiseSource.Size852.Fall9Proof
+ import RiseSource.Size852.Fall25Proof
+ import RiseSource.Size852.Fall58Proof
+@@ -16,11 +15,8 @@
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 120000
+ set_option exponentiation.threshold 2000
+ set_option Elab.async false
+-
+-private theorem cap2_858_867 : Collatz.RiseCaps.RiseCap.Valid 2 858 867 :=
+-  Collatz.RiseCaps.validRange2_to_valid (Collatz.RiseCaps.CertLegacyR2.sound certPair858)
+ 
+ private theorem small_s_852 :
+     ∀ s, 2 ≤ s → s < 13 →
+       3 ^ s * 2 ^ (852 - 2 - s) ≤ 2 ^ 858 ∧ s + 867 ≤ 879 := by
+@@ -47,9 +43,11 @@
+   · exact ⟨by decide +kernel, by decide⟩
+   obtain rfl : s = 12 := by omega
+   exact ⟨by decide +kernel, by decide⟩
+ 
+-theorem complete : Cap 852 879 := by
++theorem complete_of_pair
++    (cap2_858_867 : ∀ z : ℕ, z % 2 = 1 → z < 2 ^ 858 → steps 2 z ≤ 867) :
++    Cap 852 879 := by
+   apply soundMin (sMin := 13) (N2 := 858) (B2 := 867)
+     (P := 1733) (k := 881) (u := top.get 1733)
+     (checkInv_sound inverse) (by decide) (by decide) (by decide) (by decide)
+     cap2_858_867 small_s_852 (cutoffs.mono (by decide))

@@ -1,0 +1,5 @@
+audit/exp/N9b.lean:7:38: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/exp/N9b.lean:9:14: error(lean.unknownIdentifier): Unknown constant `neg_N9`
+neg_N9: not in environment

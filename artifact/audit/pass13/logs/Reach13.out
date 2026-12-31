@@ -1,0 +1,124 @@
+Suffix.runs_ge_141_at_71: 552520 non-library constants; 7 with conclusion exactly ∃ i, T^[i] n = 1
+REACH-CONCLUSION Bands.pairEscape [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (r : Suffix.row _fvar.75406 (_fvar.75407 + 1) _fvar.75408 = true),
+ (x : ℕ),
+ (hx : _fvar.75410 % 2 = 1),
+ (hs : _fvar.75410 < 2 ^ _fvar.75406),
+ (ht : _fvar.75407 < RunBridge.count 2 _fvar.75410)] ⊢ ∃ j, Terras.T^[j] _fvar.75410 = 1
+REACH-CONCLUSION Cycles.reach_38 [true] binders: [(n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.75824),
+ (a._@._internal._hyg.0 : _fvar.75824 ≤ 2 ^ 38 - 1)] ⊢ ∃ i, Terras.T^[i] _fvar.75824 = 1
+REACH-CONCLUSION Cycles.reaches_of_treeK [true] binders: [(f : ℕ),
+ (d : ℕ),
+ (h : Cycles.treeK _fvar.75995 _fvar.75996 3 4 8 9 = true),
+ (n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.75998),
+ (a._@._internal._hyg.0 : _fvar.75998 < 4 * 2 ^ _fvar.75996)] ⊢ ∃ i, Terras.T^[i] _fvar.75998 = 1
+REACH-CONCLUSION Cycles.reaches_of_drops [true] binders: [(B : ℕ),
+ (h : ∀ (n : ℕ), n % 4 = 3 → n < _fvar.76174 → ∃ j, 0 < j ∧ Terras.T^[j] n < n),
+ (n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.76176),
+ (a._@._internal._hyg.0 : _fvar.76176 < _fvar.76174)] ⊢ ∃ i, Terras.T^[i] _fvar.76176 = 1
+REACH-CONCLUSION Suffix.pruneFromPairs [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (L : ℕ),
+ (P : ℕ),
+ (hg : 0 < _fvar.79789),
+ (pair : ∀ (x : ℕ),
+   x % 2 = 1 →
+     x < 2 ^ _fvar.79787 → (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → Cycles.klen x 0 + Cycles.klen x (0 + 1) ≤ _fvar.79791),
+ (rows : (List.range _fvar.79789).all
+     (Top2p.groupTop _fvar.79787 (_fvar.79788 + 1) _fvar.79790 _fvar.79789 _fvar.79791) =
+   true),
+ (x : ℕ),
+ (hx : _fvar.79795 % 2 = 1),
+ (hs : _fvar.79795 < 2 ^ _fvar.79787),
+ (ht : _fvar.79788 < RunBridge.count 3 _fvar.79795)] ⊢ ∃ j, Terras.T^[j] _fvar.79795 = 1
+REACH-CONCLUSION Bands.tripleEscape [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (P : ℕ),
+ (R : ℕ),
+ (S : ℕ),
+ (hg : 0 < _fvar.81127),
+ (front : Suffix.row _fvar.81125 (_fvar.81128 + 1) _fvar.81129 = true),
+ (skip : Suffix.row ((306 * _fvar.81125 + 179 * (_fvar.81125 / _fvar.81127)) / 306)
+     (_fvar.81126 + 1 - _fvar.81125 / _fvar.81127) _fvar.81130 =
+   true),
+ (cover : ∀ (i : ℕ),
+   1 ≤ i → i < _fvar.81127 → Top2p.GroupCleared _fvar.81125 (_fvar.81126 + 1) _fvar.81127 _fvar.81128 i),
+ (x : ℕ),
+ (hx : _fvar.81135 % 2 = 1),
+ (hs : _fvar.81135 < 2 ^ _fvar.81125),
+ (ht : _fvar.81126 < RunBridge.count 3 _fvar.81135)] ⊢ ∃ j, Terras.T^[j] _fvar.81135 = 1
+REACH-CONCLUSION Bands.fiveEscape [true] binders: [(five : RunBridge.Five74),
+ (x : ℕ),
+ (hx : _fvar.81713 % 2 = 1),
+ (hs : _fvar.81713 < 2 ^ 74),
+ (ht : 90 < RunBridge.count 5 _fvar.81713)] ⊢ ∃ j, Terras.T^[j] _fvar.81713 = 1
+Suffix.runs_ge_141_at_71: constants with a binder mentioning T, ∃ and the literal 71 (1): [Bands.finishFive]
+Suffix.runs_ge_98_at_38: 552520 non-library constants; 7 with conclusion exactly ∃ i, T^[i] n = 1
+REACH-CONCLUSION Bands.pairEscape [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (r : Suffix.row _fvar.130029 (_fvar.130030 + 1) _fvar.130031 = true),
+ (x : ℕ),
+ (hx : _fvar.130033 % 2 = 1),
+ (hs : _fvar.130033 < 2 ^ _fvar.130029),
+ (ht : _fvar.130030 < RunBridge.count 2 _fvar.130033)] ⊢ ∃ j, Terras.T^[j] _fvar.130033 = 1
+REACH-CONCLUSION Cycles.reach_38 [true] binders: [(n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.130447),
+ (a._@._internal._hyg.0 : _fvar.130447 ≤ 2 ^ 38 - 1)] ⊢ ∃ i, Terras.T^[i] _fvar.130447 = 1
+REACH-CONCLUSION Cycles.reaches_of_treeK [true] binders: [(f : ℕ),
+ (d : ℕ),
+ (h : Cycles.treeK _fvar.130618 _fvar.130619 3 4 8 9 = true),
+ (n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.130621),
+ (a._@._internal._hyg.0 : _fvar.130621 < 4 * 2 ^ _fvar.130619)] ⊢ ∃ i, Terras.T^[i] _fvar.130621 = 1
+REACH-CONCLUSION Cycles.reaches_of_drops [true] binders: [(B : ℕ),
+ (h : ∀ (n : ℕ), n % 4 = 3 → n < _fvar.130797 → ∃ j, 0 < j ∧ Terras.T^[j] n < n),
+ (n : ℕ),
+ (a._@._internal._hyg.0 : 1 ≤ _fvar.130799),
+ (a._@._internal._hyg.0 : _fvar.130799 < _fvar.130797)] ⊢ ∃ i, Terras.T^[i] _fvar.130799 = 1
+REACH-CONCLUSION Suffix.pruneFromPairs [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (L : ℕ),
+ (P : ℕ),
+ (hg : 0 < _fvar.134412),
+ (pair : ∀ (x : ℕ),
+   x % 2 = 1 →
+     x < 2 ^ _fvar.134410 → (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → Cycles.klen x 0 + Cycles.klen x (0 + 1) ≤ _fvar.134414),
+ (rows : (List.range _fvar.134412).all
+     (Top2p.groupTop _fvar.134410 (_fvar.134411 + 1) _fvar.134413 _fvar.134412 _fvar.134414) =
+   true),
+ (x : ℕ),
+ (hx : _fvar.134418 % 2 = 1),
+ (hs : _fvar.134418 < 2 ^ _fvar.134410),
+ (ht : _fvar.134411 < RunBridge.count 3 _fvar.134418)] ⊢ ∃ j, Terras.T^[j] _fvar.134418 = 1
+REACH-CONCLUSION Bands.tripleEscape [true] binders: [(B : ℕ),
+ (K : ℕ),
+ (G : ℕ),
+ (P : ℕ),
+ (R : ℕ),
+ (S : ℕ),
+ (hg : 0 < _fvar.135750),
+ (front : Suffix.row _fvar.135748 (_fvar.135751 + 1) _fvar.135752 = true),
+ (skip : Suffix.row ((306 * _fvar.135748 + 179 * (_fvar.135748 / _fvar.135750)) / 306)
+     (_fvar.135749 + 1 - _fvar.135748 / _fvar.135750) _fvar.135753 =
+   true),
+ (cover : ∀ (i : ℕ),
+   1 ≤ i → i < _fvar.135750 → Top2p.GroupCleared _fvar.135748 (_fvar.135749 + 1) _fvar.135750 _fvar.135751 i),
+ (x : ℕ),
+ (hx : _fvar.135758 % 2 = 1),
+ (hs : _fvar.135758 < 2 ^ _fvar.135748),
+ (ht : _fvar.135749 < RunBridge.count 3 _fvar.135758)] ⊢ ∃ j, Terras.T^[j] _fvar.135758 = 1
+REACH-CONCLUSION Bands.fiveEscape [true] binders: [(five : RunBridge.Five74),
+ (x : ℕ),
+ (hx : _fvar.136336 % 2 = 1),
+ (hs : _fvar.136336 < 2 ^ 74),
+ (ht : 90 < RunBridge.count 5 _fvar.136336)] ⊢ ∃ j, Terras.T^[j] _fvar.136336 = 1
+Suffix.runs_ge_98_at_38: constants with a binder mentioning T, ∃ and the literal 71 (1): [Bands.finishFive]

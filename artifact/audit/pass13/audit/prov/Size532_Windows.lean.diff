@@ -1,0 +1,13 @@
+--- upstream-renamed/Size532/Windows.lean
++++ snap/RiseSource/Size532/Windows.lean
+@@ -37,9 +37,9 @@
+         r < 2^M → restore N B T r = true
+ 
+ private theorem shortGrowth (t : ℕ) : 3^t ≤ 2^(t+(3*t+4)/5) := by
+   induction t using Nat.strong_induction_on with
+-  | h t ih =>
++  | ind t ih =>
+     by_cases h : t < 5
+     · rcases (show t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 by omega) with h|h|h|h|h <;> subst t <;> decide
+     obtain ⟨j, rfl⟩ : ∃ j, t = j+5 := ⟨t-5, by omega⟩
+     rw [pow_add, show j+5+(3*(j+5)+4)/5 = (j+(3*j+4)/5)+8 by omega, pow_add]

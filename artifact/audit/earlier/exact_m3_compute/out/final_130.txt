@@ -1,0 +1,17 @@
+B 130 R 320 NB 11 threads 2 verify 0 force 0
+prefixes 11367266 type1 1 type2 129 type3 8256 type4 349504 type5 11009376
+slow cmp 629 z5 0 t4exh 0 exact_sims 8386 verified 0 verified_items 0 of 8256 guard 190
+max 142
+count 142:1 141:2 140:7
+hist 131:2079 132:1091 133:566 134:279 135:142 136:73 137:40 138:19 139:10 140:7 141:2 142:1
+rec 142 5 64 4 24 3 54
+rec 141 5 23 3 50 4 68
+rec 141 5 63 4 24 3 54
+rec 140 5 14 1 65 1 61
+rec 140 5 14 1 80 3 46
+rec 140 5 15 2 64 1 61
+rec 140 5 15 2 79 3 46
+rec 140 5 22 3 50 4 68
+rec 140 5 27 1 82 1 31
+rec 140 3 83 7 43 5 14
+time wall 0.011 user 0.021 sys 0.001 maxrss 1851392

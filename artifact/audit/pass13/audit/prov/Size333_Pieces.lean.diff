@@ -1,0 +1,13 @@
+--- upstream-renamed/Size333/Pieces.lean
++++ snap/RiseSource/Size333/Pieces.lean
+@@ -47,9 +47,9 @@
+   change j < m-3 at hj
+   have he : Nat.beq (j+1) 0 = false := by
+     exact Bool.eq_false_iff.mpr fun hp => (Nat.succ_ne_zero j) (Nat.eq_of_beq_eq_true hp)
+   have hh := h (j+1) (by omega) (by omega)
+-  simp only [keys, he, cond_false] at hh
++  simp only [keys, he, Bool.cond_false] at hh
+   exact hh
+ 
+ def volume (N W : Nat) := Dyadic.count N W * N * (4*W-1)
+ 

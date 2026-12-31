@@ -1,0 +1,2 @@
+'Trade.stage30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.push' depends on axioms: [propext, Classical.choice, Quot.sound]

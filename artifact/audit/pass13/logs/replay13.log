@@ -1,0 +1,7 @@
+[14:00:58] export start
+[14:03:21] export exit=0 size=597093186 lines= 8328757
+[00:11:47] leanchecker exit=0
+Lean default kernel accepts the solution
+    36505.70 real     31034.57 user       516.75 sys
+          2418851840  maximum resident set size
+axiom decls in export: 3

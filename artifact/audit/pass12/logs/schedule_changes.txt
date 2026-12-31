@@ -1,0 +1,1 @@
+11:38:26 MAXP->4, EST RiseSource 4GB (observed peaks <=1.2GB with 2 parallel)

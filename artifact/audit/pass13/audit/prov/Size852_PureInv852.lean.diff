@@ -1,0 +1,9 @@
+--- upstream-renamed/Size852/PureInv852.lean
++++ snap/RiseSource/Size852/PureInv852.lean
+@@ -1,6 +1,5 @@
+ import RiseSource.PureBuilder
+-import RiseSource.Size852.Pair858Cert
+ 
+ namespace Collatz.FourRise.Dyadic.Run852
+ open Collatz.FourRise.PureKernel
+ 

@@ -1,0 +1,8 @@
+B 374 R 512 NB 22 threads 2 verify 0 force 0
+prefixes 802276003 type1 1 type2 373 type3 69378 type4 8579746 type5 793626505
+slow cmp 16912 z5 0 t4exh 0 exact_sims 69752 verified 0 verified_items 0 of 69378 guard 138
+max 392
+count 392:1 391:0 390:0
+hist 375:17323 376:8823 377:4316 378:2209 379:1180 380:628 381:278 382:145 383:71 384:35 385:15 389:1 392:1
+rec 392 5 56 3 22 1 314
+time wall 0.925 user 1.431 sys 0.006 maxrss 2359296

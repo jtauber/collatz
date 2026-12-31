@@ -1,0 +1,79 @@
+[08:38:59] LEAN_PATH=/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/build:/Users/jtauber/Development/AI/collatz/terras/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/Qq/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/aesop/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/batteries/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/importGraph/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/mathlib/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/plausible/.lake/build/lib/lean:/Users/jtauber/Development/AI/collatz/terras/.lake/packages/proofwidgets/.lake/build/lib/lean
+[08:38:59] Lean (version 4.38.0-rc2, arm64-apple-darwin24.6.0, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+[08:38:59] todo 37 modules; done(reused) 327
+[08:38:59] compiling ScalePair pid=3906 (j2, est 6GB, avail 89.1GB, LEAN_NAT_MAX_SIZE=unset)
+[08:38:59] compiling CombinedSteps pid=3911 (j2, est 6GB, avail 88.9GB, LEAN_NAT_MAX_SIZE=unset)
+[08:38:59] compiling FiveRuns pid=3917 (j2, est 6GB, avail 88.7GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:00] compiling FiveTileCheck pid=3924 (j2, est 10GB, avail 88.4GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:05] ScalePair exit=0 real=3.62s user=0.73s maxrss=3.0GB warnings=0 errors=0
+[08:39:05] FiveRuns exit=0 real=4.97s user=2.82s maxrss=3.1GB warnings=0 errors=0
+[08:39:05] FiveTileCheck exit=0 real=3.83s user=1.41s maxrss=3.0GB warnings=0 errors=0
+[08:39:05] compiling Pair36 pid=3940 (j1, est 32GB, avail 91.9GB, LEAN_NAT_MAX_SIZE=2147483647)
+[08:39:05] compiling StrideInverse pid=3946 (j2, est 6GB, avail 91.7GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:05] compiling FiveTileSound pid=3953 (j2, est 10GB, avail 91.5GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:10] CombinedSteps exit=0 real=8.14s user=2.30s maxrss=3.7GB warnings=0 errors=0
+[08:39:10] StrideInverse exit=0 real=2.95s user=0.73s maxrss=3.0GB warnings=0 errors=0
+[08:39:10] compiling StridePair pid=3982 (j2, est 6GB, avail 84.5GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:15] StridePair exit=0 real=2.17s user=0.86s maxrss=3.0GB warnings=0 errors=0
+[08:39:15] compiling StrideJoint pid=3990 (j2, est 6GB, avail 84.3GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:20] StrideJoint exit=0 real=2.09s user=0.69s maxrss=3.0GB warnings=0 errors=0
+[08:39:20] compiling StrideTarget pid=4010 (j2, est 6GB, avail 84.7GB, LEAN_NAT_MAX_SIZE=unset)
+[08:39:25] StrideTarget exit=0 real=3.88s user=2.37s maxrss=3.7GB warnings=0 errors=0
+[08:41:20] FiveTileSound exit=0 real=134.77s user=202.84s maxrss=6.3GB warnings=0 errors=0
+[08:41:20] compiling FiveCutBridge pid=6212 (j2, est 6GB, avail 68.9GB, LEAN_NAT_MAX_SIZE=unset)
+[08:43:45] FiveCutBridge exit=0 real=141.35s user=132.87s maxrss=10.7GB warnings=0 errors=0
+[09:54:35] Pair36 exit=0 real=4525.34s user=3324.62s maxrss=31.2GB warnings=0 errors=0
+[09:54:35] compiling Pair35A pid=75411 (j1, est 16GB, avail 84.9GB, LEAN_NAT_MAX_SIZE=unset)
+[09:54:35] compiling Pair35B pid=75419 (j1, est 16GB, avail 84.8GB, LEAN_NAT_MAX_SIZE=unset)
+[09:54:35] compiling Five74.S00 pid=75426 (j1, est 14GB, avail 84.9GB, LEAN_NAT_MAX_SIZE=unset)
+[09:54:35] compiling Five74.S01 pid=75447 (j1, est 14GB, avail 84.7GB, LEAN_NAT_MAX_SIZE=unset)
+[10:08:06] Five74.S01 exit=0 real=806.36s user=411.49s maxrss=12.5GB warnings=0 errors=0
+[10:08:06] compiling Five74.S02 pid=87202 (j1, est 14GB, avail 72.7GB, LEAN_NAT_MAX_SIZE=unset)
+[10:15:51] Five74.S00 exit=0 real=1272.33s user=586.66s maxrss=15.2GB warnings=0 errors=0
+[10:15:52] compiling Five74.S03 pid=95352 (j1, est 14GB, avail 74.1GB, LEAN_NAT_MAX_SIZE=unset)
+[10:28:37] Five74.S02 exit=0 real=1227.24s user=404.60s maxrss=11.9GB warnings=0 errors=0
+[10:28:37] compiling Five74.S04 pid=4993 (j1, est 14GB, avail 65.2GB, LEAN_NAT_MAX_SIZE=unset)
+[10:35:43] Five74.S03 exit=0 real=1187.35s user=390.26s maxrss=11.1GB warnings=0 errors=0
+[10:35:43] compiling Five74.S05 pid=11262 (j1, est 14GB, avail 67.4GB, LEAN_NAT_MAX_SIZE=unset)
+[10:44:18] Pair35A exit=0 real=2979.80s user=1189.34s maxrss=18.8GB warnings=0 errors=0
+[10:44:19] compiling Five74.S06 pid=20177 (j1, est 14GB, avail 72.2GB, LEAN_NAT_MAX_SIZE=unset)
+[10:48:29] Five74.S04 exit=0 real=1186.70s user=424.85s maxrss=10.9GB warnings=0 errors=0
+[10:48:29] compiling Five74.S07 pid=24869 (j1, est 14GB, avail 70.6GB, LEAN_NAT_MAX_SIZE=unset)
+[10:49:34] Pair35B exit=0 real=3298.32s user=1325.45s maxrss=13.5GB warnings=0 errors=0
+[10:49:34] compiling StrideReady pid=26668 (j2, est 6GB, avail 68.7GB, LEAN_NAT_MAX_SIZE=unset)
+[10:49:44] StrideReady exit=0 real=7.81s user=3.40s maxrss=3.7GB warnings=0 errors=0
+[10:49:44] compiling FurtherBounds pid=26805 (j2, est 6GB, avail 69.8GB, LEAN_NAT_MAX_SIZE=unset)
+[10:49:59] FurtherBounds exit=0 real=10.60s user=8.31s maxrss=3.7GB warnings=0 errors=0
+[10:49:59] compiling Five74.S08 pid=27043 (j1, est 14GB, avail 70.7GB, LEAN_NAT_MAX_SIZE=unset)
+[10:53:10] Five74.S05 exit=0 real=1043.86s user=464.59s maxrss=13.2GB warnings=0 errors=0
+[10:53:10] compiling Five74.S09 pid=31482 (j1, est 14GB, avail 65.1GB, LEAN_NAT_MAX_SIZE=unset)
+[10:58:15] Five74.S06 exit=0 real=836.14s user=432.99s maxrss=12.2GB warnings=0 errors=0
+[10:58:15] compiling Five74.S10 pid=36878 (j1, est 14GB, avail 71.2GB, LEAN_NAT_MAX_SIZE=unset)
+[10:59:35] Five74.S07 exit=0 real=666.33s user=408.10s maxrss=11.2GB warnings=0 errors=0
+[10:59:36] compiling Five74.S11 pid=37879 (j1, est 14GB, avail 74.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:01:11] Five74.S08 exit=0 real=668.94s user=415.34s maxrss=11.1GB warnings=0 errors=0
+[11:01:11] compiling Five74.S12 pid=40117 (j1, est 14GB, avail 73.3GB, LEAN_NAT_MAX_SIZE=unset)
+[11:03:01] Five74.S09 exit=0 real=589.25s user=406.87s maxrss=11.7GB warnings=0 errors=0
+[11:03:01] compiling Five74.S13 pid=41639 (j1, est 14GB, avail 74.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:09:11] Five74.S10 exit=0 real=651.20s user=425.51s maxrss=11.9GB warnings=0 errors=0
+[11:09:11] compiling Five74.S14 pid=46434 (j1, est 14GB, avail 70.9GB, LEAN_NAT_MAX_SIZE=unset)
+[11:09:21] Five74.S11 exit=0 real=581.69s user=376.35s maxrss=11.2GB warnings=0 errors=0
+[11:09:22] compiling Five74.S15 pid=46571 (j1, est 14GB, avail 74.7GB, LEAN_NAT_MAX_SIZE=unset)
+[11:14:57] Five74.S12 exit=0 real=822.89s user=392.47s maxrss=11.2GB warnings=0 errors=0
+[11:14:57] compiling Five74.S16 pid=50458 (j1, est 14GB, avail 66.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:20:38] Five74.S13 exit=0 real=1053.81s user=438.62s maxrss=12.3GB warnings=0 errors=0
+[11:20:38] compiling Five74.S17 pid=51747 (j1, est 14GB, avail 70.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:24:49] Five74.S15 exit=0 real=925.68s user=397.85s maxrss=10.7GB warnings=0 errors=0
+[11:24:49] compiling Five74.S18 pid=52619 (j1, est 14GB, avail 71.1GB, LEAN_NAT_MAX_SIZE=unset)
+[11:25:19] Five74.S14 exit=0 real=965.67s user=420.30s maxrss=11.1GB warnings=0 errors=0
+[11:25:19] compiling Five74.S19 pid=52663 (j1, est 14GB, avail 73.5GB, LEAN_NAT_MAX_SIZE=unset)
+[11:26:49] Five74.S16 exit=0 real=711.47s user=378.38s maxrss=10.5GB warnings=0 errors=0
+[11:26:49] compiling Five74.S20 pid=52796 (j1, est 14GB, avail 72.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:30:05] Five74.S17 exit=0 real=566.53s user=397.47s maxrss=11.5GB warnings=0 errors=0
+[11:32:05] Five74.S18 exit=0 real=432.32s user=356.24s maxrss=10.5GB warnings=0 errors=0
+[11:32:15] Five74.S19 exit=0 real=412.19s user=346.34s maxrss=9.9GB warnings=0 errors=0
+[11:32:25] Five74.S20 exit=0 real=334.12s user=292.64s maxrss=9.5GB warnings=0 errors=0
+[11:32:25] compiling Five74 pid=53288 (j2, est 6GB, avail 87.6GB, LEAN_NAT_MAX_SIZE=unset)
+[11:32:35] Five74 exit=0 real=9.39s user=7.73s maxrss=3.5GB warnings=0 errors=0
+[11:32:35] DONE failed=[] blocked=[]
+PASS11 BUILD EXIT 0

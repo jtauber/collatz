@@ -1,0 +1,4 @@
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/snap/RiseSource/Size532/Grid.lean:36:25: warning: `cond_false` has been deprecated: Use `Bool.cond_false` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_false

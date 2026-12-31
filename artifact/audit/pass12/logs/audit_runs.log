@@ -1,0 +1,14 @@
+[11:54:55-11:55:29] NegControls96 exit=1 real=34.79 maxrss=4160192512 errors=14
+[11:56:29-11:56:30] exp_N9a exit=1 real=1.12 maxrss=1307738112 errors=1
+[11:56:30-11:56:31] exp_N9b exit=1 real=0.81 maxrss=1329168384 errors=2
+[11:56:31-11:56:31] exp_Async0 exit=1 real=0.14 maxrss=436125696 errors=11
+[11:57:11-11:58:02] Statements96 exit=1 real=50.88 maxrss=6579322880 errors=1
+[11:58:19-11:59:09] Statements96 exit=0 real=49.84 maxrss=6577258496 errors=0
+[11:59:49-11:59:54] exp_N2b exit=1 real=4.80 maxrss=4152147968 errors=2
+[11:59:54-11:59:58] exp_N9c exit=1 real=3.53 maxrss=1468612608 errors=2
+[11:59:58-11:59:59] exp_N9e exit=1 real=1.20 maxrss=1284079616 errors=1
+[12:00:41-12:01:15] exp_K9 exit=0 real=33.42 maxrss=5221285888 errors=0
+[12:03:11-12:03:14] Extra96 exit=0 real=3.19 maxrss=3332276224 errors=0
+[12:08:45] K9u lean pid 70648 killed by memory guard at 40 GB RSS
+[12:02:38-12:08:45] exp_K9u exit=143 real=367.13 maxrss=43165777920 errors=0
+[12:08:49-12:14:45] exp_N2 exit=1 real=355.84 maxrss=3279814656 errors=2

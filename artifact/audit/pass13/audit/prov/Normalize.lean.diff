@@ -1,0 +1,13 @@
+--- upstream-renamed/Normalize.lean
++++ snap/RiseSource/Normalize.lean
+@@ -14,9 +14,9 @@
+ 
+ /-- Pick the power of two W such that 2W ≤ n < 4W. -/
+ theorem cover (hn : 2 ≤ n) : ∃ j : ℕ, 2*2^j ≤ n ∧ n < 4*2^j := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases h : n < 4
+     · exact ⟨0, by simpa using hn, by simpa using h⟩
+     obtain ⟨j,hl,hu⟩ := ih (n/2) (by omega) (by omega)
+     exact ⟨j+1, by rw [pow_succ]; omega, by rw [pow_succ]; omega⟩

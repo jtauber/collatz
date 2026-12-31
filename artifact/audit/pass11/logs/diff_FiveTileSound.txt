@@ -1,0 +1,619 @@
+4260a4261,4501
+> 
+> /-- Shared soundness of Subcases `3a`, `3b`, `3c`, `3d` (`L ≤ q4 ∧ p ≤ m1 + m2 + q2`). -/
+> private lemma subcases_3abcd_sound {wl : List ℕ} {a b B D L C K fuel p T bT w aTop kDiff aShared
+>     needA1 gGuard u0 u1 maxS3 logC0 x r q1 q2 q3 q4 : ℕ}
+>     (hx : x < C * 2 ^ B)
+>     (ha : a ≤ klen x 0) (hb : klen x 0 ≤ b)
+>     (hr_odd : r % 2 = 1) (hxr : x + 1 = 2 ^ klen x 0 * r)
+>     (hz0 : 0 < 3 ^ (klen x 0 - a) * r) (hzT : 3 ^ (klen x 0 - a) * r ≤ T)
+>     (hTp : T < 2 ^ p) (hTbT : T < 2 ^ bT) (hbTp : bT ≤ p) (hw_eq : w = p - bT)
+>     (haTop_gt : 1 < aTop) (hkDiff : kDiff ≤ w) (haEq : aTop = u0 >>> bT)
+>     (hs1 : aTop >>> kDiff = aShared) (hs2 : (aTop - 1) >>> kDiff = aShared)
+>     (hneed : needA1 = 0 →
+>       (if gGuard ≤ bT then 5 * 2 ^ (bT - gGuard) + T ≤ u0 % 2 ^ bT else T ≤ u0 % 2 ^ bT))
+>     (hu0 : u0 < 2 ^ p) (hu0_mod : 3 ^ a * u0 ≡ 1 [MOD 2 ^ p])
+>     (h3a : rejectOrRecover wl a b (C <<< B) K fuel T u0 = true)
+>     (h3b : ∀ idx < p - 1,
+>       let val := (u0 + 2 ^ p - ((u0 <<< (idx + 1)) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+>       rejectOrRecover wl a b (C <<< B) K fuel T val = true)
+>     (hu1 : u1 < 2 ^ p) (hu1_dvd : 2 ^ klen x 1 ∣ u1)
+>     (hu1_mod : 3 ^ (a + klen x 1) * u1 ≡ 2 ^ klen x 1 [MOD 2 ^ p])
+>     (hm2_pos : 1 ≤ klen x 2) (hm3_pos : 1 ≤ klen x 3)
+>     (hmaxS3 : klen x 1 + klen x 2 + klen x 3 ≤ maxS3) (hmaxS3p : maxS3 ≤ p)
+>     (hq1 : 1 ≤ q1) (hq12 : q1 < q2) (hq23 : q2 < q3) (hq34 : q3 < q4)
+>     (hG1 : q1 + klen x 1 ≤ logC0) (hq4L : L ≤ q4) (hs2q2 : p ≤ klen x 1 + klen x 2 + q2)
+>     (hres0 : ∀ E u0' u1' u2' u3', E ≤ D + q4 →
+>       3 ^ a * u0' ≡ 1 [MOD 2 ^ E] →
+>       3 ^ (a + klen x 1) * u1' ≡ 2 ^ klen x 1 [MOD 2 ^ E] →
+>       3 ^ (a + klen x 1 + klen x 2) * u2' ≡ 2 ^ (klen x 1 + klen x 2) [MOD 2 ^ E] →
+>       3 ^ (a + klen x 1 + klen x 2 + klen x 3) * u3' ≡
+>         2 ^ (klen x 1 + klen x 2 + klen x 3) [MOD 2 ^ E] →
+>       3 ^ (klen x 0 - a) * r + u0' * 2 ^ q1 + u1' * 2 ^ q2 + u2' * 2 ^ q3 + u3' * 2 ^ q4 ≡
+>         u0' + u1' * 2 ^ q1 + u2' * 2 ^ q2 + u3' * 2 ^ q3 [MOD 2 ^ E])
+>     (hp : p = D + L)
+>     (hok3c :
+>       let m1 := klen x 1
+>       let x0 := (u0 + 2 ^ p - u1) &&& (2 ^ p - 1)
+>       let l1hi := min (p - m1 - 1) (logC0 - m1)
+>       (if l1hi == 0 then true
+>        else
+>          let v := (((2 ^ l1hi) - 1) <<< (p - l1hi)) <<< w
+>          checkBoth (x0 <<< w) v w aTop kDiff aShared needA1 ||
+>          (List.range l1hi).all fun idx =>
+>            let val := (u0 + 2 ^ p - ((x0 <<< (idx + 1)) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+>            rejectOrRecover wl a b (C <<< B) K fuel T val) = true)
+>     (hok3d :
+>       let m1 := klen x 1
+>       let x0 := (u0 + 2 ^ p - u1) &&& (2 ^ p - 1)
+>       let s2d := 2 * p + 2
+>       (if p ≤ m1 + 2 then true
+>        else
+>          let n3d := p - m1 - 2
+>          let rowS := fastStripes s2d p &&& ((2 ^ (n3d * s2d)) - 1)
+>          let rowS1 := fastStripes (s2d + 1) p &&& ((2 ^ (n3d * (s2d + 1))) - 1)
+>          let rowMask := rowS * (2 ^ p - 1)
+>          let z := ((rowS * x0 + rowS1 * (u1 <<< 1)) &&& rowMask) <<< w
+>          let v := ((rowS1 * (((2 ^ n3d) - 1) <<< (p - n3d))) &&& rowMask) <<< w
+>          checkBoth z v w aTop kDiff aShared needA1 ||
+>          (List.range n3d).all fun i2 =>
+>            let d2 := i2 + 1
+>            let X := (x0 + ((u1 <<< d2) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+>            let lh := min (p - m1 - d2 - 1) (logC0 - m1)
+>            (List.range lh).all fun i1 =>
+>              let val := (u0 + 2 ^ p - ((X <<< (i1 + 1)) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+>              rejectOrRecover wl a b (C <<< B) K fuel T val) = true) :
+>     RunBridge.count 5 x ≤ K ∨ x ∈ wl := by
+>   set k := klen x 0
+>   set m1 := klen x 1
+>   set m2 := klen x 2
+>   set m3 := klen x 3
+>   set x0 := (u0 + 2 ^ p - u1) &&& (2 ^ p - 1)
+>   have hx0_lt : x0 < 2 ^ p := by unfold x0; rw [Nat.and_two_pow_sub_one_eq_mod]; exact Nat.mod_lt _ (Nat.two_pow_pos _)
+>   obtain ⟨u2, hu2_lt, hu2_dvd, hu2_mod⟩ := exists_stepC_u hu1 hu1_dvd hu1_mod (m1 + m2)
+>     (by omega) (by omega)
+>   obtain ⟨u3, hu3_lt, hu3_dvd, hu3_mod⟩ := exists_stepC_u hu2_lt hu2_dvd hu2_mod (m1 + m2 + m3)
+>     (by omega) (by omega)
+>   have hcongP := hres0 p u0 u1 u2 u3 (by omega) hu0_mod hu1_mod
+>     (by rwa [← add_assoc] at hu2_mod)
+>     (by rwa [← add_assoc, ← add_assoc] at hu3_mod)
+>   have hu2q2 : u2 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu2_dvd hs2q2
+>   have hu2q3 : u2 * 2 ^ q3 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu2_dvd (by omega)
+>   have hu3q3 : u3 * 2 ^ q3 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu3_dvd (by omega)
+>   have hu3q4 : u3 * 2 ^ q4 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu3_dvd (by omega)
+>   have hno23 : 3 ^ (k - a) * r + u0 * 2 ^ q1 + u1 * 2 ^ q2 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+>     have hL := ((hu2q3.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1 + u1 * 2 ^ q2)).add hu3q4)
+>     have hR := ((hu2q2.add_left (u0 + u1 * 2 ^ q1)).add hu3q3)
+>     rw [add_zero, add_zero] at hL hR
+>     exact hL.symm.trans (hcongP.trans hR)
+>   have hneed_simple : needA1 = 0 → T ≤ u0 % 2 ^ (p - w) := by
+>     intro h0; have hn := hneed h0; rw [show p - w = bT by omega]; split at hn <;> omega
+>   have hpw : p - w = bT := by omega
+>   by_cases h3a_c : p ≤ q1
+>   · -- Subcase 3a: `z ≡ u0 [MOD 2^p]`
+>     have hq1u0 : u0 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] :=
+>       Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 h3a_c) u0)
+>     have hq1u1 : u1 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] :=
+>       Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 h3a_c) u1)
+>     have hq2u1 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] :=
+>       Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 (by omega)) u1)
+>     have hzu0 : 3 ^ (k - a) * r ≡ u0 [MOD 2 ^ p] := by
+>       have hL := (hq1u0.add_left (3 ^ (k - a) * r)).add hq2u1
+>       have hR := hq1u1.add_left u0
+>       rw [add_zero, add_zero] at hL; rw [add_zero] at hR
+>       exact hL.symm.trans (hno23.trans hR)
+>     have hu0_eq : u0 = 3 ^ (k - a) * r := by
+>       change (3 ^ (k - a) * r) % 2 ^ p = u0 % 2 ^ p at hzu0
+>       rw [Nat.mod_eq_of_lt (hzT.trans_lt hTp), Nat.mod_eq_of_lt hu0] at hzu0
+>       exact hzu0.symm
+>     exact rejectOrRecover_sound h3a ha hb hr_odd hxr hx hu0_eq hzT
+>   · by_cases h3b_c : p ≤ m1 + q1
+>     · -- Subcase 3b: `z + u0 * 2^q1 ≡ u0 [MOD 2^p]`
+>       have hu1q1 : u1 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd h3b_c
+>       have hu1q2 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd (by omega)
+>       have hred : 3 ^ (k - a) * r + u0 * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+>         have hL := hu1q2.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1)
+>         have hR := hu1q1.add_left u0
+>         rw [add_zero] at hL hR
+>         exact hL.symm.trans (hno23.trans hR)
+>       have hok := h3b (q1 - 1) (by omega)
+>       rw [Nat.sub_add_cancel hq1] at hok
+>       have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := u0) (l1 := q1) (dvd_refl _) le_rfl
+>       have hveq := val_eq_z hzT hTp hv.1 hv.2 hred
+>       exact rejectOrRecover_sound hok ha hb hr_odd hxr hx hveq hzT
+>     · have hx0_mod : x0 + u1 ≡ u0 [MOD 2 ^ p] := sub_mod_add_five hu1.le
+>       by_cases h3c_c : p ≤ m1 + q2
+>       · -- Subcase 3c: `z + x0 * 2^q1 ≡ u0 [MOD 2^p]`
+>         have hu1q2 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd h3c_c
+>         have h3c : 3 ^ (k - a) * r + x0 * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+>           have h1 : 3 ^ (k - a) * r + u0 * 2 ^ q1 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+>             have hL := hu1q2.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1)
+>             rw [add_zero] at hL; exact hL.symm.trans hno23
+>           have h2 : (3 ^ (k - a) * r + x0 * 2 ^ q1) + u1 * 2 ^ q1 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+>             rw [add_assoc, ← add_mul]
+>             exact ((hx0_mod.mul_right (2 ^ q1)).add_left _).trans h1
+>           exact Nat.ModEq.add_right_cancel' (u1 * 2 ^ q1) h2
+>         dsimp only at hok3c
+>         set l1hi := min (p - m1 - 1) (logC0 - m1)
+>         have hl1hi_ne : (l1hi == 0) = false := by simp [l1hi]; omega
+>         simp only [hl1hi_ne, Bool.false_eq_true, ↓reduceIte, Bool.or_eq_true] at hok3c
+>         rcases hok3c with hcb | hex
+>         · have hval : ((((2 ^ l1hi) - 1) <<< (p - l1hi)) <<< w).testBit ((p - q1) + w) = true := by
+>             rw [Nat.testBit_shiftLeft, decide_eq_true (by omega), Bool.true_and, Nat.add_sub_cancel,
+>                 Nat.testBit_shiftLeft, decide_eq_true (by omega : p - l1hi ≤ p - q1), Bool.true_and,
+>                 Nat.testBit_two_pow_sub_one, decide_eq_true (by omega)]
+>           have hbits : ∀ i < w, (x0 <<< w).testBit ((p - q1) + i) =
+>               (((x0 <<< q1) % 2 ^ p) >>> (p - w)).testBit i :=
+>             fun i hi => readBit_0d_five (by omega) (by omega) hi
+>           exact False.elim (checkBoth_reject_five hu0 haTop_gt hkDiff (hpw ▸ hTbT)
+>             (hpw ▸ haEq) hs1 hs2 hneed_simple hz0 hzT hcb hval hbits h3c)
+>         · simp only [List.all_eq_true, List.mem_range] at hex
+>           have hcheck := hex (q1 - 1) (by omega)
+>           rw [Nat.sub_add_cancel hq1] at hcheck
+>           have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := x0) (l1 := q1) (dvd_refl _) le_rfl
+>           have hveq := val_eq_z hzT hTp hv.1 hv.2 h3c
+>           exact rejectOrRecover_sound hcheck ha hb hr_odd hxr hx hveq hzT
+>       · -- Subcase 3d: `z + (x0 + u1 * 2^d2) * 2^q1 ≡ u0 [MOD 2^p]`
+>         set d2 := q2 - q1
+>         have h3d : 3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+>           have h1 : (3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1) + u1 * 2 ^ q1 =
+>               3 ^ (k - a) * r + (x0 + u1) * 2 ^ q1 + u1 * 2 ^ q2 := by
+>             rw [show q2 = q1 + d2 by omega, pow_add]; ring
+>           have h2 : (3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1) + u1 * 2 ^ q1 ≡
+>               u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+>             rw [h1]
+>             exact (((hx0_mod.mul_right (2 ^ q1)).add_left _).add_right _).trans hno23
+>           exact Nat.ModEq.add_right_cancel' (u1 * 2 ^ q1) h2
+>         dsimp only at hok3d
+>         have hp_gt : ¬ p ≤ m1 + 2 := by omega
+>         simp only [hp_gt, ↓reduceIte, Bool.or_eq_true, fastStripes_eq] at hok3d
+>         set n3d := p - m1 - 2
+>         set s := 2 * p + 2
+>         rcases hok3d with hcb | hex
+>         · have hsh2 : ∀ e, 2 ^ e = 1 <<< e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
+>           rw [hsh2 (n3d * s), hsh2 (n3d * (s + 1)),
+>               stripes_mod s p n3d (by omega) (by omega),
+>               stripes_mod (s + 1) p n3d (by omega) (by omega)] at hcb
+>           set j2 := d2 - 1
+>           have hj2 : j2 < n3d := by omega
+>           have hbound : ∀ a0 < n3d, x0 + 2 * u1 * 2 ^ a0 < 2 ^ s := by
+>             intro a0 ha0
+>             have h1 : 2 * u1 * 2 ^ a0 ≤ 2 ^ p * 2 ^ p := by
+>               have ha' : 2 * 2 ^ a0 ≤ 2 ^ p := by
+>                 rw [← pow_succ']; exact Nat.pow_le_pow_right (by decide) (by omega)
+>               calc 2 * u1 * 2 ^ a0 = u1 * (2 * 2 ^ a0) := by ring
+>                 _ ≤ 2 ^ p * 2 ^ p := Nat.mul_le_mul hu1.le ha'
+>             have hpow : 2 ^ s = 4 * (2 ^ p * 2 ^ p) := by unfold s; rw [pow_add, two_mul, pow_add]; ring
+>             have hpos : 0 < 2 ^ p := Nat.two_pow_pos _
+>             have hpos2 : 2 ^ p ≤ 2 ^ p * 2 ^ p := Nat.le_mul_of_pos_right _ hpos
+>             nlinarith
+>           set vUnit := ((2 ^ n3d) - 1) <<< (p - n3d)
+>           have hval : (((stripes (s + 1) n3d * vUnit) &&& (stripes s n3d * (2 ^ p - 1))) <<< w).testBit
+>               (s * j2 + (p - q1) + w) = true := by
+>             rw [Nat.testBit_shiftLeft, decide_eq_true (by omega), Bool.true_and, Nat.add_sub_cancel,
+>                 Nat.testBit_and]
+>             have hmask : (stripes s n3d * (2 ^ p - 1)).testBit (s * j2 + (p - q1)) = true := by
+>               have hlt : 2 ^ p - 1 < 2 ^ s := by
+>                 have := Nat.pow_le_pow_right (by decide : 0 < 2) (show p ≤ s by omega)
+>                 have := Nat.two_pow_pos p; omega
+>               rw [stripes_mul_testBit hj2 (by omega) hlt, Nat.testBit_two_pow_sub_one,
+>                   decide_eq_true (by omega)]
+>             rw [hmask, Bool.and_true]
+>             have hvu_lt : vUnit < 2 ^ p := by
+>               unfold vUnit; rw [Nat.shiftLeft_eq]
+>               have := Nat.mul_lt_mul_of_pos_right (Nat.sub_lt (Nat.two_pow_pos n3d) Nat.zero_lt_one)
+>                 (Nat.two_pow_pos (p - n3d))
+>               rwa [← pow_add, show n3d + (p - n3d) = p by omega] at this
+>             have hvb : ∀ a0 < n3d, 0 + vUnit * 2 ^ a0 < 2 ^ s := fun a0 ha0 => by
+>               simp only [zero_add]
+>               have ha' : 2 ^ a0 < 2 ^ p := Nat.pow_lt_pow_right (by decide) (by omega)
+>               have hpow : 2 ^ s = 4 * (2 ^ p * 2 ^ p) := by unfold s; rw [pow_add, two_mul, pow_add]; ring
+>               have : vUnit * 2 ^ a0 < 2 ^ p * 2 ^ p := Nat.mul_lt_mul'' hvu_lt ha'
+>               nlinarith
+>             have hex2 := PackedTriple.extract (w := s) (p := n3d) (x := 0) (v := vUnit)
+>               hj2 (by omega : p - q1 < s) hvb
+>             simp only [lanes, mul_zero, zero_add] at hex2
+>             rw [hex2, ← Nat.shiftLeft_eq]
+>             unfold vUnit
+>             rw [Nat.testBit_shiftLeft, decide_eq_true (by omega : j2 ≤ p - q1), Bool.true_and,
+>                 Nat.testBit_shiftLeft, decide_eq_true (by omega : p - n3d ≤ p - q1 - j2), Bool.true_and,
+>                 Nat.testBit_two_pow_sub_one, decide_eq_true (by omega)]
+>           have h2j : 2 * u1 * 2 ^ j2 = u1 * 2 ^ d2 := by
+>             rw [mul_comm 2 u1, mul_assoc, ← pow_succ', show j2 + 1 = d2 by omega]
+>           have hbits : ∀ i < w,
+>               (((stripes s n3d * x0 + stripes (s + 1) n3d * (u1 <<< 1)) &&&
+>                 (stripes s n3d * (2 ^ p - 1))) <<< w).testBit (s * j2 + (p - q1) + i) =
+>               ((((x0 + u1 * 2 ^ d2) <<< q1) % 2 ^ p) >>> (p - w)).testBit i := by
+>             intro i hi; rw [← h2j]
+>             exact readBit_1d_five hj2 hq1 (by omega) (by omega) hi hbound
+>           exact False.elim (checkBoth_reject_five hu0 haTop_gt hkDiff (hpw ▸ hTbT)
+>             (hpw ▸ haEq) hs1 hs2 hneed_simple hz0 hzT hcb hval hbits h3d)
+>         · simp only [List.all_eq_true, List.mem_range] at hex
+>           have hcheck := hex (d2 - 1) (by omega) (q1 - 1) (by omega)
+>           rw [show d2 - 1 + 1 = d2 by omega, Nat.sub_add_cancel hq1] at hcheck
+>           set X := (x0 + ((u1 <<< d2) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+>           have hX_mod : X ≡ x0 + u1 * 2 ^ d2 [MOD 2 ^ p] := by
+>             unfold X; simp only [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+>             exact (Nat.mod_modEq _ _).trans ((Nat.mod_modEq _ _).add_left x0)
+>           have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := X) (l1 := q1) (dvd_refl _) le_rfl
+>           have h3d' : 3 ^ (k - a) * r + X * 2 ^ q1 ≡ u0 [MOD 2 ^ p] :=
+>             ((hX_mod.mul_right (2 ^ q1)).add_left _).trans h3d
+>           have hveq := val_eq_z hzT hTp hv.1 hv.2 h3d'
+>           exact rejectOrRecover_sound hcheck ha hb hr_odd hxr hx hveq hzT
+4345,4512c4586,4590
+<         have hq4L : L ≤ q4 := by omega
+<         have hs2q2 : p ≤ m1 + m2 + q2 := by omega
+<         obtain ⟨u2, hu2_lt, hu2_dvd, hu2_mod⟩ := exists_stepC_u hu1 hu1_dvd hu1_mod (m1 + m2)
+<           (by omega) (by omega)
+<         obtain ⟨u3, hu3_lt, hu3_dvd, hu3_mod⟩ := exists_stepC_u hu2_lt hu2_dvd hu2_mod (m1 + m2 + m3)
+<           (by omega) (by omega)
+<         have hcongP := hres0 p u0 u1 u2 u3 (by omega) hu0_mod hu1_mod
+<           (by rwa [← add_assoc] at hu2_mod)
+<           (by rwa [← add_assoc, ← add_assoc] at hu3_mod)
+<         have hu2q2 : u2 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu2_dvd hs2q2
+<         have hu2q3 : u2 * 2 ^ q3 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu2_dvd (by omega)
+<         have hu3q3 : u3 * 2 ^ q3 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu3_dvd (by omega)
+<         have hu3q4 : u3 * 2 ^ q4 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu3_dvd (by omega)
+<         have hno23 : 3 ^ (k - a) * r + u0 * 2 ^ q1 + u1 * 2 ^ q2 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+<           have hL := ((hu2q3.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1 + u1 * 2 ^ q2)).add hu3q4)
+<           have hR := ((hu2q2.add_left (u0 + u1 * 2 ^ q1)).add hu3q3)
+<           rw [add_zero, add_zero] at hL hR
+<           exact hL.symm.trans (hcongP.trans hR)
+<         have hneed_simple : needA1 = 0 → T ≤ u0 % 2 ^ (p - w) := by
+<           intro h0; have hn := hneed h0; rw [show p - w = bT by omega]; split at hn <;> omega
+<         have hpw : p - w = bT := by omega
+<         by_cases h3a_c : p ≤ q1
+<         · -- Subcase 3a: `z ≡ u0 [MOD 2^p]`
+<           have hq1u0 : u0 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] :=
+<             Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 h3a_c) u0)
+<           have hq1u1 : u1 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] :=
+<             Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 h3a_c) u1)
+<           have hq2u1 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] :=
+<             Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (pow_dvd_pow 2 (by omega)) u1)
+<           have hzu0 : 3 ^ (k - a) * r ≡ u0 [MOD 2 ^ p] := by
+<             have hL := (hq1u0.add_left (3 ^ (k - a) * r)).add hq2u1
+<             have hR := hq1u1.add_left u0
+<             rw [add_zero, add_zero] at hL; rw [add_zero] at hR
+<             exact hL.symm.trans (hno23.trans hR)
+<           have hu0_eq : u0 = 3 ^ (k - a) * r := by
+<             change (3 ^ (k - a) * r) % 2 ^ p = u0 % 2 ^ p at hzu0
+<             rw [Nat.mod_eq_of_lt (hzT.trans_lt hTp), Nat.mod_eq_of_lt hu0] at hzu0
+<             exact hzu0.symm
+<           exact rejectOrRecover_sound h3a ha hb hr_odd hxr hx hu0_eq hzT
+<         · by_cases h3b_c : p ≤ m1 + q1
+<           · -- Subcase 3b: `z + u0 * 2^q1 ≡ u0 [MOD 2^p]`
+<             have hu1q1 : u1 * 2 ^ q1 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd h3b_c
+<             have hu1q2 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd (by omega)
+<             have hred : 3 ^ (k - a) * r + u0 * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+<               have hL := hu1q2.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1)
+<               have hR := hu1q1.add_left u0
+<               rw [add_zero] at hL hR
+<               exact hL.symm.trans (hno23.trans hR)
+<             have hok := h3b (q1 - 1) (by omega)
+<             rw [Nat.sub_add_cancel hq1] at hok
+<             have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := u0) (l1 := q1) (dvd_refl _) le_rfl
+<             have hveq := val_eq_z hzT hTp hv.1 hv.2 hred
+<             exact rejectOrRecover_sound hok ha hb hr_odd hxr hx hveq hzT
+<           · have hx0_mod : x0 + u1 ≡ u0 [MOD 2 ^ p] := sub_mod_add_five hu1.le
+<             by_cases h3c_c : p ≤ m1 + q2
+<             · -- Subcase 3c: `z + x0 * 2^q1 ≡ u0 [MOD 2^p]`
+<               have hu1q2 : u1 * 2 ^ q2 ≡ 0 [MOD 2 ^ p] := zero_term_pow hu1_dvd h3c_c
+<               have h3c : 3 ^ (k - a) * r + x0 * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+<                 have h1 : 3 ^ (k - a) * r + u0 * 2 ^ q1 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+<                   have hL := hu1q2.add_left (3 ^ (k - a) * r + u0 * 2 ^ q1)
+<                   rw [add_zero] at hL; exact hL.symm.trans hno23
+<                 have h2 : (3 ^ (k - a) * r + x0 * 2 ^ q1) + u1 * 2 ^ q1 ≡ u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+<                   rw [add_assoc, ← add_mul]
+<                   exact ((hx0_mod.mul_right (2 ^ q1)).add_left _).trans h1
+<                 exact Nat.ModEq.add_right_cancel' (u1 * 2 ^ q1) h2
+<               set l1hi := min (p - m1 - 1) (logC0 - m1)
+<               have hl1hi_ne : (l1hi == 0) = false := by simp [l1hi]; omega
+<               simp only [hl1hi_ne, Bool.false_eq_true, ↓reduceIte, Bool.or_eq_true] at hok3c
+<               rcases hok3c with hcb | hex
+<               · have hval : ((((1 <<< l1hi) - 1) <<< (p - l1hi)) <<< w).testBit ((p - q1) + w) = true := by
+<                   rw [Nat.testBit_shiftLeft, decide_eq_true (by omega), Bool.true_and, Nat.add_sub_cancel,
+<                       Nat.testBit_shiftLeft, decide_eq_true (by omega : p - l1hi ≤ p - q1), Bool.true_and,
+<                       Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow_sub_one, decide_eq_true (by omega)]
+<                 have hbits : ∀ i < w, (x0 <<< w).testBit ((p - q1) + i) =
+<                     (((x0 <<< q1) % 2 ^ p) >>> (p - w)).testBit i :=
+<                   fun i hi => readBit_0d_five (by omega) (by omega) hi
+<                 exact False.elim (checkBoth_reject_five hu0 haTop_gt hkDiff (hpw ▸ hTbT)
+<                   (hpw ▸ haEq) hs1 hs2 hneed_simple hz0 hzT hcb hval hbits h3c)
+<               · simp only [List.all_eq_true, List.mem_range] at hex
+<                 have hcheck := hex (q1 - 1) (by omega)
+<                 rw [Nat.sub_add_cancel hq1] at hcheck
+<                 have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := x0) (l1 := q1) (dvd_refl _) le_rfl
+<                 have hveq := val_eq_z hzT hTp hv.1 hv.2 h3c
+<                 exact rejectOrRecover_sound hcheck ha hb hr_odd hxr hx hveq hzT
+<             · -- Subcase 3d: `z + (x0 + u1 * 2^d2) * 2^q1 ≡ u0 [MOD 2^p]`
+<               set d2 := q2 - q1
+<               have h3d : 3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1 ≡ u0 [MOD 2 ^ p] := by
+<                 have h1 : (3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1) + u1 * 2 ^ q1 =
+<                     3 ^ (k - a) * r + (x0 + u1) * 2 ^ q1 + u1 * 2 ^ q2 := by
+<                   rw [show q2 = q1 + d2 by omega, pow_add]; ring
+<                 have h2 : (3 ^ (k - a) * r + (x0 + u1 * 2 ^ d2) * 2 ^ q1) + u1 * 2 ^ q1 ≡
+<                     u0 + u1 * 2 ^ q1 [MOD 2 ^ p] := by
+<                   rw [h1]
+<                   exact (((hx0_mod.mul_right (2 ^ q1)).add_left _).add_right _).trans hno23
+<                 exact Nat.ModEq.add_right_cancel' (u1 * 2 ^ q1) h2
+<               have hp_gt : ¬ p ≤ m1 + 2 := by omega
+<               simp only [hp_gt, ↓reduceIte, Bool.or_eq_true, fastStripes_eq] at hok3d
+<               set n3d := p - m1 - 2
+<               set s := 2 * p + 2
+<               rcases hok3d with hcb | hex
+<               · rw [stripes_mod s p n3d (by omega) (by omega),
+<                     stripes_mod (s + 1) p n3d (by omega) (by omega)] at hcb
+<                 set j2 := d2 - 1
+<                 have hj2 : j2 < n3d := by omega
+<                 have hbound : ∀ a0 < n3d, x0 + 2 * u1 * 2 ^ a0 < 2 ^ s := by
+<                   intro a0 ha0
+<                   have h1 : 2 * u1 * 2 ^ a0 ≤ 2 ^ p * 2 ^ p := by
+<                     have ha' : 2 * 2 ^ a0 ≤ 2 ^ p := by
+<                       rw [← pow_succ']; exact Nat.pow_le_pow_right (by decide) (by omega)
+<                     calc 2 * u1 * 2 ^ a0 = u1 * (2 * 2 ^ a0) := by ring
+<                       _ ≤ 2 ^ p * 2 ^ p := Nat.mul_le_mul hu1.le ha'
+<                   have hpow : 2 ^ s = 4 * (2 ^ p * 2 ^ p) := by unfold s; rw [pow_add, two_mul, pow_add]; ring
+<                   have hpos : 0 < 2 ^ p := Nat.two_pow_pos _
+<                   have hpos2 : 2 ^ p ≤ 2 ^ p * 2 ^ p := Nat.le_mul_of_pos_right _ hpos
+<                   nlinarith
+<                 set vUnit := ((1 <<< n3d) - 1) <<< (p - n3d)
+<                 have hval : (((stripes (s + 1) n3d * vUnit) &&& (stripes s n3d * (2 ^ p - 1))) <<< w).testBit
+<                     (s * j2 + (p - q1) + w) = true := by
+<                   rw [Nat.testBit_shiftLeft, decide_eq_true (by omega), Bool.true_and, Nat.add_sub_cancel,
+<                       Nat.testBit_and]
+<                   have hmask : (stripes s n3d * (2 ^ p - 1)).testBit (s * j2 + (p - q1)) = true := by
+<                     have hlt : 2 ^ p - 1 < 2 ^ s := by
+<                       have := Nat.pow_le_pow_right (by decide : 0 < 2) (show p ≤ s by omega)
+<                       have := Nat.two_pow_pos p; omega
+<                     rw [stripes_mul_testBit hj2 (by omega) hlt, Nat.testBit_two_pow_sub_one,
+<                         decide_eq_true (by omega)]
+<                   rw [hmask, Bool.and_true]
+<                   have hvu_lt : vUnit < 2 ^ p := by
+<                     unfold vUnit; rw [Nat.shiftLeft_eq, Nat.shiftLeft_eq, one_mul]
+<                     have := Nat.mul_lt_mul_of_pos_right (Nat.sub_lt (Nat.two_pow_pos n3d) Nat.zero_lt_one)
+<                       (Nat.two_pow_pos (p - n3d))
+<                     rwa [← pow_add, show n3d + (p - n3d) = p by omega] at this
+<                   have hvb : ∀ a0 < n3d, 0 + vUnit * 2 ^ a0 < 2 ^ s := fun a0 ha0 => by
+<                     simp only [zero_add]
+<                     have ha' : 2 ^ a0 < 2 ^ p := Nat.pow_lt_pow_right (by decide) (by omega)
+<                     have hpow : 2 ^ s = 4 * (2 ^ p * 2 ^ p) := by unfold s; rw [pow_add, two_mul, pow_add]; ring
+<                     have : vUnit * 2 ^ a0 < 2 ^ p * 2 ^ p := Nat.mul_lt_mul'' hvu_lt ha'
+<                     nlinarith
+<                   have hex2 := PackedTriple.extract (w := s) (p := n3d) (x := 0) (v := vUnit)
+<                     hj2 (by omega : p - q1 < s) hvb
+<                   simp only [lanes, mul_zero, zero_add] at hex2
+<                   rw [hex2, ← Nat.shiftLeft_eq]
+<                   unfold vUnit
+<                   rw [Nat.testBit_shiftLeft, decide_eq_true (by omega : j2 ≤ p - q1), Bool.true_and,
+<                       Nat.testBit_shiftLeft, decide_eq_true (by omega : p - n3d ≤ p - q1 - j2), Bool.true_and,
+<                       Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow_sub_one, decide_eq_true (by omega)]
+<                 have h2j : 2 * u1 * 2 ^ j2 = u1 * 2 ^ d2 := by
+<                   rw [mul_comm 2 u1, mul_assoc, ← pow_succ', show j2 + 1 = d2 by omega]
+<                 have hbits : ∀ i < w,
+<                     (((stripes s n3d * x0 + stripes (s + 1) n3d * (u1 <<< 1)) &&&
+<                       (stripes s n3d * (2 ^ p - 1))) <<< w).testBit (s * j2 + (p - q1) + i) =
+<                     ((((x0 + u1 * 2 ^ d2) <<< q1) % 2 ^ p) >>> (p - w)).testBit i := by
+<                   intro i hi; rw [← h2j]
+<                   exact readBit_1d_five hj2 hq1 (by omega) (by omega) hi hbound
+<                 exact False.elim (checkBoth_reject_five hu0 haTop_gt hkDiff (hpw ▸ hTbT)
+<                   (hpw ▸ haEq) hs1 hs2 hneed_simple hz0 hzT hcb hval hbits h3d)
+<               · simp only [List.all_eq_true, List.mem_range] at hex
+<                 have hcheck := hex (d2 - 1) (by omega) (q1 - 1) (by omega)
+<                 rw [show d2 - 1 + 1 = d2 by omega, Nat.sub_add_cancel hq1] at hcheck
+<                 set X := (x0 + ((u1 <<< d2) &&& (2 ^ p - 1))) &&& (2 ^ p - 1)
+<                 have hX_mod : X ≡ x0 + u1 * 2 ^ d2 [MOD 2 ^ p] := by
+<                   unfold X; simp only [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+<                   exact (Nat.mod_modEq _ _).trans ((Nat.mod_modEq _ _).add_left x0)
+<                 have hv := exact_val_mod_five (E := p) (M := 2 ^ p) (u0 := u0) (X := X) (l1 := q1) (dvd_refl _) le_rfl
+<                 have h3d' : 3 ^ (k - a) * r + X * 2 ^ q1 ≡ u0 [MOD 2 ^ p] :=
+<                   ((hX_mod.mul_right (2 ^ q1)).add_left _).trans h3d
+<                 have hveq := val_eq_z hzT hTp hv.1 hv.2 h3d'
+<                 exact rejectOrRecover_sound hcheck ha hb hr_odd hxr hx hveq hzT
+---
+>         have hsh : ∀ e, (1 <<< e) = 2 ^ e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
+>         simp only [hsh] at hok3c hok3d
+>         exact subcases_3abcd_sound hx ha hb hr_odd hxr hz0 hzT hTp hTbT hbTp hw_eq haTop_gt hkDiff
+>           haEq hs1 hs2 hneed hu0 hu0_mod h3a h3b hu1 hu1_dvd hu1_mod hm2_pos hm3_pos hmaxS3 hmaxS3p
+>           hq1 hq12 hq23 hq34 (by omega) (by omega) (by omega) hres0 hp hok3c hok3d
+4525a4604,4683
+> 
+> /-- Per-`(group i, m1)` 5-run clearance proposition (supports mixing `m1`-slices and `m2`-slices). -/
+> def FiveM1Cleared (wl : List ℕ) (C B K G P2 P3 P4 i m1 : ℕ) : Prop :=
+>   ∀ {x : ℕ}, x % 2 = 1 → x < C * 2 ^ B →
+>     i * B / G + 1 ≤ klen x 0 → klen x 0 ≤ (i + 1) * B / G →
+>     klen x 1 = m1 →
+>     klen x 0 + klen x 1 ≤ P2 →
+>     klen x 0 + klen x 1 + klen x 2 ≤ P3 →
+>     klen x 0 + klen x 1 + klen x 2 + klen x 3 ≤ P4 →
+>     RunBridge.count 5 x ≤ K ∨ x ∈ wl
+> 
+> /-- Assemble `FiveGroupCleared` from per-`m1` clearances covering `[1, P2 - a]`. -/
+> theorem fiveGroupCleared_of_m1 {wl : List ℕ} {C B K G P2 P3 P4 i : ℕ}
+>     (hm1s : ∀ m1, 1 ≤ m1 → m1 ≤ P2 - (i * B / G + 1) → FiveM1Cleared wl C B K G P2 P3 P4 i m1) :
+>     FiveGroupCleared wl C B K G P2 P3 P4 i := by
+>   intro x hx hxs ha hb hp2 hp3 hp4
+>   have hm1_pos : 1 ≤ klen x 1 := (FullModulus.block_data hx 1).1
+>   exact hm1s (klen x 1) hm1_pos (by omega) hx hxs ha hb rfl hp2 hp3 hp4
+> 
+> /-- Prove `FiveM1Cleared` from `groupFiveHeader` plus a single covering `groupFiveSlice`. -/
+> theorem fiveM1Cleared_of_m1_slice {wl : List ℕ} {C c3 B K L G P2 P3 P4 fuel batchLog i m1 m1Start len : ℕ}
+>     (hhdr : groupFiveHeader wl C c3 B K L G P2 P3 P4 fuel i = true)
+>     (hlo : m1Start ≤ m1) (hhi : m1 < m1Start + len)
+>     (hsl : groupFiveSlice wl C c3 B K L G P2 P3 P4 fuel batchLog i m1Start len = true) :
+>     FiveM1Cleared wl C B K G P2 P3 P4 i m1 := by
+>   intro x hx_odd hxs ha hb hm1_eq hp2 hp3 hp4
+>   by_cases hcnt : RunBridge.count 5 x ≤ K
+>   · exact .inl hcnt
+>   · have hsum5 : K + 1 ≤ klen x 0 + klen x 1 + klen x 2 + klen x 3 + klen x 4 := by
+>       have hce := RunBridge.count_eq hx_odd 5 0
+>       rw [start_zero] at hce
+>       simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hce
+>       omega
+>     have hab : ¬ (i + 1) * B / G < i * B / G + 1 := by omega
+>     have hlen0 : (len == 0) = false := by simp; omega
+>     unfold groupFiveHeader at hhdr
+>     simp only [hab, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+>       List.mem_range] at hhdr
+>     obtain ⟨⟨⟨hL4, hC, hbB, hbH, hP23, hP34, hP4p, hbTp, hw0, hw, haTop, hkDiff,
+>       hTp, hTD4, hTbT, hguard, hs2, hu0_lt, hu0_mod⟩, h3a⟩, h3b⟩ := hhdr
+>     unfold groupFiveSlice at hsl
+>     simp only [hab, hlen0, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at hsl
+>     obtain ⟨hsl_c, hloop⟩ := hsl
+>     simp only [decide_eq_true_eq] at hsl_c
+>     obtain ⟨hlim, hm1_pos_s, hu1_mod⟩ := hsl_c
+>     have hsh : ∀ e, (1 <<< e) = 2 ^ e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
+>     simp only [hsh] at hP4p hbTp hw0 hw haTop hkDiff hTp hTD4 hTbT hguard hs2 hu0_lt hu0_mod
+>     simp only [hsh] at h3a h3b hlim hu1_mod hloop
+>     set a := i * B / G + 1
+>     set b := (i + 1) * B / G
+>     set D := K + 1 - b
+>     set p := D + L
+>     set T := C * 3 ^ (b - a) * 2 ^ (B - b)
+>     set bT := T.log2 + 1
+>     set gGuard := findGuard bT T
+>     set u0 := FullModulus.inverse (3 ^ a) p (p.log2 + 1)
+>     have hu0_mod' : 3 ^ a * u0 ≡ 1 [MOD 2 ^ p] := hu0_mod
+>     set inv := FullModulus.inverse (3 ^ (a + m1Start)) p (p.log2 + 1)
+>     set u1_0 := (inv <<< m1Start) &&& (2 ^ p - 1)
+>     have hu1_eq : u1_0 = (inv * 2 ^ m1Start) % 2 ^ p := by
+>       unfold u1_0; rw [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+>     have hu1_lt : u1_0 < 2 ^ p := by rw [hu1_eq]; exact Nat.mod_lt _ (Nat.two_pow_pos p)
+>     have hu1_dvd : 2 ^ m1Start ∣ u1_0 := by
+>       rw [hu1_eq]
+>       exact (Nat.dvd_mod_iff (pow_dvd_pow 2 (by omega : m1Start ≤ p))).mpr (dvd_mul_left _ _)
+>     have hu1_mod' : 3 ^ (a + m1Start) * u1_0 ≡ 2 ^ m1Start [MOD 2 ^ p] := hu1_mod
+>     have hDb : D + b = K + 1 := by unfold D; omega
+>     have hneed : (if gGuard ≤ bT then if 5 * 2 ^ (bT - gGuard) + T ≤ u0 % 2 ^ bT then 0 else 1
+>         else if T ≤ u0 % 2 ^ bT then 0 else 1) = 0 →
+>         (if gGuard ≤ bT then 5 * 2 ^ (bT - gGuard) + T ≤ u0 % 2 ^ bT else T ≤ u0 % 2 ^ bT) := by
+>       intro h0
+>       by_cases hg : gGuard ≤ bT
+>       · simp only [hg, ↓reduceIte] at h0 ⊢
+>         by_contra hlt; simp only [hlt, ↓reduceIte] at h0; exact Nat.one_ne_zero h0
+>       · simp only [hg, ↓reduceIte] at h0 ⊢
+>         by_contra hlt; simp only [hlt, ↓reduceIte] at h0; exact Nat.one_ne_zero h0
+>     exact loopM1Five_sound hx_odd hC hxs ha hb hbB (hDb.symm ▸ hsum5) rfl hL4 rfl
+>       hTp hTD4 hTbT hbTp rfl haTop hkDiff rfl rfl hs2 hguard hneed hu0_lt hu0_mod' h3a h3b rfl rfl
+>       (by omega) (by omega) (by omega) hP4p
+>       len m1Start u1_0 (hm1_eq ▸ hlo) (hm1_eq ▸ hhi) (by omega) hu1_lt hu1_dvd hu1_mod' hloop
+4526a4685,4800
+> /-- Prove `FiveM1Cleared` from `groupFiveHeader`, `groupFiveM1Header`, and covering `m2`-slices
+> `groupFiveSliceM2` (caps every single theorem at `≤ 1 Gb` / `≤ 8 GB` Peak RSS). -/
+> theorem fiveM1Cleared_of_m2_slices {wl : List ℕ} {C c3 B K L G P2 P3 P4 fuel batchLog i m1 : ℕ}
+>     (hhdr : groupFiveHeader wl C c3 B K L G P2 P3 P4 fuel i = true)
+>     (hm1hdr : groupFiveM1Header wl C c3 B K L G P2 P3 P4 fuel i m1 = true)
+>     (hslices : ∀ m2, 1 ≤ m2 → m2 ≤ P3 - (i * B / G + 1) - m1 →
+>       ∃ m2Start m2Len, m2Start ≤ m2 ∧ m2 < m2Start + m2Len ∧
+>         groupFiveSliceM2 wl C c3 B K L G P2 P3 P4 fuel batchLog i m1 m2Start m2Len = true) :
+>     FiveM1Cleared wl C B K G P2 P3 P4 i m1 := by
+>   intro x hx_odd hxs ha hb hm1_eq hp2 hp3 hp4
+>   by_cases hcnt : RunBridge.count 5 x ≤ K
+>   · exact .inl hcnt
+>   · have hsum5 : K + 1 ≤ klen x 0 + klen x 1 + klen x 2 + klen x 3 + klen x 4 := by
+>       have hce := RunBridge.count_eq hx_odd 5 0
+>       rw [start_zero] at hce
+>       simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hce
+>       omega
+>     have hab : ¬ (i + 1) * B / G < i * B / G + 1 := by omega
+>     have hm1_pos : 1 ≤ klen x 1 := (FullModulus.block_data hx_odd 1).1
+>     have hm2_pos : 1 ≤ klen x 2 := (FullModulus.block_data hx_odd 2).1
+>     have hm3_pos : 1 ≤ klen x 3 := (FullModulus.block_data hx_odd 3).1
+>     unfold groupFiveHeader at hhdr
+>     simp only [hab, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+>       List.mem_range] at hhdr
+>     obtain ⟨⟨⟨hL4, hC, hbB, hbH, hP23, hP34, hP4p, hbTp, hw0, hw, haTop, hkDiff,
+>       hTp, hTD4, hTbT, hguard, hs2, hu0_lt, hu0_mod⟩, h3a⟩, h3b⟩ := hhdr
+>     have hsh : ∀ e, (1 <<< e) = 2 ^ e := fun e => by rw [Nat.shiftLeft_eq, one_mul]
+>     simp only [hsh] at hP4p hbTp hw0 hw haTop hkDiff hTp hTD4 hTbT hguard hs2 hu0_lt hu0_mod h3a h3b
+>     set a := i * B / G + 1
+>     set b := (i + 1) * B / G
+>     set D := K + 1 - b
+>     set p := D + L
+>     set T := C * 3 ^ (b - a) * 2 ^ (B - b)
+>     set bT := T.log2 + 1
+>     set gGuard := findGuard bT T
+>     set u0 := FullModulus.inverse (3 ^ a) p (p.log2 + 1)
+>     set logC0 := (B - b) + (485 * (b + c3) + 305) / 306
+>     have hu0_mod' : 3 ^ a * u0 ≡ 1 [MOD 2 ^ p] := hu0_mod
+>     have hDb : D + b = K + 1 := by unfold D; omega
+>     obtain ⟨r, q1, q2, q3, q4, hr_odd, hxr, hz0, hzT', hq1, hq12, hq23, hq34,
+>       hG1, hG2, hG3, hG4, hres0⟩ :=
+>       FiveRuns.five_condition (y := x) (j := 0) (H := D + b) hx_odd hC
+>         (by simpa [start_zero] using hxs) ha hb hbB (hDb.symm ▸ hsum5)
+>     rw [start_zero] at hxr
+>     simp only [zero_add] at hG1 hG2 hG3 hG4 hres0
+>     have hzT : 3 ^ (klen x 0 - a) * r ≤ T := hzT'
+>     have hDsub : D + b - b = D := by omega
+>     rw [hDsub] at hG4 hres0
+>     have hskip : ¬ logC0 < m1 + 1 := by unfold logC0; omega
+>     have hab_raw : ¬ (i + 1) * B / G < i * B / G + 1 := hab
+>     have hskip_raw : ¬ (B - (i + 1) * B / G) + (485 * ((i + 1) * B / G + c3) + 305) / 306 < m1 + 1 := hskip
+>     have hneed : (if gGuard ≤ bT then if 5 * 2 ^ (bT - gGuard) + T ≤ u0 % 2 ^ bT then 0 else 1
+>         else if T ≤ u0 % 2 ^ bT then 0 else 1) = 0 →
+>         (if gGuard ≤ bT then 5 * 2 ^ (bT - gGuard) + T ≤ u0 % 2 ^ bT else T ≤ u0 % 2 ^ bT) := by
+>       intro h0
+>       by_cases hg : gGuard ≤ bT
+>       · simp only [hg, ↓reduceIte] at h0 ⊢
+>         by_contra hlt; simp only [hlt, ↓reduceIte] at h0; exact Nat.one_ne_zero h0
+>       · simp only [hg, ↓reduceIte] at h0 ⊢
+>         by_contra hlt; simp only [hlt, ↓reduceIte] at h0; exact Nat.one_ne_zero h0
+>     by_cases hcase : q4 < L ∨ klen x 1 + klen x 2 + q2 < p
+>     · obtain ⟨m2Start, m2Len, hmlo, hmhi, hsl⟩ := hslices (klen x 2) hm2_pos (by omega)
+>       have hlen0 : (m2Len == 0) = false := by simp; omega
+>       unfold groupFiveSliceM2 at hsl
+>       simp only [hab_raw, hlen0, Bool.false_eq_true, hskip_raw, ↓reduceIte, Bool.and_eq_true] at hsl
+>       obtain ⟨hsl_c, hloop⟩ := hsl
+>       simp only [decide_eq_true_eq] at hsl_c
+>       obtain ⟨_, _, _, hlim2, hu1_mod, hu2_mod⟩ := hsl_c
+>       simp only [hsh] at hu1_mod hu2_mod hloop
+>       set inv1 := FullModulus.inverse (3 ^ (a + m1)) p (p.log2 + 1)
+>       set u1 := (inv1 <<< m1) &&& (2 ^ p - 1)
+>       have hu1_eq : u1 = (inv1 * 2 ^ m1) % 2 ^ p := by
+>         unfold u1; rw [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+>       have hu1_lt : u1 < 2 ^ p := by rw [hu1_eq]; exact Nat.mod_lt _ (Nat.two_pow_pos p)
+>       have hu1_mod' : 3 ^ (a + klen x 1) * u1 ≡ 2 ^ klen x 1 [MOD 2 ^ p] := hm1_eq.symm ▸ hu1_mod
+>       set inv2 := FullModulus.inverse (3 ^ (a + (m1 + m2Start))) p (p.log2 + 1)
+>       set u2_0 := (inv2 <<< (m1 + m2Start)) &&& (2 ^ p - 1)
+>       have hu2_eq : u2_0 = (inv2 * 2 ^ (m1 + m2Start)) % 2 ^ p := by
+>         unfold u2_0; rw [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+>       have hu2_lt : u2_0 < 2 ^ p := by rw [hu2_eq]; exact Nat.mod_lt _ (Nat.two_pow_pos p)
+>       have hu2_dvd : 2 ^ (klen x 1 + m2Start) ∣ u2_0 := by
+>         rw [hm1_eq, hu2_eq]
+>         exact (Nat.dvd_mod_iff (pow_dvd_pow 2 (by omega : m1 + m2Start ≤ p))).mpr (dvd_mul_left _ _)
+>       have hu2_mod' : 3 ^ (a + (klen x 1 + m2Start)) * u2_0 ≡ 2 ^ (klen x 1 + m2Start) [MOD 2 ^ p] :=
+>         hm1_eq.symm ▸ hu2_mod
+>       subst hm1_eq
+>       exact loopM2Five_sound ha hb hr_odd hxr hxs rfl hL4 hzT hTp hTD4 hTbT hbTp rfl haTop
+>         hkDiff rfl rfl hs2 hguard hneed hu0_lt hu1_lt rfl rfl hm3_pos (by omega) hP4p
+>         hq1 hq12 hq23 hq34 (by omega) hG2 hG3 hG4 hcase
+>         (fun E u2 u3 hE hEp hu2m hu3m =>
+>           hres0 E u0 u1 u2 u3 hE (hu0_mod'.of_dvd (pow_dvd_pow 2 hEp))
+>             (hu1_mod'.of_dvd (pow_dvd_pow 2 hEp))
+>             (by rwa [← add_assoc] at hu2m)
+>             (by rwa [← add_assoc, ← add_assoc] at hu3m))
+>         m2Len m2Start u2_0 hmlo hmhi (by omega) hu2_lt hu2_dvd hu2_mod' hloop
+>     · unfold groupFiveM1Header at hm1hdr
+>       simp only [hab_raw, hskip_raw, ↓reduceIte, Bool.and_eq_true] at hm1hdr
+>       obtain ⟨⟨h1c, hok3c⟩, hok3d⟩ := hm1hdr
+>       simp only [decide_eq_true_eq] at h1c
+>       obtain ⟨_, _, hu1_mod⟩ := h1c
+>       simp only [hsh] at hu1_mod hok3c hok3d
+>       set inv1 := FullModulus.inverse (3 ^ (a + m1)) p (p.log2 + 1)
+>       set u1 := (inv1 <<< m1) &&& (2 ^ p - 1)
+>       have hu1_eq : u1 = (inv1 * 2 ^ m1) % 2 ^ p := by
+>         unfold u1; rw [Nat.and_two_pow_sub_one_eq_mod, Nat.shiftLeft_eq]
+>       have hu1_lt : u1 < 2 ^ p := by rw [hu1_eq]; exact Nat.mod_lt _ (Nat.two_pow_pos p)
+>       have hu1_dvd : 2 ^ klen x 1 ∣ u1 := by
+>         rw [hm1_eq, hu1_eq]
+>         exact (Nat.dvd_mod_iff (pow_dvd_pow 2 (by omega : m1 ≤ p))).mpr (dvd_mul_left _ _)
+>       have hu1_mod' : 3 ^ (a + klen x 1) * u1 ≡ 2 ^ klen x 1 [MOD 2 ^ p] := hm1_eq.symm ▸ hu1_mod
+>       subst hm1_eq
+>       exact subcases_3abcd_sound hxs ha hb hr_odd hxr hz0 hzT hTp hTbT hbTp rfl haTop hkDiff
+>         rfl rfl hs2 hneed hu0_lt hu0_mod' h3a h3b hu1_lt hu1_dvd hu1_mod' hm2_pos hm3_pos
+>         (by omega) hP4p hq1 hq12 hq23 hq34 (by omega) (by omega) (by omega)
+>         hres0 rfl hok3c hok3d
+> 
+4675a4950,4952
+> #print axioms fiveGroupCleared_of_m1
+> #print axioms fiveM1Cleared_of_m1_slice
+> #print axioms fiveM1Cleared_of_m2_slices

@@ -1,0 +1,11 @@
+KERNEL ACCEPTED pos_K9
+KERNEL REJECTED neg_K9_143: (kernel) deterministic timeout
+KERNEL REJECTED neg_K9_N126: (kernel) declaration type mismatch, 'neg_K9_N126' has type
+  Collatz.FourRise.Region Collatz.FourRise.Size125.table 125 144 126 0 15625
+but it is expected to have type
+  Collatz.FourRise.Region Collatz.FourRise.Size125.table 126 144 126 0 15876
+KERNEL REJECTED neg_K9_cap: (kernel) declaration type mismatch, 'neg_K9_cap' has type
+  Collatz.FourRise.Cap 125 144
+but it is expected to have type
+  Collatz.FourRise.Cap 125 143
+'pos_K9' depends on axioms: [propext, Classical.choice, Quot.sound]

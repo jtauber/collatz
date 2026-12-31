@@ -1,0 +1,61 @@
+
+open Lean Elab Command Meta in
+/-- Pass 13: for the constants declared in the listed modules, counts by root namespace (private
+names mapped to their user names), every constant whose root is not `Collatz`, and every constant
+whose last component is a protected name. -/
+elab "#module_names_report " ms:ident* : command => do
+  let env ← getEnv
+  let prot : List String := ["T", "runs", "enters", "Cap", "count", "steps", "rise", "valley",
+    "next", "Plan", "reach_38", "Five74", "iterate", "upper", "check", "complete",
+    "complete_of_pair", "four125", "four203", "four333", "four532", "four852", "relaxed532",
+    "pair858_steps", "count_steps", "toCap", "Done", "PureDone", "Front", "Block", "LongPrefix",
+    "runs_ge_97_at_38", "runs_ge_98_at_38", "runs_ge_140_at_71", "runs_ge_141_at_71",
+    "two_more_of_532_852", "one_more_of_532", "soundMin", "checkPair", "cap2_of_checkPair"]
+  let mut byRoot : Std.HashMap Name Nat := {}
+  let mut nonCollatz : Array Name := #[]
+  let mut protHits : Array (Name × Name) := #[]
+  let mut total : Nat := 0
+  for m in ms do
+    let some idx := env.getModuleIdx? m.getId | throwError "no module {m.getId}"
+    for c in env.header.moduleData[idx.toNat]!.constNames do
+      total := total + 1
+      let c' := (privateToUserName? c).getD c
+      let r := c'.getRoot
+      byRoot := byRoot.insert r (byRoot.getD r 0 + 1)
+      if r != `Collatz then nonCollatz := nonCollatz.push c
+      match c' with
+      | .str _ s => if prot.contains s then protHits := protHits.push (c, m.getId)
+      | _ => pure ()
+  let roots := byRoot.toList.toArray.qsort (fun a b => a.1.toString < b.1.toString)
+  logInfo m!"MODULE-NAMES over {ms.size} modules: {total} constants; by root namespace: {roots.toList}"
+  logInfo m!"MODULE-NAMES non-Collatz constants ({nonCollatz.size}): {nonCollatz.toList}"
+  logInfo m!"MODULE-NAMES constants whose last component is protected ({protHits.size}):"
+  for (c, m) in protHits do
+    let ci ← getConstInfo c
+    logInfo m!"  {c} @{m} : {ci.type}"
+
+open Lean Elab Command Meta in
+/-- Pass 13: how many constants each listed module declares that are theorems produced by the
+window builders (last component `partN`, `dirN`, `partN_atK`, `dirN_atK`, `directory*`), with
+their type heads, so the emitted statement shapes can be checked. -/
+elab "#builder_outputs " ms:ident* : command => do
+  let env ← getEnv
+  let mut heads : Std.HashMap String Nat := {}
+  let mut n : Nat := 0
+  let mut nonThm : Array Name := #[]
+  for m in ms do
+    let some idx := env.getModuleIdx? m.getId | throwError "no module {m.getId}"
+    for c in env.header.moduleData[idx.toNat]!.constNames do
+      let c' := (privateToUserName? c).getD c
+      match c' with
+      | .str _ s =>
+        if s.startsWith "part" || s.startsWith "dir" || s.startsWith "directory" then
+          n := n + 1
+          let ci ← getConstInfo c
+          unless ci.isThm do nonThm := nonThm.push c
+          let h := match ci.type.getAppFn with
+            | .const k _ => k.toString
+            | _ => "other"
+          heads := heads.insert h (heads.getD h 0 + 1)
+      | _ => pure ()
+  logInfo m!"BUILDER-OUTPUTS over {ms.size} modules: {n} part/dir/directory constants; type heads {heads.toList}; non-theorems {nonThm.toList}"

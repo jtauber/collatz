@@ -1,0 +1,56 @@
+modules recorded 581 exit!=0: [] with warnings: [('RiseSource.Size532.Grid', '1')] with errors: []
+sum user 36594s (10.17h), sum sys 1085s (0.30h), user+sys 10.47 CPU-hours, sum of per-module wall 10.63h
+first start 12:18:01 last end 13:43:48
+heaviest by user+sys:
+  RiseSource.Size532.Fall320Part01                   user=   491.9s sys=    7.4s wall=   505.2s maxrss=  1.86GB
+  RiseSource.Size852.Fall2Part002                    user=   259.3s sys=    7.9s wall=   271.2s maxrss=  2.47GB
+  RiseSource.Size852.Fall2Part003                    user=   257.9s sys=    8.2s wall=   269.5s maxrss=  2.50GB
+  RiseSource.Size852.Fall2Part001                    user=   253.7s sys=    7.5s wall=   265.1s maxrss=  2.50GB
+  RiseSource.Size852.Fall2Part004                    user=   252.5s sys=    8.2s wall=   264.3s maxrss=  2.50GB
+  RiseSource.Size852.Fall9Part002                    user=   215.7s sys=    6.0s wall=   225.1s maxrss=  2.07GB
+  RiseSource.Size852.Fall9Part005                    user=   213.7s sys=    6.2s wall=   223.3s maxrss=  2.13GB
+  RiseSource.Size852.Fall9Part003                    user=   214.0s sys=    5.8s wall=   223.1s maxrss=  2.06GB
+  RiseSource.Size852.Fall9Part006                    user=   212.8s sys=    6.2s wall=   222.5s maxrss=  2.06GB
+  RiseSource.Size852.Fall9Part004                    user=   212.9s sys=    5.9s wall=   222.0s maxrss=  2.07GB
+  RiseSource.Size852.Fall9Part010                    user=   204.6s sys=    6.3s wall=   215.2s maxrss=  2.06GB
+  RiseSource.Size852.Fall9Part009                    user=   203.9s sys=    6.0s wall=   214.0s maxrss=  2.09GB
+  RiseSource.Size852.Fall9Part007                    user=   204.1s sys=    5.6s wall=   213.1s maxrss=  2.09GB
+  RiseSource.Size852.Fall9Part008                    user=   203.1s sys=    5.6s wall=   212.2s maxrss=  2.07GB
+  RiseSource.Size852.Fall9Part011                    user=   201.9s sys=    6.4s wall=   212.4s maxrss=  2.06GB
+largest peak RSS:
+  FullBounds                                         maxrss=  4.35GB foot=  0.76GB wall=    16.2s
+  Four532                                            maxrss=  3.96GB foot=  0.65GB wall=    10.2s
+  Pair858                                            maxrss=  3.60GB foot=  1.13GB wall=   123.9s
+  RiseSource.Size852.Fall2Part004                    maxrss=  2.50GB foot=  1.85GB wall=   264.3s
+  RiseSource.Size852.Fall2Part001                    maxrss=  2.50GB foot=  1.90GB wall=   265.1s
+  RiseSource.Size852.Fall2Part003                    maxrss=  2.50GB foot=  1.85GB wall=   269.5s
+  RiseSource.Size852.Fall2Part002                    maxrss=  2.47GB foot=  1.84GB wall=   271.2s
+  RiseSource.Size852.Fall585Part057                  maxrss=  2.20GB foot=  1.55GB wall=    67.8s
+  RiseSource.Size852.Fall9Part005                    maxrss=  2.13GB foot=  1.51GB wall=   223.3s
+  RiseSource.Size852.Fall9Part009                    maxrss=  2.09GB foot=  1.45GB wall=   214.0s
+by family (count, CPU-hours, max RSS GB):
+  RiseSource.Size852.Fall58                     n= 50 cpu=  1.18h maxrss= 1.34GB
+  RiseSource.Size852.Fall212                    n= 75 cpu=  1.18h maxrss= 1.25GB
+  RiseSource.Size852.Fall118                    n= 62 cpu=  1.10h maxrss= 1.29GB
+  RiseSource.Size852.Fall25                     n= 33 cpu=  1.09h maxrss= 1.56GB
+  RiseSource.Size852.Fall360                    n= 77 cpu=  1.03h maxrss= 1.36GB
+  RiseSource.Size852.Fall585                    n= 65 cpu=  0.97h maxrss= 2.20GB
+  RiseSource.Size852.Fall9                      n= 20 cpu=  0.87h maxrss= 2.13GB
+  RiseSource.Size532.Fall188                    n= 23 cpu=  0.50h maxrss= 1.84GB
+  RiseSource.Size532.Fall107                    n= 20 cpu=  0.49h maxrss= 1.84GB
+  RiseSource.Size532.Fall320                    n= 23 cpu=  0.47h maxrss= 1.86GB
+  RiseSource.Size852.Fall2                      n= 12 cpu=  0.45h maxrss= 2.50GB
+  RiseSource.Size532.Fall53                     n= 18 cpu=  0.43h maxrss= 1.90GB
+  RiseSource.Size532.Fall23                     n= 13 cpu=  0.31h maxrss= 1.85GB
+  RiseSource.Size532.Fall7                      n= 10 cpu=  0.21h maxrss= 1.84GB
+  RiseSource.Size532.Fall2                      n=  6 cpu=  0.08h maxrss= 1.78GB
+  Pair                                          n=  1 cpu=  0.03h maxrss= 3.60GB
+  RiseSource.Size852.Early                      n= 20 cpu=  0.03h maxrss= 1.20GB
+  RiseSource.Size532.Early                      n=  5 cpu=  0.01h maxrss= 1.18GB
+  RiseSource.Size852.Fall                       n=  8 cpu=  0.01h maxrss= 0.80GB
+  FullBounds                                    n=  1 cpu=  0.00h maxrss= 4.35GB
+  RiseSource.Size532.Fall                       n=  7 cpu=  0.00h maxrss= 1.17GB
+  Four                                          n=  1 cpu=  0.00h maxrss= 3.96GB
+  RiseSource.PureBridge                         n=  1 cpu=  0.00h maxrss= 1.54GB
+  RiseSource.StreamSound                        n=  1 cpu=  0.00h maxrss= 1.09GB
+  RiseSource.Size852.Boundary                   n=  1 cpu=  0.00h maxrss= 1.27GB

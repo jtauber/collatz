@@ -1,0 +1,2011 @@
+B 2 R 192 NB 5 threads 2 verify 0
+prefixes 2 type1 1 type2 1 type3 0 type4 0 type5 0
+slow cmp 0 z5 0 t4exh 0 exact_sims 2 verified 0
+max 4
+count 4:1 3:1 2:0
+hist 3:1 4:1
+rec 4 1 2 3 1 1 1
+rec 3 2 1 1 1 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1736704
+B 3 R 192 NB 5 threads 2 verify 0
+prefixes 4 type1 1 type2 2 type3 1 type4 0 type5 0
+slow cmp 0 z5 0 t4exh 0 exact_sims 4 verified 0
+max 5
+count 5:1 4:1 3:0
+hist 4:1 5:1
+rec 5 1 3 1 1 2 1
+rec 4 2 2 3 1 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1720320
+B 4 R 192 NB 5 threads 2 verify 0
+prefixes 8 type1 1 type2 3 type3 3 type4 1 type5 0
+slow cmp 0 z5 0 t4exh 0 exact_sims 7 verified 0
+max 6
+count 6:1 5:2 4:0
+hist 5:2 6:1
+rec 6 1 4 4 1 3 1
+rec 5 3 1 1 3 1 1
+rec 5 2 3 1 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 5 R 192 NB 5 threads 2 verify 0
+prefixes 16 type1 1 type2 4 type3 6 type4 4 type5 1
+slow cmp 0 z5 0 t4exh 0 exact_sims 11 verified 0
+max 8
+count 8:2 7:0 6:1
+hist 6:1 8:2
+rec 8 3 2 1 5 1 1
+rec 8 1 5 1 1 1 2
+rec 6 2 4 4 1 3 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 6 R 192 NB 5 threads 2 verify 0
+prefixes 31 type1 1 type2 5 type3 10 type4 10 type5 5
+slow cmp 0 z5 0 t4exh 0 exact_sims 16 verified 0
+max 11
+count 11:1 10:0 9:0
+hist 7:3 8:3 11:1
+rec 11 1 6 3 2 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 7 R 192 NB 5 threads 2 verify 0
+prefixes 57 type1 1 type2 6 type3 15 type4 20 type5 15
+slow cmp 0 z5 0 t4exh 0 exact_sims 22 verified 0
+max 12
+count 12:1 11:1 10:1
+hist 8:5 9:2 10:1 11:1 12:1
+rec 12 3 4 1 2 1 6
+rec 11 2 6 3 2 1 3
+rec 10 2 5 3 2 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 8 R 192 NB 5 threads 2 verify 0
+prefixes 99 type1 1 type2 7 type3 21 type4 35 type5 35
+slow cmp 0 z5 0 t4exh 0 exact_sims 29 verified 0
+max 12
+count 12:2 11:3 10:4
+hist 9:7 10:4 11:3 12:2
+rec 12 4 4 1 2 1 6
+rec 12 3 5 2 1 1 6
+rec 11 5 3 1 2 1 6
+rec 11 3 5 1 5 3 1
+rec 11 2 6 3 2 1 3
+rec 10 5 2 1 2 1 6
+rec 10 3 4 1 5 3 1
+rec 10 2 5 3 2 1 3
+rec 10 1 8 5 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 9 R 192 NB 5 threads 2 verify 0
+prefixes 163 type1 1 type2 8 type3 28 type4 56 type5 70
+slow cmp 0 z5 0 t4exh 0 exact_sims 37 verified 0
+max 12
+count 12:3 11:7 10:11
+hist 10:11 11:7 12:3
+rec 12 3 2 1 6 2 4
+rec 12 5 4 1 2 1 6
+rec 12 4 5 2 1 1 6
+rec 11 4 1 1 6 2 4
+rec 11 5 3 1 2 1 6
+rec 11 5 4 2 1 1 6
+rec 11 3 5 1 5 3 1
+rec 11 3 6 2 4 3 1
+rec 11 2 6 3 2 1 3
+rec 11 1 9 1 1 1 1
+rec 10 5 2 1 2 1 6
+rec 10 3 2 3 7 1 1
+rec 10 5 3 2 1 1 6
+rec 10 4 4 1 3 1 3
+rec 10 3 4 1 5 3 1
+rec 10 4 4 3 1 2 5
+rec 10 3 5 2 4 3 1
+rec 10 3 5 3 2 1 3
+rec 10 2 5 4 3 1 2
+rec 10 3 6 1 3 2 1
+rec 10 2 8 5 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 10 R 192 NB 5 threads 2 verify 0
+prefixes 256 type1 1 type2 9 type3 36 type4 84 type5 126
+slow cmp 0 z5 0 t4exh 0 exact_sims 46 verified 0
+max 15
+count 15:1 14:0 13:2
+hist 11:12 12:7 13:2 15:1
+rec 15 3 3 1 6 1 6
+rec 13 5 3 1 2 2 8
+rec 13 5 6 1 1 1 6
+time wall 0.000 user 0.001 sys 0.001 maxrss 1736704
+B 11 R 192 NB 5 threads 2 verify 0
+prefixes 386 type1 1 type2 10 type3 45 type4 120 type5 210
+slow cmp 0 z5 0 t4exh 0 exact_sims 56 verified 0
+max 18
+count 18:1 17:0 16:0
+hist 12:12 13:5 14:2 15:3 18:1
+rec 18 1 11 1 1 2 6
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 12 R 192 NB 5 threads 2 verify 0
+prefixes 562 type1 1 type2 11 type3 55 type4 165 type5 330
+slow cmp 0 z5 0 t4exh 0 exact_sims 67 verified 0
+max 21
+count 21:1 20:0 19:0
+hist 13:10 14:9 15:5 16:1 17:1 18:1 21:1
+rec 21 1 12 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 13 R 192 NB 5 threads 2 verify 0
+prefixes 794 type1 1 type2 12 type3 66 type4 220 type5 495
+slow cmp 0 z5 0 t4exh 0 exact_sims 79 verified 0
+max 21
+count 21:1 20:1 19:0
+hist 14:15 15:13 16:7 17:3 18:2 20:1 21:1
+rec 21 2 12 4 6 1 3
+rec 20 2 11 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 14 R 192 NB 5 threads 2 verify 0
+prefixes 1093 type1 1 type2 13 type3 78 type4 286 type5 715
+slow cmp 0 z5 0 t4exh 0 exact_sims 92 verified 0
+max 21
+count 21:1 20:2 19:1
+hist 15:22 16:12 17:5 18:6 19:1 20:2 21:1
+rec 21 2 12 4 6 1 3
+rec 20 2 11 4 6 1 3
+rec 20 1 14 3 4 1 2
+rec 19 2 10 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 15 R 192 NB 5 threads 2 verify 0
+prefixes 1471 type1 1 type2 14 type3 91 type4 364 type5 1001
+slow cmp 0 z5 0 t4exh 0 exact_sims 106 verified 0
+max 21
+count 21:1 20:5 19:2
+hist 16:27 17:15 18:9 19:2 20:5 21:1
+rec 21 2 12 4 6 1 3
+rec 20 5 3 3 4 3 13
+rec 20 3 7 1 12 1 1
+rec 20 3 11 1 5 2 4
+rec 20 2 11 4 6 1 3
+rec 20 2 14 3 4 1 2
+rec 19 3 10 4 6 1 3
+rec 19 2 13 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 16 R 192 NB 5 threads 2 verify 0
+prefixes 1941 type1 1 type2 15 type3 105 type4 455 type5 1365
+slow cmp 0 z5 0 t4exh 0 exact_sims 121 verified 0
+max 22
+count 22:1 21:1 20:8
+hist 17:30 18:17 19:7 20:8 21:1 22:1
+rec 22 3 6 6 10 4 6
+rec 21 2 12 4 6 1 3
+rec 20 5 3 3 4 3 13
+rec 20 3 7 1 12 1 1
+rec 20 3 8 2 11 1 1
+rec 20 3 9 3 6 2 5
+rec 20 3 11 1 5 2 4
+rec 20 3 11 4 6 1 3
+rec 20 3 12 2 4 2 4
+rec 20 2 14 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 17 R 192 NB 5 threads 2 verify 0
+prefixes 2517 type1 1 type2 16 type3 120 type4 560 type5 1820
+slow cmp 0 z5 0 t4exh 0 exact_sims 137 verified 0
+max 22
+count 22:2 21:6 20:17
+hist 18:28 19:20 20:17 21:6 22:2
+rec 22 4 3 1 10 3 9
+rec 22 3 6 6 10 4 6
+rec 21 5 1 1 3 1 17
+rec 21 3 3 1 17 1 1
+rec 21 3 5 6 10 4 6
+rec 21 3 6 4 11 2 4
+rec 21 4 10 4 2 5 9
+rec 21 3 12 4 6 1 3
+rec 20 5 1 1 8 2 11
+rec 20 3 2 1 17 1 1
+rec 20 5 3 3 4 3 13
+rec 20 3 3 4 13 3 4
+rec 20 5 4 1 1 3 15
+rec 20 3 4 6 10 4 6
+rec 20 3 7 1 12 1 1
+rec 20 3 7 3 7 1 6
+rec 20 3 8 2 11 1 1
+rec 20 3 9 3 6 2 5
+rec 20 4 9 4 2 5 9
+rec 20 3 10 1 8 1 2
+rec 20 3 11 1 5 2 4
+rec 20 3 11 4 6 1 3
+rec 20 4 12 1 2 2 6
+rec 20 3 12 2 4 2 4
+rec 20 2 14 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 18 R 192 NB 5 threads 2 verify 0
+prefixes 3214 type1 1 type2 17 type3 136 type4 680 type5 2380
+slow cmp 0 z5 0 t4exh 0 exact_sims 154 verified 0
+max 24
+count 24:2 23:1 22:7
+hist 19:40 20:27 21:14 22:7 23:1 24:2
+rec 24 5 8 1 3 1 13
+rec 24 1 18 3 1 1 5
+rec 23 5 7 1 3 1 13
+rec 22 5 3 1 10 3 9
+rec 22 5 3 3 8 2 11
+rec 22 4 4 2 9 3 9
+rec 22 3 6 6 10 4 6
+rec 22 3 10 3 9 1 3
+rec 22 3 11 1 6 2 5
+rec 22 3 12 1 5 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 19 R 192 NB 5 threads 2 verify 0
+prefixes 4048 type1 1 type2 18 type3 153 type4 816 type5 3060
+slow cmp 0 z5 0 t4exh 0 exact_sims 172 verified 0
+max 24
+count 24:5 23:4 22:15
+hist 20:51 21:28 22:15 23:4 24:5
+rec 24 5 8 1 3 1 13
+rec 24 5 9 2 2 1 13
+rec 24 3 11 1 12 6 1
+rec 24 3 15 3 2 2 7
+rec 24 2 18 3 1 1 5
+rec 23 5 7 1 3 1 13
+rec 23 5 8 2 2 1 13
+rec 23 5 10 1 6 1 7
+rec 23 2 17 3 1 1 5
+rec 22 5 2 3 3 1 17
+rec 22 5 2 3 5 5 15
+rec 22 5 3 1 10 3 9
+rec 22 5 3 3 8 2 11
+rec 22 5 4 1 10 1 8
+rec 22 5 4 2 9 3 9
+rec 22 5 6 1 3 1 13
+rec 22 5 6 1 8 1 8
+rec 22 3 6 6 10 4 6
+rec 22 3 8 4 9 1 5
+rec 22 3 10 3 9 1 3
+rec 22 4 11 1 6 2 5
+rec 22 4 12 1 5 1 5
+rec 22 3 12 2 5 2 5
+rec 22 3 13 2 4 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 20 R 192 NB 5 threads 2 verify 0
+prefixes 5036 type1 1 type2 19 type3 171 type4 969 type5 3876
+slow cmp 0 z5 0 t4exh 0 exact_sims 191 verified 0
+max 26
+count 26:1 25:0 24:9
+hist 21:53 22:34 23:19 24:9 26:1
+rec 26 5 6 1 1 2 19
+rec 24 5 1 1 11 1 12
+rec 24 5 4 1 3 2 17
+rec 24 5 8 1 3 1 13
+rec 24 5 9 2 2 1 13
+rec 24 3 11 1 12 6 1
+rec 24 3 12 2 11 6 1
+rec 24 3 15 3 2 2 7
+rec 24 3 17 1 3 1 4
+rec 24 2 18 3 1 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 21 R 192 NB 5 threads 2 verify 0
+prefixes 6196 type1 1 type2 20 type3 190 type4 1140 type5 4845
+slow cmp 0 z5 0 t4exh 0 exact_sims 211 verified 0
+max 27
+count 27:1 26:2 25:4
+hist 22:62 23:31 24:23 25:4 26:2 27:1
+rec 27 3 7 4 19 4 1
+rec 26 5 6 1 1 2 19
+rec 26 3 18 1 7 1 1
+rec 25 5 5 1 1 2 19
+rec 25 5 5 1 11 1 9
+rec 25 3 13 5 7 7 5
+rec 25 3 15 3 8 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 22 R 192 NB 6 threads 2 verify 0
+prefixes 7547 type1 1 type2 21 type3 210 type4 1330 type5 5985
+slow cmp 0 z5 0 t4exh 0 exact_sims 232 verified 0
+max 28
+count 28:1 27:4 26:6
+hist 23:60 24:43 25:10 26:6 27:4 28:1
+rec 28 3 3 1 19 2 6
+rec 27 3 2 1 19 2 6
+rec 27 5 3 1 6 1 18
+rec 27 5 4 1 10 2 13
+rec 27 3 7 4 19 4 1
+rec 26 5 3 5 11 1 12
+rec 26 5 6 1 1 2 19
+rec 26 3 6 4 19 4 1
+rec 26 3 7 1 14 1 5
+rec 26 3 18 1 7 1 1
+rec 26 3 19 2 6 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 23 R 192 NB 6 threads 2 verify 0
+prefixes 9109 type1 1 type2 22 type3 231 type4 1540 type5 7315
+slow cmp 0 z5 0 t4exh 0 exact_sims 254 verified 0
+max 30
+count 30:1 29:5 28:4
+hist 24:70 25:27 26:15 27:8 28:4 29:5 30:1
+rec 30 5 7 1 5 1 18
+rec 29 5 1 1 14 1 14
+rec 29 5 6 1 5 1 18
+rec 29 3 6 1 18 2 5
+rec 29 3 14 1 14 1 1
+rec 29 4 17 1 3 6 9
+rec 28 3 3 1 19 2 6
+rec 28 3 4 2 18 2 6
+rec 28 3 13 1 14 1 1
+rec 28 4 16 1 3 6 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 24 R 192 NB 6 threads 2 verify 0
+prefixes 10903 type1 1 type2 23 type3 253 type4 1771 type5 8855
+slow cmp 0 z5 0 t4exh 0 exact_sims 277 verified 0
+max 31
+count 31:1 30:2 29:11
+hist 25:61 26:31 27:15 28:12 29:11 30:2 31:1
+rec 31 5 3 3 14 1 14
+rec 30 5 7 1 5 1 18
+rec 30 5 8 2 4 1 18
+rec 29 5 1 1 14 1 14
+rec 29 5 2 2 13 1 14
+rec 29 5 6 1 5 1 18
+rec 29 3 6 1 18 2 5
+rec 29 5 7 1 13 1 9
+rec 29 5 7 2 4 1 18
+rec 29 3 7 2 17 2 5
+rec 29 3 14 1 14 1 1
+rec 29 3 15 2 13 1 1
+rec 29 4 17 1 3 6 9
+rec 29 4 18 2 2 6 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 25 R 192 NB 6 threads 2 verify 0
+prefixes 12951 type1 1 type2 24 type3 276 type4 2024 type5 10626
+slow cmp 0 z5 0 t4exh 0 exact_sims 301 verified 0
+max 32
+count 32:1 31:3 30:3
+hist 26:74 27:39 28:23 29:15 30:3 31:3 32:1
+rec 32 3 9 1 18 1 5
+rec 31 5 3 3 14 1 14
+rec 31 5 7 1 7 5 17
+rec 31 3 8 1 18 1 5
+rec 30 5 2 3 14 1 14
+rec 30 5 7 1 5 1 18
+rec 30 5 8 2 4 1 18
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 26 R 192 NB 6 threads 2 verify 0
+prefixes 15276 type1 1 type2 25 type3 300 type4 2300 type5 12650
+slow cmp 0 z5 0 t4exh 0 exact_sims 326 verified 0
+max 36
+count 36:1 35:0 34:0
+hist 27:78 28:48 29:21 30:7 31:7 32:2 36:1
+rec 36 1 26 3 1 2 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 27 R 192 NB 6 threads 2 verify 0
+prefixes 17902 type1 1 type2 26 type3 325 type4 2600 type5 14950
+slow cmp 0 z5 0 t4exh 0 exact_sims 352 verified 0
+max 36
+count 36:2 35:1 34:1
+hist 28:91 29:44 30:26 31:12 32:4 34:1 35:1 36:2
+rec 36 5 5 1 2 1 29
+rec 36 2 26 3 1 2 9
+rec 35 2 25 3 1 2 9
+rec 34 3 23 3 3 1 8
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 28 R 192 NB 6 threads 2 verify 0
+prefixes 20854 type1 1 type2 27 type3 351 type4 2925 type5 17550
+slow cmp 0 z5 0 t4exh 0 exact_sims 379 verified 0
+max 36
+count 36:3 35:2 34:3
+hist 29:88 30:51 31:24 32:12 33:5 34:3 35:2 36:3
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 2 26 3 1 2 9
+rec 35 5 4 1 2 1 29
+rec 35 2 25 3 1 2 9
+rec 34 3 18 1 9 1 7
+rec 34 3 23 3 3 1 8
+rec 34 3 24 3 1 2 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 29 R 192 NB 6 threads 2 verify 0
+prefixes 24158 type1 1 type2 28 type3 378 type4 3276 type5 20475
+slow cmp 0 z5 0 t4exh 0 exact_sims 407 verified 0
+max 36
+count 36:3 35:4 34:7
+hist 30:105 31:53 32:25 33:14 34:7 35:4 36:3
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 2 26 3 1 2 9
+rec 35 5 4 1 2 1 29
+rec 35 5 5 2 1 1 29
+rec 35 5 18 1 1 3 16
+rec 35 3 25 3 1 2 9
+rec 34 5 3 1 2 1 29
+rec 34 4 5 1 22 2 7
+rec 34 5 9 1 12 1 13
+rec 34 4 18 1 9 1 7
+rec 34 3 19 2 8 1 7
+rec 34 3 23 3 3 1 8
+rec 34 4 24 3 1 2 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 30 R 192 NB 6 threads 2 verify 0
+prefixes 27841 type1 1 type2 29 type3 406 type4 3654 type5 23751
+slow cmp 0 z5 0 t4exh 0 exact_sims 436 verified 0
+max 38
+count 38:1 37:1 36:4
+hist 31:107 32:59 33:27 34:16 35:6 36:4 37:1 38:1
+rec 38 3 19 5 16 2 3
+rec 37 1 30 3 3 4 4
+rec 36 3 3 1 27 1 6
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 3 26 3 1 2 9
+time wall 0.000 user 0.001 sys 0.001 maxrss 1769472
+B 31 R 192 NB 6 threads 2 verify 0
+prefixes 31931 type1 1 type2 30 type3 435 type4 4060 type5 27405
+slow cmp 0 z5 0 t4exh 0 exact_sims 466 verified 0
+max 42
+count 42:1 41:0 40:0
+hist 32:133 33:59 34:31 35:16 36:8 37:4 38:3 42:1
+rec 42 5 8 1 18 2 16
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 32 R 192 NB 6 threads 2 verify 0
+prefixes 36457 type1 1 type2 31 type3 465 type4 4495 type5 31465
+slow cmp 0 z5 0 t4exh 0 exact_sims 497 verified 0
+max 42
+count 42:2 41:1 40:0
+hist 33:119 34:68 35:32 36:17 37:9 38:7 41:1 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+time wall 0.000 user 0.001 sys 0.001 maxrss 1753088
+B 33 R 192 NB 6 threads 2 verify 0
+prefixes 41449 type1 1 type2 32 type3 496 type4 4960 type5 35960
+slow cmp 0 z5 0 t4exh 0 exact_sims 529 verified 0
+max 42
+count 42:2 41:2 40:1
+hist 34:135 35:68 36:35 37:17 38:12 39:2 40:1 41:2 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 40 5 6 1 18 2 16
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 34 R 192 NB 6 threads 2 verify 0
+prefixes 46938 type1 1 type2 33 type3 528 type4 5456 type5 40920
+slow cmp 0 z5 0 t4exh 0 exact_sims 562 verified 0
+max 42
+count 42:2 41:2 40:5
+hist 35:139 36:64 37:35 38:18 39:6 40:5 41:2 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 40 5 6 1 18 2 16
+rec 40 3 6 1 31 3 3
+rec 40 5 7 1 5 4 28
+rec 40 5 7 2 17 2 16
+rec 40 5 18 1 7 1 15
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 35 R 192 NB 6 threads 2 verify 0
+prefixes 52956 type1 1 type2 34 type3 561 type4 5984 type5 46376
+slow cmp 0 z5 0 t4exh 0 exact_sims 596 verified 0
+max 43
+count 43:1 42:4 41:3
+hist 36:128 37:61 38:39 39:19 40:8 41:3 42:4 43:1
+rec 43 5 8 1 22 1 13
+rec 42 5 7 1 22 1 13
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 42 3 26 3 7 2 9
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 41 5 26 1 1 1 14
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 36 R 192 NB 6 threads 2 verify 0
+prefixes 59536 type1 1 type2 35 type3 595 type4 6545 type5 52360
+slow cmp 0 z5 0 t4exh 0 exact_sims 631 verified 0
+max 47
+count 47:1 46:1 45:0
+hist 37:131 38:68 39:36 40:20 41:12 42:6 43:4 46:1 47:1
+rec 47 3 6 3 27 3 14
+rec 46 4 5 3 27 3 14
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 37 R 192 NB 6 threads 2 verify 0
+prefixes 66712 type1 1 type2 36 type3 630 type4 7140 type5 58905
+slow cmp 0 z5 0 t4exh 0 exact_sims 667 verified 0
+max 47
+count 47:1 46:1 45:1
+hist 38:137 39:74 40:44 41:33 42:16 43:7 45:1 46:1 47:1
+rec 47 4 6 3 27 3 14
+rec 46 4 5 3 27 3 14
+rec 45 4 4 3 27 3 14
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 38 R 192 NB 6 threads 2 verify 0
+prefixes 74519 type1 1 type2 37 type3 666 type4 7770 type5 66045
+slow cmp 0 z5 0 t4exh 0 exact_sims 704 verified 0
+max 49
+count 49:1 48:2 47:1
+hist 39:174 40:97 41:69 42:30 43:13 44:1 45:1 46:1 47:1 48:2 49:1
+rec 49 3 22 4 16 1 11
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 47 4 6 3 27 3 14
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 39 R 192 NB 6 threads 2 verify 0
+prefixes 82993 type1 1 type2 38 type3 703 type4 8436 type5 73815
+slow cmp 0 z5 0 t4exh 0 exact_sims 742 verified 0
+max 50
+count 50:1 49:1 48:3
+hist 40:189 41:117 42:54 43:19 44:6 45:1 46:6 47:4 48:3 49:1 50:1
+rec 50 5 11 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 40 R 192 NB 6 threads 2 verify 0
+prefixes 92171 type1 1 type2 39 type3 741 type4 9139 type5 82251
+slow cmp 0 z5 0 t4exh 0 exact_sims 781 verified 0
+max 50
+count 50:1 49:2 48:4
+hist 41:215 42:103 43:40 44:16 45:8 46:13 47:7 48:4 49:2 50:1
+rec 50 5 11 7 5 3 34
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 48 5 9 7 5 3 34
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 41 R 192 NB 6 threads 2 verify 0
+prefixes 102091 type1 1 type2 40 type3 780 type4 9880 type5 91390
+slow cmp 0 z5 0 t4exh 0 exact_sims 821 verified 0
+max 50
+count 50:1 49:3 48:4
+hist 42:203 43:95 44:48 45:18 46:22 47:11 48:4 49:3 50:1
+rec 50 5 11 7 5 3 34
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 49 4 26 1 12 2 11
+rec 48 5 9 7 5 3 34
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 42 R 192 NB 6 threads 2 verify 0
+prefixes 112792 type1 1 type2 41 type3 820 type4 10660 type5 101270
+slow cmp 0 z5 0 t4exh 0 exact_sims 862 verified 0
+max 50
+count 50:2 49:4 48:8
+hist 43:210 44:95 45:43 46:40 47:17 48:8 49:4 50:2
+rec 50 5 11 7 5 3 34
+rec 50 5 18 4 3 2 29
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 49 5 26 1 12 2 11
+rec 49 4 27 2 11 2 11
+rec 48 5 7 1 6 2 35
+rec 48 5 9 7 5 3 34
+rec 48 5 11 1 21 2 16
+rec 48 5 17 1 20 3 11
+rec 48 4 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+rec 48 5 25 1 12 2 11
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 43 R 192 NB 7 threads 2 verify 0
+prefixes 124314 type1 1 type2 42 type3 861 type4 11480 type5 111930
+slow cmp 0 z5 0 t4exh 0 exact_sims 904 verified 0
+max 51
+count 51:2 50:5 49:6
+hist 44:207 45:103 46:79 47:36 48:17 49:6 50:5 51:2
+rec 51 5 11 1 22 2 18
+rec 51 3 19 1 28 4 4
+rec 50 5 11 7 5 3 34
+rec 50 5 12 1 21 1 17
+rec 50 5 12 4 19 2 19
+rec 50 3 18 1 28 4 4
+rec 50 5 18 4 3 2 29
+rec 49 5 10 7 5 3 34
+rec 49 5 16 5 10 4 23
+rec 49 5 17 4 3 2 29
+rec 49 4 22 4 16 1 11
+rec 49 5 26 1 12 2 11
+rec 49 5 27 2 11 2 11
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 44 R 192 NB 7 threads 2 verify 0
+prefixes 136698 type1 1 type2 43 type3 903 type4 12341 type5 123410
+slow cmp 0 z5 0 t4exh 0 exact_sims 947 verified 0
+max 53
+count 53:1 52:2 51:6
+hist 45:229 46:133 47:70 48:33 49:16 50:10 51:6 52:2 53:1
+rec 53 5 2 1 11 1 40
+rec 52 5 1 1 11 1 40
+rec 52 3 11 1 40 4 1
+rec 51 5 11 1 22 2 18
+rec 51 5 12 2 21 2 18
+rec 51 3 19 1 28 4 4
+rec 51 3 20 2 27 4 4
+rec 51 5 22 1 2 1 27
+rec 51 5 23 7 5 1 23
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 45 R 192 NB 7 threads 2 verify 0
+prefixes 149986 type1 1 type2 44 type3 946 type4 13244 type5 135751
+slow cmp 0 z5 0 t4exh 0 exact_sims 991 verified 0
+max 55
+count 55:1 54:0 53:2
+hist 46:254 47:132 48:65 49:30 50:21 51:10 52:5 53:2 55:1
+rec 55 3 38 4 6 2 11
+rec 53 5 2 1 11 1 40
+rec 53 5 3 2 10 1 40
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 46 R 192 NB 7 threads 2 verify 0
+prefixes 164221 type1 1 type2 45 type3 990 type4 14190 type5 148995
+slow cmp 0 z5 0 t4exh 0 exact_sims 1036 verified 0
+max 55
+count 55:1 54:1 53:4
+hist 47:260 48:128 49:56 50:35 51:17 52:8 53:4 54:1 55:1
+rec 55 3 38 4 6 2 11
+rec 54 3 37 4 6 2 11
+rec 53 5 2 1 11 1 40
+rec 53 5 3 2 10 1 40
+rec 53 3 36 4 6 2 11
+rec 53 1 46 3 6 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 47 R 192 NB 7 threads 2 verify 0
+prefixes 179447 type1 1 type2 46 type3 1035 type4 15180 type5 163185
+slow cmp 0 z5 0 t4exh 0 exact_sims 1082 verified 0
+max 60
+count 60:1 59:0 58:0
+hist 48:247 49:115 50:67 51:33 52:19 53:9 54:3 55:3 56:1 60:1
+rec 60 5 26 1 6 1 28
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 48 R 192 NB 7 threads 2 verify 0
+prefixes 195709 type1 1 type2 47 type3 1081 type4 16215 type5 178365
+slow cmp 0 z5 0 t4exh 0 exact_sims 1129 verified 0
+max 60
+count 60:2 59:2 58:1
+hist 49:242 50:127 51:69 52:39 53:21 54:6 55:6 56:1 58:1 59:2 60:2
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 25 1 6 1 28
+rec 59 3 36 5 20 2 3
+rec 58 5 24 1 6 1 28
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 49 R 192 NB 7 threads 2 verify 0
+prefixes 213053 type1 1 type2 48 type3 1128 type4 17296 type5 194580
+slow cmp 0 z5 0 t4exh 0 exact_sims 1177 verified 0
+max 60
+count 60:2 59:5 58:4
+hist 50:280 51:140 52:82 53:48 54:17 55:6 56:3 57:4 58:4 59:5 60:2
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 3 3 36 5 20
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 58 5 24 1 6 1 28
+rec 58 5 25 2 5 1 28
+rec 58 3 35 5 20 2 3
+rec 58 3 37 1 14 2 7
+time wall 0.000 user 0.001 sys 0.001 maxrss 1785856
+B 50 R 192 NB 7 threads 2 verify 0
+prefixes 231526 type1 1 type2 49 type3 1176 type4 18424 type5 211876
+slow cmp 0 z5 0 t4exh 0 exact_sims 1226 verified 0
+max 61
+count 61:1 60:3 59:7
+hist 51:307 52:180 53:99 54:37 55:21 56:9 57:10 58:8 59:7 60:3 61:1
+rec 61 5 3 1 30 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 3 3 36 5 20
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.000 user 0.002 sys 0.001 maxrss 1785856
+B 51 R 192 NB 7 threads 2 verify 0
+prefixes 251176 type1 1 type2 50 type3 1225 type4 19600 type5 230300
+slow cmp 0 z5 0 t4exh 0 exact_sims 1276 verified 0
+max 61
+count 61:2 60:6 59:10
+hist 52:360 53:176 54:79 55:43 56:22 57:21 58:11 59:10 60:6 61:2
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 60 5 2 1 30 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 1 1 30 2 28
+rec 59 5 3 3 36 5 20
+rec 59 5 7 1 25 1 27
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 30 2 28 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.000 user 0.002 sys 0.001 maxrss 1785856
+B 52 R 192 NB 7 threads 2 verify 0
+prefixes 272052 type1 1 type2 51 type3 1275 type4 20825 type5 249900
+slow cmp 0 z5 0 t4exh 0 exact_sims 1327 verified 0
+max 61
+count 61:2 60:7 59:13
+hist 53:331 54:143 55:92 56:48 57:29 58:19 59:13 60:7 61:2
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 60 5 2 1 30 2 28
+rec 60 5 3 2 29 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 1 1 30 2 28
+rec 59 5 2 2 29 2 28
+rec 59 5 3 3 36 5 20
+rec 59 5 7 1 25 1 27
+rec 59 5 8 2 24 1 27
+rec 59 5 19 4 3 1 37
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 30 2 28 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.000 user 0.002 sys 0.001 maxrss 1785856
+B 53 R 192 NB 7 threads 2 verify 0
+prefixes 294204 type1 1 type2 52 type3 1326 type4 22100 type5 270725
+slow cmp 0 z5 0 t4exh 0 exact_sims 1379 verified 0
+max 62
+count 62:2 61:5 60:11
+hist 54:309 55:190 56:92 57:45 58:30 59:18 60:11 61:5 62:2
+rec 62 4 7 8 35 5 20
+rec 62 3 39 3 14 1 9
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 61 4 6 8 35 5 20
+rec 61 4 24 1 26 5 11
+rec 61 3 29 3 27 1 5
+rec 60 5 2 1 30 2 28
+rec 60 5 3 2 29 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 1 8 1 25
+rec 60 5 27 2 5 1 28
+rec 60 5 27 3 21 1 12
+rec 60 3 28 3 27 1 5
+rec 60 5 36 1 2 1 22
+time wall 0.000 user 0.002 sys 0.001 maxrss 1785856
+B 54 R 192 NB 7 threads 2 verify 0
+prefixes 317683 type1 1 type2 53 type3 1378 type4 23426 type5 292825
+slow cmp 0 z5 0 t4exh 0 exact_sims 1432 verified 0
+max 63
+count 63:1 62:2 61:8
+hist 55:370 56:182 57:86 58:58 59:33 60:23 61:8 62:2 63:1
+rec 63 5 8 1 11 1 44
+rec 62 4 7 8 35 5 20
+rec 62 3 39 3 14 1 9
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 61 4 6 8 35 5 20
+rec 61 4 24 1 26 5 11
+rec 61 4 25 2 25 5 11
+rec 61 3 29 3 27 1 5
+rec 61 3 38 3 14 1 9
+rec 61 3 49 3 8 1 4
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 55 R 192 NB 7 threads 2 verify 0
+prefixes 342541 type1 1 type2 54 type3 1431 type4 24804 type5 316251
+slow cmp 0 z5 0 t4exh 0 exact_sims 1486 verified 0
+max 66
+count 66:1 65:0 64:0
+hist 56:357 57:186 58:113 59:64 60:37 61:10 62:3 63:2 66:1
+rec 66 5 27 1 21 2 18
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 56 R 192 NB 7 threads 2 verify 0
+prefixes 368831 type1 1 type2 55 type3 1485 type4 26235 type5 341055
+slow cmp 0 z5 0 t4exh 0 exact_sims 1541 verified 0
+max 66
+count 66:4 65:3 64:1
+hist 57:387 58:232 59:105 60:62 61:18 62:5 63:3 64:1 65:3 66:4
+rec 66 5 7 1 39 4 20
+rec 66 5 14 1 24 1 28
+rec 66 5 27 1 21 2 18
+rec 66 5 28 2 20 2 18
+rec 65 5 13 1 24 1 28
+rec 65 5 26 1 21 2 18
+rec 65 4 34 4 15 5 16
+rec 64 4 33 4 15 5 16
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 57 R 192 NB 7 threads 2 verify 0
+prefixes 396607 type1 1 type2 56 type3 1540 type4 27720 type5 367290
+slow cmp 0 z5 0 t4exh 0 exact_sims 1597 verified 0
+max 66
+count 66:8 65:8 64:6
+hist 58:443 59:204 60:109 61:45 62:18 63:11 64:6 65:8 66:8
+rec 66 5 6 1 20 7 40
+rec 66 5 7 1 39 4 20
+rec 66 5 8 2 38 4 20
+rec 66 5 14 1 24 1 28
+rec 66 5 15 2 23 1 28
+rec 66 5 23 1 11 2 32
+rec 66 5 27 1 21 2 18
+rec 66 5 28 2 20 2 18
+rec 65 5 6 1 39 4 20
+rec 65 5 13 1 24 1 28
+rec 65 5 14 2 23 1 28
+rec 65 5 21 1 1 1 43
+rec 65 5 22 1 11 2 32
+rec 65 5 26 1 21 2 18
+rec 65 5 27 2 20 2 18
+rec 65 4 34 4 15 5 16
+rec 64 5 12 1 24 1 28
+rec 64 5 20 1 12 1 32
+rec 64 5 25 1 21 2 18
+rec 64 5 31 1 1 1 32
+rec 64 4 33 4 15 5 16
+rec 64 5 41 1 8 1 15
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 58 R 192 NB 7 threads 2 verify 0
+prefixes 425924 type1 1 type2 57 type3 1596 type4 29260 type5 395010
+slow cmp 0 z5 0 t4exh 0 exact_sims 1654 verified 0
+max 72
+count 72:1 71:0 70:1
+hist 59:400 60:216 61:99 62:43 63:24 64:18 65:17 66:12 67:1 70:1 72:1
+rec 72 5 8 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 59 R 192 NB 7 threads 2 verify 0
+prefixes 456838 type1 1 type2 58 type3 1653 type4 30856 type5 424270
+slow cmp 0 z5 0 t4exh 0 exact_sims 1712 verified 0
+max 72
+count 72:1 71:1 70:1
+hist 60:445 61:225 62:106 63:51 64:32 65:28 66:15 67:2 69:1 70:1 71:1 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 60 R 192 NB 7 threads 2 verify 0
+prefixes 489406 type1 1 type2 59 type3 1711 type4 32509 type5 455126
+slow cmp 0 z5 0 t4exh 0 exact_sims 1771 verified 0
+max 72
+count 72:1 71:1 70:2
+hist 61:449 62:220 63:100 64:64 65:48 66:22 67:4 68:2 69:3 70:2 71:1 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 70 5 6 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 61 R 192 NB 7 threads 2 verify 0
+prefixes 523686 type1 1 type2 60 type3 1770 type4 34220 type5 487635
+slow cmp 0 z5 0 t4exh 0 exact_sims 1831 verified 0
+max 72
+count 72:1 71:2 70:6
+hist 62:425 63:209 64:135 65:86 66:31 67:13 68:9 69:3 70:6 71:2 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 71 3 46 1 18 1 7
+rec 70 5 6 4 21 3 43
+rec 70 5 10 1 13 1 47
+rec 70 5 14 1 36 1 20
+rec 70 3 22 3 43 1 5
+rec 70 5 38 1 18 1 14
+rec 70 3 45 1 18 1 7
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 62 R 192 NB 7 threads 2 verify 0
+prefixes 559737 type1 1 type2 61 type3 1830 type4 35990 type5 521855
+slow cmp 0 z5 0 t4exh 0 exact_sims 1892 verified 0
+max 74
+count 74:1 73:0 72:1
+hist 63:440 64:262 65:163 66:69 67:34 68:18 69:10 70:12 71:4 72:1 74:1
+rec 74 5 42 4 11 2 21
+rec 72 5 8 4 21 3 43
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 63 R 192 NB 7 threads 2 verify 0
+prefixes 597619 type1 1 type2 62 type3 1891 type4 37820 type5 557845
+slow cmp 0 z5 0 t4exh 0 exact_sims 1954 verified 0
+max 74
+count 74:1 73:2 72:3
+hist 64:537 65:299 66:131 67:72 68:36 69:21 70:17 71:5 72:3 73:2 74:1
+rec 74 5 42 4 11 2 21
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+rec 72 3 5 3 59 1 8
+rec 72 5 8 4 21 3 43
+rec 72 5 40 4 11 2 21
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 64 R 192 NB 7 threads 2 verify 0
+prefixes 637393 type1 1 type2 63 type3 1953 type4 39711 type5 595665
+slow cmp 0 z5 0 t4exh 0 exact_sims 2017 verified 0
+max 74
+count 74:1 73:2 72:5
+hist 65:572 66:256 67:144 68:72 69:37 70:26 71:12 72:5 73:2 74:1
+rec 74 5 42 4 11 2 21
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+rec 72 3 5 3 59 1 8
+rec 72 5 8 4 21 3 43
+rec 72 5 20 1 38 1 14
+rec 72 5 40 4 11 2 21
+rec 72 3 53 4 8 2 11
+time wall 0.001 user 0.002 sys 0.001 maxrss 1769472
+B 65 R 256 NB 8 threads 2 verify 0
+prefixes 679121 type1 1 type2 64 type3 2016 type4 41664 type5 635376
+slow cmp 0 z5 0 t4exh 0 exact_sims 2081 verified 0
+max 75
+count 75:1 74:2 73:2
+hist 66:520 67:282 68:131 69:68 70:48 71:24 72:9 73:2 74:2 75:1
+rec 75 3 45 1 19 1 11
+rec 74 5 42 4 11 2 21
+rec 74 4 44 1 19 1 11
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+time wall 0.001 user 0.002 sys 0.001 maxrss 1785856
+B 66 R 256 NB 8 threads 2 verify 0
+prefixes 722866 type1 1 type2 65 type3 2080 type4 43680 type5 677040
+slow cmp 0 z5 0 t4exh 0 exact_sims 2146 verified 0
+max 76
+count 76:2 75:4 74:6
+hist 67:543 68:255 69:138 70:93 71:42 72:17 73:7 74:6 75:4 76:2
+rec 76 5 5 1 49 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 4 1 49 1 22
+rec 75 4 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 3 46 2 18 1 11
+rec 74 5 22 1 40 1 12
+rec 74 5 37 3 14 3 23
+rec 74 5 42 4 11 2 21
+rec 74 5 44 1 19 1 11
+rec 74 3 45 1 27 2 2
+rec 74 4 45 2 18 1 11
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 67 R 256 NB 8 threads 2 verify 0
+prefixes 768692 type1 1 type2 66 type3 2145 type4 45760 type5 720720
+slow cmp 0 z5 0 t4exh 0 exact_sims 2212 verified 0
+max 76
+count 76:3 75:8 74:17
+hist 68:527 69:294 70:162 71:79 72:37 73:17 74:17 75:8 76:3
+rec 76 5 5 1 49 1 22
+rec 76 5 6 2 48 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 3 1 15 5 57
+rec 75 5 4 1 49 1 22
+rec 75 5 5 2 48 1 22
+rec 75 5 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 4 46 2 18 1 11
+rec 75 3 47 2 26 2 2
+rec 75 3 54 3 17 1 4
+rec 74 5 1 1 27 1 46
+rec 74 5 1 1 47 2 26
+rec 74 5 2 1 5 3 67
+rec 74 5 2 1 15 5 57
+rec 74 5 3 1 49 1 22
+rec 74 5 22 1 40 1 12
+rec 74 3 22 1 48 2 4
+rec 74 5 23 2 39 1 12
+rec 74 5 26 1 38 1 10
+rec 74 3 27 1 46 2 1
+rec 74 5 37 3 14 3 23
+rec 74 5 42 4 11 2 21
+rec 74 5 44 1 19 1 11
+rec 74 3 45 1 27 2 2
+rec 74 5 45 2 18 1 11
+rec 74 3 46 2 26 2 2
+rec 74 3 53 3 17 1 4
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 68 R 256 NB 8 threads 2 verify 0
+prefixes 816664 type1 1 type2 67 type3 2211 type4 47905 type5 766480
+slow cmp 0 z5 0 t4exh 0 exact_sims 2279 verified 0
+max 77
+count 77:1 76:4 75:11
+hist 69:576 70:296 71:143 72:81 73:43 74:32 75:11 76:4 77:1
+rec 77 5 4 3 27 1 46
+rec 76 5 3 3 27 1 46
+rec 76 5 5 1 49 1 22
+rec 76 5 6 2 48 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 2 3 47 2 26
+rec 75 5 3 1 15 5 57
+rec 75 5 4 1 49 1 22
+rec 75 5 4 2 14 5 57
+rec 75 5 5 2 48 1 22
+rec 75 4 39 5 21 3 15
+rec 75 5 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 5 46 2 18 1 11
+rec 75 3 47 2 26 2 2
+rec 75 3 54 3 17 1 4
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 69 R 256 NB 8 threads 2 verify 0
+prefixes 866848 type1 1 type2 68 type3 2278 type4 50116 type5 814385
+slow cmp 0 z5 0 t4exh 0 exact_sims 2347 verified 0
+max 80
+count 80:1 79:0 78:0
+hist 70:574 71:293 72:150 73:83 74:53 75:17 76:6 77:3 80:1
+rec 80 5 13 1 34 1 33
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 70 R 256 NB 8 threads 2 verify 0
+prefixes 919311 type1 1 type2 69 type3 2346 type4 52394 type5 864501
+slow cmp 0 z5 0 t4exh 0 exact_sims 2416 verified 0
+max 80
+count 80:2 79:1 78:3
+hist 71:597 72:311 73:172 74:80 75:39 76:19 77:9 78:3 79:1 80:2
+rec 80 5 13 1 34 1 33
+rec 80 5 14 2 33 1 33
+rec 79 5 12 1 34 1 33
+rec 78 5 11 1 34 1 33
+rec 78 5 26 1 7 3 45
+rec 78 5 42 5 20 2 16
+time wall 0.002 user 0.003 sys 0.001 maxrss 1802240
+B 71 R 256 NB 8 threads 2 verify 0
+prefixes 974121 type1 1 type2 70 type3 2415 type4 54740 type5 916895
+slow cmp 0 z5 0 t4exh 0 exact_sims 2486 verified 0
+max 81
+count 81:1 80:2 79:5
+hist 72:644 73:341 74:169 75:88 76:43 77:18 78:11 79:5 80:2 81:1
+rec 81 5 3 1 43 2 35
+rec 80 5 13 1 34 1 33
+rec 80 5 14 2 33 1 33
+rec 79 5 12 1 34 1 33
+rec 79 5 13 2 33 1 33
+rec 79 5 27 1 3 2 49
+rec 79 5 38 1 17 2 24
+rec 79 3 42 1 36 3 1
+time wall 0.001 user 0.003 sys 0.001 maxrss 1818624
+B 72 R 256 NB 8 threads 2 verify 0
+prefixes 1031347 type1 1 type2 71 type3 2485 type4 57155 type5 971635
+slow cmp 1 z5 0 t4exh 0 exact_sims 2557 verified 0
+max 85
+count 85:1 84:0 83:0
+hist 73:681 74:321 75:167 76:92 77:43 78:23 79:10 80:3 81:3 85:1
+rec 85 3 56 1 28 2 1
+time wall 0.001 user 0.003 sys 0.001 maxrss 1818624
+B 73 R 256 NB 8 threads 2 verify 0
+prefixes 1091059 type1 1 type2 72 type3 2556 type4 59640 type5 1028790
+slow cmp 1 z5 0 t4exh 0 exact_sims 2629 verified 0
+max 85
+count 85:4 84:1 83:1
+hist 74:639 75:342 76:190 77:93 78:46 79:20 80:9 81:5 82:1 83:1 84:1 85:4
+rec 85 5 1 1 56 1 28
+rec 85 3 47 1 26 1 12
+rec 85 3 56 1 28 2 1
+rec 85 3 57 2 27 2 1
+rec 84 3 55 1 28 2 1
+rec 83 3 54 1 28 2 1
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 74 R 256 NB 8 threads 2 verify 0
+prefixes 1153328 type1 1 type2 73 type3 2628 type4 62196 type5 1088430
+slow cmp 2 z5 0 t4exh 0 exact_sims 2702 verified 0
+max 85
+count 85:6 84:4 83:3
+hist 75:685 76:360 77:184 78:83 79:41 80:17 81:10 82:5 83:3 84:4 85:6
+rec 85 5 1 1 56 1 28
+rec 85 5 2 2 55 1 28
+rec 85 3 47 1 26 1 12
+rec 85 3 48 2 25 1 12
+rec 85 3 56 1 28 2 1
+rec 85 3 57 2 27 2 1
+rec 84 5 1 2 55 1 28
+rec 84 4 46 1 26 1 12
+rec 84 3 55 1 28 2 1
+rec 84 3 56 2 27 2 1
+rec 83 5 45 1 26 1 12
+rec 83 3 54 1 28 2 1
+rec 83 3 55 2 27 2 1
+time wall 0.001 user 0.003 sys 0.001 maxrss 1802240
+B 75 R 256 NB 8 threads 2 verify 0
+prefixes 1218226 type1 1 type2 74 type3 2701 type4 64824 type5 1150626
+slow cmp 4 z5 0 t4exh 0 exact_sims 2776 verified 0
+max 87
+count 87:1 86:0 85:7
+hist 76:706 77:351 78:185 79:78 80:40 81:23 82:9 83:8 84:6 85:7 87:1
+rec 87 5 3 5 56 1 28
+rec 85 5 1 1 56 1 28
+rec 85 5 1 3 56 1 28
+rec 85 5 2 2 55 1 28
+rec 85 4 47 1 26 1 12
+rec 85 3 48 2 25 1 12
+rec 85 3 56 1 28 2 1
+rec 85 3 57 2 27 2 1
+time wall 0.002 user 0.004 sys 0.001 maxrss 1802240
+B 76 R 256 NB 8 threads 2 verify 0
+prefixes 1285826 type1 1 type2 75 type3 2775 type4 67525 type5 1215450
+slow cmp 6 z5 0 t4exh 0 exact_sims 2851 verified 0
+max 87
+count 87:1 86:2 85:8
+hist 77:709 78:380 79:168 80:92 81:43 82:19 83:15 84:9 85:8 86:2 87:1
+rec 87 5 3 5 56 1 28
+rec 86 5 2 5 56 1 28
+rec 86 5 4 3 56 3 26
+rec 85 5 1 1 56 1 28
+rec 85 5 1 3 56 1 28
+rec 85 5 2 2 55 1 28
+rec 85 5 3 3 56 3 26
+rec 85 5 47 1 26 1 12
+rec 85 4 48 2 25 1 12
+rec 85 3 56 1 28 2 1
+rec 85 3 57 2 27 2 1
+time wall 0.002 user 0.004 sys 0.001 maxrss 1802240
+B 77 R 256 NB 8 threads 2 verify 0
+prefixes 1356202 type1 1 type2 76 type3 2850 type4 70300 type5 1282975
+slow cmp 9 z5 0 t4exh 0 exact_sims 2927 verified 0
+max 87
+count 87:2 86:4 85:11
+hist 78:775 79:344 80:179 81:83 82:44 83:26 84:15 85:11 86:4 87:2
+rec 87 5 3 5 56 1 28
+rec 87 5 27 8 23 1 37
+rec 86 5 2 5 56 1 28
+rec 86 5 4 3 56 3 26
+rec 86 5 26 8 23 1 37
+rec 86 5 62 3 5 2 19
+rec 85 5 1 1 56 1 28
+rec 85 5 1 3 56 1 28
+rec 85 5 1 5 56 1 28
+rec 85 5 2 2 55 1 28
+rec 85 5 2 4 56 2 27
+rec 85 5 3 3 56 3 26
+rec 85 5 47 1 26 1 12
+rec 85 5 48 2 25 1 12
+rec 85 3 56 1 28 2 1
+rec 85 3 57 2 27 2 1
+rec 85 5 61 3 5 2 19
+time wall 0.002 user 0.004 sys 0.001 maxrss 1818624
+B 78 R 256 NB 8 threads 2 verify 0
+prefixes 1429429 type1 1 type2 77 type3 2926 type4 73150 type5 1353275
+slow cmp 12 z5 0 t4exh 0 exact_sims 3004 verified 0
+max 87
+count 87:4 86:8 85:16
+hist 79:718 80:363 81:182 82:96 83:46 84:28 85:16 86:8 87:4
+rec 87 5 3 5 56 1 28
+rec 87 5 6 5 58 6 23
+rec 87 5 27 8 23 1 37
+rec 87 5 55 5 6 4 26
+rec 86 5 2 5 56 1 28
+rec 86 5 4 3 56 3 26
+rec 86 5 21 1 13 2 52
+rec 86 5 26 8 23 1 37
+rec 86 5 54 5 6 4 26
+rec 86 5 55 1 6 2 25
+rec 86 5 62 3 5 2 19
+rec 86 1 78 3 4 4 4
+rec 85 5 1 1 56 1 28
+rec 85 5 1 3 56 1 28
+rec 85 5 1 5 56 1 28
+rec 85 5 2 2 55 1 28
+rec 85 5 2 4 56 2 27
+rec 85 5 3 3 56 3 26
+rec 85 5 25 8 23 1 37
+rec 85 5 36 1 36 1 13
+rec 85 3 40 5 35 1 10
+rec 85 5 47 1 26 1 12
+rec 85 5 48 2 25 1 12
+rec 85 3 56 1 28 2 1
+rec 85 5 57 1 9 3 19
+rec 85 3 57 2 27 2 1
+rec 85 5 61 3 5 2 19
+rec 85 5 65 1 6 3 14
+time wall 0.002 user 0.004 sys 0.001 maxrss 1802240
+B 79 R 256 NB 8 threads 2 verify 0
+prefixes 1505583 type1 1 type2 78 type3 3003 type4 76076 type5 1426425
+slow cmp 14 z5 0 t4exh 0 exact_sims 3082 verified 0
+max 88
+count 88:1 87:4 86:15
+hist 80:774 81:378 82:196 83:102 84:56 85:35 86:15 87:4 88:1
+rec 88 5 11 3 21 2 56
+rec 87 5 3 5 56 1 28
+rec 87 5 6 5 58 6 23
+rec 87 5 27 8 23 1 37
+rec 87 5 55 5 6 4 26
+rec 86 5 2 5 56 1 28
+rec 86 5 4 3 56 3 26
+rec 86 5 5 5 58 6 23
+rec 86 3 12 1 69 4 5
+rec 86 5 21 1 13 2 52
+rec 86 5 22 2 12 2 52
+rec 86 5 26 8 23 1 37
+rec 86 5 37 4 10 1 39
+rec 86 5 44 3 2 3 40
+rec 86 5 54 5 6 4 26
+rec 86 5 55 1 6 2 25
+rec 86 5 56 2 5 2 25
+rec 86 5 62 3 5 2 19
+rec 86 5 64 6 2 1 20
+rec 86 2 78 3 4 4 4
+time wall 0.002 user 0.004 sys 0.001 maxrss 1802240
+B 80 R 256 NB 8 threads 2 verify 0
+prefixes 1584741 type1 1 type2 79 type3 3081 type4 79079 type5 1502501
+slow cmp 17 z5 0 t4exh 0 exact_sims 3161 verified 0
+max 89
+count 89:1 88:2 87:8
+hist 81:776 82:383 83:206 84:101 85:61 86:22 87:8 88:2 89:1
+rec 89 4 12 6 60 2 17
+rec 88 5 8 1 13 1 67
+rec 88 5 11 3 21 2 56
+rec 87 5 3 5 56 1 28
+rec 87 5 6 5 58 6 23
+rec 87 5 7 1 13 1 67
+rec 87 5 10 3 21 2 56
+rec 87 5 21 1 45 1 21
+rec 87 5 27 8 23 1 37
+rec 87 5 30 1 30 3 27
+rec 87 5 55 5 6 4 26
+time wall 0.002 user 0.004 sys 0.001 maxrss 1785856
+B 81 R 256 NB 8 threads 2 verify 0
+prefixes 1666981 type1 1 type2 80 type3 3160 type4 82160 type5 1581580
+slow cmp 21 z5 0 t4exh 0 exact_sims 3241 verified 0
+max 89
+count 89:2 88:7 87:20
+hist 82:765 83:398 84:189 85:107 86:51 87:20 88:7 89:2
+rec 89 5 12 6 60 2 17
+rec 89 5 27 1 30 1 32
+rec 88 5 8 1 13 1 67
+rec 88 5 9 2 12 1 67
+rec 88 5 11 3 21 2 56
+rec 88 5 11 6 60 2 17
+rec 88 5 13 6 18 1 57
+rec 88 5 29 3 40 1 19
+rec 88 3 37 1 46 2 5
+rec 87 5 3 1 19 2 65
+rec 87 5 3 5 56 1 28
+rec 87 5 6 1 46 1 35
+rec 87 5 6 5 58 6 23
+rec 87 5 7 1 13 1 67
+rec 87 5 8 2 12 1 67
+rec 87 5 8 4 29 1 50
+rec 87 5 10 3 21 2 56
+rec 87 5 10 6 60 2 17
+rec 87 4 19 3 57 2 11
+rec 87 5 21 1 45 1 21
+rec 87 5 22 2 44 1 21
+rec 87 3 23 1 62 1 2
+rec 87 5 27 8 23 1 37
+rec 87 5 30 1 30 3 27
+rec 87 5 31 2 29 3 27
+rec 87 3 51 1 33 1 3
+rec 87 5 52 1 12 1 23
+rec 87 5 55 5 6 4 26
+rec 87 5 71 1 1 1 15
+time wall 0.002 user 0.005 sys 0.001 maxrss 1802240
+B 82 R 256 NB 8 threads 2 verify 0
+prefixes 1752382 type1 1 type2 81 type3 3240 type4 85320 type5 1663740
+slow cmp 24 z5 0 t4exh 0 exact_sims 3322 verified 0
+max 95
+count 95:1 94:0 93:1
+hist 83:794 84:404 85:198 86:103 87:48 88:20 89:6 90:4 93:1 95:1
+rec 95 5 13 1 49 2 33
+rec 93 5 56 3 17 1 20
+time wall 0.002 user 0.005 sys 0.001 maxrss 1802240
+B 83 R 256 NB 8 threads 2 verify 0
+prefixes 1841024 type1 1 type2 82 type3 3321 type4 88560 type5 1749060
+slow cmp 28 z5 0 t4exh 0 exact_sims 3404 verified 0
+max 95
+count 95:2 94:1 93:3
+hist 84:838 85:426 86:223 87:94 88:51 89:28 90:15 91:4 92:2 93:3 94:1 95:2
+rec 95 5 13 1 49 2 33
+rec 95 5 14 2 48 2 33
+rec 94 5 12 1 49 2 33
+rec 93 5 11 1 49 2 33
+rec 93 5 56 3 17 1 20
+rec 93 5 58 1 21 1 14
+time wall 0.002 user 0.005 sys 0.001 maxrss 1802240
+B 84 R 256 NB 8 threads 2 verify 0
+prefixes 1932988 type1 1 type2 83 type3 3403 type4 91881 type5 1837620
+slow cmp 32 z5 0 t4exh 0 exact_sims 3487 verified 0
+max 95
+count 95:2 94:3 93:8
+hist 85:882 86:442 87:220 88:117 89:62 90:28 91:12 92:7 93:8 94:3 95:2
+rec 95 5 13 1 49 2 33
+rec 95 5 14 2 48 2 33
+rec 94 5 12 1 49 2 33
+rec 94 5 13 2 48 2 33
+rec 94 4 68 1 14 2 12
+rec 93 5 11 1 49 2 33
+rec 93 5 11 4 42 2 40
+rec 93 5 12 2 48 2 33
+rec 93 5 51 1 8 3 34
+rec 93 5 56 3 17 1 20
+rec 93 5 58 1 21 1 14
+rec 93 5 59 2 20 1 14
+rec 93 3 61 5 19 1 13
+time wall 0.002 user 0.005 sys 0.001 maxrss 1802240
+B 85 R 256 NB 8 threads 2 verify 0
+prefixes 2028356 type1 1 type2 84 type3 3486 type4 95284 type5 1929501
+slow cmp 36 z5 0 t4exh 0 exact_sims 3571 verified 0
+max 95
+count 95:2 94:5 93:14
+hist 86:892 87:464 88:235 89:116 90:59 91:33 92:19 93:14 94:5 95:2
+rec 95 5 13 1 49 2 33
+rec 95 5 14 2 48 2 33
+rec 94 5 12 1 49 2 33
+rec 94 5 13 2 48 2 33
+rec 94 5 34 1 18 2 42
+rec 94 4 68 1 14 2 12
+rec 94 4 69 2 13 2 12
+rec 93 5 11 1 49 2 33
+rec 93 5 11 4 42 2 40
+rec 93 5 12 2 48 2 33
+rec 93 5 25 1 49 2 19
+rec 93 5 33 1 18 2 42
+rec 93 5 51 1 8 3 34
+rec 93 5 51 1 14 1 28
+rec 93 5 52 2 7 3 34
+rec 93 5 56 3 17 1 20
+rec 93 5 58 1 21 1 14
+rec 93 5 59 2 20 1 14
+rec 93 3 61 5 19 1 13
+rec 93 5 67 1 14 2 12
+rec 93 3 82 1 9 2 2
+time wall 0.002 user 0.005 sys 0.001 maxrss 1802240
+B 86 R 256 NB 9 threads 2 verify 0
+prefixes 2127211 type1 1 type2 85 type3 3570 type4 98770 type5 2024785
+slow cmp 40 z5 0 t4exh 0 exact_sims 3656 verified 0
+max 95
+count 95:3 94:7 93:26
+hist 87:912 88:476 89:234 90:124 91:64 92:32 93:26 94:7 95:3
+rec 95 5 13 1 49 2 33
+rec 95 5 14 2 48 2 33
+rec 95 5 60 1 1 2 34
+rec 94 5 12 1 47 2 35
+rec 94 5 12 1 49 2 33
+rec 94 5 13 2 48 2 33
+rec 94 5 34 1 18 2 42
+rec 94 5 35 2 17 2 42
+rec 94 5 68 1 14 2 12
+rec 94 4 69 2 13 2 12
+rec 93 5 3 1 9 5 81
+rec 93 5 3 3 29 1 61
+rec 93 5 4 1 31 1 58
+rec 93 3 9 5 81 1 3
+rec 93 5 10 1 56 1 27
+rec 93 5 11 1 49 2 33
+rec 93 5 11 4 42 2 40
+rec 93 5 12 2 48 2 33
+rec 93 5 25 1 49 2 19
+rec 93 5 26 2 48 2 19
+rec 93 5 33 1 18 2 42
+rec 93 5 34 2 17 2 42
+rec 93 5 51 1 8 3 34
+rec 93 5 51 1 14 1 28
+rec 93 5 52 2 7 3 34
+rec 93 5 52 2 13 1 28
+rec 93 5 56 3 17 1 20
+rec 93 5 58 1 3 2 32
+rec 93 5 58 1 21 1 14
+rec 93 5 59 2 20 1 14
+rec 93 4 61 5 19 1 13
+rec 93 5 67 1 5 1 21
+rec 93 5 67 1 14 2 12
+rec 93 5 68 2 13 2 12
+rec 93 3 82 1 9 2 2
+rec 93 3 83 2 8 2 2
+time wall 0.003 user 0.006 sys 0.001 maxrss 1802240
+B 87 R 256 NB 9 threads 2 verify 0
+prefixes 2229637 type1 1 type2 86 type3 3655 type4 102340 type5 2123555
+slow cmp 45 z5 0 t4exh 0 exact_sims 3742 verified 0
+max 100
+count 100:1 99:0 98:1
+hist 88:935 89:467 90:247 91:119 92:65 93:41 94:14 95:9 96:2 97:1 98:1 100:1
+rec 100 3 61 4 34 2 5
+rec 98 3 42 1 49 1 7
+time wall 0.003 user 0.006 sys 0.001 maxrss 1802240
+B 88 R 256 NB 9 threads 2 verify 0
+prefixes 2335719 type1 1 type2 87 type3 3741 type4 105995 type5 2225895
+slow cmp 50 z5 0 t4exh 0 exact_sims 3829 verified 0
+max 100
+count 100:1 99:1 98:3
+hist 89:926 90:495 91:246 92:145 93:75 94:33 95:21 96:7 97:2 98:3 99:1 100:1
+rec 100 3 61 4 34 2 5
+rec 99 3 60 4 34 2 5
+rec 98 3 42 1 49 1 7
+rec 98 3 43 2 48 1 7
+rec 98 3 59 4 34 2 5
+time wall 0.003 user 0.006 sys 0.001 maxrss 1802240
+B 89 R 256 NB 9 threads 2 verify 0
+prefixes 2445543 type1 1 type2 88 type3 3828 type4 109736 type5 2331890
+slow cmp 56 z5 0 t4exh 0 exact_sims 3917 verified 0
+max 100
+count 100:1 99:1 98:5
+hist 90:984 91:504 92:272 93:146 94:75 95:39 96:19 97:9 98:5 99:1 100:1
+rec 100 3 61 4 34 2 5
+rec 99 3 60 4 34 2 5
+rec 98 5 5 1 17 2 76
+rec 98 5 9 1 67 3 22
+rec 98 3 42 1 49 1 7
+rec 98 3 43 2 48 1 7
+rec 98 3 59 4 34 2 5
+time wall 0.003 user 0.006 sys 0.001 maxrss 1802240
+B 90 R 256 NB 9 threads 2 verify 0
+prefixes 2559196 type1 1 type2 89 type3 3916 type4 113564 type5 2441626
+slow cmp 62 z5 0 t4exh 0 exact_sims 4006 verified 0
+max 102
+count 102:1 101:0 100:2
+hist 91:995 92:544 93:284 94:153 95:72 96:44 97:19 98:8 99:3 100:2 102:1
+rec 102 3 54 1 42 1 6
+rec 100 3 61 4 34 2 5
+rec 100 5 78 1 2 1 20
+time wall 0.003 user 0.006 sys 0.001 maxrss 1802240
+B 91 R 256 NB 9 threads 2 verify 0
+prefixes 2676766 type1 1 type2 90 type3 4005 type4 117480 type5 2555190
+slow cmp 68 z5 0 t4exh 0 exact_sims 4096 verified 0
+max 103
+count 103:2 102:3 101:2
+hist 92:1058 93:543 94:304 95:142 96:84 97:38 98:14 99:9 100:3 101:2 102:3 103:2
+rec 103 5 43 3 28 3 32
+rec 103 5 46 1 14 1 43
+rec 102 5 45 1 14 1 43
+rec 102 3 54 1 42 1 6
+rec 102 3 55 2 41 1 6
+rec 101 5 32 1 9 2 60
+rec 101 3 53 1 42 1 6
+time wall 0.003 user 0.007 sys 0.001 maxrss 1818624
+B 92 R 256 NB 9 threads 2 verify 0
+prefixes 2798342 type1 1 type2 91 type3 4095 type4 121485 type5 2672670
+slow cmp 75 z5 0 t4exh 0 exact_sims 4187 verified 0
+max 103
+count 103:3 102:5 101:6
+hist 93:1057 94:553 95:275 96:159 97:73 98:30 99:24 100:10 101:6 102:5 103:3
+rec 103 5 43 3 28 3 32
+rec 103 5 46 1 14 1 43
+rec 103 5 47 2 13 1 43
+rec 102 5 42 3 28 3 32
+rec 102 5 45 1 14 1 43
+rec 102 5 46 2 13 1 43
+rec 102 3 54 1 42 1 6
+rec 102 3 55 2 41 1 6
+rec 101 5 32 1 9 2 60
+rec 101 5 33 2 8 2 60
+rec 101 5 44 1 14 1 43
+rec 101 5 46 5 21 1 34
+rec 101 3 53 1 42 1 6
+rec 101 3 54 2 41 1 6
+time wall 0.003 user 0.007 sys 0.001 maxrss 1802240
+B 93 R 256 NB 9 threads 2 verify 0
+prefixes 2924014 type1 1 type2 92 type3 4186 type4 125580 type5 2794155
+slow cmp 84 z5 0 t4exh 0 exact_sims 4279 verified 0
+max 103
+count 103:5 102:5 101:10
+hist 94:1039 95:537 96:292 97:149 98:77 99:45 100:23 101:10 102:5 103:5
+rec 103 5 26 1 55 2 22
+rec 103 5 43 3 28 3 32
+rec 103 5 46 1 14 1 43
+rec 103 5 47 2 13 1 43
+rec 103 5 55 1 22 1 26
+rec 102 5 42 3 28 3 32
+rec 102 5 45 1 14 1 43
+rec 102 5 46 2 13 1 43
+rec 102 3 54 1 42 1 6
+rec 102 3 55 2 41 1 6
+rec 101 5 26 1 7 3 68
+rec 101 5 27 1 53 3 21
+rec 101 5 32 1 9 2 60
+rec 101 5 33 2 8 2 60
+rec 101 5 41 3 28 3 32
+rec 101 5 44 1 14 1 43
+rec 101 5 45 2 13 1 43
+rec 101 5 46 5 21 1 34
+rec 101 3 53 1 42 1 6
+rec 101 3 54 2 41 1 6
+time wall 0.003 user 0.007 sys 0.001 maxrss 1818624
+B 94 R 256 NB 9 threads 2 verify 0
+prefixes 3053873 type1 1 type2 93 type3 4278 type4 129766 type5 2919735
+slow cmp 94 z5 0 t4exh 0 exact_sims 4372 verified 0
+max 105
+count 105:2 104:1 103:7
+hist 95:1048 96:578 97:305 98:145 99:81 100:37 101:19 102:8 103:7 104:1 105:2
+rec 105 5 11 1 65 2 29
+rec 105 5 26 1 2 1 77
+rec 104 5 54 1 15 1 35
+rec 103 5 26 1 55 2 22
+rec 103 5 27 2 54 2 22
+rec 103 5 43 3 28 3 32
+rec 103 5 46 1 14 1 43
+rec 103 5 47 2 13 1 43
+rec 103 5 55 1 22 1 26
+rec 103 5 56 2 21 1 26
+time wall 0.003 user 0.006 sys 0.001 maxrss 1835008
+B 95 R 256 NB 9 threads 2 verify 0
+prefixes 3188011 type1 1 type2 94 type3 4371 type4 134044 type5 3049501
+slow cmp 104 z5 0 t4exh 0 exact_sims 4466 verified 0
+max 105
+count 105:4 104:5 103:14
+hist 96:1144 97:627 98:293 99:168 100:69 101:30 102:14 103:14 104:5 105:4
+rec 105 5 11 1 65 2 29
+rec 105 5 12 2 64 2 29
+rec 105 5 26 1 2 1 77
+rec 105 5 27 2 1 1 77
+rec 104 5 10 1 65 2 29
+rec 104 5 19 1 47 1 38
+rec 104 5 25 1 2 1 77
+rec 104 5 54 1 15 1 35
+rec 104 5 55 2 14 1 35
+rec 103 5 9 1 65 2 29
+rec 103 5 16 1 10 1 77
+rec 103 5 24 1 2 1 77
+rec 103 5 26 1 55 2 22
+rec 103 5 27 2 54 2 22
+rec 103 5 33 1 16 3 54
+rec 103 5 36 1 13 3 54
+rec 103 5 43 3 28 3 32
+rec 103 5 46 1 14 1 43
+rec 103 3 46 3 47 1 10
+rec 103 5 47 2 13 1 43
+rec 103 5 53 1 15 1 35
+rec 103 5 55 1 22 1 26
+rec 103 5 56 2 21 1 26
+time wall 0.004 user 0.008 sys 0.001 maxrss 1818624
+B 96 R 256 NB 9 threads 2 verify 0
+prefixes 3326521 type1 1 type2 95 type3 4465 type4 138415 type5 3183545
+slow cmp 113 z5 0 t4exh 0 exact_sims 4561 verified 0
+max 106
+count 106:2 105:8 104:12
+hist 97:1232 98:575 99:331 100:134 101:60 102:29 103:27 104:12 105:8 106:2
+rec 106 5 9 1 11 1 86
+rec 106 5 34 3 2 1 70
+rec 105 5 8 1 11 1 86
+rec 105 5 11 1 65 2 29
+rec 105 5 12 2 64 2 29
+rec 105 5 13 1 7 2 85
+rec 105 5 26 1 2 1 77
+rec 105 5 27 2 1 1 77
+rec 105 5 42 1 38 5 25
+rec 105 5 53 1 2 5 50
+rec 104 5 10 1 65 2 29
+rec 104 5 11 2 64 2 29
+rec 104 5 12 1 7 2 85
+rec 104 5 19 1 47 1 38
+rec 104 5 20 2 46 1 38
+rec 104 5 25 1 2 1 77
+rec 104 5 26 2 1 1 77
+rec 104 5 40 3 7 1 57
+rec 104 5 46 1 33 3 25
+rec 104 5 54 1 15 1 35
+rec 104 5 55 1 16 1 33
+rec 104 5 55 2 14 1 35
+time wall 0.004 user 0.008 sys 0.001 maxrss 1818624
+B 97 R 256 NB 9 threads 2 verify 0
+prefixes 3469497 type1 1 type2 96 type3 4560 type4 142880 type5 3321960
+slow cmp 122 z5 0 t4exh 0 exact_sims 4657 verified 0
+max 109
+count 109:1 108:0 107:2
+hist 98:1120 99:611 100:299 101:139 102:81 103:50 104:25 105:16 106:8 107:2 109:1
+rec 109 3 57 9 42 2 10
+rec 107 5 12 1 28 1 67
+rec 107 5 43 5 10 2 54
+time wall 0.004 user 0.008 sys 0.001 maxrss 1818624
+B 98 R 256 NB 9 threads 2 verify 0
+prefixes 3617034 type1 1 type2 97 type3 4656 type4 147440 type5 3464840
+slow cmp 132 z5 0 t4exh 0 exact_sims 4754 verified 0
+max 113
+count 113:1 112:0 111:0
+hist 99:1203 100:626 101:316 102:182 103:105 104:55 105:29 106:15 107:4 108:1 109:1 113:1
+rec 113 4 11 1 85 1 17
+time wall 0.004 user 0.009 sys 0.001 maxrss 1818624
+B 99 R 256 NB 9 threads 2 verify 0
+prefixes 3769228 type1 1 type2 98 type3 4753 type4 152096 type5 3612280
+slow cmp 141 z5 0 t4exh 0 exact_sims 4852 verified 0
+max 113
+count 113:2 112:1 111:0
+hist 100:1243 101:673 102:347 103:191 104:96 105:49 106:25 107:6 108:1 109:2 112:1 113:2
+rec 113 5 11 1 85 1 17
+rec 113 4 12 2 84 1 17
+rec 112 5 10 1 85 1 17
+time wall 0.004 user 0.009 sys 0.001 maxrss 1818624
+B 100 R 256 NB 9 threads 2 verify 0
+prefixes 3926176 type1 1 type2 99 type3 4851 type4 156849 type5 3764376
+slow cmp 150 z5 0 t4exh 0 exact_sims 4951 verified 0
+max 113
+count 113:2 112:2 111:2
+hist 101:1320 102:648 103:347 104:170 105:81 106:42 107:16 108:6 109:5 110:1 111:2 112:2 113:2
+rec 113 5 11 1 85 1 17
+rec 113 5 12 2 84 1 17
+rec 112 5 10 1 85 1 17
+rec 112 5 11 2 84 1 17
+rec 111 5 9 1 85 1 17
+rec 111 5 11 1 41 1 59
+time wall 0.004 user 0.009 sys 0.001 maxrss 1818624
+B 101 R 256 NB 9 threads 2 verify 0
+prefixes 4087976 type1 1 type2 100 type3 4950 type4 161700 type5 3921225
+slow cmp 159 z5 0 t4exh 0 exact_sims 5051 verified 0
+max 113
+count 113:3 112:3 111:4
+hist 102:1279 103:654 104:321 105:163 106:87 107:46 108:19 109:11 110:4 111:4 112:3 113:3
+rec 113 5 11 1 85 1 17
+rec 113 5 12 2 84 1 17
+rec 113 5 23 1 5 4 85
+rec 112 5 10 1 85 1 17
+rec 112 5 11 2 84 1 17
+rec 112 5 22 1 5 4 85
+rec 111 5 9 1 85 1 17
+rec 111 5 10 2 84 1 17
+rec 111 5 11 1 41 1 59
+rec 111 5 12 2 40 1 59
+time wall 0.004 user 0.009 sys 0.001 maxrss 1818624
+B 102 R 256 NB 9 threads 2 verify 0
+prefixes 4254727 type1 1 type2 101 type3 5050 type4 166650 type5 4082925
+slow cmp 168 z5 0 t4exh 0 exact_sims 5152 verified 0
+max 115
+count 115:1 114:1 113:4
+hist 103:1268 104:651 105:331 106:186 107:89 108:37 109:18 110:9 111:6 112:4 113:4 114:1 115:1
+rec 115 5 21 1 23 2 71
+rec 114 5 20 1 23 2 71
+rec 113 5 11 1 85 1 17
+rec 113 5 12 2 84 1 17
+rec 113 5 23 1 5 4 85
+rec 113 5 24 2 4 4 85
+time wall 0.004 user 0.009 sys 0.001 maxrss 1818624
+B 103 R 256 NB 9 threads 2 verify 0
+prefixes 4426529 type1 1 type2 102 type3 5151 type4 171700 type5 4249575
+slow cmp 179 z5 0 t4exh 0 exact_sims 5254 verified 0
+max 115
+count 115:2 114:2 113:5
+hist 104:1296 105:678 106:362 107:180 108:74 109:35 110:18 111:9 112:5 113:5 114:2 115:2
+rec 115 5 21 1 23 2 71
+rec 115 5 22 2 22 2 71
+rec 114 5 20 1 23 2 71
+rec 114 5 21 2 22 2 71
+rec 113 5 11 1 85 1 17
+rec 113 5 12 2 84 1 17
+rec 113 5 19 1 23 2 71
+rec 113 5 23 1 5 4 85
+rec 113 5 24 2 4 4 85
+time wall 0.005 user 0.010 sys 0.001 maxrss 1818624
+B 104 R 256 NB 9 threads 2 verify 0
+prefixes 4603483 type1 1 type2 103 type3 5253 type4 176851 type5 4421275
+slow cmp 189 z5 0 t4exh 0 exact_sims 5357 verified 0
+max 115
+count 115:3 114:2 113:7
+hist 105:1365 106:710 107:348 108:162 109:78 110:40 111:22 112:8 113:7 114:2 115:3
+rec 115 5 21 1 23 2 71
+rec 115 5 22 2 22 2 71
+rec 115 5 47 1 29 1 39
+rec 114 5 20 1 23 2 71
+rec 114 5 21 2 22 2 71
+rec 113 5 11 1 85 1 17
+rec 113 5 12 2 84 1 17
+rec 113 5 19 1 23 2 71
+rec 113 5 20 2 22 2 71
+rec 113 5 23 1 5 4 85
+rec 113 5 24 2 4 4 85
+rec 113 5 60 3 33 3 20
+time wall 0.005 user 0.010 sys 0.001 maxrss 1818624
+B 105 R 256 NB 9 threads 2 verify 0
+prefixes 4785691 type1 1 type2 104 type3 5356 type4 182104 type5 4598126
+slow cmp 199 z5 0 t4exh 0 exact_sims 5461 verified 0
+max 116
+count 116:1 115:4 114:6
+hist 106:1396 107:665 108:334 109:161 110:84 111:45 112:23 113:16 114:6 115:4 116:1
+rec 116 3 73 3 31 2 12
+rec 115 5 21 1 23 2 71
+rec 115 5 22 2 22 2 71
+rec 115 5 47 1 29 1 39
+rec 115 5 48 2 28 1 39
+rec 114 5 14 5 22 2 78
+rec 114 5 20 1 23 2 71
+rec 114 5 21 2 22 2 71
+rec 114 5 46 1 29 1 39
+rec 114 5 60 4 33 1 21
+rec 114 5 62 3 29 3 23
+time wall 0.005 user 0.011 sys 0.001 maxrss 1835008
+B 106 R 256 NB 9 threads 2 verify 0
+prefixes 4973256 type1 1 type2 105 type3 5460 type4 187460 type5 4780230
+slow cmp 212 z5 0 t4exh 0 exact_sims 5566 verified 0
+max 116
+count 116:1 115:9 114:14
+hist 107:1333 108:688 109:335 110:164 111:84 112:45 113:27 114:14 115:9 116:1
+rec 116 3 73 3 31 2 12
+rec 115 5 14 1 20 2 81
+rec 115 5 21 1 23 2 71
+rec 115 5 22 2 22 2 71
+rec 115 5 30 1 51 1 34
+rec 115 5 47 1 29 1 39
+rec 115 5 48 2 28 1 39
+rec 115 3 71 4 39 2 5
+rec 115 3 72 3 31 2 12
+rec 115 4 94 1 10 1 11
+rec 114 5 13 1 20 2 81
+rec 114 5 14 1 47 2 53
+rec 114 5 14 5 22 2 78
+rec 114 5 16 1 35 2 63
+rec 114 5 18 1 11 5 85
+rec 114 5 20 1 23 2 71
+rec 114 5 21 2 22 2 71
+rec 114 5 24 1 26 5 64
+rec 114 5 46 1 29 1 39
+rec 114 5 47 2 28 1 39
+rec 114 5 60 4 33 1 21
+rec 114 5 62 3 29 3 23
+rec 114 4 71 3 31 2 12
+rec 114 3 99 1 11 1 4
+time wall 0.005 user 0.011 sys 0.001 maxrss 1818624
+B 107 R 256 NB 10 threads 2 verify 0
+prefixes 5166282 type1 1 type2 106 type3 5565 type4 192920 type5 4967690
+slow cmp 226 z5 0 t4exh 0 exact_sims 5672 verified 0
+max 119
+count 119:1 118:0 117:1
+hist 108:1419 109:672 110:335 111:172 112:87 113:57 114:38 115:15 116:4 117:1 119:1
+rec 119 5 38 1 20 2 61
+rec 117 5 47 4 48 2 22
+time wall 0.006 user 0.012 sys 0.001 maxrss 1818624
+B 108 R 256 NB 10 threads 2 verify 0
+prefixes 5364874 type1 1 type2 107 type3 5671 type4 198485 type5 5160610
+slow cmp 242 z5 0 t4exh 0 exact_sims 5779 verified 0
+max 119
+count 119:2 118:1 117:3
+hist 109:1400 110:714 111:358 112:191 113:118 114:62 115:28 116:10 117:3 118:1 119:2
+rec 119 5 38 1 20 2 61
+rec 119 5 39 2 19 2 61
+rec 118 5 37 1 20 2 61
+rec 117 5 47 4 48 2 22
+rec 117 5 58 7 23 1 36
+rec 117 3 60 1 49 3 8
+time wall 0.007 user 0.013 sys 0.001 maxrss 1818624
+B 109 R 256 NB 10 threads 2 verify 0
+prefixes 5569138 type1 1 type2 108 type3 5778 type4 204156 type5 5359095
+slow cmp 256 z5 0 t4exh 0 exact_sims 5887 verified 0
+max 122
+count 122:1 121:0 120:1
+hist 110:1482 111:734 112:374 113:225 114:112 115:54 116:30 117:14 118:5 119:4 120:1 122:1
+rec 122 5 42 1 28 1 52
+rec 120 5 10 1 35 1 75
+time wall 0.007 user 0.013 sys 0.001 maxrss 1818624
+B 110 R 256 NB 10 threads 2 verify 0
+prefixes 5779181 type1 1 type2 109 type3 5886 type4 209934 type5 5563251
+slow cmp 272 z5 0 t4exh 0 exact_sims 5996 verified 0
+max 122
+count 122:2 121:1 120:4
+hist 111:1487 112:777 113:427 114:219 115:113 116:65 117:28 118:11 119:8 120:4 121:1 122:2
+rec 122 5 42 1 28 1 52
+rec 122 5 43 2 27 1 52
+rec 121 5 41 1 28 1 52
+rec 120 5 10 1 35 1 75
+rec 120 5 11 2 34 1 75
+rec 120 5 39 1 67 1 14
+rec 120 5 40 1 28 1 52
+time wall 0.006 user 0.012 sys 0.001 maxrss 1818624
+B 111 R 256 NB 10 threads 2 verify 0
+prefixes 5995111 type1 1 type2 110 type3 5995 type4 215820 type5 5773185
+slow cmp 286 z5 0 t4exh 0 exact_sims 6106 verified 0
+max 122
+count 122:2 121:3 120:8
+hist 112:1566 113:813 114:422 115:217 116:106 117:50 118:22 119:16 120:8 121:3 122:2
+rec 122 5 42 1 28 1 52
+rec 122 5 43 2 27 1 52
+rec 121 5 41 1 28 1 52
+rec 121 5 42 2 27 1 52
+rec 121 3 56 1 64 1 1
+rec 120 5 10 1 35 1 75
+rec 120 5 11 2 34 1 75
+rec 120 5 13 1 27 1 80
+rec 120 5 31 1 62 2 27
+rec 120 5 39 1 67 1 14
+rec 120 5 40 1 28 1 52
+rec 120 5 40 2 66 1 14
+rec 120 5 41 2 27 1 52
+time wall 0.006 user 0.013 sys 0.001 maxrss 1818624
+B 112 R 256 NB 10 threads 2 verify 0
+prefixes 6217037 type1 1 type2 111 type3 6105 type4 221815 type5 5989005
+slow cmp 301 z5 0 t4exh 0 exact_sims 6217 verified 0
+max 124
+count 124:1 123:0 122:2
+hist 113:1544 114:847 115:423 116:192 117:94 118:46 119:31 120:14 121:6 122:2 124:1
+rec 124 5 67 3 15 2 42
+rec 122 5 42 1 28 1 52
+rec 122 5 43 2 27 1 52
+time wall 0.008 user 0.014 sys 0.001 maxrss 1835008
+B 113 R 256 NB 10 threads 2 verify 0
+prefixes 6445069 type1 1 type2 112 type3 6216 type4 227920 type5 6210820
+slow cmp 317 z5 0 t4exh 0 exact_sims 6329 verified 0
+max 124
+count 124:1 123:2 122:5
+hist 114:1695 115:819 116:389 117:188 118:90 119:57 120:24 121:12 122:5 123:2 124:1
+rec 124 5 67 3 15 2 42
+rec 123 5 16 7 4 1 103
+rec 123 5 66 3 15 2 42
+rec 122 5 15 7 4 1 103
+rec 122 5 42 1 28 1 52
+rec 122 5 43 1 7 3 72
+rec 122 5 43 2 27 1 52
+rec 122 5 65 3 15 2 42
+time wall 0.007 user 0.014 sys 0.001 maxrss 1835008
+B 114 R 256 NB 10 threads 2 verify 0
+prefixes 6679318 type1 1 type2 113 type3 6328 type4 234136 type5 6438740
+slow cmp 332 z5 0 t4exh 0 exact_sims 6442 verified 0
+max 124
+count 124:3 123:4 122:10
+hist 115:1609 116:799 117:381 118:182 119:108 120:51 121:31 122:10 123:4 124:3
+rec 124 5 63 1 14 1 47
+rec 124 5 67 3 15 2 42
+rec 124 5 69 6 12 1 43
+rec 123 5 16 7 4 1 103
+rec 123 5 31 5 10 1 82
+rec 123 3 56 3 62 2 5
+rec 123 5 66 3 15 2 42
+rec 122 5 2 3 57 2 63
+rec 122 5 15 7 4 1 103
+rec 122 3 23 3 97 2 2
+rec 122 5 42 1 28 1 52
+rec 122 5 43 1 7 3 72
+rec 122 5 43 2 27 1 52
+rec 122 5 44 2 6 3 72
+rec 122 5 65 3 15 2 42
+rec 122 3 69 1 50 1 3
+rec 122 5 70 3 25 1 27
+time wall 0.007 user 0.014 sys 0.001 maxrss 1835008
+B 115 R 256 NB 10 threads 2 verify 0
+prefixes 6919896 type1 1 type2 114 type3 6441 type4 240464 type5 6672876
+slow cmp 347 z5 0 t4exh 0 exact_sims 6556 verified 0
+max 127
+count 127:1 126:1 125:2
+hist 116:1553 117:805 118:395 119:223 120:112 121:59 122:26 123:12 124:9 125:2 126:1 127:1
+rec 127 5 55 1 11 2 61
+rec 126 5 6 1 86 4 34
+rec 125 4 39 1 72 4 14
+rec 125 5 57 1 13 1 55
+time wall 0.007 user 0.015 sys 0.001 maxrss 1835008
+B 116 R 256 NB 10 threads 2 verify 0
+prefixes 7166916 type1 1 type2 115 type3 6555 type4 246905 type5 6913340
+slow cmp 363 z5 0 t4exh 0 exact_sims 6671 verified 0
+max 130
+count 130:1 129:1 128:1
+hist 117:1674 118:832 119:467 120:234 121:112 122:62 123:27 124:16 125:8 126:3 127:2 128:1 129:1 130:1
+rec 130 4 103 1 11 4 16
+rec 129 4 102 1 11 4 16
+rec 128 5 25 1 63 1 40
+time wall 0.007 user 0.015 sys 0.001 maxrss 1835008
+B 117 R 256 NB 10 threads 2 verify 0
+prefixes 7420492 type1 1 type2 116 type3 6670 type4 253460 type5 7160245
+slow cmp 378 z5 0 t4exh 0 exact_sims 6787 verified 0
+max 130
+count 130:2 129:2 128:4
+hist 118:1684 119:872 120:464 121:227 122:118 123:48 124:23 125:15 126:9 127:6 128:4 129:2 130:2
+rec 130 4 103 1 11 4 16
+rec 130 4 104 2 10 4 16
+rec 129 4 102 1 11 4 16
+rec 129 4 103 2 10 4 16
+rec 128 5 25 1 63 1 40
+rec 128 5 26 2 62 1 40
+rec 128 5 57 1 37 1 34
+rec 128 4 101 1 11 4 16
+time wall 0.008 user 0.016 sys 0.001 maxrss 1835008
+B 118 R 256 NB 10 threads 2 verify 0
+prefixes 7680739 type1 1 type2 117 type3 6786 type4 260130 type5 7413705
+slow cmp 394 z5 0 t4exh 0 exact_sims 6904 verified 0
+max 130
+count 130:3 129:2 128:7
+hist 119:1704 120:891 121:443 122:218 123:92 124:51 125:38 126:24 127:12 128:7 129:2 130:3
+rec 130 5 45 1 11 1 74
+rec 130 4 103 1 11 4 16
+rec 130 4 104 2 10 4 16
+rec 129 4 102 1 11 4 16
+rec 129 4 103 2 10 4 16
+rec 128 5 25 1 63 1 40
+rec 128 5 26 2 62 1 40
+rec 128 5 33 1 62 3 33
+rec 128 5 57 1 37 1 34
+rec 128 5 58 2 36 1 34
+rec 128 5 101 1 11 4 16
+rec 128 4 102 2 10 4 16
+time wall 0.008 user 0.016 sys 0.001 maxrss 1835008
+B 119 R 256 NB 10 threads 2 verify 0
+prefixes 7947773 type1 1 type2 118 type3 6903 type4 266916 type5 7673835
+slow cmp 411 z5 0 t4exh 0 exact_sims 7022 verified 0
+max 131
+count 131:1 130:6 129:4
+hist 120:1751 121:882 122:454 123:202 124:115 125:77 126:38 127:20 128:9 129:4 130:6 131:1
+rec 131 5 13 1 89 1 29
+rec 130 5 6 1 67 1 57
+rec 130 5 45 1 11 1 74
+rec 130 5 46 2 10 1 74
+rec 130 5 79 3 20 2 31
+rec 130 4 103 1 11 4 16
+rec 130 4 104 2 10 4 16
+rec 129 5 44 1 11 1 74
+rec 129 5 78 3 20 2 31
+rec 129 5 102 1 11 4 16
+rec 129 4 103 2 10 4 16
+time wall 0.008 user 0.016 sys 0.001 maxrss 1835008
+B 120 R 256 NB 10 threads 2 verify 0
+prefixes 8221711 type1 1 type2 119 type3 7021 type4 273819 type5 7940751
+slow cmp 428 z5 0 t4exh 0 exact_sims 7141 verified 0
+max 135
+count 135:1 134:1 133:0
+hist 121:1798 122:900 123:433 124:240 125:126 126:59 127:42 128:17 129:9 130:9 131:2 134:1 135:1
+rec 135 5 39 1 26 1 70
+rec 134 5 19 1 37 2 78
+time wall 0.008 user 0.017 sys 0.001 maxrss 1835008
+B 121 R 256 NB 10 threads 2 verify 0
+prefixes 8502671 type1 1 type2 120 type3 7140 type4 280840 type5 8214570
+slow cmp 445 z5 0 t4exh 0 exact_sims 7261 verified 0
+max 135
+count 135:2 134:3 133:1
+hist 122:1796 123:891 124:462 125:250 126:126 127:76 128:31 129:21 130:15 131:9 132:2 133:1 134:3 135:2
+rec 135 5 39 1 26 1 70
+rec 135 5 40 2 25 1 70
+rec 134 5 19 1 37 2 78
+rec 134 5 20 2 36 2 78
+rec 134 5 38 1 26 1 70
+rec 133 5 18 1 37 2 78
+time wall 0.008 user 0.017 sys 0.001 maxrss 1835008
+B 122 R 256 NB 10 threads 2 verify 0
+prefixes 8790772 type1 1 type2 121 type3 7260 type4 287980 type5 8495410
+slow cmp 463 z5 0 t4exh 0 exact_sims 7382 verified 0
+max 135
+count 135:2 134:4 133:4
+hist 123:1847 124:949 125:497 126:242 127:130 128:61 129:36 130:24 131:19 132:5 133:4 134:4 135:2
+rec 135 5 39 1 26 1 70
+rec 135 5 40 2 25 1 70
+rec 134 5 19 1 37 2 78
+rec 134 5 20 2 36 2 78
+rec 134 5 38 1 26 1 70
+rec 134 5 39 2 25 1 70
+rec 133 5 18 1 37 2 78
+rec 133 5 19 2 36 2 78
+rec 133 5 31 1 42 2 60
+rec 133 5 37 1 26 1 70
+time wall 0.009 user 0.018 sys 0.001 maxrss 1835008
+B 123 R 256 NB 10 threads 2 verify 0
+prefixes 9086134 type1 1 type2 122 type3 7381 type4 295240 type5 8783390
+slow cmp 479 z5 0 t4exh 0 exact_sims 7504 verified 0
+max 136
+count 136:1 135:2 134:4
+hist 124:1910 125:995 126:468 127:233 128:126 129:75 130:50 131:28 132:10 133:7 134:4 135:2 136:1
+rec 136 5 68 6 6 3 62
+rec 135 5 39 1 26 1 70
+rec 135 5 40 2 25 1 70
+rec 134 5 19 1 37 2 78
+rec 134 5 20 2 36 2 78
+rec 134 5 38 1 26 1 70
+rec 134 5 39 2 25 1 70
+time wall 0.009 user 0.018 sys 0.001 maxrss 1835008
+B 124 R 256 NB 10 threads 2 verify 0
+prefixes 9388878 type1 1 type2 123 type3 7503 type4 302621 type5 9078630
+slow cmp 497 z5 0 t4exh 0 exact_sims 7627 verified 0
+max 136
+count 136:1 135:4 134:6
+hist 125:1921 126:929 127:484 128:264 129:143 130:89 131:43 132:15 133:9 134:6 135:4 136:1
+rec 136 5 68 6 6 3 62
+rec 135 5 39 1 26 1 70
+rec 135 5 39 1 36 1 60
+rec 135 5 40 2 25 1 70
+rec 135 5 67 6 6 3 62
+rec 134 5 19 1 37 2 78
+rec 134 5 20 2 36 2 78
+rec 134 5 34 1 76 1 24
+rec 134 5 38 1 26 1 70
+rec 134 5 39 2 25 1 70
+rec 134 5 66 6 6 3 62
+time wall 0.011 user 0.020 sys 0.002 maxrss 1835008
+B 125 R 256 NB 10 threads 2 verify 0
+prefixes 9699126 type1 1 type2 124 type3 7626 type4 310124 type5 9381251
+slow cmp 518 z5 0 t4exh 0 exact_sims 7751 verified 0
+max 136
+count 136:1 135:5 134:12
+hist 126:1839 127:995 128:516 129:259 130:158 131:71 132:27 133:16 134:12 135:5 136:1
+rec 136 5 68 6 6 3 62
+rec 135 5 39 1 26 1 70
+rec 135 5 39 1 36 1 60
+rec 135 5 40 2 25 1 70
+rec 135 5 40 2 35 1 60
+rec 135 5 67 6 6 3 62
+rec 134 5 6 1 90 1 38
+rec 134 5 19 1 37 2 78
+rec 134 5 20 2 36 2 78
+rec 134 5 32 3 85 4 17
+rec 134 3 32 4 91 1 11
+rec 134 5 34 1 76 1 24
+rec 134 5 35 2 75 1 24
+rec 134 5 38 1 26 1 70
+rec 134 5 38 1 36 1 60
+rec 134 5 39 2 25 1 70
+rec 134 5 66 6 6 3 62
+rec 134 5 88 1 19 5 27
+time wall 0.010 user 0.020 sys 0.001 maxrss 1835008
+B 126 R 256 NB 10 threads 2 verify 0
+prefixes 10017001 type1 1 type2 125 type3 7750 type4 317750 type5 9691375
+slow cmp 542 z5 0 t4exh 0 exact_sims 7876 verified 0
+max 139
+count 139:1 138:2 137:1
+hist 127:1994 128:1038 129:507 130:278 131:135 132:59 133:26 134:18 135:7 136:2 137:1 138:2 139:1
+rec 139 3 12 1 123 1 4
+rec 138 5 3 1 13 2 122
+rec 138 3 11 1 123 1 4
+rec 137 3 46 1 87 1 4
+time wall 0.009 user 0.026 sys 0.037 maxrss 1835008

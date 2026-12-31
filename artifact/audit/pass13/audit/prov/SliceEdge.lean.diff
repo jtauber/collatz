@@ -1,0 +1,19 @@
+--- upstream-renamed/SliceEdge.lean
++++ snap/RiseSource/SliceEdge.lean
+@@ -22,14 +22,14 @@
+   have hx : 2^i*z ≠ 0 := Nat.mul_ne_zero hpos.ne' (by omega)
+   have he : padicValNat 2 (2^i*z) = i := by
+     apply Nat.le_antisymm
+     · by_contra! h
+-      have hd : 2^(i+1) ∣ 2^i*z := (padicValNat_dvd_iff_le hx).mpr h
++      have hd : 2^(i+1) ∣ 2^i*z := (two_dvd_iff hx).mpr h
+       rw [pow_succ] at hd
+       have hdiv := Nat.dvd_of_mul_dvd_mul_left hpos hd
+       have := Nat.mod_eq_zero_of_dvd hdiv
+       omega
+-    · exact (padicValNat_dvd_iff_le hx).mp (Nat.dvd_mul_right _ _)
++    · exact (two_dvd_iff hx).mp (Nat.dvd_mul_right _ _)
+   rw [he, Nat.mul_div_cancel_left _ hpos]
+ 
+ theorem edge_sound (b₁ : Block x y a l) (b₂ : Block y z c d) (ho : z % 2 = 1)
+     (hs : a+c ≤ B) (ok : edge B (a+c) a l x = true) : a+c+steps 2 z ≤ B := by

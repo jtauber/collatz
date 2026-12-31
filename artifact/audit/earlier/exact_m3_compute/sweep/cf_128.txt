@@ -1,0 +1,20 @@
+B 128 R 256 NB 10 threads 2 verify 0 force 0
+prefixes 10676129 type1 1 type2 127 type3 8001 type4 333375 type5 10334625
+slow cmp 586 z5 0 t4exh 0 exact_sims 8129 verified 0 verified_items 0 of 8001 guard 128
+max 140
+count 140:2 139:5 138:6
+hist 129:2013 130:1002 131:486 132:273 133:133 134:76 135:40 136:15 137:9 138:6 139:5 140:2
+rec 140 5 14 1 80 3 46
+rec 140 5 15 2 79 3 46
+rec 139 3 12 1 123 1 4
+rec 139 5 13 1 80 3 46
+rec 139 3 13 2 122 1 4
+rec 139 5 14 2 79 3 46
+rec 139 3 61 1 67 4 11
+rec 138 5 3 1 13 2 122
+rec 138 5 4 2 12 2 122
+rec 138 3 11 1 123 1 4
+rec 138 5 12 1 80 3 46
+rec 138 3 12 2 122 1 4
+rec 138 3 60 1 67 4 11
+time wall 0.013 user 0.024 sys 0.002 maxrss 1851392

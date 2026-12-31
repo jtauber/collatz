@@ -1,0 +1,1106 @@
+B 2 RY 192 NB 5 threads 2 dfs
+prefixes 2
+nodes 4
+slow exact_sims 2
+max 4
+count 4:1 3:1 2:0
+hist 3:1 4:1
+rec 4 1 2 3 1 1 1
+rec 3 2 1 1 1 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1720320
+B 3 RY 192 NB 5 threads 2 dfs
+prefixes 4
+nodes 8
+slow exact_sims 4
+max 5
+count 5:1 4:1 3:0
+hist 4:1 5:1
+rec 5 1 3 1 1 2 1
+rec 4 2 2 3 1 1 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 4 RY 192 NB 5 threads 2 dfs
+prefixes 8
+nodes 16
+slow exact_sims 7
+max 6
+count 6:1 5:2 4:0
+hist 5:2 6:1
+rec 6 1 4 4 1 3 1
+rec 5 3 1 1 3 1 1
+rec 5 2 3 1 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 5 RY 192 NB 5 threads 2 dfs
+prefixes 16
+nodes 32
+slow exact_sims 11
+max 8
+count 8:2 7:0 6:1
+hist 6:1 8:2
+rec 8 3 2 1 5 1 1
+rec 8 1 5 1 1 1 2
+rec 6 2 4 4 1 3 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 6 RY 192 NB 5 threads 2 dfs
+prefixes 31
+nodes 63
+slow exact_sims 16
+max 11
+count 11:1 10:0 9:0
+hist 7:3 8:3 11:1
+rec 11 1 6 3 2 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1720320
+B 7 RY 192 NB 5 threads 2 dfs
+prefixes 57
+nodes 120
+slow exact_sims 22
+max 12
+count 12:1 11:1 10:1
+hist 8:5 9:2 10:1 11:1 12:1
+rec 12 3 4 1 2 1 6
+rec 11 2 6 3 2 1 3
+rec 10 2 5 3 2 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1687552
+B 8 RY 192 NB 5 threads 2 dfs
+prefixes 99
+nodes 219
+slow exact_sims 29
+max 12
+count 12:2 11:3 10:4
+hist 9:7 10:4 11:3 12:2
+rec 12 4 4 1 2 1 6
+rec 12 3 5 2 1 1 6
+rec 11 5 3 1 2 1 6
+rec 11 3 5 1 5 3 1
+rec 11 2 6 3 2 1 3
+rec 10 5 2 1 2 1 6
+rec 10 3 4 1 5 3 1
+rec 10 2 5 3 2 1 3
+rec 10 1 8 5 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 9 RY 192 NB 5 threads 2 dfs
+prefixes 163
+nodes 382
+slow exact_sims 37
+max 12
+count 12:3 11:7 10:11
+hist 10:11 11:7 12:3
+rec 12 3 2 1 6 2 4
+rec 12 5 4 1 2 1 6
+rec 12 4 5 2 1 1 6
+rec 11 4 1 1 6 2 4
+rec 11 5 3 1 2 1 6
+rec 11 5 4 2 1 1 6
+rec 11 3 5 1 5 3 1
+rec 11 3 6 2 4 3 1
+rec 11 2 6 3 2 1 3
+rec 11 1 9 1 1 1 1
+rec 10 5 2 1 2 1 6
+rec 10 3 2 3 7 1 1
+rec 10 5 3 2 1 1 6
+rec 10 4 4 1 3 1 3
+rec 10 3 4 1 5 3 1
+rec 10 4 4 3 1 2 5
+rec 10 3 5 2 4 3 1
+rec 10 3 5 3 2 1 3
+rec 10 2 5 4 3 1 2
+rec 10 3 6 1 3 2 1
+rec 10 2 8 5 1 2 1
+time wall 0.000 user 0.001 sys 0.001 maxrss 1720320
+B 10 RY 192 NB 5 threads 2 dfs
+prefixes 256
+nodes 638
+slow exact_sims 46
+max 15
+count 15:1 14:0 13:2
+hist 11:12 12:7 13:2 15:1
+rec 15 3 3 1 6 1 6
+rec 13 5 3 1 2 2 8
+rec 13 5 6 1 1 1 6
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 11 RY 192 NB 5 threads 2 dfs
+prefixes 386
+nodes 1024
+slow exact_sims 56
+max 18
+count 18:1 17:0 16:0
+hist 12:12 13:5 14:2 15:3 18:1
+rec 18 1 11 1 1 2 6
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 12 RY 192 NB 5 threads 2 dfs
+prefixes 562
+nodes 1586
+slow exact_sims 67
+max 21
+count 21:1 20:0 19:0
+hist 13:10 14:9 15:5 16:1 17:1 18:1 21:1
+rec 21 1 12 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 13 RY 192 NB 5 threads 2 dfs
+prefixes 794
+nodes 2380
+slow exact_sims 79
+max 21
+count 21:1 20:1 19:0
+hist 14:15 15:13 16:7 17:3 18:2 20:1 21:1
+rec 21 2 12 4 6 1 3
+rec 20 2 11 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 14 RY 192 NB 5 threads 2 dfs
+prefixes 1093
+nodes 3473
+slow exact_sims 92
+max 21
+count 21:1 20:2 19:1
+hist 15:22 16:12 17:5 18:6 19:1 20:2 21:1
+rec 21 2 12 4 6 1 3
+rec 20 2 11 4 6 1 3
+rec 20 1 14 3 4 1 2
+rec 19 2 10 4 6 1 3
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 15 RY 192 NB 5 threads 2 dfs
+prefixes 1471
+nodes 4944
+slow exact_sims 106
+max 21
+count 21:1 20:5 19:2
+hist 16:27 17:15 18:9 19:2 20:5 21:1
+rec 21 2 12 4 6 1 3
+rec 20 5 3 3 4 3 13
+rec 20 3 7 1 12 1 1
+rec 20 3 11 1 5 2 4
+rec 20 2 11 4 6 1 3
+rec 20 2 14 3 4 1 2
+rec 19 3 10 4 6 1 3
+rec 19 2 13 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 16 RY 192 NB 5 threads 2 dfs
+prefixes 1941
+nodes 6885
+slow exact_sims 121
+max 22
+count 22:1 21:1 20:8
+hist 17:30 18:17 19:7 20:8 21:1 22:1
+rec 22 3 6 6 10 4 6
+rec 21 2 12 4 6 1 3
+rec 20 5 3 3 4 3 13
+rec 20 3 7 1 12 1 1
+rec 20 3 8 2 11 1 1
+rec 20 3 9 3 6 2 5
+rec 20 3 11 1 5 2 4
+rec 20 3 11 4 6 1 3
+rec 20 3 12 2 4 2 4
+rec 20 2 14 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 17 RY 192 NB 5 threads 2 dfs
+prefixes 2517
+nodes 9402
+slow exact_sims 137
+max 22
+count 22:2 21:6 20:17
+hist 18:28 19:20 20:17 21:6 22:2
+rec 22 4 3 1 10 3 9
+rec 22 3 6 6 10 4 6
+rec 21 5 1 1 3 1 17
+rec 21 3 3 1 17 1 1
+rec 21 3 5 6 10 4 6
+rec 21 3 6 4 11 2 4
+rec 21 4 10 4 2 5 9
+rec 21 3 12 4 6 1 3
+rec 20 5 1 1 8 2 11
+rec 20 3 2 1 17 1 1
+rec 20 5 3 3 4 3 13
+rec 20 3 3 4 13 3 4
+rec 20 5 4 1 1 3 15
+rec 20 3 4 6 10 4 6
+rec 20 3 7 1 12 1 1
+rec 20 3 7 3 7 1 6
+rec 20 3 8 2 11 1 1
+rec 20 3 9 3 6 2 5
+rec 20 4 9 4 2 5 9
+rec 20 3 10 1 8 1 2
+rec 20 3 11 1 5 2 4
+rec 20 3 11 4 6 1 3
+rec 20 4 12 1 2 2 6
+rec 20 3 12 2 4 2 4
+rec 20 2 14 3 4 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 18 RY 192 NB 5 threads 2 dfs
+prefixes 3214
+nodes 12616
+slow exact_sims 154
+max 24
+count 24:2 23:1 22:7
+hist 19:40 20:27 21:14 22:7 23:1 24:2
+rec 24 5 8 1 3 1 13
+rec 24 1 18 3 1 1 5
+rec 23 5 7 1 3 1 13
+rec 22 5 3 1 10 3 9
+rec 22 5 3 3 8 2 11
+rec 22 4 4 2 9 3 9
+rec 22 3 6 6 10 4 6
+rec 22 3 10 3 9 1 3
+rec 22 3 11 1 6 2 5
+rec 22 3 12 1 5 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 19 RY 192 NB 5 threads 2 dfs
+prefixes 4048
+nodes 16664
+slow exact_sims 172
+max 24
+count 24:5 23:4 22:15
+hist 20:51 21:28 22:15 23:4 24:5
+rec 24 5 8 1 3 1 13
+rec 24 5 9 2 2 1 13
+rec 24 3 11 1 12 6 1
+rec 24 3 15 3 2 2 7
+rec 24 2 18 3 1 1 5
+rec 23 5 7 1 3 1 13
+rec 23 5 8 2 2 1 13
+rec 23 5 10 1 6 1 7
+rec 23 2 17 3 1 1 5
+rec 22 5 2 3 3 1 17
+rec 22 5 2 3 5 5 15
+rec 22 5 3 1 10 3 9
+rec 22 5 3 3 8 2 11
+rec 22 5 4 1 10 1 8
+rec 22 5 4 2 9 3 9
+rec 22 5 6 1 3 1 13
+rec 22 5 6 1 8 1 8
+rec 22 3 6 6 10 4 6
+rec 22 3 8 4 9 1 5
+rec 22 3 10 3 9 1 3
+rec 22 4 11 1 6 2 5
+rec 22 4 12 1 5 1 5
+rec 22 3 12 2 5 2 5
+rec 22 3 13 2 4 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 20 RY 192 NB 5 threads 2 dfs
+prefixes 5036
+nodes 21700
+slow exact_sims 191
+max 26
+count 26:1 25:0 24:9
+hist 21:53 22:34 23:19 24:9 26:1
+rec 26 5 6 1 1 2 19
+rec 24 5 1 1 11 1 12
+rec 24 5 4 1 3 2 17
+rec 24 5 8 1 3 1 13
+rec 24 5 9 2 2 1 13
+rec 24 3 11 1 12 6 1
+rec 24 3 12 2 11 6 1
+rec 24 3 15 3 2 2 7
+rec 24 3 17 1 3 1 4
+rec 24 2 18 3 1 1 5
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 21 RY 192 NB 5 threads 2 dfs
+prefixes 6196
+nodes 27896
+slow exact_sims 211
+max 27
+count 27:1 26:2 25:4
+hist 22:62 23:31 24:23 25:4 26:2 27:1
+rec 27 3 7 4 19 4 1
+rec 26 5 6 1 1 2 19
+rec 26 3 18 1 7 1 1
+rec 25 5 5 1 1 2 19
+rec 25 5 5 1 11 1 9
+rec 25 3 13 5 7 7 5
+rec 25 3 15 3 8 1 2
+time wall 0.000 user 0.001 sys 0.001 maxrss 1703936
+B 22 RY 192 NB 6 threads 2 dfs
+prefixes 7547
+nodes 35443
+slow exact_sims 232
+max 28
+count 28:1 27:4 26:6
+hist 23:60 24:43 25:10 26:6 27:4 28:1
+rec 28 3 3 1 19 2 6
+rec 27 3 2 1 19 2 6
+rec 27 5 3 1 6 1 18
+rec 27 5 4 1 10 2 13
+rec 27 3 7 4 19 4 1
+rec 26 5 3 5 11 1 12
+rec 26 5 6 1 1 2 19
+rec 26 3 6 4 19 4 1
+rec 26 3 7 1 14 1 5
+rec 26 3 18 1 7 1 1
+rec 26 3 19 2 6 1 1
+time wall 0.001 user 0.001 sys 0.001 maxrss 1703936
+B 23 RY 192 NB 6 threads 2 dfs
+prefixes 9109
+nodes 44552
+slow exact_sims 254
+max 30
+count 30:1 29:5 28:4
+hist 24:70 25:27 26:15 27:8 28:4 29:5 30:1
+rec 30 5 7 1 5 1 18
+rec 29 5 1 1 14 1 14
+rec 29 5 6 1 5 1 18
+rec 29 3 6 1 18 2 5
+rec 29 3 14 1 14 1 1
+rec 29 4 17 1 3 6 9
+rec 28 3 3 1 19 2 6
+rec 28 3 4 2 18 2 6
+rec 28 3 13 1 14 1 1
+rec 28 4 16 1 3 6 9
+time wall 0.001 user 0.001 sys 0.001 maxrss 1703936
+B 24 RY 192 NB 6 threads 2 dfs
+prefixes 10903
+nodes 55455
+slow exact_sims 277
+max 31
+count 31:1 30:2 29:11
+hist 25:61 26:31 27:15 28:12 29:11 30:2 31:1
+rec 31 5 3 3 14 1 14
+rec 30 5 7 1 5 1 18
+rec 30 5 8 2 4 1 18
+rec 29 5 1 1 14 1 14
+rec 29 5 2 2 13 1 14
+rec 29 5 6 1 5 1 18
+rec 29 3 6 1 18 2 5
+rec 29 5 7 1 13 1 9
+rec 29 5 7 2 4 1 18
+rec 29 3 7 2 17 2 5
+rec 29 3 14 1 14 1 1
+rec 29 3 15 2 13 1 1
+rec 29 4 17 1 3 6 9
+rec 29 4 18 2 2 6 9
+time wall 0.001 user 0.002 sys 0.001 maxrss 1703936
+B 25 RY 192 NB 6 threads 2 dfs
+prefixes 12951
+nodes 68406
+slow exact_sims 301
+max 32
+count 32:1 31:3 30:3
+hist 26:74 27:39 28:23 29:15 30:3 31:3 32:1
+rec 32 3 9 1 18 1 5
+rec 31 5 3 3 14 1 14
+rec 31 5 7 1 7 5 17
+rec 31 3 8 1 18 1 5
+rec 30 5 2 3 14 1 14
+rec 30 5 7 1 5 1 18
+rec 30 5 8 2 4 1 18
+time wall 0.001 user 0.002 sys 0.001 maxrss 1703936
+B 26 RY 192 NB 6 threads 2 dfs
+prefixes 15276
+nodes 63333
+slow exact_sims 326
+max 36
+count 36:1 35:0 34:0
+hist 27:78 28:48 29:21 30:7 31:7 32:2 36:1
+rec 36 1 26 3 1 2 9
+time wall 0.002 user 0.004 sys 0.001 maxrss 7766016
+B 27 RY 192 NB 6 threads 2 dfs
+prefixes 17902
+nodes 81235
+slow exact_sims 352
+max 36
+count 36:2 35:1 34:1
+hist 28:91 29:44 30:26 31:12 32:4 34:1 35:1 36:2
+rec 36 5 5 1 2 1 29
+rec 36 2 26 3 1 2 9
+rec 35 2 25 3 1 2 9
+rec 34 3 23 3 3 1 8
+time wall 0.002 user 0.003 sys 0.001 maxrss 7766016
+B 28 RY 192 NB 6 threads 2 dfs
+prefixes 20854
+nodes 102089
+slow exact_sims 379
+max 36
+count 36:3 35:2 34:3
+hist 29:88 30:51 31:24 32:12 33:5 34:3 35:2 36:3
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 2 26 3 1 2 9
+rec 35 5 4 1 2 1 29
+rec 35 2 25 3 1 2 9
+rec 34 3 18 1 9 1 7
+rec 34 3 23 3 3 1 8
+rec 34 3 24 3 1 2 9
+time wall 0.002 user 0.004 sys 0.002 maxrss 7766016
+B 29 RY 192 NB 6 threads 2 dfs
+prefixes 24158
+nodes 126247
+slow exact_sims 407
+max 36
+count 36:3 35:4 34:7
+hist 30:105 31:53 32:25 33:14 34:7 35:4 36:3
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 2 26 3 1 2 9
+rec 35 5 4 1 2 1 29
+rec 35 5 5 2 1 1 29
+rec 35 5 18 1 1 3 16
+rec 35 3 25 3 1 2 9
+rec 34 5 3 1 2 1 29
+rec 34 4 5 1 22 2 7
+rec 34 5 9 1 12 1 13
+rec 34 4 18 1 9 1 7
+rec 34 3 19 2 8 1 7
+rec 34 3 23 3 3 1 8
+rec 34 4 24 3 1 2 9
+time wall 0.002 user 0.004 sys 0.002 maxrss 7766016
+B 30 RY 192 NB 6 threads 2 dfs
+prefixes 27841
+nodes 154088
+slow exact_sims 436
+max 38
+count 38:1 37:1 36:4
+hist 31:107 32:59 33:27 34:16 35:6 36:4 37:1 38:1
+rec 38 3 19 5 16 2 3
+rec 37 1 30 3 3 4 4
+rec 36 3 3 1 27 1 6
+rec 36 5 5 1 2 1 29
+rec 36 5 6 2 1 1 29
+rec 36 3 26 3 1 2 9
+time wall 0.002 user 0.004 sys 0.002 maxrss 7766016
+B 31 RY 192 NB 6 threads 2 dfs
+prefixes 31931
+nodes 186019
+slow exact_sims 466
+max 42
+count 42:1 41:0 40:0
+hist 32:133 33:59 34:31 35:16 36:8 37:4 38:3 42:1
+rec 42 5 8 1 18 2 16
+time wall 0.003 user 0.005 sys 0.001 maxrss 7749632
+B 32 RY 192 NB 6 threads 2 dfs
+prefixes 36457
+nodes 222476
+slow exact_sims 497
+max 42
+count 42:2 41:1 40:0
+hist 33:119 34:68 35:32 36:17 37:9 38:7 41:1 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+time wall 0.003 user 0.005 sys 0.002 maxrss 7766016
+B 33 RY 192 NB 6 threads 2 dfs
+prefixes 41449
+nodes 263925
+slow exact_sims 529
+max 42
+count 42:2 41:2 40:1
+hist 34:135 35:68 36:35 37:17 38:12 39:2 40:1 41:2 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 40 5 6 1 18 2 16
+time wall 0.003 user 0.006 sys 0.001 maxrss 7766016
+B 34 RY 192 NB 6 threads 2 dfs
+prefixes 46938
+nodes 310863
+slow exact_sims 562
+max 42
+count 42:2 41:2 40:5
+hist 35:139 36:64 37:35 38:18 39:6 40:5 41:2 42:2
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 40 5 6 1 18 2 16
+rec 40 3 6 1 31 3 3
+rec 40 5 7 1 5 4 28
+rec 40 5 7 2 17 2 16
+rec 40 5 18 1 7 1 15
+time wall 0.004 user 0.007 sys 0.002 maxrss 7749632
+B 35 RY 192 NB 6 threads 2 dfs
+prefixes 52956
+nodes 363819
+slow exact_sims 596
+max 43
+count 43:1 42:4 41:3
+hist 36:128 37:61 38:39 39:19 40:8 41:3 42:4 43:1
+rec 43 5 8 1 22 1 13
+rec 42 5 7 1 22 1 13
+rec 42 5 8 1 18 2 16
+rec 42 5 9 2 17 2 16
+rec 42 3 26 3 7 2 9
+rec 41 5 7 1 18 2 16
+rec 41 5 8 2 17 2 16
+rec 41 5 26 1 1 1 14
+time wall 0.004 user 0.007 sys 0.002 maxrss 7766016
+B 36 RY 192 NB 6 threads 2 dfs
+prefixes 59536
+nodes 423355
+slow exact_sims 631
+max 47
+count 47:1 46:1 45:0
+hist 37:131 38:68 39:36 40:20 41:12 42:6 43:4 46:1 47:1
+rec 47 3 6 3 27 3 14
+rec 46 4 5 3 27 3 14
+time wall 0.004 user 0.008 sys 0.002 maxrss 7766016
+B 37 RY 192 NB 6 threads 2 dfs
+prefixes 66712
+nodes 490067
+slow exact_sims 667
+max 47
+count 47:1 46:1 45:1
+hist 38:137 39:74 40:44 41:33 42:16 43:7 45:1 46:1 47:1
+rec 47 4 6 3 27 3 14
+rec 46 4 5 3 27 3 14
+rec 45 4 4 3 27 3 14
+time wall 0.005 user 0.009 sys 0.002 maxrss 7766016
+B 38 RY 192 NB 6 threads 2 dfs
+prefixes 74519
+nodes 564586
+slow exact_sims 704
+max 49
+count 49:1 48:2 47:1
+hist 39:174 40:97 41:69 42:30 43:13 44:1 45:1 46:1 47:1 48:2 49:1
+rec 49 3 22 4 16 1 11
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 47 4 6 3 27 3 14
+time wall 0.005 user 0.010 sys 0.002 maxrss 7766016
+B 39 RY 192 NB 6 threads 2 dfs
+prefixes 82993
+nodes 647579
+slow exact_sims 742
+max 50
+count 50:1 49:1 48:3
+hist 40:189 41:117 42:54 43:19 44:6 45:1 46:6 47:4 48:3 49:1 50:1
+rec 50 5 11 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.006 user 0.012 sys 0.002 maxrss 7766016
+B 40 RY 192 NB 6 threads 2 dfs
+prefixes 92171
+nodes 739750
+slow exact_sims 781
+max 50
+count 50:1 49:2 48:4
+hist 41:215 42:103 43:40 44:16 45:8 46:13 47:7 48:4 49:2 50:1
+rec 50 5 11 7 5 3 34
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 48 5 9 7 5 3 34
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.007 user 0.013 sys 0.002 maxrss 7766016
+B 41 RY 192 NB 6 threads 2 dfs
+prefixes 102091
+nodes 841841
+slow exact_sims 821
+max 50
+count 50:1 49:3 48:4
+hist 42:203 43:95 44:48 45:18 46:22 47:11 48:4 49:3 50:1
+rec 50 5 11 7 5 3 34
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 49 4 26 1 12 2 11
+rec 48 5 9 7 5 3 34
+rec 48 3 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+time wall 0.008 user 0.015 sys 0.002 maxrss 7766016
+B 42 RY 192 NB 6 threads 2 dfs
+prefixes 112792
+nodes 954633
+slow exact_sims 862
+max 50
+count 50:2 49:4 48:8
+hist 43:210 44:95 45:43 46:40 47:17 48:8 49:4 50:2
+rec 50 5 11 7 5 3 34
+rec 50 5 18 4 3 2 29
+rec 49 5 10 7 5 3 34
+rec 49 3 22 4 16 1 11
+rec 49 5 26 1 12 2 11
+rec 49 4 27 2 11 2 11
+rec 48 5 7 1 6 2 35
+rec 48 5 9 7 5 3 34
+rec 48 5 11 1 21 2 16
+rec 48 5 17 1 20 3 11
+rec 48 4 21 4 16 1 11
+rec 48 3 23 1 22 2 3
+rec 48 3 24 2 21 2 3
+rec 48 5 25 1 12 2 11
+time wall 0.009 user 0.016 sys 0.002 maxrss 7766016
+B 43 RY 192 NB 7 threads 2 dfs
+prefixes 124314
+nodes 1078947
+slow exact_sims 904
+max 51
+count 51:2 50:5 49:6
+hist 44:207 45:103 46:79 47:36 48:17 49:6 50:5 51:2
+rec 51 5 11 1 22 2 18
+rec 51 3 19 1 28 4 4
+rec 50 5 11 7 5 3 34
+rec 50 5 12 1 21 1 17
+rec 50 5 12 4 19 2 19
+rec 50 3 18 1 28 4 4
+rec 50 5 18 4 3 2 29
+rec 49 5 10 7 5 3 34
+rec 49 5 16 5 10 4 23
+rec 49 5 17 4 3 2 29
+rec 49 4 22 4 16 1 11
+rec 49 5 26 1 12 2 11
+rec 49 5 27 2 11 2 11
+time wall 0.009 user 0.017 sys 0.001 maxrss 7766016
+B 44 RY 192 NB 7 threads 2 dfs
+prefixes 136698
+nodes 1215645
+slow exact_sims 947
+max 53
+count 53:1 52:2 51:6
+hist 45:229 46:133 47:70 48:33 49:16 50:10 51:6 52:2 53:1
+rec 53 5 2 1 11 1 40
+rec 52 5 1 1 11 1 40
+rec 52 3 11 1 40 4 1
+rec 51 5 11 1 22 2 18
+rec 51 5 12 2 21 2 18
+rec 51 3 19 1 28 4 4
+rec 51 3 20 2 27 4 4
+rec 51 5 22 1 2 1 27
+rec 51 5 23 7 5 1 23
+time wall 0.010 user 0.020 sys 0.002 maxrss 7766016
+B 45 RY 192 NB 7 threads 2 dfs
+prefixes 149986
+nodes 1365631
+slow exact_sims 991
+max 55
+count 55:1 54:0 53:2
+hist 46:254 47:132 48:65 49:30 50:21 51:10 52:5 53:2 55:1
+rec 55 3 38 4 6 2 11
+rec 53 5 2 1 11 1 40
+rec 53 5 3 2 10 1 40
+time wall 0.012 user 0.022 sys 0.002 maxrss 7766016
+B 46 RY 192 NB 7 threads 2 dfs
+prefixes 164221
+nodes 1529852
+slow exact_sims 1036
+max 55
+count 55:1 54:1 53:4
+hist 47:260 48:128 49:56 50:35 51:17 52:8 53:4 54:1 55:1
+rec 55 3 38 4 6 2 11
+rec 54 3 37 4 6 2 11
+rec 53 5 2 1 11 1 40
+rec 53 5 3 2 10 1 40
+rec 53 3 36 4 6 2 11
+rec 53 1 46 3 6 1 1
+time wall 0.013 user 0.024 sys 0.002 maxrss 7766016
+B 47 RY 192 NB 7 threads 2 dfs
+prefixes 179447
+nodes 1709299
+slow exact_sims 1082
+max 60
+count 60:1 59:0 58:0
+hist 48:247 49:115 50:67 51:33 52:19 53:9 54:3 55:3 56:1 60:1
+rec 60 5 26 1 6 1 28
+time wall 0.014 user 0.027 sys 0.002 maxrss 7766016
+B 48 RY 192 NB 7 threads 2 dfs
+prefixes 195709
+nodes 1905008
+slow exact_sims 1129
+max 60
+count 60:2 59:2 58:1
+hist 49:242 50:127 51:69 52:39 53:21 54:6 55:6 56:1 58:1 59:2 60:2
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 25 1 6 1 28
+rec 59 3 36 5 20 2 3
+rec 58 5 24 1 6 1 28
+time wall 0.016 user 0.031 sys 0.002 maxrss 7766016
+B 49 RY 192 NB 7 threads 2 dfs
+prefixes 213053
+nodes 2118061
+slow exact_sims 1177
+max 60
+count 60:2 59:5 58:4
+hist 50:280 51:140 52:82 53:48 54:17 55:6 56:3 57:4 58:4 59:5 60:2
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 3 3 36 5 20
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 58 5 24 1 6 1 28
+rec 58 5 25 2 5 1 28
+rec 58 3 35 5 20 2 3
+rec 58 3 37 1 14 2 7
+time wall 0.018 user 0.034 sys 0.002 maxrss 7766016
+B 50 RY 192 NB 7 threads 2 dfs
+prefixes 231526
+nodes 2349587
+slow exact_sims 1226
+max 61
+count 61:1 60:3 59:7
+hist 51:307 52:180 53:99 54:37 55:21 56:9 57:10 58:8 59:7 60:3 61:1
+rec 61 5 3 1 30 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 3 3 36 5 20
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.020 user 0.038 sys 0.002 maxrss 7766016
+B 51 RY 192 NB 7 threads 2 dfs
+prefixes 251176
+nodes 2600763
+slow exact_sims 1276
+max 61
+count 61:2 60:6 59:10
+hist 52:360 53:176 54:79 55:43 56:22 57:21 58:11 59:10 60:6 61:2
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 60 5 2 1 30 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 1 1 30 2 28
+rec 59 5 3 3 36 5 20
+rec 59 5 7 1 25 1 27
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 30 2 28 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.022 user 0.041 sys 0.002 maxrss 7766016
+B 52 RY 192 NB 7 threads 2 dfs
+prefixes 272052
+nodes 2872815
+slow exact_sims 1327
+max 61
+count 61:2 60:7 59:13
+hist 53:331 54:143 55:92 56:48 57:29 58:19 59:13 60:7 61:2
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 60 5 2 1 30 2 28
+rec 60 5 3 2 29 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 2 5 1 28
+rec 59 5 1 1 30 2 28
+rec 59 5 2 2 29 2 28
+rec 59 5 3 3 36 5 20
+rec 59 5 7 1 25 1 27
+rec 59 5 8 2 24 1 27
+rec 59 5 19 4 3 1 37
+rec 59 5 25 1 6 1 28
+rec 59 5 26 2 5 1 28
+rec 59 3 29 1 29 4 1
+rec 59 3 30 2 28 4 1
+rec 59 3 36 5 20 2 3
+rec 59 3 38 1 14 2 7
+rec 59 3 39 2 13 2 7
+time wall 0.025 user 0.045 sys 0.002 maxrss 7766016
+B 53 RY 192 NB 7 threads 2 dfs
+prefixes 294204
+nodes 3167019
+slow exact_sims 1379
+max 62
+count 62:2 61:5 60:11
+hist 54:309 55:190 56:92 57:45 58:30 59:18 60:11 61:5 62:2
+rec 62 4 7 8 35 5 20
+rec 62 3 39 3 14 1 9
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 61 4 6 8 35 5 20
+rec 61 4 24 1 26 5 11
+rec 61 3 29 3 27 1 5
+rec 60 5 2 1 30 2 28
+rec 60 5 3 2 29 2 28
+rec 60 5 8 1 25 1 27
+rec 60 5 9 2 24 1 27
+rec 60 5 20 4 3 1 37
+rec 60 5 26 1 6 1 28
+rec 60 5 27 1 8 1 25
+rec 60 5 27 2 5 1 28
+rec 60 5 27 3 21 1 12
+rec 60 3 28 3 27 1 5
+rec 60 5 36 1 2 1 22
+time wall 0.028 user 0.052 sys 0.002 maxrss 7749632
+B 54 RY 192 NB 7 threads 2 dfs
+prefixes 317683
+nodes 3484702
+slow exact_sims 1432
+max 63
+count 63:1 62:2 61:8
+hist 55:370 56:182 57:86 58:58 59:33 60:23 61:8 62:2 63:1
+rec 63 5 8 1 11 1 44
+rec 62 4 7 8 35 5 20
+rec 62 3 39 3 14 1 9
+rec 61 5 3 1 30 2 28
+rec 61 5 4 2 29 2 28
+rec 61 4 6 8 35 5 20
+rec 61 4 24 1 26 5 11
+rec 61 4 25 2 25 5 11
+rec 61 3 29 3 27 1 5
+rec 61 3 38 3 14 1 9
+rec 61 3 49 3 8 1 4
+time wall 0.030 user 0.055 sys 0.002 maxrss 7766016
+B 55 RY 192 NB 7 threads 2 dfs
+prefixes 342541
+nodes 3827243
+slow exact_sims 1486
+max 66
+count 66:1 65:0 64:0
+hist 56:357 57:186 58:113 59:64 60:37 61:10 62:3 63:2 66:1
+rec 66 5 27 1 21 2 18
+time wall 0.034 user 0.062 sys 0.002 maxrss 7766016
+B 56 RY 192 NB 7 threads 2 dfs
+prefixes 368831
+nodes 4196074
+slow exact_sims 1541
+max 66
+count 66:4 65:3 64:1
+hist 57:387 58:232 59:105 60:62 61:18 62:5 63:3 64:1 65:3 66:4
+rec 66 5 7 1 39 4 20
+rec 66 5 14 1 24 1 28
+rec 66 5 27 1 21 2 18
+rec 66 5 28 2 20 2 18
+rec 65 5 13 1 24 1 28
+rec 65 5 26 1 21 2 18
+rec 65 4 34 4 15 5 16
+rec 64 4 33 4 15 5 16
+time wall 0.038 user 0.069 sys 0.002 maxrss 7766016
+B 57 RY 192 NB 7 threads 2 dfs
+prefixes 396607
+nodes 4592681
+slow exact_sims 1597
+max 66
+count 66:8 65:8 64:6
+hist 58:443 59:204 60:109 61:45 62:18 63:11 64:6 65:8 66:8
+rec 66 5 6 1 20 7 40
+rec 66 5 7 1 39 4 20
+rec 66 5 8 2 38 4 20
+rec 66 5 14 1 24 1 28
+rec 66 5 15 2 23 1 28
+rec 66 5 23 1 11 2 32
+rec 66 5 27 1 21 2 18
+rec 66 5 28 2 20 2 18
+rec 65 5 6 1 39 4 20
+rec 65 5 13 1 24 1 28
+rec 65 5 14 2 23 1 28
+rec 65 5 21 1 1 1 43
+rec 65 5 22 1 11 2 32
+rec 65 5 26 1 21 2 18
+rec 65 5 27 2 20 2 18
+rec 65 4 34 4 15 5 16
+rec 64 5 12 1 24 1 28
+rec 64 5 20 1 12 1 32
+rec 64 5 25 1 21 2 18
+rec 64 5 31 1 1 1 32
+rec 64 4 33 4 15 5 16
+rec 64 5 41 1 8 1 15
+time wall 0.041 user 0.073 sys 0.002 maxrss 7766016
+B 58 RY 192 NB 7 threads 2 dfs
+prefixes 425924
+nodes 5018605
+slow exact_sims 1654
+max 72
+count 72:1 71:0 70:1
+hist 59:400 60:216 61:99 62:43 63:24 64:18 65:17 66:12 67:1 70:1 72:1
+rec 72 5 8 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.045 user 0.082 sys 0.002 maxrss 7766016
+B 59 RY 192 NB 7 threads 2 dfs
+prefixes 456838
+nodes 5475443
+slow exact_sims 1712
+max 72
+count 72:1 71:1 70:1
+hist 60:445 61:225 62:106 63:51 64:32 65:28 66:15 67:2 69:1 70:1 71:1 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.049 user 0.088 sys 0.002 maxrss 7766016
+B 60 RY 192 NB 7 threads 2 dfs
+prefixes 489406
+nodes 5964849
+slow exact_sims 1771
+max 72
+count 72:1 71:1 70:2
+hist 61:449 62:220 63:100 64:64 65:48 66:22 67:4 68:2 69:3 70:2 71:1 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 70 5 6 4 21 3 43
+rec 70 3 22 3 43 1 5
+time wall 0.054 user 0.097 sys 0.002 maxrss 7766016
+B 61 RY 192 NB 7 threads 2 dfs
+prefixes 523686
+nodes 6488535
+slow exact_sims 1831
+max 72
+count 72:1 71:2 70:6
+hist 62:425 63:209 64:135 65:86 66:31 67:13 68:9 69:3 70:6 71:2 72:1
+rec 72 5 8 4 21 3 43
+rec 71 5 7 4 21 3 43
+rec 71 3 46 1 18 1 7
+rec 70 5 6 4 21 3 43
+rec 70 5 10 1 13 1 47
+rec 70 5 14 1 36 1 20
+rec 70 3 22 3 43 1 5
+rec 70 5 38 1 18 1 14
+rec 70 3 45 1 18 1 7
+time wall 0.059 user 0.105 sys 0.002 maxrss 7766016
+B 62 RY 192 NB 7 threads 2 dfs
+prefixes 559737
+nodes 7048272
+slow exact_sims 1892
+max 74
+count 74:1 73:0 72:1
+hist 63:440 64:262 65:163 66:69 67:34 68:18 69:10 70:12 71:4 72:1 74:1
+rec 74 5 42 4 11 2 21
+rec 72 5 8 4 21 3 43
+time wall 0.066 user 0.119 sys 0.002 maxrss 7766016
+B 63 RY 192 NB 7 threads 2 dfs
+prefixes 597619
+nodes 7645891
+slow exact_sims 1954
+max 74
+count 74:1 73:2 72:3
+hist 64:537 65:299 66:131 67:72 68:36 69:21 70:17 71:5 72:3 73:2 74:1
+rec 74 5 42 4 11 2 21
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+rec 72 3 5 3 59 1 8
+rec 72 5 8 4 21 3 43
+rec 72 5 40 4 11 2 21
+time wall 0.071 user 0.126 sys 0.002 maxrss 7766016
+B 64 RY 192 NB 7 threads 2 dfs
+prefixes 637393
+nodes 8283284
+slow exact_sims 2017
+max 74
+count 74:1 73:2 72:5
+hist 65:572 66:256 67:144 68:72 69:37 70:26 71:12 72:5 73:2 74:1
+rec 74 5 42 4 11 2 21
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+rec 72 3 5 3 59 1 8
+rec 72 5 8 4 21 3 43
+rec 72 5 20 1 38 1 14
+rec 72 5 40 4 11 2 21
+rec 72 3 53 4 8 2 11
+time wall 0.076 user 0.134 sys 0.002 maxrss 7766016
+B 65 RY 256 NB 8 threads 2 dfs
+prefixes 679121
+nodes 8962405
+slow exact_sims 2081
+max 75
+count 75:1 74:2 73:2
+hist 66:520 67:282 68:131 69:68 70:48 71:24 72:9 73:2 74:2 75:1
+rec 75 3 45 1 19 1 11
+rec 74 5 42 4 11 2 21
+rec 74 4 44 1 19 1 11
+rec 73 3 6 3 59 1 8
+rec 73 5 41 4 11 2 21
+time wall 0.092 user 0.162 sys 0.002 maxrss 7782400
+B 66 RY 256 NB 8 threads 2 dfs
+prefixes 722866
+nodes 9685271
+slow exact_sims 2146
+max 76
+count 76:2 75:4 74:6
+hist 67:543 68:255 69:138 70:93 71:42 72:17 73:7 74:6 75:4 76:2
+rec 76 5 5 1 49 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 4 1 49 1 22
+rec 75 4 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 3 46 2 18 1 11
+rec 74 5 22 1 40 1 12
+rec 74 5 37 3 14 3 23
+rec 74 5 42 4 11 2 21
+rec 74 5 44 1 19 1 11
+rec 74 3 45 1 27 2 2
+rec 74 4 45 2 18 1 11
+time wall 0.099 user 0.173 sys 0.002 maxrss 7766016
+B 67 RY 256 NB 8 threads 2 dfs
+prefixes 768692
+nodes 10453963
+slow exact_sims 2212
+max 76
+count 76:3 75:8 74:17
+hist 68:527 69:294 70:162 71:79 72:37 73:17 74:17 75:8 76:3
+rec 76 5 5 1 49 1 22
+rec 76 5 6 2 48 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 3 1 15 5 57
+rec 75 5 4 1 49 1 22
+rec 75 5 5 2 48 1 22
+rec 75 5 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 4 46 2 18 1 11
+rec 75 3 47 2 26 2 2
+rec 75 3 54 3 17 1 4
+rec 74 5 1 1 27 1 46
+rec 74 5 1 1 47 2 26
+rec 74 5 2 1 5 3 67
+rec 74 5 2 1 15 5 57
+rec 74 5 3 1 49 1 22
+rec 74 5 22 1 40 1 12
+rec 74 3 22 1 48 2 4
+rec 74 5 23 2 39 1 12
+rec 74 5 26 1 38 1 10
+rec 74 3 27 1 46 2 1
+rec 74 5 37 3 14 3 23
+rec 74 5 42 4 11 2 21
+rec 74 5 44 1 19 1 11
+rec 74 3 45 1 27 2 2
+rec 74 5 45 2 18 1 11
+rec 74 3 46 2 26 2 2
+rec 74 3 53 3 17 1 4
+time wall 0.104 user 0.182 sys 0.002 maxrss 7766016
+B 68 RY 256 NB 8 threads 2 dfs
+prefixes 816664
+nodes 11270627
+slow exact_sims 2279
+max 77
+count 77:1 76:4 75:11
+hist 69:576 70:296 71:143 72:81 73:43 74:32 75:11 76:4 77:1
+rec 77 5 4 3 27 1 46
+rec 76 5 3 3 27 1 46
+rec 76 5 5 1 49 1 22
+rec 76 5 6 2 48 1 22
+rec 76 3 55 3 17 1 4
+rec 75 5 2 3 47 2 26
+rec 75 5 3 1 15 5 57
+rec 75 5 4 1 49 1 22
+rec 75 5 4 2 14 5 57
+rec 75 5 5 2 48 1 22
+rec 75 4 39 5 21 3 15
+rec 75 5 45 1 19 1 11
+rec 75 3 46 1 27 2 2
+rec 75 5 46 2 18 1 11
+rec 75 3 47 2 26 2 2
+rec 75 3 54 3 17 1 4
+time wall 0.118 user 0.203 sys 0.002 maxrss 7766016
+B 69 RY 256 NB 8 threads 2 dfs
+prefixes 866848
+nodes 12137475
+slow exact_sims 2347
+max 80
+count 80:1 79:0 78:0
+hist 70:574 71:293 72:150 73:83 74:53 75:17 76:6 77:3 80:1
+rec 80 5 13 1 34 1 33
+time wall 0.127 user 0.219 sys 0.002 maxrss 7798784
+B 70 RY 256 NB 8 threads 2 dfs
+prefixes 919311
+nodes 13056786
+slow exact_sims 2416
+max 80
+count 80:2 79:1 78:3
+hist 71:597 72:311 73:172 74:80 75:39 76:19 77:9 78:3 79:1 80:2
+rec 80 5 13 1 34 1 33
+rec 80 5 14 2 33 1 33
+rec 79 5 12 1 34 1 33
+rec 78 5 11 1 34 1 33
+rec 78 5 26 1 7 3 45
+rec 78 5 42 5 20 2 16
+time wall 0.133 user 0.233 sys 0.022 maxrss 7798784

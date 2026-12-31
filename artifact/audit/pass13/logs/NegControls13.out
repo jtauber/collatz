@@ -1,0 +1,169 @@
+audit/NegControls13.lean:15:2: error: Type mismatch
+  runs_ge_98_at_38 hx hp hc hnt
+has type
+  98 ≤ runs p x
+but is expected to have type
+  99 ≤ runs p x
+audit/NegControls13.lean:20:2: error: Type mismatch
+  (two_more_of_532_852 four532 four852 hx hp hc hnt).left
+has type
+  98 ≤ runs p x
+but is expected to have type
+  99 ≤ runs p x
+audit/NegControls13.lean:27:2: error: Type mismatch
+  runs_ge_141_at_71 hx hp hc hreach hnt
+has type
+  141 ≤ runs p x
+but is expected to have type
+  142 ≤ runs p x
+audit/NegControls13.lean:34:2: error: Type mismatch
+  (two_more_of_532_852 four532 four852 hx hp hc hnt).right hreach
+has type
+  141 ≤ runs p x
+but is expected to have type
+  142 ≤ runs p x
+audit/NegControls13.lean:39:29: error: Application type mismatch: The argument
+  hnt
+has type
+  ∀ (i : ℕ), T^[i] x ≠ 1
+but is expected to have type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1
+in the application
+  runs_ge_141_at_71 hx hp hc hnt
+audit/NegControls13.lean:44:2: error: Type mismatch
+  (two_more_of_532_852 four532 four852 hx hp hc hnt).right
+has type
+  (∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) → 141 ≤ runs p x
+but is expected to have type
+  141 ≤ runs p x
+audit/NegControls13.lean:51:29: error: Application type mismatch: The argument
+  hreach
+has type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 72 - 1 → ∃ i, T^[i] m = 1
+but is expected to have type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1
+in the application
+  runs_ge_141_at_71 hx hp hc hreach
+audit/NegControls13.lean:58:29: error: Application type mismatch: The argument
+  hreach
+has type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 70 - 1 → ∃ i, T^[i] m = 1
+but is expected to have type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1
+in the application
+  runs_ge_141_at_71 hx hp hc hreach
+audit/NegControls13.lean:63:2: error: Type mismatch
+  (one_more_of_532 relaxed532 hx hp hc hnt).left
+has type
+  97 ≤ runs p x
+but is expected to have type
+  98 ≤ runs p x
+audit/NegControls13.lean:68:23: error: Application type mismatch: The argument
+  relaxed532
+has type
+  Cap 4 532 632
+but is expected to have type
+  Cap 4 532 554
+in the application
+  two_more_of_532_852 relaxed532
+audit/NegControls13.lean:74:25: error: Application type mismatch: The argument
+  hc
+has type
+  C3^[p] x = x
+but is expected to have type
+  T^[p] x = x
+in the application
+  runs_ge_98_at_38 hx hp hc
+audit/NegControls13.lean:79:2: error: Type mismatch
+  runs_ge_97_at_38 hx hp hc hnt
+has type
+  97 ≤ runs p x
+but is expected to have type
+  98 ≤ runs p x
+audit/NegControls13.lean:84:2: error: Type mismatch
+  runs_ge_140_at_71 hx hp hc hreach hnt
+has type
+  140 ≤ runs p x
+but is expected to have type
+  141 ≤ runs p x
+audit/NegControls13.lean:90:41: error: Application type mismatch: The argument
+  Collatz.FourRise.Dyadic.Run532.complete
+has type
+  Collatz.FourRise.Cap 532 554
+but is expected to have type
+  Collatz.FourRise.Cap 532 553
+in the application
+  toCap Collatz.FourRise.Dyadic.Run532.complete
+audit/NegControls13.lean:91:50: error: Type mismatch
+  Collatz.FourRise.Dyadic.Run532.complete
+has type
+  Collatz.FourRise.Cap 532 554
+but is expected to have type
+  Collatz.FourRise.Cap 532 553
+audit/NegControls13.lean:92:35: error: Type mismatch
+  four532
+has type
+  Cap 4 532 554
+but is expected to have type
+  Cap 4 532 553
+audit/NegControls13.lean:94:41: error: Application type mismatch: The argument
+  Collatz.FourRise.Dyadic.Run852.complete_of_pair pair858_steps
+has type
+  Collatz.FourRise.Cap 852 879
+but is expected to have type
+  Collatz.FourRise.Cap 852 878
+in the application
+  toCap (Collatz.FourRise.Dyadic.Run852.complete_of_pair pair858_steps)
+audit/NegControls13.lean:95:35: error: Type mismatch
+  four852
+has type
+  Cap 4 852 879
+but is expected to have type
+  Cap 4 852 878
+audit/NegControls13.lean:97:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls13.lean:98:35: error: Type mismatch
+  Pair858.upper
+has type
+  Cap 2 858 867
+but is expected to have type
+  Cap 2 858 866
+audit/NegControls13.lean:100:89: error: Type mismatch
+  pair858_steps
+has type
+  ∀ (z : ℕ), z % 2 = 1 → z < 2 ^ 858 → Collatz.FourRise.steps 2 z ≤ 867
+but is expected to have type
+  ∀ (z : ℕ), z % 2 = 1 → z < 2 ^ 858 → Collatz.FourRise.steps 2 z ≤ 866
+audit/NegControls13.lean:102:41: error: Application type mismatch: The argument
+  Collatz.FourRise.Dyadic.Run852.complete_of_pair
+has type
+  (∀ (z : ℕ), z % 2 = 1 → z < 2 ^ 858 → Collatz.FourRise.steps 2 z ≤ 867) → Collatz.FourRise.Cap 852 879
+but is expected to have type
+  Collatz.FourRise.Cap 852 879
+in the application
+  toCap Collatz.FourRise.Dyadic.Run852.complete_of_pair
+audit/NegControls13.lean:104:35: warning: exponent 533 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/NegControls13.lean:104:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls13.lean:105:35: warning: exponent 853 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/NegControls13.lean:105:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls13.lean:106:35: warning: exponent 859 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/NegControls13.lean:106:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls13.lean:108:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls13.lean:111:11: error(lean.unknownIdentifier): Unknown identifier `Collatz.RiseCaps.RiseCap.Valid`
+audit/NegControls13.lean:110:26: error: unsolved goals
+⊢ True
+audit/NegControls13.lean:115:84: warning: exponent 858 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/NegControls13.lean:114:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'Suffix.neg_N1' depends on axioms: [sorryAx]
+'Trade.neg_N14' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

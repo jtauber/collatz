@@ -1,0 +1,8 @@
+{"impl": "lean_runtime", "nbits": 10000, "mul_s": 0.000014, "reps": 4096}
+{"impl": "lean_runtime", "nbits": 99999, "mul_s": 0.000495, "reps": 4096}
+{"impl": "lean_runtime", "nbits": 999999, "mul_s": 0.018737, "reps": 64}
+{"impl": "lean_runtime", "nbits": 10000000, "mul_s": 0.715752, "reps": 1}
+{"impl": "lean_runtime", "nbits": 30000000, "mul_s": 4.025197, "reps": 1}
+{"impl": "lean_runtime", "nbits": 100000000, "mul_s": 28.869461, "reps": 1}
+       60.83 real        59.53 user         0.83 sys
+           520290304  maximum resident set size

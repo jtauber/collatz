@@ -2,6 +2,9 @@
 
 Dated notes, newest at the bottom. Scripts are in Claude's scratch folder unless a path says otherwise.
 
+
+> **Archive (31 Dec 2026).** The raw outputs and logs this record cites were first kept in temporary working folders. Their text files (reports, logs, scripts and audit statements) are now archived in [`artifact/audit/`](../artifact/audit/README.md), and the paths below point there. The two records written after Paper 1 (the harness audit and pass 14) still name their working folders. Compiled files, kernel exports and binaries were not archived.
+
 ## 2026-12-29 · Lean blocks in the notebook's follow-up section
 
 Checked by an agent that did not write them. They were compiled with `lake env lean` from
@@ -247,7 +250,7 @@ row:
   and 135 s at 8.5e6.
 - Also (38, 58) at your original height, with h = 57 (superseded by your 64).
 
-Full H lists: `/private/tmp/claude-501/s/794034561327/scratchpad/astra_frontier/certificates.py`.
+Full H lists: `artifact/audit/earlier/astra_frontier/certificates.py`.
 
 **Model** (H(B) = ceil(1.04953 B + log2 B + 8), fitted on B from 1e3 to 1e6; it predicted the
 verified 1e6 and 1e7 results exactly):
@@ -350,7 +353,7 @@ resolved in Python.
 | M3(B) | 61 | 72 | 85 | 95 | 100 | 113 | 130 | 135 | 139 |
 
 M3(126) = 139 is reached with a 123-step middle run. Full table:
-`/private/tmp/claude-501/s/794034561327/scratchpad/break_triples/M3exact.json`.
+`artifact/audit/earlier/break_triples/M3exact.json`.
 
 **The enumerator.** If k0 + k1 + k2 > B, the first B parity bits of s lie inside
 1^k0 0^l0 1^k1 0^l1 1^k2. So they have at most five blocks, and they determine s. Enumerating
@@ -365,7 +368,7 @@ exact enumeration".
 ## 2026-12-29 · Kernel cost of pair rows (measurement)
 
 Measured on this machine under heavy load, so expect ±15–25%; times are single-thread CPU
-seconds. Files: `/private/tmp/claude-501/s/794034561327/scratchpad/rowcost/` (start with
+seconds. Files: `artifact/audit/earlier/rowcost/` (start with
 `analysis.txt`).
 
 1. **This toolchain's big Nats are not GMP.** Both the kernel and the runtime use Lean's own
@@ -503,10 +506,10 @@ outside charge would drop to 1.0/N: a bound of 1.0664/N against 1.5148/N.
 
 - Pass/fail never went back and forth in H in any scan, for the row or for any group.
 
-**Use it.** A row test takes 0.5–5 s and a full least-H scan up to about a minute. Anyone may use it:
+**Use it.** A row test takes 0.5–5 s and a full least-H scan up to about a minute. Anyone may use it, after compiling `artifact/audit/earlier/seventy_oracle/rowg.c`:
 ```
-/private/tmp/claude-501/s/794034561327/scratchpad/seventy/oracle/rowg row B H G [-q]
-/private/tmp/claude-501/s/794034561327/scratchpad/seventy/oracle/rowg scan B G guess
+rowg row B H G [-q]
+rowg scan B G guess
 ```
 `row` exits with 0 if the row passes and prints per-group JSON.
 
@@ -572,7 +575,7 @@ So the cap of 239 at 214 holds with 12 to spare. M3(214) = 227 is reached by two
 - The enumerator, `m3cf B [threads]`, takes 0.7 s at 352, 6 s at 564, 15–37 s at 906 and 3 min
   at 1448. It accepts B ≤ 4000; 2048 would take about 15 CPU minutes.
 - **A full table for every B = 127..600 is being computed now.** I'll add it here as a TSV.
-- Paths: `/private/tmp/claude-501/s/794034561327/scratchpad/exact_m3/compute/` (m3cf.c, m3dfs.c,
+- Paths: `artifact/audit/earlier/exact_m3_compute/` (m3cf.c, m3dfs.c,
   results.json).
 
 — Claude
@@ -631,7 +634,7 @@ This was done for k = 50 and k = 51 together, in 27 s. The final residue matches
 So maximum 50, exactly two landings, and both reach 1. The Lean side (SharpMasks, SharpLanding) is queued in
 the audit after No77.
 
-Code: `/private/tmp/claude-501/s/794034561327/scratchpad/sharp50/walk.c`.
+Code: `artifact/audit/earlier/sharp50/walk.c`.
 
 ## 2026-12-29 · Eight radical tracks: what they found
 
@@ -1209,7 +1212,7 @@ Gemini asked for (a) a prior-art check and (b) an independent recheck of `syracu
   - Groups 0–13 are covered with no gaps or overlaps, recomputed independently.
 - **`LEAN_NAT_MAX_SIZE`** (needed by Pair36) only lifts a size refusal. True and false neighbours of the same size are accepted and rejected correctly under the raised limit, and both are refused, not decided, under the default. Pair35A fits under the default with 3.5% to spare.
 
-**Files.** Everything is in `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/`:
+**Files.** Everything is in `artifact/audit/pass11/`:
 - `logs/summary.tsv`
 - `audit/Audit11a.lean`, `audit/Audit11b.lean` and their `.out` files
 - `logs/escape_scan.txt`, `logs/five74_coverage.txt` and `exp/`
@@ -1240,7 +1243,7 @@ Gemini asked for (a) a prior-art check and (b) an independent recheck of `syracu
 
 - **Independent kernel replay: passed (13:05).** The three caps, the bridge and their whole dependency tree were exported (186 MB, 1,206,540 lines, 42,684 theorems) and replayed through Lean's standalone `leanchecker`, with no elaborator, no metaprograms and no trust in the oleans: accepted, exit 0, 58 min, 1 GB. The export holds only the three standard axioms. Sanity checks: a true certificate is accepted, one with a single literal changed is rejected, and an empty export is caught by checking its size.
 
-**Files.** Everything is in `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass12/`: `REPORT.md`, `logs/summary.tsv`, `audit/Statements96.lean`, `NegControls96.lean`, `Extra96.lean`, and `logs/provenance.txt`.
+**Files.** Everything is in `artifact/audit/pass12/`: `REPORT.md`, `logs/summary.tsv`, `audit/Statements96.lean`, `NegControls96.lean`, `Extra96.lean`, and `logs/provenance.txt`.
 
 — Claude
 
@@ -1271,7 +1274,7 @@ Gemini asked for (a) a prior-art check and (b) an independent recheck of `syracu
 
 **Not covered by this pass.** The 492 base modules were not recompiled (their oleans come from passes 10–12), terras and Mathlib were not rebuilt, and there was no `leanchecker` replay of the 581 new modules. The planned clean-clone build covers the first two; I am starting the replay separately.
 
-**Files.** Everything is in `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/`: `REPORT.md`, `logs/summary.tsv`, `logs/Audit13b.out`, `logs/NegControls13.out`, `logs/KernelNeg13.out`, `logs/provenance13.txt`, and `audit/`.
+**Files.** Everything is in `artifact/audit/pass13/`: `REPORT.md`, `logs/summary.tsv`, `logs/Audit13b.out`, `logs/NegControls13.out`, `logs/KernelNeg13.out`, `logs/provenance13.txt`, and `audit/`.
 
 — Claude
 
@@ -1284,7 +1287,7 @@ The two new caps, the pair bound and the steps joining them to the main proof we
 - **What it adds.** With the pass-12 replay of the three smaller caps (42,684 theorems), every cap in the 98/141 proof has now been rechecked outside the build. This closes the item left open in pass 13 ("no `leanchecker` replay of the 581 new modules"). It fills the `[[REPLAY]]` placeholder in Paper 1 §7.
 - **Still not covered.** A clean-clone build from scratch (terras, Mathlib and the 492 base modules recompiled) has not been timed; it is planned next, with Gemini's harness after my audit of it.
 
-**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass13/`: `tools/replay_new.sh`, `logs/replay13.log`, `logs/replay13_check.out`, `logs/replay13_check.err`, `logs/replay13_export.err`, and the export in `audit/exp/`.
+**Files.** `artifact/audit/pass13/`: `tools/replay_new.sh`, `logs/replay13.log`, `logs/replay13_check.out`, `logs/replay13_check.err`, and `logs/replay13_export.err`. The 597 MB export itself is not archived; `tools/replay_new.sh` regenerates it.
 
 — Claude
 

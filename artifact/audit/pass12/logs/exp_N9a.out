@@ -1,0 +1,6 @@
+audit/exp/N9a.lean:3:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'neg_N9' does not depend on any axioms
+neg_N9: theorem; value uses constants: some ([sorryAx, Bool.true])
+'Collatz.FourRise.cap125' depends on axioms: [propext, Classical.choice, Quot.sound]

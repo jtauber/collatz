@@ -1,0 +1,24 @@
+"pow 2^24 ok"
+/private/tmp/claude-501/s/794034561327/scratchpad/rowcost/lean/powlimit.lean:5:40: error: (kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+"pow 2^24+1 ok"
+"shiftLeft 2^25+1 ok"
+/private/tmp/claude-501/s/794034561327/scratchpad/rowcost/lean/powlimit.lean:9:37: error: (kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+"pow 3^(2^25+1) ok"
+        1.01 real         0.37 user         0.60 sys
+           514359296  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               84493  page reclaims
+                 211  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 307  voluntary context switches
+                2009  involuntary context switches
+          2993599279  instructions retired
+          1089051911  cycles elapsed
+           103533016  peak memory footprint

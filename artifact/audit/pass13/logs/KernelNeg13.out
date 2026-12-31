@@ -1,0 +1,72 @@
+KERNEL ACCEPTED pos_858
+KERNEL ACCEPTED pos_858b
+KERNEL ACCEPTED pos_check
+KERNEL ACCEPTED pos_532
+KERNEL ACCEPTED pos_852
+KERNEL ACCEPTED pos_pair
+KERNEL ACCEPTED pos_98
+KERNEL ACCEPTED pos_141
+KERNEL REJECTED neg_K19: (kernel) declaration type mismatch, 'neg_K19' has type
+  RunBridge.Cap 2 858 867
+but it is expected to have type
+  RunBridge.Cap 2 858 866
+KERNEL REJECTED neg_K20: (kernel) declaration type mismatch, 'neg_K20' has type
+  RunBridge.Cap 2 858 867
+but it is expected to have type
+  RunBridge.Cap 2 858 866
+KERNEL REJECTED neg_K23: (kernel) declaration type mismatch, 'neg_K23' has type
+  RunBridge.Cap 4 532 554
+but it is expected to have type
+  RunBridge.Cap 4 533 554
+KERNEL REJECTED neg_K24: (kernel) declaration type mismatch, 'neg_K24' has type
+  RunBridge.Cap 4 852 879
+but it is expected to have type
+  RunBridge.Cap 4 853 879
+KERNEL REJECTED neg_K25: (kernel) declaration type mismatch, 'neg_K25' has type
+  RunBridge.Cap 2 858 867
+but it is expected to have type
+  RunBridge.Cap 2 859 867
+KERNEL REJECTED neg_K26: (kernel) deterministic timeout
+KERNEL REJECTED neg_K28: (kernel) declaration type mismatch, 'neg_K28' has type
+  (∀ (z : ℕ), z % 2 = 1 → z < 2 ^ 858 → Collatz.FourRise.steps 2 z ≤ 867) → Collatz.FourRise.Cap 852 879
+but it is expected to have type
+  (∀ (z : ℕ), z % 2 = 1 → z < 2 ^ 857 → Collatz.FourRise.steps 2 z ≤ 867) → Collatz.FourRise.Cap 852 879
+KERNEL REJECTED neg_K14: (kernel) declaration type mismatch, 'neg_K14' has type
+  RunBridge.Cap 4 532 554
+but it is expected to have type
+  RunBridge.Cap 4 532 553
+KERNEL REJECTED neg_K17: (kernel) declaration type mismatch, 'neg_K17' has type
+  RunBridge.Cap 4 852 879
+but it is expected to have type
+  RunBridge.Cap 4 852 878
+KERNEL REJECTED neg_K99: (kernel) declaration type mismatch, 'neg_K99' has type
+  ∀ {x p : ℕ}, 0 < x → 0 < p → Terras.T^[p] x = x → (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → 98 ≤ Cycles.runs p x
+but it is expected to have type
+  ∀ {x p : ℕ}, 0 < x → 0 < p → Terras.T^[p] x = x → (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → 99 ≤ Cycles.runs p x
+KERNEL REJECTED neg_K142: (kernel) declaration type mismatch, 'neg_K142' has type
+  ∀ {x p : ℕ},
+    0 < x →
+      0 < p →
+        Terras.T^[p] x = x →
+          (∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, Terras.T^[i] m = 1) →
+            (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → 141 ≤ Cycles.runs p x
+but it is expected to have type
+KERNEL REJECTED neg_K141_72: (kernel) declaration type mismatch, 'neg_K141_72' has type
+  ∀ {x p : ℕ},
+    0 < x →
+      0 < p →
+        Terras.T^[p] x = x →
+          (∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, Terras.T^[i] m = 1) →
+            (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → 141 ≤ Cycles.runs p x
+but it is expected to have ty
+KERNEL REJECTED neg_K141_nohyp: (kernel) declaration type mismatch, 'neg_K141_nohyp' has type
+  ∀ {x p : ℕ},
+    0 < x →
+      0 < p →
+        Terras.T^[p] x = x →
+          (∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, Terras.T^[i] m = 1) →
+            (∀ (i : ℕ), Terras.T^[i] x ≠ 1) → 141 ≤ Cycles.runs p x
+but it is expected to have
+'pos_858' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pos_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pos_141' depends on axioms: [propext, Classical.choice, Quot.sound]

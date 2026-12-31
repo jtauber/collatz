@@ -1,0 +1,97 @@
+audit/NegControls96.lean:14:2: error: Type mismatch
+  (shifted (early18 twelve_at_122) ?m.24 ?m.25 ?m.26 Five74Cert.five74 hx hp hc hnt).left
+has type
+  31 + 65 ≤ runs p x
+but is expected to have type
+  97 ≤ runs p x
+audit/NegControls96.lean:20:20: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+audit/NegControls96.lean:28:2: error: Type mismatch
+  (shifted (early18 twelve_at_122) ?m.80 ?m.81 ?m.82 Five74Cert.five74 hx hp hc hnt).right hreach
+has type
+  31 + 108 ≤ runs p x
+but is expected to have type
+  140 ≤ runs p x
+audit/NegControls96.lean:34:2: error: Type mismatch
+  runs_ge_96_at_38 hx hp hc hnt
+has type
+  96 ≤ runs p x
+but is expected to have type
+  97 ≤ runs p x
+audit/NegControls96.lean:41:29: error: Application type mismatch: The argument
+  hreach
+has type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 70 - 1 → ∃ i, T^[i] m = 1
+but is expected to have type
+  ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1
+in the application
+  runs_ge_139_at_71 hx hp hc hreach
+audit/NegControls96.lean:46:2: error: Type mismatch
+  (shifted (early18 twelve_at_122) ?m.24 ?m.25 ?m.26 Five74Cert.five74 hx hp hc hnt).right
+has type
+  (∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) → 31 + 108 ≤ runs p x
+but is expected to have type
+  139 ≤ runs p x
+audit/NegControls96.lean:53:40: error: Application type mismatch: The argument
+  Collatz.FourRise.cap125
+has type
+  Collatz.FourRise.Cap 125 144
+but is expected to have type
+  Collatz.FourRise.Cap 125 143
+in the application
+  toCap Collatz.FourRise.cap125
+audit/NegControls96.lean:55:40: error: Application type mismatch: The argument
+  Collatz.FourRise.cap125
+has type
+  Collatz.FourRise.Cap 125 144
+but is expected to have type
+  Collatz.FourRise.Cap 126 144
+in the application
+  toCap Collatz.FourRise.cap125
+audit/NegControls96.lean:57:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+audit/NegControls96.lean:62:41: error: Application type mismatch: The argument
+  Collatz.FourRise.cap203
+has type
+  Collatz.FourRise.Cap 203 223
+but is expected to have type
+  Collatz.FourRise.Cap 203 222
+in the application
+  toCap Collatz.FourRise.cap203
+audit/NegControls96.lean:64:41: error: Application type mismatch: The argument
+  Collatz.FourRise.Dyadic.Run333.complete
+has type
+  Collatz.FourRise.Cap 333 354
+but is expected to have type
+  Collatz.FourRise.Cap 333 353
+in the application
+  toCap Collatz.FourRise.Dyadic.Run333.complete
+audit/NegControls96.lean:66:35: error: Type mismatch
+  toCap Collatz.FourRise.cap125
+has type
+  Cap 4 125 144
+but is expected to have type
+  Cap 5 125 144
+audit/NegControls96.lean:68:43: error: Type mismatch
+  firstTwelve four125 four203 four333
+has type
+  Plan (306 * 122) 12 721
+but is expected to have type
+  Plan (306 * 122) 12 720
+'Suffix.neg_N1' depends on axioms: [sorryAx]
+audit/NegControls96.lean:72:14: error(lean.unknownIdentifier): Unknown constant `Suffix.neg_N2`
+'Suffix.neg_N3' depends on axioms: [propext, sorryAx]
+'Suffix.neg_N4' depends on axioms: [sorryAx]
+'Suffix.neg_N5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Suffix.neg_N6' depends on axioms: [sorryAx]
+'Trade.neg_N7' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Trade.neg_N8' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Trade.neg_N9' does not depend on any axioms
+'Trade.neg_N10' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Trade.neg_N11' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Trade.neg_N12' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Trade.neg_N13' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

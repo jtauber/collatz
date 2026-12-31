@@ -1,0 +1,50 @@
+--- upstream-renamed/Arithmetic.lean
++++ snap/RiseSource/Arithmetic.lean
+@@ -31,22 +31,33 @@
+   div : 2^a ∣ x+1
+ 
+ local instance twoPrime : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+ 
++-- Local compatibility lemmas for mathlib's change to multiplicity.
++theorem two_dvd_iff {x k : ℕ} (hx : x ≠ 0) : 2^k ∣ x ↔ k ≤ padicValNat 2 x := by
++  rw [Nat.padicValNat_def]
++  exact multiplicity_dvd_iff_le hx
++
++theorem two_dvd (x : ℕ) : 2 ^ padicValNat 2 x ∣ x := by
++  rw [Nat.padicValNat_def]
++  exact pow_multiplicity_dvd 2 x
++
+ theorem factor {x : ℕ} (hx : 0 < x) :
+     2 ^ padicValNat 2 x * (x / 2 ^ padicValNat 2 x) = x ∧
+     x / 2 ^ padicValNat 2 x % 2 = 1 := by
+-  have eq := Nat.mul_div_cancel' (pow_padicValNat_dvd (p := 2) (n := x))
++  have eq := Nat.mul_div_cancel' (two_dvd x)
+   refine ⟨eq, ?_⟩
+   by_contra bad
+   have he : 2 ∣ x / 2 ^ padicValNat 2 x := Nat.dvd_of_mod_eq_zero (by omega)
+-  apply (pow_succ_padicValNat_not_dvd (p := 2) hx.ne')
++  apply (show ¬ 2^(padicValNat 2 x + 1) ∣ x by
++    rw [two_dvd_iff hx.ne']
++    omega)
+   rw [pow_succ]
+   have hr := Nat.mul_dvd_mul (dvd_refl (2 ^ padicValNat 2 x)) he
+   rwa [eq] at hr
+ 
+ theorem positive_val {x : ℕ} (hx : 0 < x) (he : x % 2 = 0) : 0 < padicValNat 2 x :=
+-  (padicValNat_dvd_iff_le (p := 2) hx.ne').mp (by simpa using Nat.dvd_of_mod_eq_zero he)
++  (two_dvd_iff (k := 1) hx.ne').mp (by simpa using Nat.dvd_of_mod_eq_zero he)
+ 
+ theorem block {n : ℕ} (ho : n % 2 = 1) :
+     ∃ l, Block n (next n) (rise n) l ∧ next n % 2 = 1 := by
+   let a := rise n
+@@ -61,9 +72,9 @@
+   have hp : 0 < p := by unfold p; omega
+   have hodd : 3^a*w % 2 = 1 := by rw [Nat.mul_mod, Nat.pow_mod, hw.2]; simp
+   have he : p % 2 = 0 := by unfold p; omega
+   have hq := factor hp
+-  refine ⟨padicValNat 2 p, ⟨ha, positive_val hp he, ?_, pow_padicValNat_dvd⟩, hq.2⟩
++  refine ⟨padicValNat 2 p, ⟨ha, positive_val hp he, ?_, two_dvd (n+1)⟩, hq.2⟩
+   change 3^a*(n+1) = 2^a*(1+2^padicValNat 2 p * (p/2^padicValNat 2 p))
+   rw [hq.1, show 1+p = 3^a*w by unfold p; omega, ← hw.1]
+   ring
+ 

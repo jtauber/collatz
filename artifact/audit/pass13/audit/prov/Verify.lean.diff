@@ -1,0 +1,13 @@
+--- upstream-renamed/Verify.lean
++++ snap/RiseSource/Verify.lean
+@@ -142,9 +142,9 @@
+   have hl : Nat.beq l 0 = false := Bool.eq_false_iff.mpr fun h =>
+     (Nat.ne_of_gt b₁.down) (Nat.eq_of_beq_eq_true h)
+   have hs₁ : Nat.ble N (Nat.add a l) = false := Bool.eq_false_iff.mpr fun h =>
+     h₁ (Nat.le_of_ble_eq_true h)
+-  simp only [atIndex, valB_eq, powShift, cell, eq₁, eq₂, hl, cond_false, hs₁, Bool.false_or] at ol
++  simp only [atIndex, valB_eq, powShift, cell, eq₁, eq₂, hl, Bool.cond_false, hs₁, Bool.false_or] at ol
+   simp only [withFall, Bool.and_eq_true, asShift] at ol
+   by_cases h₂ : N ≤ a+l+c
+   · have he := tab.endLow hk hn hx b₁ b₂ ha h₂
+     rw [he]

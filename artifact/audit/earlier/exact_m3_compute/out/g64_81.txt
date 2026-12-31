@@ -1,0 +1,36 @@
+B 81 R 192 NB 8 threads 2 verify 0 force 0
+prefixes 1666981 type1 1 type2 80 type3 3160 type4 82160 type5 1581580
+slow cmp 21 z5 0 t4exh 0 exact_sims 3241 verified 0 verified_items 0 of 3160 guard 111
+max 89
+count 89:2 88:7 87:20
+hist 82:765 83:398 84:189 85:107 86:51 87:20 88:7 89:2
+rec 89 5 12 6 60 2 17
+rec 89 5 27 1 30 1 32
+rec 88 5 8 1 13 1 67
+rec 88 5 9 2 12 1 67
+rec 88 5 11 3 21 2 56
+rec 88 5 11 6 60 2 17
+rec 88 5 13 6 18 1 57
+rec 88 5 29 3 40 1 19
+rec 88 3 37 1 46 2 5
+rec 87 5 3 1 19 2 65
+rec 87 5 3 5 56 1 28
+rec 87 5 6 1 46 1 35
+rec 87 5 6 5 58 6 23
+rec 87 5 7 1 13 1 67
+rec 87 5 8 2 12 1 67
+rec 87 5 8 4 29 1 50
+rec 87 5 10 3 21 2 56
+rec 87 5 10 6 60 2 17
+rec 87 4 19 3 57 2 11
+rec 87 5 21 1 45 1 21
+rec 87 5 22 2 44 1 21
+rec 87 3 23 1 62 1 2
+rec 87 5 27 8 23 1 37
+rec 87 5 30 1 30 3 27
+rec 87 5 31 2 29 3 27
+rec 87 3 51 1 33 1 3
+rec 87 5 52 1 12 1 23
+rec 87 5 55 5 6 4 26
+rec 87 5 71 1 1 1 15
+time wall 0.002 user 0.005 sys 0.002 maxrss 1802240

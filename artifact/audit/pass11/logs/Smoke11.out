@@ -1,0 +1,75 @@
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:407:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:407:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:407:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:407:76: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:408:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:413:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:414:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:415:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:416:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:419:74: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:472:6: error: mutable variable `out` cannot be shadowed
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:501:8: error: mutable variable `hits` cannot be shadowed
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:546:52: error(lean.unknownIdentifier): Unknown constant `RunBridge.highFive`
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:553:0: error: elaboration function for `«command#axioms_of_module_»` has not been implemented
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:554:0: error: elaboration function for `«command#axioms_of_module_»` has not been implemented
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:555:0: error: elaboration function for `«command#reach_producers_»` has not been implemented
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:556:0: error: elaboration function for `«command#find_type_»` has not been implemented
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:557:0: error: elaboration function for `«command#find_type_»` has not been implemented
+KIND Suffix.runs_ge_92_at_38: theorem @LateBounds
+KIND Trade.stage12: theorem @LateBounds
+KIND RunBridge.Cap: def @RunBridge
+KIND Cycles.reach_38: theorem @Cycles.Reach38
+/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass11/audit/Smoke11.lean:559:0: error: elaboration function for `«command#shard_summary_»` has not been implemented
+Type mismatch
+  Suffix.runs_ge_92_at_38
+has type
+  0 < ?m.20 →
+    0 < ?m.21 → Terras.T^[?m.21] ?m.20 = ?m.20 → (∀ (i : ℕ), Terras.T^[i] ?m.20 ≠ 1) → 92 ≤ Cycles.runs ?m.21 ?m.20
+but is expected to have type
+  0 < x✝ → 0 < p✝ → Terras.T^[p✝] x✝ = x✝ → (∀ (i : ℕ), Terras.T^[i] x✝ ≠ 1) → 93 ≤ Cycles.runs p✝ x✝

@@ -1,0 +1,10 @@
+audit/exp/N2.lean:9:19: error: Application type mismatch: The argument
+  early18 twelve_at_122
+has type
+  Plan (306 * 122) 18 2244
+but is expected to have type
+  Plan (306 * 122) (32 - 13) ?m.23
+in the application
+  shifted (early18 twelve_at_122)
+audit/exp/N2.lean:9:71: error: Expected type must not contain metavariables
+  37332 + 179 * ?m.23 ≤ 440953 + 305 * (32 - 13)

@@ -1,0 +1,13 @@
+--- upstream-renamed/SliceIndex.lean
++++ snap/RiseSource/SliceIndex.lean
+@@ -20,9 +20,9 @@
+   have ht := ok (b-13) (by omega) (by omega)
+   have hne : Nat.beq (b-13) 0 = false := Bool.eq_false_iff.mpr fun h => by
+     have := Nat.eq_of_beq_eq_true h
+     omega
+-  simp only [byKey, hne, cond_false, Nat.sub_add_cancel (show 13 ≤ b by omega)] at ht
++  simp only [byKey, hne, Bool.cond_false, Nat.sub_add_cancel (show 13 ≤ b by omega)] at ht
+   have hi := every_at ht (i := e-1) (by omega)
+   rw [Nat.sub_add_cancel he] at hi
+   exact ⟨_,hi⟩
+ 

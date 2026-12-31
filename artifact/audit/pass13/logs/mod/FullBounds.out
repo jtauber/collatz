@@ -1,0 +1,7 @@
+Suffix.runs_ge_98_at_38 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x) (hnt : ∀ (i : ℕ), T^[i] x ≠ 1) :
+  98 ≤ runs p x
+Suffix.runs_ge_141_at_71 {x p : ℕ} (hx : 0 < x) (hp : 0 < p) (hc : T^[p] x = x)
+  (hreach : ∀ (m : ℕ), 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1) (hnt : ∀ (i : ℕ), T^[i] x ≠ 1) : 141 ≤ runs p x
+'Trade.four852' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffix.runs_ge_98_at_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffix.runs_ge_141_at_71' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,18 @@
+shard theorems parsed: 757 (unique 757); headers 152; m2-slices 464; m1-slices 141
+irregularities: none
+shard theorems not referenced in Five74.lean: none
+group  0: a= 1 b= 5  m1 in 1..83: 37 via m2-slices (m1=1..37), 46 via m1-slices (15 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  1: a= 6 b=10  m1 in 1..78: 32 via m2-slices (m1=1..32), 46 via m1-slices (15 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  2: a=11 b=15  m1 in 1..73: 27 via m2-slices (m1=1..27), 46 via m1-slices (15 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  3: a=16 b=21  m1 in 1..68: 22 via m2-slices (m1=1..22), 46 via m1-slices (14 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  4: a=22 b=26  m1 in 1..62: 16 via m2-slices (m1=1..16), 46 via m1-slices (15 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  5: a=27 b=31  m1 in 1..57: 11 via m2-slices (m1=1..11), 46 via m1-slices (15 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  6: a=32 b=37  m1 in 1..52:  6 via m2-slices (m1=1..6), 46 via m1-slices (14 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  7: a=38 b=42  m1 in 1..46:  1 via m2-slices (m1=1..1), 45 via m1-slices (14 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  8: a=43 b=47  m1 in 1..41:  0 via m2-slices (m1=-), 41 via m1-slices (10 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group  9: a=48 b=52  m1 in 1..36:  0 via m2-slices (m1=-), 36 via m1-slices (6 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group 10: a=53 b=58  m1 in 1..31:  0 via m2-slices (m1=-), 31 via m1-slices (4 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group 11: a=59 b=63  m1 in 1..25:  0 via m2-slices (m1=-), 25 via m1-slices (2 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group 12: a=64 b=68  m1 in 1..20:  0 via m2-slices (m1=-), 20 via m1-slices (1 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+group 13: a=69 b=74  m1 in 1..15:  0 via m2-slices (m1=-), 15 via m1-slices (1 slices); gaps=none overlaps=none headers-without-slices=none slices-reaching-past-range=0
+TOTAL coverage gaps: 0

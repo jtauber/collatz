@@ -1,0 +1,26 @@
+--- upstream(import-renamed)/Replay.lean
++++ RiseSource/Replay.lean
+@@ -25,12 +25,12 @@
+   have he : padicValNat 2 x = i := by
+     apply Nat.le_antisymm
+     · by_contra! h
+-      have hd : 2^(i+1) ∣ x := (padicValNat_dvd_iff_le hx).mpr h
++      have hd : 2^(i+1) ∣ x := (two_dvd_iff hx).mpr h
+       rw [← eq, pow_succ] at hd
+       have hdiv := Nat.dvd_of_mul_dvd_mul_left (Nat.pow_pos (by decide)) hd
+       have := Nat.mod_eq_zero_of_dvd hdiv
+       omega
+-    · apply (padicValNat_dvd_iff_le hx).mp
++    · apply (two_dvd_iff hx).mp
+       exact ⟨w,eq.symm⟩
+   rw [he, ← Nat.shiftRight_eq_div_pow]
+   exact ok.2
+@@ -41,7 +41,7 @@
+   | zero =>
+     simp only [steps, Nat.add_zero, rise]
+     by_contra! h
+-    have hd : 2^(b+1) ∣ x+1 := (padicValNat_dvd_iff_le (Nat.succ_ne_zero x)).mpr h
++    have hd : 2^(b+1) ∣ x+1 := (two_dvd_iff (Nat.succ_ne_zero x)).mpr h
+     have hz : Nat.mod (Nat.add x 1) (Nat.shiftLeft 1 (Nat.add b 1)) = 0 := by
+       change (x+1) % (1 <<< (b+1)) = 0
+       rw [Nat.shiftLeft_eq, Nat.one_mul, Nat.mod_eq_zero_of_dvd hd]

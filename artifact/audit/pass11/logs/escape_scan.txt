@@ -1,0 +1,225 @@
+== files scanned:      364 (whole closure of FurtherBounds+Five74+LateBounds) ==
+== forbidden tokens (word match, comments included) ==
+Adaptive.lean:6:# Run bounds via a maximum of centred partial sums
+Adaptive.lean:19:/-- Centre the run lengths and maximise their periodic partial sums once. -/
+Charge.lean:13:noncomputable def reserve (e a z : ℝ) : ℝ :=
+Shapes.lean:14:noncomputable def gap (p K : ℕ) : ℝ := p*log 2 - K*log 3
+Budget.lean:46:/-- Forward form. A single inequality at n suffices, without prefix checks. -/
+ContinuationCheck.lean:41:instance (a b : ℕ) : Decidable (frontier a b) := by unfold frontier; infer_instance
+ShortBlocks.lean:12:/-- An exceptional prefix that forces a later visit to 1 can be discarded
+FiveTileCheck.lean:99:/-! ### Shared-prefix `liveTop` returning the combined surviving bitmask -/
+FiveTileCheck.lean:741:/-- Loop over `m3` in batches of up to `bSize = 2^batchLog` (dynamic `effLog` on partial tail!). -/
+== substrings: #eval #exit #reduce run_cmd debug. trust skipKernelTC Lean.Elab/Meta/Environment/Kernel @[ local/scoped 'import Lean' 'open Lean' addDecl Environment ==
+FiveTileCheck.lean:67:@[inline] def okOrWhitelisted (wl : List ℕ) (fuel K x : ℕ) : Bool :=
+FiveTileCheck.lean:96:@[inline] def rejectOrRecover (wl : List ℕ) (a b lim K fuel T val : ℕ) : Bool :=
+== set_option kinds (count) ==
+ 203 set_option Elab.async false
+  46 set_option exponentiation.threshold N
+   2 set_option exponentiation.threshold N in
+   5 set_option linter.defProp false in
+ 350 set_option maxHeartbeats N
+ 327 set_option maxRecDepth N
+== set_option lines other than maxHeartbeats/maxRecDepth/exponentiation.threshold N, Elab.async false ==
+Rows33.lean:8:set_option linter.defProp false in
+Rows33.lean:12:set_option linter.defProp false in
+Rows33.lean:16:set_option linter.defProp false in
+ShortBlocks.lean:80:set_option linter.defProp false in
+BandRoutes.lean:15:set_option linter.defProp false in
+== set_option values (kind value count) ==
+ 203 set_option Elab.async false
+   2 set_option exponentiation.threshold 512
+   3 set_option exponentiation.threshold 1500000
+   4 set_option exponentiation.threshold 6000
+   6 set_option exponentiation.threshold 12000
+  33 set_option exponentiation.threshold 40000
+   5 set_option linter.defProp false
+   1 set_option maxHeartbeats 12000000
+   1 set_option maxHeartbeats 14000000
+   2 set_option maxHeartbeats 120000000
+   2 set_option maxHeartbeats 8000000
+   3 set_option maxHeartbeats 130000000
+   3 set_option maxHeartbeats 2000000
+   3 set_option maxHeartbeats 3000000
+   3 set_option maxHeartbeats 80000000
+   3 set_option maxHeartbeats 96000000
+   5 set_option maxHeartbeats 150000000
+   5 set_option maxHeartbeats 20000000
+   6 set_option maxHeartbeats 30000000
+   6 set_option maxHeartbeats 4000000
+   7 set_option maxHeartbeats 40000000
+   9 set_option maxHeartbeats 10000000
+  14 set_option maxHeartbeats 6000000
+  15 set_option maxHeartbeats 15000000
+  18 set_option maxHeartbeats 260000000
+  21 set_option maxHeartbeats 64000000
+  27 set_option maxHeartbeats 32000000
+  30 set_option maxHeartbeats 320000000
+  35 set_option maxHeartbeats 800000000
+  44 set_option maxHeartbeats 600000000
+  87 set_option maxHeartbeats 60000000
+   1 set_option maxRecDepth 25000
+   3 set_option maxRecDepth 15000
+  23 set_option maxRecDepth 20000
+ 121 set_option maxRecDepth 30000
+ 179 set_option maxRecDepth 10000
+== decide variants ==
+3512 decide +kernel
+== redefinitions of protected names ==
+Adaptive.lean:175:def ok (B H G j : Nat) : Bool :=
+Adaptive.lean:190:def row (B H G : Nat) : Bool :=
+Adaptive.lean:194:def tableOK (h : Nat) : List (Nat × Nat) → Bool
+Adaptive.lean:387:def Height (s h : ℕ) := 306*log ((s:ℝ)+1) ≤ (h:ℝ)*log 2
+Adaptive.lean:488:def arcBound : ℕ → ℕ → List (ℕ × ℕ) → ℕ
+Envelopes.lean:73:def Envelope (y B : ℕ) (f : ℕ → ℕ) : Prop :=
+Tall.lean:11:def power (b n : ℕ) := (b^(n/4))^4*b^(n%4)
+Tall.lean:16:def inv (z D : Nat) : Nat → Nat
+Tall.lean:28:def mask (D w u v : Nat) : Nat → Nat
+Huge.lean:7:def power (b n : ℕ) := (b^(n/16))^16*b^(n%16)
+Huge.lean:12:def inv (z D : Nat) : Nat → Nat
+Huge.lean:24:def mask (D w u v : Nat) : Nat → Nat
+Huge.lean:35:def fast (B H G j : Nat) : Bool :=
+Huge.lean:61:theorem sound {B H G j : ℕ} (ht : fast B H G j = true) : ok B H G j = true := by
+ScalePair.lean:8:def power (b n : ℕ) := (b^(n/256))^256*b^(n%256)
+ScalePair.lean:13:def inv (z D : Nat) : Nat → Nat
+ScalePair.lean:25:def mask (D w u v : Nat) : Nat → Nat
+ScalePair.lean:36:def fast (B H G j : Nat) : Bool :=
+ScalePair.lean:56:theorem sound {B H G j : ℕ} (ht : fast B H G j = true) : ok B H G j = true := by
+Pair35A.lean:11:theorem donePair35A : ok 601374787 919094643 3 1 = true :=
+Pair35B.lean:11:theorem donePair35B : ok 601374787 919094643 3 2 = true :=
+StridePair.lean:101:theorem sound {t H G : ℕ} (h : check t H G = true) : row (G*t) H G = true := by
+Descent.lean:54:theorem sound {D R B W n t l : ℕ} (hR : 0 < R) (hW : 0 < W)
+FullModulus.lean:107:theorem tight79 : checkPair 79 85 = true := by decide +kernel
+TripleSound.lean:56:theorem sound {B H L bound y j : ℕ} (hy : y%2=1) (hs : start y j < 2^B)
+SharpLanding.lean:141:theorem upper {d t m : ℕ} (hd : d < 10439860591) (ht : 0 < t)
+RunBridge.lean:15:def rise (x : ℕ) := padicValNat 2 (x+1)
+RunBridge.lean:17:def valley (x : ℕ) :=
+RunBridge.lean:22:def count : ℕ → ℕ → ℕ
+RunBridge.lean:26:def Cap (r B P : ℕ) := ∀ x : ℕ, x%2=1 → x < 2^B → count r x ≤ P
+Caps905.lean:47:theorem upper : RunBridge.Cap 3 905 934 :=
+JointBounds.lean:12:def Common : Prop :=
+Triple77.lean:9:theorem upper77 : TripleCheck.Upper 77 87 := by
+Fine.lean:13:def Fine (y h : ℕ) (f : ℕ → ℕ) : Prop :=
+Quad77.lean:10:theorem upper : Cap 4 77 97 := by
+Bound139.lean:24:def ProfileTest (n : ℕ) (z g w b c : ℕ → ℕ)
+ContinuationSound.lean:17:theorem sound {B H L P : ℕ} {accept : ℕ → Bool}
+Incompatibility.lean:42:theorem reaches_one {x : ℕ} (hx : x%2=1) (hs : x < 2^49) (h : 48 ≤ count 3 x) :
+Quad43.lean:13:theorem upper : Cap 4 43 59 := by
+FiveRoute.lean:15:def Five123 : Prop := ∀ x : ℕ, x%2=1 → x < 2^123 → 145 < count 5 x → x = outlier
+FiveRoute.lean:21:def FiveCut : Prop := ∀ x : ℕ, x%2=1 → x < 9*2^119 → count 5 x ≤ 145
+EndpointBounds.lean:12:def TwoTests (n : ℕ) (z g : ℕ → ℕ) : Prop :=
+RunPlan.lean:12:def Plan (e r P : ℕ) : Prop :=
+RunPlan.lean:18:theorem Plan.ofEscape
+RunPlan.lean:29:theorem Plan.ofCap (h : Cap r B P) : Plan (306*B) r P :=
+RunPlan.lean:32:theorem Plan.ofPair {H : ℕ} (h : row B H G = true) : Plan (306*B) 2 (H-1) := by
+RunPlan.lean:40:theorem Plan.lower (p : Plan t r P) (ht : e ≤ t) : Plan e r P := by
+RunPlan.lean:47:theorem Plan.land (p : Plan e r P) (fit : e+179*P ≤ t+305*r)
+RunPlan.lean:59:theorem Plan.join (p : Plan e r P) (q : Plan t s K) (fit : e+179*P ≤ t+305*r) :
+RunPlan.lean:73:theorem Plan.splice {f : ℕ → ℕ} (p : Plan e r P) (fit : e+179*P ≤ t+305*r)
+Local74.lean:19:theorem upper : Cap 4 74 89 := by
+Transfer.lean:20:def limit : ℕ := 1040297653
+Transfer.lean:21:def exitHeight : ℕ := 186746015373
+Transfer.lean:22:def lastLimit : ℕ := 6580868259
+Transfer.lean:23:def lastHeight : ℕ := 1178508152627
+Transfer.lean:30:theorem complete {s K n L : ℕ} (p : Plan 532742806 s K)
+Transfer.lean:83:theorem at38Last {x p r : ℕ} (plan : Plan 532742806 r lastLimit)
+Transfer.lean:95:theorem at71Last {x p r : ℕ} (plan : Plan 532742806 r lastLimit)
+NextGroups.lean:31:theorem oneMore (start24 : Plan 532742806 24 1025072341) :
+NextGroups.lean:37:theorem afterThree (start24 : Plan 532742806 24 1025072341) {x p : ℕ}
+Wide.lean:8:def power (b n : ℕ) := (b^(n/32))^32*b^(n%32)
+Wide.lean:13:def inv (z D : Nat) : Nat → Nat
+Wide.lean:25:def mask (D w u v : Nat) : Nat → Nat
+Wide.lean:36:def fast (B H G j : Nat) : Bool :=
+Wide.lean:56:theorem sound {B H G j : ℕ} (ht : fast B H G j = true) : ok B H G j = true := by
+LateBounds.lean:15:theorem twelve : tableOK 532742806
+LateBounds.lean:34:theorem stage12 : Plan 532742806 24 1025072341 := by
+HeightProfile.lean:20:def highFive : List ℕ :=
+HeightProfile.lean:25:def Five74 : Prop :=
+FiveTransfer.lean:24:theorem five38Last {x p r : ℕ} (plan : Plan 532742806 r (lastLimit-2))
+FiveTransfer.lean:34:theorem five71Last {x p r : ℕ} (plan : Plan 532742806 r (lastLimit-2))
+CombinedSteps.lean:10:theorem combined
+Pair36.lean:11:theorem donePair36 : ok 1139015114 2041666041 2 1 = true :=
+FiveTileCheck.lean:89:def checkTail (wl : List ℕ) (C B K fuel : ℕ) : Bool :=
+FiveTileCheck.lean:857:def groupFiveHeader (wl : List ℕ) (C c3 B K L G P2 P3 P4 fuel i : ℕ) : Bool :=
+FiveTileCheck.lean:890:def groupFiveSlice (wl : List ℕ) (C c3 B K L G P2 P3 P4 fuel batchLog i m1Start len : ℕ) : Bool :=
+FiveTileCheck.lean:944:def groupFiveM1Header (wl : List ℕ) (C c3 B K L G P2 _P3 _P4 fuel i m1 : ℕ) : Bool :=
+FiveTileCheck.lean:1010:def groupFiveSliceM2 (wl : List ℕ) (C c3 B K L G P2 P3 P4 fuel batchLog i m1 m2Start m2Len : ℕ) : Bool :=
+FiveTileSound.lean:4597:def FiveGroupCleared (wl : List ℕ) (C B K G P2 P3 P4 i : ℕ) : Prop :=
+FiveTileSound.lean:4606:def FiveM1Cleared (wl : List ℕ) (C B K G P2 P3 P4 i m1 : ℕ) : Prop :=
+FiveCutBridge.lean:43:theorem cap2_74 : RunBridge.Cap 2 74 84 := by
+Five74.lean:2855:theorem cap3_74 : RunBridge.Cap 3 74 87 := fun x hx hs =>
+Five74.lean:2859:theorem five74 : RunBridge.Five74 := by
+== import lines naming anything outside the closure/terras (non-local imports) ==
+external import: Cycles.Quads
+external import: Cycles.Reach28
+external import: Cycles.Reach38
+external import: Mathlib.NumberTheory.Padics.PadicVal.Basic
+== 'variable' / 'section' / 'local' / 'omit' / 'include' commands anywhere (hypotheses via variable?) ==
+BandCheck.lean:12:variable {B H G i lo mid hi len : ℕ}
+RunPlan.lean:16:variable {e t r s P K B G y N : ℕ}
+NextGroups.lean:10:variable (h₁ : ok 601374787 919094643 3 1 = true)
+NextGroups.lean:13:include h₁ h₂ h₃
+
+########## NEW / CHANGED FILES ONLY (      37) ##########
+ScalePair.lean Pair35A.lean Pair35B.lean StrideInverse.lean StridePair.lean StrideJoint.lean CombinedSteps.lean StrideTarget.lean StrideReady.lean Pair36.lean FurtherBounds.lean FiveRuns.lean FiveTileCheck.lean FiveTileSound.lean FiveCutBridge.lean Five74/S00.lean Five74/S01.lean Five74/S02.lean Five74/S03.lean Five74/S04.lean Five74/S05.lean Five74/S06.lean Five74/S07.lean Five74/S08.lean Five74/S09.lean Five74/S10.lean Five74/S11.lean Five74/S12.lean Five74/S13.lean Five74/S14.lean Five74/S15.lean Five74/S16.lean Five74/S17.lean Five74/S18.lean Five74/S19.lean Five74/S20.lean Five74.lean 
+== forbidden tokens, word match ==
+FiveTileCheck.lean:99:/-! ### Shared-prefix `liveTop` returning the combined surviving bitmask -/
+FiveTileCheck.lean:741:/-- Loop over `m3` in batches of up to `bSize = 2^batchLog` (dynamic `effLog` on partial tail!). -/
+== substrings ==
+FiveTileCheck.lean:67:@[inline] def okOrWhitelisted (wl : List ℕ) (fuel K x : ℕ) : Bool :=
+FiveTileCheck.lean:96:@[inline] def rejectOrRecover (wl : List ℕ) (a b lim K fuel T val : ℕ) : Bool :=
+== set_option lines (value count) ==
+   7 set_option Elab.async false
+  22 set_option exponentiation.threshold 40000
+   1 set_option exponentiation.threshold 512
+   2 set_option maxHeartbeats 15000000
+   3 set_option maxHeartbeats 32000000
+   2 set_option maxHeartbeats 4000000
+   2 set_option maxHeartbeats 6000000
+  21 set_option maxHeartbeats 64000000
+   1 set_option maxHeartbeats 800000000
+   3 set_option maxHeartbeats 96000000
+  27 set_option maxRecDepth 10000
+   2 set_option maxRecDepth 20000
+== decide variants ==
+ 800 decide +kernel
+== '#' commands in new files ==
+   1 #check
+  52 #print
+== theorem/def count in new files ==
+ScalePair.lean thm=4 def=4 dk=0
+Pair35A.lean thm=2 def=0 dk=1
+Pair35B.lean thm=2 def=0 dk=1
+StrideInverse.lean thm=3 def=0 dk=0
+StridePair.lean thm=4 def=4 dk=0
+StrideJoint.lean thm=3 def=2 dk=0
+CombinedSteps.lean thm=1 def=0 dk=1
+StrideTarget.lean thm=3 def=1 dk=6
+StrideReady.lean thm=2 def=0 dk=0
+Pair36.lean thm=2 def=0 dk=1
+FurtherBounds.lean thm=5 def=0 dk=0
+FiveRuns.lean thm=4 def=0 dk=0
+FiveTileCheck.lean thm=0 def=46 dk=0
+FiveTileSound.lean thm=78 def=3 dk=0
+FiveCutBridge.lean thm=35 def=0 dk=27
+Five74/S00.lean thm=31 def=0 dk=31
+Five74/S01.lean thm=31 def=0 dk=31
+Five74/S02.lean thm=32 def=0 dk=32
+Five74/S03.lean thm=34 def=0 dk=34
+Five74/S04.lean thm=45 def=0 dk=45
+Five74/S05.lean thm=32 def=0 dk=32
+Five74/S06.lean thm=32 def=0 dk=32
+Five74/S07.lean thm=34 def=0 dk=34
+Five74/S08.lean thm=39 def=0 dk=39
+Five74/S09.lean thm=39 def=0 dk=39
+Five74/S10.lean thm=34 def=0 dk=34
+Five74/S11.lean thm=35 def=0 dk=35
+Five74/S12.lean thm=43 def=0 dk=43
+Five74/S13.lean thm=35 def=0 dk=35
+Five74/S14.lean thm=39 def=0 dk=39
+Five74/S15.lean thm=38 def=0 dk=38
+Five74/S16.lean thm=45 def=0 dk=45
+Five74/S17.lean thm=37 def=0 dk=37
+Five74/S18.lean thm=42 def=0 dk=42
+Five74/S19.lean thm=33 def=0 dk=33
+Five74/S20.lean thm=27 def=0 dk=27
+Five74.lean thm=182 def=0 dk=0

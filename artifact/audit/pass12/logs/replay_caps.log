@@ -1,0 +1,14 @@
+[12:03:41] export start
+[12:05:15] export exit=0 size=185839355
+[13:04:57] leanchecker exit=0
+Lean default kernel accepts the solution
+{"meta":{"exporter":{"name":"lean4export","version":"3.2.0"},"format":{"version":"3.2.0"},"lean":{"githash":"f0762daa887268d43a6198ba4c4eed7f8e3ad59b","version":"4.38.0-rc2"}}}
+{"in":1,"str":{"pre":0,"str":"Nat"}}
+{"il":1,"succ":0}
+{"ie":0,"sort":1}
+{"in":2,"str":{"pre":1,"str":"zero"}}
+{"in":3,"str":{"pre":1,"str":"succ"}}
+{"const":{"name":1,"us":[]},"ie":1}
+{"in":4,"str":{"pre":0,"str":"n"}}
+{"f
+export lines:  1206540

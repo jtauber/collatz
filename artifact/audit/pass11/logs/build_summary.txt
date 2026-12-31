@@ -1,0 +1,42 @@
+modules compiled: 37  nonzero exits: 0   warnings: 0  errors: 0
+ScalePair      n= 1  wall(sum)=      3.6s  user(sum)=      0.7s  peak maxrss=  3.0 GB  peak footprint=  0.6 GB  window 08:38:59-08:39:05  j2  LEAN_NAT_MAX_SIZE=unset
+FiveRuns       n= 1  wall(sum)=      5.0s  user(sum)=      2.8s  peak maxrss=  3.1 GB  peak footprint=  0.7 GB  window 08:38:59-08:39:05  j2  LEAN_NAT_MAX_SIZE=unset
+FiveTileCheck  n= 1  wall(sum)=      3.8s  user(sum)=      1.4s  peak maxrss=  3.0 GB  peak footprint=  0.6 GB  window 08:39:00-08:39:05  j2  LEAN_NAT_MAX_SIZE=unset
+CombinedSteps  n= 1  wall(sum)=      8.1s  user(sum)=      2.3s  peak maxrss=  3.7 GB  peak footprint=  0.6 GB  window 08:38:59-08:39:10  j2  LEAN_NAT_MAX_SIZE=unset
+StrideInverse  n= 1  wall(sum)=      3.0s  user(sum)=      0.7s  peak maxrss=  3.0 GB  peak footprint=  0.6 GB  window 08:39:05-08:39:10  j2  LEAN_NAT_MAX_SIZE=unset
+StridePair     n= 1  wall(sum)=      2.2s  user(sum)=      0.9s  peak maxrss=  3.0 GB  peak footprint=  0.6 GB  window 08:39:10-08:39:15  j2  LEAN_NAT_MAX_SIZE=unset
+StrideJoint    n= 1  wall(sum)=      2.1s  user(sum)=      0.7s  peak maxrss=  3.0 GB  peak footprint=  0.6 GB  window 08:39:15-08:39:20  j2  LEAN_NAT_MAX_SIZE=unset
+StrideTarget   n= 1  wall(sum)=      3.9s  user(sum)=      2.4s  peak maxrss=  3.7 GB  peak footprint=  0.6 GB  window 08:39:20-08:39:25  j2  LEAN_NAT_MAX_SIZE=unset
+FiveTileSound  n= 1  wall(sum)=    134.8s  user(sum)=    202.8s  peak maxrss=  6.3 GB  peak footprint=  3.6 GB  window 08:39:05-08:41:20  j2  LEAN_NAT_MAX_SIZE=unset
+FiveCutBridge  n= 1  wall(sum)=    141.3s  user(sum)=    132.9s  peak maxrss= 10.7 GB  peak footprint=  8.1 GB  window 08:41:20-08:43:45  j2  LEAN_NAT_MAX_SIZE=unset
+Pair36         n= 1  wall(sum)=   4525.3s  user(sum)=   3324.6s  peak maxrss= 31.2 GB  peak footprint= 27.6 GB  window 08:39:05-09:54:35  j1  LEAN_NAT_MAX_SIZE=2147483647
+Five74.S*      n=21  wall(sum)=  16942.1s  user(sum)=   8567.9s  peak maxrss= 15.2 GB  peak footprint= 12.6 GB  window 09:54:35-11:32:25  j1  LEAN_NAT_MAX_SIZE=unset
+Pair35A        n= 1  wall(sum)=   2979.8s  user(sum)=   1189.3s  peak maxrss= 18.8 GB  peak footprint= 15.9 GB  window 09:54:35-10:44:18  j1  LEAN_NAT_MAX_SIZE=unset
+Pair35B        n= 1  wall(sum)=   3298.3s  user(sum)=   1325.5s  peak maxrss= 13.5 GB  peak footprint= 10.6 GB  window 09:54:35-10:49:34  j1  LEAN_NAT_MAX_SIZE=unset
+StrideReady    n= 1  wall(sum)=      7.8s  user(sum)=      3.4s  peak maxrss=  3.7 GB  peak footprint=  0.6 GB  window 10:49:34-10:49:44  j2  LEAN_NAT_MAX_SIZE=unset
+FurtherBounds  n= 1  wall(sum)=     10.6s  user(sum)=      8.3s  peak maxrss=  3.7 GB  peak footprint=  0.6 GB  window 10:49:44-10:49:59  j2  LEAN_NAT_MAX_SIZE=unset
+Five74         n= 1  wall(sum)=      9.4s  user(sum)=      7.7s  peak maxrss=  3.5 GB  peak footprint=  0.9 GB  window 11:32:25-11:32:35  j2  LEAN_NAT_MAX_SIZE=unset
+Five74 shards: user 8568 s (2.38 h); per-shard user min 293 / max 587 s; maxrss min 9.5 / max 15.2 GB; footprint min 7.1 / max 12.6 GB
+   Five74.S01 exit=0 real=  806.4s user=  411.5s maxrss=12.46 GB footprint=10.01 GB 09:54:35-10:08:06
+   Five74.S00 exit=0 real= 1272.3s user=  586.7s maxrss=15.15 GB footprint=12.60 GB 09:54:35-10:15:51
+   Five74.S02 exit=0 real= 1227.2s user=  404.6s maxrss=11.94 GB footprint= 9.51 GB 10:08:06-10:28:37
+   Five74.S03 exit=0 real= 1187.3s user=  390.3s maxrss=11.10 GB footprint= 8.68 GB 10:15:52-10:35:43
+   Five74.S04 exit=0 real= 1186.7s user=  424.9s maxrss=10.92 GB footprint= 8.51 GB 10:28:37-10:48:29
+   Five74.S05 exit=0 real= 1043.9s user=  464.6s maxrss=13.21 GB footprint=10.82 GB 10:35:43-10:53:10
+   Five74.S06 exit=0 real=  836.1s user=  433.0s maxrss=12.17 GB footprint= 9.74 GB 10:44:19-10:58:15
+   Five74.S07 exit=0 real=  666.3s user=  408.1s maxrss=11.18 GB footprint= 8.77 GB 10:48:29-10:59:35
+   Five74.S08 exit=0 real=  668.9s user=  415.3s maxrss=11.09 GB footprint= 8.64 GB 10:49:59-11:01:11
+   Five74.S09 exit=0 real=  589.2s user=  406.9s maxrss=11.66 GB footprint= 9.25 GB 10:53:10-11:03:01
+   Five74.S10 exit=0 real=  651.2s user=  425.5s maxrss=11.88 GB footprint= 9.48 GB 10:58:15-11:09:11
+   Five74.S11 exit=0 real=  581.7s user=  376.4s maxrss=11.15 GB footprint= 8.73 GB 10:59:36-11:09:21
+   Five74.S12 exit=0 real=  822.9s user=  392.5s maxrss=11.21 GB footprint= 8.81 GB 11:01:11-11:14:57
+   Five74.S13 exit=0 real= 1053.8s user=  438.6s maxrss=12.29 GB footprint= 9.84 GB 11:03:01-11:20:38
+   Five74.S15 exit=0 real=  925.7s user=  397.9s maxrss=10.71 GB footprint= 8.29 GB 11:09:22-11:24:48
+   Five74.S14 exit=0 real=  965.7s user=  420.3s maxrss=11.15 GB footprint= 8.73 GB 11:09:11-11:25:19
+   Five74.S16 exit=0 real=  711.5s user=  378.4s maxrss=10.48 GB footprint= 8.10 GB 11:14:57-11:26:49
+   Five74.S17 exit=0 real=  566.5s user=  397.5s maxrss=11.54 GB footprint= 9.17 GB 11:20:38-11:30:05
+   Five74.S18 exit=0 real=  432.3s user=  356.2s maxrss=10.52 GB footprint= 8.08 GB 11:24:49-11:32:05
+   Five74.S19 exit=0 real=  412.2s user=  346.3s maxrss= 9.92 GB footprint= 7.39 GB 11:25:19-11:32:15
+   Five74.S20 exit=0 real=  334.1s user=  292.6s maxrss= 9.55 GB footprint= 7.11 GB 11:26:49-11:32:25
+TOTAL summed wall 28081s (7.80 h), summed user 14774s (4.10 h); elapsed 08:38:59-11:32:35
+peak maxrss 31.2 GB (Pair36); peak footprint 27.6 GB (Pair36); longest user Pair36 3325s

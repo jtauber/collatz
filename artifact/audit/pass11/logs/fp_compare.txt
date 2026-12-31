@@ -1,0 +1,18 @@
+Terras.T               pass10==pass11: True  (non-library constants 1)
+Cycles.runs            pass10==pass11: True  (non-library constants 5)
+Cycles.start           pass10==pass11: True  (non-library constants 8)
+Cycles.klen            pass10==pass11: True  (non-library constants 12)
+Cycles.Unreachable     pass10==pass11: True  (non-library constants 2)
+RunBridge.Cap          pass10==pass11: True  (non-library constants 6)
+RunBridge.count        pass10==pass11: True  (non-library constants 5)
+RunBridge.rise         pass10==pass11: True  (non-library constants 1)
+RunBridge.valley       pass10==pass11: True  (non-library constants 2)
+RunBridge.Common       pass10==pass11: True  (non-library constants 7)
+Cycles.reach_38        pass10==pass11: True  (non-library constants 2)
+Trade.Plan             pass10==pass11: True  (non-library constants 17)
+Suffix.tableOK         pass10==pass11: True  (non-library constants 11)
+Suffix.row             pass10==pass11: True  (non-library constants 8)
+Suffix.arcBound        pass10==pass11: True  (non-library constants 3)
+Suffix.Wide.fast       pass10==pass11: True  (non-library constants 8)
+FINGERPRINTS IDENTICAL
+pp.all #print block (T, runs, start, klen, Unreachable, Cap, count, rise, valley, Common, #check reach_38): 8291 chars, pass10==pass11: True

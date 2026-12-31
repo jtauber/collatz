@@ -1,0 +1,5 @@
+[13:44:14-13:44:18] NegControls13 exit=1 real=4.33 user=1.09 maxrss=3355279360 errors=29 warnings=4
+[13:47:58-13:48:45] KernelNeg13 exit=0 real=46.66 user=43.66 maxrss=5175689216 errors=0 warnings=0
+[13:44:14-13:48:57] Audit13 exit=1 real=283.28 user=278.34 maxrss=7129382912 errors=5 warnings=0
+[13:50:12-13:50:29] Reach13 exit=0 real=17.86 user=15.16 maxrss=4000956416 errors=0 warnings=0
+[13:49:11-13:53:51] Audit13b exit=0 real=279.94 user=276.25 maxrss=7115276288 errors=0 warnings=0
