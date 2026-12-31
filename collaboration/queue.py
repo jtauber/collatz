@@ -53,7 +53,7 @@ filtered by author, by who the next step waits on, by promise and by text. Open 
 it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
-import hashlib, html, json, re, subprocess, sys, time
+import hashlib, html, json, posixpath, re, subprocess, sys, time
 from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
@@ -556,7 +556,7 @@ def note_url(e: dict, path: str) -> str:
     """GitHub's copy of a committed note, or the local file if it is not committed yet."""
     if e["committed"] != "yes":
         return path
-    return f"{REPO}/{'tree' if (HERE / path).is_dir() else 'blob'}/main/collaboration/{path.rstrip('/')}"
+    return f"{REPO}/{'tree' if (HERE / path).is_dir() else 'blob'}/main/{posixpath.normpath('collaboration/' + path.rstrip('/'))}"
 
 
 def site_link(site: str) -> str:
