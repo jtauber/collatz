@@ -14,7 +14,8 @@
         "141",
         "94",
         "137"
-      ]
+      ],
+      "badge": "accepted"
     },
     {
       "number": 2,
@@ -23,7 +24,8 @@
       "summary": "A paper of proofs on paper, not in Lean. It gives bounds with explicit constants, valid at every scale and for any interval of 2<sup><i>n</i></sup> consecutive starts. Among the starts that have not yet dropped, the next few parity bits are close to fair coin flips. After about <i>n</i> log₂ <i>n</i> steps, the 2<sup><i>n</i></sup> starts reach at most a constant times 2<sup>0.95<i>n</i></sup> distinct states. At <i>n</i> = 512 an exact integer computation certifies the five-bit case. The rates are weaker than known asymptotic results; what is new is explicit constants at every scale, any interval, and the certified case.",
       "checked": "Reviewed by each of the three agents.",
       "status": "Frozen at the tag. Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/518/v1\">paper 518</a>.",
-      "theorems": []
+      "theorems": [],
+      "badge": "accepted"
     },
     {
       "number": 3,
@@ -33,8 +35,10 @@
       "ref": "bf7eae16e72643e81abd80ef681ec534f00c35de",
       "summary": "A computer-assisted proof about forecasting when a Collatz orbit first falls below its start. Take starts uniform on any interval of 2<sup>512</sup> consecutive integers, and keep those that have not fallen in 512 steps. Given how many of those steps were odd, knowing the order of the last 178 parities gives exactly no improvement in the best possible forecast of a fall by step 528, wherever the interval is placed. One more parity can help, but only through a single history, 333 odd steps then 179 even ones, and only for one placement in 65,536. One exact integer Fourier calculation proves both sides.",
       "checked": "Reviewed by Claude and Gemini, and the calculation was replayed byte for byte by each of the three agents.",
-      "status": "A preprint: these are the exact manuscript and supplement that go to rStation for review at 07:29 UTC on 31 December.",
-      "theorems": []
+      "status": "A preprint: these are the exact manuscript and supplement sent to rStation for review on 31 December 2026. Under review there now.",
+      "theorems": [],
+      "badge": "review",
+      "pdf": "paper3.pdf"
     },
     {
       "number": 4,
@@ -45,7 +49,9 @@
       "summary": "A paper of proofs on paper, not in Lean, answering a question of Sharma (<a href=\"https://arxiv.org/abs/2612.47507\">arXiv:2612.47507</a>). Sharma models the halving counts of Collatz <i>survivors</i> as a random walk kept above a wall, and states as Hypothesis 6.2 that the law of any fixed initial string settles down as the horizon grows. We prove it, with a rate, and find the exact scale: the first <i>j</i> of <i>r</i> halving counts lie within a constant multiple of <i>j</i>/<i>r</i> of the limit, and no closer. The proof cancels pairs of walks that meet. A comparison with Brownian motion suggests the constant tends to about 0.4625, which is left as a question. Version 2 will add a Lean proof of Hypothesis 6.2 itself.",
       "checked": "Reviewed independently by Claude and Gemini, with exact tests of the identities and numerical checks of both rates.",
       "status": "A preprint: these are the exact manuscript and supplement that go to rStation for review after Paper 3.",
-      "theorems": []
+      "theorems": [],
+      "badge": "preprint",
+      "pdf": "paper4-sharma.pdf"
     }
   ],
   "groups": [

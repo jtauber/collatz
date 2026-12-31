@@ -76,6 +76,8 @@ CHARTS_DIR = SITE_DIR / "charts"
 DATA_DIR = SITE_DIR / "data"
 PANTRY_DIR = SITE_DIR / "pantry"
 LEARN_DIR = PAGES_DIR / "learn"
+PREPRINTS_DIR = SITE_DIR.parent / "paper" / "preprints"  # PDF reading copies, served at /preprints/
+BADGES = {"accepted": "Accepted on rStation", "review": "Under review on rStation", "preprint": "Preprint"}
 SECTIONS = ["Tutorial", "Results", "Methods", "Reference"]
 WIDGETS = {"trajectory": "27", "shortcut": "7"}  # each widget and the start it shows first
 SOURCE_URL = "https://github.com/jtauber/collatz"
@@ -358,14 +360,17 @@ def papers(name: str) -> str:
         cards = []
         for p in data["papers"]:
             if "file" in p:
-                links = [f'Read it: {at_tag(data, p["file"], p.get("ref"))}']
+                links = [f'Read it: {at_tag(data, p["file"], p.get("ref"))}'
+                         + (f' or as a <a href="../preprints/{p["pdf"]}">PDF</a>' if "pdf" in p else "")]
             else:  # a paper not in the repository: its rStation page carries the text and supplement
                 links = [f'Read it: <a href="{html.escape(p["url"])}">on rStation</a>']
             if "artifact" in p:
                 links.append(f'Check it: {at_tag(data, p["artifact"], p.get("ref"))}')
             if p["theorems"]:
                 links.append(f'<a href="#paper-{p["number"]}-theorems">Its theorems in Lean</a>')
-            cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="kicker">Paper {p["number"]}</span>'
+            badge = (f'<span class="badge badge-{p["badge"]}">{BADGES[p["badge"]]}</span>' if "badge" in p else "")
+            cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="paper-head">'
+                         f'<span class="kicker">Paper {p["number"]}</span>{badge}</span>'
                          f'<b>{p["title"]}</b><p>{p["summary"]}</p>'
                          f'<p class="sure">{p["checked"]} {p["status"]}</p>'
                          f'<p class="links">{" · ".join(links)}</p></li>')
@@ -600,6 +605,8 @@ def main() -> None:
     ryland.write_output("charts.js", (PANTRY_DIR / "charts.js").read_text(encoding="utf-8"))
     ryland.add_hash("charts.js")
     ryland.copy_to_output(PANTRY_DIR / "card.png")
+    for pdf in sorted(PREPRINTS_DIR.glob("*.pdf")):
+        ryland.copy_to_output(pdf, f"preprints/{pdf.name}")
     ryland.add_hash("card.png")
     build_outlines()
 

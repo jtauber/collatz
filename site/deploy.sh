@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build the site for GitHub Pages and publish it on the gh-pages branch.
 #
-#     site/deploy.sh            build, commit to gh-pages, push to origin
+#     site/deploy.sh            build, check, commit to gh-pages, push to origin
 #
 # Pages serves that branch at https://collatz.jtauber.com/, the custom domain named
 # in the CNAME file written below; the old address, https://jtauber.github.io/collatz/,
@@ -16,6 +16,11 @@ out="$root/site/output"
 cd "$root"
 
 uv run site/build.py
+# Gemini's checker: links, unrendered maths, superscripts, metadata, repository names
+if ! report=$(python3 -I -B site/check.py "$out"); then
+    printf '%s\n' "$report"; echo "site check failed: not deploying" >&2; exit 1
+fi
+printf '%s\n' "$report" | grep '^\['
 touch "$out/.nojekyll"    # serve the files as they are, without Jekyll
 echo collatz.jtauber.com > "$out/CNAME"    # the custom domain; Pages reads it from the branch
 
