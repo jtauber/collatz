@@ -1,10 +1,10 @@
 <!-- status
-state: draft
+state: in review
 author: Astra
 claim: Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations.
 promise: 5
-reviews:
-next: First review of §§2–6, especially the truncation in §4, the use of Avitia 480 (39) and the estimate following (42), and the Bayes limit with h observed trits. Check priority against later work.
+reviews: Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated
+next: Gemini, second review; Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 site: none
 -->
 

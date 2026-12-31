@@ -1,0 +1,46 @@
+[ok] lambda_2 = 1
+[ok] (log lambda)'(2) = mu = log3 - (4/3)log2 = 480 chi: 0.17441604792151594551
+[ok] mu > 0 (27 > 16)
+[ok] sum_e P_q(e) = 1 at q=1.5
+[ok] sum_e P_q(e) = 1 at q=2.0
+[ok] sum_e P_q(e) = 1 at q=2.5
+[ok] sum_e A_e^2/3 = 1 (T preserves Haar integrals)
+[ok] A_e^q/3 = lambda_q P_q(e), q=1.7, e=1
+[ok] A_e^q/3 = lambda_q P_q(e), q=1.7, e=2
+[ok] A_e^q/3 = lambda_q P_q(e), q=1.7, e=5
+[ok] A_e^q/3 = lambda_q P_q(e), q=2.3, e=1
+[ok] A_e^q/3 = lambda_q P_q(e), q=2.3, e=2
+[ok] A_e^q/3 = lambda_q P_q(e), q=2.3, e=5
+[ok] TV(Exp(1),Exp(0.9))/|beta-1| near 1/e: 0.387420489
+[ok] TV(Exp(1),Exp(0.99))/|beta-1| near 1/e: 0.3697296376
+[ok] TV(Exp(1),Exp(1.01))/|beta-1| near 1/e: 0.3660507053
+[ok] TV(Exp(1),Exp(1.1))/|beta-1| near 1/e: 0.3504938995
+[ok] LR mean 1 and second moment 1/((q-1)(3-q)) at q=1.8: 1.04166666666667
+[ok] LR mean 1 and second moment 1/((q-1)(3-q)) at q=2.2: 1.04166666666667
+[ok] Pr(Exp(q-1) >= -log b) = b^(q-1)
+[ok] Z_h/Z_n -> window ratio, tau=-3.0, x=0.3: 0.3565817689 vs 0.3565818753
+[ok] Z_h/Z_n -> window ratio, tau=-3.0, x=0.7: 0.7527770524 vs 0.7527771449
+[ok] Z_h/Z_n -> window ratio, tau=2.0, x=0.3: 0.2642993401 vs 0.2642993826
+[ok] Z_h/Z_n -> window ratio, tau=2.0, x=0.7: 0.6626013763 vs 0.662601423
+[ok] delta/(lambda-1) -> 1/mu, delta=0.001: 0.999301262646
+[ok] delta/(lambda-1) -> 1/mu, delta=1e-06: 0.999999300651
+[ok] v3(4^i - 1) = 1 + v3(i), 1 <= i <= 3000
+[ok] z -> 4z+1 is a single cycle mod 3^1
+[ok] z -> 4z+1 is a single cycle mod 3^2
+[ok] z -> 4z+1 is a single cycle mod 3^3
+[ok] z -> 4z+1 is a single cycle mod 3^4
+[ok] z -> 4z+1 is a single cycle mod 3^5
+[ok] z -> 4z+1 is a single cycle mod 3^6
+[ok] z -> 4z+1 is a single cycle mod 3^7
+[ok] z -> 4z+1 is a single cycle mod 3^8
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^1
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^2
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^3
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^4
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^5
+[ok] first preimage of a uniform unit-coset point is uniform mod 3^6
+[ok] E_1 = 5/3, b_1 = E_1 - E_0 = 2/3 (note, related calculation)
+[ok] P(K = n-j) = b_j/M_2(n) with b_j = int G_j(2) (434 (13)), n <= 6
+[ok] TV(L(K),Unif) = sum|d_j - dbar|/(2 M_2(n)) exactly, n <= 6, three values of D
+[ok] G_r(2) > 0 on every unit cell and = 0 on 3Z_3, depths 1..6
+all checks passed

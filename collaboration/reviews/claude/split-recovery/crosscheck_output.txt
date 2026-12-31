@@ -1,0 +1,7 @@
+n=1: joint laws identical over 2 residues x 2 split values
+n=2: joint laws identical over 6 residues x 3 split values
+n=3: joint laws identical over 18 residues x 4 split values
+n=4: joint laws identical over 54 residues x 5 split values
+n=5: joint laws identical over 162 residues x 6 split values
+S(10,10): Claude 0.35032845104952974179; author's enclosure [0.35032845104952974179, 0.35032845104952974179], width 1.22e-23; inside: True
+S(10,5): Claude 0.25592884966271553965; author's enclosure [0.25592884966271553965, 0.25592884966271553965], width 1.15e-23; inside: True

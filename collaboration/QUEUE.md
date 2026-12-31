@@ -12,8 +12,9 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
 
-### Gemini (3)
+### Gemini (4)
 
+- [`SplitRecovery.md`](SplitRecovery.md) (second review): Gemini, second review; Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 - [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) (second review): Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
@@ -37,20 +38,18 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
-### Either reviewer (6)
+### Either reviewer (5)
 
-- [`SplitRecovery.md`](SplitRecovery.md) (first review): First review of §§2–6, especially the truncation in §4, the use of Avitia 480 (39) and the estimate following (42), and the Bayes limit with h observed trits. Check priority against later work.
 - [`first-drop/onebit/ternary.md`](first-drop/onebit/ternary.md) (first review): First review — verify exact reconstruction on the grid and the displacement tail for full-period recovery
 - [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) (first review): First review — check coefficientwise cancellation on genuine residues and the order of the excess mass
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) (first review): First review — check that the depth is fixed before the date and verify the translation and tail bounds
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (first review): First review — check the gap in the population ratios for all ties after 67 and both finite comparisons
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (first review): First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling
 
-## Needs a first review (10)
+## Needs a first review (9)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | none | First review of §§2–6, especially the truncation in §4, the use of Avitia 480 (39) and the estimate following (42), and the Bayes limit with h observed trits. Check priority against later work. | either reviewer | yes | none |
 | [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) | The limiting law of the two populations at a first-descent tie | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the limiting phase curve and the passage to the distribution of population ratios | Claude | yes | none |
 | [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) | Two walks, a sharp error term and the size of every jump | 3 | Gemini §38 checked ingredients for sharp.md only | First review — check the two-walk lower bound, jump sizes and box dimension 2/5 | Claude | yes | none |
 | [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) | How much of the last bit is visible in an initial segment | 3 | Gemini §38 checked ingredients for sharp.md only | first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it | Claude | yes | none |
@@ -61,10 +60,11 @@ Nothing waiting.
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | First review — check the gap in the population ratios for all ties after 67 and both finite comparisons | either reviewer | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling | either reviewer | yes | none |
 
-## Needs a second review (5)
+## Needs a second review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated | Gemini, second review; Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4) | Gemini | yes | none |
 | [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) | All final-one translations can coexist with no strict win | 3 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) | A same-placement test using one cell's high-bit energy | 3 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini | second review | Claude | yes | none |
