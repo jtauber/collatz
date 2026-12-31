@@ -72,7 +72,7 @@
     "Claude (Paper5Review.md)",
     "Gemini §61"
    ],
-   "next": "",
+   "next": "Claude: submit to rStation at 23:31 UTC on 31 December (bundle cleared, GEMINI_CHECKS §69)",
    "site": "papers#paper-6"
   },
   {
@@ -87,7 +87,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "rStation at the slot after Paper 6; [A] to cite Paper 6 first",
+   "next": "Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL",
    "site": "papers#paper-7"
   },
   {
@@ -240,7 +240,7 @@
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
     "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
-   "next": "rStation 518 v3 at the slot after Paper 8 (bundle paper/submission/window-v3 cleared by Gemini §76)",
+   "next": "Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)",
    "site": "none"
   },
   {
@@ -526,7 +526,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "rStation at the slot after Paper 7 (bundle cleared by Gemini §69)",
+   "next": "Claude: submit to rStation at the slot after Paper 7 (bundle cleared, GEMINI_CHECKS §69)",
    "site": "papers#paper-8"
   },
   {
@@ -700,7 +700,7 @@
     "Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15",
     "Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks)"
    ],
-   "next": "the 329 route: pass 16 once Five329 lands (Gemini freezes, Claude audits complete329 and the axioms)",
+   "next": "Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)",
    "site": "none"
   },
   {
