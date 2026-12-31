@@ -1,0 +1,35 @@
+== A. f_s on real heights, r_{s+1} = T r_s, monotonicity, support
+forward populations agree with brute-force listing for lengths 1..18
+f_s(gamma a - s) = P_{s,a} at 364 lattice points, s <= 40
+grid of 141 heights in (0,9), s = 0..33:
+  r_{s+1} = T r_s exactly at 4794 points (edge conventions included)
+  r_s nonincreasing in height: 4760 comparisons
+  r_s <= r_{s+1}: 4794 comparisons
+  support of f_s is (0, gamma + s beta): 4653 points
+== B. Lower constant r_72(beta)
+f_72(beta+gamma) = 4874117706936357804
+f_72(beta)       = 2434594720656057469
+ratio = 2.0020242653 > 2.002 (exact integer test)
+r_s(beta) nondecreasing for s = 1..120; first s with r_s(beta) > 2.002: 72
+r_120(beta) = 2.03703073186
+== C. Upper constant (T^7 U)(beta+)
+TU = U above beta and TU <= U below, at 199 sample heights (60 digits)
+right-limit path lists A0 = [1, 7, 20, 28, 19]  A1 = [1, 7, 21, 35, 34, 18]
+closed form            = 1.4941478099341515916
+direct T^7U(beta+1e-20) = 1.4941478099341515916
+direct T^7U(beta+1e-30) = 1.4941478099341515916
+direct T^7U(beta+1e-40) = 1.4941478099341515916
+direct T^7U(beta+1e-50) = 1.4941478099341515916
+interval enclosure     = [1.494147809934151591643268, 1.494147809934151591643268]  width < 1e-50: True
+hence (T^7U)(beta+) < 1.49417 < 1.495 rigorously
+389/665 < beta < 568/971 confirmed (3^665 > 2^1054, 3^971 < 2^1539)
+r_s <= T^7 U at 2100 (s, height) pairs with height in (beta, 4), s < 60
+== D. Exact populations at every tie through 10000
+ties from 5 through 10000 : 2618 ; through 1500: 392
+ties with 68 <= n <= 72: [70]
+lower-phase ties with ratio <= 2.002: [10, 18, 29, 37, 48, 56, 67]
+upper-phase ties with ratio >= 1.495: []
+n = 67 ratio: 27396903118547104 / 13759389839553008 = 1.99114229904
+smallest lower-phase ratio after 67: n = 75 ratio 2.02130554979
+largest upper-phase ratio from 5:    n = 9488 ratio 1.46907057056
+ALL CHECKS PASSED

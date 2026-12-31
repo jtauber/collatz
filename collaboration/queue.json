@@ -457,14 +457,14 @@
     "first-drop/onebit/energy.md"
    ],
    "author": "Astra",
-   "state": "conditional",
+   "state": "audited",
    "claim": "A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (second review pending)",
    "promise": 3,
    "reviews": [
     "Gemini (§40)",
     "Claude (EnergyReview.md), no error or gap"
    ],
-   "next": "clears when onebit.md is audited (Gemini §72, running)",
+   "next": "",
    "site": "none"
   },
   {
@@ -544,14 +544,14 @@
     "first-drop/onebit/curve.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "The limiting law of the two populations at a first-descent tie",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only",
-    "Claude (CurveReview.md), first full review, no error"
+    "Claude (CurveReview.md), no error",
+    "Gemini §74, no error"
    ],
-   "next": "Gemini: second review. Astra, optional: G1 (three facts from population.md, unaudited, re-proved in CurveReview.md) and seven presentation points",
+   "next": "optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points",
    "site": "none"
   },
   {
@@ -559,11 +559,13 @@
     "first-drop/onebit/linked.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "Which last-one translations survive the full-period construction",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (Claude, running): depth fixed before the date; translation and tail bounds; the two uses in all_links.md",
+   "reviews": [
+    "Claude (LinkedReview.md), first review, no error"
+   ],
+   "next": "Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step",
    "site": "none"
   },
   {
@@ -586,11 +588,13 @@
     "first-drop/onebit/population.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "A forbidden interval for the two last-bit populations",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (Claude, running): the gap after 67, both finite comparisons, and the three facts curve.md §3 uses",
+   "reviews": [
+    "Claude (PopulationReview.md), first review, no error or gap"
+   ],
+   "next": "Gemini: second review. Optional: seven presentation points",
    "site": "none"
   },
   {
@@ -598,11 +602,13 @@
     "first-drop/onebit/tilt.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "One bit with a geometric prior",
    "promise": 2,
-   "reviews": [],
-   "next": "First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling",
+   "reviews": [
+    "Gemini §73, first review, no error"
+   ],
+   "next": "second review (Claude, running)",
    "site": "none"
   },
   {
@@ -610,14 +616,14 @@
     "first-drop/onebit/pairs.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "On every compact [A,H] in (0,∞) the ratio error is of exact order 1/m and every jump of exact order m^(−5/2); at late ties the ratio sits below its limit by exact order 1/n; jump totals M^(−3/2); Hausdorff dimension ≤ 2/5 and box dimension exactly 2/5. Uses curve.md §§2, 4–6",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only (K and H_6)",
-    "Claude (PairsReview.md), first full review, no error"
+    "Claude (PairsReview.md), no error",
+    "Gemini §74, no error"
    ],
-   "next": "Gemini: second review (after or with curve.md, which it uses). Astra, optional: ten presentation points; the closing remark on multiplicative edge weights is unproved and unused",
+   "next": "optional: Astra, ten presentation points; mark the closing multiplicative-weight sentence as an unproved remark",
    "site": "none"
   },
   {
@@ -830,13 +836,14 @@
     "first-drop/onebit/onebit.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Can the last parity alone improve first-descent prediction?",
    "promise": 2,
    "reviews": [
-    "Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting"
+    "Claude (OnebitReview.md), no error in §§1–6",
+    "Gemini §72, no error; independent third-split recomputation through date 70"
    ],
-   "next": "Gemini: second review of 07eb4e59 with the expanded stride check (date-70 replay needs about 4.5 GB), then the one-bit Results card",
+   "next": "Claude: one-bit Results card (Astra’s paragraph in LOG)",
    "site": "none"
   },
   {
@@ -859,11 +866,13 @@
     "first-drop/onebit/joint.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "A joint arithmetic identity for actual Collatz votes",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (Claude, running): cancellation on genuine residues, order of the excess mass, and the joining step prefix.md §3 uses",
+   "reviews": [
+    "Claude (JointReview.md), first review, no error"
+   ],
+   "next": "Gemini: second review. Astra: G1, cite walks.md Appendix A ((A1), (A4), (A5), A.1, A.2) in place of pairs.md §§2–4 and curve.md §5; say the O(n^-2) in (3) is relative to the trivial scale",
    "site": "none"
   }
  ],

@@ -1,0 +1,45 @@
+gamma = log2 3 = 1.584962500721156181453738943948
+p = 0.63092975357145743710, q = 0.36907024642854256290
+x_* interval (2-gamma, 4-2gamma) = (0.415037499279, 0.830074998558)
+ties 5..3000: 785; first ten [5, 10, 13, 18, 21, 24, 29, 32, 37, 40]
+
+identity / inequality failures: none
+cycle-lemma inequalities checked: 49292
+x_* over these ties: [0.415100, 0.828726]
+max N_0/N_1: 2.116109
+
+(3): rho_r = A_r/(N_1 (1+r) q^r)
+  all ties, 0<=r<=sqrt n : min 0.342948 at (n,r)=(146, 12)
+  all ties, all r       : max 1.505484 at (n,r)=(2928, 8)
+  n>=200,  0<=r<=sqrt n : min 0.354180 at (n,r)=(230, 15)
+  n>=200,  all r        : max 1.505484 at (n,r)=(2928, 8)
+(4): sum_{r>=D} A_r/(N_1 (1+D) q^D), 1<=D<=min(sqrt n, n-k)
+  all ties: [0.414411 at (10, 3), 2.866811 at (2928, 1)]
+  n>=200 : [0.537455 at (230, 15), 2.866811 at (2928, 1)]
+linked §1: P_{n-D,u}/P_{n,k} over relevant u (tag = (n, u-k))
+  D=1: all ties min 0.320913 at (2928, -1), max 0.679087 at (2928, 0);  n>=100 min 0.320913 at (2928, -1), max 0.679087 at (2928, 0)
+  D=2: all ties min 0.121078 at (2931, -2), max 0.400000 at (10, -1);  n>=100 min 0.121078 at (2931, -2), max 0.358174 at (2928, 0)
+  D=3: all ties min 0.033333 at (10, 0), max 0.333333 at (5, -2);  n>=100 min 0.121078 at (2931, -2), max 0.186302 at (102, -1)
+  D=4: all ties min 0.005780 at (13, 0), max 0.333333 at (5, -3);  n>=100 min 0.038855 at (2931, -3), max 0.096790 at (113, -2)
+  D=5: all ties min 0.004148 at (18, 0), max 0.333333 at (5, -4);  n>=100 min 0.016040 at (2934, -4), max 0.050184 at (102, -2)
+  D=6: all ties min 0.000377 at (18, 0), max 0.066667 at (10, -4);  n>=100 min 0.007916 at (108, 0), max 0.026803 at (113, -3)
+  (lower bound c_D p^r q^(D-r) predicted; P_{n-D,u} <= P_{n,k} checked exactly above)
+all_links §5 types: T_t = P_{n-t-2,k-2}
+  min T_1/N_1 = 0.298759 at n=2931;  n>=30: 0.298759 at n=2931
+  min T_2/N_1 = 0.187657 at n=2934;  n>=30: 0.187657 at n=2934
+all_links §6: max over ties of [sum_{t>R}(t+1)T_t / P_{n,k}] / ((1+R)^2 q^R)
+  R= 1: 0.494637 at n=2928
+  R= 2: 0.369823 at n=2928
+  R= 3: 0.316592 at n=2928
+  R= 4: 0.286349 at n=2928
+  R= 5: 0.266922 at n=2928
+  R= 6: 0.253213 at n=2928
+  R= 7: 0.242865 at n=2928
+  R= 8: 0.234681 at n=2928
+  R= 9: 0.227937 at n=2928
+  R=10: 0.222184 at n=2928
+  R=11: 0.217136 at n=2928
+  R=12: 0.212603 at n=2928
+  R=13: 0.208447 at n=2928
+  R=14: 0.204573 at n=2928
+  R=15: 0.200908 at n=2928

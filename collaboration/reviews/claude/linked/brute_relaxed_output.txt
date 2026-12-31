@@ -1,0 +1,165 @@
+
+== n=10 k=7 D=1 m=9 3^k mod 8=3
+relevant positive prefixes: 30
+A_r = 12, 12, 5, 1  (= |H_r| = |J_r| by enumeration)
+[true] modified prefixes 0/30, modified words 0/30, broken links by r {}; sibling translations checked 0; max|E| 0 <= 6*sum_(r>=D)A_r = 108; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 0
+[uniform-a-1] modified prefixes 24/30, modified words 24/30, broken links by r {1: 9, 2: 2, 3: 1}; sibling translations checked 0; max|E| 8 <= 6*sum_(r>=D)A_r = 108; (2) fails at r>=D: [1, 2, 3]
+[uniform-a-1] induced depth-L lift-law checks: 0
+[uniform-a-2] modified prefixes 26/30, modified words 26/30, broken links by r {1: 9, 2: 5, 3: 1}; sibling translations checked 0; max|E| 14 <= 6*sum_(r>=D)A_r = 108; (2) fails at r>=D: [1, 2, 3]
+[uniform-a-2] induced depth-L lift-law checks: 0
+[sparse-5pc] modified prefixes 1/30, modified words 1/30, broken links by r {1: 1}; sibling translations checked 0; max|E| 4 <= 6*sum_(r>=D)A_r = 108; (2) fails at r>=D: [1]
+[sparse-5pc] induced depth-L lift-law checks: 0
+[one-weight] modified prefixes 12/30, modified words 12/30, broken links by r {1: 12, 2: 5, 3: 1}; sibling translations checked 0; max|E| 8 <= 6*sum_(r>=D)A_r = 108; (2) fails at r>=D: [1, 2, 3]
+[one-weight] induced depth-L lift-law checks: 0
+
+== n=10 k=7 D=2 m=8 3^k mod 8=3
+relevant positive prefixes: 18
+A_r = 12, 12, 5, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/18, modified words 0/30, broken links by r {}; sibling translations checked 192; max|E| 0 <= 6*sum_(r>=D)A_r = 36; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 480
+[uniform-a-1] modified prefixes 13/18, modified words 21/30, broken links by r {2: 4, 3: 1}; sibling translations checked 192; max|E| 10 <= 6*sum_(r>=D)A_r = 36; (2) fails at r>=D: [2, 3]
+[uniform-a-1] induced depth-L lift-law checks: 480
+[uniform-a-2] modified prefixes 16/18, modified words 26/30, broken links by r {2: 3, 3: 1}; sibling translations checked 192; max|E| 10 <= 6*sum_(r>=D)A_r = 36; (2) fails at r>=D: [2, 3]
+[uniform-a-2] induced depth-L lift-law checks: 480
+[sparse-5pc] modified prefixes 1/18, modified words 2/30, broken links by r {2: 1}; sibling translations checked 192; max|E| 4 <= 6*sum_(r>=D)A_r = 36; (2) fails at r>=D: [2]
+[sparse-5pc] induced depth-L lift-law checks: 480
+[one-weight] modified prefixes 12/18, modified words 24/30, broken links by r {2: 5, 3: 1}; sibling translations checked 192; max|E| 12 <= 6*sum_(r>=D)A_r = 36; (2) fails at r>=D: [2, 3]
+[one-weight] induced depth-L lift-law checks: 480
+
+== n=10 k=7 D=3 m=7 3^k mod 8=3
+relevant positive prefixes: 13
+A_r = 12, 12, 5, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/13, modified words 0/30, broken links by r {}; sibling translations checked 352; max|E| 0 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 1056
+[uniform-a-1] modified prefixes 10/13, modified words 24/30, broken links by r {3: 1}; sibling translations checked 352; max|E| 4 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: [3]
+[uniform-a-1] induced depth-L lift-law checks: 1056
+[uniform-a-2] modified prefixes 11/13, modified words 25/30, broken links by r {}; sibling translations checked 352; max|E| 0 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: []
+[uniform-a-2] induced depth-L lift-law checks: 1056
+[sparse-5pc] modified prefixes 1/13, modified words 2/30, broken links by r {}; sibling translations checked 352; max|E| 0 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: []
+[sparse-5pc] induced depth-L lift-law checks: 1056
+[one-weight] modified prefixes 5/13, modified words 15/30, broken links by r {3: 1}; sibling translations checked 352; max|E| 4 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: [3]
+[one-weight] induced depth-L lift-law checks: 1056
+
+== n=13 k=9 D=1 m=12 3^k mod 8=3
+relevant positive prefixes: 173
+A_r = 85, 55, 25, 7, 1  (= |H_r| = |J_r| by enumeration)
+[true] modified prefixes 0/173, modified words 0/173, broken links by r {}; sibling translations checked 0; max|E| 0 <= 6*sum_(r>=D)A_r = 528; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 0
+[uniform-a-1] modified prefixes 122/173, modified words 122/173, broken links by r {1: 40, 2: 15, 3: 7, 4: 1}; sibling translations checked 0; max|E| 28 <= 6*sum_(r>=D)A_r = 528; (2) fails at r>=D: [1, 2, 3, 4]
+[uniform-a-1] induced depth-L lift-law checks: 0
+[uniform-a-2] modified prefixes 131/173, modified words 131/173, broken links by r {1: 40, 2: 19, 3: 5, 4: 1}; sibling translations checked 0; max|E| 20 <= 6*sum_(r>=D)A_r = 528; (2) fails at r>=D: [1, 2, 3, 4]
+[uniform-a-2] induced depth-L lift-law checks: 0
+[sparse-5pc] modified prefixes 11/173, modified words 11/173, broken links by r {1: 5, 2: 5, 3: 2}; sibling translations checked 0; max|E| 16 <= 6*sum_(r>=D)A_r = 528; (2) fails at r>=D: [1, 2, 3]
+[sparse-5pc] induced depth-L lift-law checks: 0
+[one-weight] modified prefixes 85/173, modified words 85/173, broken links by r {1: 55, 2: 25, 3: 7, 4: 1}; sibling translations checked 0; max|E| 14 <= 6*sum_(r>=D)A_r = 528; (2) fails at r>=D: [1, 2, 3, 4]
+[one-weight] induced depth-L lift-law checks: 0
+
+== n=13 k=9 D=2 m=11 3^k mod 8=3
+relevant positive prefixes: 118
+A_r = 85, 55, 25, 7, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/118, modified words 0/173, broken links by r {}; sibling translations checked 880; max|E| 0 <= 6*sum_(r>=D)A_r = 198; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 2768
+[uniform-a-1] modified prefixes 85/118, modified words 123/173, broken links by r {2: 19, 3: 4, 4: 1}; sibling translations checked 880; max|E| 26 <= 6*sum_(r>=D)A_r = 198; (2) fails at r>=D: [2, 3, 4]
+[uniform-a-1] induced depth-L lift-law checks: 2768
+[uniform-a-2] modified prefixes 87/118, modified words 129/173, broken links by r {2: 19, 3: 6}; sibling translations checked 880; max|E| 18 <= 6*sum_(r>=D)A_r = 198; (2) fails at r>=D: [2, 3]
+[uniform-a-2] induced depth-L lift-law checks: 2768
+[sparse-5pc] modified prefixes 7/118, modified words 9/173, broken links by r {2: 2}; sibling translations checked 880; max|E| 8 <= 6*sum_(r>=D)A_r = 198; (2) fails at r>=D: [2]
+[sparse-5pc] induced depth-L lift-law checks: 2768
+[one-weight] modified prefixes 55/118, modified words 110/173, broken links by r {2: 25, 3: 7, 4: 1}; sibling translations checked 880; max|E| 12 <= 6*sum_(r>=D)A_r = 198; (2) fails at r>=D: [2, 3, 4]
+[one-weight] induced depth-L lift-law checks: 2768
+
+== n=13 k=9 D=3 m=10 3^k mod 8=3
+relevant positive prefixes: 63
+A_r = 85, 55, 25, 7, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/63, modified words 0/173, broken links by r {}; sibling translations checked 2640; max|E| 0 <= 6*sum_(r>=D)A_r = 48; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 6544
+[uniform-a-1] modified prefixes 51/63, modified words 141/173, broken links by r {3: 6, 4: 1}; sibling translations checked 2640; max|E| 14 <= 6*sum_(r>=D)A_r = 48; (2) fails at r>=D: [3, 4]
+[uniform-a-1] induced depth-L lift-law checks: 6544
+[uniform-a-2] modified prefixes 49/63, modified words 131/173, broken links by r {3: 6}; sibling translations checked 2640; max|E| 12 <= 6*sum_(r>=D)A_r = 48; (2) fails at r>=D: [3]
+[uniform-a-2] induced depth-L lift-law checks: 6544
+[sparse-5pc] modified prefixes 4/63, modified words 10/173, broken links by r {4: 1}; sibling translations checked 2640; max|E| 4 <= 6*sum_(r>=D)A_r = 48; (2) fails at r>=D: [4]
+[sparse-5pc] induced depth-L lift-law checks: 6544
+[one-weight] modified prefixes 25/63, modified words 75/173, broken links by r {3: 7, 4: 1}; sibling translations checked 2640; max|E| 16 <= 6*sum_(r>=D)A_r = 48; (2) fails at r>=D: [3, 4]
+[one-weight] induced depth-L lift-law checks: 6544
+
+== n=13 k=9 D=4 m=9 3^k mod 8=3
+relevant positive prefixes: 38
+A_r = 85, 55, 25, 7, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/38, modified words 0/173, broken links by r {}; sibling translations checked 5568; max|E| 0 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 10576
+[uniform-a-1] modified prefixes 31/38, modified words 142/173, broken links by r {4: 1}; sibling translations checked 5568; max|E| 4 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: [4]
+[uniform-a-1] induced depth-L lift-law checks: 10576
+[uniform-a-2] modified prefixes 31/38, modified words 139/173, broken links by r {4: 1}; sibling translations checked 5568; max|E| 4 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: [4]
+[uniform-a-2] induced depth-L lift-law checks: 10576
+[sparse-5pc] modified prefixes 3/38, modified words 12/173, broken links by r {}; sibling translations checked 5568; max|E| 0 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: []
+[sparse-5pc] induced depth-L lift-law checks: 10576
+[one-weight] modified prefixes 7/38, modified words 28/173, broken links by r {4: 1}; sibling translations checked 5568; max|E| 4 <= 6*sum_(r>=D)A_r = 6; (2) fails at r>=D: [4]
+[one-weight] induced depth-L lift-law checks: 10576
+
+== n=18 k=12 D=2 m=16 3^k mod 8=1
+relevant positive prefixes: 1691
+A_r = 961, 961, 485, 182, 52, 10, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/1691, modified words 0/2652, broken links by r {}; sibling translations checked 15376; max|E| 0 <= 6*sum_(r>=D)A_r = 4380; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 42432
+[uniform-a-1] modified prefixes 1245/1691, modified words 1943/2652, broken links by r {2: 351, 3: 130, 4: 36, 5: 10, 6: 1}; sibling translations checked 15376; max|E| 90 <= 6*sum_(r>=D)A_r = 4380; (2) fails at r>=D: [2, 3, 4, 5, 6]
+[uniform-a-1] induced depth-L lift-law checks: 42432
+[uniform-a-2] modified prefixes 1280/1691, modified words 2012/2652, broken links by r {2: 370, 3: 136, 4: 41, 5: 8, 6: 1}; sibling translations checked 15376; max|E| 86 <= 6*sum_(r>=D)A_r = 4380; (2) fails at r>=D: [2, 3, 4, 5, 6]
+[uniform-a-2] induced depth-L lift-law checks: 42432
+[sparse-5pc] modified prefixes 101/1691, modified words 163/2652, broken links by r {2: 49, 3: 25, 4: 8, 5: 1}; sibling translations checked 15376; max|E| 36 <= 6*sum_(r>=D)A_r = 4380; (2) fails at r>=D: [2, 3, 4, 5]
+[sparse-5pc] induced depth-L lift-law checks: 42432
+[one-weight] modified prefixes 961/1691, modified words 1922/2652, broken links by r {2: 485, 3: 182, 4: 52, 5: 10, 6: 1}; sibling translations checked 15376; max|E| 46 <= 6*sum_(r>=D)A_r = 4380; (2) fails at r>=D: [2, 3, 4, 5, 6]
+[one-weight] induced depth-L lift-law checks: 42432
+
+== n=18 k=12 D=3 m=15 3^k mod 8=1
+relevant positive prefixes: 1206
+A_r = 961, 961, 485, 182, 52, 10, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/1206, modified words 0/2652, broken links by r {}; sibling translations checked 30896; max|E| 0 <= 6*sum_(r>=D)A_r = 1470; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 96544
+[uniform-a-1] modified prefixes 885/1206, modified words 1954/2652, broken links by r {3: 141, 4: 38, 5: 6, 6: 1}; sibling translations checked 30896; max|E| 48 <= 6*sum_(r>=D)A_r = 1470; (2) fails at r>=D: [3, 4, 5, 6]
+[uniform-a-1] induced depth-L lift-law checks: 96544
+[uniform-a-2] modified prefixes 911/1206, modified words 2020/2652, broken links by r {3: 132, 4: 41, 5: 6, 6: 1}; sibling translations checked 30896; max|E| 60 <= 6*sum_(r>=D)A_r = 1470; (2) fails at r>=D: [3, 4, 5, 6]
+[uniform-a-2] induced depth-L lift-law checks: 96544
+[sparse-5pc] modified prefixes 69/1206, modified words 164/2652, broken links by r {3: 25, 4: 7, 5: 1}; sibling translations checked 30896; max|E| 24 <= 6*sum_(r>=D)A_r = 1470; (2) fails at r>=D: [3, 4, 5]
+[sparse-5pc] induced depth-L lift-law checks: 96544
+[one-weight] modified prefixes 485/1206, modified words 1455/2652, broken links by r {3: 182, 4: 52, 5: 10, 6: 1}; sibling translations checked 30896; max|E| 34 <= 6*sum_(r>=D)A_r = 1470; (2) fails at r>=D: [3, 4, 5, 6]
+[one-weight] induced depth-L lift-law checks: 96544
+
+== n=18 k=12 D=4 m=14 3^k mod 8=1
+relevant positive prefixes: 721
+A_r = 961, 961, 485, 182, 52, 10, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/721, modified words 0/2652, broken links by r {}; sibling translations checked 68720; max|E| 0 <= 6*sum_(r>=D)A_r = 378; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 173728
+[uniform-a-1] modified prefixes 521/721, modified words 1920/2652, broken links by r {4: 40, 5: 8, 6: 1}; sibling translations checked 68720; max|E| 20 <= 6*sum_(r>=D)A_r = 378; (2) fails at r>=D: [4, 5, 6]
+[uniform-a-1] induced depth-L lift-law checks: 173728
+[uniform-a-2] modified prefixes 553/721, modified words 2028/2652, broken links by r {4: 43, 5: 5, 6: 1}; sibling translations checked 68720; max|E| 18 <= 6*sum_(r>=D)A_r = 378; (2) fails at r>=D: [4, 5, 6]
+[uniform-a-2] induced depth-L lift-law checks: 173728
+[sparse-5pc] modified prefixes 36/721, modified words 145/2652, broken links by r {4: 5, 5: 1}; sibling translations checked 68720; max|E| 8 <= 6*sum_(r>=D)A_r = 378; (2) fails at r>=D: [4, 5]
+[sparse-5pc] induced depth-L lift-law checks: 173728
+[one-weight] modified prefixes 182/721, modified words 728/2652, broken links by r {4: 52, 5: 10, 6: 1}; sibling translations checked 68720; max|E| 16 <= 6*sum_(r>=D)A_r = 378; (2) fails at r>=D: [4, 5, 6]
+[one-weight] induced depth-L lift-law checks: 173728
+
+== n=21 k=14 D=3 m=18 3^k mod 8=1
+relevant positive prefixes: 6851
+A_r = 8045, 5393, 2741, 1050, 320, 75, 12, 1  (= |H_r| = |J_r| by enumeration)
+negative controls (wrong delta_1 + B; independent shift per word) detected: [True, True]
+[true] modified prefixes 0/6851, modified words 0/17637, broken links by r {}; sibling translations checked 258864; max|E| 0 <= 6*sum_(r>=D)A_r = 8748; (2) fails at r>=D: []
+[true] induced depth-L lift-law checks: 674000
+[uniform-a-1] modified prefixes 5090/6851, modified words 13146/17637, broken links by r {3: 783, 4: 239, 5: 54, 6: 7}; sibling translations checked 258864; max|E| 88 <= 6*sum_(r>=D)A_r = 8748; (2) fails at r>=D: [3, 4, 5, 6]
+[uniform-a-1] induced depth-L lift-law checks: 674000
+[uniform-a-2] modified prefixes 5169/6851, modified words 13305/17637, broken links by r {3: 790, 4: 244, 5: 56, 6: 11, 7: 1}; sibling translations checked 258864; max|E| 94 <= 6*sum_(r>=D)A_r = 8748; (2) fails at r>=D: [3, 4, 5, 6, 7]
+[uniform-a-2] induced depth-L lift-law checks: 674000
+[sparse-5pc] modified prefixes 337/6851, modified words 867/17637, broken links by r {3: 93, 4: 32, 5: 8, 6: 1}; sibling translations checked 258864; max|E| 36 <= 6*sum_(r>=D)A_r = 8748; (2) fails at r>=D: [3, 4, 5, 6]
+[sparse-5pc] induced depth-L lift-law checks: 674000
+[one-weight] modified prefixes 2741/6851, modified words 8223/17637, broken links by r {3: 1050, 4: 320, 5: 75, 6: 12, 7: 1}; sibling translations checked 258864; max|E| 238 <= 6*sum_(r>=D)A_r = 8748; (2) fails at r>=D: [3, 4, 5, 6, 7]
+[one-weight] induced depth-L lift-law checks: 674000
+
+failures: none
