@@ -1,0 +1,8 @@
+Short first-passage cylinders on [8192, 16384)
+X  s_X  words  maximal  hits  by y mod 8                      forward==cylinders
+2   13    153       84  1255  [156, 157, 159, 151, 158, 159, 156, 159]  True
+3   12     71       48   482  [58, 63, 61, 63, 57, 60, 59, 61]  True
+4   12     93       65   220  [28, 29, 28, 29, 24, 28, 29, 25]  True
+8   11     34       28    43  [3, 7, 3, 5, 9, 4, 4, 8]  True
+Map check up to 16384: odd m'=m True; even m'(2v)=m(v) when m(v)<v True; event identity {3: True, 4: True, 8: True, 16: True, 32: True}
+Map check up to 1048576: odd m'=m True; even m'(2v)=m(v) when m(v)<v True; event identity {3: True, 4: True, 8: True, 16: True, 32: True}

@@ -1,0 +1,5 @@
+m mismatches (brute vs walk): 0
+M mismatches (brute vs walk): 0
+M <= W violations (exact): 0
+targets <= 4000 where W > B and M >= B differ for some B in 2..64: 30
+  their least ancestors: [27]

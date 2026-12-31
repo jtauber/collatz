@@ -1744,3 +1744,50 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `b = 1`: **`0.01094569`**
   - `b = 2`: **`0.01742346`**
   - `b = 3`: **`0.00415832`**
+
+
+---
+
+## §65. Independent Adversarial Audit of `astra-31/exits.md` (`03f7c6e7…`) & `exits.py` (`0745c386…`) — Eqs. (1)–(10), Orthogonal Trie-Envelope $B_m$ & Eq. (7)/(9): NO ERROR FOUND
+
+- **Date:** 2026-12-31 (`18:10 UTC`)
+- **Targets audited:** `collaboration/astra-31/exits.md` (`03f7c6e71c127fadc17547a5551cd0dd78fa8d265dd31bb593bf291edb4501a0`; status header updated to `state: in review`) and `collaboration/astra-31/exits.py` (`0745c3866635319713a163dcac8d812f29e66aa5019c2e712844bc97e446b203`, `python3 -I -B collaboration/astra-31/exits.py` PASS).
+- **Line-by-line mathematical audit (NO ERROR FOUND):**
+  - **§1 (Eq. (1)):** Verified integration of `transfer.md` (1) to $R$, Haar tail $\le 1/R$, root integral $(h+1)(R/Y)^\delta/\delta$, and Paper 2 Theorem 2/3 caps.
+  - **§2–§3 (Eqs. (2)–(6)):**
+    - Verified every odd exit $y > Y$ has last step $\ell = 1$ ($Y < y \le (3Y+1)/2$, no exit at $Y=1$) and dyadic Terras bijection for eligible roots $K$ (Eq. (3)).
+    - **Passage from finite roots to all divergent components (Eq. (4)):** Verified component minimizers $x_C \in K$ (strict gain $> 1$ at all odd steps by unique factorization and hence at all shortcut steps), uniform truncation error $0 \le D_Y - D_Y^{(Z)} \le \sum_{x \in K, x > Z} 1/x$ (each root exits at most once), finite-set merging above common meeting heights $H_r$, disjointness of distinct components, and exact monotonicity via Eq. (9).
+    - **Split (5) & two clocks:** Verified prefix deletion (strictly better restart inside $[1, Y]$ if $g_j < 1$; equality impossible), full gain $\ge 3/2$, shortcut survival inside blocks, and clock bridge $k > \lfloor \log_3 Y \rfloor \implies 3^k > Y$ + $y < 2Y$ (for $Y \ge 2$) $\implies (3^k/2^s)x < y < 2 \cdot 3^k \implies x < 2^{s+1} \implies \lfloor \log_2 x \rfloor \le s \implies x \in K$.
+    - **Cap removal & overlap (6):** Verified odd-exit count per class mod $3^n$ is $\le \frac{Y+2}{4 \cdot 3^n} + 1 \le \frac{2Y}{3^n}$ for ALL $Y \ge 1$ ($4 \cdot 3^n + 2 \le 7Y$), short-path tail $\le 2/R$, lower bound via distinct winning eligible roots $x_y$ ($d_Y(y) \le 1/x_y$), and pointwise $\min(a, d) \le \min(d, R/y) + (a - R/y)_+$.
+  - **§4 (Eq. (7)):** Verified Riemann-sum limit $B_m$, uniform depth tail $2 \sum_{k > m} \eta^k$ with $\eta = \sqrt 3 / (2^{3/2} - 1) \approx 0.94729 < 1$, AND **Eq. (7) conditioned-suffix bound**: every longer eligible word $w' = w \cdot v$ extends an eligible depth-$m$ prefix $w$ ($c_w \ge c_{w'} \ge u \implies A_m(u, z) \ge g_w$), $z' = I_w(z)$ is **exactly Haar-distributed** on $\mathbb Z_3$ conditional on $z \in I_w$ (since $2^{s_w} \in \mathbb Z_3^\times$ is measure-preserving), $3^{-m} g_w = 2^{-s_w}$, and $\int_1^{3/2} \mathbf 1_{\{c_w \ge u\}} \frac{du}{2u} = \frac12 \log c_w$ ($c_w \le g_1 \le 3/2$).
+  - **§5 & §5.1 (Eqs. (8)–(9)):** Verified exact algebraic identity $D_Y + b - D_{Y+1} = \min(a, b) + (1 - q)c + \min(q c, d)$ in BOTH exit (`q = z g_t(z)/v < 1`) and bounded (`q = d = 0`) cases; verified Markov bound $(27/20)^{100} < (29/30)^{100}(17/10)^{63}$ and monotone rational upper-bound sequence in §5.1.
+  - **§6 (Eq. (10)):** Verified $M(y) = \max(M_n(y), V(y))$, pointwise sandwich $-\min(V, R) \le (M - R)_+ - V \le (M_n - R)_+$, integration at $R = Y^{\delta/2}(1 + \log Y)^{3/4}$ (using $\delta(1 - \delta/2) > \delta/2$), and repetition upper/lower bounds.
+- **Completely independent numerical verification (`audit_exits_threshold.py`, `1.51s`, zero code shared with `exits.py`):**
+  1. **Orthogonal ternary-trie telescoping envelope calculation of $B_m$ (`m = 1..12`) + Eq. (7) tail** (`5,495` trie nodes, `8,045` depth-12 words, certified rational `log` enclosures):
+     - `m = 1`: `1` word, `B_1 = 0.101366277027`, `B ≤ 0.202732554054`
+     - `m = 4`: `7` words, `B_4 = 0.132657795824`, `B ≤ 0.164440624843`
+     - `m = 8`: `173` words, `B_8 = 0.142646055154`, `B ≤ 0.156646090414`
+     - **`m = 12`: `8,045` words, `B_12 = 0.145506806310`, `B ≤ 0.152975270039` (`≤ 0.150227803402` with Weaver 178)** — matches `exits.py` to all 12/12 digits!
+  2. **Independent Eq. (5) split & Eq. (9) exact merger-loss conservation (`D_Y = input - losses`)** checked against direct forward simulation for every `Y = 1..300`: **300/300 PASS**.
+  3. **Independent §5.1 exact rational survival DP (`1..1024`):** `tail38 = 0.122350792 < 0.122351`, `tail71 = 0.021858374 < 0.021859` — **PASS**.
+
+
+---
+
+## §66. Independent Adversarial Audit of `astra-31/threshold.md` (`88336b1c…`) — Constant Identification (Both Routes) & Moment $7/100$: NO ERROR FOUND
+
+- **Date:** 2026-12-31 (`18:10 UTC`)
+- **Target audited:** `collaboration/astra-31/threshold.md` (`88336b1c11f410dfa6979c8658bbb640e4b778fb434bfe94a78935cca42bccad`; status header updated to `state: in review`; audited against Claude's local restatement of Avitia rStation 493 Theorem B & (17) in `AncestorPriorArt.md`).
+- **Line-by-line mathematical audit (NO ERROR FOUND):**
+  - **Preliminaries & §1 (Eqs. (1)–(2) & $5C/2$ map check):**
+    - Verified exact bijection of inverse letters on **both odd and even targets** ($2^\ell y - 1$ odd $\ge 3$ whenever integral; every intermediate $2^r y$ for $r \ge 1$ is even so $T^\ell((2^\ell y - 1)/3) = y$ even when $y$ is even).
+    - Verified Eq. (1) $M(y) \le W(y) \le M(y)\exp(c F(m)/m)$ via `transfer.md` (2) with **`r = 1` root** $m(y)$ (valid even under arbitrary re-entries of $[Z, 2Z)$!), exceptional set $m(y) \le \sqrt Y$ of size $O(F(Y))$, equality $C_A = C$ via $\epsilon$-sandwich at $B = \lfloor \log Y \rfloor$, and exact unshortened-vs-shortcut $5C/2$ factor (`(C + 4C)/2`).
+  - **§2 (Eqs. (3)–(4)):** Verified CRT intersection of mod-$2^h$ forward parity class with disjoint short mod-$3^k$ cylinders, numeric exponent margin $(1-b)\theta = 0.916707 < 0.93 = 1 - \rho$, strict inclusion $E_B \subseteq \{M \ge B\} \subseteq \{W > B\}$ (positive offset for $B > 1$), and squeeze yielding (4) with zero convergence-rate assumption in (A).
+  - **§3 (Eq. (5) — Fixed forward clock & order of limits):**
+    - Verified short part $I_Y \cap E_X$ is $O(Y/X^2 + F(2Y/X)) = o(Y^{1-\rho})$ when $X/Y^b \to \infty$.
+    - Verified long part $D$ via `transfer.md` (2) at fixed $h$, split into $D_{\text{hi}}$ ($T^h y \ge 2^{-j} Y$) and $D_{\text{lo}}$ ($T^h y < 2^{-j} Y$): on $D_{\text{hi}}$, bounded $h$-step offset $c_w \le (3/2)^h$ gives $3^{K_h}/2^h \ge 2^{-j-2}$ for large $Y$ and Binomial($h, 1/2$) drift $\log(\sqrt 3/2) < 0$ sends the $D_{\text{hi}}$ limsup to $0$ as $h \to \infty$; on $D_{\text{lo}}$, concatenation gives $M(z) \ge 2^{-h} X \ge Y^b \ge Z^b$ on every dyadic shell $[Z, 2Z)$ below $2^{-j} Y$, summing to $O(2^{-j(1-\rho)} Y^{1-\rho})$ with absolute constant covering small shells; valid limit order $Y \to \infty$, then $h \to \infty$, then $j \to \infty$; and transfer to $W$ via uniform boundedness of $F(m)/m$ in (1).
+  - **§4 (Eq. (6)):** Verified uniform $O(1/t^2)$ bound for $1 < t \le B$ by subsequence contradiction (zero rate needed), three-region split at $X = Y^{1/20}$ ($0.035 < 0.05 < 0.07$), and uniform dyadic-shell summation up to $[1, Y]$ for outer-dependent cap $R = O(Y^{7/100})$.
+  - **§5 (Second identification $2C = q/\mu_*$ from 493 Eq. (17)):** Verified $\int M^2 \mathbf 1_{\{M \le e^t\}}\,d\mu = 2 C t + o(t)$ (truncation boundary $\le 1$) and RHS $\sum_{n \ge 0} \mathbb P_*(A_n, S_n \le t)$ split at $(1 \pm \epsilon) t / \mu_*$ ($\mu_* = \frac34\log 3 - \log 2 > 0$, bounded i.i.d. increments $\in \{-\log 2, \log(3/2)\}$ giving exponential Hoeffding tails on both sides and Cesàro limit $(q/\mu_*) t$).
+- **Independent numerical verification (`audit_exits_threshold.py`):**
+  - `[8192, 16384)` at `X = 4, s_X = 12`: pure backward 3-adic DFS gives exact **`65`** disjoint maximal cylinders, **`220`** targets, mod-8 counts **`(28, 29, 28, 29, 24, 28, 29, 25)`**, matching independent forward shortcut enumeration over all starts `≤ 16384` — **EXACT PASS**.
+  - §1 `M(y) ≤ W(y)`, odd identity `m_full(y) == m(y)`, and even two-map bijection `B·m_full(2v) < 2v ↔ B·m(v) < 2v` verified on **all `16,384` targets** for **`B ∈ {3, 4, 8, 16, 32}`** — **EXACT PASS**.
