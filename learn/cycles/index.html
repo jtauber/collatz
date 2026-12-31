@@ -11,10 +11,10 @@
 <meta property="og:title" content="What a cycle would look like">
 <meta property="og:description" content="Loops that really exist for close relatives of the rule, what a loop is made of, and the numbers K, L, N and m used everywhere on this site.">
 <meta property="og:url" content="https://collatz.jtauber.com/learn/cycles/">
-<meta property="og:image" content="https://collatz.jtauber.com/card.png?36050c2f771480cae9334f379d8ba677">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T01:18:58Z">31 Dec 2026, 01:18 UTC</time></span><span>Site updated <time datetime="2026-12-31T11:36:52Z">31 Dec 2026, 11:36 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:28:20Z">31 Dec 2026, 14:28 UTC</time></span><span>Site updated <time datetime="2026-12-31T14:28:20Z">31 Dec 2026, 14:28 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -226,7 +226,7 @@
   </g>
 </svg>
 <figcaption>A real cycle: 17 → 25 → 37 → 55 → 82 → 41 → 61 → 91 → 136 → 68 → 34 → 17 under 3n−1. It climbs twice and falls twice, so it is a 2-cycle in the sense of Simons and de Weger: K = 7 odd members, L = 4 even ones, N/K = 11/7.</figcaption></figure>
-<p>A cycle with <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs is an <strong><span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle</strong>, so that one is a 2-cycle, with <span class="m"><span class="nw short"><var class="in">K</var> = 7</span></span> and <span class="m"><span class="nw short"><var class="in">L</var> = 4</span></span>. The number of climbs turns out to be the most useful measure of a cycle's complexity. It is the measure in this site's headline results: any nontrivial cycle of the 3n + 1 map has at least 99 climbs, and at least 142 if every start below <span class="m"><span class="nw short">2<sup>71</sup></span></span> reaches 1, as computers have checked. <a href="../frontier/">Lesson 12</a> explains how.</p>
+<p>A cycle with <span class="m"><span class="nw short"><var class="in">m</var></span></span> climbs is an <strong><span class="m"><span class="nw short"><var class="in">m</var></span></span>-cycle</strong>, so that one is a 2-cycle, with <span class="m"><span class="nw short"><var class="in">K</var> = 7</span></span> and <span class="m"><span class="nw short"><var class="in">L</var> = 4</span></span>. The number of climbs turns out to be the most useful measure of a cycle's complexity. It is the measure in this site's headline results: any nontrivial cycle of the 3n + 1 map has at least 100 climbs, and at least 143 if every start below <span class="m"><span class="nw short">2<sup>71</sup></span></span> reaches 1, as computers have checked. <a href="../frontier/">Lesson 12</a> explains how.</p>
 <details class="try"><summary>Try it: count a cycle</summary><p class="q">Find <span class="m"><span class="nw short"><var class="in">K</var></span></span>, <span class="m"><span class="nw short"><var class="in">L</var></span></span> and <span class="m"><span class="nw short"><var class="in">N</var></span></span> for the cycle <span class="m"><span class="nw long">13 → 33 → 83 → 208 → 104 → 52 → 26 → 13</span></span> of the <span class="m"><span class="nw short">5<var>n</var> + 1</span></span> map. How many climbs does it have?</p><p><span class="label">Answer</span>13, 33 and 83 are odd, so <span class="m"><span class="nw short"><var class="in">K</var> = 3</span></span>. 208, 104, 52 and 26 are even, so <span class="m"><span class="nw short"><var class="in">L</var> = 4</span></span> and <span class="m"><span class="nw short"><var class="in">N</var> = 7</span></span>. It climbs once, from 13 to 208, and falls once, so it is a 1-cycle.</p></details>
 
 <details class="try"><summary>Try it: the lowest member</summary><p class="q">Show that the smallest member of any cycle of <span class="m"><span class="nw short"><var>T</var></span></span> is odd.</p><p><span class="label">Answer</span>If the smallest member were even, the next member would be half of it, which is smaller still. So it is odd, and it is where a climb starts.</p></details>
