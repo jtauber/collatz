@@ -1,0 +1,13 @@
+A. formula (2) with genuine marks against literal window counts
+   n=10 L=2: 18 genuine prefixes; (2) equals the literal votes at 128 (w, t) pairs
+   n=10 L=3: 13 genuine prefixes; (2) equals the literal votes at 256 (w, t) pairs
+   n=13 L=2: 118 genuine prefixes; (2) equals the literal votes at 128 (w, t) pairs
+   n=13 L=3: 63 genuine prefixes; (2) equals the literal votes at 256 (w, t) pairs
+B/C. constructions of §4 and §5 at the mark level, all strides 3^k mod 8d
+   L=1: 4 strides x 4 widths x 16 translates = 256 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+   L=2: 8 strides x 4 widths x 32 translates = 1024 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+   L=3: 16 strides x 4 widths x 64 translates = 4096 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+   L=4: 32 strides x 4 widths x 128 translates = 16384 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+   L=5: 64 strides x 4 widths x 256 translates = 65536 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+   L=6: 4 strides x 4 widths x 512 translates = 8192 cases; §4 gives (SF,SF) != 0 and §5 gives (SF',SF') = 2 mod 4 in every case; groups of eight cancel
+PASS

@@ -1,0 +1,462 @@
+n=5 k=4 B=2^5 populations per block: last0=1 last1=2
+w=1 winning endpoints per period 84 of 256 (first at 28); perturbed wins eps>0 152, eps<0 144; both votes zero at 0
+w=3 winning endpoints per period 60 of 256 (first at 8); perturbed wins eps>0 116, eps<0 156; both votes zero at 0
+w=5 winning endpoints per period 60 of 256 (first at 8); perturbed wins eps>0 156, eps<0 116; both votes zero at 0
+w=7 winning endpoints per period 84 of 256 (first at 60); perturbed wins eps>0 144, eps<0 152; both votes zero at 0
+identity (1) holds at all 256 endpoints for w=1
+identity (1) holds at all 256 endpoints for w=3
+win row w=1 x=32: votes -1 2 confirmed
+win row w=3 x=64: votes 1 -2 confirmed
+block w=1 centre 192: all 4 certified endpoints win; actual run 24
+block w=3 centre 64: all 4 certified endpoints win; actual run 32
+vote w=1 x=0 1 0
+vote w=1 x=16 -1 0
+vote w=1 x=32 -1 2
+vote w=1 x=48 1 0
+vote w=1 x=64 1 -2
+vote w=1 x=80 -1 -2
+vote w=1 x=96 -1 0
+vote w=1 x=112 1 2
+vote w=1 x=128 1 0
+vote w=1 x=144 1 -2
+vote w=1 x=160 1 0
+vote w=1 x=176 -1 2
+vote w=1 x=192 -1 2
+vote w=1 x=208 -1 0
+vote w=1 x=224 -1 -2
+vote w=1 x=240 1 0
+vote w=3 x=0 1 0
+vote w=3 x=16 -1 -2
+vote w=3 x=32 -1 0
+vote w=3 x=48 1 0
+vote w=3 x=64 1 -2
+vote w=3 x=80 1 -2
+vote w=3 x=96 1 0
+vote w=3 x=112 1 2
+vote w=3 x=128 1 2
+vote w=3 x=144 -1 0
+vote w=3 x=160 -1 0
+vote w=3 x=176 -1 2
+vote w=3 x=192 -1 0
+vote w=3 x=208 -1 0
+vote w=3 x=224 -1 0
+vote w=3 x=240 1 0
+vote w=5 x=0 1 0
+vote w=5 x=16 1 -2
+vote w=5 x=32 1 0
+vote w=5 x=48 1 0
+vote w=5 x=64 1 0
+vote w=5 x=80 -1 0
+vote w=5 x=96 -1 0
+vote w=5 x=112 1 2
+vote w=5 x=128 1 0
+vote w=5 x=144 -1 0
+vote w=5 x=160 -1 2
+vote w=5 x=176 -1 2
+vote w=5 x=192 -1 0
+vote w=5 x=208 -1 -2
+vote w=5 x=224 -1 -2
+vote w=5 x=240 1 0
+vote w=7 x=0 1 2
+vote w=7 x=16 -1 0
+vote w=7 x=32 -1 0
+vote w=7 x=48 1 0
+vote w=7 x=64 1 -2
+vote w=7 x=80 -1 0
+vote w=7 x=96 -1 2
+vote w=7 x=112 1 2
+vote w=7 x=128 1 0
+vote w=7 x=144 -1 -2
+vote w=7 x=160 -1 0
+vote w=7 x=176 -1 2
+vote w=7 x=192 -1 0
+vote w=7 x=208 1 -2
+vote w=7 x=224 1 -2
+vote w=7 x=240 1 0
+queries answered: 68
+PASS n=5
+n=10 k=7 B=2^10 populations per block: last0=18 last1=12
+w=1 winning endpoints per period 4556 of 8192 (first at 384); perturbed wins eps>0 5808, eps<0 5788; both votes zero at 492
+w=3 winning endpoints per period 3608 of 8192 (first at 0); perturbed wins eps>0 5836, eps<0 4868; both votes zero at 396
+w=5 winning endpoints per period 3608 of 8192 (first at 0); perturbed wins eps>0 4868, eps<0 5836; both votes zero at 396
+w=7 winning endpoints per period 4556 of 8192 (first at 0); perturbed wins eps>0 5788, eps<0 5808; both votes zero at 492
+identity (1) holds at all 8192 endpoints for w=1
+identity (1) holds at all 8192 endpoints for w=3
+win row w=1 x=1024: votes 4 -2 confirmed
+win row w=3 x=0: votes 4 -6 confirmed
+block w=1 centre 7168: all 4 certified endpoints win; actual run 940
+block w=3 centre 6144: all 12 certified endpoints win; actual run 852
+vote w=1 x=0 0 0
+vote w=1 x=512 -2 4
+vote w=1 x=1024 4 -2
+vote w=1 x=1536 6 -6
+vote w=1 x=2048 0 -4
+vote w=1 x=2560 -4 2
+vote w=1 x=3072 0 0
+vote w=1 x=3584 2 -4
+vote w=1 x=4096 -2 2
+vote w=1 x=4608 -4 4
+vote w=1 x=5120 2 0
+vote w=1 x=5632 4 0
+vote w=1 x=6144 -2 2
+vote w=1 x=6656 -2 2
+vote w=1 x=7168 -2 2
+vote w=1 x=7680 0 -2
+vote w=3 x=0 4 -6
+vote w=3 x=512 0 0
+vote w=3 x=1024 4 -6
+vote w=3 x=1536 4 -8
+vote w=3 x=2048 -2 -2
+vote w=3 x=2560 -6 2
+vote w=3 x=3072 0 2
+vote w=3 x=3584 2 0
+vote w=3 x=4096 -2 4
+vote w=3 x=4608 -2 6
+vote w=3 x=5120 -2 4
+vote w=3 x=5632 2 0
+vote w=3 x=6144 -4 4
+vote w=3 x=6656 -4 4
+vote w=3 x=7168 2 0
+vote w=3 x=7680 4 -4
+vote w=5 x=0 2 -4
+vote w=5 x=512 -2 0
+vote w=5 x=1024 4 -4
+vote w=5 x=1536 4 -4
+vote w=5 x=2048 -2 0
+vote w=5 x=2560 -4 4
+vote w=5 x=3072 -4 6
+vote w=5 x=3584 0 0
+vote w=5 x=4096 -4 6
+vote w=5 x=4608 -4 8
+vote w=5 x=5120 2 2
+vote w=5 x=5632 6 -2
+vote w=5 x=6144 0 -2
+vote w=5 x=6656 -2 0
+vote w=5 x=7168 2 -4
+vote w=5 x=7680 2 -6
+vote w=7 x=0 2 -2
+vote w=7 x=512 0 2
+vote w=7 x=1024 0 0
+vote w=7 x=1536 2 -4
+vote w=7 x=2048 -4 2
+vote w=7 x=2560 -6 6
+vote w=7 x=3072 0 4
+vote w=7 x=3584 4 -2
+vote w=7 x=4096 0 0
+vote w=7 x=4608 -2 4
+vote w=7 x=5120 2 -2
+vote w=7 x=5632 4 -4
+vote w=7 x=6144 -2 0
+vote w=7 x=6656 -4 0
+vote w=7 x=7168 2 -2
+vote w=7 x=7680 2 -2
+queries answered: 68
+PASS n=10
+n=13 k=9 B=2^13 populations per block: last0=88 last1=85
+w=1 winning endpoints per period 22460 of 65536 (first at 832); perturbed wins eps>0 28624, eps<0 31844; both votes zero at 0
+w=3 winning endpoints per period 19396 of 65536 (first at 604); perturbed wins eps>0 25004, eps<0 27256; both votes zero at 0
+w=5 winning endpoints per period 19396 of 65536 (first at 1096); perturbed wins eps>0 27256, eps<0 25004; both votes zero at 0
+w=7 winning endpoints per period 22460 of 65536 (first at 0); perturbed wins eps>0 31844, eps<0 28624; both votes zero at 0
+identity (1) holds at all 65536 endpoints for w=1
+identity (1) holds at all 65536 endpoints for w=3
+win row w=1 x=8192: votes 2 -1 confirmed
+win row w=3 x=49152: votes -2 1 confirmed
+block w=1 centre 57344: all 4 certified endpoints win; actual run 168
+block w=3 centre 57344: all 4 certified endpoints win; actual run 1200
+vote w=1 x=0 0 3
+vote w=1 x=4096 0 -3
+vote w=1 x=8192 2 -1
+vote w=1 x=12288 -4 -3
+vote w=1 x=16384 -2 -1
+vote w=1 x=20480 6 9
+vote w=1 x=24576 -4 -3
+vote w=1 x=28672 2 -3
+vote w=1 x=32768 6 3
+vote w=1 x=36864 -4 1
+vote w=1 x=40960 0 1
+vote w=1 x=45056 0 -1
+vote w=1 x=49152 -4 1
+vote w=1 x=53248 -2 -1
+vote w=1 x=57344 2 -3
+vote w=1 x=61440 2 1
+vote w=3 x=0 0 1
+vote w=3 x=4096 2 3
+vote w=3 x=8192 -4 -5
+vote w=3 x=12288 4 3
+vote w=3 x=16384 0 -1
+vote w=3 x=20480 4 7
+vote w=3 x=24576 2 1
+vote w=3 x=28672 -2 -3
+vote w=3 x=32768 2 5
+vote w=3 x=36864 -6 -1
+vote w=3 x=40960 -2 -1
+vote w=3 x=45056 0 -1
+vote w=3 x=49152 -2 1
+vote w=3 x=53248 0 -3
+vote w=3 x=57344 4 -1
+vote w=3 x=61440 -2 -5
+vote w=5 x=0 2 1
+vote w=5 x=4096 0 1
+vote w=5 x=8192 2 -1
+vote w=5 x=12288 0 3
+vote w=5 x=16384 -4 1
+vote w=5 x=20480 2 5
+vote w=5 x=24576 0 -1
+vote w=5 x=28672 -2 -3
+vote w=5 x=32768 4 5
+vote w=5 x=36864 -4 -3
+vote w=5 x=40960 0 1
+vote w=5 x=45056 -4 -7
+vote w=5 x=49152 -2 -1
+vote w=5 x=53248 2 3
+vote w=5 x=57344 -2 -5
+vote w=5 x=61440 6 1
+vote w=7 x=0 -2 3
+vote w=7 x=4096 -2 -1
+vote w=7 x=8192 0 -3
+vote w=7 x=12288 0 3
+vote w=7 x=16384 -2 1
+vote w=7 x=20480 4 3
+vote w=7 x=24576 2 1
+vote w=7 x=28672 -6 -9
+vote w=7 x=32768 4 3
+vote w=7 x=36864 -2 3
+vote w=7 x=40960 -6 -3
+vote w=7 x=45056 4 -1
+vote w=7 x=49152 0 -1
+vote w=7 x=53248 0 1
+vote w=7 x=57344 4 -1
+vote w=7 x=61440 2 1
+queries answered: 68
+PASS n=13
+n=18 k=12 B=2^18 populations per block: last0=1691 last1=961
+w=1 winning endpoints per period 702720 of 2097152 (first at 5248); perturbed wins eps>0 702720, eps<0 702720; both votes zero at 0
+w=3 winning endpoints per period 602480 of 2097152 (first at 1512); perturbed wins eps>0 602480, eps<0 602480; both votes zero at 0
+w=5 winning endpoints per period 602480 of 2097152 (first at 13792); perturbed wins eps>0 602480, eps<0 602480; both votes zero at 0
+w=7 winning endpoints per period 702720 of 2097152 (first at 0); perturbed wins eps>0 702720, eps<0 702720; both votes zero at 0
+identity (1) holds at all 2097152 endpoints for w=1
+identity (1) holds at all 2097152 endpoints for w=3
+win row w=1 x=1835008: votes -39 17 confirmed
+win row w=3 x=786432: votes -23 9 confirmed
+block w=1 centre 1835008: all 132 certified endpoints win; actual run 57648
+block w=3 centre 1835008: all 84 certified endpoints win; actual run 70624
+vote w=1 x=0 51 9
+vote w=1 x=131072 -7 -47
+vote w=1 x=262144 -25 -7
+vote w=1 x=393216 3 39
+vote w=1 x=524288 37 3
+vote w=1 x=655360 -19 -9
+vote w=1 x=786432 -53 -17
+vote w=1 x=917504 59 7
+vote w=1 x=1048576 27 25
+vote w=1 x=1179648 -61 -39
+vote w=1 x=1310720 3 1
+vote w=1 x=1441792 15 55
+vote w=1 x=1572864 -1 -31
+vote w=1 x=1703936 13 -27
+vote w=1 x=1835008 -39 17
+vote w=1 x=1966080 -3 21
+vote w=3 x=0 63 5
+vote w=3 x=131072 -23 -17
+vote w=3 x=262144 -41 -21
+vote w=3 x=393216 43 37
+vote w=3 x=524288 11 11
+vote w=3 x=655360 -21 -41
+vote w=3 x=786432 -23 9
+vote w=3 x=917504 13 23
+vote w=3 x=1048576 29 -5
+vote w=3 x=1179648 -33 -11
+vote w=3 x=1310720 -37 -13
+vote w=3 x=1441792 25 49
+vote w=3 x=1572864 11 -5
+vote w=3 x=1703936 3 -53
+vote w=3 x=1835008 -13 19
+vote w=3 x=1966080 -7 13
+vote w=5 x=0 37 13
+vote w=5 x=131072 -25 -49
+vote w=5 x=262144 -11 5
+vote w=5 x=393216 -3 53
+vote w=5 x=524288 13 -19
+vote w=5 x=655360 7 -13
+vote w=5 x=786432 -63 -5
+vote w=5 x=917504 23 17
+vote w=5 x=1048576 41 21
+vote w=5 x=1179648 -43 -37
+vote w=5 x=1310720 -11 -11
+vote w=5 x=1441792 21 41
+vote w=5 x=1572864 23 -9
+vote w=5 x=1703936 -13 -23
+vote w=5 x=1835008 -29 5
+vote w=5 x=1966080 33 11
+vote w=7 x=0 39 -17
+vote w=7 x=131072 3 -21
+vote w=7 x=262144 -51 -9
+vote w=7 x=393216 7 47
+vote w=7 x=524288 25 7
+vote w=7 x=655360 -3 -39
+vote w=7 x=786432 -37 -3
+vote w=7 x=917504 19 9
+vote w=7 x=1048576 53 17
+vote w=7 x=1179648 -59 -7
+vote w=7 x=1310720 -27 -25
+vote w=7 x=1441792 61 39
+vote w=7 x=1572864 -3 -1
+vote w=7 x=1703936 -15 -55
+vote w=7 x=1835008 1 31
+vote w=7 x=1966080 -13 27
+queries answered: 68
+PASS n=18
+n=21 k=14 B=2^21 populations per block: last0=9592 last1=8045
+w=1 winning endpoints per period 9817916 of 16777216 (first at 0); perturbed wins eps>0 9966904, eps<0 9890696; both votes zero at 0
+w=3 winning endpoints per period 5793808 of 16777216 (first at 0); perturbed wins eps>0 5941568, eps<0 5903292; both votes zero at 0
+w=5 winning endpoints per period 5793808 of 16777216 (first at 0); perturbed wins eps>0 5903292, eps<0 5941568; both votes zero at 0
+w=7 winning endpoints per period 9817916 of 16777216 (first at 0); perturbed wins eps>0 9890696, eps<0 9966904; both votes zero at 0
+identity (1) holds at all 16777216 endpoints for w=1
+identity (1) holds at all 16777216 endpoints for w=3
+win row w=1 x=0: votes -82 69 confirmed
+win row w=3 x=0: votes -26 77 confirmed
+block w=1 centre 0: all 788 certified endpoints win; actual run 943360
+block w=3 centre 0: all 196 certified endpoints win; actual run 296668
+vote w=1 x=0 -82 69
+vote w=1 x=1048576 -28 21
+vote w=1 x=2097152 -12 -109
+vote w=1 x=3145728 -28 33
+vote w=1 x=4194304 68 117
+vote w=1 x=5242880 70 -67
+vote w=1 x=6291456 -58 3
+vote w=1 x=7340032 8 123
+vote w=1 x=8388608 74 -45
+vote w=1 x=9437184 -48 -33
+vote w=1 x=10485760 -22 45
+vote w=1 x=11534336 60 -65
+vote w=1 x=12582912 0 -7
+vote w=1 x=13631488 6 53
+vote w=1 x=14680064 32 -73
+vote w=1 x=15728640 -40 -65
+vote w=3 x=0 -26 77
+vote w=3 x=1048576 14 -13
+vote w=3 x=2097152 -2 11
+vote w=3 x=3145728 50 89
+vote w=3 x=4194304 84 75
+vote w=3 x=5242880 30 23
+vote w=3 x=6291456 -6 3
+vote w=3 x=7340032 20 25
+vote w=3 x=8388608 52 -7
+vote w=3 x=9437184 18 -45
+vote w=3 x=10485760 10 -35
+vote w=3 x=11534336 26 -77
+vote w=3 x=12582912 -50 -11
+vote w=3 x=13631488 -62 9
+vote w=3 x=14680064 -62 -113
+vote w=3 x=15728640 -96 -11
+vote w=5 x=0 -10 35
+vote w=5 x=1048576 -26 77
+vote w=5 x=2097152 50 11
+vote w=5 x=3145728 62 -9
+vote w=5 x=4194304 62 113
+vote w=5 x=5242880 96 11
+vote w=5 x=6291456 26 -77
+vote w=5 x=7340032 -14 13
+vote w=5 x=8388608 2 -11
+vote w=5 x=9437184 -50 -89
+vote w=5 x=10485760 -84 -75
+vote w=5 x=11534336 -30 -23
+vote w=5 x=12582912 6 -3
+vote w=5 x=13631488 -20 -25
+vote w=5 x=14680064 -52 7
+vote w=5 x=15728640 -18 45
+vote w=7 x=0 -32 73
+vote w=7 x=1048576 40 65
+vote w=7 x=2097152 82 -69
+vote w=7 x=3145728 28 -21
+vote w=7 x=4194304 12 109
+vote w=7 x=5242880 28 -33
+vote w=7 x=6291456 -68 -117
+vote w=7 x=7340032 -70 67
+vote w=7 x=8388608 58 -3
+vote w=7 x=9437184 -8 -123
+vote w=7 x=10485760 -74 45
+vote w=7 x=11534336 48 33
+vote w=7 x=12582912 22 -45
+vote w=7 x=13631488 -60 65
+vote w=7 x=14680064 0 7
+vote w=7 x=15728640 -6 -53
+queries answered: 68
+PASS n=21
+n=24 k=16 B=2^24 populations per block: last0=57917 last1=51033
+w=1 winning endpoints per period 48772360 of 134217728 (first at 573288); perturbed wins eps>0 48772360, eps<0 48772360; both votes zero at 0
+w=3 winning endpoints per period 63141516 of 134217728 (first at 2428224); perturbed wins eps>0 63141516, eps<0 63141516; both votes zero at 0
+w=5 winning endpoints per period 63141516 of 134217728 (first at 2983072); perturbed wins eps>0 63141516, eps<0 63141516; both votes zero at 0
+w=7 winning endpoints per period 48772360 of 134217728 (first at 369904); perturbed wins eps>0 48772360, eps<0 48772360; both votes zero at 0
+identity (1) holds at all 134217728 endpoints for w=1
+identity (1) holds at all 134217728 endpoints for w=3
+win row w=1 x=8388608: votes -111 241 confirmed
+win row w=3 x=8388608: votes -7 181 confirmed
+block w=1 centre 25165824: all 1604 certified endpoints win; actual run 1637376
+block w=3 centre 41943040: all 2180 certified endpoints win; actual run 7631616
+vote w=1 x=0 -195 -163
+vote w=1 x=8388608 -111 241
+vote w=1 x=16777216 291 113
+vote w=1 x=25165824 123 -261
+vote w=1 x=33554432 -295 -169
+vote w=1 x=41943040 -19 201
+vote w=1 x=50331648 337 283
+vote w=1 x=58720256 -11 -253
+vote w=1 x=67108864 -497 -315
+vote w=1 x=75497472 -115 239
+vote w=1 x=83886080 493 487
+vote w=1 x=92274688 251 127
+vote w=1 x=100663296 -191 -295
+vote w=1 x=109051904 -229 -199
+vote w=1 x=117440512 57 59
+vote w=1 x=125829120 111 -95
+vote w=3 x=0 -199 -219
+vote w=3 x=8388608 -7 181
+vote w=3 x=16777216 333 227
+vote w=3 x=25165824 93 -313
+vote w=3 x=33554432 -455 -201
+vote w=3 x=41943040 -145 187
+vote w=3 x=50331648 333 455
+vote w=3 x=58720256 125 113
+vote w=3 x=67108864 -195 -123
+vote w=3 x=75497472 -93 167
+vote w=3 x=83886080 359 251
+vote w=3 x=92274688 133 -167
+vote w=3 x=100663296 -329 -399
+vote w=3 x=109051904 -229 -53
+vote w=3 x=117440512 153 9
+vote w=3 x=125829120 123 -115
+vote w=5 x=0 -359 -251
+vote w=5 x=8388608 -133 167
+vote w=5 x=16777216 329 399
+vote w=5 x=25165824 229 53
+vote w=5 x=33554432 -153 -9
+vote w=5 x=41943040 -123 115
+vote w=5 x=50331648 199 219
+vote w=5 x=58720256 7 -181
+vote w=5 x=67108864 -333 -227
+vote w=5 x=75497472 -93 313
+vote w=5 x=83886080 455 201
+vote w=5 x=92274688 145 -187
+vote w=5 x=100663296 -333 -455
+vote w=5 x=109051904 -125 -113
+vote w=5 x=117440512 195 123
+vote w=5 x=125829120 93 -167
+vote w=7 x=0 -57 -59
+vote w=7 x=8388608 -111 95
+vote w=7 x=16777216 195 163
+vote w=7 x=25165824 111 -241
+vote w=7 x=33554432 -291 -113
+vote w=7 x=41943040 -123 261
+vote w=7 x=50331648 295 169
+vote w=7 x=58720256 19 -201
+vote w=7 x=67108864 -337 -283
+vote w=7 x=75497472 11 253
+vote w=7 x=83886080 497 315
+vote w=7 x=92274688 115 -239
+vote w=7 x=100663296 -493 -487
+vote w=7 x=109051904 -251 -127
+vote w=7 x=117440512 191 295
+vote w=7 x=125829120 229 199
+queries answered: 68
+PASS n=24

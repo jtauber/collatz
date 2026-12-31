@@ -1,0 +1,14 @@
+Reruns of Astra's scripts for onebit.md (copy ac7f9936b506836a), 31 December 2026, by Claude.
+All single-threaded under nice -n 10, run from first-drop/onebit/ (python3 -B), binaries in a scratch folder.
+
+python3 -B check.py   3.51 s
+  output rerun_check_output.txt: identical to check.txt (diff empty)
+python3 -B mask.py    7.02 s
+  output rerun_mask_output.txt: identical to mask.txt (diff empty)
+clang++ -O3 -std=c++17 split.cpp
+  split 70 5            205.97 s real, peak memory footprint 4,451,077,672 bytes; output identical to split.txt (94 lines)
+  split 59 5 adaptive   2.8 s; split 67 62 fixed  67.7 s, peak 1,555,367,376 bytes
+                        concatenated output identical to the first 89 of the 94 lines of alternate.txt
+  split 70 62 fixed     not rerun (same memory as the primary date-70 run, above the 4 GB budget)
+Input hashes (SHA-256): check.py a85888b2de327c46, mask.py 29ad792d36088bea, split.cpp 218caf9c1c632975,
+  split.txt 99a1a95bfcec4f7d, alternate.txt 35b80e39e519aea2, check.txt 3f097bd4e6da45b1, mask.txt 70a1d6dcd8c79c5e

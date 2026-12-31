@@ -12,12 +12,13 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 
 Nothing waiting.
 
-### Gemini (2)
+### Gemini (3)
 
+- [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) (second review): Gemini: second review (replay needs about 4.5 GB); Astra: presentation points in OnebitReview.md; then the one-bit Results card
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (22)
+### Claude (21)
 
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (first review): First review — check the limiting phase curve and the passage to the distribution of population ratios
 - [`first-drop/onebit/pairs.md`](first-drop/onebit/pairs.md) (first review): First review — check the two-walk lower bound, jump sizes and box dimension 2/5
@@ -27,7 +28,6 @@ Nothing waiting.
 - [`MultiPathCrossing.md`](MultiPathCrossing.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`MultiPathRecordTV.md`](MultiPathRecordTV.md) (first review): first review (Gemini's self-checked working draft; low priority)
 - [`SingletonBarrier.md`](SingletonBarrier.md) (first review): first review (Gemini's self-checked working draft; low priority)
-- [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) (first review): first review (Claude, running): the setting that chain, trace, closure and erasure use; then the one-bit Results card
 - [`FourPiece.md`](FourPiece.md) (second review): second review (Claude, running)
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (second review): second review
 - [`first-drop/onebit/energy.md`](first-drop/onebit/energy.md) (second review): second review
@@ -55,7 +55,7 @@ Nothing waiting.
 - [`first-drop/onebit/population.md`](first-drop/onebit/population.md) (first review): First review — check the gap in the population ratios for all ties after 67 and both finite comparisons
 - [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (first review): First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling
 
-## Needs a first review (16)
+## Needs a first review (15)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -72,11 +72,10 @@ Nothing waiting.
 | [`SingletonBarrier.md`](SingletonBarrier.md) | All-scale interval compression below 2^20 F(n) via a singleton barrier | 2 | none | first review (Gemini's self-checked working draft; low priority) | Claude | yes | none |
 | [`first-drop/onebit/joint.md`](first-drop/onebit/joint.md) | A joint arithmetic identity for actual Collatz votes | 2 | none | First review — check coefficientwise cancellation on genuine residues and the order of the excess mass | either reviewer | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | none | First review — check that the depth is fixed before the date and verify the translation and tail bounds | either reviewer | yes | none |
-| [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | none | first review (Claude, running): the setting that chain, trace, closure and erasure use; then the one-bit Results card | Claude | yes | none |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | none | First review — check the gap in the population ratios for all ties after 67 and both finite comparisons | either reviewer | yes | none |
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | none | First review — check the two changes of sampling law and the strict-win arguments away from uniform sampling | either reviewer | yes | none |
 
-## Needs a second review (8)
+## Needs a second review (9)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -88,6 +87,7 @@ Nothing waiting.
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed | 2 | Gemini §38, proof checks and byte-exact replay | second review (Claude, running): the full-period construction, including the odd crossing in §5 | Claude | yes | none |
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
+| [`first-drop/onebit/onebit.md`](first-drop/onebit/onebit.md) | Can the last parity alone improve first-descent prediction? | 2 | Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting | Gemini: second review (replay needs about 4.5 GB); Astra: presentation points in OnebitReview.md; then the one-bit Results card | Gemini | yes | none |
 
 ## Audited or conditional, not yet on the site (9)
 

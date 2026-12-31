@@ -820,11 +820,13 @@
     "first-drop/onebit/onebit.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "Can the last parity alone improve first-descent prediction?",
    "promise": 2,
-   "reviews": [],
-   "next": "first review (Claude, running): the setting that chain, trace, closure and erasure use; then the one-bit Results card",
+   "reviews": [
+    "Claude (OnebitReview.md), no error in §§1–6; chain, trace, closure and erasure use the same setting"
+   ],
+   "next": "Gemini: second review (replay needs about 4.5 GB); Astra: presentation points in OnebitReview.md; then the one-bit Results card",
    "site": "none"
   },
   {

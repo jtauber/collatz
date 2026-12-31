@@ -1,0 +1,11 @@
+depth 1 nonnegative sites 16 all odd widths mod 8, both strides
+depth 1 top bit only sites 16 all odd widths mod 8, both strides
+depth 2 nonnegative sites 32 all odd widths mod 8, both strides
+depth 2 top bit only sites 32 all odd widths mod 8, both strides
+depth 3 nonnegative sites 64 all odd widths mod 8, both strides
+depth 3 top bit only sites 64 all odd widths mod 8, both strides
+depth 4 nonnegative sites 128 all odd widths mod 8, both strides
+depth 4 top bit only sites 128 all odd widths mod 8, both strides
+depth 5 nonnegative sites 256 all odd widths mod 8, both strides
+depth 5 top bit only sites 256 all odd widths mod 8, both strides
+PASS. Full windows, all lifts.
