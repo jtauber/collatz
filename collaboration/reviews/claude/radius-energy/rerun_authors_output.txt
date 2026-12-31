@@ -1,0 +1,12 @@
+folder: first-drop/onebit
+f3232338777120c3d3b837574e4e3bfb6545d49b2a23b41bd35cb5342ce6601d  radius.md
+01306ee4a79ae2d83e5b7659d368009226e9691030c67f46f9c0d56fc5dd9ca8  energy.md
+1f2b4e6e892d1177455bdd9a689fced6ea9a89f19f7e1dff0536a3e10916aa3d  energy.py
+4523fe9e42b1b29a0b72ce05743ba66825057be3d23f452b3abb8b402d788384  energy.txt
+7fe720661952dfbea4ea5015a33c5e902d7d9a5e3148e30f736ec8bf2dd5d53d  leading.md
+1bf75852b96efb1d9bce2f301b1b597346be4df6c817e2281d1add23abf7a822  leading_check.c
+248c9737544cc66724ba797192490f6ced2f20beb56a66dc77dd9d55d98a362d  leading_check.txt
+99a1a95bfcec4f7d61dad38526b2a23c3b6136d43d4c9f61ca26d4a9c69a92db  split.txt
+a85888b2de327c4634e64b0e59f6a713360294b48aed329167372287ccb0caef  check.py
+python3 -B energy.py: identical to energy.txt (0 s)
+leading_check.c (cc -O3): identical to leading_check.txt (0 s)

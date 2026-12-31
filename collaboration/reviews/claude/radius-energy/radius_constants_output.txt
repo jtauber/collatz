@@ -1,0 +1,31 @@
+1. The limiting constant
+   (3 sqrt3 / sqrt(2 pi)) e^{-3/2}       = 0.462540989411307830433661673344
+   (1/4) E|chi2_3 - 3|                     = 0.462540989411307830433661673344
+   (1/2) E(3 - chi2_3)^+ (signed event)    = 0.462540989411307830433661673344
+2. m2 and d for terminal weights w(x) on x >= 0 (density proportional to w(x) x e^{-x^2/2})
+   free survival, w=1       m2 =                2.0   d = 0.333333333333333
+   band w=1[x<=1]           m2 =  0.458505917463202   d = 0.847164694178933
+   tail w=1[x>=1]           m2 =                3.0   d = 0.0
+   tail w=1[x>=2]           m2 =                6.0   d = -1.0
+   pinned Z=0 (lowest)      m2 =                0.0   d = 1.0
+   pinned Z^2=3             m2 =                3.0   d = 0.0
+   pinned Z^2=6             m2 =                6.0   d = -1.0
+   half Z=0, half Z^2=6     m2 =                3.0   d = 0.0
+3. f_B(h) = e^{-h/2} sinh(B sqrt h)/(B sqrt h)
+   max |f_B'(0) + (1 - B^2/3)/2| over 7 values of B: 5.7397e-42
+   D=1: max |f_B''(h)| on 0<=B<=D, 0<=h<=40 (grid) = 0.25
+   D=2: max |f_B''(h)| on 0<=B<=D, 0<=h<=40 (grid) = 0.25
+   D=3: max |f_B''(h)| on 0<=B<=D, 0<=h<=40 (grid) = 0.25
+   max |f_3'(h)| for h in {40,60,100,200}: 0.0025998
+4. The moving-endpoint main term equals the method-of-images kernel
+   max relative difference over 200 random (N,x,z): 2.3992e-39
+5. Determinant expansion: xy(f(x^2/bN)-f(y^2/bN)) vs (1-B^2/3)F/(2 beta N), error / (F y^2/N^2)
+   D=1: max ratio = 0.624096 (bounded, as claimed)
+   D=2: max ratio = 0.669547 (bounded, as claimed)
+   D=3: max ratio = 0.603948 (bounded, as claimed)
+6. Endpoint second moment: Z^2 = z^2/(sigma^2 r) and z^2/(2 beta m) with m = kappa r agree
+   z^2/(2 beta kappa r) = 1.5  Z^2/2 = 1.5
+7. Dyadic split weights: sum_k (1-2^{-1/4}) 2^{-k/4} = 1.0
+   kappa = 1.5849625007211561815  beta = 0.58496250072115618145  sigma^2 = 0.92714362797110482756
+   d for band 1[Z<=1] = 0.84716469417893276138
+PASS

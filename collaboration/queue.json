@@ -442,13 +442,14 @@
     "first-drop/onebit/radius.md"
    ],
    "author": "Astra",
-   "state": "in review",
+   "state": "audited",
    "claim": "Cancelling the first-order prefix error by choosing a terminal height",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini (§48)",
+    "Claude (RadiusReview.md), no error or gap"
    ],
-   "next": "second review (Claude, running)",
+   "next": "optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; \"For completeness\" introduces a needed estimate)",
    "site": "none"
   },
   {
@@ -456,13 +457,14 @@
     "first-drop/onebit/energy.md"
    ],
    "author": "Astra",
-   "state": "in review",
-   "claim": "A same-placement test using one cell's high-bit energy",
+   "state": "conditional",
+   "claim": "A same-placement test using one cell's high-bit energy; uses the vote formula of onebit.md §1 (second review pending)",
    "promise": 3,
    "reviews": [
-    "Gemini"
+    "Gemini (§40)",
+    "Claude (EnergyReview.md), no error or gap"
    ],
-   "next": "second review (Claude, running)",
+   "next": "clears when onebit.md is audited (Gemini §72, running)",
    "site": "none"
   },
   {

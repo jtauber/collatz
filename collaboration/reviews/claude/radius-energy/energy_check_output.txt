@@ -1,0 +1,28 @@
+Part 1: ties through 70: [2, 5, 10, 13, 18, 21, 24, 29, 32, 37, 40, 43, 48, 51, 56, 59, 62, 67, 70]
+        drop labels from the multiplicative test, identical at every tie: [1, -1, 1, -1, 1, 1, -1, -1]
+Part 2: g w  U_w  F_w  Gram(F)
+        1 1  [1, 0, 0, -1]  [0, -1, 1, 0]  [2, -1, 0, 1]
+        1 3  [1, -1, 0, 0]  [0, 0, 1, 1]  [2, 1, 0, -1]
+        3 1  [1, -1, 0, 0]  [0, 0, -1, -1]  [2, 1, 0, -1]
+        3 3  [0, -1, 1, 0]  [-1, -2, -2, -1]  [10, 7, 0, -7]
+        U_3(j+1) = -U_1(j) for g = 1, 3: yes
+Part 3: energy identity K_w = aD + 2cA exact on 2500 (M, g, w) cases
+Part 4: direct enumeration of integers (votes and histograms by walking the map)
+        n= 5 k= 4 g=1 bases=   256  energy test passes      0  orientation-free passes     64  genuine wins at widths 1 and 3:    256
+        n=10 k= 7 g=3 bases=  8192  energy test passes   5632  orientation-free passes    672  genuine wins at widths 1 and 3:   8192
+        n=13 k= 9 g=3 bases= 10000  energy test passes   1690  orientation-free passes    469  genuine wins at widths 1 and 3:   9255
+        n=18 k=12 g=1 bases=  4000  energy test passes   1458  orientation-free passes   1690  genuine wins at widths 1 and 3:   2612
+Part 5: random histograms, implications and adversarial completions
+        30000 random pairs: energy test passes 5901, orientation-free passes 9931, all implications hold; 3008 adversarial completions keep the margin
+Part 6: stored histograms of split.txt
+        n=70 x=0: g = 3  E_0 = [-46194, 251217765, -181727664, -69443907]  E_1 = [55985036, -78205441, 2193694, 20026711]  I = [0, 1, 2, 3]
+        cell 0: sum_I E_0^2 = 100957767667802406  K_1 = 15886626663286670  K_3 = 75773466310709338  max = 75773466310709338
+        cell 0, j=1: T = 140023634  L_1 = 98238903  R_1 = 181808365  |E_0(1)| - R_1 = 69409400  |E_1(1)| = 78205441
+        width 1: best genuine min(|D0|,|D1|) at a win = 166575246
+        width 3: best genuine min(|D0|,|D1|) at a win = 95334600
+        width 5: best genuine min(|D0|,|D1|) at a win = 95334600
+        width 7: best genuine min(|D0|,|D1|) at a win = 166575246
+        orientation-free entries (cell, j, margin): [(0, 1, 69409400)]
+        16 sign patterns x 42 splits x 4 widths: smallest best margin 69409400 >= 69409400
+        energy test dates: [24, 51, 62, 70]  orientation-free dates: [24, 37, 43, 51, 62, 70]
+PASS

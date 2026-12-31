@@ -1,0 +1,33 @@
+Part A: brute-force enumeration against the binary recursion (exact rationals)
+   132 (q, r, j) cases with random terminal weights: exact agreement
+Part B: fixed j, coefficient c_T(K) = 2r(pi_r(K)/pi_2r(K) - 1); ratio c_T/c_lowest should tend to d
+   predicted d: exp=+1.000  lowest=+1.000  free=+0.333  sqrt3=+0.000  sqrt6=-1.000  mix=+0.000  Z>=1=+0.000
+   j=2 r=  64 K_j=2 a=1.170 c_lowest=-0.4881  ratios: exp=+0.776 free=+0.324 sqrt3=-0.453 sqrt6=-2.208 mix=-0.612 Z>=1=-0.165
+   j=2 r=  64 K_j=3 a=0.170 c_lowest=+2.5095  ratios: exp=+0.778 free=+0.329 sqrt3=-0.466 sqrt6=-2.355 mix=-0.632 Z>=1=-0.169
+   j=2 r= 128 K_j=2 a=1.170 c_lowest=-0.4787  ratios: exp=+0.851 free=+0.327 sqrt3=-0.247 sqrt6=-2.059 mix=-0.533 Z>=1=-0.178
+   j=2 r= 128 K_j=3 a=0.170 c_lowest=+2.4897  ratios: exp=+0.851 free=+0.329 sqrt3=-0.250 sqrt6=-2.118 mix=-0.541 Z>=1=-0.180
+   j=2 r= 256 K_j=2 a=1.170 c_lowest=-0.4723  ratios: exp=+0.912 free=+0.330 sqrt3=-0.189 sqrt6=-1.606 mix=-0.304 Z>=1=-0.040
+   j=2 r= 256 K_j=3 a=0.170 c_lowest=+2.4708  ratios: exp=+0.912 free=+0.331 sqrt3=-0.190 sqrt6=-1.627 mix=-0.306 Z>=1=-0.040
+   j=2 r= 512 K_j=2 a=1.170 c_lowest=-0.4691  ratios: exp=+0.951 free=+0.332 sqrt3=-0.094 sqrt6=-1.459 mix=-0.230 Z>=1=-0.065
+   j=2 r= 512 K_j=3 a=0.170 c_lowest=+2.4610  ratios: exp=+0.951 free=+0.332 sqrt3=-0.094 sqrt6=-1.468 mix=-0.231 Z>=1=-0.065
+   j=3 r=  64 K_j=3 a=1.755 c_lowest=-1.2119  ratios: exp=+0.775 free=+0.323 sqrt3=-0.450 sqrt6=-2.175 mix=-0.608 Z>=1=-0.164
+   j=3 r=  64 K_j=4 a=0.755 c_lowest=+2.5095  ratios: exp=+0.778 free=+0.329 sqrt3=-0.466 sqrt6=-2.355 mix=-0.632 Z>=1=-0.169
+   j=3 r= 128 K_j=3 a=1.755 c_lowest=-1.1852  ratios: exp=+0.851 free=+0.326 sqrt3=-0.246 sqrt6=-2.046 mix=-0.531 Z>=1=-0.177
+   j=3 r= 128 K_j=4 a=0.755 c_lowest=+2.4897  ratios: exp=+0.851 free=+0.329 sqrt3=-0.250 sqrt6=-2.118 mix=-0.541 Z>=1=-0.180
+   j=3 r= 256 K_j=3 a=1.755 c_lowest=-1.1679  ratios: exp=+0.912 free=+0.330 sqrt3=-0.189 sqrt6=-1.601 mix=-0.304 Z>=1=-0.040
+   j=3 r= 256 K_j=4 a=0.755 c_lowest=+2.4708  ratios: exp=+0.912 free=+0.331 sqrt3=-0.190 sqrt6=-1.627 mix=-0.306 Z>=1=-0.040
+   j=3 r= 512 K_j=3 a=1.755 c_lowest=-1.1592  ratios: exp=+0.951 free=+0.332 sqrt3=-0.094 sqrt6=-1.457 mix=-0.230 Z>=1=-0.065
+   j=3 r= 512 K_j=4 a=0.755 c_lowest=+2.4610  ratios: exp=+0.951 free=+0.332 sqrt3=-0.094 sqrt6=-1.468 mix=-0.231 Z>=1=-0.065
+   j=4 r=  64 K_j=4 a=2.340 c_lowest=-2.3965  ratios: exp=+0.775 free=+0.321 sqrt3=-0.446 sqrt6=-2.123 mix=-0.600 Z>=1=-0.162
+   j=4 r=  64 K_j=5 a=1.340 c_lowest=+1.9431  ratios: exp=+0.780 free=+0.332 sqrt3=-0.452 sqrt6=-2.390 mix=-0.659 Z>=1=-0.165
+   j=4 r=  64 K_j=6 a=0.340 c_lowest=+5.3082  ratios: exp=+0.774 free=+0.326 sqrt3=-0.500 sqrt6=-2.378 mix=-0.593 Z>=1=-0.179
+   j=4 r= 128 K_j=4 a=2.340 c_lowest=-2.3332  ratios: exp=+0.850 free=+0.325 sqrt3=-0.245 sqrt6=-2.024 mix=-0.528 Z>=1=-0.176
+   j=4 r= 128 K_j=5 a=1.340 c_lowest=+1.9520  ratios: exp=+0.852 free=+0.331 sqrt3=-0.244 sqrt6=-2.133 mix=-0.552 Z>=1=-0.178
+   j=4 r= 128 K_j=6 a=0.340 c_lowest=+5.1796  ratios: exp=+0.850 free=+0.328 sqrt3=-0.265 sqrt6=-2.124 mix=-0.524 Z>=1=-0.184
+   j=4 r= 256 K_j=4 a=2.340 c_lowest=-2.2941  ratios: exp=+0.912 free=+0.329 sqrt3=-0.188 sqrt6=-1.593 mix=-0.303 Z>=1=-0.040
+   j=4 r= 256 K_j=5 a=1.340 c_lowest=+1.9487  ratios: exp=+0.912 free=+0.332 sqrt3=-0.187 sqrt6=-1.631 mix=-0.309 Z>=1=-0.040
+   j=4 r= 256 K_j=6 a=0.340 c_lowest=+5.0988  ratios: exp=+0.912 free=+0.331 sqrt3=-0.197 sqrt6=-1.632 mix=-0.301 Z>=1=-0.043
+   j=4 r= 512 K_j=4 a=2.340 c_lowest=-2.2744  ratios: exp=+0.951 free=+0.331 sqrt3=-0.093 sqrt6=-1.453 mix=-0.230 Z>=1=-0.065
+   j=4 r= 512 K_j=5 a=1.340 c_lowest=+1.9465  ratios: exp=+0.952 free=+0.333 sqrt3=-0.092 sqrt6=-1.469 mix=-0.232 Z>=1=-0.065
+   j=4 r= 512 K_j=6 a=0.340 c_lowest=+5.0584  ratios: exp=+0.951 free=+0.332 sqrt3=-0.097 sqrt6=-1.470 mix=-0.229 Z>=1=-0.066
+PASS
