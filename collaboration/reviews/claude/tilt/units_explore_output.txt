@@ -1,0 +1,81 @@
+# units_explore.py: beyond tilt.md
+
+## 1. Section 1 at algebraic units u = t^4
+columns: n w u | x with F_0=0 | x with F_1=0 | wins (x with F_0F_1<0) | every step of the section 1 proof holds
+ 5 1   phi | 0 | 0 | 152 | True
+ 5 1 1/phi | 0 | 0 | 144 | True
+ 5 1   rho | 0 | 0 | 152 | True
+ 5 1 1/rho | 0 | 0 | 144 | True
+ 5 3   phi | 0 | 0 | 152 | True
+ 5 3 1/phi | 0 | 0 | 144 | True
+ 5 3   rho | 0 | 0 | 152 | True
+ 5 3 1/rho | 0 | 0 | 144 | True
+ 5 5   phi | 0 | 0 | 152 | True
+ 5 5 1/phi | 0 | 0 | 144 | True
+ 5 5   rho | 0 | 0 | 152 | True
+ 5 5 1/rho | 0 | 0 | 144 | True
+ 5 7   phi | 0 | 0 | 152 | True
+ 5 7 1/phi | 0 | 0 | 144 | True
+ 5 7   rho | 0 | 0 | 152 | True
+ 5 7 1/rho | 0 | 0 | 144 | True
+10 1   phi | 0 | 0 | 4528 | True
+10 1 1/phi | 0 | 0 | 4104 | True
+10 1   rho | 0 | 0 | 4528 | True
+10 1 1/rho | 0 | 0 | 4104 | True
+10 3   phi | 0 | 0 | 4528 | True
+10 3 1/phi | 0 | 0 | 4104 | True
+10 3   rho | 0 | 0 | 4528 | True
+10 3 1/rho | 0 | 0 | 4104 | True
+10 5   phi | 0 | 0 | 4528 | True
+10 5 1/phi | 0 | 0 | 4104 | True
+10 5   rho | 0 | 0 | 4528 | True
+10 5 1/rho | 0 | 0 | 4104 | True
+10 7   phi | 0 | 0 | 4528 | True
+10 7 1/phi | 0 | 0 | 4104 | True
+10 7   rho | 0 | 0 | 4528 | True
+10 7 1/rho | 0 | 0 | 4104 | True
+13 1   phi | 0 | 0 | 31624 | True
+13 1 1/phi | 0 | 0 | 35704 | True
+13 1   rho | 0 | 0 | 31624 | True
+13 1 1/rho | 0 | 0 | 35704 | True
+13 3   phi | 0 | 0 | 31624 | True
+13 3 1/phi | 0 | 0 | 35704 | True
+13 3   rho | 0 | 0 | 31624 | True
+13 3 1/rho | 0 | 0 | 35704 | True
+13 5   phi | 0 | 0 | 31624 | True
+13 5 1/phi | 0 | 0 | 35704 | True
+13 5   rho | 0 | 0 | 31624 | True
+13 5 1/rho | 0 | 0 | 35704 | True
+13 7   phi | 0 | 0 | 31624 | True
+13 7 1/phi | 0 | 0 | 35704 | True
+13 7   rho | 0 | 0 | 31624 | True
+13 7 1/rho | 0 | 0 | 35704 | True
+
+## 2. Section 2 for z >= 1/3 (outside the theorem)
+columns: n w z | zeros of E | sign(E)=sign(D) where D!=0 | max|E-D|/(2z/(1-z)) | wins (D wins) | D-wins kept | at least 8 wins | every step of the section 2 proof holds (changes only at departures, etc.)
+ 5 1    1/3 | 0 | True | 0.6667 | 140 (84) | True | True | True
+ 5 1    2/5 | 0 | True | 0.6000 | 140 (84) | True | True | True
+ 5 1    1/2 | 0 | True | 0.5001 | 140 (84) | True | True | True
+ 5 1    3/4 | 0 | False | 0.2579 | 140 (84) | False | True | False
+ 5 1   9/10 | 0 | False | 0.1272 | 141 (84) | False | True | False
+ 5 1 99/100 | 0 | False | 0.0118 | 155 (84) | False | True | False
+ 5 3    1/3 | 0 | True | 0.6667 | 120 (60) | True | True | True
+ 5 3    2/5 | 0 | True | 0.6000 | 120 (60) | True | True | True
+ 5 3    1/2 | 0 | True | 0.5001 | 120 (60) | True | True | True
+ 5 3    3/4 | 0 | False | 0.2579 | 124 (60) | False | True | False
+ 5 3   9/10 | 0 | False | 0.1273 | 130 (60) | False | True | False
+ 5 3 99/100 | 0 | False | 0.0129 | 184 (60) | False | True | False
+10 1    1/3 | 0 | True | 0.6749 | 6128 (4556) | True | True | True
+10 1    2/5 | 0 | True | 0.6154 | 6128 (4556) | True | True | True
+10 1    1/2 | 0 | True | 0.5312 | 6128 (4556) | True | True | True
+10 1    3/4 | 0 | True | 0.3291 | 6128 (4556) | True | True | True
+10 1   9/10 | 0 | True | 0.1656 | 6128 (4556) | True | True | True
+10 1 99/100 | 0 | False | 0.0238 | 6262 (4556) | False | True | False
+10 3    1/3 | 0 | True | 0.6749 | 5744 (3608) | True | True | True
+10 3    2/5 | 0 | True | 0.6154 | 5744 (3608) | True | True | True
+10 3    1/2 | 0 | True | 0.5312 | 5744 (3608) | True | True | True
+10 3    3/4 | 0 | True | 0.3291 | 5744 (3608) | True | True | True
+10 3   9/10 | 0 | False | 0.1656 | 5749 (3608) | True | True | False
+10 3 99/100 | 0 | False | 0.0265 | 5476 (3608) | False | True | False
+
+# run: nice -n 10 uv run --offline --with mpmath python -B units_explore.py ; 68.43s user 1.20s system 97% cpu 1:11.17 total

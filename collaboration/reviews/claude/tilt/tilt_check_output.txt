@@ -1,0 +1,352 @@
+# tilt_check.py: exact checks of first-drop/onebit/tilt.md
+full mode
+
+## A. Setting
+tied dates 2..70: [2, 5, 10, 13, 18, 21, 24, 29, 32, 37, 40, 43, 48, 51, 56, 59, 62, 67, 70]
+n=5 k=4 B=32 Q=256: cell populations mod B (b=0,b=1) = [1, 2]; eligible starts all 3 mod 4: True; period sums [0, 0]; cells disjoint: True; lift law reproduces direct table: True
+   cell 0: largest cyclic gap between members = 32 (<= B means every width-B window meets the cell: True)
+   cell 1: largest cyclic gap between members = 20 (<= B means every width-B window meets the cell: True)
+n=10 k=7 B=1024 Q=8192: cell populations mod B (b=0,b=1) = [18, 12]; eligible starts all 3 mod 4: True; period sums [0, 0]; cells disjoint: True; lift law reproduces direct table: True
+   cell 0: largest cyclic gap between members = 156 (<= B means every width-B window meets the cell: True)
+   cell 1: largest cyclic gap between members = 312 (<= B means every width-B window meets the cell: True)
+n=13 k=9 B=8192 Q=65536: cell populations mod B (b=0,b=1) = [88, 85]; eligible starts all 3 mod 4: True; period sums [0, 0]; cells disjoint: True; lift law reproduces direct table: True
+   cell 0: largest cyclic gap between members = 336 (<= B means every width-B window meets the cell: True)
+   cell 1: largest cyclic gap between members = 376 (<= B means every width-B window meets the cell: True)
+
+## B. Actual integers above the cutoff (labels and cells)
+n=5: cutoff max(1,H_9)=49, tested 768 integers from 825: 72 in the count-k cells, label/cell mismatches 0, horizon 3 vs 4 differences 0
+n=10: cutoff max(1,H_14)=49, tested 24576 integers from 28729: 720 in the count-k cells, label/cell mismatches 0, horizon 3 vs 4 differences 0
+
+## C. Section 1 change of law: direct Bayes accuracy, n=5
+w in (1,3,5,7,2,8), 8 ratios, all x in one period: 12288 cases; drop-minus-no-drop mass equals q^(W-1)F_b in 12288; strict accuracy gain at count k iff F_0F_1<0 in 12288
+
+## D. Section 2 change of law: direct Bayes accuracy, n=5
+Law: start = x + J' + U with J' = J mod Q, Pr(J'=r) = (1-z)z^r/(1-z^Q), U uniform on [0,W); integers taken directly, no periodic table used.
+w in (1,3,5,7), z in (1/1000,1/10,1/4,3/10,33/100,333/1000), all x: 6144 cases; drop-minus-no-drop mass equals the note's E_b (scaled) in 6144; strict gain iff E_0E_1<0 in 6144
+actual (count, last bit, drop) data are Q-periodic on [X0, X0+2Q+8B): True
+
+## E. Section 1 exact signs of F_b(x,t) for all x mod Q
+columns: n w t | zeros | sign changes (cell 0, cell 1) | changes off a departure or not 3 mod 4 | simultaneous | wins | stretches | min stretch | 4-aligned | sum_x G=0 and periodic | ok
+ 5  1          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  1          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  1          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  1        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1    101/100 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1    100/101 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  1  1001/1000 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1  1025/1024 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  1  1023/1024 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  3          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  3          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  3          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  3        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  3    101/100 | 0 | (4,8) | 0 | 0 | 132 | 6 | 8 | True | True | True
+ 5  3    100/101 | 0 | (4,8) | 0 | 0 | 140 | 6 | 8 | True | True | True
+ 5  3  1001/1000 | 0 | (4,8) | 0 | 0 | 132 | 6 | 8 | True | True | True
+ 5  3  9217/9216 | 0 | (4,8) | 0 | 0 | 132 | 6 | 8 | True | True | True
+ 5  3  9215/9216 | 0 | (4,8) | 0 | 0 | 140 | 6 | 8 | True | True | True
+ 5  5          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  5          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  5          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  5        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  5    101/100 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  5    100/101 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  5  1001/1000 | 0 | (4,8) | 0 | 0 | 128 | 6 | 8 | True | True | True
+ 5  5 25601/25600 | 0 | (4,8) | 0 | 0 | 128 | 6 | 8 | True | True | True
+ 5  5 25599/25600 | 0 | (4,8) | 0 | 0 | 144 | 6 | 8 | True | True | True
+ 5  7          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  7          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  7          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  7        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  7    101/100 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  7    100/101 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  7  1001/1000 | 0 | (6,8) | 0 | 0 | 128 | 7 | 8 | True | True | True
+ 5  7 50177/50176 | 0 | (6,8) | 0 | 0 | 128 | 7 | 8 | True | True | True
+ 5  7 50175/50176 | 0 | (6,8) | 0 | 0 | 168 | 7 | 8 | True | True | True
+ 5  2          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  2          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  2          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  2        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  2    101/100 | 0 | (6,8) | 0 | 0 | 160 | 7 | 8 | True | True | True
+ 5  2    100/101 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  2  1001/1000 | 0 | (6,8) | 0 | 0 | 160 | 7 | 8 | True | True | True
+ 5  2  4097/4096 | 0 | (6,8) | 0 | 0 | 160 | 7 | 8 | True | True | True
+ 5  2  4095/4096 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  4          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  4          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  4          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  4        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  4    101/100 | 0 | (6,8) | 0 | 0 | 172 | 7 | 8 | True | True | True
+ 5  4    100/101 | 0 | (6,8) | 0 | 0 | 148 | 7 | 8 | True | True | True
+ 5  4  1001/1000 | 0 | (6,8) | 0 | 0 | 172 | 7 | 8 | True | True | True
+ 5  4 16385/16384 | 0 | (6,8) | 0 | 0 | 172 | 7 | 8 | True | True | True
+ 5  4 16383/16384 | 0 | (6,8) | 0 | 0 | 148 | 7 | 8 | True | True | True
+ 5  6          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  6          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  6          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  6        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  6    101/100 | 0 | (6,8) | 0 | 0 | 168 | 7 | 8 | True | True | True
+ 5  6    100/101 | 0 | (6,8) | 0 | 0 | 128 | 7 | 8 | True | True | True
+ 5  6  1001/1000 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  6 36865/36864 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  6 36863/36864 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  8          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  8          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  8          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5  8        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5  8    101/100 | 0 | (6,8) | 0 | 0 | 168 | 7 | 8 | True | True | True
+ 5  8    100/101 | 0 | (6,8) | 0 | 0 | 128 | 7 | 8 | True | True | True
+ 5  8  1001/1000 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  8 65537/65536 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5  8 65535/65536 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5 16          2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16        1/2 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5 16          3 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16          4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16        1/4 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5 16          6 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16        3/2 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16        2/3 | 0 | (6,8) | 0 | 0 | 144 | 7 | 8 | True | True | True
+ 5 16        5/4 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16      11/10 | 0 | (6,8) | 0 | 0 | 152 | 7 | 8 | True | True | True
+ 5 16    101/100 | 0 | (6,8) | 0 | 0 | 168 | 7 | 8 | True | True | True
+ 5 16    100/101 | 0 | (6,8) | 0 | 0 | 128 | 7 | 8 | True | True | True
+ 5 16  1001/1000 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5 16 262145/262144 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+ 5 16 262143/262144 | 0 | (6,8) | 0 | 0 | 136 | 7 | 8 | True | True | True
+n=5: recurrence signs equal direct Fraction sums at 64 endpoints: True
+10  1          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  1        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  1          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  1        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  1        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  1      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  1    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  1    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  1  1001/1000 | 0 | (20,12) | 0 | 0 | 6128 | 16 | 16 | True | True | True
+10  1    1+1/W^2 | 0 | (18,12) | 0 | 0 | 6148 | 15 | 32 | True | True | True
+10  1    1-1/W^2 | 0 | (14,14) | 0 | 0 | 6432 | 14 | 8 | True | True | True
+10  3          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  3        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  3          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  3        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  3        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  3      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  3    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  3    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  3  1001/1000 | 0 | (20,18) | 0 | 0 | 5860 | 19 | 20 | True | True | True
+10  3    1+1/W^2 | 0 | (28,18) | 0 | 0 | 5112 | 23 | 8 | True | True | True
+10  3    1-1/W^2 | 0 | (24,18) | 0 | 0 | 5640 | 21 | 8 | True | True | True
+10  5          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  5        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  5          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  5        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  5        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  5      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  5    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  5    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  5  1001/1000 | 0 | (22,18) | 0 | 0 | 5696 | 20 | 16 | True | True | True
+10  5    1+1/W^2 | 0 | (26,14) | 0 | 0 | 5896 | 20 | 8 | True | True | True
+10  5    1-1/W^2 | 0 | (28,16) | 0 | 0 | 5416 | 22 | 8 | True | True | True
+10  7          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  7        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  7          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  7        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  7        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  7      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  7    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  7    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  7  1001/1000 | 0 | (22,18) | 0 | 0 | 5696 | 20 | 16 | True | True | True
+10  7    1+1/W^2 | 0 | (14,14) | 0 | 0 | 6048 | 14 | 40 | True | True | True
+10  7    1-1/W^2 | 0 | (22,10) | 0 | 0 | 6404 | 16 | 40 | True | True | True
+10  2          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  2        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  2          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  2        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  2        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  2      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  2    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  2    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  2  1001/1000 | 0 | (28,18) | 0 | 0 | 5016 | 23 | 8 | True | True | True
+10  2    1+1/W^2 | 0 | (26,10) | 0 | 0 | 4240 | 18 | 8 | True | True | True
+10  2    1-1/W^2 | 0 | (24,12) | 0 | 0 | 4392 | 18 | 28 | True | True | True
+10  8          2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  8        1/2 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  8          4 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  8        3/2 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  8        2/3 | 0 | (72,46) | 0 | 0 | 4104 | 59 | 8 | True | True | True
+10  8      11/10 | 0 | (72,46) | 0 | 0 | 4528 | 59 | 8 | True | True | True
+10  8    101/100 | 0 | (54,42) | 0 | 0 | 4952 | 48 | 8 | True | True | True
+10  8    100/101 | 0 | (60,38) | 0 | 0 | 4732 | 49 | 8 | True | True | True
+10  8  1001/1000 | 0 | (22,18) | 0 | 0 | 5696 | 20 | 16 | True | True | True
+10  8    1+1/W^2 | 0 | (20,12) | 0 | 0 | 5132 | 16 | 20 | True | True | True
+10  8    1-1/W^2 | 0 | (20,26) | 0 | 0 | 5452 | 23 | 8 | True | True | True
+n=10: recurrence signs equal direct Fraction sums at 64 endpoints: True
+13  1          2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  1        3/2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  1    101/100 | 0 | (344,314) | 0 | 0 | 31988 | 329 | 4 | True | True | True
+13  1    100/101 | 0 | (332,300) | 0 | 0 | 35084 | 316 | 4 | True | True | True
+13  1    1+1/W^2 | 0 | (126,76) | 0 | 0 | 29484 | 101 | 4 | True | True | True
+13  1    1-1/W^2 | 0 | (116,76) | 0 | 0 | 30984 | 96 | 4 | True | True | True
+13  3          2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  3        3/2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  3    101/100 | 0 | (344,314) | 0 | 0 | 31988 | 329 | 4 | True | True | True
+13  3    100/101 | 0 | (332,300) | 0 | 0 | 35084 | 316 | 4 | True | True | True
+13  7          2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  7        3/2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  7    101/100 | 0 | (344,314) | 0 | 0 | 31988 | 329 | 4 | True | True | True
+13  7    100/101 | 0 | (332,300) | 0 | 0 | 35084 | 316 | 4 | True | True | True
+13  2          2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  2        3/2 | 0 | (374,340) | 0 | 0 | 31624 | 357 | 4 | True | True | True
+13  2    101/100 | 0 | (344,314) | 0 | 0 | 31988 | 329 | 4 | True | True | True
+13  2    100/101 | 0 | (332,300) | 0 | 0 | 35084 | 316 | 4 | True | True | True
+section E all rows satisfy every step of the section 1 proof: True
+
+For comparison, t=1 (uniform law): zeros of D_b and wins with D_0D_1<0
+n=5 w=1: zeros (D_0,D_1)=(0,128), wins 84 of 256
+n=5 w=3: zeros (D_0,D_1)=(0,152), wins 60 of 256
+n=5 w=5: zeros (D_0,D_1)=(0,152), wins 60 of 256
+n=5 w=7: zeros (D_0,D_1)=(0,128), wins 84 of 256
+n=10 w=1: zeros (D_0,D_1)=(1812,1656), wins 4556 of 8192
+n=10 w=3: zeros (D_0,D_1)=(1976,2304), wins 3608 of 8192
+n=10 w=5: zeros (D_0,D_1)=(1976,2304), wins 3608 of 8192
+n=10 w=7: zeros (D_0,D_1)=(1812,1656), wins 4556 of 8192
+n=13 w=1: zeros (D_0,D_1)=(15548,0), wins 22460 of 65536
+n=13 w=3: zeros (D_0,D_1)=(13468,0), wins 19396 of 65536
+n=13 w=5: zeros (D_0,D_1)=(13468,0), wins 19396 of 65536
+n=13 w=7: zeros (D_0,D_1)=(15548,0), wins 22460 of 65536
+
+## F. Dominance: for t^4>=2 the sign of F_b is the label of the last member of cell b in the window; for t^4<=1/2, the first
+n=5: exact signs equal the dominance rule for t=2,6/5,1/2,5/6 and w=1,3,2: True
+n=10: exact signs equal the dominance rule for t=2,6/5,1/2,5/6 and w=1,3,2: True
+n=18 k=12 Q=2097152: lift table agrees with direct iteration at 20000 random starts: True
+   w=1 t^4>=2: wins 1066256, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=1 t^4<=1/2: wins 1060048, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=3 t^4>=2: wins 1066256, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=3 t^4<=1/2: wins 1060048, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=5 t^4>=2: wins 1066256, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=5 t^4<=1/2: wins 1060048, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=7 t^4>=2: wins 1066256, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=7 t^4<=1/2: wins 1060048, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=2 t^4>=2: wins 1066256, negative stretches 5365, min stretch 4, all proof steps hold: True
+   w=2 t^4<=1/2: wins 1060048, negative stretches 5365, min stretch 4, all proof steps hold: True
+
+## G. Section 2 exact signs of E_b(x) and the bound |E_b-D_b| <= 2z/(1-z)
+columns: n w z | zeros of E | sign(E)=sign(D) where D!=0 | max|E-D| / (2z/(1-z)) (<=1?) | sign changes (0,1) | bad | simultaneous | wins (D wins) | D-wins kept | min stretch | ok
+ 5 1     1/1000 | 0 | True | 0.9990 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1       1/10 | 0 | True | 0.9000 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1        1/4 | 0 | True | 0.7500 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1       3/10 | 0 | True | 0.7000 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1     33/100 | 0 | True | 0.6700 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1   333/1000 | 0 | True | 0.6670 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 1 3333/10000 | 0 | True | 0.6667 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 3     1/1000 | 0 | True | 0.9990 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3       1/10 | 0 | True | 0.9000 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3        1/4 | 0 | True | 0.7500 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3       3/10 | 0 | True | 0.7000 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3     33/100 | 0 | True | 0.6700 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3   333/1000 | 0 | True | 0.6670 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 3 3333/10000 | 0 | True | 0.6667 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5     1/1000 | 0 | True | 0.9990 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5       1/10 | 0 | True | 0.9000 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5        1/4 | 0 | True | 0.7500 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5       3/10 | 0 | True | 0.7000 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5     33/100 | 0 | True | 0.6700 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5   333/1000 | 0 | True | 0.6670 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 5 3333/10000 | 0 | True | 0.6667 | (4,2) | 0 | 0 | 120 (60) | True | 32 | True
+ 5 7     1/1000 | 0 | True | 0.9990 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7       1/10 | 0 | True | 0.9000 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7        1/4 | 0 | True | 0.7500 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7       3/10 | 0 | True | 0.7000 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7     33/100 | 0 | True | 0.6700 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7   333/1000 | 0 | True | 0.6670 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+ 5 7 3333/10000 | 0 | True | 0.6667 | (6,6) | 0 | 0 | 140 (84) | True | 8 | True
+10 1     1/1000 | 0 | True | 0.9990 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1       1/10 | 0 | True | 0.9001 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1        1/4 | 0 | True | 0.7529 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1       3/10 | 0 | True | 0.7057 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1     33/100 | 0 | True | 0.6779 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1   333/1000 | 0 | True | 0.6752 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 1 3333/10000 | 0 | True | 0.6749 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 3     1/1000 | 0 | True | 0.9990 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3       1/10 | 0 | True | 0.9001 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3        1/4 | 0 | True | 0.7529 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3       3/10 | 0 | True | 0.7057 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3     33/100 | 0 | True | 0.6779 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3   333/1000 | 0 | True | 0.6752 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 3 3333/10000 | 0 | True | 0.6749 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5     1/1000 | 0 | True | 0.9990 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5       1/10 | 0 | True | 0.9001 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5        1/4 | 0 | True | 0.7529 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5       3/10 | 0 | True | 0.7057 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5     33/100 | 0 | True | 0.6779 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5   333/1000 | 0 | True | 0.6752 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 5 3333/10000 | 0 | True | 0.6749 | (12,8) | 0 | 0 | 5744 (3608) | True | 96 | True
+10 7     1/1000 | 0 | True | 0.9990 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7       1/10 | 0 | True | 0.9001 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7        1/4 | 0 | True | 0.7529 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7       3/10 | 0 | True | 0.7057 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7     33/100 | 0 | True | 0.6779 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7   333/1000 | 0 | True | 0.6752 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+10 7 3333/10000 | 0 | True | 0.6749 | (8,8) | 0 | 0 | 6128 (4556) | True | 448 | True
+13 1       1/10 | 0 | True | 0.9001 | (54,76) | 0 | 0 | 32440 (22460) | True | 4 | True
+13 1       3/10 | 0 | True | 0.7057 | (54,76) | 0 | 0 | 32440 (22460) | True | 4 | True
+13 1   333/1000 | 0 | True | 0.6752 | (54,76) | 0 | 0 | 32440 (22460) | True | 4 | True
+13 3       1/10 | 0 | True | 0.9001 | (58,86) | 0 | 0 | 25068 (19396) | True | 4 | True
+13 3       3/10 | 0 | True | 0.7057 | (58,86) | 0 | 0 | 25068 (19396) | True | 4 | True
+13 3   333/1000 | 0 | True | 0.6752 | (58,86) | 0 | 0 | 25068 (19396) | True | 4 | True
+section G all rows satisfy every step of the section 2 proof: True
+
+## H. Constants
+(W-1) log(1+W^-2) < (W-1)/W^2 < 1/W for the tested W: True
+2z/(1-z) at z=1/3 equals 1; sum_j j z^j = z/(1-z)^2 checked at z=1/4 by 400 terms: True
+
+# run: nice -n 10 python3 -B tilt_check.py ; 179.15s user 2.58s system 98% cpu 3:05.06 total

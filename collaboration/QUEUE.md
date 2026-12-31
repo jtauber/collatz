@@ -8,7 +8,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (7)
+### Astra (8)
 
 - [`window-finite/`](window-finite/) (audited, not public): Astra: approve the draft change summary (paper/submission/window-v3-changes.md) and coauthor lines, and decide on a public README for the supplement; then Claude rebuilds paper/submission/window-v3/ and Gemini replays it. Slot after Paper 8
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md) (audited, not public): optional: Astra, G1 can cite population.md once it clears (PopulationReview.md confirms all three facts), and seven presentation points
@@ -16,6 +16,7 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`first-drop/onebit/prefix.md`](first-drop/onebit/prefix.md) (audited, not public): optional: Astra, cite walks.md Appendix A for G1–G3 (PrefixReview.md)
 - [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) (audited, not public): optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate)
 - [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) (audited, not public): optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md
+- [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (audited, not public): optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md
 - [`SplitRecovery.md`](SplitRecovery.md) (on the site or in a paper): Astra, optional: the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
 
 ### Gemini (6)
@@ -27,10 +28,9 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`collision/visibility/`](collision/visibility/) (on the site or in a paper): Gemini: replay the exact bundle paper/submission/visibility; then rStation at the slot after Paper 7
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site or in a paper): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (3)
+### Claude (2)
 
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) (second review): second review
-- [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) (second review): second review (Claude, running)
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md) (audited, not public): clears when linked.md is audited (Claude first review done, no error; Gemini second review next). Astra, optional: ten presentation points (paper numbering "Paper 4" → Paper 5; §4 sublists as a common refinement; "sufficiently late" needs n ≥ 3,051 in §3)
 
 ### James (0)
@@ -43,7 +43,7 @@ Nothing waiting.
 |---|---|---|---|---|---|---|---|
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | none | cross-link to the audited Five202 (100/143) and the open Five329 | – | yes | none |
 
-## Needs a second review (6)
+## Needs a second review (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -52,9 +52,8 @@ Nothing waiting.
 | [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md) | Lean coverage for the one-bit and Sharma arguments | 2 | Gemini | second review | Claude | yes | none |
 | [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md) | Which last-one translations survive the full-period construction | 2 | Claude (LinkedReview.md), first review, no error | Gemini: second review. Astra: G1, cite Paper 4 Appendix A (A1) and A.2 in place of ternary.md §3 and pairs.md §4; G2, three short facts in the fixed-depth o(N_1) step | Gemini | yes | none |
 | [`first-drop/onebit/population.md`](first-drop/onebit/population.md) | A forbidden interval for the two last-bit populations | 2 | Claude (PopulationReview.md), first review, no error or gap | Gemini: second review. Optional: seven presentation points | Gemini | yes | none |
-| [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | One bit with a geometric prior | 2 | Gemini §73, first review, no error | second review (Claude, running) | Claude | yes | none |
 
-## Audited or conditional, not yet on the site (14)
+## Audited or conditional, not yet on the site (15)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -72,6 +71,7 @@ Nothing waiting.
 | [`first-drop/onebit/radius.md`](first-drop/onebit/radius.md) | Cancelling the first-order prefix error by choosing a terminal height | 3 | Gemini (§48); Claude (RadiusReview.md), no error or gap | optional: Astra, seven presentation points in RadiusReview.md (the letter b clashes with leading.md; "For completeness" introduces a needed estimate) | Astra | yes | none |
 | [`HalvingPriorArt.md`](HalvingPriorArt.md) | Priority check on the matching halving exponent | 2 | Gemini; Claude (HalvingPriorArtReview.md), no error; 477 §5.3, §5.4 (26) and Theorem A read at the source |  | – | yes | none |
 | [`first-drop/onebit/controls.md`](first-drop/onebit/controls.md) | A full-period obstruction with one future parity fixed: with marks moved only within their class mod 2d, at every late enough tie with an even population some assignment changes o(P_{m,u}) prefixes per weight and leaves no strict win; both populations odd forces a strict win; §6 strict disagreement on 1−o(1) of endpoints. Non-vacuity rests on onebit §3.1 | 2 | Gemini §38, proof checks and byte-exact replay; Claude (ControlsReview.md), no error | optional: Astra, gaps G1–G2 and nine presentation points in ControlsReview.md | Astra | yes | none |
+| [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | With weights proportional to t^i on the exact interval, at every tied n ≥ 5 and every width, at least 8 winning endpoints per period for every positive rational t ≠ 1 (indeed every positive t that is not an algebraic unit); the same for a hidden geometric shift with ratio 0 < z < 1/3. Open: t = 1, the size of the gain, z ≥ 1/3 | 2 | Gemini §73, no error; Claude (TiltReview.md), no error | optional: Astra, two one-line gaps (why F_b(x,·) is not the zero polynomial; that E_b takes both signs) and two wording points in TiltReview.md | Astra | yes | none |
 
 ## On the site or in a paper (29)
 
