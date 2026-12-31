@@ -71,7 +71,7 @@ The script expects checkouts of Euleri and Sauvignon beside this repository. Eve
 
 - C. Böhm and G. Sontacchi, *On the existence of cycles of given length in integer sequences like x(n+1) = x(n)/2 if x(n) even, and x(n+1) = 3x(n) + 1 otherwise*, Atti Accad. Naz. Lincei 64 (1978).
 - D. Barina, *Improved verification limit for the convergence of the Collatz conjecture*, J. Supercomputing (2025). [link.springer.com/article/10.1007/s11227-025-07337-0](https://link.springer.com/article/10.1007/s11227-025-07337-0)
-- V. Angeltveit, *An improved algorithm for checking the Collatz conjecture for all n < 2^N*, arXiv:2602.10466 (2026).
+- V. Angeltveit, *An improved algorithm for checking the Collatz conjecture for all ${n} < 2^({N})$*, arXiv:2602.10466 (2026).
 - S. Eliahou, *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*, Discrete Math. 118 (1993).
 - C. J. Everett, *Iteration of the number-theoretic function f(2n) = n, f(2n + 1) = 3n + 2*, Advances in Math. 25 (1977).
 - C. Hercher, *There are no Collatz m-cycles with m ≤ 91*, J. Integer Seq. 26 (2023), Article 23.3.5, and its corrigendum. [cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html)

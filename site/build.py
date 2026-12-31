@@ -173,6 +173,15 @@ def caption(source: str) -> str:
     return " ".join(m[1].split()) if m else ""
 
 
+# Captions are plain text, so their powers are written with carets: 2^67.56, 2^N.
+CARET = re.compile(r"(?<=\d)\^(?:(\d+(?:\.\d+)?)|([A-Za-z])\b)")
+
+
+def carets(text: str) -> str:
+    """Set caret powers in escaped plain text as superscripts, a letter as a variable, as Euleri does."""
+    return CARET.sub(lambda m: f"<sup>{m[1]}</sup>" if m[1] else f"<sup><var>{m[2]}</var></sup>", text)
+
+
 def diagram(name: str) -> str:
     path = DIAGRAMS_DIR / f"{name}.svgn"
     source = path.read_text(encoding="utf-8")
@@ -182,7 +191,7 @@ def diagram(name: str) -> str:
         raise SystemExit(f"Not built. {path.name}: {e}")
     svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
     words = caption(source)
-    cap = f"<figcaption>{code_repos(html.escape(words))}</figcaption>" if words else ""
+    cap = f"<figcaption>{code_repos(carets(html.escape(words)))}</figcaption>" if words else ""
     return f'<figure class="diagram" role="img" aria-label="{html.escape(words)}">{svg}{cap}</figure>'
 
 
@@ -318,7 +327,7 @@ def history(name: str) -> str:
                           f'{"<b>" + text + "</b>" if changed else text}</td>')
             checked = "" if r.get("checked", "yes") == "yes" else ' <span class="muted">(independent check in progress)</span>'
             lines.append(f'<tr><td class="when">{int(date)} {months[int(month) - 1]} {clock}</td>{cells}'
-                         f'<td>{sup(r["note"][0].upper() + r["note"][1:])}.{checked} <span class="src">{r["source"]}</span></td></tr>')
+                         f'<td>{code_repos(sup(r["note"][0].upper() + r["note"][1:]))}.{checked} <span class="src">{r["source"]}</span></td></tr>')
         head = "".join(f'<th class="num">{sup(s["name"])}</th>' for s in series)
     except (OSError, ValueError, KeyError) as problem:
         raise SystemExit(f"Not built. {path.name} (history): {problem}")
@@ -538,9 +547,23 @@ def site_css() -> str:
     return palette + near("words.css") + (PANTRY_DIR / "site.css").read_text(encoding="utf-8")
 
 
+def published(url: str) -> str:
+    """The full address a page is published at."""
+    return ORIGIN + ryland.url_root + ("" if url == "/index.html" else url.lstrip("/"))
+
+
+def sitemap(pages: list[dict]) -> None:
+    """sitemap.xml lists every page and outline by its published address; robots.txt points to it."""
+    urls = [published(p["url"]) for p in pages] + [published(f"/explore/{name}.html") for name in sorted(OUTLINES)]
+    entries = "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+    ryland.write_output("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+                        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n')
+    ryland.write_output("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {published('/sitemap.xml')}\n")
+
+
 def social(title: str, description: str, url: str) -> Markup:
     """Open Graph and Twitter tags: what a link preview shows, with the card that card.py draws."""
-    address = ORIGIN + ryland.url_root + ("" if url == "/index.html" else url.lstrip("/"))
+    address = published(url)
     tags = {"og:type": "website", "og:site_name": SITE_NAME, "og:title": title, "og:description": description,
             "og:url": address, "og:image": ORIGIN + ryland.calc_url("card.png"),
             "og:image:width": "1200", "og:image:height": "630", "og:image:alt": CARD_ALT}
@@ -615,6 +638,7 @@ def main() -> None:
     ryland.set_global("nav", navigation(pages))
     for context in ryland.paginated(pages, fields=["url", "frontmatter"]):
         ryland.render(context)
+    sitemap(pages)
     print(f"{ryland.output_dir}: {len(pages)} pages, {len(OUTLINES)} outlines")
 
 

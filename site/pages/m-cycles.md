@@ -116,9 +116,9 @@ The code also estimates how much verification each further step would need, usin
 | verified up to X₀ | m-cycles excluded for | hardest candidate |
 |---|---|---|
 | 2⁷¹ (Barina 2025) | m ≤ 91 | K = q₄₃ ≈ 2.06·10²⁰ |
-| 2^73.87 ★ | m ≤ 92 | q₄₃ |
-| 2^76.07 ★ | m ≤ 101 | q₄₃ |
-| 2^81.05 | m ≤ 102 | K ≈ 3.115·10²² |
+| $2^(73.87)$ ★ | m ≤ 92 | q₄₃ |
+| $2^(76.07)$ ★ | m ≤ 101 | q₄₃ |
+| $2^(81.05)$ | m ≤ 102 | K ≈ 3.115·10²² |
 
 Angeltveit (2026) estimates that $2^(77)$ is within reach of resources like Barina's. That would give **no ${m}$-cycles for ${m} ≤ 101$** with no new theory.
 
