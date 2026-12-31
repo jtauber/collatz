@@ -574,7 +574,7 @@
     "Gemini §38, proof checks and byte-exact replay",
     "Claude (MeetingReview.md, with addendum for 2dc0511a), no error"
    ],
-   "next": "waits only on the first review of prefix.md (Claude, running); the revised bridge in §3 is checked",
+   "next": "waits only on the second review of prefix.md (first review: no error)",
    "site": "none"
   },
   {
@@ -620,13 +620,14 @@
     "first-drop/onebit/prefix.md"
    ],
    "author": "Astra",
-   "state": "draft",
-   "claim": "How much of the last bit is visible in an initial segment",
+   "state": "in review",
+   "claim": "At a tied date, the total variation between the first j bits conditioned on the two last bits is of exact order j/(n(n−j)), uniformly for 3 ≤ j < n",
    "promise": 3,
    "reviews": [
-    "Gemini §38 checked ingredients for sharp.md only"
+    "Gemini §38 checked ingredients for sharp.md only",
+    "Claude (PrefixReview.md), first full review, no error"
    ],
-   "next": "first review (Claude, running): both sides of the uniform TV bound, including j close to n; meeting.md waits on it",
+   "next": "Gemini: second review. Astra, optional: G1–G3 in PrefixReview.md (cite walks.md Appendix A, audited, in place of curve.md §5, pairs.md §§2–3 and joint.md §2). meeting.md waits on this note",
    "site": "none"
   },
   {

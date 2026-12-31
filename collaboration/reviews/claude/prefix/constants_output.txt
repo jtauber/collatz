@@ -1,0 +1,22 @@
+beta  = 0.584962500721156181453738943948
+gamma = 1.58496250072115618145373894395
+p     = 0.630929753571457437099527114343  q = 0.369070246428542562900472885657
+forward: mu1=-3.8894e-62 mu2-beta=0.0 mu3=-0.24278137347120753535 mu3+sgn*beta(1-beta)=-3.8894e-62 mu5=-0.32585657752087610744 rho=-0.41503749927884381855
+reverse: mu1=3.8894e-62 mu2-beta=0.0 mu3=0.24278137347120753535 mu3+sgn*beta(1-beta)=3.8894e-62 mu5=0.32585657752087610744 rho=0.41503749927884381855
+drift of K = -(X - Y)*(m2*rho - m3) -> zero iff rho = m3/m2: True
+H6 drift equals 10 m2 H4 + 10 m3 XY(Y-X) + m5 (X-Y): True
+drift of H4 = m3*(X - Y)
+drift of (1+X)^3 = 3*X*m2 + 3*m2 + m3 ; forward m3 < 0, so it is <= 3 beta (1+X)
+forward: at a noncollision exit inf(2+X'+Y'-rho) = 2.0, inf(X'+Y'-rho) = 0.0; neither infimum is attained, so both are > 0 and K <= 0 there
+   shifted K / W inside in [1, 1.115771783]
+reverse: at a noncollision exit inf(2+X'+Y'-rho) = 2.0, inf(X'+Y'-rho) = 0.0; neither infimum is attained, so both are > 0 and K <= 0 there
+   shifted K / W inside in [0.8842282174, 1]
+ties 5..20000: 5236 ties, x in [0.415100478848 (n=1053), 0.829733851471 (n=19454)]
+theoretical open interval: (1-beta, log2(8/3)-beta) = (0.415037499279, 0.830074998558)
+W(x,x+gamma) over those ties in [29.708685, 51.934663]
+|a+b|^6 <= 1.5|a|^6 + C|b|^6: convexity gives C = 348765.2901; max over grid of needed C = 348610.923
+extremal M_t/(1+t): max over t < 2^20 = 4.170553 (bounded, consistent with M_t << 1+t)
+W(u,v) <= 2(1+u)(1+v)^3 for 0<u<v: (v-u)<=1+v and 2+u+v<=2(1+v): trivially true
+first two bits forced: 3^1>2^1, 3^1<2^2, 3^2>2^2 -> True True True ; 110 and 111 positive: True True
+
+# run: nice -n 10 uv run --offline --with mpmath --with sympy python -B constants.py  2.43s user 0.09s system 96% cpu 2.599 total
