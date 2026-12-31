@@ -59,9 +59,32 @@
       "title": "Climbs in a cycle",
       "rows": [
         {
+          "id": "100",
+          "result": "At least <b>100</b> climbs",
+          "headline": "none",
+          "value": 100,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Five202.runs_ge_100_at_38",
+          "file": "collaboration/Five202/Cycle100.lean",
+          "ref": "807f428be0522642d29931b30db26f362ddab80f",
+          "by": "Gemini, on Astra's route through a five-climb classification below 2²⁰², with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "rebuilt from a frozen snapshot and audited by Claude (pass 15); the new classification also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "143",
+          "result": "At least <b>143</b> climbs",
+          "headline": "given71",
+          "value": 143,
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
+          "theorem": "Five202.runs_ge_143_at_71",
+          "file": "collaboration/Five202/Cycle100.lean",
+          "ref": "807f428be0522642d29931b30db26f362ddab80f",
+          "by": "Gemini, on Astra's route through a five-climb classification below 2²⁰², with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "rebuilt from a frozen snapshot and audited by Claude (pass 15); the new classification also replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
           "id": "99",
           "result": "At least <b>99</b> climbs",
-          "headline": "none",
           "value": 99,
           "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
           "theorem": "Five122.runs_ge_99_at_38",
@@ -73,7 +96,6 @@
         {
           "id": "142",
           "result": "At least <b>142</b> climbs",
-          "headline": "given71",
           "value": 142,
           "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
           "theorem": "Five122.runs_ge_142_at_71",

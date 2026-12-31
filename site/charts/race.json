@@ -263,6 +263,15 @@
       "checked": "yes",
       "note": "Gemini's five-climb cap: below 2¹²², five climbs take at most 145 odd steps, one more climb than the first four-climb cap for one more odd step",
       "when": "2026-12-30 20:51"
+    },
+    {
+      "label": "Five202",
+      "file": "Five202/Complete.lean, Five202/Cycle100.lean",
+      "none": 100,
+      "given71": 143,
+      "checked": "yes",
+      "note": "Gemini's five-climb classification: below 2²⁰², five climbs take more than 225 odd steps only from four listed starts, all of which reach 1",
+      "when": "2026-12-31 11:09"
     }
   ],
   "records": [

@@ -47,7 +47,7 @@ The second $3{n} − 1$ cycle climbs four times from 17 to 82, falls once to 41,
 
 {{diagram: runs}}
 
-A cycle with ${m}$ climbs is an **${m}$-cycle**, so that one is a 2-cycle, with ${K} = 7$ and ${L} = 4$. The number of climbs turns out to be the most useful measure of a cycle's complexity. It is the measure in this site's headline results: any nontrivial cycle of the 3n + 1 map has at least 99 climbs, and at least 142 if every start below $2^(71)$ reaches 1, as computers have checked. [Lesson 12](../frontier/) explains how.
+A cycle with ${m}$ climbs is an **${m}$-cycle**, so that one is a 2-cycle, with ${K} = 7$ and ${L} = 4$. The number of climbs turns out to be the most useful measure of a cycle's complexity. It is the measure in this site's headline results: any nontrivial cycle of the 3n + 1 map has at least 100 climbs, and at least 143 if every start below $2^(71)$ reaches 1, as computers have checked. [Lesson 12](../frontier/) explains how.
 
 <details class="try"><summary>Try it: count a cycle</summary><p class="q">Find ${K}$, ${L}$ and ${N}$ for the cycle $13 → 33 → 83 → 208 → 104 → 52 → 26 → 13$ of the $5{n} + 1$ map. How many climbs does it have?</p><p><span class="label">Answer</span>13, 33 and 83 are odd, so ${K} = 3$. 208, 104, 52 and 26 are even, so ${L} = 4$ and ${N} = 7$. It climbs once, from 13 to 208, and falls once, so it is a 1-cycle.</p></details>
 

@@ -24,8 +24,8 @@ W, H = 1200, 630
 
 # The headline bounds, as on the overview's tiles: (number, colour, what it counts).
 STATS = [
-    ("99", "rose", "climbs in any nontrivial cycle, proved in Lean with no hypothesis"),
-    ("142", "amber", "climbs, proved in Lean, if every <i>n</i> below 2<sup>71</sup> reaches 1"),
+    ("100", "rose", "climbs in any nontrivial cycle, proved in Lean with no hypothesis"),
+    ("143", "amber", "climbs, proved in Lean, if every <i>n</i> below 2<sup>71</sup> reaches 1"),
     ("4", "teal", "papers accepted on rStation, on cycles, stopping times and survivor histories"),
 ]
 

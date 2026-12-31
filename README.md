@@ -16,14 +16,15 @@ steps, and a cycle with m climbs is an m-cycle.
 | … at least 72,057,431,991 odd members | proved in Lean, given 2⁷¹ |
 | No m-cycle with m ≤ 91 (Hercher's bound) | proved in Lean, given 2⁷¹ |
 | Almost every number eventually drops below itself (Terras, 1976) | proved in Lean, no hypothesis |
-| At least 99 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/Five122/`), using a five-climb cap by Gemini and four four-climb caps from `duyvt6663/collatz` |
-| At least 142 climbs | proved in Lean, given 2⁷¹, with the same caps |
+| At least 100 climbs, from the kernel's own check below 2³⁸ | proved in Lean, no hypothesis (`collaboration/Five202/`), using two five-climb results by Gemini and four four-climb caps from `duyvt6663/collatz` |
+| At least 143 climbs | proved in Lean, given 2⁷¹, with the same caps |
+| At least 99 and 142 climbs | the same with Gemini's first five-climb cap alone (`collaboration/Five122/`) |
 | At least 98 and 141 climbs | the same with five four-climb caps from `duyvt6663/collatz`; the subject of Paper 1 (`paper/runs.md`) |
 | At least 94 and 137 climbs | the same, from our own certificates alone |
 | The same bounds are attained on 3n − 1 and 5n + 1, which have cycles | Python |
 
 None of these is a record: computer-assisted proofs that no machine has checked claim more,
-up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 99 and 142 are the
+up to m ≤ 168 given 2⁷¹ (rStation papers 206 and 247). As far as we know, 100 and 143 are the
 strongest bounds whose proofs a machine has checked completely. Each was recompiled from a
 frozen snapshot and audited by an agent other than its author. The next best in Lean are in
 [duyvt6663/collatz](https://github.com/duyvt6663/collatz): 90 climbs from a kernel check to 2⁴⁰,

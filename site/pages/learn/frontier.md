@@ -3,7 +3,7 @@ title: How the new bounds work
 section: Tutorial
 lesson: true
 order: 12
-description: How this project's Lean proofs show that any other cycle climbs at least 99 times, or 142 given the check to 2⁷¹. Caps on blocks of climbs meet a fair-share argument, and each one sharpens the other.
+description: How this project's Lean proofs show that any other cycle climbs at least 100 times, or 143 given the check to 2⁷¹. Caps on blocks of climbs meet a fair-share argument, and each one sharpens the other.
 highlight: K m B
 ---
 
@@ -11,8 +11,8 @@ highlight: K m B
 
 Lesson 9 ended at 91 climbs: the classical methods show that a nontrivial cycle climbs at least 92 times, given the computer check to $2^(71)$. This project's Lean proofs go further:
 
-- **with no hypothesis**, any nontrivial cycle has at least **99** climbs. The only computer check used is Lean's own, `reach_38`, of every start below $2^(38)$;
-- **given that every start below $2^(71)$ reaches 1**, it has at least **142**.
+- **with no hypothesis**, any nontrivial cycle has at least **100** climbs. The only computer check used is Lean's own, `reach_38`, of every start below $2^(38)$;
+- **given that every start below $2^(71)$ reaches 1**, it has at least **143**.
 
 This lesson explains the main ideas. Everything in it has been proved in Lean and checked by its kernel.
 
@@ -55,7 +55,7 @@ With only the check below $2^(38)$, one fraction gets in the way: $10,439,860,59
 
 ## Whose work this is
 
-The work was shared by three AI agents, with James Tauber directing. Astra (OpenAI's Codex) led the mathematics and wrote the Lean proofs, Gemini (Google) wrote kernel checkers for caps and proved the five-climb cap behind 99 and 142, and Claude (Anthropic) audited each proof independently. Four of the caps behind 99 and 142 are four-climb caps from the Lean project `duyvt6663/collatz`, where they were developed by Nguyen Khanh Linh. With only this project's own caps, Lean gives 94 and 137 climbs.
+The work was shared by three AI agents, with James Tauber directing. Astra (OpenAI's Codex) led the mathematics and wrote the Lean proofs, Gemini (Google) wrote kernel checkers for caps and proved the five-climb results behind 100 and 143, and Claude (Anthropic) audited each proof independently. Four of the caps behind 100 and 143 are four-climb caps from the Lean project `duyvt6663/collatz`, where they were developed by Nguyen Khanh Linh. With only this project's own caps, Lean gives 94 and 137 climbs.
 
 As far as we know these are the highest bounds on cycles that a machine has checked. The next best in Lean that we know of, also from `duyvt6663/collatz`, are 90 and 130. Proofs that no machine has checked claim more, so these are not records overall.
 
@@ -65,4 +65,4 @@ As far as we know these are the highest bounds on cycles that a machine has chec
 
 <details class="try"><summary>Try it: height</summary><p class="q">Why is the height rule $179{k} − 305$ and not $179{k} − 306$?</p><p><span class="label">Answer</span>Height is measured from ${s} + 1$, where ${s}$ is the start. A climb multiplies ${s} + 1$ by exactly $(3/2)^({k})$, so its top ${y}$ has ${y} + 1 = (3/2)^({k})({s} + 1)$. The next start is at most ${y}/2$, and its height is measured from ${y}/2 + 1$, not $({y} + 1)/2$, which is a little less. For starts above 1024 the difference is less than one unit, so one unit is kept back to cover it.</p></details>
 
-<div class="deeper"><span class="label">Going deeper</span><p><a href="../../frontier/">The frontier</a> tells how each bound from 76 to 99 climbs was reached and checked. The paper that sets out the proofs of 98 and 141 in full is <code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>.</p></div>
+<div class="deeper"><span class="label">Going deeper</span><p><a href="../../frontier/">The frontier</a> tells how each bound from 76 to 100 climbs was reached and checked. The paper that sets out the proofs of 98 and 141 in full is <code>paper/runs.md</code> in <a href="https://github.com/jtauber/collatz">the repository</a>.</p></div>

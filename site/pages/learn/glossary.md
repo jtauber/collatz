@@ -40,7 +40,7 @@ highlight: K L N m
 
 **$log₂ 3$.** About 1.5849625. It is irrational, and every cycle gives a fraction ${N}/{K}$ just above it. [Lesson 4](../product/), [lesson 5](../powers/).
 
-**${m}$-cycle.** A cycle with ${m}$ climbs. The headline results here say that a nontrivial cycle has at least 99 climbs, or 142 given the check to $2^(71)$. [Lesson 3](../cycles/).
+**${m}$-cycle.** A cycle with ${m}$ climbs. The headline results here say that a nontrivial cycle has at least 100 climbs, or 143 given the check to $2^(71)$. [Lesson 3](../cycles/).
 
 **Mediant.** The fraction $({a} + {c})/({b} + {d})$ made from ${a}/{b}$ and ${c}/{d}$. It always lies between them. [Lesson 6](../fractions/).
 
