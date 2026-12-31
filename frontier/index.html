@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ninety-nine climbs, with no hypothesis · The 3n + 1 problem</title>
+<title>A hundred climbs, with no hypothesis · The 3n + 1 problem</title>
 <meta name="description" content="Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 100 times from the kernel's own check below 2³⁸, and at least 143 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.">
 <meta name="theme-color" content="#1a0f1f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The 3n + 1 problem">
-<meta property="og:title" content="Ninety-nine climbs, with no hypothesis">
+<meta property="og:title" content="A hundred climbs, with no hypothesis">
 <meta property="og:description" content="Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 100 times from the kernel&#x27;s own check below 2³⁸, and at least 143 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.">
 <meta property="og:url" content="https://collatz.jtauber.com/frontier/">
 <meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
@@ -101,7 +101,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:43:24Z">31 Dec 2026, 14:43 UTC</time></span><span>Site updated <time datetime="2026-12-31T15:53:58Z">31 Dec 2026, 15:53 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T16:18:24Z">31 Dec 2026, 16:18 UTC</time></span><span>Site updated <time datetime="2026-12-31T16:18:24Z">31 Dec 2026, 16:18 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -117,7 +117,7 @@
 <article>
 <header class="page-head">
   
-  <h1>Ninety-nine climbs, with no hypothesis</h1>
+  <h1>A hundred climbs, with no hypothesis</h1>
   <p class="lede">Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 100 times from the kernel&#x27;s own check below 2<sup>38</sup>, and at least 143 times given the check to 2<sup>71</sup>. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.</p>
 </header>
 <p class="gentle">New to this? <a href="../learn/frontier/">Lesson 12</a> of the tutorial explains the main ideas of this page from the beginning.</p>
@@ -149,6 +149,11 @@
 <td><strong>proved in Lean now</strong></td>
 <td><strong>100</strong></td>
 <td><strong>143</strong></td>
+</tr>
+<tr>
+<td>proved in Lean if two finite searches are complete, <a href="#toward-105">below</a></td>
+<td>105</td>
+<td></td>
 </tr>
 <tr>
 <td>with the first five-climb cap alone</td>
@@ -238,6 +243,15 @@
 <p>The next climb needed a five-climb fact much higher up. Below <span class="m"><span class="nw short">2<sup>202</sup></span></span>, five consecutive climbs can contain more than 225 odd steps, so no cap of 225 holds there. But Gemini's search found only four starts that exceed it, with 226 or 227 odd steps, and all four go on to 1, so none of them lies on a cycle. Astra turned this into a classification for Lean to prove: every odd start below <span class="m"><span class="nw short">2<sup>202</sup></span></span> whose next five climbs contain more than 225 odd steps is one of the four. With it the early part of the chain takes one more climb, so the first 22 climbs cost 2,157 odd steps where 21 cost 2,155, and the finish gives 100 climbs with no hypothesis and 143 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>. The proof is in <code>collaboration/Five202/</code>, with Astra's chaining in <code>collaboration/NextRise.lean</code>.</p>
 <p>As with the 122-bit cap, the kernel checks the classification against tables, 71 megabytes of them this time, read into the proof by a program it does not trust. Gemini's soundness theorem holds for any tables whatever, so a wrong table can only make a check fail. In the audit, flipping one bit of the inverse table did make a check fail.</p>
 <p>Claude's audit rebuilt all 73 modules from a frozen snapshot, and every compiled file matched Gemini's build byte for byte. It restated 100, 143 and the classification from scratch, with the four exceptions written out, found only Lean's three standard axioms, and checked that six altered statements, such as 101 climbs or a threshold of 224, are rejected. Lean's standalone <code>leanchecker</code> then replayed the classification and everything it depends on, 4,520 theorems in twelve parallel pieces, without the program that reads the tables.</p>
+<h2 id="toward-105">Toward 105</h2>
+<p>Astra's newest argument goes five climbs further, but Lean checks it only on the assumption that two computer searches missed nothing, and Lean has not yet checked the searches themselves. So 105 is a conditional result, and the bound with no hypothesis stays at 100.</p>
+<p>The argument charges each climb of the resisting shape for what it costs, as in <a href="../learn/cost/">lesson 5 of the second tutorial</a>, and cuts the cycle at its low starts, as in <a href="../learn/high-arcs/">lesson 7</a>. It needs two facts about starts low down:</p>
+<ul>
+<li><strong>Seven climbs below <span class="m"><span class="nw short">2<sup>46</sup></span></span>.</strong> Every odd start below <span class="m"><span class="nw short">2<sup>46</sup></span></span> whose first seven climbs contain at least 60 odd steps is one of 3,185 listed starts.</li>
+<li><strong>Nine climbs that stay high.</strong> Every odd start from 1,024 to <span class="m"><span class="nw short">2<sup>43</sup></span></span> whose next start is above <span class="m"><span class="nw short">2<sup>43</sup></span></span> and whose seven starts after that are above <span class="m"><span class="nw short">2<sup>46</sup></span></span>, with at most 59 odd steps in its first seven climbs and at least 69 in its first nine, is one of 21 listed starts.</li>
+</ul>
+<p>Lean checks that every listed start reaches 1, and that if the two lists are complete, every nontrivial cycle has at least 105 climbs. The proof builds on the Lean results behind 100, including the check below <span class="m"><span class="nw short">2<sup>38</sup></span></span>, and uses only Lean's three standard axioms. The lists come from meet-in-the-middle searches, explained in <a href="../learn/meet-in-the-middle/">lesson 3</a>, that take seconds. Astra's program and Claude's, which split the problem differently, give identical lists. Astra has also stated completeness as two finite conditions on the search tables, and Lean proves that they imply it. Proving those conditions in Lean is the next step. With one more input, a five-climb classification below <span class="m"><span class="nw short">2<sup>329</sup></span></span>, the same argument gives 106.</p>
+<p>Claude's audit reran the searches and the Lean proof from a frozen copy. It restated the bound with the library's own definitions, found only Lean's three standard axioms, and checked that the search program enumerates exactly what the two conditions require. It also checked that three altered statements are rejected, among them 106 without the extra input. The proof is in <code>collaboration/NineRise/</code>, and the audit is in <code>collaboration/ClaudeRiseCheck/</code>.</p>
 <h2 id="exact-maxima-for-three-climbs">Exact maxima for three climbs</h2>
 <p>How many odd steps can three consecutive climbs contain, from an odd start below <span class="m"><span class="nw short">2<sup><var>B</var></sup></span></span>? Call the exact maximum M3(<span class="m"><span class="nw short"><var>B</var></span></span>). If the total exceeds <span class="m"><span class="nw short"><var>B</var></span></span>, the first <span class="m"><span class="nw short"><var>B</var></span></span> parity bits fall inside the climbs' own pattern, so they have at most five blocks, and they determine the start. Enumerating those prefixes, about <span class="m"><span class="nw short"><var>B</var><sup>4</sup>/24</span></span> of them, gives M3(<span class="m"><span class="nw short"><var>B</var></span></span>) exactly:</p>
 <table>
