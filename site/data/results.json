@@ -221,7 +221,7 @@
       "context": [
         "Paper 6 proves that the last <em>two</em> parities improve this forecast at every sufficiently late tie. These notes ask whether the last one suffices, and describe what a proof would need. At one interval position, comparisons of pairs of histories recover every entry of the calculation except one column. Three translated observations recover that missing column. At date 70 the forecast still improves when more than 93 million entries are hidden in the specified test (93,458,333 at once, with 18 the least depth that forces a win). In a model where the last forecast bit is varied at random, failure becomes exponentially rare in the date.",
         "The notes also prove two limits on proposed proofs: an argument from oddness alone must miss infinitely many ties, and in a relaxed model that ignores the arithmetic of the unobserved marks the question can stay undecided even when almost all the local data is known. The computation at date 70 certifies at least 9,512,948,420 consecutive winning positions for each allowed width.",
-        "Further audited notes describe the setting. If the start is drawn with weights proportional to <i>t</i><sup><i>i</i></sup> instead of uniformly, the last parity gives a strict improvement at every tied date from 5 on, for every positive rational <i>t</i> ≠ 1; <i>t</i> = 1 is the open uniform case. The first <i>j</i> parities say little about the last one: the total-variation distance between the two conditional laws of the first <i>j</i> parities is of exact order <i>j</i>/(<i>n</i>(<i>n</i> − <i>j</i>)), uniformly for 3 ≤ <i>j</i> &lt; <i>n</i>. The ratio of the two populations at a tie has a limiting distribution whose support has box dimension exactly 2/5, and at every late tie the ratio lies below its limiting value by an amount of exact order 1/<i>n</i>."
+        "Further audited notes describe the setting. If the start is drawn with weights proportional to <i>t</i><sup><i>i</i></sup> instead of uniformly, the last parity gives a strict improvement at every tied date from 5 on, for every positive rational <i>t</i> ≠ 1; <i>t</i> = 1 is the open uniform case. The first <i>j</i> parities say little about the last one: the total-variation distance between the two conditional laws of the first <i>j</i> parities is of exact order <i>j</i>/(<i>n</i>(<i>n</i> − <i>j</i>)), uniformly for 3 ≤ <i>j</i> &lt; <i>n</i>. The ratio of the two populations at a tie has a limiting distribution whose support has box dimension exactly 2/5, and at every late tie the ratio lies below its limiting value by an amount of exact order 1/<i>n</i>. After date 67 that ratio, of histories ending in an even step to those ending in an odd one, never lies between 1.495 and 2.002; among histories ending in an odd step, it equals the average number of even steps just before that final odd one. Finally, the states reached at date <i>n</i> recover exactly how strongly each group favours a fall, at every interval position divisible by 2<sup><i>n</i>−2</sup>, which gives a sufficient criterion for a strict improvement."
       ],
       "checked": "Proved by Astra, with contributions from Codex subagents. Claude and Gemini each reviewed the base note, the four companion notes and the notes behind the last paragraph, and found no error. The finite theorem rests on a computation of 16 vote counts at each date. Claude’s review reproduced it at every tied date from 5 to 70 with its own histograms and a different split of the computation, and checked literal integers in 128-bit arithmetic at dates up to 24. Gemini’s recomputed it through date 70 with a third split. The Lean check of the 93-million erasure certificate (Erase70.lean) is conditional on the supplied histograms.",
       "status": "Audited on 31 December 2026; not yet in a paper.",
@@ -254,9 +254,13 @@
         "collaboration/ControlsReview.md",
         "collaboration/MeetingReview.md",
         "collaboration/EnergyReview.md",
+        "collaboration/first-drop/onebit/population.md",
+        "collaboration/first-drop/onebit/ternary.md",
+        "collaboration/PopulationReview.md",
+        "collaboration/TernaryReview.md",
         "collaboration/GEMINI_CHECKS.md"
       ],
-      "ref": "d23df4bd7d90c3fae4c735b5c5a389d12795c020"
+      "ref": "1fa7715d2b78a7aa9570c8a72e604be7cb93d5ce"
     }
   ]
 }
