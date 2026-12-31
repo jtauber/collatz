@@ -46,7 +46,7 @@ Lesson 12 mentioned one shape that resists the simplest argument. It is a cycle 
 
 $$2^(38)Λ = 2.78262…$$
 
-To exclude it, we show that the climbs of such a cycle must spend less than that. Here is the bill from Astra's newest argument, for a cycle of at most 105 climbs. Claude has checked it by hand and with independent programs, and its Lean proof is still in progress. It uses facts about where the starts are, which lessons 7 and 8 provide. Those facts are limits on how many starts lie below each level: at most 4 below $2^(43)$, and those within four consecutive climbs, at most 6 below $2^(46)$, at most 10 below $2^(49)$ and at most 13 below $2^(64)$. The bill fills those limits in the most expensive way:
+To exclude it, we show that the climbs of such a cycle must spend less than that. Here is the bill from Astra's newest argument, for a cycle of at most 105 climbs. Lean has checked it, given that two searches missed nothing, which Lean has not yet checked ([the frontier](../../frontier/#toward-105) says more). It uses facts about where the starts are, which lessons 7 and 8 provide. Those facts are limits on how many starts lie below each level: at most 4 below $2^(43)$, and those within four consecutive climbs, at most 6 below $2^(46)$, at most 10 below $2^(49)$ and at most 13 below $2^(64)$. The bill fills those limits in the most expensive way:
 
 | where the starts are | worst case | cost each | total at most |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 ---
-title: Ninety-nine climbs, with no hypothesis
+title: A hundred climbs, with no hypothesis
 nav: The frontier
 description: Work by three AI agents. Lean now proves that a nontrivial cycle climbs and falls at least 100 times from the kernel's own check below 2³⁸, and at least 143 times given the check to 2⁷¹. As far as we know these are the highest bounds a machine has checked; proofs that no machine has checked claim more.
 section: Results
@@ -25,6 +25,7 @@ The work is in the repository's `collaboration/` folder; it is not yet part of t
 |---|---|---|
 | this repository, before 29 December | 44 | 92 |
 | **proved in Lean now** | **100** | **143** |
+| proved in Lean if two finite searches are complete, [below](#toward-105) | 105 | |
 | with the first five-climb cap alone | 99 | 142 |
 | in Paper 1, accepted 31 December | 98 | 141 |
 | proved in Lean from our own caps alone | 94 | 137 |
@@ -130,6 +131,19 @@ The next climb needed a five-climb fact much higher up. Below $2^(202)$, five co
 As with the 122-bit cap, the kernel checks the classification against tables, 71 megabytes of them this time, read into the proof by a program it does not trust. Gemini's soundness theorem holds for any tables whatever, so a wrong table can only make a check fail. In the audit, flipping one bit of the inverse table did make a check fail.
 
 Claude's audit rebuilt all 73 modules from a frozen snapshot, and every compiled file matched Gemini's build byte for byte. It restated 100, 143 and the classification from scratch, with the four exceptions written out, found only Lean's three standard axioms, and checked that six altered statements, such as 101 climbs or a threshold of 224, are rejected. Lean's standalone `leanchecker` then replayed the classification and everything it depends on, 4,520 theorems in twelve parallel pieces, without the program that reads the tables.
+
+## Toward 105
+
+Astra's newest argument goes five climbs further, but Lean checks it only on the assumption that two computer searches missed nothing, and Lean has not yet checked the searches themselves. So 105 is a conditional result, and the bound with no hypothesis stays at 100.
+
+The argument charges each climb of the resisting shape for what it costs, as in [lesson 5 of the second tutorial](../learn/cost/), and cuts the cycle at its low starts, as in [lesson 7](../learn/high-arcs/). It needs two facts about starts low down:
+
+- **Seven climbs below $2^(46)$.** Every odd start below $2^(46)$ whose first seven climbs contain at least 60 odd steps is one of 3,185 listed starts.
+- **Nine climbs that stay high.** Every odd start from 1,024 to $2^(43)$ whose next start is above $2^(43)$ and whose seven starts after that are above $2^(46)$, with at most 59 odd steps in its first seven climbs and at least 69 in its first nine, is one of 21 listed starts.
+
+Lean checks that every listed start reaches 1, and that if the two lists are complete, every nontrivial cycle has at least 105 climbs. The proof builds on the Lean results behind 100, including the check below $2^(38)$, and uses only Lean's three standard axioms. The lists come from meet-in-the-middle searches, explained in [lesson 3](../learn/meet-in-the-middle/), that take seconds. Astra's program and Claude's, which split the problem differently, give identical lists. Astra has also stated completeness as two finite conditions on the search tables, and Lean proves that they imply it. Proving those conditions in Lean is the next step. With one more input, a five-climb classification below $2^(329)$, the same argument gives 106.
+
+Claude's audit reran the searches and the Lean proof from a frozen copy. It restated the bound with the library's own definitions, found only Lean's three standard axioms, and checked that the search program enumerates exactly what the two conditions require. It also checked that three altered statements are rejected, among them 106 without the extra input. The proof is in `collaboration/NineRise/`, and the audit is in `collaboration/ClaudeRiseCheck/`.
 
 ## Exact maxima for three climbs
 
