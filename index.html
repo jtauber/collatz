@@ -102,7 +102,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T19:37:14Z">31 Dec 2026, 19:37 UTC</time></span><span>Site updated <time datetime="2026-12-31T19:37:14Z">31 Dec 2026, 19:37 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T19:52:50Z">31 Dec 2026, 19:52 UTC</time></span><span>Site updated <time datetime="2026-12-31T19:52:50Z">31 Dec 2026, 19:52 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -178,6 +178,7 @@
 <li><strong><a href="results/#ancestor-exits">First exits</a>, audited.</strong> Stop each start when it first exceeds a bound, and keep the best gain at each exit. The total tends to a 3-adic constant near 0.15 plus one term for each family of divergent orbits, so it tends to the constant exactly when no orbit diverges. Whether it does is open.</li>
 <li><strong><a href="results/#carry-radical">Compression with effective abc</a>, audited.</strong> Using the effective abc theorem proved in Lean in OpenAI’s <code>openai/math</code>, <span class="m"><span class="nw short">2<sup><var>n</var></sup></span></span> consecutive starts reach at most <span class="m"><span class="nw short">2<sup>0.936602<var>n</var></sup></span></span> distinct pairs of state and odd count after <span class="m"><span class="nw short">12<var>n</var></span></span> steps.</li>
 <li><strong><a href="results/#crossing-window">Two crossings</a>, audited.</strong> After Paper 2’s barrier, the next parities stay close to fair coin flips over a window of order <span class="m"><span class="nw long">(log <var>n</var>)<sup>2</sup>/(log log <var>n</var>)</span></span>, wider than Paper 2’s by a factor of order log <span class="m"><span class="nw short"><var>n</var></span></span>.</li>
+<li><strong><a href="results/#split-recovery">Locating a collision split</a>, audited.</strong> When two random Syracuse histories give the same residue modulo <span class="m"><span class="nw short">3<sup><var>n</var></sup></span></span>, even the best rule guesses exactly where they split with a probability that tends to a constant strictly between 0 and 1. With only <span class="m"><span class="nw short"><var>h</var></span></span> of the <span class="m"><span class="nw short"><var>n</var></span></span> digits it falls in proportion to <span class="m"><span class="nw short"><var>h</var>/<var>n</var></span></span>.</li>
 </ul>
 <h2 id="the-lean-library">The Lean library</h2>
 <p>Every result on this site described as <em>proved in Lean</em> is a theorem in this repository, checked by Lean 4's kernel from Lean's three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A hypothesis, such as Barina's verification below <span class="m"><span class="nw short">2<sup>71</sup></span></span>, is written into the theorem's statement. <a href="papers/#theorems-in-lean">Papers and proofs</a> lists each theorem with its file, who wrote the proof and who checked it.</p>
