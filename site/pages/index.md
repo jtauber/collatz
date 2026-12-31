@@ -66,7 +66,8 @@ The **stopping time** of a start is the number of steps until its orbit first fa
 
 No orbit is known to grow without bound, and none has been ruled out. One way in is to run the map backwards and ask how much the paths leading back to a number can gain.
 
-- **[Ancestor gain](results/#ancestor-constant), audited.** For a random 3-adic endpoint, the best gain of a path leading back to it exceeds ${X}$ with chance about ${C}/{X}²$, where 0.4271 < ${C}$ < 0.5481. The inverse-square law was found earlier by others on rStation, where one paper also proves 0.4070 < ${C}$ < 0.5391, stated for integer endpoints; the new part here is the lower bound. On the integers, no orbit diverges exactly when this best gain is small compared with the endpoint itself. The bounds on ${C}$ concern random 3-adic endpoints and do not settle that question, which remains open.
+- **[Ancestor gain](results/#ancestor-constant), audited.** For a random 3-adic endpoint, the best gain of a path leading back to it exceeds ${X}$ with chance about ${C}/{X}²$, where 0.4271 < ${C}$ < 0.5481. The inverse-square law was found earlier by others on rStation, where one paper also proves 0.4070 < ${C}$ < 0.5391. It is the same constant, so the bounds combine to 0.4271 < ${C}$ < 0.5391; the new part here is the lower bound. On the integers, no orbit diverges exactly when this best gain is small compared with the endpoint itself. The bounds on ${C}$ concern random 3-adic endpoints and do not settle that question, which remains open.
+- **[Averages over the integers](results/#ancestor-transfer), audited.** Small powers of this best gain average over the odd integers exactly as over random 3-adic endpoints. If any orbit diverged, the plain average would stay above its 3-adic value by a definite amount, so a matching upper bound would rule divergent orbits out. No such bound is known.
 
 ## The Lean library
 
