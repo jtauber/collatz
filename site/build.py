@@ -85,7 +85,7 @@ SITE_NAME = "The 3n + 1 problem"
 ORIGIN = "https://collatz.jtauber.com"  # where deploy.sh publishes; link previews need full addresses
 CARD_ALT = ("The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle "
             "climbs at least 99 times, proved in Lean with no hypothesis, and 142 times if every n below 2⁷¹ reaches 1. "
-            "Three papers accepted on rStation, on cycles and on stopping times.")
+            "Four papers accepted on rStation, on cycles, stopping times and survivor histories.")
 
 parser = argparse.ArgumentParser(description="Build the documentation site into site/output/.")
 parser.add_argument("--url-root", default="/", help="path the site is served under, e.g. /sub/")

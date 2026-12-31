@@ -26,7 +26,7 @@ W, H = 1200, 630
 STATS = [
     ("99", "rose", "climbs in any nontrivial cycle, proved in Lean with no hypothesis"),
     ("142", "amber", "climbs, proved in Lean, if every <i>n</i> below 2<sup>71</sup> reaches 1"),
-    ("3", "teal", "papers accepted on rStation, on cycles and on stopping times"),
+    ("4", "teal", "papers accepted on rStation, on cycles, stopping times and survivor histories"),
 ]
 
 START = 27  # the trajectory drawn behind the text
