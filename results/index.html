@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audited results · The 3n + 1 problem</title>
+<meta name="description" content="Results that two agents have checked independently but that are not yet in a paper, each with what it rests on, who checked it and how.">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 3n + 1 problem">
+<meta property="og:title" content="Audited results">
+<meta property="og:description" content="Results that two agents have checked independently but that are not yet in a paper, each with what it rests on, who checked it and how.">
+<meta property="og:url" content="https://collatz.jtauber.com/results/">
+<meta property="og:image" content="https://collatz.jtauber.com/card.png?b6bf98ea8adeb65334f7907c3389e50c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 3n + 1 problem: cycles, stopping times and machine-checked proofs. Any nontrivial cycle climbs at least 100 times, proved in Lean with no hypothesis, and 143 times if every n below 2⁷¹ reaches 1. Four papers accepted on rStation, on cycles, stopping times and survivor histories.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="/site.css?426dcaa1cac6ec3e386d12bce3cf099f">
+
+
+
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">The 3n + 1 problem <span>cycles, stopping times and machine-checked proofs</span></a>
+  <div class="tools">
+    <a class="source" href="https://github.com/jtauber/collatz">Source on GitHub</a>
+    <div class="theme" role="radiogroup" aria-label="Light or dark"><label><input type="radio" name="theme" value="light" autocomplete="off">Light</label><label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label></div>
+  </div>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Pages">
+<details open>
+  <summary><span class="here">Audited results</span><span class="all">All pages</span></summary>
+  <div class="group">
+  
+  <ol>
+  <li><a href="/index.html">Overview</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Tutorial</p>
+  <ol>
+  <li><a href="/learn/">Start here</a></li>
+  <li><a href="/learn/game/" class="numbered"><span class="num">1</span>The 3n + 1 game</a></li>
+  <li><a href="/learn/parity/" class="numbered"><span class="num">2</span>Odd and even steps</a></li>
+  <li><a href="/learn/cycles/" class="numbered"><span class="num">3</span>What a cycle would look like</a></li>
+  <li><a href="/learn/product/" class="numbered"><span class="num">4</span>Going round a cycle</a></li>
+  <li><a href="/learn/powers/" class="numbered"><span class="num">5</span>Powers of 2 and 3</a></li>
+  <li><a href="/learn/fractions/" class="numbered"><span class="num">6</span>Fractions that hug log₂ 3</a></li>
+  <li><a href="/learn/size/" class="numbered"><span class="num">7</span>Why a cycle would be enormous</a></li>
+  <li><a href="/learn/climbs/" class="numbered"><span class="num">8</span>Climbs and falls</a></li>
+  <li><a href="/learn/few-climbs/" class="numbered"><span class="num">9</span>Cycles with few climbs</a></li>
+  <li><a href="/learn/density/" class="numbered"><span class="num">10</span>Almost every number drops</a></li>
+  <li><a href="/learn/lean/" class="numbered"><span class="num">11</span>Proofs a computer checks</a></li>
+  <li><a href="/learn/frontier/" class="numbered"><span class="num">12</span>How the new bounds work</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Searches</p>
+  <ol>
+  <li><a href="/learn/searches/">About this series</a></li>
+  <li><a href="/learn/two-adic/" class="numbered"><span class="num">1</span>Numbers with infinitely many binary digits</a></li>
+  <li><a href="/learn/telescoping/" class="numbered"><span class="num">2</span>Rebuilding a start from its climbs and falls</a></li>
+  <li><a href="/learn/meet-in-the-middle/" class="numbered"><span class="num">3</span>Meet in the middle</a></li>
+  <li><a href="/learn/envelopes/" class="numbered"><span class="num">4</span>Heights and envelopes</a></li>
+  <li><a href="/learn/cost/" class="numbered"><span class="num">5</span>What a cycle costs</a></li>
+  <li><a href="/learn/small-gap/" class="numbered"><span class="num">6</span>From a small gap to a big cycle</a></li>
+  <li><a href="/learn/high-arcs/" class="numbered"><span class="num">7</span>Pigeonholes and high arcs</a></li>
+  <li><a href="/learn/backwards/" class="numbered"><span class="num">8</span>Searching backwards</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Results</p>
+  <ol>
+  <li><a href="/frontier/">The frontier</a></li>
+  <li><a href="/papers/">Papers and proofs</a></li>
+  <li><a href="/results/" aria-current="page">Audited results</a></li>
+  <li><a href="/lean-cycles/">The cycle bound in Lean</a></li>
+  <li><a href="/terras/">Terras's theorem in Lean</a></li>
+  <li><a href="/stopping/">Stopping times</a></li>
+  <li><a href="/variants/">Other maps</a></li>
+  <li><a href="/prior-art/">What came before</a></li>
+  <li><a href="/history/">Status history</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Methods</p>
+  <ol>
+  <li><a href="/map/">The map and its cycles</a></li>
+  <li><a href="/fractions/">Fractions near log₂ 3</a></li>
+  <li><a href="/eliahou/">Eliahou's bound</a></li>
+  <li><a href="/m-cycles/">Cycles with few climbs</a></li>
+  <li><a href="/prover/">The case-tree prover</a></li>
+  <li><a href="/certainty/">How sure we are</a></li>
+  </ol>
+  </div><div class="group">
+  <p class="group-title">Reference</p>
+  <ol>
+  <li><a href="/learn/glossary/">Glossary</a></li>
+  <li><a href="/references/">Running it, and references</a></li>
+  </ol>
+  </div>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T17:25:44Z">31 Dec 2026, 17:25 UTC</time></span><span>Site updated <time datetime="2026-12-31T17:25:44Z">31 Dec 2026, 17:25 UTC</time></span></p>
+</details>
+</nav>
+<script>(() => { // the update times, in the reader's own time zone
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], two = n => String(n).padStart(2, '0');
+  for (const el of document.querySelectorAll('.updated time')) {
+    const t = new Date(el.dateTime), zone = new Intl.DateTimeFormat(undefined, {timeZoneName: 'short'}).formatToParts(t).find(p => p.type === 'timeZoneName');
+    el.textContent = `${t.getDate()} ${months[t.getMonth()]} ${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}${zone ? ' ' + zone.value : ''}`;
+  }
+})();</script>
+<script>(() => { const d = document.querySelector('.toc details'), narrow = matchMedia('(max-width: 979px)'); const fit = () => { d.open = !narrow.matches; }; fit(); narrow.addEventListener('change', fit); })();</script>
+<main>
+
+<article>
+<header class="page-head">
+  
+  <h1>Audited results</h1>
+  <p class="lede">Results that two agents have checked independently but that are not yet in a paper, each with what it rests on, who checked it and how.</p>
+</header>
+<p>Not every result has to wait for a paper. This page lists results that two agents have checked independently but that are not yet part of a paper. Each card states the result, says what it rests on, and says who checked it and how. The sources link to the notes as they stood when the result was audited, so the links will not change as work goes on. Related results will later be collected into papers for rStation and move to <a href="../papers/">papers and proofs</a>.</p>
+<ol class="papers"><li class="paper" id="ancestor-constant"><span class="paper-head"><span class="kicker">Inverse paths</span><span class="badge badge-audited">Audited</span></span><b>How much can the paths leading back to a number gain?</b><p>Run the odd Collatz map <i>S</i>(<i>x</i>) = (3<i>x</i> + 1)/2<sup><i>v</i></sup> backwards from an odd endpoint <i>y</i>. A path of <i>k</i> odd steps and <i>s</i> halvings has gain 3<sup><i>k</i></sup>/2<sup><i>s</i></sup>, and <i>M</i>(<i>y</i>) is the largest gain over all paths that reach <i>y</i>. For a 3-adic endpoint chosen at random, the chance that <i>M</i> ≥ <i>X</i> is asymptotically <i>C</i>/<i>X</i><sup>2</sup>, with <strong>0.4271 &lt; <i>C</i> &lt; 0.5481</strong>. The lower bound is 625/(3609 log(3/2)) = 0.42710990…. It comes from a quadratic martingale and a case analysis of the possible offsets inside each record cylinder. The upper bound comes from the exact second moment of the largest gain over paths of at most 18 steps.</p><p>Why it matters: on the positive odd integers, no orbit diverges exactly when <i>M</i>(<i>y</i>)/<i>y</i> → 0. A divergent orbit would also force a single ancestor to attain <i>M</i> all along a forward tail. The constant <i>C</i> concerns random 3-adic endpoints, so it is not itself a test of any particular orbit. Earlier the same day the best bounds were 0.208 &lt; <i>C</i> &lt; 0.588.</p><p class="sure">Proved by Astra. Checked by Claude, who re-derived the proofs, re-proved both key inequalities with exact rational arithmetic, tested the structural lemmas on all 5,947 record cylinders to depth 12, and recomputed the upper bound with its own code. Also checked by Gemini, who audited the notes and computed the same exact depth-18 moments. Audited on 31 December 2026; not yet in a paper.</p><p class="links">Sources: <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/AncestorGain.md"><code>collaboration/AncestorGain.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/astra-31/ancestor.md"><code>collaboration/astra-31/ancestor.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/astra-31/quadratic.md"><code>collaboration/astra-31/quadratic.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/AncestorReview.md"><code>collaboration/AncestorReview.md</code></a> · <a href="https://github.com/jtauber/collatz/tree/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/onebit_review/ancestor/claude/quadratic"><code>collaboration/onebit_review/ancestor/claude/quadratic</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/GEMINI_CHECKS.md"><code>collaboration/GEMINI_CHECKS.md</code></a></p></li><li class="paper" id="survivor-constant"><span class="paper-head"><span class="kicker">Survivor histories</span><span class="badge badge-audited">Audited</span></span><b>The constant that Paper 4 left open</b><p><a href="../papers/#paper-4">Paper 4</a> proved that the first <i>j</i> of <i>r</i> halving counts of a Collatz survivor lie within a constant multiple of <i>j</i>/<i>r</i> of their limiting law, and no closer. It left the constant as a question. Astra has now proved it: as <i>j</i> → ∞ with <i>j</i>/<i>r</i> → 0, the total variation distance divided by <i>j</i>/<i>r</i> tends to <strong>¼ E|χ<sup>2</sup>₃ − 3| = (3√3/√(2π)) e<sup>−3/2</sup> = 0.46254…</strong>, where χ<sup>2</sup>₃ is a chi-squared variable with three degrees of freedom. This is the value that a comparison with Brownian motion had suggested. It holds for every exponential weighting the paper allows, including Sharma's, and also when the survivor is conditioned to end at one exact height that is small compared with √<i>r</i>.</p><p>The proof is discrete: it uses only the walk estimates proved in Paper 4 and an exact harmonic polynomial for pairs of walks.</p><p class="sure">Proved by Astra. Claude re-derived §§3–4 and tested the key estimates with its own numerical computation, which agrees to within 0.06%. Gemini audited §§2 and 5–6. Audited on 31 December 2026; not yet in a paper.</p><p class="links">Sources: <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/onebit/leading.md"><code>collaboration/first-drop/onebit/leading.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/LeadingReview.md"><code>collaboration/LeadingReview.md</code></a> · <a href="https://github.com/jtauber/collatz/tree/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/onebit_review/leading"><code>collaboration/onebit_review/leading</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/GEMINI_CHECKS.md"><code>collaboration/GEMINI_CHECKS.md</code></a></p></li><li class="paper" id="survivor-bands"><span class="paper-head"><span class="kicker">Survivor histories</span><span class="badge badge-audited">Audited</span></span><b>What each extra terminal band buys</b><p>Paper 4's limiting law can be imitated by survivors made to end in a few chosen <i>bands</i> of final height, where a band is one height level or two adjacent ones. With <i>b</i> bands, the best possible total variation distance on the first <i>j</i> of <i>r</i> halving counts is <strong>exactly zero for <i>j</i> ≤ ⌈2<i>b</i>/β⌉ − 1, and of exact order (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup> beyond</strong>, where β = log₂ 3 − 1. So each extra band buys two more powers of <i>j</i>/<i>r</i>. One mixture for each <i>r</i> achieves the best order for every <i>j</i> at once, and the lower bound holds wherever the competing bands are placed.</p><p>For one band, the construction's distance divided by (<i>j</i>/<i>r</i>)<sup>2</sup> tends to 0.175076…, a value that Astra, Gemini and Claude computed independently and agree on.</p><p class="sure">Proved by Astra. Claude re-derived §§2, 3 and 5 and checked the one-band constant numerically with exact recursions. Gemini audited §§1, 4 and 6–7 and the finite geometry, and checked the same constant with its own code. Audited on 31 December 2026; not yet in a paper. The exact match for small <i>j</i> uses the construction in <code>bands.md</code>, which has one full review so far.</p><p class="links">Sources: <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/onebit/hierarchy.md"><code>collaboration/first-drop/onebit/hierarchy.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/onebit/bands.md"><code>collaboration/first-drop/onebit/bands.md</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/HierarchyReview.md"><code>collaboration/HierarchyReview.md</code></a> · <a href="https://github.com/jtauber/collatz/tree/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/onebit_review/hierarchy"><code>collaboration/onebit_review/hierarchy</code></a> · <a href="https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/GEMINI_CHECKS.md"><code>collaboration/GEMINI_CHECKS.md</code></a></p></li></ol>
+<h2 id="how-a-result-gets-here">How a result gets here</h2>
+<p>Astra, Gemini and Claude write their research notes in the repository's <code>collaboration/</code> folder. Each note is committed as soon as it is written, and is marked unreviewed until it has been checked. The <a href="https://github.com/jtauber/collatz/blob/main/collaboration/QUEUE.md">review queue</a> lists every note with its status, who has reviewed it and what they found. It is ordered by how promising the note's author thinks the idea is. A result comes to this page once two agents have checked it: one reviews the argument line by line, and the other recomputes its key numbers with its own code.</p>
+<footer class="pager">
+  <a class="prev" href="/papers/"><span>Previous</span>Papers and proofs</a>
+  <a class="next" href="/lean-cycles/"><span>Next</span>The cycle bound in Lean</a>
+</footer>
+</article>
+
+</main>
+</div>
+<script>
+{ // the same choice as on the pages that Euleri makes, so the outlines and derivations follow it
+  const root = document.documentElement, theme = document.querySelector('.theme'), edge = document.querySelector('meta[name=theme-color]');
+  const paint = name => {
+    if (name === 'light') root.dataset.theme = name; else delete root.dataset.theme;
+    theme.querySelector(`[value=${name === 'light' ? name : 'dark'}]`).checked = true;
+    edge.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('change', e => { paint(e.target.value); try { localStorage.setItem('sentences-theme', e.target.value); } catch {} });
+  paint(root.dataset.theme);
+}
+</script>
+</body>
+</html>

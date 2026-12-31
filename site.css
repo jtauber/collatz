@@ -264,6 +264,8 @@ euleri-derivation{margin:0}
 .badge-accepted{--c:var(--green)}.badge-accepted::before{background:var(--c)}
 .badge-review{--c:var(--amber)}.badge-review::before{border:2px solid var(--c);background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
 .badge-preprint{--c:var(--dusk)}.badge-preprint::before{border:2px solid var(--c)}
+.badge-audited{--c:var(--green)}.badge-audited::before{border:2px solid var(--c);background:radial-gradient(circle,var(--c) 35%,transparent 40%)}
+.badge-conditional{--c:var(--amber)}.badge-conditional::before{border:2px solid var(--c);background:radial-gradient(circle,var(--c) 35%,transparent 40%)}
 @media (forced-colors:active){.badge{border-color:CanvasText}.badge::before{border:2px solid CanvasText}}
 .paper b{display:block;margin:.2rem 0 .1rem;font-size:1.08rem;font-weight:500;color:var(--ink)}
 .paper p{margin:.55rem 0 0}
