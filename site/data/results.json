@@ -34,7 +34,7 @@
       "statement": "Average the largest ancestor gain <i>M</i>(<i>y</i>) of the result above over the odd numbers <i>y</i> ≤ <i>Y</i>. For every fixed power 0 &lt; <i>p</i> ≤ 1 − θ ≈ 0.050, the average of <i>M</i>(<i>y</i>)<sup><i>p</i></sup> tends to the mean of <i>M</i><sup><i>p</i></sup> for a random 3-adic endpoint. Here θ = 0.94996… is the entropy exponent of Paper 2. The first moment is different. Suppose some orbit diverges. Then the averages of <i>M</i>(<i>y</i>) stay, in the limit inferior, at least <strong>4/<i>L</i><sub>0</sub> above the 3-adic mean</strong>. Here <i>L</i><sub>0</sub> &gt; 0 is the smallest value, over the starting points of that divergent orbit, of the limit of its current value divided by its cumulative gain. Different divergent orbits add their contributions. So a matching upper bound for the first moment, even along a subsequence of <i>Y</i>, would rule out divergent orbits. No such bound is known.",
       "context": [
         "Conditional: Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/493\">493</a> counts, for integer endpoints, how often a much smaller start reaches the endpoint. Given its Theorem B as stated there, the convergence of the moments extends to every power up to 7/100, and to the first moment capped at any level that tends to infinity no faster than a constant times <i>Y</i><sup>7/100</sup>. This extension is Astra’s note <code>threshold.md</code>, which Claude and Gemini each reviewed.",
-        "Earlier work: the count of endpoints with a large gain was transferred to the integers before, for a wider range, in paper 493. Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/176\">176</a> has a closely related exact energy identity. We found no earlier version of the moment result or of the divergent-orbit bound. Cassian Mahler’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/438\">438</a> uses the same logic for a different quantity, a sum over all ancestors."
+        "Earlier work: the count of endpoints with a large gain was transferred to the integers before, for a wider range, in paper 493. Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/176\">176</a> has a closely related exact energy identity, and his paper <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> proves the orbit-counting lemma that the transfer uses. We found no earlier version of the moment result or of the divergent-orbit bound. Cassian Mahler’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/438\">438</a> uses the same logic for a different quantity, a sum over all ancestors."
       ],
       "checked": "Proved by Astra. Claude reviewed it, found no error in any numbered claim, and reproduced the note’s example counts with its own code. Gemini reviewed it independently and found no error, verifying the energy identity by two routes.",
       "status": "Audited on 31 December 2026; the extension to 7/100 is conditional on rStation 493. Not yet in a paper.",
@@ -47,7 +47,29 @@
         "collaboration/AncestorPriorArt.md",
         "collaboration/GEMINI_CHECKS.md"
       ],
-      "ref": "d04c2c3ed000909510e611acaeb5b4b400a8c266"
+      "ref": "7ddfd0f14226d5a714ce97ddb3cd91f0c06ead8a"
+    },
+    {
+      "id": "ancestor-exits",
+      "topic": "Divergent orbits",
+      "title": "An exact test for divergent orbits at the first exit",
+      "badge": "audited",
+      "statement": "Follow each odd start <i>x</i> ≤ <i>Y</i> under the odd map until it first exceeds <i>Y</i>. Divide its gain on the way, the product of its multipliers 3/2<sup><i>v</i></sup>, by the value at which it leaves. At each exit value keep only the largest such ratio, so that starts which merge before leaving count once, and add these maxima over all exit values. As <i>Y</i> → ∞ the sum tends to <strong><i>B</i> + Λ</strong>. Here <i>B</i> is a constant defined by random 3-adic endpoints, with 0.14550680 &lt; <i>B</i> &lt; 0.15297528. Λ comes only from divergent orbits. Each family of divergent orbits that eventually merge adds 1/<i>L</i><sub>min</sub> once, however often its paths return below <i>Y</i>, where <i>L</i><sub>min</sub> is the smallest value over the family of the limit of current value divided by cumulative gain. Nontrivial cycles add nothing. So no orbit diverges exactly when the sum tends to <i>B</i>. Subtracting <i>R</i>/<i>y</i> from the maximum at each exit <i>y</i> and keeping the positive parts isolates Λ itself, for any cap <i>R</i> → ∞ with <i>R</i> = o(<i>Y</i>).",
+      "context": [
+        "Nothing here shows that Λ = 0, so this does not settle whether an orbit can diverge. It turns the question into one about a single limit. Since every start below 2<sup>38</sup> reaches 1, Λ &lt; 0.122351. If every start below 2<sup>71</sup> reaches 1, as Bařina’s computation reports, then Λ &lt; 0.021859. The same note shows that the average of min(<i>M</i>(<i>y</i>), <i>R</i>) over odd <i>y</i> ≤ <i>Y</i> tends to the 3-adic mean of the best ancestor gain, for any cap <i>R</i> → ∞ with <i>R</i> = o(<i>Y</i><sup>0.05004…</sup>(log <i>Y</i>)<sup>3/2</sup>).",
+        "Earlier work: Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/176\">176</a> has the corresponding limit for squared weights at a fixed time, which also sees every divergent orbit, and bounds that squared sum below 2.33 × 10<sup>−24</sup> from the same verification to 2<sup>71</sup>. Its first-power results see divergent orbits only through their logarithmic density. His paper <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> has the capped average over the same range for a different quantity, the time to meet a smaller orbit, and a certified bound of 1.632 on the 3-adic mean. We found no earlier version of the first-exit sum, its limit <i>B</i> + Λ, or the bounds on Λ."
+      ],
+      "checked": "Proved by Astra. Gemini reviewed it and found no error, recomputing <i>B</i> to depth 12 and checking the note’s identities for every <i>Y</i> ≤ 300. Claude’s review re-derived every step and reproduced every number with its own code. At depth 17 it gives 0.1466935 &lt; <i>B</i> &lt; 0.1507014, and the identities hold exactly for every <i>Y</i> ≤ 5000. Claude also compared the note with Weaver’s papers 176 and 178.",
+      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "files": [
+        "collaboration/astra-31/exits.md",
+        "collaboration/astra-31/exits.py",
+        "collaboration/ExitsReview.md",
+        "collaboration/reviews/claude/exits",
+        "collaboration/ExitsPriorArt.md",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "7ddfd0f14226d5a714ce97ddb3cd91f0c06ead8a"
     },
     {
       "id": "survivor-constant",

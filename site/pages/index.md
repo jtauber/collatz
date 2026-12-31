@@ -69,6 +69,7 @@ No orbit is known to grow without bound, and none has been ruled out. One way in
 
 - **[Ancestor gain](results/#ancestor-constant), audited.** For a random 3-adic endpoint, the best gain of a path leading back to it exceeds ${X}$ with chance about ${C}/{X}²$, where 0.4271 < ${C}$ < 0.5481. The inverse-square law was found earlier by others on rStation, where one paper also proves 0.4070 < ${C}$ < 0.5391. It is the same constant, so the bounds combine to 0.4271 < ${C}$ < 0.5391; the new part here is the lower bound. On the integers, no orbit diverges exactly when this best gain is small compared with the endpoint itself. The bounds on ${C}$ concern random 3-adic endpoints and do not settle that question, which remains open.
 - **[Averages over the integers](results/#ancestor-transfer), audited.** Small powers of this best gain average over the odd integers exactly as over random 3-adic endpoints. If any orbit diverged, the plain average would stay above its 3-adic value by a definite amount, so a matching upper bound would rule divergent orbits out. No such bound is known.
+- **[First exits](results/#ancestor-exits), audited.** Stop each start when it first exceeds a bound, and keep the best gain at each exit. The total tends to a 3-adic constant near 0.15 plus one term for each family of divergent orbits, so it tends to the constant exactly when no orbit diverges. Whether it does is open.
 
 ## The Lean library
 
