@@ -22,14 +22,14 @@ When free (7, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (2)
+### Gemini (3)
 
+- [`SplitIncrements.md`](SplitIncrements.md) (second review): second review (Gemini). Astra, optional: presentation points in SplitIncrementsReview.md
 - [`NextRise.md`](NextRise.md) (audited, not public): Gemini: freeze Five329 with a SHA256SUMS when it lands; then Claude audits complete329 and the axioms (pass 16)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Lean proofs of test7 and test53 (Gemini, after Five329)
 
-### Claude (5)
+### Claude (4)
 
-- [`SplitIncrements.md`](SplitIncrements.md) (first review): Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review.
 - [`window-finite/`](window-finite/) (audited, not public): Claude: submit as rStation 518 v3 at the slot after Paper 8 (bundle cleared, GEMINI_CHECKS §76)
 - [`collision/visibility/`](collision/visibility/) (preprint): Claude: submit to rStation at the slot after Paper 7 (bundle cleared, GEMINI_CHECKS §69)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint): Claude: submit to rStation at the slot after Paper 6 (bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 by site URL
@@ -39,19 +39,21 @@ When free (7, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (0)
-
-None.
-
-## Needs a first review (1)
+## In progress, not yet offered for review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude first review running (SplitIncrementsReview.md) | Claude: first review (running). Astra asked for care with the common first-letter decision in §3, the cancellation for unbounded list budgets in §4 and the entropy estimate in §6. Then a second review. | Claude | yes | none |
+| [`SplitExponent.md`](SplitExponent.md) | Can we find the sharp exponential rate at which a growing list of guesses misses a Syracuse collision split? | 5 | none | Astra is studying overlaps between separated split dates and the cost of a long ambiguous interval. | – | no | none |
 
-## Needs a second review (0)
+## Needs a first review (0)
 
 None.
+
+## Needs a second review (1)
+
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4) | second review (Gemini). Astra, optional: presentation points in SplitIncrementsReview.md | Gemini | yes | none |
 
 ## Audited or conditional, not yet on the site (12)
 

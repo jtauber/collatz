@@ -1,0 +1,19 @@
+n=1: all exact checks passed; (9) and terminal reduction on 2 (h,d) pairs; M_n = 5/3 (1.6666666667); 0.0 s
+n=2: all exact checks passed; (9) and terminal reduction on 6 (h,d) pairs; M_n = 15/7 (2.1428571429); 0.0 s
+n=3: all exact checks passed; (9) and terminal reduction on 12 (h,d) pairs; M_n = 177005/67963 (2.6044318232); 0.0 s
+n=4: all exact checks passed; (9) and terminal reduction on 20 (h,d) pairs; M_n = 6626070796594781675/2159281421340253987 (3.0686462316); 0.4 s
+n=5: all exact checks passed; (9) and terminal reduction on 30 (h,d) pairs; M_n = 18909241984277276232029395897907968616740391544584932826219645/5350418720142111510029542161258891403960563152740894082816203 (3.5341611514); 12.2 s
+
+Exact values (rounded to 8 decimals for display)
+ n  S(n,n,1)     quotient d=1  d=2         d=3         r=1,d=1     r=2,d=1     H(K|x) bits
+ 1  0.60000000   0.00000000   1.00000000  1.00000000  0.00000000  0.00000000  0.97095059
+ 2  0.51648352   0.22417582   0.39853480  1.00000000  0.24824020  0.25993634  1.38798884
+ 3  0.46906600   0.24893050   0.40697764  0.66471244  0.25219545  0.25839785  1.65812013
+ 4  0.43694128   0.25670853   0.39785070  0.59774855  0.25646208      -       1.86757449
+ 5  0.41239981   0.25062395   0.38923633  0.56199133      -           -       2.03815402
+
+Selected exact fractions
+ S(2,2,1) = 47/91
+ b_1, b_2 = 2/3 10/21
+ quotient d=1 at h=2 = 102/455
+Total time 12.7 s

@@ -1,0 +1,4 @@
+650 scores; outside the author's interval: 0; max interval width 2.24e-19
+S(11,11,1) = 0.344023755995138
+quotient d=1 at h=11 = 0.265030828222785
+Total time 2.7 s

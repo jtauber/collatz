@@ -1,0 +1,34 @@
+Section 2 and 3 constants
+ sum (3/2^e)^2           = 3.0
+ sum 3*4^-e              = 1.0
+ E[e] under 3*4^-e       = 1.333333333333333333333333333333333333333 (4/3)
+ 2 log 3 - (8/3) log 2   = 0.3488320958430318910112048166232472277603  = 2*mu, mu = 0.1744160479215159455056024083116236138802
+ one-parity sums, power 2: 2.4 0.6  power 1: 2.0 1.0
+
+Chernoff factor in (6): min over theta of E exp(-theta(X-a)) < 1 for a below the mean
+ a = 0.10: min psi = 0.970585 at theta = 0.220;  delta must be < a/log 3 = 0.0910
+ a = 0.20: min psi = 0.988592 at theta = 0.146;  delta must be < a/log 3 = 0.1820
+ a = 0.30: min psi = 0.998663 at theta = 0.054;  delta must be < a/log 3 = 0.2731
+ a = 0.34: min psi = 0.999955 at theta = 0.010;  delta must be < a/log 3 = 0.3095
+ a = mean: min psi = 1.000000427399 (no margin, as expected)
+
+Jensen constant: ||Tg||_p <= 3^(1-1/p)||g||_p; checked on random step functions
+ 200 random cases: Jensen bound holds and T preserves integrals
+
+Binary entropy: sup h2(x)/sqrt(x) on (0,1]
+ c0 = 1.62287920956
+
+(15) on random nonnegative vectors: |Phi(v)-Phi(w)| <= (log2 N + c0) sqrt(eps L)
+ 3000 random cases, worst ratio lhs/rhs = 0.4705
+
+Lipschitz constant 3 for Phi(v) = sum_i v_i F(shift_i v/|v|), random 1-Lipschitz F
+ 2000 random cases, worst ratio = 1.4341 (bound 3)
+
+Arithmetic facts
+ v_3(4^i-1) = 1+v_3(i) for i <= 3000; ord(2 mod 3^j) = 2*3^(j-1) for j <= 12
+ letters congruent mod 2*3^(h-1) give the same map Z/3^(h-1) -> Z/3^h, h <= 6
+ rounding: e_max < 1/(1-2^-p') = ['2', '4/3']
+ scores through n=11: 650 ; triples 1<=h<=n<=5, d<=n+1: 70
+ rounding radius at n = 11, scale 2^84: 1.118e-19 (unnormalised)
+ u + min(v, 1-u) = min(1, u+v) on a grid: True
+All checks passed.
