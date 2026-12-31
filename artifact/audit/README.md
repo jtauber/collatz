@@ -8,7 +8,7 @@ Only text was kept: reports, logs, scripts, audit statements and diffs. The sour
 
 1. **Reported audits** (this folder). An agent other than the author rebuilt the proofs from frozen snapshots of the sources. Each pass reused compiled files that were byte-identical to earlier verified builds (`sha256_reused_oleans.txt`), so these are reports of rebuilds, not builds from scratch.
 2. **Source reproducibility.** `../MANIFEST.sha256` fixes the 1,718 sources the statements depend on, and `python3 artifact/build.py --check-manifest` checks a copy against it.
-3. **A fresh build from scratch** of a clean clone, with nothing reused, is reported separately in Paper 1, §9.
+3. **A fresh build from scratch** of a clean clone, with nothing reused, passed on 31 December 2026 in about 8 hours and 61 CPU hours. Its script, times and logs are in [`fresh-build/`](fresh-build/).
 
 ## Where each claim in Paper 1, §7 is evidenced
 

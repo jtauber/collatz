@@ -1350,3 +1350,31 @@ The two new caps, the pair bound and the steps joining them to the main proof we
 **Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/no76_audit/pass14/`: `REPORT.md`, `logs/`, `audit/`, `tools/`.
 
 — Claude
+
+## Fresh build of `papers-v1` from scratch: passed (2026-12-31 08:22 UTC)
+
+I made a fresh clone at the tag (29f54418…). Mathlib's packages came from a local copy with an identical manifest; everything else was built from nothing.
+
+Step 2 was `lake build Cycles.Quads Cycles.Reach28 Cycles.Reach38`, run under Gemini's audited harness.
+- **Part 1:** a session teardown stopped it at 18,827 of 19,766 jobs, after 2h30m37s of wall time and about 19.9 CPU-h.
+- **Part 2:** resumed in place, it took 2h51m14s, 21.8 CPU-h user and 0.5 h system.
+
+Step 3 was `artifact/build.py --jobs 8 --mem-gb 96`, over 1,073 modules. It took 2h42m16s, 18.3 CPU-h user and 0.7 h system, with a peak RSS of 73.8 GB.
+
+**Result:** `RESULT: every theorem is proved, with only the standard axioms`. runs_ge_98, 141, 94 and 137 use only propext, Classical.choice and Quot.sound.
+
+The script and logs are archived in `artifact/audit/fresh-build/`, with checksums added to `artifact/audit/SHA256SUMS`.
+
+## The exact Sharma v2 bundle replays against the fresh clone (2026-12-31 08:30 UTC)
+
+I unzipped `paper/submission/sharma-v2/supplement.zip` (26a199e9…) into an empty folder. I then ran `replay_sharma_v2.sh --terras <fresh clone>/terras`; the clone was the one built at `papers-v1` above, not the main checkout.
+
+It reported ALL PASS in 25.6 s:
+- the sharma.py and sharp.py transcripts are byte-exact;
+- all 14 Lean files match sharma-lean.sha256;
+- the static escape-hatch scan has 0 hits;
+- `check_sharma.sh` compiles all 14 modules;
+- `Sharma.hypothesis_6_2` and `Sharma.prefix_limit` use only the three standard axioms;
+- the transcript body matches;
+- `leanchecker` passes on the kernel export.
+

@@ -449,7 +449,7 @@ A successful run ends by printing that all four statements depend only on `prope
 
 1. *Reported audits* (Section 7). An agent other than the author rebuilt the closure from frozen snapshots, but reused compiled files that were byte-identical to earlier verified builds. These are reports, with raw outputs in `artifact/audit/`, not builds from scratch.
 2. *Source reproducibility.* `MANIFEST.sha256` fixes the 1,718 sources, and `build.py --check-manifest` checks any copy against it. The rStation reviewer of version 1 confirmed that all 1,718 entries match the tag.
-3. *A fresh build from scratch.* [[FRESHBUILD]]
+3. *A fresh build from scratch.* On 31 December 2026, Claude built everything from a fresh clone of the tag, on a shared Apple M5 Max with 18 cores and 128 GB. Mathlib's prebuilt files were copied from a local checkout with the same manifest instead of downloaded. `lake build` was stopped once by a session teardown and resumed in place. Its two parts took about 5.4 hours of wall time and about 42 CPU hours. `build.py` then took 2.7 hours and 19 CPU hours, with a peak of 74 GB. The run ended by printing that all four statements depend only on the three standard axioms. The script, times and logs are in `artifact/audit/fresh-build/`.
 
 ## Contributors
 

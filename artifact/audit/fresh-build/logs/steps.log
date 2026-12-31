@@ -1,0 +1,40 @@
+[2026-12-31 01:11:04] cloned at papers-v1 = 29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b
+[2026-12-31 01:12:31] copied terras/.lake/packages (7.7G) in place of lake exe cache get
+[2026-12-31 01:12:31] manifest: manifest matches
+[2026-12-31 01:12:32] step 2: lake build Cycles.Quads Cycles.Reach28 Cycles.Reach38 (under the harness)
+[2026-12-31 03:47:30] RESUME: first run killed at [18827/19766] after 2h30m37s (session teardown, 03:43)
+[2026-12-31 03:47:30] clone still at papers-v1 = 29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b, clean
+[2026-12-31 03:47:30] manifest: manifest matches
+[2026-12-31 03:47:30] STOPPED: harness.py changed since the audit (0efaa1d8f0516bc15d47d1856c4a66397028a749b052efea5a9e527ec4c9fc02)
+[2026-12-31 03:49:24] RESUME: first run killed at [18827/19766] after 2h30m37s (session teardown, 03:43)
+[2026-12-31 03:49:24] clone still at papers-v1 = 29f54418172efbfb1ba6a2ebb9d8a4df48f20c3b, clean
+[2026-12-31 03:49:24] manifest: manifest matches
+[2026-12-31 03:49:24] step 2 (resumed, direct): /Users/jtauber/.elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lake build Cycles.Quads Cycles.Reach28 Cycles.Reach38
+[2026-12-31 06:40:38] step 2 (resumed) done: exit=0;     10273.59 real     78561.14 user      1686.88 sys; Build completed successfully (19766 jobs).
+[2026-12-31 06:40:38] step 3: python3 artifact/build.py --jobs 8 --mem-gb 96
+[2026-12-31 06:50:38] STATUS kit: 126 modules ok; last: ok   EscapeCore  1 s user, 3.0 GB  [126/1073]
+[2026-12-31 07:00:38] STATUS kit: 239 modules ok; last: ok   Triple1444.T040  50 s user, 17.1 GB  [239/1073]
+[2026-12-31 07:10:38] STATUS kit: 340 modules ok; last: ok   LateParts.L33G01  122 s user, 8.8 GB  [340/1073]
+[2026-12-31 07:20:38] STATUS kit: 386 modules ok; last: ok   RiseSource.Size333.Scale16Part02  61 s user, 1.7 GB  [386/1073]
+[2026-12-31 07:30:38] STATUS kit: 483 modules ok; last: ok   RiseSource.Size532.Fall23Keys  67 s user, 1.7 GB  [483/1073]
+[2026-12-31 07:40:38] STATUS kit: 523 modules ok; last: ok   RiseSource.Size532.Fall53Proof  0 s user, 1.1 GB  [523/1073]
+[2026-12-31 07:50:38] STATUS kit: 555 modules ok; last: ok   Five74.S12  321 s user, 11.2 GB  [555/1073]
+[2026-12-31 08:00:38] STATUS kit: 590 modules ok; last: ok   Five74.S16  292 s user, 10.5 GB  [590/1073]
+[2026-12-31 08:10:38] STATUS kit: 668 modules ok; last: ok   RiseSource.Size852.Fall2Keys7  65 s user, 1.2 GB  [668/1073]
+[2026-12-31 08:20:38] STATUS kit: 718 modules ok; last: ok   RiseSource.Size852.Fall58Part007  86 s user, 1.3 GB  [718/1073]
+[2026-12-31 08:30:38] STATUS kit: 792 modules ok; last: ok   RiseSource.Size852.Fall585Part050  53 s user, 1.0 GB  [792/1073]
+[2026-12-31 08:40:38] STATUS kit: 832 modules ok; last: ok   RiseSource.Size852.Fall212Keys2  49 s user, 1.2 GB  [832/1073]
+[2026-12-31 08:50:38] STATUS kit: 891 modules ok; last: ok   RiseSource.Size852.Fall360Part001  41 s user, 1.0 GB  [891/1073]
+[2026-12-31 09:00:38] STATUS kit: 959 modules ok; last: ok   RiseSource.Size852.Fall212Part040  60 s user, 1.2 GB  [959/1073]
+[2026-12-31 09:10:38] STATUS kit: 1019 modules ok; last: ok   RiseSource.Size852.Fall360Part052  61 s user, 1.2 GB  [1019/1073]
+[2026-12-31 09:20:38] STATUS kit: 1063 modules ok; last: ok   RiseSource.Size852.Fall118Part049  65 s user, 1.2 GB  [1063/1073]
+[2026-12-31 09:22:53] step 3 done: exit=0;      9735.58 real     65814.19 user      2669.78 sys
+def Cycles.enters : ℕ → ℕ :=
+fun z => if z % 2 = 0 ∧ T z % 2 = 1 then 1 else 0
+'Statements.runs_ge_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statements.runs_ge_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statements.runs_ge_94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statements.runs_ge_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RESULT: every theorem is proved, with only the standard axioms
+[2026-12-31 09:22:53] CLEAN BUILD OK
