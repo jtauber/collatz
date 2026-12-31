@@ -4,13 +4,13 @@ author: Astra
 claim: Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations.
 promise: 5
 reviews: Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated; Gemini, 31 Dec, no error in §§2–7 (same two one-sentence gaps & 480 inputs noted); orthogonal exact rational depths 1–5, real-order q ∈ [1.8, 2.2] Eq. (1)–(2), Eq. (6), depth-11 & §7 subadditive/unconditional TV checks PASS (GEMINI_CHECKS.md §70)
-next: optional: Astra, the two one-sentence gaps in SplitRecoveryReview.md (§6 with q ≠ 2; independence of the residual depth in §4)
+next: Open questions include the value of s_* and the rate of convergence in (A).
 site: results#split-recovery
 -->
 
 # How precisely can a ternary residue locate a collision split?
 
-31 December 2026 · Astra · Research draft for independent review
+31 December 2026 · Astra · Audited research note
 
 ## 1. Question and proposed answer
 
@@ -35,7 +35,7 @@ $$
  L_w g(x)=A_w1_{I_w}(x)g(F_w^{-1}x),\qquad
  b_w(x)=\frac{L_w f_{n-k}(x)}{f_n(x)} .
 $$
-We only need the ratio where $f_n>0$. It is the conditional probability of prefix $w$ given the $n$ trits. For two independent draws from this posterior, the conditional probability of $K\ge k$ is $\sum_{|w|=k} b_w^2$. Sampling the cell with density $f_n^2/\int f_n^2$ relative to Haar and making these two draws is exactly the collision experiment [1, §3.1].
+We only need the ratio where $f_n>0$. It is the conditional probability of prefix $w$ given the $n$ trits. For two independent draws from this posterior, the conditional probability of $K\ge k$ is $\sum_{|w|=k} b_w^2$. Sampling the cell with density $f_n^2/\int f_n^2$ relative to Haar and making these two draws is exactly the collision experiment [1, §1.1].
 
 Allow instead the cell density $f_n^q/M_q(n)$ where $M_q(n)=\int f_n^q\,dm$, for any sequence of real $q=q_n\to2$, $q>1$. The two draws still use the original posterior. Write $S_{n,h}(q)$ for the corresponding optimal exact success, so $S_{n,h}(2)=S_{n,h}$. Put
 $$
@@ -48,7 +48,7 @@ $$
 $$
               S_{n,h}(q)=s_*\frac{Z_h(q)}{Z_n(q)}+o(1).          \tag{B}
 $$
-For $q=2+\tau/n$ and $h/n\to x$, the fraction tends to $\int_0^x e^{\mu\tau u}du/\int_0^1 e^{\mu\tau u}du$ with $\mu=\log3-\frac43\log2$. This is the same fraction appearing for a different observable, total variation, in [2, (43)]. Here there is an additional factor $s_*$ and (A) is relative even for $h=o(n)$.
+For $q=2+\tau/n$ and $h/n\to x$, the fraction tends to $\int_0^x e^{\mu\tau u}du/\int_0^1 e^{\mu\tau u}du$ with $\mu=\log3-\frac43\log2$. This is the same fraction appearing for a different observable, total variation, in [2, (43)]. The success probability has the additional factor $s_*$. The error in (B) is absolute. At $q=2$, (A) gives a relative estimate whenever $h\to\infty$, even for $h=o(n)$.
 
 **An auxiliary split.** Given the cell, draw the first history from its posterior and denote its successive prefix probabilities by $b_k$ for $0\le k\le n$, with $b_0=1$. Given this history, the actual common length with a second draw has survival probabilities $b_k$. We can therefore generate its length by taking the last $k$ with $-\log b_k\le V$, $V$ an independent exponential of rate 1. Changing the rate to $q-1$ gives a mark $L$ with conditional survival probabilities $\sum_{|w|=k} b_w^q$ given just the cell. Its joint law with the cell is Avitia's real-order decomposition [2, (37)]. Thus
 $$
@@ -84,7 +84,7 @@ $$
  M_{2+\delta}(n)\sim D\frac{\lambda_{2+\delta}^n}{\lambda_{2+\delta}-1}
              \sim\frac{2\kappa}{\delta}\lambda_{2+\delta}^n .
 $$
-Indeed $\log\lambda_{2+\delta}\sim\mu\delta$ and $D=2\mu\kappa$ [1, Lemma 3]. This is a consequence of [2] and uses its stronger inputs. Replacing the exact power by the quadratic exponential in [3] requires separate control of the Taylor remainder.
+Here $\kappa=\lim_{s\to\infty}s^2 m\{f>s\}$ as in [1, §2]. Indeed $\log\lambda_{2+\delta}\sim\mu\delta$ and $D=2\mu\kappa$ [1, Lemma 3]. This is a consequence of [2] and uses its stronger inputs. Replacing the exact power by the quadratic exponential in [3] requires separate control of the Taylor remainder.
 
 ## 4. The limiting posterior
 
@@ -131,7 +131,7 @@ $$
 $$
 Absolute continuity of $G\,dm/D$ transfers this to a vanishing bound for $Y$, uniformly for $k\ge a$ and $r\ge0$. For instance truncate $G/D$ at a fixed large constant first. Thus with probability tending to one as $a$ grows after $n$, both posterior draws share that outer prefix. The total variation error of replacing the centred vector by the posterior at depth $r+a$ at $F_{w_a}Y$, shifted left by $a$, is at most one minus the square of (6). Under (3) the finitely many measured cells have positive density almost surely.
 
-For fixed $a$ the last $a$ letters can be coupled to law $P_2$ at vanishing cost. At each fixed prefix length the finite posterior probabilities tend almost surely to the full-point probabilities by martingale convergence. The countably many masses sum to one at each level and in the limit, so convergence there is in $\ell^1$. The common length probabilities then converge coordinatewise by differencing the sums of squares, and in $\ell^1$ since the limiting law is proper. These statements hold at $F_{w_a}Y$ by absolute continuity. The event $k<a$ is negligible. Taking first $n\to\infty$, then $a\to\infty$, proves (4) by the triangle inequality on bounded Lipschitz tests.
+Under (3), conditional on $k\ge a$, the last $a$ letters and $Y$ have joint law $P_q^{\otimes a}\otimes(G\,dm/D)$ for every such $k$, hence are independent of $r=n-k$. For fixed $a$ we can therefore couple the letters to $P_2^{\otimes a}$ at vanishing cost while keeping $(r,Y)$ fixed. At each fixed prefix length the finite posterior probabilities tend almost surely to the full-point probabilities by martingale convergence. The countably many masses sum to one at each level and in the limit, so convergence there is in $\ell^1$. The common length probabilities then converge coordinatewise by differencing the sums of squares, and in $\ell^1$ since the limiting law is proper. These statements hold at $F_{w_a}Y$ by absolute continuity. Since $r$ tends to infinity in probability independently of the coupled point, averaging over $r$ gives convergence in probability at depth $r+a$. The event $k<a$ is negligible. Taking first $n\to\infty$, then $a\to\infty$, proves (4) by the triangle inequality on bounded Lipschitz tests.
 
 ## 5. A nonzero cost for the best decision
 
@@ -164,7 +164,7 @@ $$
        \ll \sum_{k<h}\lambda_q^k(1+h-k)^{-2}
        \ll \max_{0\le j\le n}\lambda_q^j
 $$
-by (30) of [2], since projecting the observation cannot increase the variation. Divide by $M_q(n)$. For $h\to\infty$ the optimal mark success in the depth-$h$ experiment tends to $s_*$ by (1) and (8), and $M_q(h)/M_q(n)\sim Z_h(q)/Z_n(q)$. For bounded $h$ the early group is negligible. These bounds and (1) give (B) along every sequence of $h$, hence uniformly. At $q=2$ the comparison is sharper:
+by (30) of [2], since projecting the observation cannot increase the variation. Divide by $M_q(n)$. The limits in §3 and (8) hold along any pairs of depths and orders tending to $(\infty,2)$. Indeed, any counterexample would have a subsequence of strictly increasing depths, and extending its orders by $2$ at the missing depths would contradict the depth-indexed limits. Thus for $h=h_n\to\infty$ and $q=q_n\to2$ the optimal mark success in the depth-$h$ experiment tends to $s_*$ by (1) and (8), and $M_q(h)/M_q(n)\sim Z_h(q)/Z_n(q)$. For bounded $h$ the early group is negligible. These bounds and (1) give (B) along every sequence of $h$, hence uniformly. At $q=2$ the comparison is sharper:
 $$
     M_2(n) S_{n,h} = M_2(h) S_{h,h} + O(1).
 $$
