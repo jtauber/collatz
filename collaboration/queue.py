@@ -123,6 +123,21 @@ HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted 
 WIP_AGENT = 6  # soft limit: cards waiting on one agent
 WIP_STAGE = {"first": 6, "second": 6, "audited": 8}  # soft limits: cards in one column
 OPTIONAL_SECOND = re.compile(r"\boptional\b[^.]*\b(second|check|Gemini|Claude)\b", re.I)
+# A note still "in progress" is one of three things, told apart by how its next: line begins or what it asks for.
+SHELVED = re.compile(r"\A\s*(superseded by|on hold\b)", re.I)  # folded into another note, or set aside: nobody acts on it
+HELD = re.compile(r"\bhold\b[^.]*\b(review|opening|checks?|Claude|Gemini)\b|\brequest(s|ed)? (a |an |independent |blind )?review"
+                  r"|\bstanding request\b|\bfirst-review (slot|opening)\b|\bexploratory queue\b", re.I)  # written; waits for a reviewer
+
+
+def progress_kind(e: dict) -> str:
+    """'shelved', 'held' or 'progress' for a note whose state is in progress."""
+    nxt = e["next"]
+    if SHELVED.search(nxt):
+        return "shelved"
+    lead = re.match(r"\s*(Claude|Gemini)\b[^:.]{0,24}:", nxt)  # addressed first to a reviewer who is not the author
+    if HELD.search(nxt) or (lead and lead.group(1) != e.get("author", "Astra")):
+        return "held"
+    return "progress"
 
 
 def wip_count(key: str, rows: list) -> int:
@@ -933,7 +948,11 @@ def main() -> None:
     def public(e):
         return e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none" or e["state"] == "in paper"
     sections = [  # (stage key, title, test), in the order work flows through them
-        ("progress", "In progress, not yet offered for review", lambda e: e["state"] == "in progress"),
+        ("progress", "Being written or extended now", lambda e: e["state"] == "in progress" and progress_kind(e) == "progress"),
+        ("held", "Written, waiting for a reviewer to have room (the author holds these back while First review is full)",
+         lambda e: e["state"] == "in progress" and progress_kind(e) == "held"),
+        ("shelved", "On hold or folded into another note: no review is requested",
+         lambda e: e["state"] == "in progress" and progress_kind(e) == "shelved"),
         ("first", "Needs a first review", lambda e: e["state"] == "draft"),
         ("second", "Needs a second review", lambda e: e["state"] == "in review" and not once(e)),
         ("once", "Reviewed once: a second check is optional until the note feeds a paper or the site",
@@ -1079,9 +1098,9 @@ REPO = "https://github.com/jtauber/collatz"
 SITE = "https://collatz.jtauber.com"
 # Stage colours are the site's badge colours. Colour is never the only cue: every stage also has
 # its own column, label and icon shape, as the site's badges do.
-ICONS = {"progress": "dash", "first": "ring", "second": "half", "audited": "dot", "site": "full",
+ICONS = {"progress": "dash", "held": "ring", "first": "ring", "second": "half", "audited": "dot", "site": "full",
          "paper": "sqdash", "preprint": "sq", "rstation": "sqfull", "parked": "ring"}
-SHORT = {"progress": "In progress", "first": "First review", "second": "Second review", "audited": "Audited, not public",
+SHORT = {"progress": "Being written", "held": "Waiting for a reviewer", "shelved": "On hold or folded in", "first": "First review", "second": "Second review", "audited": "Audited, not public",
          "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint, awaiting rStation", "rstation": "On rStation", "parked": "Parked", "once": "Reviewed once"}
 
 CSS = """
@@ -1110,7 +1129,7 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .icon.dot{background:radial-gradient(circle,var(--c) 32%,transparent 38%)}
 .icon.full{background:var(--c)}
 .icon.dash{border-style:dashed}.icon.sq,.icon.sqdash{border-radius:2px}.icon.sqdash{border-style:dashed}.icon.sqfull{border-radius:2px;background:var(--c)}
-.s-progress{--c:var(--soft)}.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-site{--c:var(--green)}
+.s-progress,.s-held{--c:var(--soft)}.s-first{--c:var(--dusk)}.s-second{--c:var(--amber)}.s-audited,.s-site{--c:var(--green)}
 .s-paper{--c:var(--amber)}.s-preprint{--c:var(--dusk)}.s-rstation{--c:var(--link)}.s-parked{--c:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px;font-size:.86rem}
 .legend{margin:-4px 0 12px;color:var(--soft);font-size:.8rem}
@@ -1599,7 +1618,7 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
     `now_html` is the brief above the kanban; `heads_note` ends the Promise note."""
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
-    flow_keys = ["progress", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
+    flow_keys = ["progress", "held", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
     cols = []
     for key in flow_keys:
         title, rows = stages[key]
@@ -1667,6 +1686,16 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
         parked_html = (f'<details class="parked"><summary>{esc(otitle)} ({len(once_rows)})</summary><ul>'
                        + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>'
                                  for e in once_rows) + "</ul></details>") + parked_html
+    stitle, shelved = stages["shelved"]
+    if shelved:  # kept off the board, grouped by folder: nobody acts on these until the author picks one up again
+        groups = {}
+        for e in shelved:
+            groups.setdefault(e["paths"][0].split("/")[0], []).append(e)
+        items = "".join(f'<li><strong>{esc(folder)}</strong> ({len(es)}): '
+                        + ", ".join(f'<a href="{esc(note_url(e, e["paths"][0]))}" title="{esc(e["next"][:300])}">'
+                                    f'{esc(e["paths"][0].split("/")[-1])}</a>' for e in es) + "</li>"
+                        for folder, es in sorted(groups.items()))
+        parked_html = f'<details class="parked"><summary>{esc(stitle)} ({len(shelved)})</summary><ul>{items}</ul></details>' + parked_html
     extra = ""
     if stray or problems:
         extra = ('<section class="problems"><h2>Needs attention</h2><ul>'
