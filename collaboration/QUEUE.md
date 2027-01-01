@@ -31,14 +31,14 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (2)
+### Gemini (3)
 
 - [`ternary-entrances/delays.md`](ternary-entrances/delays.md) (first review): Gemini: first review (check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7); Claude takes the second
 - [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) (first review): Gemini: first review (the interval cover, the necessity test on all dates, the extension to unbounded levels; check the three gaps and the missing classes in §6 by a separate inverse search); Claude takes the second
+- [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) (second review): Gemini: independent second review of boundary.md (body 6b8f5d82c940), without reading TernaryBoundaryReview.md
 
-### Claude (9)
+### Claude (8)
 
-- [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) (first review): Claude: first review running (check the change to gap scales, the conditional prefix argument and the uniform inversion at unvisited levels); Gemini takes the second
 - [`astra-31/synchronised.md`](astra-31/synchronised.md) (audited, not public): Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
@@ -56,23 +56,23 @@ When free (8, blocking nothing):
 
 - [`arithmetic-exits/arithmetic.md`](arithmetic-exits/arithmetic.md) (on the site): Editorial clarifications after ArithmeticReview.md. The new sharp cap ratios in depth_five.md are a separate draft for review.
 
-## In progress, not yet offered for review (1)
+## In progress, not yet offered for review (0)
 
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
-| [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) | A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership. | 5 | none | Check the last unrestricted comparison in §2, the direction of the predecessor argument in §3, the loss from delays.md and the nonuniform constants in §5. | – | no | none |
+None.
 
 ## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) | Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry. | 5 | none | Claude: first review running (check the change to gap scales, the conditional prefix argument and the uniform inversion at unvisited levels); Gemini takes the second | Claude | no | none |
-| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | none | Gemini: first review (check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7); Claude takes the second | Gemini | no | none |
-| [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) | Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples. | 4 | none | Gemini: first review (the interval cover, the necessity test on all dates, the extension to unbounded levels; check the three gaps and the missing classes in §6 by a separate inverse search); Claude takes the second | Gemini | no | none |
+| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | none | Gemini: first review (check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7); Claude takes the second | Gemini | yes | none |
+| [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) | A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership. | 5 | none | Check the last unrestricted comparison in §2, the direction of the predecessor argument in §3, the loss from delays.md and the nonuniform constants in §5. | – | yes | none |
+| [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) | Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples. | 4 | none | Gemini: first review (the interval cover, the necessity test on all dates, the extension to unbounded levels; check the three gaps and the missing classes in §6 by a separate inverse search); Claude takes the second | Gemini | yes | none |
 
-## Needs a second review (0)
+## Needs a second review (1)
 
-None.
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) | Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry. | 5 | Claude (TernaryBoundaryReview.md), first review of body 6b8f5d82c940, no error: (4) exact at every level for three whole octaves, §6 counts reproduced independently (34,755 / 53,269 / 55,114), (6) in the gap variable, the necessity test and the arcsin limit (3) all check | Gemini: independent second review of boundary.md (body 6b8f5d82c940), without reading TernaryBoundaryReview.md | Gemini | yes | none |
 
 ## Audited or conditional, not yet on the site (4)
 

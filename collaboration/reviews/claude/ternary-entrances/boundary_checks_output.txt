@@ -1,0 +1,8 @@
+(4) exact at every integer level, all odd starts in (2^11, 2^12]: 9027 (start, level) cases
+(4) exact at every integer level, all odd starts in (2^15, 2^16]: 188428 (start, level) cases
+(4) exact at every integer level, all odd starts in (2^17, 2^18]: 842899 (start, level) cases
+§6 at Y = 2^18, H = 2^9: 65536 starts; constant majority 34755, remaining-clock rule 53269, best rule 55114
+at 2^60, r = 0.25: corr(R_L, G_L) = 0.469 vs sqrt r = 0.500; var R_L = 5.82 vs sigma^2 r = 6.99; rule success 0.675 vs limit 0.667
+at 2^60, r = 0.50: corr(R_L, G_L) = 0.684 vs sqrt r = 0.707; var R_L = 12.59 vs sigma^2 r = 13.99; rule success 0.749 vs limit 0.750
+at 2^60, r = 0.75: corr(R_L, G_L) = 0.855 vs sqrt r = 0.866; var R_L = 19.50 vs sigma^2 r = 20.98; rule success 0.834 vs limit 0.833
+PASS
