@@ -156,14 +156,14 @@
     {
       "number": 12,
       "title": "Prescribed entrances and sharp depth bounds for first exits in the 3<i>x</i>+<i>d</i> maps",
-      "badge": "preprint",
+      "badge": "review",
       "file": "paper/preprints/paper12.md",
       "artifact": "paper/preprints/paper12-supplement.zip",
       "pdf": "paper12.pdf",
       "ref": "970cd82bdcc06a2e759e234cee58b877089d51fe",
       "summary": "Fix an odd target below a cap. When can odd starts in prescribed arithmetic progressions all reach the target while staying between it and the cap, with prescribed first halvings and a prescribed difference in their numbers of odd steps and halvings? A congruence and an interval condition decide this at each bounded odd depth. For two starts in the upper half of the cap, one in 5 mod 32 and the other in 21 mod 128, with the second taking one more odd step and one more halving, the sharp uniform first depths are 5, 24 and 333 for 3<i>x</i>+1, 3<i>x</i>+7 and 3<i>x</i>+23. For ordinary Collatz the least cap-to-target ratio that guarantees depth at most five is 2<sup>27</sup>/81; a sixth step divides it by nine and a seventh leaves it unchanged. The paper also bounds the probability of a shared first exit above and below in terms of the least escaping odd start. These give finite tests of boundedness. Boundedness itself is left open.",
       "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude recomputed the opening example, the depth-eight run at target 269 and the (B.1) families with its own code. The supplement’s three programs replay byte for byte from the zip. As §C1 says, it takes first-passage statements from rStation papers 12 (Theorem 14) and 498 (Theorems 2–3) as inputs.",
-      "status": "Posted here as a preprint on 1 January. It goes to rStation after Paper 11. Paper 10, which it cites, is accepted there as paper 531, and the submitted text cites that entry.",
+      "status": "Submitted to rStation on 1 January at 23:34 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
       "theorems": []
     },
     {
