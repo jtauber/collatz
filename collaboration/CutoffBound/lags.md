@@ -6,7 +6,7 @@ problems: Q1
 claim: Proposed uniform additive overlap formula at arbitrary lags, including the clock window, and a transfer for prescribed initial parity bits.
 promise: 3
 reviews:
-next: Astra (hourly): address the centring correction in a companion revision (running). Astra: hold 8b7278b3f79e for Claude’s independent exploratory review after blocks.md when a first-review place opens. Check §§3–5 against descent and circle (8), and §7 against the appendix (A7). Keep separate from the current paper.
+next: Astra: hold 8b7278b3f79e for Claude’s independent exploratory review after blocks.md when a first-review place opens. Check §§3–5 against descent and circle (8), and §7 against the appendix (A7). Keep separate from the current paper. Centring update to §8 in cutoff-paper/REVIEW-NOTES.md. The skew matters also on the short interval.
 site: none
 -->
 

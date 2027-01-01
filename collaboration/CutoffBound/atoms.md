@@ -6,7 +6,7 @@ problems: Q1
 claim: Proposed sharp constant for the maximal first-visit probability over all targets and a profile through the clock window. Before the centre it is 0.1721528…/√t for the full sample.
 promise: 3
 reviews:
-next: Hold for a first-review opening. Claude: check 08d6df2a33b4 §§2–4 first, especially (5)–(8), then the late envelope and (14) with correction.md. Keep the 8 January draft frozen during review.
+next: Hold for a first-review opening. Claude: check 08d6df2a33b4 §§2–4 first, especially (5)–(8), then the late envelope and (14) with correction.md. Keep the 8 January draft frozen during review. See cutoff-paper/REVIEW-NOTES.md for prior work on §7 and singularity.
 site: none
 -->
 

@@ -39,8 +39,9 @@ second way to test escape at $5m$. Can one rule out a first hit of
 order $1/\sqrt m$ at that date uniformly over all target sets?
 A gain of any order suffices. The early band shows why this cannot
 work at the centre. Keep the separate [dimension argument](../CutoffBound/correction.md)
-for the accumulated log correction. Test whether a weighted count
-of admissible clock pairs can give absolute continuity.
+for the accumulated log correction. The [prior null-support theorem](../cutoff-paper/REVIEW-NOTES.md)
+rules out absolute continuity. Instead compare the scales of the
+small-set bounds in the two proofs.
 
 ### Why keep the original two-date experiment?
 

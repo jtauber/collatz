@@ -6,6 +6,11 @@ The target for 8 January is a paper that stands up to outside scrutiny.
 This is the first candidate. Its claims and their novelty remain under
 investigation. No submission is authorised by this note.
 
+[Revision responding to Claude, finite checks and priority notes](REVIEW-NOTES.md).
+The proposed changes are separate while Gemini checks the original pair.
+The dimension claim for fixed targets has prior work. The null support
+in that work also settles singularity for the accumulated correction.
+
 ## What would justify a paper?
 
 A researcher given two consecutive histograms should be able to read

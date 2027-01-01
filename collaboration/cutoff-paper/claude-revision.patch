@@ -1,0 +1,106 @@
+--- a/collaboration/cutoff-paper/manuscript.md
++++ b/collaboration/cutoff-paper/manuscript.md
+@@ -72,7 +72,12 @@
+ The polynomial is in the value of the start. No bound on a divergent
+ orbit is assumed.
+ 
+-For example, at $t=5m$ the limiting unmatched fraction is $d_\infty$.
++For example, at $t=10m$ the limiting unmatched fraction is $d_\infty$.
++The same is true at $5m$, but there the Gaussian tail in (1)
++is still about $0.41$ at $m=100$ and $0.25$ at $m=1000$.
++At $10m$ that tail is below $0.003$ already at $m=20$.
++These are values of the limiting profile, with no bound on
++the finite-sample error.
+ Subtracting the unmatched fraction and the observed mass at $1,2$ from
+ one gives a limit of $\sum_{C\ne\{1,2\}} d_C$. By positivity in §2 the
+ two limits vanish precisely when all orbits are bounded and when there
+@@ -226,8 +231,16 @@
+ 
+ **Choice of the shifts.** Take $\nu\ge1$ with
+ $\|k/\alpha\|_{\mathbb R/\mathbb Z}\gg k^{-\nu}$ for positive $k$,
+-by a finite irrationality measure as in [descent §4](../ternary-entrances/descent.md)
+-(applied to $k\log 2-a\log 3$). Put $Q=\lfloor m^{1/8}\rfloor$.
++by the linear forms theorem of A. Baker and G. Wüstholz,
++[*Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19),
++J. reine angew. Math. **442** (1993), 19–62. Indeed with $a$ the
++nearest integer to $k/\alpha$, the real form $k\ln2-a\ln3$ is
++nonzero by unique factorisation, the bases are fixed and
++$\max(3,k,|a|)\ll k$. The theorem bounds the logarithm of its
++absolute value below by $-O(\ln(2k))$. Divide the form by $\ln3$.
++We use this power bound here and in [descent §4](../ternary-entrances/descent.md)
++for the power errors of §2 and Theorem 2. Irrationality alone
++would give no such quantitative conclusion. Put $Q=\lfloor m^{1/8}\rfloor$.
+ The largest gap among the first $Q$ multiples of $r/\alpha$ modulo
+ one is $O(rQ^{-1/\nu}+Q^{-1})$. Indeed a reduced Dirichlet
+ approximant $a/d$ has $d\le Q$ and $|dr/\alpha-a|\le1/Q$,
+@@ -304,6 +317,38 @@
+ (1) from (7). For $t<m$, periodic mass is at most its value at
+ $\lceil m\rceil$, which tends to zero. The deficit $D_N(t)$ is at
+ least its value there, which tends to one. This proves Theorem 1.
++
++**What to expect at finite sizes.** Put $a=\nu_t(1)$, $b=\nu_t(2)$
++and $w=\nu_t(4)$. Let $J$ be the overlap off $\{1,2\}$ between
++the two dates, including any other cycles. Then exactly
++$$
++ D_N(t)=1-a-b+(a-b)_++(b-a-w)_+-J .
++$$
++Indeed the next two masses are $b,a+w$. Thus even when $J=0$ the
++unmatched fraction can exceed the mass off the known cycle.
++Slow balancing of the two vertices matters. For example, among
++the 13,108 starts at $m=16$, [exact enumeration](finite.txt)
++at $t=80$ gives 5,031 off the cycle and 659 extra unmatched on it.
++At $t=160$ the corresponding counts are 123 and 586. The two-count
++contrast of (9) is then negative, $-504/13108$, despite a positive
++distance. Its error is additive.
++
++The arrival distribution itself can be skewed. For orientation
++only, the inverse Gaussian first-passage model has cdf
++$$
++ I(t,h)=\Phi(r(x-1))+e^{2r^2x}\Phi(-r(x+1)),\quad
++ x=t/(ch),\qquad r=2h/(\alpha\sqrt t).
++$$
++Here $h=m+(4\ln(5/4)-1)/\ln2$ includes the mean log displacement
++in our starting interval. The model median is
++$ch-s^2/(2c)+o(1)$ as $h\to\infty$. Indeed at $t=ch+v$ for
++bounded $v$ the two terms sum to $1/2+
++(v+s^2/(2c))/(s\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
++expansion. The skew alone shifts this median about 7.29 dates.
++At $m=18,t=87$ the observed mass at 1 and 2 combined is 0.569,
++compared with 0.503 for $G_m$ and 0.590 for this model.
++Neither the model nor a fixed correction to the centre follows
++from (1).
+ 
+ ## 6. The rate remembers every bounded start
+ 
+@@ -377,7 +422,7 @@
+ 
+ Even a single logarithmic Fourier mode detects boundedness. Write
+ $f(y)=\exp(2\pi i\log_3 y)$ and $w=\log_3(3/2)<1/2$. For
+-$N=2^m$ and $t=5m$,
++$N=2^m$ and $t=10m$,
+ $$
+  |1-f(2)^{-1}|\cos(\pi w)\,d_\infty-o(1)
+  \ \le\ \left|\mathbb E f(T^tX)-\mathbb E f(T^{t+1}X)\right|
+@@ -404,7 +449,7 @@
+ The power saving on the short-cycle rotation in (6) is independent
+ of a polynomial delay assumption. That assumption enters only in
+ §6 to control the remaining bounded population. Establishing
+-$D_{2^m}(5m)=o(1)$ would suffice for boundedness. Asking for an
++$D_{2^m}(10m)=o(1)$ would suffice for boundedness. Asking for an
+ inverse power from the outset would additionally require a
+ polynomial delay bound.
+ 
+--- a/collaboration/cutoff-paper/shifts.md
++++ b/collaboration/cutoff-paper/shifts.md
+@@ -343,7 +343,10 @@
+ $\sqrt m$. Truncate to finitely many components, take their disjoint
+ coordinate tests together, then let the omitted mass decrease to zero.
+ Thus $D(5m,m)\to d_\infty$, also for $a=0$. This particular deduction
+-needs no numerical product estimate.
++needs no numerical product estimate. The proof works unchanged
++at $10m$ and $11m$. At $5m$ the Gaussian argument is only
++$(5-c)\sqrt m/s$ with $s$ as in the main text, so convergence
++in this example can be slow.
+ 
+ ## F. How close can the best return be?
+ 
