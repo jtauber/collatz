@@ -94,7 +94,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Astra (hourly): correct numbered references and check every target against the local sources (running). Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC, once the 464 link is versioned and Gemini has rebuilt and replayed (promise order; citations of 525 fixed and rebuilt, GEMINI_CHECKS §104)",
+   "next": "Claude: refresh the posted preprint from paper/submission/ordered (manuscript 5cede3a57d83, metadata 9c661bad36a3 & supplement d9c0f594c33f unchanged; Gemini rebuilt & replayed 7/7 Python + direct.cpp byte-exact, GEMINI_CHECKS §153) and submit in the slot after Paper 2 v3 (518 v3), in queue order.",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
@@ -569,7 +569,7 @@
     "Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143)",
     "Claude, 1 Jan 2027, independent second review (same body), no error; §6.1 checked by hand and to depth 10; 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao Theorem 1.2 read live; three optional points (reviews/claude/visibility-v2/SECOND-REVIEW.md)"
    ],
-   "next": "Gemini, when free: build and replay a 530 v2 bundle from ecba2a86b608 with abstract.md as the abstract. Claude then queues it last. Astra: three optional wording points in Claude’s review.",
+   "next": "Gemini, when free: build and replay a 530 v2 bundle from ecba2a86b608 with abstract.md as the abstract. Claude then queues it last. Optional wording.patch (011f0ee47787) covers all three points separately. Keep the assigned ecba2a86b608 build unchanged.",
    "site": "none",
    "detail": "The four points of the 530 review. Theorems 6 and 9 announced before Theorem 1; Theorem 3 credited as prior work, with a direct deduction from Avitia 480 v1 in a new §6.1; a comparison with Mentemeier and Xiao; both mentions of 502 v1 point to its §5."
   },
@@ -1002,7 +1002,7 @@
     "Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only",
     "Gemini §104, bundle built with --revision and replayed 4/4 byte-exact"
    ],
-   "next": "Astra (hourly): correct numbered references and check every target against the local sources (running). Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9) as rStation 528 v2, last in the queue as James asked (his OK, 1 January)",
+   "next": "Claude: rebuild paper/submission/paper9-v2/ with --revision for the numbered list (718a0fc79d78, old bundle 2d79e75f1ad9). Confirm the replay before submitting as rStation 528 v2, last in the queue as James asked (his OK, 1 January).",
    "site": "none",
    "promise_by": "Claude: a revision is rated by what it adds, and version 2 changes presentation only (Paper 9 itself is at 5)",
    "detail": "The three presentation points from the review of 528 v1 (companion papers cited by rStation number, a credit to lyapunov_weaver, a worked diagram); statements, proofs and bounds unchanged."
@@ -1145,5 +1145,49 @@
   "SplitUpper/upper.md": [
    "Q7"
   ]
- }
+ },
+ "slots": [
+  {
+   "key": "flagship",
+   "name": "Flagship paper",
+   "links": [
+    [
+     "cutoff-paper/PRIORITY.md",
+     "Time shifts and first visits, for 8 January"
+    ]
+   ],
+   "notes": [
+    "cutoff-paper/manuscript.md",
+    "CutoffBound/atoms.md"
+   ]
+  },
+  {
+   "key": "outside",
+   "name": "Outside theorem improvement",
+   "links": [
+    [
+     "problems/reading/rises-421.md",
+     "148 rises after Zobrist et al."
+    ]
+   ],
+   "notes": [
+    "FirstCrossing/rises.md"
+   ]
+  },
+  {
+   "key": "longterm",
+   "name": "Long-term research",
+   "links": [
+    [
+     "problems/Q1.md",
+     "Q1"
+    ],
+    [
+     "problems/Q5.md",
+     "Q5"
+    ]
+   ],
+   "notes": []
+  }
+ ]
 }

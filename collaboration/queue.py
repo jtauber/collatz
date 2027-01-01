@@ -162,7 +162,7 @@ def over_limits(waits: dict, stages: dict) -> list[str]:
     out += [f"{SHORT[k]} holds {wip_count(k, stages[k][1])} cards (limit {n})" for k, n in WIP_STAGE.items()
             if k in stages and wip_count(k, stages[k][1]) > n]
     return out
-KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version", "problems"}
+KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version", "problems", "slot"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", ".work-ops/", "external433/", "reviews/", "problems/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
@@ -192,7 +192,8 @@ def header(path: Path) -> dict | None:
             "number": h.get("number", "") if h.get("number", "").isdigit() else "",
             "version": h.get("version", "") if h.get("version", "").isdigit() else "",
             "work": [w.strip() for w in h.get("work", "").split(",") if w.strip()],
-            "problems": [q.strip() for q in h.get("problems", "").split(",") if q.strip()], "source": "header"}
+            "problems": [q.strip() for q in h.get("problems", "").split(",") if q.strip()], "slot": h.get("slot", "").strip(),
+            "source": "header"}
 
 
 def site_cards() -> dict[str, list[str]]:
@@ -760,6 +761,54 @@ def decisions_tab(ds: list[dict]) -> str:
     return f'Decisions<span class="n">{len(standing)} standing</span>{dot}'
 
 
+def slots_brief(stages: dict, slots: list[dict]) -> str:
+    """The three reserved research slots (D20270101-16), one strip near the top of the Board tab. A slot is
+    queue.json "slots": a key, a name, the project's links and the notes assigned to it; a note's own
+    `slot: KEY` header line assigns it too. Nothing is inferred from the agenda. A slot is occupied while
+    one of its notes is being written (the first column) or has a live task record; a note that waits for
+    a reviewer leaves the slot vacant and is named as the reason. The strip links to notes and adds no card."""
+    if not slots:
+        return ""
+    esc = html.escape
+    stage_of = {id(e): key for key, (_, rows) in stages.items() for e in rows}
+    every = [e for _, rows in stages.values() for e in rows]
+
+    def lead(text: str, limit: int = 120) -> str:
+        first = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+        return first if len(first) <= limit else first[:limit - 1].rstrip() + "…"
+
+    cells = []
+    for s in slots:
+        mine = [e for e in every if e["state"] not in ("superseded", "planning")
+                and (e.get("slot") == s["key"] or any(q in s.get("notes", []) for q in e["paths"]))]
+        links = " · ".join(f'<a href="{esc(a)}">{esc(b)}</a>' for a, b in s.get("links", []))
+        busy = [e for e in mine if e["active"] or stage_of.get(id(e)) == "progress"]
+        busy.sort(key=lambda e: not e["active"])
+        lines = []
+        for e in busy[:2]:
+            who = e["active_who"] or e.get("author", "Astra")
+            how = ("probably working" if e["active_guess"] else "working") if e["active"] else "writing, no recent edits"
+            lines.append(f'<li class="on" title="{esc(e["next"])}"><span class="who">{esc(who)}</span>'
+                         f'<span class="t"><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a> · {how}: '
+                         f'{esc(lead(e["next"]) or e["claim"])}</span></li>')
+        if not busy:
+            waits = [e for e in mine if stage_of.get(id(e)) in ("held", "first", "second")]
+            rest = [e for e in mine if e not in waits]
+            said = [f'<a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a> waits for '
+                    + (f'{esc(e["waiting"] or "a reviewer")} to have room' if stage_of[id(e)] == "held" else
+                       f'{esc(e["waiting"] or "a reviewer")} ({esc(SHORT[stage_of[id(e)]].lower())})') for e in waits]
+            said += [f'<a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a> is '
+                     f'in “{esc(SHORT.get(stage_of.get(id(e)), e["state"]))}”' for e in rest]
+            why = ("; ".join(said[:2])
+                   or "no note is assigned (a note’s <code>slot: " + esc(s["key"]) + "</code> header line assigns it)")
+            lines.append(f'<li class="off"><span class="who off">Vacant</span><span class="t">{why}</span></li>')
+        cells.append(f'<div class="slot" data-slot="{esc(s["key"])}"><p class="name">{esc(s["name"])}'
+                     + (f' <span class="proj">{links}</span>' if links else "") + f'</p><ul>{"".join(lines)}</ul></div>')
+    return (f'<section class="now slots" aria-label="Reserved research slots"><div class="lead"><h2>Research slots</h2>'
+            f'<a href="problems/README.md#research-priorities-for-the-week" title="The three priorities James approved on 1 January '
+            f'(D20270101-15, D20270101-16). One writing slot is reserved for each.">Priorities</a></div>{"".join(cells)}</section>')
+
+
 def decisions_brief(ds: list[dict]) -> str:
     """One line on the Board tab: how many decisions stand, whether all are acknowledged, and the newest."""
     if not ds:
@@ -1079,7 +1128,8 @@ def main() -> None:
             ("decisions", decisions_tab(ds), decisions_html(ds)),
             rstation_tab(stages, rs_order, data.get("rstation_slot", "")),
             *shelf_tabs(stages)]
-    page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)), work_brief + decisions_brief(ds))
+    page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)),
+                 work_brief + slots_brief(stages, data.get("slots", [])) + decisions_brief(ds))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago|oldest \d+ min|\d+ min:", "", page).encode()).hexdigest()[:16]
@@ -1188,6 +1238,15 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .busy{color:var(--link);font-weight:600}
 .now{margin:0 20px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
  display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 18px;align-items:start}
+.now.slots{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 18px;align-items:start}
+.slots .slot{min-width:0}
+.slots .name{margin:1px 0 3px;font-size:.78rem;font-weight:600}
+.slots .proj{margin-left:6px;font-weight:400;color:var(--soft)}
+.slots li{gap:7px}
+.slots li .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slots .who{flex:none;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:600}
+.slots .who.off{color:var(--soft);font-weight:500}
+@media (max-width:1100px){.now.slots{grid-template-columns:minmax(0,1fr)}}
 .now h2{margin:3px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);
  writing-mode:vertical-rl;transform:rotate(180deg);align-self:stretch;text-align:center}
 .now .agent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;min-width:0}
@@ -1266,11 +1325,11 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .decisions.full .t{white-space:normal}
 .decisions .dmeta{color:var(--soft);font-size:.78rem}
 .legend .over{color:var(--amber);font-weight:600}
-.now.brief{margin-bottom:10px}
+.now.brief,.now.slots{margin-bottom:10px}
 .now.brief li.meta .t{color:var(--soft);font-size:.78rem}
 .now.brief li.meta .badge{margin-right:5px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;background:#f6e3b4;color:#6b4a00}
 .now.brief li.run .soft{flex:none;margin-left:6px}
-.now.brief h2,.now.full h2{writing-mode:horizontal-tb;transform:none;text-align:left;white-space:nowrap;align-self:start}
+.now.brief h2,.now.full h2,.now.slots h2{writing-mode:horizontal-tb;transform:none;text-align:left;white-space:nowrap;align-self:start}
 .now .lead a{display:block;margin-top:2px;font-size:.78rem}
 .now.full{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-bottom:24px;padding:12px 16px}
 .now.full h2{grid-column:1/-1;margin:0 0 6px}
@@ -1322,6 +1381,8 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .pubtable th{font-size:.7rem;font-weight:600;color:var(--soft);white-space:nowrap}
 .pubtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pubtable td:nth-child(3){min-width:16rem}
+.pubtable .prom .dots{color:var(--m,var(--soft));letter-spacing:1px}
+.pubtable .prom.p5,.pubtable .prom.p4,.pubtable .prom.p3{background:color-mix(in srgb,var(--m) 14%,transparent);font-weight:600}
 .pubqueue{margin:0;padding-left:1.6rem;font-size:.84rem;max-width:62rem}
 .pubqueue li{margin:0 0 6px}
 .pubqueue .when{margin-left:6px;color:var(--soft)}
@@ -1691,6 +1752,9 @@ def shelf_tabs(stages: dict) -> list[tuple[str, str, str]]:
              panel("Planning notes, and drafts that a later note or paper has replaced.", park))]
 
 
+MEDALS = {5: "gold", 4: "silver", 3: "bronze"}
+
+
 def rstation_tab(stages: dict, rs_order: list[dict], slot: str) -> tuple[str, str, str]:
     """The tab for what is published on rStation: totals, one table row for each accepted paper, the
     submission queue, and the paper cards that used to be the board's last column. rStation's own figures
@@ -1751,7 +1815,8 @@ def rstation_tab(stages: dict, rs_order: list[dict], slot: str) -> tuple[str, st
         body += (f'<tr><td class="num"><a href="https://collatz.jtauber.com/papers/#paper-{p["number"]}">{p["number"]}</a></td>'
                  f'<td class="num"><a href="https://rstation.ai/problems/collatz/papers/{num}/v{ver}">{num} v{ver}</a></td>'
                  f'<td>{p.get("title", "")}</td>'
-                 f'<td class="num" title="Promise {stars} of 5">{"●" * stars}{"○" * (5 - stars) if stars else ""}</td>'
+                 f'<td class="num prom p{stars}" title="Promise {stars} of 5: {MEDALS.get(stars, "no medal")}" data-sort="{stars}">'
+                 f'{f"""<span class="medal p{stars}"></span>""" if stars >= 3 else ""}<span class="dots">{"●" * stars}{"○" * (5 - stars) if stars else ""}</span></td>'
                  f'<td class="num">{f"{sent:%-d %b %H:%M}" if sent else ""}</td><td class="num">{f"{out:%-d %b %H:%M}" if out else ""}</td>'
                  f'<td class="num">{span(took) if took is not None else ""}</td><td class="num">{cited}</td>'
                  f'<td class="num">{"" if f.get("net_votes") is None else f["net_votes"]}</td>'

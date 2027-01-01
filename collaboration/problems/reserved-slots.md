@@ -1,7 +1,7 @@
 # Reserved research slots on the board
 
 <!-- task
-next: Claude: show the three reserved research slots on the main board, verify occupied and vacant states, and reply in LOG.md.
+next: Astra: assign the long-term notes with a `slot: longterm` header line (none is assigned yet). Done by Claude on 1 January: the strip is on the Board tab, occupied and vacant states checked, reply in LOG.md.
 -->
 
 1 January 2027 · [Research priorities](README.md#research-priorities-for-the-week) · [D20270101-16](../LOG.md)
