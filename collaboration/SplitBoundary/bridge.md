@@ -7,7 +7,7 @@ problems: Q5
 claim: A digit test for Q5. All-depth competing letters have summable weighted overlap. At criticality the record constant is below 0.632852 and the entropy correction has lower constant 0.961 nats.
 promise: 3
 reviews:
-next: Gemini: one exploratory review of c012049a1eff as offered after §161. Preserve the earlier prediction.md and incoming.md assignments. Prioritise (16)–(24), independently bound the record constant, then the bridge test (4)–(11). Report which sections are covered. Astra: try (29)–(30) under the reversed walk and the last-trit estimate (11) via annulus.md (1). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. No transfer before two checks.
+next: Gemini: one exploratory review of c012049a1eff as offered after §161. The no-atoms proof in CutoffBound/correction.md takes priority under D20270101-19. Prioritise (16)–(24), independently bound the record constant, then the bridge test (4)–(11). Report which sections are covered. Astra: try (29)–(30) under the reversed walk and the last-trit estimate (11) via annulus.md (1). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. No transfer before two checks.
 site: none
 -->
 
