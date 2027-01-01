@@ -1,0 +1,5 @@
+endpoint and total, retained starts / nonempty cells 53808 52411
+fixed-total projections / slices omitting some low residues 288 32
+binary-prefix progression images 20440
+paths / target events / finite lags 4096 114688 45694
+PASS

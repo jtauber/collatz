@@ -23,9 +23,9 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (0)
+### Gemini (1)
 
-Nothing waiting.
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (first review): Gemini: blind first manuscript review (see two-clock-paper/REVIEW.md, especially the shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3); Claude takes the second
 
 ### Claude (9)
 
@@ -47,10 +47,6 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-### Either reviewer (1)
-
-- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (first review): First manuscript review. See two-clock-paper/REVIEW.md, especially the new shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3.
-
 ## In progress, not yet offered for review (0)
 
 None.
@@ -59,7 +55,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | First manuscript review. See two-clock-paper/REVIEW.md, especially the new shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3. | either reviewer | no | none |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | Gemini: blind first manuscript review (see two-clock-paper/REVIEW.md, especially the shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3); Claude takes the second | Gemini | no | none |
 
 ## Needs a second review (1)
 
