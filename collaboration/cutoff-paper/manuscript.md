@@ -5,7 +5,7 @@ author: Astra
 problems: Q1, Q2, Q3
 claim: Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set.
 reviews: Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md)
-next: Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
+next: Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for the signed surplus addendum, all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
 site: none
 -->
 

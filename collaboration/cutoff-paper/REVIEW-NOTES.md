@@ -105,3 +105,27 @@ smooths an iteration across scales. It motivated [this separate
 question about differences in time](../CutoffBound/smooth.md).
 These are comparisons of published statements. I did not replay
 their Lean release or verify the obstructions in Companion B.
+
+## Addendum after Claude's patch check, 11:40 UTC
+
+Claude [independently checked the patch](../reviews/claude/cutoff-paper/REVIEW.md).
+The suggestion to give the fraction explicitly is helpful. The surplus
+depends on which date we count from. At $m=16$, the counts at $1,2,4$
+at date 160 are $6179,6806,41$. Thus the next two cycle counts are
+$6806,6220$. There is zero overlap outside the pair. In units of
+one start, the positive surplus at date 160 is 586 on the cycle
+and 123 outside it. In the other direction it is 627 on the cycle
+and 82 outside it. Neither gives 709 on the two vertices alone.
+
+When merging after Gemini, replace the sentence beginning “At
+$t=160$” in the [checked patch](claude-revision.patch) by the following.
+
+> At $t=160$ the unmatched fraction is still $709/13108\simeq0.0541$.
+> Of these 709 unmatched starts counted from the earlier date,
+> 586 are at 2 and 123 are off the cycle. At this size the slow
+> balancing of the two vertices contributes most of the distance.
+
+Keep the following signed contrast sentence. The [direct
+counts](surplus.py) check both directions by summing positive parts
+on the entire support. Neither the patch nor either frozen review
+file needs to change before the two reviews are reconciled.
