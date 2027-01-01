@@ -35,7 +35,10 @@ def additions(patch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="write only the separate review patch")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--show", action="store_true",
+                       help="send the complete proposed text including section 11 to standard output")
+    modes.add_argument("--write", action="store_true", help="write only the separate review patch")
     opts = parser.parse_args()
     accepted = (PAPER/"manuscript.md").read_text().split("-->\n\n", 1)[1]
     proposal = (PAPER/"high-records.patch").read_text()
@@ -69,14 +72,16 @@ def main():
     assert digest(draft) == "4715207cf6fb"
     test = insert(draft, section)
     assert test.count("**Proposition IV.6.**") == 1
+    assert digest(section) == "e7568ba6d2f2" and digest(test) == "b4a6ada5a7d4"
+    assert test.replace(section, "") == draft
+    verify = runpy.run_path(str(HERE/"prepare.py"))["check_inheritance"]
+    verify(accepted, test, expected_results=14)
     assert "### 11." not in draft and test.count("### 11.") == 1
     assert test.index("### 10. Finite tests") < test.index("### 11.") < test.index("## Open questions")
     assert test.count("**Extending rows.**") == 1
     tags = re.findall(r"\\tag\{([^}]+)\}", test)
     refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", test)
     assert len(set(tags)) == 79 and set(refs) <= set(tags)
-    check = runpy.run_path(str(PAPER.parents[1]/"paper/submission/check_self_refs.py"))
-    assert not check["findings"](test, check["accepted"]())
     patch = "".join("\n" if line==" \n" else line for line in difflib.unified_diff(
         draft.splitlines(True), test.splitlines(True), "a/"+TARGET, "b/"+TARGET))
     assert additions(patch) == section
@@ -85,7 +90,9 @@ def main():
         path.write_text(patch)
     assert path.read_text() == patch
     print(f"review only, section {digest(section)}, test body {digest(test)}, "
-          f"{len(tags)} tags, {len(refs)} equation references")
+          f"{len(tags)} tags, {len(refs)} equation references", file=sys.stderr)
+    if opts.show:
+        sys.stdout.write(test)
 
 
 if __name__ == "__main__":

@@ -162,7 +162,7 @@ def integrated(base):
     return out
 
 
-def check_inheritance(original, full):
+def check_inheritance(original, full, expected_results=13):
     """Check the final text, including the two new equations, after renumbering."""
     def formulas(text):
         parts = re.findall(r"\$\$.*?\$\$|(?<!\\)\$.*?(?<!\\)\$", text, re.S)
@@ -173,7 +173,7 @@ def check_inheritance(original, full):
     assert not links(original) - links(full)
     result = r"(?:Theorem|Proposition) [IV]+\.\d+[a-z]?"
     labels = re.findall(r"\*\*(" + result + ")", full)
-    assert len(labels) == len(set(labels)) == 13 and "Proposition III.2a" in labels
+    assert len(labels) == len(set(labels)) == expected_results and "Proposition III.2a" in labels
     assert set(re.findall(result, full)) == set(labels)
     assert not re.search(r"^\s*\$\s*$", full, re.M)
     check = runpy.run_path(str(PAPER.parents[1]/"paper/submission/check_self_refs.py"))

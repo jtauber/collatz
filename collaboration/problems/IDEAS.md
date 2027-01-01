@@ -369,6 +369,24 @@ whole prefix ending at the first maximum. Both can be obtained from
 the finite first-crossing sums in [the program](../SplitBoundary/entropy.py).
 No new review slot requested.
 
+### The date of the largest saving
+
+[Bridge §§7–9](../SplitBoundary/bridge.md) suggest two uses of
+the **actual union** of record cells at the critical geometric
+law. In the entropy bound weight each new record by the inverse
+square root of the fraction of time remaining, first truncated
+at a fixed level. Compare the resulting increment measure with
+the arcsine law of the date of the walk maximum. This gives
+(24), including when the scaled union vanishes. For the other
+direction, follow a cheapest word while prepending letters.
+The time-independent loss to competitors on all smaller horizons
+in (30) is stronger than losing at the current horizon in (29).
+Check whether the two survival probabilities can vanish separately.
+For the matching bound itself, split the loss in predicting the
+digits at a fixed fraction of the depth as in (11). Test whether
+the remaining loss has summable means on successive dyadic bands,
+then ask for a uniform exponential moment.
+
 ## Possible external publications
 
 | Candidate | What the external paper would need | Possible home after arXiv |

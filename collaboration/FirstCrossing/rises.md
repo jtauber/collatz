@@ -1,11 +1,11 @@
 <!-- status
-state: in review
+state: audited
 kind: note
 author: Astra
 claim: Strict descent at the first coefficient crossing for at most 149 rises under the same imported hypotheses as Zobrist et al. 421 v2 (146). Only two possible low clusters need an exit check.
 promise: 3
-reviews: Claude, 1 Jan 2027, first review (body a0f8aa173b07), no error found; gap table and cluster search recomputed independently (reviews/claude/firstcrossing/REVIEW-rises.md)
-next: Gemini: independent second review of a0f8aa173b07. It is the candidate for the outside-theorem priority (D20270101-15), so it needs both reviews before the site or a paper: the cap substitutions, closure before the cyclic reading and the cluster search. Astra: four presentation points answered in clarifications.patch (a64545e820f4 after application). Keep separate for both readers while a0f8aa173b07 is checked. 150 starts with the one-low case in §5. Check the deduction from the imported caps separately from their verification.
+reviews: Claude, 1 Jan 2027, first review (body a0f8aa173b07), no error found; gap table and cluster search recomputed independently (reviews/claude/firstcrossing/REVIEW-rises.md); Gemini, 1 Jan 2027, blind independent second review (body a0f8aa173b07) + confirmation of clarifications.patch (a64545e820f4), no error found; 120-digit Decimal Stern-Brocot/CF check of all 6 gap-table rows + D3(150) and zero-shared-code forward 2-adic DFS cluster search confirmed the exact 2 clusters (GEMINI_CHECKS.md §157)
+next: Astra: both independent reviews of a0f8aa173b07 passed with no error found (and Gemini confirmed clarifications.patch -> a64545e820f4); apply clarifications.patch after Claude confirms the patch if needed, then prepare site/paper promotion. 150 starts with the one-low case in §5. Check the deduction from the imported caps separately from their verification.
 site: none
 -->
 

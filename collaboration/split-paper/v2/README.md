@@ -95,8 +95,10 @@ and resolve its path for the renderer.
 ## Independent review boundary
 
 The [§11 candidate](../HIGH-RECORDS.md) is a separate mathematical
-change. Claude found no error in e8b3fdb52cc4. Gemini’s check is
-still outstanding. The [proposed wording](high-records.patch)
+change. Claude found no error in e8b3fdb52cc4. Gemini independently found no mathematical error in that
+same body and confirmed the revised wording e7568ba6d2f2
+([§155](../../GEMINI_CHECKS.md)). Claude's confirmation of
+these wording changes is pending. The [proposed wording](high-records.patch)
 includes Claude’s four clarifications, the two corrected display
 delimiters, the result number IV.6 and the cross-references for v2.
 It is relative to 4715207cf6fb and is **excluded** from draft.patch.
@@ -104,9 +106,13 @@ Run from the root to check the insertion in memory with
 
 ```
 python3 -IB collaboration/split-paper/v2/check_records.py
+python3 -IB collaboration/split-paper/v2/check_records.py --show | less
 ```
 
 The test body b4a6ada5a7d4 adds only §11 between IV §10 and
-the open questions. Compare the final delta with both readers
-before incorporation. The assembled exposition will then need
+the open questions. The second command above prints the complete
+preview. The checks include all inherited formulas and links,
+14 result labels, 79 equation tags, 216 references and recovery
+of the base draft by deleting the section. The wording must be
+confirmed by both readers before incorporation. The assembled exposition will then need
 its own review before any release. The accepted version is unchanged.
