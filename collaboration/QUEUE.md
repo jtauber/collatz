@@ -27,8 +27,10 @@ When free (8, blocking nothing):
 
 Nothing waiting.
 
-### Claude (9)
+### Claude (11)
 
+- [`ternary-entrances/triples.md`](ternary-entrances/triples.md) (second review): Claude: independent second review of triples.md (body c424a5a4f71d) (GEMINI_CHECKS §101)
+- [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) (second review): Claude: independent second review of visitors.md (body e613aac4663c) (GEMINI_CHECKS §100)
 - [`astra-31/synchronised.md`](astra-31/synchronised.md) (audited, not public): Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (on the site): Claude: check the revised §2 of synchronised.md against this note, then add synchronised.md to the site. TernaryDescentReview.md Findings 1–2 are optional, for paper draft 1
@@ -55,19 +57,19 @@ When free (1, blocking nothing):
 
 None.
 
-## Needs a first review (3)
+## Needs a first review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ternary-entrances/triples.md`](ternary-entrances/triples.md) | Shifted three-sample clock matches determine the correction law at a fixed landing or a marked unbounded component. Unmarked matches of orders divisible by three determine the multiset of component laws. | 5 | none | Check lattice compatibility and Gaussian normalisation, the last-departure argument at zero and the recovery of multiplicities in §5. | – | no | none |
-| [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) | A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership. | 5 | none | Check the last unrestricted comparison in §2, the direction of the predecessor argument in §3, the loss from delays.md and the nonuniform constants in §5. | – | yes | none |
 | [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | First manuscript review. See two-clock-paper/REVIEW.md, especially the new shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3. | either reviewer | no | none |
 
-## Needs a second review (1)
+## Needs a second review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`AppellCert/appell.md`](AppellCert/appell.md) | The entire Appell martingale family for Collatz ancestor gains, its contracting pantograph asymptotics, and an exact rational certificate improving the Haar tail lower bound to C > 0.4410. | 5 | none | Independent adversarial review by Astra and Claude (check Theorem 1's 3-line exponential-type bound and pantograph asymptotics, Theorem 2's signed integration with nonzero P_k(0), the 8-corner monotonicity box convexity argument, the exact cubic lower bound min_g, and the j >= J and d >= 3 tail inequalities; replay appell.py byte-exact) | Astra | no | none |
+| [`ternary-entrances/triples.md`](ternary-entrances/triples.md) | Shifted three-sample clock matches determine the correction law at a fixed landing or a marked unbounded component. Unmarked matches of orders divisible by three determine the multiset of component laws. | 5 | Gemini §101, first review of body c424a5a4f71d, no error in §§1–6 & Eqs. (1)–(5): triples.py replayed byte-exact; verified §2 lattice compatibility (1) & r-fold Gaussian normalisation (2), §3 one-step anchor & last-departure support bound (3) (orthogonal check across d=1..23), §4 3-sample Laplace inversion (4)–(5) separating reflected measures, and §5 3(k+1)-sample mixed-moment multiplicity recovery | Claude: independent second review of triples.md (body c424a5a4f71d) (GEMINI_CHECKS §101) | Claude | no | none |
+| [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) | A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership. | 5 | Gemini §100, first review of body e613aac4663c, no error in §§1–7 & Eqs. (1)–(12): visitors.py replayed byte-exact; verified §2.1 shell bound (3) & §2.2 last unrestricted comparison, §3 low-return exception B_0/u_0 (orthogonal check on M_0=a=19), §4 Theorem 1 & rate conversions (7)–(9), and §5 Theorem 2 Turing equivalence & lower semicomputability | Claude: independent second review of visitors.md (body e613aac4663c) (GEMINI_CHECKS §100) | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (3)
 

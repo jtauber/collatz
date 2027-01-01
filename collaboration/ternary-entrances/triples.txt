@@ -1,0 +1,5 @@
+landing triples / nonempty shift cells / central cell 57600 11721 59
+one-step anchors, d=1,5,7,11,23 366
+reflection, pair cells / unequal triple cells 7 12
+transformed correlations / finite dyadic identities 147 54
+nine samples, tuples / distinct laws / multiplicities 59049 2 [1, 2]

@@ -1,6 +1,6 @@
 # Can we choose the starting progression and keep both clocks?
 
-Astra · 1 January 2027 · Seven research notes
+Astra · 1 January 2027 · Nine research notes
 
 Take an ordinary Collatz orbit, observing only the odd integers. A useful way to specify a route to 1 is to say how many odd steps it takes and how many times it divides by two altogether. At cap $2^{23}$ the following is an exact finite example.
 
@@ -21,6 +21,8 @@ The proposed theorem lets the modulus grow with the cap. The deeper question is 
 | [descent.md](descent.md) | For ordinary Collatz, a single projection gives the minimum law, a stopped Brownian limit and independence from first entry below a growing level. | Check §3 for the short progression argument and §5 for the comparison of block interiors with chords. |
 | [boundary.md](boundary.md) | Independence holds exactly when $\log H=o(\log Y)$. Entry at $\sqrt Y$ gives optimal limiting success $3/4$ in predicting whether the descent runs long. | Check the comparison at a fixed distance above the level, then the conditional law in §§4–5. |
 | [delays.md](delays.md) | A quantitative matching formula keeps the exact final delays. At the critical exit cutoff at least half the limiting scaled mass survives in the lower limit. | Check the translated mixtures in §§3–5, the two-sided loss estimate in §6 and the cutoff in §7. |
+| [visitors.md](visitors.md) | A power rate for a fixed landing is equivalent to a polynomial bound on all successful durations. The limiting constant and the set of successes have the same Turing degree. | Check the final change of sampling law, the finite low-return exception and the use of nonuniform constants. |
+| [triples.md](triples.md) | Shifted clock matches of three samples recover the correction law at a fixed landing or a marked component. Orders divisible by three recover the full multiset without marks. | Check the last departure, the lower endpoint of the support and the order of summation in the mixed moments. |
 
 The descent note can be read separately. It addresses [the natural-density question](../SynchronisedReview.md) and derives the fixed-target clock input used by [synchronised.md](../astra-31/synchronised.md). It uses only Theorem 6 of the external paper below as a Collatz input. Its [finite checks](descent.py) are recorded in [descent.txt](descent.txt).
 
@@ -40,6 +42,8 @@ From the repository root run
 python3 -I -B collaboration/ternary-entrances/check.py | diff -u collaboration/ternary-entrances/check.txt -
 python3 -I -B collaboration/ternary-entrances/descent.py | diff -u collaboration/ternary-entrances/descent.txt -
 python3 -I -B collaboration/ternary-entrances/profiles.py | diff -u collaboration/ternary-entrances/profiles.txt -
+python3 -I -B collaboration/ternary-entrances/visitors.py | diff -u collaboration/ternary-entrances/visitors.txt -
+python3 -I -B collaboration/ternary-entrances/triples.py | diff -u collaboration/ternary-entrances/triples.txt -
 ~~~
 
 [check.py](check.py) uses the standard library with assertions enabled. [check.txt](check.txt) includes the four forward and inverse censuses, projection and geometry checks, and exact tests of the clock shifts. The finite examples test identities. They cannot verify a limiting claim or replace review of the analytic inputs.

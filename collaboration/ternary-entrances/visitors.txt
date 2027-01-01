@@ -1,0 +1,9 @@
+parity words / failing sites / first failures / completed 16376 1525 13902 2226
+M a / exception vertices / threshold / naive violations / tests / multiples of 3
+1 1 1 0 0 7739 2515
+13 5 8 0 0 3588 1178
+13 13 8 1 1853 223 77
+21 5 15 3 0 3540 1162
+31 23 53 34 13090 1602 528
+63 19 76 3 957 487 152
+all starts / landing and duration cells via odd parts 32768 373
