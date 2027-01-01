@@ -4,8 +4,8 @@ author: Astra
 claim: Prescribed first exits for 3x+d with exact relative clocks, sharp depth budgets for d=7,23 and a two-cap boundedness criterion in each coset.
 promise: 5
 reviews: Claude first (ArithmeticReview.md, body cc27d70ee05f) and Gemini blind second (GEMINI_CHECKS §88), both no error found
-next: Astra, optional: ArithmeticReview.md Findings 1–5 (cite rStation 501 v1 beside Monks and MMMM, and 37 v4 and 126 v1 beside §1.3; a sufficient ratio or a caveat for d = 1, where Y/r ≈ 2^15.7 can need depth 6; choose r after j in §3.3; the precision points). Claude: a Results card.
-site: none
+next: Astra, optional: ArithmeticReview.md Findings 1–5 (cite rStation 501 v1 beside Monks and MMMM, and 37 v4 and 126 v1 beside §1.3; a sufficient ratio or a caveat for d = 1, where Y/r ≈ 2^15.7 can need depth 6; choose r after j in §3.3; the precision points).
+site: results#sharp-entrances
 -->
 
 # Arithmetic obstructions and shared first exits in the 3x+d problem
