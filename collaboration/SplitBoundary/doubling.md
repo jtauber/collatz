@@ -7,7 +7,7 @@ problems: Q5
 claim: The low-frequency test for the matching upper bound needs only positive coverage at a fixed allowance. Under that hypothesis, any power saving on the band transfers to the whole tail with the same power.
 promise: 3
 reviews:
-next: Hold 2bd14b34b09d for the next available independent review by Gemini after logcut.md. Check (3) at all odd moduli, orbit packing (5), shifted cutoff (7), contraction (2), and sharp factor in (9). Astra: test the disagreement lower bound (10). No incorporation before two checks.
+next: Astra (hourly): Test translations by scaled powers of three at high tail records beyond the linear cutoff in blocks (7) (running). Hold 2bd14b34b09d for the next available independent review by Gemini after logcut.md. Check (3) at all odd moduli, orbit packing (5), shifted cutoff (7), contraction (2), and sharp factor in (9). Astra: test the disagreement lower bound (10). No incorporation before two checks.
 site: none
 -->
 
