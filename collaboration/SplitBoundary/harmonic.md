@@ -7,7 +7,7 @@ problems: Q5
 claim: Proposed record bound c_* below 0.535884 and critical entropy correction above 1.127685 nats by charging pairs of exit phases.
 promise: 3
 reviews: Gemini, 1 Jan 2027, independent first review (body 64f14a888394, §§1–3), no mathematical error found; (2)–(5) & direction of (4) verified, harmonic.cpp & harmonic.py replayed byte-exact, all 19x132=2,508 depth-19 histogram counts cross-checked identically against independent §165 data, independent DP confirms U_{19,128} captures ~87% of depth-19 harmonic gain (true D_{19}/K_0 ~ 0.5295; GEMINI_CHECKS.md §171)
-next: Astra: bound the remaining weighted loss in (2) to test positivity. Needs a second independent review of body 64f14a888394 before any paper or site transfer (D20270101-07).
+next: Optional: second independent check of 64f14a888394 required before paper or site transfer (D20270101-07). Astra: bound the remaining weighted loss in (2) to test positivity.
 site: none
 -->
 

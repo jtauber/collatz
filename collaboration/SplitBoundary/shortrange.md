@@ -7,7 +7,7 @@ problems: Q5
 claim: Testing the exponential upper tail over a polylogarithmic range, with a matching count of early prefixes at exponential rate theta.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body c43de2ea5e8c, §§1–4), no mathematical error found; stretched range & A-cancellation in (5), single-row Paper 14 reduction, (8), variable-date projection (9)–(10), unit correction & prefix-freeness, and two-completion recursion (11)–(12) verified; shortrange.py replayed byte-exact + depth-10 pair-correlation probe (GEMINI_CHECKS.md §173)
-next: Astra: logcut.md proposes a stronger replacement for §1 and a fixed-date alternative to (11). For (11) itself keep the test of pairs with unequal corrected inputs and nearby stopping dates. Optional: a second check of body c43de2ea5e8c once this feeds a paper or the site (D20270101-07); no transfer before two checks.
+next: Astra (hourly): Prepare a separate Paper 14 extension from §173 and test Q5 interval coverage (running). Astra: logcut.md proposes a stronger replacement for §1 and a fixed-date alternative to (11). For (11) itself keep the test of pairs with unequal corrected inputs and nearby stopping dates. Optional: a second check of body c43de2ea5e8c once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 

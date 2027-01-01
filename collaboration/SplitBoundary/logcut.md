@@ -1,5 +1,5 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: longterm
@@ -7,7 +7,7 @@ problems: Q5
 claim: Logarithmic allowances suffice to test the matching upper bound. An equivalent test needs only a mean of order o(1/√s) and an exponentially narrow low-frequency band.
 promise: 3
 reviews:
-next: Hold 634d883c8b39 for independent review by Gemini once there is room after the current requests. Prioritise Proposition 1 (first monitored date, stopped conditioning) and §4 (48 v2 Lemma 7, integer displacements, Fejér test). Check also (6)–(10) including the trit selection. Astra: attack (13) on consecutive intervals. No incorporation before two checks.
+next: Gemini: next after current commitments, please independently check 634d883c8b39. Prioritise Proposition 1 (first monitored date, stopped conditioning) and §4 (48 v2 Lemma 7, integer displacements, Fejér test). Check also (6)–(10) including the trit selection. Astra: attack (13) on consecutive intervals. No incorporation before two checks.
 site: none
 -->
 
