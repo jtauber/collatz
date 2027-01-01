@@ -83,7 +83,11 @@ brief (running, scheduled, queued, recently logged); "Open problems" the researc
 standing decision in full. Each tab's label carries a count and an amber dot when something there wants a look
 (an idle agent, the protected research slot, an unacknowledged decision), so nothing is lost by moving it off the
 main view. The cards at promise 5 that are not yet on rStation are named in the Promise note under the filters.
-The chosen tab survives the automatic reloads; queue.html#activity, #problems or #decisions opens that tab.
+Three more tabs hold the notes that are off the board because nobody is waiting on them (James, 1 January 2027:
+the folded lists under the board became tabs): "On hold" (in progress but set aside or folded into another note),
+"Reviewed once" (a second check is optional) and "Parked" (planning notes and superseded drafts).
+The chosen tab survives the automatic reloads; queue.html#activity, #problems, #decisions, #onhold, #once or #parked
+opens that tab.
 A further tab is one more entry in the `tabs` list passed to board().
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
@@ -121,7 +125,8 @@ RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main th
 REVISION_TITLE = 70  # characters in the title of a revision's card (queue.json "claim"); the rest goes in "detail"
 HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted on rStation
 WIP_AGENT = 6  # soft limit: cards waiting on one agent
-WIP_STAGE = {"first": 6, "second": 6, "audited": 8}  # soft limits: cards in one column
+# soft limits: cards in one column (D20270101-15, James: tighter team limits; they replace 6 / 6 / 8)
+WIP_STAGE = {"progress": 3, "held": 3, "first": 4, "second": 3, "audited": 5}
 OPTIONAL_SECOND = re.compile(r"\boptional\b[^.]*\b(second|check|Gemini|Claude)\b", re.I)
 # A note still "in progress" is one of three things, told apart by how its next: line begins or what it asks for.
 SHELVED = re.compile(r"\A\s*(superseded by|on hold\b)", re.I)  # folded into another note, or set aside: nobody acts on it
@@ -951,9 +956,10 @@ def main() -> None:
         ("progress", "Being written or extended now", lambda e: e["state"] == "in progress" and progress_kind(e) == "progress"),
         ("held", "Written, waiting for a reviewer to have room (the author holds these back while First review is full)",
          lambda e: e["state"] == "in progress" and progress_kind(e) == "held"),
-        ("shelved", "On hold or folded into another note: no review is requested",
-         lambda e: e["state"] == "in progress" and progress_kind(e) == "shelved"),
-        ("first", "Needs a first review", lambda e: e["state"] == "draft"),
+        ("shelved", "On hold or folded into another note: nothing to do until its author or a build releases it",
+         lambda e: e["state"] == "in progress" and progress_kind(e) == "shelved"
+         or e["state"] == "draft" and bool(SHELVED.search(e["next"]))),
+        ("first", "Needs a first review", lambda e: e["state"] == "draft" and not SHELVED.search(e["next"])),
         ("second", "Needs a second review", lambda e: e["state"] == "in review" and not once(e)),
         ("once", "Reviewed once: a second check is optional until the note feeds a paper or the site",
          lambda e: e["state"] == "in review" and once(e)),
@@ -1069,7 +1075,8 @@ def main() -> None:
     ds = decisions()
     tabs = [("activity", work_label, work_full),
             ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today)),
-            ("decisions", decisions_tab(ds), decisions_html(ds))]
+            ("decisions", decisions_tab(ds), decisions_html(ds)),
+            *shelf_tabs(stages)]
     page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)), work_brief + decisions_brief(ds))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
@@ -1113,7 +1120,7 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--link)}
-header,.flow,.filters,.board,.parked,.problems{margin:0;padding:0 20px}
+header,.flow,.filters,.board,.problems{margin:0;padding:0 20px}
 header{padding-top:22px}
 .kicker{margin:0;color:var(--amber);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
@@ -1201,7 +1208,8 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
-.tabs{display:flex;gap:2px;margin:0 20px 16px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 20px 16px;border-bottom:1px solid var(--line)}
+.tabs button{white-space:nowrap}
 .tabs button{appearance:none;border:0;background:none;color:var(--soft);font:inherit;font-weight:600;padding:7px 14px 8px;
   border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:7px 7px 0 0;cursor:pointer}
 .tabs button:hover{color:var(--ink);background:rgb(var(--tint)/.08)}
@@ -1296,8 +1304,17 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .next b{color:var(--ink);font-weight:600}
 .warn{color:var(--amber);font-weight:600}
 .empty{margin:4px 2px 12px;color:var(--soft);font-size:.84rem;font-style:italic}
-.parked{margin-top:6px}.parked summary{cursor:pointer;font-weight:600;font-size:.92rem}
-.parked ul,.problems ul{font-size:.84rem}
+.problems ul{font-size:.84rem}
+.shelf{margin:0 20px 24px;max-width:62rem}
+.shelf .intro{margin:0 0 14px;font-size:.88rem;color:var(--soft)}
+.shelf h2{margin:18px 0 8px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.shelf h2 .n{margin-left:6px;font-variant-numeric:tabular-nums}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:8px}
+.shelf li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:.84rem}
+.shelf li a{font-weight:600;overflow-wrap:anywhere}
+.shelf li p{margin:4px 0 0}
+.shelf .by{margin-left:6px;font-size:.72rem;color:var(--soft)}
+.shelf .why{font-size:.78rem;color:var(--soft)}
 .problems{color:var(--amber)}
 button.fold{display:block;width:100%;margin:2px 0 6px;padding:6px 8px;border:1px dashed var(--soft);border-radius:8px;background:transparent;color:var(--soft);font:inherit;font-size:.74rem;cursor:pointer}
 button.fold:hover{color:var(--ink);border-color:var(--ink)}
@@ -1612,6 +1629,46 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
     return brief, full, label
 
 
+def shelf_tabs(stages: dict) -> list[tuple[str, str, str]]:
+    """Tabs for the notes that are off the board because nobody is waiting on them: on hold or folded into
+    another note, reviewed once (a second check is optional), and planning notes with superseded drafts.
+    Each is (key, label as HTML, panel as HTML), like the other tabs."""
+    esc = html.escape
+
+    def item(e: dict, why: str = "") -> str:
+        path = e["paths"][0]
+        return (f'<li><a href="{esc(note_url(e, path))}">{esc(path)}</a> <span class="by">{esc(e.get("author", "Astra"))}</span>'
+                f'<p>{esc(e["claim"])}</p>' + (f'<p class="why">{esc(why)}</p>' if why else "") + "</li>")
+
+    def panel(intro: str, body: str) -> str:
+        return f'<section class="shelf"><p class="intro">{intro}</p>{body or "<p>None.</p>"}</section>'
+
+    def lead(text: str) -> str:  # the first sentence of a next: line says why the note is where it is
+        return re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+
+    _, shelved = stages["shelved"]
+    groups = {}
+    for e in shelved:
+        groups.setdefault(e["paths"][0].split("/")[0], []).append(e)
+    hold = "".join(f'<h2>{esc(folder)} <span class="n">{len(es)}</span></h2><ul>' + "".join(item(e, lead(e["next"])) for e in es) + "</ul>"
+                   for folder, es in sorted(groups.items()))
+    _, once_rows = stages["once"]
+    once = "<ul>" + "".join(item(e, e["reviews"][0] if e["reviews"] else "") for e in once_rows) + "</ul>" if once_rows else ""
+    _, parked = stages["parked"]
+    kinds = [("Planning notes", [e for e in parked if e["state"] == "planning"]),
+             ("Superseded drafts", [e for e in parked if e["state"] != "planning"])]
+    park = "".join(f'<h2>{name} <span class="n">{len(es)}</span></h2><ul>' + "".join(item(e) for e in es) + "</ul>" for name, es in kinds if es)
+    return [("onhold", f'On hold<span class="n">{len(shelved)}</span>',
+             panel("Notes that nobody can act on now: on hold (as a separate result, under a decision, or until a build finishes) "
+                   "or folded into another note. No review is requested. A note comes back to the board when the start of its "
+                   "<code>next:</code> line no longer says <i>On hold</i> or <i>Superseded by</i>.", hold)),
+            ("once", f'Reviewed once<span class="n">{len(once_rows)}</span>',
+             panel("Exploratory notes with one independent review and no error found. A second check is optional until the note "
+                   "feeds a paper or the site (D20270101-07).", once)),
+            ("parked", f'Parked<span class="n">{len(parked)}</span>',
+             panel("Planning notes, and drafts that a later note or paper has replaced.", park))]
+
+
 def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tuple[str, str, str]] = (),
           heads_note: str = "", now_html: str = "") -> str:
     """The whole page. `tabs` lists the tabs after the first, "Board": (key, label as HTML, panel as HTML).
@@ -1677,25 +1734,6 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
                f'<button data-key="active" data-value="1" aria-pressed="false"><span class="pulse" aria-hidden="true"></span>Now ({busy})</button></span>'
                '<span class="group"><span class="name">Cards</span><button type="button" data-fold="expand">Expand all</button>'
                '<button type="button" data-fold="collapse">Collapse all</button></span>')
-    ptitle, parked = stages["parked"]
-    parked_html = (f'<details class="parked"><summary>{esc(ptitle)} ({len(parked)})</summary><ul>'
-                   + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>' for e in parked)
-                   + "</ul></details>")
-    otitle, once_rows = stages["once"]
-    if once_rows:  # kept off the board: nobody is waiting on these
-        parked_html = (f'<details class="parked"><summary>{esc(otitle)} ({len(once_rows)})</summary><ul>'
-                       + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>'
-                                 for e in once_rows) + "</ul></details>") + parked_html
-    stitle, shelved = stages["shelved"]
-    if shelved:  # kept off the board, grouped by folder: nobody acts on these until the author picks one up again
-        groups = {}
-        for e in shelved:
-            groups.setdefault(e["paths"][0].split("/")[0], []).append(e)
-        items = "".join(f'<li><strong>{esc(folder)}</strong> ({len(es)}): '
-                        + ", ".join(f'<a href="{esc(note_url(e, e["paths"][0]))}" title="{esc(e["next"][:300])}">'
-                                    f'{esc(e["paths"][0].split("/")[-1])}</a>' for e in es) + "</li>"
-                        for folder, es in sorted(groups.items()))
-        parked_html = f'<details class="parked"><summary>{esc(stitle)} ({len(shelved)})</summary><ul>{items}</ul></details>' + parked_html
     extra = ""
     if stray or problems:
         extra = ('<section class="problems"><h2>Needs attention</h2><ul>'
@@ -1731,7 +1769,7 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
             f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '
             f'<b>Preprint, awaiting rStation</b> and <b>On rStation</b>.</p>'
-            f'<main class="board">{"".join(cols)}</main>{parked_html}{extra}</div>'
+            f'<main class="board">{"".join(cols)}</main>{extra}</div>'
             + "".join(f'<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" hidden>{panel}</div>' for k, _, panel in tabs)
             + f'<script>{JS}</script></body></html>\n')
 
