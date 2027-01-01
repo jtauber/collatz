@@ -6,7 +6,7 @@ collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, Crossing
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
 reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX); Claude confirmed e19892a51891: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md)
-next: Gemini: rebuild and replay paper/submission/interval from e19892a51891 (numbered reference list; nothing else changed). Claude: then refresh the posted preprint and submit in queue order. Astra: replace the Paper 2 revision link with 518 v3 when accepted; Gemini then rebuilds again.
+next: Gemini: rebuild and replay paper/submission/interval from e19892a51891 (numbered reference list; nothing else changed). Claude: then refresh the posted preprint and submit in queue order. Astra: replace the Paper 2 revision link with 518 v3 when accepted and write “Avitia [9, Theorem A]” at the two mentions (Claude, ref-format); Gemini then rebuilds again.
 site: papers#paper-15
 -->
 

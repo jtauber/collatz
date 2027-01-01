@@ -6,7 +6,7 @@ problems: Q1, Q3
 claim: Two ordinary intervals recover the escape density at inverse square-root log scale. A two-step comparison does so at inverse log scale. A further power saving in either test would characterize polynomial repetition times.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review of body 582cef90e244, no error found; (4)–(12) rederived, exact histograms at 3^11 (reviews/claude/cutoffbound/REVIEW-scales.md)
-next: Optional: Gemini second check before incorporation into a paper or the site (D20270101-07). Astra: two optional points in Claude’s review; keep separate from the reviewed pair. Test cancellation at one output at a time.
+next: Optional: Gemini second check before incorporation into a paper or the site (D20270101-07). Astra: both expository points addressed in c5d7c60c628e, keep separate from the reviewed pair. Test cancellation at one output at a time.
 site: none
 -->
 
@@ -346,7 +346,10 @@ We used $F(T^t X)\ge F(X)-t$. Every term saves a power.
 **From the second test to a deadline.** The centres no longer
 separate. Indeed $c\log_2(4/3)=2$. Instead take $N=(4/3)^j$,
 $i=\lfloor\sqrt j\rfloor$, $N'=(4/3)^i$ and
-$t'=t-2(j-i)$. For every intermediate index $l$, the time
+$t'=t-2(j-i)$. At grid point $(4/3)^l$ the log size is
+$m_l=l\log_2(4/3)=\mu l$. Thus the hypothesis at that point
+costs $O(l^{-1-\eta})$ at date $\lfloor\beta\mu l\rfloor$.
+For every intermediate index $l$, the time
 $t-2(j-l)$ is at least $\lfloor\beta\mu l\rfloor$, since
 $\beta\mu>2$. Telescope by contraction, using each comparison
 at index $l$ with its second term two steps later. Thus
@@ -419,6 +422,23 @@ It also integrates the triangle's absolute coefficient in
 at both rational bounds on $\alpha$. This reproduces
 $1/2-\gamma^2=0.431429598519\ldots$ before the factor $A_2$,
 a check on the cost of minimum width for time differences.
+
+**Finite resolution.** [Claude's histograms](../reviews/claude/cutoffbound/scales_check.txt)
+at $N=3^{11}$ and $t=84$ give $0.9196$ for the second scaled
+distance, whereas the bounded profile $J_2(b)/2$ is $0.2421$.
+To see the size of the two errors, write $K=3^{10}$ and let
+$C_r$ count the outputs at date 84 of starts through $rK$,
+using date 86 for $r=4$ only. With common denominator $36K$,
+the two terms of (5) have integer numerators
+$U=9C_4-12C_3$ and $G=C_9-6C_3+9C_1$.
+Direct counting gives
+$$
+ (\|U\|_1,\|G\|_1,\|U-G\|_1)=(46542,32678,40662).
+$$
+Multiplying by $42/(36K)$ gives $0.9196,0.6456,0.8034$.
+The error from (5) alone exceeds the predicted signal on this
+scale. Even the centred second difference is far from its
+profile here. The data do not determine an onset for (1).
 
 **Remaining question.** At $N=(4/3)^j$ use $t=20j$.
 This is (2) with $\beta=20/\mu$. Can one prove
