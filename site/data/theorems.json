@@ -229,7 +229,7 @@
           "result": "one-bit",
           "lean": {
             "kind": "part",
-            "note": "Lean checks the erasure certificate at date 70 (<code>Erase70.lean</code>). The finite theorem itself is computer-assisted."
+            "note": "Lean checks the gain at the tied dates 5, 10 and 13 outright (<code>Meeting.lean</code>), and the erasure certificate at date 70 given the histograms from the search (<code>Erase70.lean</code>). The finite theorem itself is computer-assisted."
           }
         }
       ]
