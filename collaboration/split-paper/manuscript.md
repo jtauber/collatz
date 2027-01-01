@@ -2,11 +2,11 @@
 state: in review
 kind: paper
 author: Astra
-collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md
-claim: A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations.
+collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md
+claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information.
 promise: 5
-reviews: Gemini, first review (body f02e33747d01), no error (GEMINI_CHECKS §107)
-next: Claude: independent second manuscript review of split-paper/manuscript.md (body f02e33747d01; archived e7e9744e9607 + citation-only edit). SplitSharp/sharp_lower.md and SplitRanks/ranks.md, still in review, may strengthen Part III
+reviews: Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then.
+next: Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only.
 site: none
 -->
 
@@ -16,7 +16,7 @@ site: none
 
 Condition two independent Syracuse histories on producing the same residue modulo $3^n$. How many initial letters do they share? From the lowest $h$ trits of the common residue the best single guess succeeds with probability asymptotic to $s_* h/n$ whenever $h\to\infty$, for a constant $0<s_*<1$. Even full observation leaves a positive finite limiting entropy. We construct the limiting posterior centred at the true split and obtain a second term for optimal list success, uniform in the number of guesses and the unseen depth.
 
-For full observation the limiting miss probability with $d$ guesses is at least $0.905^d$ for all sufficiently large $d$. It decays exponentially even if the guesses must be consecutive. In a comparison experiment with uniform noise after the shared word we determine the exact exponential base, $0.9465045768\ldots$.
+With full observation, the optimal probability of missing the split with $d$ guesses decays exponentially, even with consecutive guesses. Its lower exponential base exceeds $0.95264249$, uniformly in $n\ge d$. Replacing the continuation after the common word by uniform noise gives a strictly smaller sharp base, $0.9465045768\ldots$. The separation follows by counting distinct residues of histories whose gain first rises and then falls.
 
 The trits give information about the split even when every observation favours the same side of the cut at $h$. For sufficiently large $h\le n$, the mutual information in bits is of order $(h/n)\min(h,\log_2(n+1))$. When a fixed positive fraction of the trits is visible and a fixed positive fraction remains hidden, uncertainty about the side of the cut contributes a correction of order $(\log n)^2/n$ to the conditional entropy.
 
@@ -28,10 +28,10 @@ Avitia [1, 2] gave estimates for the location of the first disagreement. Our sta
 
 * Part I constructs the limiting conditional distribution as viewed from the true date of the split. The limit persists when the sampling weight of a residue changes from its squared probability to a power tending to two.
 * Part II removes a common outer letter. The error in doing so is concentrated near the first few dates. This yields a rapidly convergent difference formula for list success and an entropy expansion at full observation.
-* Part III bounds the cost of missing the split by constructing observations compatible with many dates. It also gives an interval rule based on pairwise likelihood comparisons.
+* Part III bounds the cost of missing the split by constructing observations compatible with many dates. It separates collision splits from a comparison experiment with uniform noise and gives an interval rule based on pairwise likelihood comparisons.
 * Part IV uses those comparisons for partial observations. One additional early date is indistinguishable from all late dates. Comparing their likelihoods with those of the remaining dates gives two scales for the information in the observation.
 
-Sections, theorem numbers and displayed equation numbers are local to each part. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
+Sections, theorem numbers and displayed equation numbers are local to each part. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. In Part III $H_b(a)=H(a)/\log 2$ is the corresponding counting function in bits. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
 
 ## Part I. The conditional law seen from the split
 
@@ -444,15 +444,16 @@ The letters $e=1,2,\ldots$ have probabilities $2^{-e}$. Compose $F_e(y)=(3y+1)2^
 
 **Theorem 1 (collision).** Put
 $$
- H(a)=a\log a-(a-1)\log(a-1),\qquad
- a=113/67,\quad b=3\,2^{-a},\quad B=b^2 e^{H(a)}/3.
+ \kappa=\log_2 3,\quad H(a)=a\log a-(a-1)\log(a-1),\quad
+ H_b(a)=H(a)/\log 2\quad(a>1).
 $$
-Then
+Let $y_*$ be the unique root $h(y_*)=\kappa$ in $(\kappa,2)$ and set $\alpha=2(y_*-\kappa)$. For every $1<x<\kappa$ we have
 $$
  \liminf_{d\to\infty}\ \inf_{n\ge d} E_{n,d}^{1/d}
- \ \ge B=0.90508965\ldots >0.905.                                      \tag{1}
+ \ \ge\ 2^{-J(x)},\qquad
+ J(x)=\frac{\alpha}{\alpha+\kappa-x}\,(x-H_b(x)).                  \tag{1}
 $$
-In particular $1-s_d\ge0.905^d$ for all sufficiently large $d$, where $s_d$ is the limiting success with $d$ guesses. A target miss probability $2^{-m_1}$ requires at least $(\log 2/(-\log B)-o(1))m_1$ guesses in the limiting experiment, about 6.95 per bit. This is a lower bound on the total budget divided by $m_1$. It gives no threshold for small $d$. For finite $n$, guessing all $n+1$ dates succeeds trivially.
+In particular the lower limit exceeds $0.95264249$. Thus $1-s_d\ge0.95264249^d$ for all sufficiently large $d$, where $s_d$ is the limiting success with $d$ guesses. For a target miss probability $2^{-m_1}$ in the limiting experiment the lower limit of the required budget divided by $m_1$ exceeds $14.2871$ as $m_1\to\infty$. This uses the fixed-list convergence and positive limiting error from Part I §5. We give no explicit threshold for $d$. For finite $n$, guessing all $n+1$ dates succeeds trivially.
 
 An exponential upper bound holds uniformly in $n$ even with a list of **consecutive** dates. Section 6 gives a rate in terms of an interaction moment. Thus the number of guesses in the limiting experiment grows linearly in the number of bits of confidence. The sharp base in (1) is open.
 
@@ -464,7 +465,7 @@ $$
 $$
 In particular both $d$th roots tend to $\rho$ uniformly. The exponent $-\log \rho$ is $(1-H_2(1/\kappa))\log 3$, where $H_2$ is binary entropy in bits. The same entropy occurs in [5]. Here it measures the cost of making a whole interval of dates hard to distinguish.
 
-Given $K=i$ in the actual experiment, the first $i$ trits have exactly the law in Theorem 2. Subsequent trits in Theorem 1 carry information from the disagreement of the two histories. For the collision experiment the prior masses lie between $c/(n+1)$ and $C/(n+1)$ by Part II §2. Replacing just that prior by the uniform law can therefore change the optimal risk only by bounded factors. Replacing the trits after the common word by uniform noise changes the conditional laws themselves. Neither theorem orders the two risks.
+Given $K=i$ in the actual experiment, the first $i$ trits have exactly the law in Theorem 2. Subsequent trits in Theorem 1 carry information from the disagreement of the two histories. For the collision experiment the prior masses lie between $c/(n+1)$ and $C/(n+1)$ by Part II §2. Replacing just that prior by the uniform law can therefore change the optimal risk only by bounded factors. Replacing the trits after the common word by uniform noise changes the conditional laws themselves. In fact (1) and (2) show that the collision error exceeds even the one-window error under uniform noise by a factor growing exponentially in $d$, uniformly over $n\ge d$.
 
 ### 2. Rows of the experiment
 
@@ -491,94 +492,181 @@ $$
 $$
 The first holds because any fixed choice of dates incurs at least the two separate minima. For the second, apply this to the branches $T_w$ and use homogeneity, or take the minimum after applying the positive operator. Disjoint blocks of dates also give a lower bound by adding the losses with a fresh budget $d$ in each block.
 
-**Analytic inputs for the collision experiment.** We need $M_n\asymp n+1$, and that $f_j$ tends almost everywhere to a function positive almost everywhere on the two unit cosets. These are the energy and density facts used in Part I §§2–5. For positivity, the inverse branches over a unit give successive points of the orbit $z\mapsto 4z+1$ starting from a Haar point on varying the unit in its coset. This map cycles modulo every $3^r$ since $v_3(4^i-1)=1+v_3(i)$. Hence it is Haar ergodic by projection to the finite quotients. The orbit visits the positive set of the limiting probability density, and the first-letter identity gives positivity on units. Every finite $f_j$ is positive on units too, by induction using the availability of a unit preimage. Consequently, for either unit coset $U$,
-$$
- \lim_{\tau\downarrow0}\sup_{r\ge0} m(f_r<\tau\mid U)=0 .              \tag{5}
-$$
-Indeed the pointwise infimum over $r$ is positive almost everywhere there. The upper bound in §6 also uses $\sup_r\|G_r\|_p<\infty$ for some $p>1$. The numerical lower bound needs no such exponent. Theorem 2 needs none of these analytic inputs.
+**Analytic inputs for the collision experiment.** We need $M_n\asymp n+1$ from Part II §2. Section 6 also uses $\sup_r\|G_r\|_p<\infty$ for some $p>1$. The numerical lower bound needs no such exponent. Theorem 2 requires neither input nor the uniform floor proved next.
 
-### 3. A supply of alternative histories
+### 3. What revealing one word can tell us
 
-**Finite lemma.** There is an integer function $h$ modulo $3^{14}$, positive on units and zero elsewhere, such that pointwise on $\mathbb Z_3$
+**A supply of alternative histories.** For $s\ge1$ let $H_{s,e}(y)$ be the sum defining $f_s(y)$ restricted to words whose first letter differs from $e$. We claim that for every ternary unit $y$,
 $$
-                         Lh\ge (233/250)h .                          \tag{6}
+       f_s(y)\ge H_{s,e}(y)\ge c>0
+                 \qquad(s\ge1,\ e\ge1).                         \tag{5}
 $$
-The certificate below uses only integer comparisons. Here is why the inequality matters. For a unit $y$ and a forbidden letter $e$, sum over words $v$ of length $l\ge1$ with $y\in I_v$, $v_1\ne e$, and $F_v^{-1}y$ a unit. Then
+The constant can be taken at most one. For clarity we give the precise use of [6]. Equation (62) there has offset $F_w(0)=\sum_{j=1}^s A_j/3$. In a fixed unit cylinder, for every point $y$ and all sufficiently large $s$, Lemma 7, (76) with extra depth zero, gives at least
 $$
-                         \sum_v A_v\ge c_0 b^l                         \tag{7}
+         c_1 2^u 3^{-s}\Pr(e_1+\cdots+e_s=u)
 $$
-for an absolute $c_0>0$. Indeed $L^{l-1}1_{\rm units}\ge b^{l-1}h/\max h$ by (6), since $b<233/250$. Of the first three admissible exponents at $y$, two give unit preimages, by the cycle modulo 3 above. Both exponents are at most 6. Keep one different from $e$ and apply the last inequality at its preimage. This proves (7) with $c_0=(3/64)\min_{\rm units}h/\max h$. The set of words summed in (7) depends only on $y\bmod 3^{l+1}$.
+words of total $u$ reaching $y\bmod 3^s$ for every $|u-2s|\le2\sqrt s$. Dropping the bound on the real offset and the individual letter cap can only increase this count. Multiply by $3^s2^{-u}$ and sum. The window has probability at least $1/2$ by variance $2s$, giving a uniform positive lower bound for $f_s$ there.
 
-**Verification of (6).** See [split_exponent.py](supplement/split_exponent.py) and the [transcript](supplement/split_exponent.txt). The search and the final check are separate. The whole function is specified by the deterministic recipe in `indices`, `lower` and `certificate`. Set $m_0=3^{14}$ and $N=m_0/3$. Start with $N$ copies of $2^{60}$, apply the integer update `lower` 55 times to get $v$, and assign
-$$
- h(2^{-1-2i})=2v_i,\qquad h(2^{-2-2i})=v_i\qquad (0\le i<N)
-$$
-modulo $m_0$, with zero off the units. The update searches for a vector whose three lifts all work, by taking the smallest of three lower estimates on each output in the first coset. Its success is certified independently of the search algorithm.
+As at the start of the proof of [6, Theorem 8], prepend a bounded letter. For an arbitrary unit $y$ the inverse points $(2^a y-1)/3$ for successive admissible letters run through an orbit of $z\mapsto4z+1$. Modulo $3^{h_0}$, where $h_0$ is the fixed cylinder depth, the period is $3^{h_0}$ since $v_3(4^l-1)=1+v_3(l)$. Two circuits give a letter $a\ne e$ of size at most $4\cdot3^{h_0}$ entering that cylinder. Retain the corresponding term with $f_{s-1}$ there. At bounded smaller depths choose a unit inverse image among the first three admissible letters at each step, excluding $e$ on the first step. This proves (5). In particular $G_s\ge c f_s\ge c^2$ on units for $s\ge1$ by summing ordered products.
 
-Only the final check `direct_check` is needed to validate the witness. It uses the exact identity
+**Comparison experiment.** Choose a uniform hidden date $i$, use the tilted law $3\cdot4^{-e}$ on its first $i$ letters and the ordinary law $2^{-e}$ afterwards. Reveal the entire word. Against the ordinary word law its likelihood for date $i$ is $A_i$. Hence its optimal list error is $B_{n,d}=\mathbb E D_d(A_0,\ldots,A_n)/(n+1)$ under ordinary expectation. We will show
 $$
- (Lh)(y/2)=\big((Lh)(y)+3\,1_{y\equiv1\bmod3} h((y-1)/3)\big)/2,
+ E_{n,d}\gg B_{n,d}\asymp
+          \frac{n-d+1}{n+1}\,d^{-3/2}\rho^d\qquad(n\ge d\ge1).   \tag{6}
 $$
-obtained by shifting the exponent sum. The output is constant modulo $3m_0$. Start with $y=1$ and a lower estimate zero for $(Lh)(1)$. Follow $y\mapsto y/2$ modulo $3m_0$ twice around the unit orbit, updating the estimate by the formula with division rounded down. Induction gives a lower bound at every visit. The orbit has length $2m_0$ by the valuation identity in §2. On the second circuit compare the lower estimate $t$ with $h$ at the **new** residue. All 9,565,938 comparisons give
-$$
-                  250t-233h\ \ge\ 83\,165\,583\,778\,737>0.
-$$
-The nonunit case is automatic. This proves (6) on all lifts. The comparison $b<233/250$ has a margin of about $4.21\cdot10^{-6}$. The integer test avoids rounding at this margin. For $u=113,v_0=67$, the exact comparisons for $b<233/250$ and $B>181/200$ are
-$$
- 750^{v_0}<233^{v_0}2^u,\qquad
- 3^{v_0}u^u200^{v_0}>181^{v_0}2^{2u}v_0^{v_0}(u-v_0)^{u-v_0}.
-$$
+This gives a direct lower bound at every length. The matching estimate for $B_{n,d}$ explains why a different comparison is needed for (1).
 
-### 4. A single word can pay for many dates
+Fix the whole first word $w$, a point $z\in I_w$ and its inverse points $z_i$ after the first $i$ letters. On this cylinder its contribution to (3) is
+$$
+ p_i^w(z)=A_n A_i
+ \begin{cases}
+ H_{n-i,e_{i+1}}(z_i),&i<n,\\
+ 1,&i=n .
+ \end{cases}
+$$
+Off the cylinder set this to zero. The second history shares exactly the indicated prefix, so every ordered pair is counted once. For $i<n$ the suffix makes $z_i$ a unit. Thus (4), (5) and monotone convergence give
+$$
+ M_n E_{n,d}\ge\sum_w\int D_d(p^w)\,dm
+    \ge c\sum_w3^{-n}A_n D_d(A_0,\ldots,A_n)=c(n+1)B_{n,d}.
+$$
+The identity uses the ordinary probability $3^{-n}A_n$ of the word.
 
-Fix a block length $l$ and $r\ge0$. First work at depth $l+r$ with the first $l$ dates $0,\ldots,l-1$. Call $w$ good if
+**Counting overlapping starts.** Whenever $A_{i+j}>A_i$ for $1\le j\le d$, date $i$ must be missed in the revealed-word problem. Count every such start, using independent increments and $\mathbb E A_i=1$. With $s=\lfloor\kappa d\rfloor$ this gives
 $$
-      |w|=l,\qquad s_l=\lfloor al\rfloor,\qquad s_i\le ai\quad(1\le i\le l).
+ (n+1)B_{n,d}\ge(n-d+1)\Pr(A_1,\ldots,A_d>1)
+          \ge(n-d+1)\frac{2^{-s}}d\binom{s-1}{d-1}.             \tag{7}
 $$
-Hence $A_i\ge b^i$. There are at least $\binom{\lfloor al\rfloor-1}{l-1}/l$ such words. Rotate each positive composition of the required total to start just after a maximum of $s_i-ai$ over $0\le i<l$. The rotated partial sums satisfy the barrier since the full excess is nonpositive. Each good word accounts for at most $l$ originals. By Stirling's formula,
-$$
-       b^l\sum_{w\ {\rm good}}3^{-l}A_w
-             \ \gg l^{-3/2} B^l.                                   \tag{8}
-$$
+Indeed rotate each composition of $s$ into $d$ positive terms to begin just after a maximum of $\sum_{j\le k}e_j-\kappa k$ over $0\le k<d$. The final excess is negative. All subsequent excesses are strictly negative, including across the wrap, by irrationality. At most $d$ words yield any one rotation. Stirling gives the lower estimate of (6).
 
-Plant $w$ as the first $l$ letters of the **first** history. Here $z$ is the output of the last $r$ letters of the planted history, lifted uniformly on its cell, with density $f_r$. Write $x=F_w z$ and $y_i=F_{w_{i+1}\cdots w_l}z$. In the row for date $i<l$ keep only second histories which follow $w$ up to $i$, differ at the next letter, and are at a unit after undoing their first $l$ maps. Their contribution together with the planted history is
+**The upper estimate in the revealed-word problem.** Put $X=\log 3-e\log 2$. At date $i$ the tilt by $A_i$ changes the preceding letters to probabilities $3\cdot4^{-e}$. The number of earlier gains exceeding $A_i$ is the number of positive partial sums when reading the preceding $i$ increments backwards with sign reversed. The number of later gains exceeding $A_i$ is the corresponding count in the following $n-i$ ordinary increments. Write $N^-_i,N^+_{n-i}$ for the two independent counts, with the superscripts denoting the reversed tilted walk and the forward ordinary walk. Therefore
 $$
- q_{i,w}(x)=1_{I_w}(x)\, A_i A_w f_r(z)
-             \sum_{v\in\mathcal V_i} A_v f_r(F_v^{-1} y_i),           \tag{9}
-$$
-where $\mathcal V_i$ is the family in (7) for $y_i$, length $l-i$, forbidden letter $w_{i+1}$. The factor $A_i A_w$ is the product of the second history's shared multiplier and the first history's entire multiplier to time $l$. Formula (9) is a sub-sum of the ordered expansion in (3). In particular,
-$$
-                     p_i\ge\sum_{w\ {\rm good}} q_{i,w}.
-$$
-Even when cylinders coincide, different $w$ specify disjoint first-history events. For example, the partial sums $(1,2,3,4,5,9,11)$ and $(1,2,3,4,7,10,11)$ give good words in the very same cylinder $1700\bmod 2187$. We can charge both in (9). Equation (4) lets us take a separate best list for every planted word when proving a lower bound.
-
-**A short block ending at the observation boundary.** If $r=0$, (7) and (9) give $q_{i,w}\ge c_0 A_w b^l$ everywhere on $I_w$ for all $i<l$. Include date $l$ too, with $q_{l,w}=1_{I_w}A_w^2$ from $t_l$. Any $d\le l$ misses at least one of these $l+1$ entries. Equation (8) and $M_l\ll l+1$ give
-$$
-                         E_{l,d}\gg l^{-5/2} B^l .                   \tag{10}
+ (n+1)B_{n,d}
+       =\sum_{i=0}^n\Pr(N^-_i+N^+_{n-i}\ge d).                  \tag{8}
 $$
 
-**A block with an arbitrary number of remaining trits.** The extra observation might distinguish the planted histories. We now show why the cost of protecting against it can be made arbitrarily small on the exponential scale.
+For either walk and $0\le k\le l$,
+$$
+                   \Pr(N_l=k)\ll (1+k)^{-3/2}\rho^k.            \tag{8a}
+$$
 
-Fix $0<\eta<1$. Restrict $z$ to $1+3\mathbb Z_3$, costing a factor $1/3$. With this restriction each family $\mathcal V_i$ is fixed, because $y_i\bmod 3^{l-i+1}$ is fixed. For every $v$ in that family the map
-$$
-                 z\longmapsto F_v^{-1}F_{w_{i+1}\cdots w_l}z
-$$
-is affine with unit slope in $\mathbb Z_3$ (the two word lengths agree). The translation also belongs to $\mathbb Z_3$, since the map takes at least one point of the coset into $\mathbb Z_3$. Thus it sends uniform measure on the chosen coset to uniform measure on a unit coset. By (5) take $\tau>0$ so that on either coset the probability of $f_r<\tau$ is at most $\eta/3$, simultaneously for all $r$.
+**Rearranging increments.** Mark each increment by the sign of the partial sum at its end. The subsequence marked positive has strictly positive partial sums in original order, and the negative subsequence has strictly negative partial sums. Indeed when a positive step is appended to its group, the other group's sum is nonpositive and their total is positive. The negative case is identical with signs reversed. Reverse the order of the positive group and append the negative group in its original order. The new walk attains its unique maximum at time $N_l$. The operation is injective. The time of the maximum gives the two pieces. Undo the reversal and reconstruct the original from the end, using the sign of the remaining total to determine the group from which to remove the last increment. A nonempty partial sum cannot be zero. Word probabilities are preserved by permutation. Thus $\Pr(N_l=k)$ is at most the probability of staying strictly positive for $k$ steps, by reading the first $k$ increments of the rearranged word backwards from the maximum. This is the usual occupation-time and maximum-time correspondence.
 
-For each $i$, the expected fraction by weight $A_v$ of alternatives with $f_r(F_v^{-1}y_i)<\tau$ is at most $\eta/3$. By Markov's inequality at least half the weight survives except with probability at most $2\eta/3$. Also $f_r(z)\ge\tau$ except with probability at most $\eta/3$. Thus each date satisfies
-$$
-                  q_{i,w}(F_w z)\ge (c_0\tau^2/2)A_w b^l
-$$
-with probability at least $1-\eta$. No independence between the dates is needed. The expected number left above this threshold after **any** $d$ deletions is at least $(1-\eta)l-d$. Integrating, using $dm(x)=3^{-l}dm(z)$ on a branch and (4), (8), gives
-$$
- \int D_d((p_i)_{0\le i<l})\,dm
-            \gg_\eta ((1-\eta)l-d)_+\,l^{-3/2}B^l .                 \tag{11}
-$$
-Here $x_+=\max(x,0)$. A union bound over all dates would cost a factor $l$ in the small-value estimate (5). Allowing a small fraction of dates to fail avoids this loss.
+**Bounding positive survival.** Use the centred exponent law $P_0(e)=(2^{q_0}-1)2^{-q_0 e}$ where $q_0=\log_2(\kappa/(\kappa-1))\in(1,2)$. Its mean exponent is $\kappa$. For a path of $k$ steps ending at signed height $x$, the likelihood relative to the centred law is $\rho^k e^{-\alpha x}$ with $\alpha=q_0-1$ for the ordinary walk and $\alpha=2-q_0$ for the reversed tilted walk. This follows by multiplying the geometric probabilities, using $3^{q_0-1}/(2^{q_0}-1)=\rho$. Both exponents are positive.
 
-**Uniformity in $n$.** Fix $0<\delta<1$ and put $l=\lceil(1+\delta)d\rceil$, $\eta=\delta/4$. For $d\le n<l$ use (10) with $l$ there replaced by $n$. For $n\ge l$, split $0,\ldots,n-1$ into $\lfloor n/l\rfloor$ whole blocks and a remainder. A block starting at $k$ has rows $T^k$ applied to those in (11) with $r=n-k-l$. By (4) it pays at least the same loss. Since $(1-\eta)l-d\gg_\delta l$, summing the blocks and dividing by $M_n$ gives $E_{n,d}\gg_\delta l^{-3/2} B^l$. Both ranges give a uniform lower limit of at least $B^{1+\delta}$ for the $d$th roots. Let $\delta$ decrease to zero. This proves (1).
+We give the needed centred estimates for either sign of $X$. From height $y\ge0$, survival above zero for $k$ steps costs at most $C(1+y)/\sqrt k$ in probability. For $y< H=\sqrt k$ stop at the first exit from $[0,H)$. A sufficiently long run of the same step forces exit with positive probability, so the stopping time has a geometric tail for fixed $H$. Overshoots on both sides have uniformly bounded first and second moments conditional on the exit side, by boundedness on one side and geometric memorylessness on the other. The stopped mean gives upper exit probability at most $(y+C)/H$. The stopped square martingale then gives mean exit time $O((1+y)H)$, using the upper exit probability to bound the second moment at exit. Markov's inequality proves the survival estimate. Larger $y$ are immediate. The largest atom after $k$ steps is $O(k^{-1/2})$ by the negative binomial mass formula and Stirling's formula.
 
-The limiting assertion needs only the convergence for fixed lists in Part I §5. Even the finite upper bound in §6 and (1) can be used without constructing a limiting posterior.
+For a prescribed positive final height $x$ split the $k$ steps into three pieces of comparable length. The first must survive from zero. The last, reversed with signs changed, must survive from $x$, allowing equality at zero. Given both outer pieces the middle must attain one specified displacement. Independence and the preceding estimates give probability $O((1+x)k^{-3/2})$ under the centred law. Sum with weights $\rho^k e^{-\alpha x}$ on the positive lattice of spacing $\log 2$, absorbing $k<3$ in the constant. This proves (8a).
+
+Finally fix counts $a,b\ge0$ with $a+b=s\ge d$. In (8) only $a\le i\le n-b$ can contribute, at most $n-d+1$ indices. The convolution of $(1+k)^{-3/2}$ with itself is $O((1+s)^{-3/2})$ by splitting at the midpoint. Summation over $s\ge d$ costs $O((1+d)^{-3/2}\rho^d)$ by the geometric factor. This proves the upper estimate in (6). The first inequality of (6) only gives a lower bound for the collision error.
+
+### 4. A rising prefix and a declining continuation
+
+Allow the gain to rise substantially before it falls. A large gain at an intermediate date gives the first history enough mass to support **every earlier split** by a different continuation of the second history. Later splits can use the squared gain of their shared prefix. It therefore suffices to keep the gain above the square root of its intermediate value in the second stretch. To profit from this we must count the **distinct residues** of many declining continuations, despite collisions among them.
+
+**How many residues do fixed-total blocks reach?**
+
+Put $Q=3^k$. Use a fixed alphabet of $M$ distinct words of length $k$, all with the same exponent sum $s$. Concatenate $j$ blocks. Let $N_j$ be the number of distinct images modulo $Q^j$. We prove
+$$
+             \lim_{j\to\infty}\frac{\log_2 N_j}{j}
+                         =\min(\log_2 M,\log_2 Q).                \tag{9}
+$$
+We give the entropy argument for (9). The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
+
+**Separation at a finer precision.** The maps are $z\mapsto c_w+\lambda z$, with the same $\lambda=Q/2^s$. For a concatenation $w$ of $j$ blocks, put $s_i=\sum_{l\le i}e_l$. The integer
+$$
+ 2^{sj}c_w=\sum_{i=1}^{kj}3^{i-1}2^{sj-s_i}
+$$
+determines the word. Subtract the last term and take the 2-adic valuation to recover the last letter, divide out its power of two and continue. The length and total determine the remaining first letter. The displayed integer is bounded by $kj\,Q^j 2^{sj}$. Fix an integer $C>1+s/\log_2 Q$. For all sufficiently large $j$ the offsets are distinct modulo $Q^{Cj}$ since their denominators are units and the positive numerators are smaller than that modulus.
+
+**Entropy increments.** Choose independent uniform blocks. Write $\nu$ for the law of the infinite output $X$ on $\mathbb Z_3$, so
+$$
+           X=D+\lambda X',\qquad D\ \text{uniform on the offsets},
+           \quad X'\sim\nu\ \text{independent of }D .
+$$
+For a law $\xi$, let $H_t(\xi)$ be the Shannon entropy of the residue modulo $Q^t$ and $h_t(\xi)=H_{t+1}(\xi)-H_t(\xi)$. Put $B=\log_2 Q$. The $h_t(\nu)$ increase weakly with $t$. Conditioning also on $D$ when predicting block $t+2$ from the first $t+1$ blocks gives exactly $h_t(\nu)$, since subtracting the offset and dividing by $\lambda$ identifies the corresponding residue classes. Thus $H_j(\nu)/j\to h=\lim h_t(\nu)$ and $h\le\min(B,\log_2 M)$.
+
+Suppose $h<\min(B,\log_2 M)$. Write
+$$
+ X=Z_j+\lambda^j X',\qquad Z_j=\sum_{a=0}^{j-1}\lambda^aD_{a+1}.
+$$
+Given $X\bmod Q^j=z$ in standard representatives, the same condition holds on $Z_j$. Denote the conditional law of $(Z_j-z)/\lambda^j$ by $\eta_z$. The tail $X'$ remains independent. With $L=(C-1)j$ we obtain
+$$
+\begin{aligned}
+ \mathbb E_z H_L(\eta_z)&=j\log_2 M-H_j(\nu),\\
+ \mathbb E_z\big[H_L(\eta_z*\nu)-H_L(\nu)\big]
+     &=H_{j+L}(\nu)-H_j(\nu)-H_L(\nu)=o(L).                      \tag{10}
+\end{aligned}
+$$
+The first identity uses separation modulo $Q^{j+L}$. In the second, subtraction and division simply relabel the descendants of each $z$. The first line is bounded below by $\delta L$ for some $\delta>0$ and all large $j$.
+
+**Entropy gain.** We show why these lines are incompatible. For independent variables with laws $\eta,\nu$, condition on both residues modulo $Q^t$. Above them the next $b$ blocks of the sum have distribution, up to a carry translation, equal to the convolution of the two conditional distributions on $\mathbb Z/Q^b\mathbb Z$. Conditioning on both residues can only reduce the entropy relative to conditioning on the residue of the sum. Convolution on the finite group cannot decrease entropy, by concavity applied to a mixture of translates. In particular
+$$
+                     e_t=h_t(\eta*\nu)-h_t(\nu)\ge0 .
+$$
+For $b=2$, $e_t+e_{t+1}$ is at least the mean entropy gain on the two conditional blocks. The prefix of the sum is a function of the two separate prefixes, so conditioning on the latter gives the lower bound.
+
+On $\mathbb Z/Q^2\mathbb Z$, take independent laws $P,R$. If $P$ has first-block entropy at least $\delta/2$, and the second block of $R$ conditioned on its first has entropy at most $B-(B-h)/2$, then
+$$
+                   H(P*R)-H(R)\ge c>0
+$$
+uniformly for these laws. Equality to zero would force all translates of $R$ by the support of $P$ to coincide by strict concavity. Two support points differ by an element nonzero modulo $Q$. The subgroup generated by that difference contains all multiples of $Q$ because $Q$ is a power of three. Invariance would make the second block uniform given the first. Compactness gives the stated positive minimum.
+
+Take $t$ uniformly from $0,\ldots,L-2$, $z$ with its law in (10) and independent prefixes from $\eta_z$ and $\nu$ given $t,z$. Let $P,R$ be the two conditional laws just described. The expected first-block entropy of $P$ is at least $(\delta L-B)/(L-1)$ by (10), hence at least $3\delta/4$ for large $j$. So the first entropy condition holds with probability at least $\delta/(4B)$. For **each** $t$ the expected second-block entropy of $R$ given its first is $h_{t+1}(\nu)\le h$. Consequently the second condition has probability at least $(B-h)/(2B)$ at every $t$, independently of $z$ and the prefix of $\eta_z$. The mean gain is bounded away from zero. Summing the estimates for $e_t+e_{t+1}$ counts each nonnegative $e_t$ at most twice. This forces the second line of (10) to be at least a positive multiple of $L$, a contradiction.
+
+Thus $h=\min(B,\log_2 M)$. Finally $H_j(\nu)\le\log_2 N_j\le j\min(B,\log_2 M)$ proves (9).
+
+**Simultaneous weight at all split dates.** In (3) write $p_i^{(N)}$ for the rows at horizon $N$. Fix a word $w$ of length $d$, an intermediate time $0<p<d$ and $N\ge d$. Write $A_i$ for its successive gains, $A_0=1$. Consider an observation $z=F_w(u)$ for any unit $u$. Its inverse points $z_i$ after the first $i$ letters are all units for $0\le i\le d$. Then
+$$
+ p_i^{(N)}(z)\ \ge\
+ \begin{cases}
+     c^2 A_i A_p,&0\le i<p,\\
+     c^2 A_i^2,& p\le i\le d .
+ \end{cases}                                                     \tag{11}
+$$
+Indeed, for $i<p$, retain the term for the indicated first $i$ shared letters in $T^i$. In $G_{N-i}(z_i)$ keep the first continuation following letters $i+1,\ldots,p$ and then **all** possible completions. Their density is $(A_p/A_i) f_{N-p}(z_p)$. The second continuation is free except for avoiding letter $e_{i+1}$ at its start, giving density at least $c$. Multiplication by $A_i^2$ proves the first line. For $i\ge p$ use the same prefix term and the pointwise lower bound for $G_{N-i}$, including $G_0=1$. The argument imposes no condition on $N-d$.
+
+**Joining two fixed-total families.**
+
+Choose rational $1<x<\kappa<y<2$. Put $a=\kappa-x>0$, $v=y-\kappa>0$ and $\theta=2v/(a+2v)$. Choose a common block length $k$ so $kx,ky$ are integers. For each slope $z=x,y$ use **all** blocks of length $k$ with exponent sum $kz$. Define
+$$
+ h_k(z)=\frac1k\min\left(\log_2\binom{kz-1}{k-1},k\kappa\right).
+$$
+By (9) their concatenations to length $b$ through multiples of $k$ occupy $2^{b h_k(z)+o(b)}$ distinct depth-$b$ cells for fixed $k$.
+
+For all sufficiently large $d$ take
+$$
+ p=k\lceil \theta d/k\rceil,\qquad
+ r=k\lfloor(d-p)/k\rfloor,\qquad \ell=d-p-r .
+$$
+Use $p$ letters from the first family, $r$ from the second and $\ell<k$ copies of the letter one. For each occupied prefix cell choose one representative word. Within that cell distinct depth-$r$ suffix cells stay distinct through depth $p+r$ because the chosen prefix is an affine bijection onto its cell with scale $3^{-p}$ in the ternary metric. Appending the remaining letters preserves distinctness. This gives
+$$
+              2^{p h_k(x)+r h_k(y)+o(d)}
+$$
+distinct depth-$d$ cells. In each, keep the image of the units under the chosen whole word. Its Haar mass is $(2/3)3^{-d}$.
+
+At complete blocks the gain first multiplies by $2^{ka}$ per block and then by $2^{-kv}$. Within a block the change relative to its start is bounded above and below by constants depending on the fixed families. Thus $A_p=2^{ap}$, $A_i\gg_k1$ before $p$, and $A_i\gg_k2^{ap-vr}$ thereafter, with the fixed slopes implicit. Since $ap\ge2vr$, (11) gives a lower bound of order $2^{ap}$ for **every** row $0,\ldots,d$ on the selected subcells. Consequently, uniformly for $N\ge d$,
+$$
+ \int \min_{0\le i\le d}p_i^{(N)}\,dm
+ \ \ge\ 2^{-dJ_k+o(d)},\quad
+ J_k=\theta(x-h_k(x))+(1-\theta)(\kappa-h_k(y)).                 \tag{11a}
+$$
+We used $p/d\to\theta$, $r/d\to1-\theta$ and $\kappa-a=x$.
+
+For general $n\ge d$, split the dates into disjoint consecutive blocks of $d+1$ and ignore the remainder. Any list of size $d$ must miss at least the minimum on each full block. For a block beginning at $b$ its rows are $T^b p_i^{(n-b)}$ for $0\le i\le d$. The minimum is at least $T^b$ applied to the minimum, and $T$ preserves integrals. There are at least $(n+1)/(2(d+1))$ full blocks. Divide by $M_n\ll n+1$. The polynomial loss disappears under $d$th roots, giving the lower base $2^{-J_k}$.
+
+Take $d\to\infty$ **first**, then let $k$ increase through eligible multiples. Stirling gives $h_k(z)\to\min(H_b(z),\kappa)$. Since $H_b$ is strictly increasing with $H_b(\kappa)<\kappa$, take $y$ down to $y_*$ through rationals above it and use continuity in $x$. This proves (1).
+
+**Numerical certificate.** One can stop at the rational pair
+$$
+                 x=1.48431,\qquad y=1.64179413.
+$$
+The [integer and rational checks](supplement/crest.py) give $H_b(y)>\kappa$ and
+$$
+       \theta(x-H_b(x)) < 0.06999319648
+           < -\log_2(0.95264249),\qquad
+       14.2871\,\theta(x-H_b(x))<1 .
+$$
+The logarithm bounds use the first 45 terms of the odd-power series for the natural log in $z=(x-1)/(x+1)$, with residual at most $2|z|^{91}/(91(1-z^2))$, and division by the corresponding bounds for $\log 2$ in natural units. These checks certify the limiting inequality, with no numerical onset claimed.
 
 ### 5. How well can we compare two dates?
 
@@ -671,11 +759,11 @@ The upper bound tests only two dates at a time. The lower bound forces all $d+1$
 
 ### 8. Checks, dependencies and remaining question
 
-Run `python3 -B split_exponent.py` from the supplement directory. The script uses the standard library and [split_recovery.py](supplement/split_recovery.py). It checks the integer powers in §3 and the two words in §4. With exact rationals through depth 5 it verifies row sums, the projections onto the shared trits, the rotation count, and that the planted-word contributions at the terminal boundary are bounded pointwise by the full rows. For that last test it even allows all competing suffixes with a different first letter, with no unit restriction at the end. On each cell in each experiment it also compares the optimal list loss, best interval loss and sum of pairwise minima at separations at least $d$. The final computation checks (6) on the full finite quotient. Only this last certificate and the two integer power inequalities enter the proofs.
+The [finite checks](supplement/split_exponent.py) use exact rational transfers through depth five for the two sets of rows, their projections, the rotation count, multiplicity of the first words and the interval bound. For $d=n=5$ the two exact miss probabilities rounded to ten decimals are $0.0260305487$ for collisions and $0.0264282264$ with uniform noise. These finite values do not approximate the limiting bases. The [rank checks](supplement/ranks.py) verify the rearrangement on a finite alphabet and the comparison experiment under the full geometric laws through depth twenty.
 
-For comparison, when $d=n=5$ the two exact miss probabilities rounded to ten decimals are $0.0260305487$ for collisions and $0.0264282264$ with uniform noise. These finite values do not approximate the limiting bases.
+The [separation checks](supplement/crest.py) certify the decimal inequalities in §4 by rationals. They also enumerate five small block families and make 3,240 finite comparisons of the simultaneous row bounds with the true rows through depth four. Only the rational bounds on the displayed constants enter the proof. Neither the uniform floor nor the entropy limit follows from a finite test.
 
-**What would close the gap?** For the lower bound a sufficient condition for reaching $\rho$ is a family of inequalities (6) with constants tending to one, allowing the depth and the ratio $\max h/\min_{\rm units}h$ to vary. Indeed the proof works for every fixed $a>\kappa$ sufficiently close to $\kappa$ if the certificate gives at least $3\,2^{-a}$. Take the large-list limit first. For the upper bound the missing estimate concerns the early-date error under the disagreement density. The Hölder loss in §6 persists for fixed $p$. Nothing here shows that the collision base is $\rho$, or even that its $d$th-root limit exists.
+The collision lower base in (1) exceeds the sharp uniform-noise base. An exact rate for the collision error would require more information. In §6 the early-date error incurs a Hölder loss under the disagreement density. We do not know whether the $d$th-root limit for the collision error exists.
 
 ## Part IV. How much does a partial observation tell us?
 
@@ -867,5 +955,6 @@ Our statements concern random histories conditioned on a collision. They give no
 3. James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md)*. Preprint, (4) and §§7–8 for the reversed construction.
 4. Lyapunov Weaver, [rStation 146](https://rstation.ai/problems/collatz/papers/146/v1), on the ordinary output law.
 5. [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
+6. [48](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.
 
 We use the density, interaction and decoding results above as inputs. The Haar-noise result in Part III uses none of them. The finite computations certify the stated finite inequalities and test the formulae at small depths. They do not certify rates of convergence to the limiting posterior or the values of its entropy and optimal list scores.

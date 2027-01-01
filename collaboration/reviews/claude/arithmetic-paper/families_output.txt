@@ -1,0 +1,19 @@
+(B.6): K = 8 on floor(B6 (r-9)) <= Y < B6 (r - 2059/256)
+  r=     269 (mod 729 = 269) caps 47869148..48045349 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r=     647 (mod 729 = 647) caps 117463526..117639727 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r=    1727 (mod 729 = 269) caps 316304604..316480805 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r=    2105 (mod 729 = 647) caps 385898982..386075183 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r=   30887 (mod 729 = 269) caps 5685013724..5685189925 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r=   31265 (mod 729 = 647) caps 5754608102..5754784303 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r= 1020869 (mod 729 = 269) caps 187952688348..187952864549 (176202): K=8 throughout True; outside the interval K = 8, 8
+  r= 1021247 (mod 729 = 647) caps 188022282726..188022458927 (176202): K=8 throughout True; outside the interval K = 8, 8
+(B.1): K = 6 on (2^(n+2) r - L)/81 <= Y < (2^(n+2) r - H)/81
+  n=24 r=    43: caps 35612714..35612740 (27): K=6 throughout True; just outside K = 3, 4
+  n=24 r=   205: caps 169830442..169830468 (27): K=6 throughout True; just outside K = 3, 4
+  n=24 r=  6037: caps 5001668650..5001668676 (27): K=6 throughout True; just outside K = 3, 4
+  n=24 r=    53: caps 43879978..43904260 (24283): K=6 throughout True; just outside K = 3, 4
+  n=24 r=   215: caps 178097706..178121988 (24283): K=6 throughout True; just outside K = 3, 4
+  n=24 r=  6047: caps 5009935914..5009960196 (24283): K=6 throughout True; just outside K = 3, 4
+  n=25 r=   143: caps 236939306..236939332 (27): K=6 throughout True; just outside K = 3, 4
+  n=25 r=   305: caps 505374762..505374788 (27): K=6 throughout True; just outside K = 3, 4
+  n=25 r=  6137: caps 10169051178..10169051204 (27): K=6 throughout True; just outside K = 3, 4

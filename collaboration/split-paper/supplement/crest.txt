@@ -1,0 +1,10 @@
+H(y) - kappa exceeds 12504 times 10^-12
+prefix fraction below 5303541790 times 10^-10
+rate in bits below 6999319648 times 10^-11
+base > 0.95264249, guesses per bit > 14.2871
+k,s,blocks,words,cells 2 3 7 128 128 last entropy increment 1.00000000
+k,s,blocks,words,cells 2 5 6 4096 4096 last entropy increment 2.00000000
+k,s,blocks,words,cells 2 10 5 59049 22701 last entropy increment 2.98985371
+k,s,blocks,words,cells 2 11 5 100000 28242 last entropy increment 3.04582484
+k,s,blocks,words,cells 3 6 5 100000 100000 last entropy increment 3.32192809
+finite row checks 3240

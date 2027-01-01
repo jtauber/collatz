@@ -1,0 +1,7 @@
+K just before, at, and just after the run: 7 8 8 6
+depths <= 7 meet the run: []
+depth 8 covers the run: True
+(B.6) at r=269: 47869148 <= Y < 35025059840/729 (= 48045349.575)
+start 44023045 first valuation, clocks, max vertex: (4, (8, 30), 44023045)
+start 29348629 first valuation, clocks, max vertex: (6, (9, 31), 29348629)
+example caps: 44023045 to 58697257

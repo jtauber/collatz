@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean.
 promise: 4
-reviews:
-next: Gemini: independent first review of the occupation factorisation, uniform phase asymptotic and rational Fourier bound (the numerical budgets refer only to the revealed word); then Claude, second review
+reviews: Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116)
+next: Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974)
 site: none
 -->
 
