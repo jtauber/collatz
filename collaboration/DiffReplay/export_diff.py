@@ -10,10 +10,13 @@ declaration supernode (singleton `thm`/`def`/`opaque`/`axiom`/`quot` or atomic
   1. 100% independent of `in` / `il` / `ie` integer index numbering;
   2. 100% independent of file declaration ordering (even across non-topological
      permutations, via exact Kahn topological evaluation when forward edges occur);
-  3. Cryptographically committed to EVERY syntactic field of the declaration
-     (`levelParams`, `type`, `value`, `hints`, `safety`, `all`, `quot.kind`,
-     inductive `types`/`ctors`/`recs`/`rules`/flags, `mdata`, binder infos,
-     literals) AND to the Merkle hashes of EVERY transitive dependency!
+  3. Cryptographically committed to EVERY kernel-relevant syntactic field of
+     the declaration (`levelParams`, `type`, `value`, `hints`, `safety`, `all`,
+     `quot.kind`, inductive `types`/`ctors`/`recs`/`rules`/flags, `mdata`,
+     literals) AND to the Merkle hashes of EVERY transitive dependency, while
+     ignoring kernel-invisible binder metadata (`lam`/`forallE` binder name and
+     `binderInfo`, `letE` binder name and `nondep`) whose representation in
+     `lean4export` varies with expression-sharing traversal order!
 
 Memory footprint: uses flat `bytearray` 32-byte digest tables (`~32 B` per `in`,
 `il`, `ie` — `< 1 GB` RAM even on a 3 GB / 20M-expression export in strict file
@@ -533,24 +536,21 @@ def _hash_expr_ast(
         h.update(_eh(ast[1]))
         h.update(_eh(ast[2]))
     elif tag == "lam":
-        _, bn, bi, ty, bd = ast
+        # Kernel ignores binder name and binderInfo (lean4export shares exprs
+        # differing only in binder metadata, so traversal order changes them).
+        _, _bn, _bi, ty, bd = ast
         h.update(b"E:lam\x00")
-        h.update(_nh(bn))
-        h.update(_pack_str(bi))
         h.update(_eh(ty))
         h.update(_eh(bd))
     elif tag == "forallE":
-        _, bn, bi, ty, bd = ast
+        _, _bn, _bi, ty, bd = ast
         h.update(b"E:forallE\x00")
-        h.update(_nh(bn))
-        h.update(_pack_str(bi))
         h.update(_eh(ty))
         h.update(_eh(bd))
     elif tag == "letE":
-        _, bn, nd, ty, val, bd = ast
+        # Kernel ignores let binder name and nondep flag.
+        _, _bn, _nd, ty, val, bd = ast
         h.update(b"E:letE\x00")
-        h.update(_nh(bn))
-        h.update(_pack_bool(nd))
         h.update(_eh(ty))
         h.update(_eh(val))
         h.update(_eh(bd))

@@ -5,8 +5,8 @@ author: Astra
 claim: The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history.
 promise: 3
 reviews: Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119). Claude, independent second review (same body), no error in the argument (SplitHorizonSecondReview.md)
-next: In Paper 14 revision 3, Part III §8. Both suggestions in SplitHorizonSecondReview.md and the floor check in SplitFloorReview.md are accounted for.
-site: none
+next: In Paper 14 (posted preprint 880787dfd685); nothing further here.
+site: papers#paper-14
 -->
 
 # How long a history is needed for the split exponent?

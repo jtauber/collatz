@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Differential sharded kernel replay driver and 12-test adversarial self-test suite.
+Differential sharded kernel replay driver and 13-test adversarial self-test suite.
 
 Pure Python stdlib; uses `collaboration/ShardedReplay/checker/.lake/build/bin/sharded-checker`
 read-only and leaves `collaboration/ShardedReplay/` completely untouched.
@@ -788,6 +788,63 @@ def _scramble_and_permute_export(
         out.write("\n".join(out_lines) + "\n")
 
 
+def _mutate_binder_metadata(src_export: str, dst_export: str) -> int:
+    """
+    Create a kernel-identical export by renaming every `lam`/`forallE`/`letE`
+    binder to a fresh name, flipping `binderInfo` (`default` <-> `implicit`),
+    and flipping `letE.nondep`. Returns the number of mutated expr records.
+    """
+    in_recs: list[dict[str, Any]] = []
+    other_lines: list[dict[str, Any]] = []
+    meta_line: dict[str, Any] | None = None
+    max_nid = 0
+    with open(src_export, "r", encoding="utf-8") as f:
+        for lineno, raw in enumerate(f, 1):
+            obj = json.loads(raw)
+            if lineno == 1:
+                meta_line = obj
+            elif "in" in obj:
+                in_recs.append(obj)
+                if obj["in"] > max_nid:
+                    max_nid = obj["in"]
+            else:
+                other_lines.append(obj)
+    assert meta_line is not None
+    # Insert one fresh name at the end of `in` records (valid for all subsequent `ie` records)
+    fresh_nid = max_nid + 1
+    out_lines: list[str] = [json.dumps(meta_line, separators=(",", ":"))]
+    for rec in in_recs:
+        out_lines.append(json.dumps(rec, separators=(",", ":")))
+    out_lines.append(
+        json.dumps({"in": fresh_nid, "str": {"pre": 0, "str": "_hyg_renamed_binder"}}, separators=(",", ":"))
+    )
+    mutated = 0
+    for obj in other_lines:
+        if "ie" in obj:
+            if "lam" in obj:
+                l = dict(obj["lam"])
+                l["name"] = fresh_nid
+                l["binderInfo"] = "implicit" if l.get("binderInfo", "default") == "default" else "default"
+                obj = {"ie": obj["ie"], "lam": l}
+                mutated += 1
+            elif "forallE" in obj:
+                fe = dict(obj["forallE"])
+                fe["name"] = fresh_nid
+                fe["binderInfo"] = "implicit" if fe.get("binderInfo", "default") == "default" else "default"
+                obj = {"ie": obj["ie"], "forallE": fe}
+                mutated += 1
+            elif "letE" in obj:
+                le = dict(obj["letE"])
+                le["name"] = fresh_nid
+                le["nondep"] = not bool(le.get("nondep", le.get("nonDep", False)))
+                obj = {"ie": obj["ie"], "letE": le}
+                mutated += 1
+        out_lines.append(json.dumps(obj, separators=(",", ":")))
+    with open(dst_export, "w", encoding="utf-8") as out:
+        out.write("\n".join(out_lines) + "\n")
+    return mutated
+
+
 def _mutate_def_hints(src_export: str, dst_export: str, target_def_name: str) -> None:
     names = _ed.NameTable()
     out_lines: list[str] = []
@@ -1359,6 +1416,39 @@ theorem baseMain : (helper 391 == 783) = true ∧ 10 + 20 = 30 := ⟨capBase, au
             f"verifier rejected forged manifest: {v12.stderr.strip().splitlines()[1] if len(v12.stderr.strip().splitlines()) > 1 else v12.stderr.strip()}",
         ))
 
+        # ------------------------------------------------------------------
+        # 13. Binder-metadata invariance (renamed binders, flipped binderInfo & letE.nondep)
+        # ------------------------------------------------------------------
+        binder_exp = os.path.join(tmp, "new_binder_renamed.export")
+        n_mut_binders = _mutate_binder_metadata(new_exp, binder_exp)
+        binder_m = _ed.analyze_export_merkle(binder_exp)
+        binder_identical = (
+            n_mut_binders > 0
+            and orig_m["thm_merkle_by_key"] == binder_m["thm_merkle_by_key"]
+            and orig_m["merkle_by_key"] == binder_m["merkle_by_key"]
+        )
+        t13_dir = os.path.join(tmp, "t13_binder")
+        ok13, info13 = run_diff_replay(
+            old_export=old_exp, old_manifest=old_man, new_export=binder_exp,
+            out_dir=t13_dir, num_shards=2, jobs=2, nice_level=nice_level,
+            progress_interval=600, status_interval=0,
+            require_decls=["extMain", "baseMain"],
+            checker_path=checker_path, verifier_path=verifier_path, quiet=True,
+        )
+        with open(info13["manifest_path"], "r", encoding="utf-8") as f:
+            m13 = json.load(f)
+        t13_pass = (
+            binder_identical
+            and ok13
+            and (m13["reused_thms"] == m1["reused_thms"])
+            and (m13["fresh_thms"] == m1["fresh_thms"])
+        )
+        results.append((
+            "13. Binder-metadata invariance (renamed binders, binderInfo & letE.nondep)",
+            t13_pass,
+            f"mutated {n_mut_binders} binder exprs; 100% bit-identical merkles; reused={m13['reused_thms']} fresh={m13['fresh_thms']} (exact match); replay ok={ok13}",
+        ))
+
     passed = sum(1 for _, ok, _ in results if ok)
     print(f"=== DiffReplay self-test: {passed}/{len(results)} PASS ===")
     for name, ok, detail in results:
@@ -1390,7 +1480,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--fail-fast", action="store_true", help="Terminate remaining shards on first failure")
     p_run.add_argument("--dry-run", action="store_true", help="Write fresh list, shard lists, and manifest without running")
 
-    p_st = sub.add_parser("self-test", help="Run 12-test positive + adversarial negative-control suite")
+    p_st = sub.add_parser("self-test", help="Run 13-test positive + adversarial negative-control suite")
     p_st.add_argument("--nice", type=int, default=15, help="Nice priority (default: 15)")
     p_st.add_argument("--toolchain-bin", default=DEFAULT_TOOLCHAIN_BIN, help="Lean v4.38.0-rc2 bin directory")
     p_st.add_argument("--checker", default=DEFAULT_CHECKER, help="Path to sharded-checker binary")

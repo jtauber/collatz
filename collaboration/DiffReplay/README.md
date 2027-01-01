@@ -2,7 +2,7 @@
 
 Canonical index-independent Merkle-DAG diff and differential sharded verifier for Lean `v4.38.0-rc2` `leanexport` NDJSON exports (format 3.2.0).
 
-> **Scope & Status:** Lives in its own standalone folder so `collaboration/ShardedReplay/` remains completely frozen while pass 16 uses it. Uses `collaboration/ShardedReplay/checker/.lake/build/bin/sharded-checker` read-only and requires zero edits to any Lean file or toolchain binary. Pure Python stdlib (`< 1.5 GB` peak RAM even on 2.5–3.0 GB exports). **All 12/12 positive & adversarial negative-control self-tests PASS.**
+> **Scope & Status:** Lives in its own standalone folder so `collaboration/ShardedReplay/` remains completely frozen while pass 16 uses it. Uses `collaboration/ShardedReplay/checker/.lake/build/bin/sharded-checker` read-only and requires zero edits to any Lean file or toolchain binary. Pure Python stdlib (`< 1.5 GB` peak RAM even on 2.5–3.0 GB exports). **All 13/13 positive & adversarial negative-control self-tests PASS.**
 
 ## Contents
 
@@ -59,7 +59,7 @@ python3 -B collaboration/DiffReplay/verify_diff.py \
   --always-kahn
 ```
 
-### 4. Run the 12-test adversarial self-test suite (~5s)
+### 4. Run the 13-test adversarial self-test suite (~5s)
 
 ```bash
 python3 -B collaboration/DiffReplay/diff_replay.py self-test --nice 15
@@ -71,7 +71,7 @@ Let $E_{\mathrm{old}}$ and $E_{\mathrm{new}}$ be `leanexport` NDJSON exports (fo
 
 1. **Canonical Merkle-DAG hash.** For every acyclic safe export $E$, define $M_E(c) \in \{0,1\}^{256}$ for every safe constant $c$ inductively in topological order of the supernode DAG $G_E$ (where every `thm`, `def`, `opaque`, `axiom`, `quot` is a singleton supernode and every `inductive` block is an atomic supernode):
    - Every Lean `Name` is hashed recursively from its canonical component list (`str`/`num`); every `Level` is hashed from its level AST and canonical `Name` hashes.
-   - Every `Expr` occurring in supernode $u$ is hashed bottom-up over all AST fields (`bvar`, `sort`, `const`, `app`, `lam`, `forallE`, `letE` including `nondep`, `proj`, `natVal`, `strVal`, `byteArrayVal`, `mdata` with resolved name hashes), committing at every external `const(c, us)` or `proj(T, ...)` ($c, T \notin u$) to both its canonical `Name` hash and $M_E(c)$ (and for self-references inside an atomic `inductive` block, committing to `SELF` and its canonical `Name` hash).
+   - Every `Expr` occurring in supernode $u$ is hashed bottom-up over all kernel-relevant AST fields (`bvar`, `sort`, `const`, `app`, `lam`, `forallE`, `letE`, `proj`, `natVal`, `strVal`, `byteArrayVal`, `mdata` with resolved name hashes), omitting kernel-invisible binder metadata (`lam`/`forallE` binder name and `binderInfo`, `letE` binder name and `nondep`) whose emitted values in `lean4export` vary with expression-sharing traversal order, and committing at every external `const(c, us)` or `proj(T, ...)` ($c, T \notin u$) to both its canonical `Name` hash and $M_E(c)$ (and for self-references inside an atomic `inductive` block, committing to `SELF` and its canonical `Name` hash).
    - Every declaration supernode $u$ hashes its kind, exact canonical `Name`s, `levelParams`, expression hashes, `safety`, `hints`, `all`, `quot.kind`, and all inductive `types`/`ctors`/`recs`/`rules`/flags; each member $m$ of an atomic `inductive` block receives $M_E(m) = \mathrm{SHA256}(\texttt{"IM\textbackslash 0"} \mathbin{\|} H_{\mathrm{block}}(u) \mathbin{\|} H_{\mathrm{name}}(m))$.
    - Because $M_E$ depends only on canonical names and bottom-up AST + dependency digests, $M_E(c)$ is completely invariant to `in`/`il`/`ie` index numbering and declaration ordering. Up to SHA-256 collision, $M_{E_{\mathrm{new}}}(c) = M_{E_{\mathrm{old}}}(c)$ holds if and only if $c$ and its **entire transitive dependency subgraph** in $E_{\mathrm{new}}$ and $E_{\mathrm{old}}$ are structurally identical (same names, `levelParams`, types, values, `hints`, `safety`, `inductive` blocks, `quot`s, and standard axioms).
 2. **Full verification of `OLD` and structural/acyclicity audit of `NEW`.** `verify_diff.py` re-verifies $E_{\mathrm{old}}$ and its shards from scratch (exact `START` cryptographic bindings, standard axioms `{propext, Classical.choice, Quot.sound}` with pinned standard type shapes, zero dangling/unsafe refs, acyclicity, 100% theorem coverage). By the `ShardedReplay` soundness theorem, every safe declaration in $E_{\mathrm{old}}$ has a valid Lean kernel derivation from `{propext, Classical.choice, Quot.sound}` alone. `verify_diff.py` independently audits $E_{\mathrm{new}}$ for structural integrity, pinned standard axioms, zero dangling/unsafe refs, `--require-decl` presence, and acyclicity of $G_{\mathrm{new}}$.
@@ -82,7 +82,7 @@ Let $E_{\mathrm{old}}$ and $E_{\mathrm{new}}$ be `leanexport` NDJSON exports (fo
 
 Therefore every theorem in $E_{\mathrm{new}}$ is kernel-verified from `{propext, Classical.choice, Quot.sound}` alone.
 
-## Self-Test Results (`diff_replay.py self-test --nice 15` — `12/12 PASS`)
+## Self-Test Results (`diff_replay.py self-test --nice 15` — `13/13 PASS`)
 
 | # | Test | Result |
 |---|---|---|
@@ -98,3 +98,4 @@ Therefore every theorem in $E_{\mathrm{new}}$ is kernel-verified from `{propext,
 | 10 | Negative control: split 2-theorem cycle in `NEW` (`CycleA ↔ CycleB`: both shards accept individually; `verify_diff.py` rejects with cycle trace) | **PASS** |
 | 11 | Negative control: extra axiom (`forbiddenAx`) & look-alike 1-component `«Classical.choice»` in `NEW` both rejected | **PASS** |
 | 12 | Negative control: post-hoc swapped `NEW` shard lists with forged manifest rejected (`START shard_list_sha256` mismatch) | **PASS** |
+| 13 | Binder-metadata invariance: renaming all `lam`/`forallE`/`letE` binders and flipping `binderInfo` & `letE.nondep` yields 100% bit-identical Merkles and identical diff replay | **PASS** |

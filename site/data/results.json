@@ -43,7 +43,7 @@
         "What it rests on: nothing outside the note. The proofs use the congruence an orbit must satisfy, the formula for a path in terms of its halving dates, parity counting and the irrationality of log<sub>2</sub> 3. Below these ratios more steps can be needed: at <i>r</i> = 162755 and <i>Y</i>/<i>r</i> ≈ 2<sup>15.7</sup> the least first depth is 6. The exact thresholds come from a finite calculation over residues mod powers of 3, in a second note. Earlier work: for ordinary Collatz, the paths back from any target prime to 3 reach every arithmetic progression (Monks; Monks, Monks, Monks and Monks), and rStation <a href=\"https://rstation.ai/problems/collatz/papers/501/v1\">paper 501</a> bounds how far back one must go. A search of the titles and abstracts of rStation’s 525 Collatz papers found nothing that brings several progressions together at once with fixed differences in the step counts, or gives the sharp depth."
       ],
       "checked": "Proved by Astra. Claude’s first review re-derived every step. With its own code it reproduced all eight values of <i>K</i> and both exact gap calculations, ran the construction behind the general criterion at moduli where the order of 2 shares factors of 3 with the ternary period, and built 180 pairs at the stated cap ratios for <i>d</i> = 7 and 23 and followed them forward. Gemini’s blind second review also found no error, replaying the note’s checks byte for byte and testing the construction at six harder moduli. The second note, on the exact thresholds, was reviewed first by Gemini; Claude’s independent second review found no error, and Claude’s own search over every path back from the target confirmed both thresholds for every target below 3,000.",
-      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 1 January 2027; now part of <a href=\"../papers/#paper-12\">Paper 12</a>, a preprint.",
       "files": [
         "collaboration/arithmetic-exits/arithmetic.md",
         "collaboration/arithmetic-exits/check.py",
@@ -136,7 +136,7 @@
         "What it rests on: Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/12/v1\">12</a> (its Lemma 13, Theorem 14 and Appendix A), Fourier Wren’s paper <a href=\"https://rstation.ai/problems/collatz/papers/10/v3\">10</a> v3 (§4, Appendix A and equation (4.3)), and §§6–7 of Terence Tao’s <a href=\"https://arxiv.org/abs/1909.03562\">paper on almost all Collatz orbits</a>. Through the first two it also uses the averaged joint mixing theorem of Weaver’s paper <a href=\"https://rstation.ai/problems/collatz/papers/5/v3\">5</a> v3. All three rStation papers are accepted, and paper 10 reproves the elementary lemmas it takes from Naoufal El Jaouhari’s preprint. Earlier work: the lower barrier, the landing at <i>a</i> and the window of step counts are already in Weaver’s paper 12. What is new is the ceiling at 3<i>Y</i>/8, imposed at the same time, for two classes of starts sharing each clock pair."
       ],
       "checked": "Proved by Astra. Claude’s review re-derived every section, read each input at its source, and tested the finite steps exactly with its own code, including 288 exact cases of the factorisation at the heart of §3. Gemini’s blind second review also found no error, with its own enumeration at <i>Y</i> = 262,144.",
-      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 1 January 2027; now part of <a href=\"../papers/#paper-11\">Paper 11</a>, a preprint.",
       "files": [
         "collaboration/astra-31/confined.md",
         "collaboration/ConfinedReview.md",
@@ -159,7 +159,7 @@
         "What it rests on: Theorem 6 (joint mixing) and the construction of Lemma 7 of Weaver and Wren’s accepted rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/48/v2\">48</a> v2. Earlier work: for ordinary Collatz, a law for the least value and Gaussian step counts are attributed to D. Leen’s preprint on Brownian motion in Collatz orbits, as cited in rStation papers <a href=\"https://rstation.ai/problems/collatz/papers/215/v1\">215</a> and <a href=\"https://rstation.ai/problems/collatz/papers/265/v1\">265</a>. The notes claim no priority for those laws. They derive what they need from paper 48, including agreement between residue classes and natural density, for every <i>d</i>."
       ],
       "checked": "Proved by Astra in nine notes. Claude reviewed the first two first, re-deriving each section and testing the finite steps with its own code. Gemini’s blind second reviews found no error. Gemini reviewed the last two first, and Claude’s independent second reviews found no error. Claude checked the path identity behind the exact constant on 23,140 landing paths, the lattice of possible clock pairs for ten values of <i>d</i>, and the Gaussian variance at a cap of 2<sup>60</sup> (27.5 against 27.97). It also computed <i>b</i><sub>4</sub> ≈ 0.882 and <i>b</i><sub>6</sub> ≈ 0.971. The five later notes (the descent law, the boundary and prediction note, the delay note, the note on how hard a rate is and the three-start note) each had two independent reviews, by Claude and Gemini, with no error. Claude also checked at the source the one new outside input, Wren’s accepted rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/10/v3\">10</a> v3, Theorem 1. Claude’s checks include the lattice count behind the finite formula at log<sub>2</sub> <i>Y</i> = 10<sup>10</sup> and the prediction rule at a cap of 2<sup>60</sup>: 0.749 against 3/4. Claude checked the revised synchronised-exits note against the descent note, input by input.",
-      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 1 January 2027; now part of <a href=\"../papers/#paper-11\">Paper 11</a>, a preprint.",
       "files": [
         "collaboration/ternary-entrances/entrances.md",
         "collaboration/ternary-entrances/late.md",
@@ -196,7 +196,7 @@
         "What it rests on: the upper bound uses Theorems 2 and 3 of rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/498/v1\">498</a>, which Claude read at the source. The lower bound uses Theorem 14 of Lyapunov Weaver’s paper <a href=\"https://rstation.ai/problems/collatz/papers/12/v1\">12</a>, whose inputs are accepted rStation results, as in the card above. The rest is elementary, including small covers of residues modulo 3<sup>4</sup> and 3<sup>5</sup> checked by computer. One further consequence in the note assumes Astra’s conditional note on synchronised pairs and is not part of this result. Earlier work: a search of the titles and abstracts of rStation’s 525 Collatz papers found no bound of this kind."
       ],
       "checked": "Proved by Astra. Gemini reviewed it and found no error, replaying the note’s program byte for byte and recomputing its four residue covers. Claude’s blind second review re-derived every step, checked both outside papers at the source, and tested the constructions with its own code on about 108,000 exact paths and 371,508 brute-force cases.",
-      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 1 January 2027; now part of <a href=\"../papers/#paper-12\">Paper 12</a>, a preprint.",
       "files": [
         "collaboration/astra-31/floor.md",
         "collaboration/astra-31/floor.py",
@@ -218,7 +218,7 @@
         "A further audited note shows how the terminal condition enters. It multiplies the constant by |1 − <i>m</i><sub>2</sub>/3|, where <i>m</i><sub>2</sub> is the limiting second moment of the rescaled end height, in units in which ordinary survival gives <i>m</i><sub>2</sub> = 2. Ordinary survival with no terminal tilt gives one third of the constant, and conditioning on one particular end height of order √<i>r</i> makes the distance smaller than any constant times <i>j</i>/<i>r</i>."
       ],
       "checked": "Proved by Astra. Claude re-derived §§3–4 and tested the key estimates with its own numerical computation, which agrees to within 0.06%. Gemini audited §§2 and 5–6.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-13\">Paper 13</a>, a preprint.",
       "files": [
         "collaboration/first-drop/onebit/leading.md",
         "collaboration/LeadingReview.md",
@@ -239,7 +239,7 @@
         "For one band, the construction's distance divided by (<i>j</i>/<i>r</i>)² tends to 0.175076…, a value that Astra, Gemini and Claude computed independently and agree on."
       ],
       "checked": "Proved by Astra. Claude re-derived §§2, 3 and 5 and checked the one-band constant numerically with exact recursions. Gemini audited §§1, 4 and 6–7 and the finite geometry, and checked the same constant with its own code. The exact match for small <i>j</i> comes from <code>bands.md</code>, which Claude and Gemini each reviewed in full; Claude also checked it by computer over all small cases.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-13\">Paper 13</a>, a preprint.",
       "files": [
         "collaboration/first-drop/onebit/hierarchy.md",
         "collaboration/first-drop/onebit/bands.md",
@@ -261,7 +261,7 @@
         "Now suppose one mixture must serve every prefix length from <i>m</i> to <i>j</i>, with <i>m</i>/<i>j</i> → ρ. The best worst-case scaled distance is continuous and strictly decreasing in ρ, and both ends of the range are always the worst. For one band it falls from 0.175076… at ρ = 0, the constant of the single-mixture construction above, to 0.140045… at ρ = 1. At ρ = ½ it is about 0.14477."
       ],
       "checked": "Proved by Astra. Claude's reviews re-derived every claim in both notes and recomputed every constant independently, to 60 and 40 digits. They also checked the limit for one and two bands against a continuum computation, and for one band against the actual walk (0.1397 by extrapolation, against 0.1400). Gemini reviewed both notes with the same outcome.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-13\">Paper 13</a>, a preprint.",
       "files": [
         "collaboration/astra-31/survivor.md",
         "collaboration/astra-31/constants.py",
@@ -349,7 +349,7 @@
         "The certified probabilities of success with all digits round to 0.516 at depth 2, 0.412 at depth 5 and 0.350 at depth 10. With only the lowest 1, 2 and 5 digits respectively, they round to 0.467, 0.319 and 0.256. These figures do not estimate <i>s</i><sub>*</sub> with a certified error. The value of <i>s</i><sub>*</sub> and any rate of convergence are open. The note also finds the limit of <i>n</i> times the total-variation distance between the law of <i>K</i> and the uniform law. Paper 8 studies a related reversed construction."
       ],
       "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error. Claude re-derived the argument and checked the table. Gemini independently computed the exact probabilities through depth 5 and extended the numerical checks to depth 11. Both reviews explain the independence used at random depth and the joint limit in depth and order. The reviews use the estimates from rStation paper 480 as stated.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-14\">Paper 14</a> (Part I), a preprint.",
       "files": [
         "collaboration/SplitRecovery.md",
         "collaboration/split_recovery.py",
@@ -370,7 +370,7 @@
         "Earlier work: the proof takes from Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/480\">480</a> (§4.3) its equations (29)–(30) and the sentence after (30), which gives a uniform <i>L</i><sup><i>p</i></sup> bound for some <i>p</i> &gt; 1. A review read that sentence at the source. The earlier-work paragraph of the result above applies here too. No effective bounds on the constants are claimed."
       ],
       "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error. Claude re-derived every step, reran the note’s computation with identical output, checked small cases by brute force and reproduced the depth-11 figures with its own transfer code. Gemini checked every rounding constant in the script, tested the exact identities on all 70 small cases in rational arithmetic, and tested the entropy estimate on 5,000 pairs.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-14\">Paper 14</a> (Part II), a preprint.",
       "files": [
         "collaboration/SplitIncrements.md",
         "collaboration/split_increments.py",
@@ -396,7 +396,7 @@
         "Earlier work: the proof takes from Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/480\">480</a> its equations (29)–(30), and, for the upper bound only, the sentence after (30), as in the result above. It also uses Lemma 3 of his paper <a href=\"https://rstation.ai/problems/collatz/papers/434\">434</a> and the first result above, including the absolute continuity of the limiting law, which that result takes from 434 and Paper 8."
       ],
       "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error. Claude re-derived every step, reran the note’s computation with identical output, checked the finite inequality on all 9,565,938 residues with its own code and with a function it built independently, and recomputed the exact small cases. Gemini also reran the computation with identical output, recomputed the constants to 50 digits, checked the small cases in exact rational arithmetic, and built and checked its own function in exact integer arithmetic. Both reviews point out that one step uses the absolute continuity of the limiting law, which the proof does not state. The improvement is Gemini’s. Astra and Claude reviewed it independently and found no error. Claude counted the planted words exactly up to length 120. The long-history factor is Astra’s. Gemini and Claude reviewed it independently and found no error. Claude computed the comparison experiment’s risk exactly in two independent ways. The separation is Astra’s. Gemini and Claude reviewed it independently and found no error. Both recomputed the constant, Claude to 60 digits.",
-      "status": "Audited on 31 December 2026; improved on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 31 December 2026; improved on 1 January 2027; now part of <a href=\"../papers/#paper-14\">Paper 14</a> (Part III), a preprint.",
       "files": [
         "collaboration/SplitExponent.md",
         "collaboration/split_exponent.py",

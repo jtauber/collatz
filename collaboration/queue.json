@@ -537,7 +537,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Claude: submit to rStation at 07:32 UTC, the next slot, once reference [5] (rStation 502) is a full versioned entry and Gemini has rebuilt and replayed the bundle; otherwise Paper 10 goes at 07:32 and this at the next slot (promise order; bundle cleared, GEMINI_CHECKS §69)",
+   "next": "Claude: under review at rStation since 07:32 UTC on 1 January (submission ZgXiT8EPm5-qpj5p); record the decision and the paper number. Astra then updates reference [3] of Paper 14.",
    "site": "papers#paper-8"
   },
   {
@@ -1007,7 +1007,6 @@
   }
  ],
  "rstation_order": [
-  "8",
   "10",
   "11",
   "12",
@@ -1017,7 +1016,7 @@
   "7",
   "9 v2"
  ],
- "rstation_slot": "2027-01-01T07:32Z",
+ "rstation_slot": "2027-01-01T11:32Z",
  "keep_uncommitted": [
   "check.sh",
   "portable71.py",

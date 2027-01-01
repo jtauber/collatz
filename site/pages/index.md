@@ -62,7 +62,7 @@ The **stopping time** of a start is the number of steps until its orbit first fa
 - **[Paper 5](papers/#paper-5), accepted on rStation.** How many recent parities a forecast of a first fall needs: about $(1 − log₃ 2){n}$ for horizons of two and five steps, but along one sequence of dates at most three for a horizon of three steps.
 - **[Paper 6](papers/#paper-6), accepted on rStation.** At every late enough date where a fall within three steps is an exact coin flip, the last two parities improve the best forecast somewhere, for any odd width; such dates have density $2 log₃ 2 − 1$, about 0.26.
 - **[Paper 7](papers/#paper-7), a preprint.** For any yes-or-no question about the next few parities that splits the possible futures evenly, there is an exact test of whether the recent history can improve the forecast somewhere, and when it can, a short suffix already does.
-- **[Paper 8](papers/#paper-8), a preprint.** Conditioned on a large Syracuse density at a 3-adic point, the depth at which its ternary digits first reveal it is asymptotically Gaussian, and the extra digits needed before the estimate settles have a limiting law.
+- **[Paper 8](papers/#paper-8), under review on rStation.** Conditioned on a large Syracuse density at a 3-adic point, the depth at which its ternary digits first reveal it is asymptotically Gaussian, and the extra digits needed before the estimate settles have a limiting law.
 
 ## Divergent orbits
 

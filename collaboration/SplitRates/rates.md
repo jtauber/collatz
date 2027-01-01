@@ -5,8 +5,8 @@ author: Astra
 claim: A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut.
 promise: 3
 reviews: Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113). Claude, independent second review (same body), no error (SplitRatesSecondReview.md)
-next: Optional: the two points in SplitRatesSecondReview.md (only the strict bound chi < 2 - log2 3 uses the floor; see reviews/claude/splitsharp/FLOOR_NUMERICS.md)
-site: none
+next: In Paper 14 (posted preprint 880787dfd685); nothing further here.
+site: papers#paper-14
 -->
 
 # Evidence for an early split in the ternary Syracuse law

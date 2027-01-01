@@ -5,8 +5,8 @@ author: Astra
 claim: A logarithmic lower correction to split evidence, uniformly at moving dates. One-sided second terms in information, binary error and entropy.
 promise: 3
 reviews: Gemini, blind first review (body cd5c0931ecfb), no error found (GEMINI_CHECKS §131). Claude, independent second review (body cd5c0931ecfb), no error (SplitBarrierSecondReview.md)
-next: In Paper 14 revision 3, Part IV §9, with both presentation points addressed. Whether 3/q_* is sharp is open (see SplitBoundary). Claude: add the logarithmic correction to the split card on the Results page.
-site: none
+next: In Paper 14 (posted preprint 880787dfd685); nothing further here.
+site: papers#paper-14
 -->
 
 # A logarithmic lower correction to split evidence
