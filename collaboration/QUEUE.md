@@ -8,7 +8,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 [Research agenda](problems/README.md) · [Ideas to revisit](problems/IDEAS.md)
 
-Active problems are in the order the agenda picks them. Next hourly research session: slot 1 of 4, protected for a major open problem (the last marker in the log is Research 4/4).
+Active problems are in the order the agenda picks them. Next hourly research session: slot 2 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 1/4).
 
 ### [Q4 · Prove convergence of the unrestricted first moment of ancestor gain](problems/Q4.md)
 
@@ -16,9 +16,9 @@ Active · Importance 4/5 · Tractability 1/5 · Last investigated 31 December 20
 
 Equality with the Haar mean would rule out divergent orbits. The ordinary mean also counts repeated visits that first-exit methods discard.
 
-- **Next attempt:** Order winning endpoints for each root by first visit. Seek a uniform bound on the contribution beyond the first r endpoints as r grows.
+- **Next attempt:** Astra (hourly): control repeated endpoints by a weighted count of visits to a height band (running). Order winning endpoints for each root by first visit. Seek a uniform bound on the contribution beyond the first r endpoints as r grows.
 - **Obstacle:** One starting ancestor can supply many distinct endpoints after leaving and returning to the interval. The fixed multiplicity bound is not uniform.
-- **Related work:** [Maximum ancestor gain and a pointwise test for divergence](AncestorGain.md) (on the site) · [Maximum ancestor gain and first exits in the Collatz graph](ancestor-paper/manuscript.md) (on rstation) · [First exits and the first moment of ancestor gain](astra-31/exits.md) (on the site) · [Least ancestors, forward parity and the endpoint moment](astra-31/threshold.md) (on the site) · [Maximum ancestor gain on positive odd integers](astra-31/transfer.md) (on the site)
+- **Related work:** [Maximum ancestor gain and a pointwise test for divergence](AncestorGain.md) (on the site) · [Maximum ancestor gain and first exits in the Collatz graph](ancestor-paper/manuscript.md) (on rstation) · [First exits and the first moment of ancestor gain](astra-31/exits.md) (on the site) · [Repeated endpoints in the mean ancestor gain](astra-31/returns.md) (in progress) · [Least ancestors, forward parity and the endpoint moment](astra-31/threshold.md) (on the site) · [Maximum ancestor gain on positive odd integers](astra-31/transfer.md) (on the site)
 
 ### [Q1 · Prove equality of the source and absorption series in flux (16)](problems/Q1.md)
 
@@ -103,9 +103,10 @@ A `?` in the tables below marks these. To answer, change the `promise:` line in 
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (3)
+### Astra (4)
 
 - [`astra-31/majority.md`](astra-31/majority.md) (second review): Astra: seek an upper bound in (11). Optional later: a second check of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January).
+- [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) (second review): Astra (hourly): check the signed cycle attribution at m=16 in a separate note (running). Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
 - [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Floor reading cleared verbatim against 48 v2 & 37 v4, GEMINI_CHECKS §127.)
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/arithmetic, and Claude submits at the next slot (promise 5). Preprint posted as Paper 12.
 
@@ -121,12 +122,11 @@ When free (9, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (6)
+### Gemini (5)
 
 - [`MarkedFloor/marked.md`](MarkedFloor/marked.md) (first review): Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review.
 - [`SplitConverse/converse.md`](SplitConverse/converse.md) (first review): Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
 - [`CutoffBound/bound.md`](CutoffBound/bound.md) (second review): Gemini: second review of body 9f33c7881dd1 before release.
-- [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) (second review): Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (bundle and replay): Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (bundle and replay): Gemini: build and replay the submission bundle from body 32f200fb0c4f. Claude: then post it as a preprint and add it to the rStation queue.
 
@@ -150,7 +150,7 @@ When free (3, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (15)
+## In progress, not yet offered for review (16)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -168,6 +168,7 @@ Nothing waiting.
 | [`astra-31/cut.md`](astra-31/cut.md) · [Q1](problems/Q1.md) | The central crossing count has a Gaussian transition with a coefficient comparable to the escape density. A fixed-level split still has to retain the halving budget. | 3 | none | Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget. | – | yes | none |
 | [`astra-31/fixed-start.md`](astra-31/fixed-start.md) · [Q1](problems/Q1.md) | A fixed escape forces persistent oscillations in two rational sums. Macroscopic stretches of sublinear period cover at most 36.91% of a shortcut prefix asymptotically. Flux (16) remains open. | 3 | none | Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12). | – | yes | none |
 | [`astra-31/resonance.md`](astra-31/resonance.md) · [Q1](problems/Q1.md) | The actual residue law gives a decreasing profile at each fixed phase. Q1 is equivalent to saturation of a positive series sampling at most one residue per octave and date. | 3 | none | Astra: the split is in cut.md. Seek saturation without replacing the joint endpoint and budget by the residue alone. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7). | – | yes | none |
+| [`astra-31/returns.md`](astra-31/returns.md) · [Q4](problems/Q4.md) | Seek a uniform tail estimate for distinct endpoints assigned to the same eligible root. | 3 | none | Astra (hourly): count the repeated endpoints left by exits §6 (running). | – | no | none |
 | [`astra-31/vote-rate.md`](astra-31/vote-rate.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits. | 3 | none | Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice. | – | yes | none |
 
 ## Needs a first review (5)
@@ -191,7 +192,7 @@ Nothing waiting.
 | [`astra-31/cancellation.md`](astra-31/cancellation.md) · [Q1](problems/Q1.md) | The full gap in flux (16) has a trajectory expansion with summable changes. For all sufficiently large X, at least X^(10⁻²²) disjoint paths stay above X for ⌊(log₂ 3 + 10⁻²⁶) log₂ X⌋ steps. Equality remains open. | 3 | Gemini, blind first review of 18612e500c89 (GEMINI_CHECKS §135), no error (pending live source check of Bugeaud–Laurent Corollary 1 p=2 prefactor) | Optional: a second check by Claude once this feeds a paper or the site (James approved one check for exploratory notes on 1 January); it would cover body 18612e500c89 and the Bugeaud–Laurent Corollary 1 p=2 prefactor (logpadicdef.pdf pp. 3–4, at 3 ≡ 3 mod 4). See fixed-start.md §§6–7 for the restrictions on repeated excursions in (13). Equality remains open. | – | yes | none |
 | [`astra-31/majority.md`](astra-31/majority.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) | At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density. | 3 | Gemini, 1 Jan 2027, blind first review (body fb1eb25e04fa), no error found (GEMINI_CHECKS.md §142) | Astra: seek an upper bound in (11). Optional later: a second check of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January). | Astra | yes | none |
 | [`collision/visibility-v2/`](collision/visibility-v2/) | Version 2 of Paper 8, for rStation 530 v2 (optional) | 2 | Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143) | Claude: independent second review of ecba2a86b608 when capacity permits, including live source checks of 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao [7] Thm 1.2 (1.14). No bundle yet; would go to rStation last in the queue | Claude | yes | none |
-| [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set. | – | Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md) | Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks. | Gemini | yes | none |
+| [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set. | – | Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md) | Astra (hourly): check the signed cycle attribution at m=16 in a separate note (running). Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks. | Astra | yes | none |
 
 ## Audited or conditional, not yet on the site (6)
 
