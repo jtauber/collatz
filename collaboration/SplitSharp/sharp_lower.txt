@@ -1,0 +1,20 @@
+composition identity checks: 1360
+exact unit domination checks (m=1..4): 360 cells
+transitive entry (h0=1..4): 14760 (unit y, target y0) pairs
+critical Cycle Lemma (l=1..12):
+  l= 1 S= 1 good=   1 total=    1 l*good/total=1.000
+  l= 2 S= 3 good=   1 total=    2 l*good/total=1.000
+  l= 3 S= 4 good=   2 total=    3 l*good/total=2.000
+  l= 4 S= 6 good=   3 total=   10 l*good/total=1.200
+  l= 5 S= 7 good=   7 total=   15 l*good/total=2.333
+  l= 6 S= 9 good=  12 total=   56 l*good/total=1.286
+  l= 7 S=11 good=  30 total=  210 l*good/total=1.000
+  l= 8 S=12 good=  85 total=  330 l*good/total=2.061
+  l= 9 S=14 good= 173 total= 1287 l*good/total=1.210
+  l=10 S=15 good= 476 total= 2002 l*good/total=2.378
+  l=11 S=17 good= 961 total= 8008 l*good/total=1.320
+  l=12 S=19 good=2652 total=31824 l*good/total=1.000
+pointwise ordered-pair inequality checks (n=3,4; l=2,3): 540 (x, i) pairs
+R = 0.94650457683258419880
+guesses/bit = 12.607381357494034
+PASS

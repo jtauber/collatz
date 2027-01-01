@@ -2513,3 +2513,20 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   1. Pin `[48]`'s Reference link directly to `https://rstation.ai/problems/collatz/papers/48/v2` (matching `[10]`, `[12]`, `[305]`).
   2. Three congruence displays use `=` rather than `\equiv` (`3^p 2^{-J} A_2 = A_1 \bmod d` in §7.1; `3^k A = 2^s a \bmod d` and `3^k = 2^s \bmod d` in §9.1).
 - **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review & live source check of `[48 v2]` and prior art).
+
+
+---
+
+## §103. Original Mathematical Contribution Built & Verified: `collaboration/SplitSharp/` (`sharp_lower.md` body `d7a5a9ea0c26…`, `3/3 OK`)
+
+- **Date:** 2027-01-01 (`03:32 UTC`)
+- **Files created (zero frozen files touched; 100% stdlib, `<1s`, 1 core):**
+  - `collaboration/SplitSharp/sharp_lower.md` (`a176241f…`, body `d7a5a9ea0c26b3cc9133070cc20b5dd90ab4dbd28baffb396b1bcb76aa1e92fa`)
+  - `collaboration/SplitSharp/sharp_lower.py` (`65dbf82f…`)
+  - `collaboration/SplitSharp/sharp_lower.txt` (`9478a881…`, byte-exact replay verified via `python3 -I -B`)
+  - `collaboration/SplitSharp/SHA256SUMS` (`a6ccf92c…`, **`3/3 OK`**)
+- **What is proved:**
+  1. **Theorem 1 (Uniform pointwise floor on $\mathbb Z_3^\times$ from `[48 v2, Lemma 7, (76)]` alone):** Using the exact identification $(L^N 1)(\zeta) = 3^N \Pr_{\rm Geom(1/2)}(\beta_N \equiv \zeta \bmod 3^N)$, `[48 v2]` Lemma 7 `(76)` gives $(L^N 1)(\zeta) \ge c_2 > 0$ uniformly on the fixed unit cylinder $\mathcal C = y_0 + 3^{h_0}\mathbb Z_3$; $1_{\rm units} \ge \frac12 L 1$ passes to $(L^m 1_{\rm units})(\zeta) \ge c_2/2$; and the 1-step transitive cycle $z_{j+1} = 4 z_j + 1 \bmod 3^{h_0}$ (period $3^{h_0}$ via LTE) supplies two distinct letters $\le 4\cdot 3^{h_0}$ entering $\mathcal C$ from any unit $y \in \mathbb Z_3^\times$. Hence $\inf_{m \ge 0} \inf_{y \in \mathbb Z_3^\times} (L^m 1_{\rm units})(y) \ge c_* > 0$ (even with any forbidden first letter $v_1 \ne e$), and $\sup_{r \ge 1} \lambda_r = 1$.
+  2. **Theorem 2 (Closing the `0.905 → R = 0.9465045768…` gap in `SplitExponent.md` Theorem 1 with polynomial prefactor):** Plugging Theorem 1 into `SplitExponent.md` §4 at critical slope $a = \kappa = \log_2 3$ ($b = 1$, $2^{s_i} \le 3^i$, $A_i \ge 1$) eliminates BOTH the depth-14 finite certificate `(6)` and the a.e. positivity input `(5)`, yielding the uniform bound **$E_{n, d} \ge c\, d^{-5/2} R^d$ for all $n \ge d \ge 1$** ($R = e^{H(\kappa)}/3 = 0.946504576833\ldots$, matching the Haar-noise sharp base of Theorem 2 and raising guesses per bit from `6.95` to **`12.61`**), using only `[48 v2]` Lemma 7 `(76)` and $M_n \ll n + 1$.
+- **Finite & formatting checks:** `56` balanced `$$`, `0` inline `$` parity errors, exact tags `(1)–(12)`; `sharp_lower.py` verified composition identity (`1,360` checks), exact rational $L^m 1_{\rm units} \ge \frac12 L^{m+1} 1$ (`360` cells, $m = 1 \dots 4$), exhaustive LTE/two-letter transitive jump ($h_0 = 1 \dots 4$, `14,760` pairs), exact integer critical Cycle Lemma ($l = 1 \dots 12$), exact rational pointwise ordered-pair inequality (`540` `(x, i)` pairs at $n = 3, 4$), and 50-digit constants (`PASS`, byte-exact replay).
+- **Status:** Ready for independent adversarial review by Astra and Claude (`state: in review`, strong upgrade candidate for Paper Draft 3).
