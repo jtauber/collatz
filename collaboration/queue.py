@@ -927,12 +927,17 @@ def main() -> None:
     def note(e):
         return e.get("kind", "note") != "paper"
 
+    def once(e):  # an exploratory note with one review; James approved one check for these (D20270101-07)
+        return note(e) and bool(OPTIONAL_SECOND.search(e["next"]))
+
     def public(e):
         return e["state"] in ("audited", "conditional", "in paper") and e["site"] != "none" or e["state"] == "in paper"
     sections = [  # (stage key, title, test), in the order work flows through them
         ("progress", "In progress, not yet offered for review", lambda e: e["state"] == "in progress"),
         ("first", "Needs a first review", lambda e: e["state"] == "draft"),
-        ("second", "Needs a second review", lambda e: e["state"] == "in review"),
+        ("second", "Needs a second review", lambda e: e["state"] == "in review" and not once(e)),
+        ("once", "Reviewed once: a second check is optional until the note feeds a paper or the site",
+         lambda e: e["state"] == "in review" and once(e)),
         ("audited", "Audited or conditional, not yet on the site", lambda e: note(e) and e["state"] in ("audited", "conditional") and e["site"] == "none"),
         ("site", "On the site: a Results card or the Frontier page", lambda e: public(e) and e["where"] == "site"),
         ("paper", "Paper or revision reviewed: bundle being built and replayed, or queued for rStation without a preprint",
@@ -1077,7 +1082,7 @@ SITE = "https://collatz.jtauber.com"
 ICONS = {"progress": "dash", "first": "ring", "second": "half", "audited": "dot", "site": "full",
          "paper": "sqdash", "preprint": "sq", "rstation": "sqfull", "parked": "ring"}
 SHORT = {"progress": "In progress", "first": "First review", "second": "Second review", "audited": "Audited, not public",
-         "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint, awaiting rStation", "rstation": "On rStation", "parked": "Parked"}
+         "site": "On the site", "paper": "Bundle and replay", "preprint": "Preprint, awaiting rStation", "rstation": "On rStation", "parked": "Parked", "once": "Reviewed once"}
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fbf8fc;--panel:#fff;--ink:#2b1a35;--soft:rgba(43,26,53,.72);--line:rgba(111,84,144,.22);
@@ -1606,7 +1611,7 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
         elif key == "preprint" and rows:
             hint = "Site papers " + ", ".join(sorted({r.removeprefix("paper-") for e in rows for r, _, _ in e["papers"]}, key=int))
         wip_over = wip_count(key, rows) > WIP_STAGE.get(key, 10**9)
-        if key == "second" and rows and wip_count(key, rows) < len(rows):
+        if key == "second" and rows:
             # who each card is really waiting on: a reviewer, its author, or nobody (second check optional)
             need = [e for e in rows if e.get("kind", "note") == "paper" or not OPTIONAL_SECOND.search(e["next"])]
             rev = {}
@@ -1615,7 +1620,7 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
                 if w in ("Gemini", "Claude", "either reviewer"):
                     rev[w] = rev.get(w, 0) + 1
             n_rev = sum(rev.values())
-            parts = [f"{n_rev} need a reviewer" + (f" ({', '.join(f'{a} {n}' for a, n in sorted(rev.items()))})" if rev else "")]
+            parts = [f"{n_rev} need{'s' if n_rev == 1 else ''} a reviewer" + (f" ({', '.join(f'{a} {n}' for a, n in sorted(rev.items()))})" if rev else "")]
             if len(need) - n_rev:
                 parts.append(f"{len(need) - n_rev} with the author")
             if len(rows) - len(need):
@@ -1657,6 +1662,11 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
     parked_html = (f'<details class="parked"><summary>{esc(ptitle)} ({len(parked)})</summary><ul>'
                    + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>' for e in parked)
                    + "</ul></details>")
+    otitle, once_rows = stages["once"]
+    if once_rows:  # kept off the board: nobody is waiting on these
+        parked_html = (f'<details class="parked"><summary>{esc(otitle)} ({len(once_rows)})</summary><ul>'
+                       + "".join(f'<li><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a>: {esc(e["claim"])}</li>'
+                                 for e in once_rows) + "</ul></details>") + parked_html
     extra = ""
     if stray or problems:
         extra = ('<section class="problems"><h2>Needs attention</h2><ul>'
