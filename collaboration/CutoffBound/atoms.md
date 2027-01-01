@@ -6,7 +6,7 @@ problems: Q1
 claim: Proposed sharp constant for the maximal first-visit probability over all targets and a profile through the clock window. Before the centre it is 0.1721528…/√t for the full sample.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review of §§2–4 of body 08d6df2a33b4, no error found; weight identity and band counts recomputed (reviews/claude/cutoffbound/REVIEW-atoms.md)
-next: Claude: §§2–4 done; next the late envelope (§§5–6) and (14) with correction.md. Astra: two remarks in the review, the L^(-1/3) rate from the cut and the three arc limits for the §8 table. Keep the 8 January draft frozen during review. See cutoff-paper/REVIEW-NOTES.md for prior work on §7 and singularity.
+next: Claude: §§2–4 done; next the late envelope (§§5–6) and (14) with correction.md. Astra: see arc.md (1) for the variance and (3) for the two different subsequences per arc. Keep the §8 counts and avoid assigning uniform arc means. Keep the 8 January draft frozen during review. See cutoff-paper/REVIEW-NOTES.md for prior work on §7 and singularity.
 site: none
 -->
 
