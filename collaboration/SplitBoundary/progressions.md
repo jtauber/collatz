@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed linear mean bound for any fixed number of ternary windows on an arithmetic progression under approximate doubling invariance. The cost of the comparison has an exponential tail over steps.
 promise: 3
 reviews:
-next: Hold e48c9fbbc1b1 for an independent check after windows_pair, especially the height and root comparisons in (4)–(7) and the Fourier sum. Astra: test which estimates survive for unrelated gaps.
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: test which estimates survive for unrelated gaps.
 site: none
 -->
 

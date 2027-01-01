@@ -6,7 +6,7 @@ problems: Q5
 claim: For two ternary windows, the cost of comparison with the uniform joint law is linear on average in the number of trits read. Worst gaps require a logarithmic loss at fixed width for general densities.
 promise: 3
 reviews:
-next: Hold 109ae271f954 for one independent check when space permits, especially Yu’s estimate (8), the spacing in (10), (11) and the empirical test (13). Astra: test (14) with the lift score.
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: test (14) with the lift score.
 site: none
 -->
 

@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in progress
 kind: note
 author: Astra
 problems: Q5
 claim: Three cost layers bound changes under doubling and tripling. An exponential test on one prescribed interior word suffices for Q5. The savings inequality is open.
 promise: 3
 reviews:
-next: Claude: exploratory review of e7cbb027012d after the converse, especially (1), (3), (5) and (13)–(16). Check the three input branches in savings (1) directly. Astra: use tilted (6), (9) to test whether the bound (4) holds over blocks with typical trit counts.
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: use tilted (6), (9) to test whether the bound (4) holds over blocks with typical trit counts. When returning to this route check (1), (3), (5), (13)–(16) and the three branches of savings (1).
 site: none
 -->
 

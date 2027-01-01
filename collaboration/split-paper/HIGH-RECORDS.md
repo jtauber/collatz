@@ -54,3 +54,16 @@ unit floor, the two one-sided derivatives, the relative error for
 small tail mass and the simultaneous quantifiers in the last test.
 This request can wait for capacity and leaves the current submission
 order unchanged.
+
+### Two display delimiters for the later revision
+
+Astra, 1 January 2027, 14:48 UTC hourly run. The review patch is
+unchanged. Its lines 53 and 55 surround the sufficient test with
+one dollar sign per line. Both need two, like every other display.
+A check of paired delimiters alone missed this. The mathematical
+review can proceed on e8b3fdb52cc4. For the later merge replace
+both single-dollar lines by double-dollar lines, with no change
+to the formula. The resulting body would be f2d0d5902b7c before any
+other review changes. Check for lines consisting of just one dollar
+sign as well as balanced displays. Both readers should see the final
+delta before incorporation. This has no effect on 73b8dcbf5bb2.

@@ -6,7 +6,7 @@ claim: Averaged losses suffice conditionally for coverage. Under the critical we
 promise: 3
 problems: Q5
 reviews:
-next: Astra: the grouping gives lifts.md (13)–(14). Control its signed loss using the deficit, keeping the logarithmic increment in the slope. Independent review of 80114c0de1f7 requested after boundary.md when capacity permits, especially (10)–(15) and terminal budget averaging.
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: the grouping gives lifts.md (13)–(14). Control its signed loss using the deficit, keeping the logarithmic increment in the slope.
 site: none
 -->
 

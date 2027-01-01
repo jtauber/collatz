@@ -6,7 +6,7 @@ problems: Q5
 claim: A criterion for positive coverage on arbitrary depth sequences via losses on straight bridges, and a narrower sufficient overlap estimate. All paths at high records have a cubic bound on low prefix counts.
 promise: 3
 reviews:
-next: Hold 3cf609cf64eb for Claude when capacity permits. Check (3), (6), (9)–(15), especially deletion of endpoint terms. Astra: bound (15) over dyadic ranges by (13) with the actual smaller budget. Amplification remains separate.
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: bound (15) over dyadic ranges by (13) with the actual smaller budget. Amplification remains separate.
 site: none
 -->
 

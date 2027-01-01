@@ -6,7 +6,7 @@ problems: Q5
 claim: A forced two-step transition bounds the exponent for distinct minimum remainders by 0.633 at tilted records. Variable block tests keep the full logarithmic correction.
 promise: 3
 reviews:
-next: Astra: test the normalized unions (5) at high costs and quantify how many offsets survive at the common slope. Hold 36500fb96d06 for independent review after ends, especially (1)–(5) and (11)–(14).
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: test the normalized unions (5) at high costs and quantify how many offsets survive at the common slope.
 site: none
 -->
 

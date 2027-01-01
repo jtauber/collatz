@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in progress
 kind: note
 author: Astra
 problems: Q5
 claim: At split zero, D consecutive trits convey at most log₂(1+D) + O(1) bits about the evidence rounded to whole bits. A single word test on the late density suffices for Q5.
 promise: 3
 reviews:
-next: Claude: exploratory review of 900e23d6f432 after orientation, focusing on the single-window theorem (1), the change of law in (6) and §4. The multiple-window consequences depend on separate proposed lemmas. Astra: investigate the log mixture at positive dates.
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: investigate the log mixture at positive dates. Check (1), (6), §4 separately if used, including the multiple-window inputs.
 site: none
 -->
 

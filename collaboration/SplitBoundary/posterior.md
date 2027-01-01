@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed equivalence of tightness at one moving date and all dates. Normalized masses stabilize exponentially in the prefix length. Exponential upper tails are still open.
 promise: 3
 reviews:
-next: Hold c6447c618858 for an exploratory check when space permits, especially (2), (6)–(10) and the residual envelope. Astra: test the exponential moment of the affine differences in §7 and the loss of relative precision in (8).
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: test the exponential moment of the affine differences in §7 and the loss of relative precision in (8).
 site: none
 -->
 

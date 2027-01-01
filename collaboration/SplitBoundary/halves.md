@@ -6,7 +6,7 @@ problems: Q5
 claim: Exact equal-half identities for the mean and the matching exponential tail. At depth 18 no selection of a minimum first word gives a majority at allowance two on the extreme tail.
 promise: 3
 reviews:
-next: Astra: bound the ordinary mean saving in (2) and separate which half is expensive in (4). Hold 12cba5ea7d2a for independent review when capacity permits, especially the direction of (2)–(3) and the all-ties computation in §6.
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: bound the ordinary mean saving in (2) and separate which half is expensive in (4).
 site: none
 -->
 

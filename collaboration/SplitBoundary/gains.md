@@ -6,7 +6,7 @@ problems: Q5
 claim: Exact gain from competing first letters. Selected optimal suffixes separate in total variation from every Haar upper tail at a random cut, under the worst-cost input.
 promise: 3
 reviews:
-next: Hold f48bbc76ed6d for Claude after ends.md when capacity permits, especially (2), (5) and (7). Astra: test where the first increase in the number of marks occurs, keeping the root separate.
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: test where the first increase in the number of marks occurs, keeping the root separate.
 site: none
 -->
 
