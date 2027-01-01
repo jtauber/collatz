@@ -135,9 +135,9 @@
       "ref": "d7524772bfbad6a410c8a51fb013ca68bbe763d3",
       "summary": "Follow every odd start up to a cap <i>Y</i> to the first odd value above <i>Y</i>; the starts with the same exit form its tree. Two thin classes in the upper half, 5 mod 32 and 21 mod 128, see every large tree: a tree holding a share <i>a</i> of all odd starts, with <i>a</i> well above <i>Y</i><sup>−0.055</sup>, holds a share of order at least <i>a</i>/(1 + log(1/<i>a</i>))² of each class. The proof is elementary, with a finite residue cover. A similar bound holds when trees are also labelled by the numbers of odd steps and halvings, and at <i>Y</i> = 2<sup>512</sup> any tree with at least 2<sup>−23</sup> of all odd starts contains a start from each class with both counts equal. Using outside first-landing and entrance estimates, every positive orbit is bounded if and only if the largest exit the two classes share shrinks to zero along some sequence of caps. Boundedness itself is left open.",
       "checked": "Reviewed independently by Claude and Gemini, who found no error in §§1–7 and reproduced every finite claim with their own code; the supplement replays byte for byte from the zip. Theorem 2 rests on two results accepted on rStation, Weaver’s first-landing estimate (paper 12, Theorem 14) and the uniform entrance estimate of paper 498 (Theorem 3), whose statements were checked at the source.",
-      "status": "Posted here as a preprint on 1 January and refreshed later that day. These are the exact manuscript and supplement queued for rStation’s next slot, 11:32 UTC on 1 January, once Paper 8 is accepted. The refresh changes citations only: Paper 9 is now cited as rStation 528, version 1.",
+      "status": "Submitted to rStation on 1 January at 11:32 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
       "theorems": [],
-      "badge": "preprint",
+      "badge": "review",
       "pdf": "paper10.pdf"
     },
     {
