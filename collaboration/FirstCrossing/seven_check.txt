@@ -1,0 +1,7 @@
+position 0 initial 28873112084927271451 low again after 1
+position 2 initial 29344506707215176219 low again after 1
+position 2 initial 28250131997764145691 low again after 1
+position 2 initial 30182436716993892891 low again after 3
+position 4 initial 28162067298262700571 low again after 1
+position 5 initial 28055482453852584319 low again after 3
+PASS 209 paths checked, 6 met minimum and exact score
