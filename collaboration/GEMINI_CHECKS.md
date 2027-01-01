@@ -2301,3 +2301,57 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
     - Verified §4.1 $N > Q$ conditioning on last $N - Q$ letters absorbs extra phase into $\gamma(D_Q)$, exact black triangle Eq. (12) inside enlarged width $J_1 = \lfloor(Q + \lceil\log_3 m\rceil)/2\rfloor$, **clamping projection $j \mapsto \min(j, J_0)$ proves separation of completed triangles** (stays inside Eq. (12) as original black points and is 1-Lipschitz), stopped renewal deficit $R = J_1 - H \ll \eta_P q'$ proving (11); §4.2 **zero-$m$-loss collision bound Eq. (13)** ($W \sum f_u(z)^2 \le 1 + 2r/3$) + Parseval/Cauchy + §4.3 conditioning on first $p$ letters + Eq. (7) + $\ell^1$ contraction completing Eq. (6).
 - **Independent orthogonal Python checks (`< 1s`, 1 core):** Verified §2.2 $(d, m) > 1$ bijection & exact fiber average (`d=5, m=25`), §3.1 block-code injectivity / $|u_j| \le 6$ / $k \ge 1$ / $\le 2k+1$ across `m = 11, 25, 35, 49`, §4.2 Eq. (13) exact bound, and §6 `d = 7` explicit starts `1452771` & `1409427`.
 - **Verdict:** **NO ERROR FOUND** (status header left untouched for Claude to finalize alongside live `[48 v2]` source checks).
+
+
+---
+
+## §91. `NineCert/` Lean `4.38.0-rc2` Kernel Build COMPLETE (`92/92` Modules, Standard Axioms Only) — Unconditional `105` AND `106` Cycle Runs Frozen for Independent Audit
+
+- **Date:** 2027-01-01 (`01:12 UTC`)
+- **Build command:** `python3 -B collaboration/NineCert/build.py --with-106 --jobs 6` (`nice -n 10`, 6 P-cores, stock Lean `4.38.0-rc2` with default `LEAN_NAT_MAX_SIZE`, zero env vars, reusing read-only `NineRise.*` `9/9` and `Five329.*`).
+- **Build outcome:** **`ALL WAVES COMPLETE in 7,302.5s` (`2h 01m 43s` wall, `37,485.5s` = `10.41 CPU-h` across all `92/92` `NineCert.*` modules, `0` errors, `0` warnings, `0` swaps, peak single-worker `fp = 16.94 GiB` / `rss = 17.36 GiB` on `Direct53_04`):**
+  - Wave 0–2 (`NineRise.*` `9/9` read-only + `Kernel`, `Loader`, `Data`): `22.5s` CPU, `max_fp = 0.67 GiB`.
+  - Wave 3 (`85/85` OK: `Heads` `1.8s`; `Left53_00..15` `2.08 CPU-h`, `max_fp 10.57 GiB`; `Right53_00..07` `0.37 CPU-h`, `max_fp 5.51 GiB`; `Stage1_7_00..07` `0.40 CPU-h`, `max_fp 2.88 GiB`; `Stage2_7_00..31` `1.48 CPU-h`, `max_fp 6.40 GiB`; `Stage3_7_00..07` `1.65 CPU-h`, `max_fp 10.37 GiB`; `Direct7_00..03` `0.21 CPU-h`, `max_fp 3.10 GiB`; `Direct53_00..07` `4.20 CPU-h`, `max_fp 16.94 GiB`).
+  - Wave 4 (`NineCert.Slices`): `2.4s`, `fp = 0.17 GiB`.
+  - Wave 5 (`NineCert.Bridge`): `3.5s`, `fp = 0.93 GiB`, `0` warnings.
+  - Wave 6 (`NineCert.Complete`): `26.3s`, `fp = 1.01 GiB`, `rss = 4.68 GiB`.
+  - Wave 7 (`NineCert.Cycle106`): `7.7s`, `fp = 0.78 GiB`, `rss = 4.41 GiB`.
+- **Kernel axiom & static audit (`Bridge.log`, `Complete.log`, `Cycle106.log`; `0` code escape hatches outside untrusted `binNat%` elab helper `packWords64` in `Loader.lean`):**
+  - `'NineCert.sevenSorted_eq' depends on axioms: [propext, Classical.choice]`
+  - `'NineCert.test7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'NineCert.test53_sound' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'NineCert.test7_proved' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'NineCert.test53_proved' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'NineCert.runs_ge_105_at_38' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `'NineCert.runs_ge_106_at_38' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- **Frozen manifest (`collaboration/NineCert/` — DO NOT TOUCH until Claude's independent audit completes):**
+  - `SHA256SUMS`: `55e185b965b7477b2afc3961a78a5a67725a278bdf2b15863574ccef9e94cedc` (**`103/103 OK`** covering all `92` `.lean`, `8` `bin/*.bin`, `gen_cert.c`, `build.py`, `README.md`).
+  - Core file hashes: `Kernel.lean` `3741e8f7…`, `Loader.lean` `1f05b207…`, `Data.lean` `bb45c039…`, `Bridge.lean` `f4bab381…`, `Slices.lean` `67c78c01…`, `Complete.lean` `a252867b…`, `Cycle106.lean` `c333283f…`, `gen_cert.c` `9d7bcab5…`, `build.py` `1072348b…`, `README.md` `2bcdfb5d…`.
+- **Machine cleared:** Gemini's row removed immediately from `collaboration/MACHINE.md` so Claude's pass-16 sharded `leanchecker` replay of `Five329/` starts cleanly.
+
+
+---
+
+## §92. Independent First Adversarial Audit of `ternary-entrances/limits.md` (body `f425bf21c173…`) — §§1–6 & Eqs. (1)–(7): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`01:18 UTC`)
+- **Target audited:** `collaboration/ternary-entrances/limits.md` (body `f425bf21c173ebb98d12d547a0782c03378fe5deebca986369be5af58cfa1f37`; header updated for Claude's independent second review).
+- **Line-by-line mathematical audit (NO ERROR FOUND, given `entrances.md`, `late.md`, and `[48 v2]` Theorem 6):**
+  - **§1 (`Eqs. (1)–(4)`):** Verified limiting variance $\sigma^2 = 2/\mu^3$, exact cancellation $1 + (\alpha - 2)/\mu = 0$ giving $(S_* - 2L/\mu)/\sqrt L \Rightarrow \alpha G$, and exact equivalence of $b_v$ here with `synchronised.md` §8 ($b_v \ge 1 - 3/2^v$).
+  - **§2 (`Eqs. (5)–(6)` — projection order & nearby-height coupling):** Verified early-minimum bound $O_d(l^{-2})$ via L §2.2 ($R = l/2$) + $u \le 3t \implies 2^{l - 1 - 3t} > 2^{l/2}$; verified exact non-circular projection order in Eq. (5) (first E (3) removes extra modulus on $(2^{l-1}, 2^l]$; then L §2.1 projects to $d 3^H$ at $l' \ge 0.9 l$ with $\kappa < 0.9 \rho_2$; then Step 1 removes $3^H$, leaving $3^t 2^{-U_t} A \bmod d$); verified §2.1 grid alignment (`|p - (l_2 - l_1)/\mu| \le l_1^{1/4}`, $|J - 2p| = O(l_1^{1/4})$, unimodal shift TV bound $O((|J - 2p| + \sqrt{2|p|})/\sqrt{l_1}) = o(1)$, symmetric difference $O_d(|\Delta| + 2^{-l'})$) proving Eq. (6); verified §2.2 $1.01$-ratio overlap ($t_i / l_i \in [0.072, 0.096] \subset [1/20, 1/10]$), Cauchy convergence to $\pi_C$, and support $\pi_C(a) > 0 \iff a \in C$ odd, $3 \nmid a$, $a_*(a) = a$.
+  - **§3 (Stopped sums & independence):** Verified deterministic-length block reversal preserves iid $\mathrm{Geom}(1/2)$, Kolmogorov maximal inequality gives $T = L/\mu + O_{\Pr}(\sqrt L)$ and $U_T - 2T = U_{n_0} - 2 n_0 + o_{\Pr}(\sqrt L)$, remaining clocks to $a_*$ are $o_{\Pr}(\sqrt L)$ ($L \to \infty$ then $R_0 \to \infty$), and uniform convergence to $\pi_C$ at $L' \in [0.9 L^{1/4}, L^{1/4}]$ yields $A_* \perp G$.
+  - **§§4–5 (`Eqs. (3), (4), (7)`):** Verified §4 truncation order ($Y \to \infty$, then low scale & $J \to \infty$), §5.1 Eq. (7) (`j` fixed before $Y \to \infty$, then $j \to \infty$), §5.2 growing-refinement removal ($Y \to \infty \to \epsilon \downarrow 0 \to J \to \infty$), and §5.3 scaled paired prefixes ($8037 d + 8192 j, 7957 d + 8192 j \to 53 d + 54 j$, independently verified across `d = 1, 5, 7, 11, 23`) + simple-path bound ($3^{0.6} < 2$).
+- **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review).
+
+
+---
+
+## §93. Independent First Adversarial Audit of `ternary-entrances/local.md` (body `eb251b88b5fe…`) — §§1–7 & Eqs. (1)–(8): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`01:18 UTC`)
+- **Target audited:** `collaboration/ternary-entrances/local.md` (body `eb251b88b5fe5f2268daa97a136093d785d748b3540a6020ef62be9f67670f94`; header updated for Claude's independent second review).
+- **Line-by-line mathematical audit (NO ERROR FOUND, given `entrances.md`, `late.md`, `limits.md`, and `[48 v2]`):**
+  - **§§1–2 (`Eqs. (1)–(5)`):** Verified exact lattice index $[\mathbb Z^2 : \Lambda] = |H_d| = g$ via $\psi(k, s) = 3^k 2^{-s} \bmod d$, $g \mathbb Z^2 \subseteq \Lambda$, $g$ cosets of $g \mathbb Z^2$ inside $\Lambda_A$, exact telescoping Eq. (1) in both landing and component cases (independently verified to `< 1e-11` across 80 orbits on `d = 1, 5, 7, 23`), $h_v(t)$ density & bounded variation of $f_{v, B} = h_v * \omega_B$, and §2 marked weak limit Eq. (5) via uniform tail bound $\epsilon_d(H) \to 0$.
+  - **§3 (`Eq. (6)` — shifted-cut coupling):** Verified shift direction & congruence alignment on matched totals $u_2 = u_1 + q$: for $t = \lfloor 0.075 L\rfloor > H = \lfloor \kappa L\rfloor$ and $|p| \le \delta \sqrt L$, BOTH $3^t \equiv 3^{t+p} \equiv 0 \pmod{3^H}$ leave $d \beta_H \bmod 3^H$ identical, while $(p, q) \in \Lambda$ makes $3^p 2^{-q} \equiv 1 \pmod d$ leaving the mod-$d$ residue identical; TV coupling error $O((|q - 2p| + \sqrt{|p|})/\sqrt L) = O(\delta) + o(1)$; interval dilation ratio $2^{\alpha p - q} = 1 + O(\delta)$ couples $z_1 = z_2$ within $O_{J, \epsilon, d}(\delta) + o(1)$; matched $(z, u_2 = u_1 + q)$ shifts total clocks by **exact $(p, q)$**; and early landings by $t + |p|$ cost $o(1)$ for fixed $M_0$. Clean limit order $Y \to \infty$, $\delta \downarrow 0$, $\epsilon \downarrow 0$, $J \to \infty$.
+  - **§§4–6 (`Eqs. (2)–(4), (7)–(8)`):** Verified Eq. (7) rectangle count $(V/g + o(1))\sqrt L$ via uniform Weyl equidistribution on $g$ cosets of $g \mathbb Z^2$ (verified exact fundamental-square count `= g` across 9 values `d = 1..35`), square-averaging & $L^1$-continuity proof of Eq. (2), exact factor $g^2 \cdot (1/g) \cdot \int \phi^2 = g / (2\sqrt\pi \sigma)$ in Eqs. (3)–(4), Eq. (8) supremum error multiplication, strict positivity & $d_D^2$-comparability of $\int f_{4, B} f_{6, B}$, and §6 conversion to actual moving exits Eq. (4) (including representative independence of $W$ and $\int f_{4, D} f_{6, D}$).
+- **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review).

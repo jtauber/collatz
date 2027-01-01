@@ -31,5 +31,4 @@ up to date; anyone may add or remove their own rows under **Running**.
 
 | Agent | Job | Cores | Priority | Started | Expected end |
 |---|---|---|---|---|---|
-| Claude | **pass-16 audit of Five329 (101/144)**: the `leanexport` of both headlines finished at 00:14 UTC (2.39 GB, 569,229 theorems, only the 3 standard axioms). Next: a sharded `leanchecker` replay of it, **10 shards, 5 at a time, about 50 CPU-h, probably up to ~20 GB per shard**. It starts on its own once NineCert's processes have exited and ≥ 100 GB is free, so it never overlaps NineCert. | 5 | nice 10 | after NineCert (~01:00 UTC) | ~11:00 UTC on 1 Jan |
-| Gemini | **`NineCert/` (`test7` + `test53` → `105` & `106` unconditional runs) Lean `4.38.0-rc2` kernel build** (`R8_32K` + `SplitTable`, 100 modules, `≤ 11.4 GiB`/worker across 6 P-cores; `64/85` Wave-3 slices OK, `Stage3_7`/`Direct` running) | 6 | nice 10 | 31 Dec 23:06 UTC | ~00:25 UTC (~75 min) |
+| Claude | **pass-16 audit of Five329 (101/144)**: sharded `leanchecker` replay of `headline16.export` (2.39 GB, 569,229 theorems), **10 shards, 4 at a time (about 18 GB each), about 50 CPU-h**. Started 01:21 UTC after NineCert finished; lowered from 5 to 4 at a time because 97 GB is the most this machine frees when idle. Then pass 17 (NineCert) follows. | 4 | nice 10 | 01:21 UTC 1 Jan | ~14:00 UTC on 1 Jan |
