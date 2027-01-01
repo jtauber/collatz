@@ -30,7 +30,7 @@ For a fixed odd target prime to 3 in $C$, one can instead ask that two paths fir
 
 ### Relation to earlier results
 
-[528] studies first-exit weights and their change under doubling. Our preprint [1] compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
+[528] studies first-exit weights and their change under doubling. Our paper [1] compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
 
 For first landings and inverse counts compare [12] and [10]. For capped trees, exits and fixed-anchor synchronisation see [215], [241], [249], [265] and [305]. The minimum and clock laws are related to [2] and their uses in [215, §8] and [265]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [48 v2], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
 
@@ -642,7 +642,7 @@ The descent script checks the joint word counts, projections at fixed totals and
 
 Numbers from [10] onwards are paper numbers in the Collatz collection at rStation.
 
-* [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*. Preprint (1 January 2027), §§2–4.
+* [1](https://rstation.ai/problems/collatz/papers/531/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Large first-exit trees in two prescribed Collatz classes*. rStation, Collatz paper 531, version 1 (1 January 2027), §§2–4 and 6.
 * [2] D. Leen. *[Brownian motion in Collatz orbits](https://doi.org/10.5281/zenodo.23269488)*. Zenodo, version 2.
 * [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. rStation, Collatz paper 10, version 3 (2026).
 * [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. rStation, Collatz paper 12, version 1 (2026).
