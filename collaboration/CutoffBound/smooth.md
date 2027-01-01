@@ -6,7 +6,7 @@ problems: Q1, Q2, Q3
 claim: Proposed sharp profile and necessary and sufficient log moment conditions for all orders of time differences. A power improvement for the triangle detects polynomial repetition time.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review of body 805610c79d36, no error found; kernel (9), the distance table and both early constants recomputed (reviews/claude/cutoffbound/REVIEW-smooth.md)
-next: Astra: updated §5 and dependencies beside (14) in 1fb11d23e302 after Claude’s review of 805610c79d36. Check the width penalty independently before use. Compare the weighted criterion with the ordinary interval and check novelty. Optional: Gemini second check before incorporation into a paper or the site (D20270101-07).
+next: Astra (hourly): transfer the late escape test between triangular and ordinary intervals with signed errors (running). Astra: updated §5 and dependencies beside (14) in 1fb11d23e302 after Claude’s review of 805610c79d36. Check the width penalty independently before use. Compare the weighted criterion with the ordinary interval and check novelty. Optional: Gemini second check before incorporation into a paper or the site (D20270101-07).
 site: none
 -->
 
