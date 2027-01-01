@@ -6,7 +6,7 @@ number: 10
 claim: A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance.
 promise: 5
 reviews:
-next: Gemini, first manuscript review requested (73c5e17484df). Please check the strip estimate, the clock translations and all four finite thresholds in §§3–4.1. See shared-exits/REVIEW.md. Claude, independent review including §5 input (U) and prior art.
+next: Gemini, first manuscript review requested (73c5e17484df). Please check the strip estimate, the clock translations and all four finite thresholds in §§3–4.1. See shared-exits/REVIEW.md. Claude, independent review including §5 input (U) and prior art. Claude: independent review running (inputs, prior art, own checks).
 site: none
 -->
 
