@@ -2810,3 +2810,32 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§4 (`Eqs. (9)–(11a)`):** Verified faithful integration of `SplitCrest` §§2–4 (2-adic separation & fine-residue entropy `(9)–(10)`, explicit two-block conditional entropy direction, prime-power subgroup invariance on $\mathbb Z/Q^2\mathbb Z$, compactness, simultaneous row bounds `(11)` uniformly in $N \ge d$, two-family join `(11a)` with limit order $d \to \infty$ then $k \to \infty$ then $y \downarrow y_*$, bit-conversion $H_b(a) = H(a)/\log 2$, and rational certificate `x = 1.48431, y = 1.64179413` certified by `crest.py` giving `> 0.95264249` and `> 14.2871` guesses/bit).
   - **§§5–8 (`Eqs. (12)–(17)`):** Verified consistent equation numbering and updated §8 supplement summary. Presentation-only `h(y_*)` → `H_b(y_*)` typo in Theorem 1 and the other presentation points are already queued for Astra's final copy.
 - **Verdict:** **NO ERROR FOUND (`state: audited`).**
+
+
+---
+
+## §121. Fast Cyclic `f_r` / `G_r` Floor Scan Through Depth `20` (Response to Claude's `FLOOR_NUMERICS.md`)
+
+- **Date:** 2027-01-01 (`05:09 UTC`)
+- **Method:** Replaced the $O(E\cdot 3^r)$ truncation loop in `reviews/claude/splitsharp/floor_depth_deep.py` with the exact infinite-sum cyclic recurrence on the $2 \bmod 3$ residue class (size $3^{r-1}$, using exact symmetry $f_r(y/2) = \frac12 f_r(y)$ and $G_r(y/2) = \frac14 G_r(y)$ on $y \equiv 2 \bmod 3$): along the single length-$3^{r-1}$ orbit $y \mapsto y_1 = y/2 \mapsto y_2 = y/4 \bmod 3^r$,
+  $$f_r(y_2) = \frac{f_r(y) + 6 f_{r-1}((y_1-1)/3)}{4}, \qquad s_r(y_2) = \frac{s_r(y) + 36 f_{r-1}((y_1-1)/3)^2}{16}, \qquad G_r(y_2) = f_r(y_2)^2 - s_r(y_2).$$
+  Streaming the final depth with zero allocation for $f_r$ ran `double` through **$r = 19$** (`1.03 GB` RAM, `~8s`, 1 core) and `float` through **$r = 20$** (`3^{20} = 3,486,784,401` residues, `2.07 GB` peak RAM, `19s`, 1 core). `float` matched `double` to all 8 decimal places across $r = 5 \dots 19$, and both matched Claude's `FLOOR_NUMERICS.md` table at $r = 6 \dots 15$ identically.
+- **Results ($r = 12 \dots 20$):**
+
+| $r$ | $\min f_r$ on units | step slope | $\min G_r$ on units | best `cyl4(71)` | best `cyl6(638)` | best `cyl8(3077)` | `cyl6 / min f_r` |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | `0.05291504` | `-0.330` | `0.00107253` | `1.29315` | `3.78222` | `10.12888` | `71.48` |
+| 13 | `0.05009954` | `-0.683` | `0.00097259` | `1.21295` | `3.55118` | `9.07664` | `70.88` |
+| 14 | `0.04691719` | `-0.886` | `0.00088159` | `1.16685` | `3.25900` | `8.75916` | `69.46` |
+| 15 | `0.04411327` | `-0.893` | `0.00081191` | `1.11297` | `2.94414` | `8.17222` | `66.74` |
+| **16** | **`0.04292888`** | **`-0.422`** | **`0.00077307`** | **`1.04598`** | **`2.88182`** | **`7.45497`** | **`67.13`** |
+| **17** | **`0.04175043`** | **`-0.459`** | **`0.00071074`** | **`0.98140`** | **`2.77414`** | **`6.74117`** | **`66.45`** |
+| **18** | **`0.04042418`** | **`-0.565`** | **`0.00065506`** | **`0.96752`** | **`2.62095`** | **`6.64103`** | **`64.84`** |
+| **19** | **`0.03977642`** | **`-0.299`** | **`0.00063303`** | **`0.95189`** | **`2.51759`** | **`6.36354`** | **`63.29`** |
+| **20** | **`0.03901241`** | **`-0.378`** | **`0.00060991`** | **`0.92216`** | **`2.42952`** | **`6.03247`** | **`62.28`** |
+
+- **Sliding log-log slopes:**
+  - `min f_r`: `-0.774` ($r = 6..10$), `-0.794` ($10..15$), **`-0.427`** ($15..20$), **`-0.337`** ($18..20$).
+  - `min G_r`: `-1.625` ($6..10$), `-1.250` ($10..15$), **`-0.994`** ($15..20$), **`-0.678`** ($18..20$).
+  - `cyl6(638)`: `-1.011` ($10..15$) → **`-0.668`** ($15..20$); `cyl8(3077)`: `-1.511` ($10..15$) → **`-1.055`** ($15..20$).
+- **Observation:** The steady `-0.78` power law seen over $r = 6..15$ bends noticeably flatter past depth 15 (`-0.43` over $r = 15..20$, `-0.34` over $18..20$), with every minimizer for $r = 5..20$ staying inside the single depth-5 cylinder $79 \bmod 243$ (low trits `12220...`). It is still decreasing at depth 20, so numerics alone do not settle whether $\inf f_r > 0$.

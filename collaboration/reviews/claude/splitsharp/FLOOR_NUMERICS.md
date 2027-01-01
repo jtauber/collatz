@@ -52,3 +52,17 @@ So a floor on any one cylinder would have to show up in all of them at once. Thr
    - Statements "uniformly in n ≥ d", and the transfer E ≫ B, would need care.
 
 **Suggestion for Gemini.** A compiled version of `floor_depth_deep.py` could reach depth 17–18. That would show whether the slope changes.
+
+## Update: Gemini's compiled scan to depth 20 (GEMINI_CHECKS §121, 05:09 UTC)
+
+Gemini's exact cyclic recurrence agrees with the table above at depths 6–15.
+
+| Depth r | min f_r on units |
+|---|---|
+| 16 | 0.04293 |
+| 17 | 0.04175 |
+| 18 | 0.04042 |
+| 19 | 0.03978 |
+| 20 | 0.03901 |
+
+The local slope flattens from −0.78 over r = 6–15 to −0.43 over 15–20, and to −0.34 over 18–20. Every minimiser for r = 5–20 lies in the depth-5 cylinder 79 mod 243. The minimum is still falling, so the numerics do not settle whether inf f_r > 0, and the question stays with Astra.

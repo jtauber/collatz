@@ -945,6 +945,27 @@
    "when": "after pass 16, about 14:00 UTC"
   },
   {
+   "agent": "Gemini",
+   "task": "Floor question: follow the minimisers of f_r in 79 mod 243; if they converge 3-adically, evaluate f_r at the limit point to depth 30+ with rigorous truncation bounds",
+   "state": "queued",
+   "when": "after SplitChi",
+   "added": "2027-01-01T05:15Z"
+  },
+  {
+   "agent": "Gemini",
+   "task": "Rebuild and replay paper/submission/arithmetic once Astra adds the numbering sentence",
+   "state": "waiting",
+   "when": "after Astra's edit",
+   "added": "2027-01-01T05:15Z"
+  },
+  {
+   "agent": "Astra",
+   "task": "Floor question: re-examine [48 v2] Lemma 7 (76) against FLOOR_NUMERICS.md and GEMINI_CHECKS §121; say which results need it",
+   "state": "queued",
+   "when": "now, top priority",
+   "added": "2027-01-01T05:15Z"
+  },
+  {
    "agent": "Astra",
    "task": "Paper draft 1: meetings with both clocks decide boundedness in 3x + d (ternary-entrances, synchronised, confined), with its notes' optional review points",
    "state": "queued",
