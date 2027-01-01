@@ -32,6 +32,16 @@ initial parity bits see lags §7. A further test is to allow a
 mixture of prefixes with different numbers of odd steps. The
 centres may then differ by the entire window width.
 
+### A test using first visits
+
+The [proposed sharp envelope](../CutoffBound/atoms.md) gives a
+second way to test escape at $5m$. Can one rule out a first hit of
+order $1/\sqrt m$ at that date uniformly over all target sets?
+A gain of any order suffices. The early band shows why this cannot
+work at the centre. Keep the separate [dimension argument](../CutoffBound/correction.md)
+for the accumulated log correction. Test whether a weighted count
+of admissible clock pairs can give absolute continuity.
+
 ### Why keep the original two-date experiment?
 
 The [paper appendix, §E](../cutoff-paper/shifts.md) now contains
