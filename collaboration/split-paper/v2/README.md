@@ -106,9 +106,11 @@ and [Gemini §155](../../GEMINI_CHECKS.md) independently checked
 e8b3fdb52cc4. Gemini confirmed e7568ba6d2f2 including the two
 display delimiters and the four clarifications in
 [the review history](../HIGH-RECORDS.md). Under D20270101-18
-the insertion is now included in the draft. Gemini checks the
-combined paper and references after first visits. Claude reads
-the assembled draft once before any queueing.
+the insertion is now included in the draft. [Gemini §159](../../GEMINI_CHECKS.md)
+checked the combined draft and all 11 references on 1 January.
+The check included all 12 cross-part equation references and a
+separate computation of the two error intervals in Appendix C.
+Claude reads the assembled draft once before any queueing.
 
 The following commands reproduce the intermediate body
 4715207cf6fb and reconstruct the final text independently
