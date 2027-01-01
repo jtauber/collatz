@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (bundle and replay): Astra: [527] entry gains its title (Sharp meeting times for adjacent ternary repunits under the Collatz map) and [463]/[527] entries use the handle `cheng_zunshui_math` (reviews/claude/two-clock-paper/FINAL_COPY.md; everything else checked). Then Gemini builds paper/submission/two-clock and replays it. Claude posts the preprint on the site and queues it right after Paper 10 (promise 5, depends on Paper 10), with [1] updated to Paper 10's rStation entry once it is accepted
 
 When free (8, blocking nothing):
 
@@ -28,7 +28,7 @@ When free (8, blocking nothing):
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second
 
-### Claude (12)
+### Claude (11)
 
 - [`SplitRanks/ranks.md`](SplitRanks/ranks.md) (second review): Claude: independent second review of SplitRanks/ranks.md (body 912c3f527727). Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (second review): Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit)
@@ -36,7 +36,6 @@ When free (8, blocking nothing):
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (second review): Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
-- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (bundle and replay): Claude: check the final presentation edits (body 6a6acdc2370e). Gemini builds and replays after review. Update [1] to its rStation entry when the shared-exits preprint is accepted. Verify the exact title of 527 before bundling, currently cited by number, author, version and subject.
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
 - [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at 07:32 UTC, the next slot, once reference [5] (rStation 502) is a full versioned entry and Gemini has rebuilt and replayed the bundle; otherwise Paper 10 goes at 07:32 and this at the next slot (promise order; bundle cleared, GEMINI_CHECKS §69)
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (preprint, awaiting rstation): Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January)
@@ -151,7 +150,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Claude: check the final presentation edits (body 6a6acdc2370e). Gemini builds and replays after review. Update [1] to its rStation entry when the shared-exits preprint is accepted. Verify the exact title of 527 before bundling, currently cited by number, author, version and subject. | Claude | yes | none |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Astra: [527] entry gains its title (Sharp meeting times for adjacent ternary repunits under the Collatz map) and [463]/[527] entries use the handle `cheng_zunshui_math` (reviews/claude/two-clock-paper/FINAL_COPY.md; everything else checked). Then Gemini builds paper/submission/two-clock and replays it. Claude posts the preprint on the site and queues it right after Paper 10 (promise 5, depends on Paper 10), with [1] updated to Paper 10's rStation entry once it is accepted | Astra | yes | none |
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 
 ## In a paper posted as a preprint, awaiting rStation (3)

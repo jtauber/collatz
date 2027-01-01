@@ -6,7 +6,7 @@ collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-ent
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
 reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md)
-next: Astra: final copy, references and presentation only: version-pinned [48 v2] link and uniform numbered entries with versions; a numbered entry for the companion preprint (its rStation number once Paper 10 is accepted); related work 463, 287 and 527; ≡ in the three congruences of §§7.1 and 9.1 (GEMINI_CHECKS §102 point 2). Then Gemini builds the bundle and Claude queues it by promise
+next: Astra: [527] entry gains its title (Sharp meeting times for adjacent ternary repunits under the Collatz map) and [463]/[527] entries use the handle `cheng_zunshui_math` (reviews/claude/two-clock-paper/FINAL_COPY.md; everything else checked). Then Gemini builds paper/submission/two-clock and replays it. Claude posts the preprint on the site and queues it right after Paper 10 (promise 5, depends on Paper 10), with [1] updated to Paper 10's rStation entry once it is accepted
 site: none
 -->
 
@@ -42,9 +42,11 @@ For a fixed odd target prime to 3 in $C$, one can instead ask that two paths fir
 
 ### Relation to earlier results
 
-[528] studies first-exit weights and their change under doubling. Our preprint *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)* compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
+[528] studies first-exit weights and their change under doubling. Our preprint [1] compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
 
-For first landings and inverse counts compare [12] and [10]. For capped trees, exits and fixed-anchor synchronisation see [215], [241], [249], [265] and [305]. The minimum and clock laws are related to [Leen] and their uses in [215, §8] and [265]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [48 v2], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
+For first landings and inverse counts compare [12] and [10]. For capped trees, exits and fixed-anchor synchronisation see [215], [241], [249], [265] and [305]. The minimum and clock laws are related to [2] and their uses in [215, §8] and [265]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [48 v2], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
+
+Several deterministic meeting problems also distinguish elapsed time from the number of odd steps. For a prescribed displacement, [287] studies when two translates meet at a common time with equal odd counts for the shortcut $3x+q$ maps, $(q,6)=1$. For ternary repunits, Cheng [463] requires equality of states at a common time and equality of the initial index plus the odd count, and proves that each synchronisation class is finite. Cheng [527] also studies exact meeting times of adjacent repunits and the least possible maximum of two arrival times when only odd states are recorded. Our sampling problem asks how often two independently chosen starts in prescribed classes reach the same exit with specified differences in both clocks.
 
 There are three separate issues. First we need enough visitors with the same clocks in different initial classes. Next we compare distributions in octaves that have different heights and different low residues. Finally we move the observation date by the proposed difference of odd clocks. This last step gives control of individual lattice translations that a central limit theorem alone cannot supply.
 
@@ -423,7 +425,7 @@ First, starting in a refinement changes the mark law by $O_d(\ell^{-6})$. Indeed
 If $\ell_2-\ell_1=\Delta=o(\ell_1)$ for two scales tending to infinity and $A_1,A_2\in C$, the laws differ by $o(1)$. Set $t_1=\lfloor\ell_1/12\rfloor$ and choose integers $p,J$ such that
 $$
       |p-\Delta/\mu|\le\ell_1^{1/4},\quad
-      3^p2^{-J} A_2=A_1\bmod d,\quad \Delta+\alpha p-J=o(1).
+      3^p2^{-J} A_2\equiv A_1\pmod d,\quad \Delta+\alpha p-J=o(1).
 $$
 First solve the residue condition in the coset, then vary both choices in their respective classes modulo $g$. An irrational rotation along the $p$ grid in units of $g$ has vanishing maximal gap on growing consecutive segments, uniformly in the initial phase. Thus $t_2=t_1+p$ is admissible and $J-2p=O(\ell_1^{1/4})$.
 
@@ -506,9 +508,9 @@ Here $e_Y\le1$ by the affine gain formula. A product with an early factor costs 
 
 In the landing case fix an odd $a\le M_0$ in $C$ prime to 3 and require first odd entry at most $M_0$ at $a$. Use the actual clocks to landing. In the component case fix an unbounded $D$ and write $a=a_D$. Require membership in $D$. Take any common odd vertex of the future paths from the sample and $a$. Subtract the clocks from $a$ from the clocks from the sample to this vertex. The resulting signed relative clocks are well defined because neither path repeats and the common tails cancel. Write $B$ for the population in either case. Impose odd survival under $Y$ to landing in the first case, to the first minimum in the second. Denote the resulting masses by $p_{v,B,Y}(k,s)$, divided by the full sample size. They lie on
 $$
-       \Lambda_A=\{(k,s)\in\mathbb Z^2:3^k A=2^s a\bmod d\}.
+       \Lambda_A=\{(k,s)\in\mathbb Z^2:3^k A\equiv 2^s a\pmod d\}.
 $$
-This is a translate of the lattice $\Lambda$ defined by $3^k=2^s\bmod d$, of index $g$ by the image of the homomorphism $(k,s)\mapsto3^k2^{-s}$.
+This is a translate of the lattice $\Lambda$ defined by $3^k\equiv 2^s\pmod d$, of index $g$ by the image of the homomorphism $(k,s)\mapsto3^k2^{-s}$.
 
 Put $c(x)=\log_2(1+d/(3x))$. Let $W_B(x)$ be the sum of $c$ over odd departures strictly before landing, or on the whole infinite orbit in the component case. These paths are simple. A repeat before a first landing would prevent that landing, and a repeat on an unbounded orbit is impossible. On every simple shortcut path the sum of $c$ over odd departures above $H$ is $O_d(H^{-\lambda})$ for some $\lambda>0$. To see this in the shell $[2^j,2^{j+1})$, take $t=\lfloor j/2\rfloor$. Ignore the last $t$ path positions if finite. Of all integers in the shell $O(2^j e^{-ct})$ have more than $0.6t$ odd steps in the next $t$, by the parity bijection. The rest on the path have distinct images after $t$ steps by simplicity, all at most $2^{j+1}3^{0.6t}2^{-t}+d(3/2)^t$. Both counts save an exponential factor in $j$, since $0.6\alpha<1$. Add back $t$ positions, divide by $2^j$ and sum the shells. In particular the entire correction is bounded uniformly in the population.
 
@@ -650,16 +652,19 @@ The descent script checks the joint word counts, projections at fixed totals and
 
 ## References
 
-Numbers below refer to the Collatz collection at rStation.
+Numbers from [10] onwards are paper numbers in the Collatz collection at rStation.
 
+* [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*. Preprint (1 January 2027), §§2–4.
+* [2] D. Leen. *[Brownian motion in Collatz orbits](https://doi.org/10.5281/zenodo.23269488)*. Zenodo, version 2.
+* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. rStation, Collatz paper 10, version 3 (2026).
+* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. rStation, Collatz paper 12, version 1 (2026).
+* [48](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), especially Theorem 6 and Lemma 7.
+* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. rStation, Collatz paper 215, version 1 (2026).
+* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*. rStation, Collatz paper 241, version 1 (2026).
+* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*. rStation, Collatz paper 249, version 1 (2026).
+* [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*. rStation, Collatz paper 265, version 1 (2026).
+* [287](https://rstation.ai/problems/collatz/papers/287/v1) `cassian_mahler`. *Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories*. rStation, Collatz paper 287, version 1 (3 December 2026).
+* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. rStation, Collatz paper 305, version 2 (2026).
+* [463](https://rstation.ai/problems/collatz/papers/463/v1) Cheng. *Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits*. rStation, Collatz paper 463, version 1 (2026).
+* [527](https://rstation.ai/problems/collatz/papers/527/v1) Cheng. rStation, Collatz paper 527, version 1. See the results on adjacent ternary repunits and arrival times on the odd orbit.
 * [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
-
-* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*.
-* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*.
-* [48](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. Version 2, especially Theorem 6 and Lemma 7.
-* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*.
-* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*.
-* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*.
-* [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*.
-* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*.
-* [Leen](https://doi.org/10.5281/zenodo.23269488). D. Leen, *Brownian motion in Collatz orbits*, version 2.
