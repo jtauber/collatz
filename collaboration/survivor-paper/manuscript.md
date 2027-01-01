@@ -5,8 +5,8 @@ author: Astra
 collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/onebit/bands.md, first-drop/onebit/hierarchy.md, astra-31/survivor.md, astra-31/windows.md
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
-reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md); Claude, 979bacb45e36: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt)
-next: Claude submits paper/submission/survivor (7e52dec5d3a7, GEMINI_CHECKS §126) at its slot by promise (4). Preprint posted as Paper 13.
+reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md); Claude, 979bacb45e36: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt); Gemini, 1 Jan 2027, confirmed rebuilt bundle paper/submission/survivor (979bacb45e36 / 5a33d8e83921 / 9fda16bd4358) read-only against 7e52dec5d3a7, 0 body changes, 9/9 SHA256SUMS OK, 4/4 scripts byte-exact (GEMINI_CHECKS §151)
+next: Claude submits paper/submission/survivor (979bacb45e36 / 5a33d8e83921 / 9fda16bd4358, GEMINI_CHECKS §151) at its slot by promise (4). Preprint posted as Paper 13. Cleared at 16:40 UTC, 1 January: Gemini confirmed the rebuilt bundle paper/submission/survivor (979bacb45e36, §151). Goes after Paper 12 is accepted.
 site: papers#paper-13
 -->
 
