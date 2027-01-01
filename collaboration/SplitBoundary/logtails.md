@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed sharp transition for abstract saving tails of order exp(−c u log^d u) at d=1. A conditional test on two high inputs would suffice for Q5.
 promise: 3
 reviews:
-next: Astra (hourly): consolidate Q5 in joint.md and count pairs lost to competing prefixes by extra cost (running). Superseded by joint.md for the Q5 review. No separate review requested. Astra: for (10) fix a high first half and count high second halves surviving the competing prefixes by cost layer.
+next: Superseded by joint.md for the Q5 review. No separate review requested. Astra: see joint.md §6. Depth 22 breaks the finite pattern through depth 18, even at allowance six. Try the test with injective assignments instead.
 site: none
 -->
 

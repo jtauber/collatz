@@ -52,6 +52,18 @@ for the accumulated log correction. The [prior null-support theorem](../cutoff-p
 rules out absolute continuity. Instead compare the scales of the
 small-set bounds in the two proofs.
 
+### Retain the phase of a first hit
+
+In the [fixed band calculation](../CutoffBound/arc.md), read the
+walk backwards from an eligible visit and charge only the levels
+above all preceding eligible heights. The mass in (6) is constant
+while its position changes with the rounded ceiling. Test the
+same calculation closer to the clock window, keeping the duration
+of the last descent block and a fresh segment of bits. The two
+[separated limits](../CutoffBound/arc.txt) on each arc are checks
+against averaging the starting density uniformly. For the clock
+kernel first retain the true cut variance as in (1).
+
 ### Why keep the original two-date experiment?
 
 The [paper appendix, §E](../cutoff-paper/shifts.md) now contains
@@ -179,6 +191,19 @@ logarithmic losses in (10) sum after division by the doubling factors.
 Try bounding this fraction using layers of competitors after fixing
 the first half. The abstract examples show why simply asking for all
 ordinary exponential moments of the excess saving can miss the issue.
+
+### Count all expensive lifts
+
+The [maximum over depths and thresholds](../SplitBoundary/joint.md)
+forces both low variation at shorter depths and a loss at double
+depth under failure. Replace three fixed joins by a rotation chosen
+after observing the first half, or an injection into all lifts.
+The [depth-22 example](../SplitBoundary/joint_witness.txt) rules
+out the small fixed menu at allowance six. Try a lower bound on
+the number of lifts avoiding the entire union of low-cost suffixes
+in (7). The list bound (9) also applies without the maximum
+hypothesis. Use it to test which prefix costs a shorter observation
+could predict.
 
 ## Results others could use
 
