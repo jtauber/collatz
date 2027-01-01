@@ -2581,3 +2581,38 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **Part C (`Theorem 7`, `§§C1–C11`):** Verified equal clocks `(0,0)`, passage $b \le m \le (3b+1)/2 < 2b$ covering both cap ranges ($Y \ge 2^{20} m$ via `(C.10)`, $2^{20} b \le Y < 2^{20} m$ via §C4), unconditioned count `(C.12)` before restricting to landing, per-minimum `(C.10')` and §C10 odd-step coefficient `4.015959 > 4.0`, explicit separation of `498 v1` Thms 2–3 vs `Weaver 12 v1` Thm 14 inputs, and bounded-test hypothesis used only for `(C.16)`.
 - **Optional presentation notes for final submission copy (non-blocking):** (1) Remove the repeated `## Abstract` block from inside `manuscript.md` before building a submission bundle (`make_submission.py` rejects `abstract[:200] in manuscript`). (2) Rephrase or omit the internal local-file SHA-256 sentence in §C11 for the public submission.
 - **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).
+
+
+---
+
+## §107. Blind Independent First Manuscript Review of `split-paper/manuscript.md` (body `f02e33747d01…`, archived `e7e9744e9607…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:05 UTC`)
+- **Targets audited:** `collaboration/split-paper/manuscript.md` (live body `f02e33747d011ccac9072d2dfdbe379994dcf15121142420841a6ddf132f374a`; diff vs archived `e7e9744e9607…` in `split-review.zip` `f5fc053fb070…` is strictly 2 citation-only lines citing `528 v1` and commit-pinned `visibility`; `check_self_refs.py` **`PASS`**), `abstract.md` (`9b791c109410…`, `199` words), `supplement.zip` (`a46604a43fc3…`).
+- **Archive, manifest, formatting & isolated replay:**
+  - Outer (`12/12`) & inner (`9/9`) `SHA256SUMS` OK; isolated replays of all 4 scripts (`split_exponent.py` `64.05s`, `split_increments.py` `2.90s`, `split_information.py` `0.23s`, `split_recovery.py` `0.95s`) matched **4/4 byte-exact**.
+  - KaTeX balanced (`$$=206`, `0` inline `$` parity errors).
+- **Mathematical & orthogonal audit (focusing on NEW Part IV §§1–6 & Eqs. `(1)–(15)` plus all `REVIEW.md` items):**
+  - **Part IV §2 (`Eqs. (6)–(8)`):** Verified exact $G_s(y/2) = G_s(y)/4$ on $y \equiv 2 \bmod 3 \implies E_1 G_s = b_s t_1$ with $(t_1(0), t_1(1), t_1(2)) = (0, 3/5, 12/5) \implies Q_{h-1} = t_h$ (and $I(K; X_1) = 0$); independently verified exact rational $t_2 / t_1 = (64, 64, 205, 4, 4, 205)/91$ on $\{1,2,4,5,7,8\} \bmod 9$ yielding $3 / (4/91) = 273/4$ and `(6)`; verified capped estimator `(7)` (`\min(i, h)`) using Part III `(13)/(15)` and Cauchy–Schwarz `(8)`.
+  - **Part IV §3 (`Theorem 1`, `Eqs. (9)–(10)`):** Verified concavity/subadditivity of $\phi(a, b) = (a+b) H_2(a/(a+b))$, near vs far truncation ($k = \min(h, \lfloor \frac12\log_{273/4}(r+2)\rfloor)$ for lower bound, $k = \min(h, \lceil C L\rceil)$ + geometric tail for upper bound, bounded-$r$ $k = 1$ case), and the always-late sufficient condition $\sum_{l=1}^h b_{r+l}(273/4)^{l-1} \le M_r$.
+  - **Part IV §4 (`Theorem 2`, `Eqs. (11)–(12)`):** Verified exact entropy chain rule `(11)` ($U_r$ independent of $x$ on $Z = 0$), first-letter deletion on $W_{h,r}$ giving uniform inverse-power remainder $O_N((1+h)^{-N})$, and cut-shifting identity `(12)` giving linear-in-$r$ prefactor $O((1+r+h)e^{-\gamma h})$ via Part II `(15)` at $N = 2$ coordinates, plus `(4)` $(\log_2 n)^2/n$ dominance.
+  - **Part IV §5 (`Theorem 3`, `Eqs. (13)–(15)`):** Verified reference-measure identity `(13)` with $t_h$, both upper bounds $O(h^2/n)$ and $O((h/n)\log_2(n+1))$, mixture bound `(14)` and data-processing lower bound for $h \ge h_0$ in `(5)`, and fixed-$h$ Taylor expansion $\mathcal D(P \Vert t_h) = O_h(n^{-2})$ giving `(15)`.
+  - **Parts I–III:** Confirmed Avitia `[2]` `(29)–(30)`, unspecified $p > 1$ moment, `(37)`, `(39)`, and post-`(42)` $\alpha = 1/4$ bound are explicitly cited; Part III's depth-14 witness (`9,565,938` lifts) and Haar-noise base $\rho$ are cleanly separated.
+- **Optional presentation note for final submission copy (non-blocking):** Remove the repeated `## Abstract` inside `manuscript.md` before building a submission bundle (`make_submission.py` rejects `abstract[:200] in manuscript`). Note also that `SplitSharp/sharp_lower.md` and `SplitRanks/ranks.md` (currently in review) can upgrade Part III Theorem 1 if desired before final freeze.
+- **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).
+
+
+---
+
+## §108. Blind Independent First Manuscript Review of `survivor-paper/manuscript.md` (body `96e6d0b0bb16…`, `survivor-review.zip` `ab2efa326c97…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:08 UTC`)
+- **Targets audited:** `collaboration/survivor-paper/manuscript.md` (body `96e6d0b0bb16b39b18d0e800b00f9f910b9da062758f95cfe9f9c7cd1b698fa7` == archived copy in `survivor-review.zip` `ab2efa326c97…`), `abstract.md` (`64e990c571e5…`, `198` words), `supplement.zip` (`9fda16bd4358…`). `check_self_refs.py` **`PASS`**; KaTeX balanced (`$$=220`, `0` inline `$` parity errors).
+- **Archive, manifest & isolated replay:**
+  - Outer (`12/12`) & inner (`9/9`) `SHA256SUMS` OK; isolated `python3 -B` replays of `bridges.py` (`0.08s`), `constants.py` (`0.10s`), `wide.py` (`0.26s`), and `windows.py` (`0.15s`) matched **4/4 byte-exact**.
+- **Mathematical & orthogonal verification (focusing on NEW Part VI §4 & all `REVIEW.md` priorities):**
+  - **Part VI §4 (NEW wide-window expansion `(5)–(6)` & uniqueness):** Verified Taylor expansion `(5)`, compactness of `{F \le F_0 + 1}` and negative derivative bound on `[0, \delta]` identifying `V(0) = A` with maximizing face $\mathcal A$, interior-point finiteness of concave nonincreasing $V(t)$ giving $\lambda = -V'(0+) \in [0, \infty)$, upper bound from active left endpoint + $V(t_\rho)$, lower bound via $s = \sqrt\rho$ convex interpolation $a = (1 - t/s)a^0 + (t/s)a^s$ (simultaneously driving $a \to a^0 \in \mathcal A$ and $(V(s)-A)/s \to -\lambda$ even when $\mathcal A$ is non-singleton), and uniqueness for small $\rho > 0$ from positive-definite $\nabla^2 F(0)$ + invertibility of $S_\rho$ + active left endpoint from §2 (allowing non-uniqueness at $\rho = 0$).
+  - **Part VI §6 orthogonal exact calculation ($b = 1, d = 2$):** Independently computed exact antiderivatives and Newton roots: $F(0) = 0.17507645$, $a_0 = 4.77528408$, $a_* = 2.62638108$, $F(a_*) = 0.14004518$, $A = 0.11432753$, narrow $B = 0.01094569$ (all match paper to `1e-8`), and exact analytic $\lambda A + q_* = 0.152697721818$ matching `wide.py`'s $\rho = 10^{-9}$ difference quotient `0.152697721696` within $O(\rho) = 1.22 \times 10^{-10}$.
+  - **Parts I–V & VI §§1–3, 5:** Verified Paper 4 v2 (`522 v2`) binary-walk normalisation, `(18)` uniformity near the wall, `(19)–(20)` dyadic Gaussian tails, random-delimiter projection at $\tau = K_j + 1$, weak-minor Gaussian perturbation $M G_t$, Part IV unequal terminal times $m_j$ & last fixed time $a_k = \lceil k\kappa/\beta \rceil - 1$, Part V nested-row tail bound $q_d \ge \dots \ge q_0$ excluding distant support without lower weight bounds, and Part VI §5 implicit-function-theorem cubic term `(7)` $B(\epsilon^2 + \epsilon^3)$.
+- **Optional presentation note for final submission copy (non-blocking):** Remove the repeated `## Abstract` inside `manuscript.md` before building a submission bundle (`make_submission.py` rejects `abstract[:200] in manuscript`).
+- **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).

@@ -425,6 +425,6 @@ For §8 the last five lines of examples before the final PASS include the expand
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the mathematical arguments, found the constructions and wrote the manuscript and verification programs. Claude (Anthropic) independently checked the main constructions, found two further length-eleven return blocks used in the placement bound and compared earlier work. Gemini (Google) independently checked the proofs and certificates. These reviews were internal.
 
-[464] cassian_mahler. [rStation, Collatz paper 464, version 1](https://rstation.ai/problems/collatz/papers/464/v1) (2026), Theorem 1 (4).
+[464] cassian_mahler. [Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies](https://rstation.ai/problems/collatz/papers/464/v1). rStation 464, version 1 (27 December 2026), Theorem 1 (4).
 
 [525](https://rstation.ai/problems/collatz/papers/525/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.

@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/onebit/bands.md, first-drop/onebit/hierarchy.md, astra-31/survivor.md, astra-31/windows.md
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
-reviews:
-next: Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second
+reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108)
+next: Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16)
 site: none
 -->
 

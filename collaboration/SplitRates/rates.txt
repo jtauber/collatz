@@ -1,0 +1,12 @@
+Conditional products: 116 projected cuts: 15
+Exact inequalities: alpha > 0.11366 and 2-log2(3) < 0.4151
+k= 1 a_k/k=1.2813013 (illustration)
+k= 2 a_k/k=1.0875389 (illustration)
+k= 3 a_k/k=0.9412784 (illustration)
+k= 4 a_k/k=0.8376481 (illustration)
+k= 5 a_k/k=0.7630495 (illustration)
+k= 6 a_k/k=0.7073648 (illustration)
+k= 7 a_k/k=0.6633442 (illustration)
+k= 8 a_k/k=0.6273045 (illustration)
+k= 9 a_k/k=0.5970230 (illustration)
+k=10 a_k/k=0.5709996 (illustration)

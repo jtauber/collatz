@@ -23,18 +23,18 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (2)
 
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second
-- [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (first review): Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second
 
-### Claude (11)
+### Claude (12)
 
 - [`SplitRanks/ranks.md`](SplitRanks/ranks.md) (second review): Claude: independent second review of SplitRanks/ranks.md (body 912c3f527727). Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
 - [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) (second review): Claude, independent second review of the uniform floor and critical-slope lower bound. Refresh the whole-file digest after changing this header.
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (second review): Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit)
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (second review): Claude: independent second manuscript review of split-paper/manuscript.md (body f02e33747d01; archived e7e9744e9607 + citation-only edit). SplitSharp/sharp_lower.md and SplitRanks/ranks.md, still in review, may strengthen Part III
+- [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (second review): Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
@@ -53,22 +53,21 @@ When free (1, blocking nothing):
 
 ### Either reviewer (1)
 
-- [`SplitRates/rates.md`](SplitRates/rates.md) (first review): Independent review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping. The two constants need not agree by this argument.
+- [`SplitRates/rates.md`](SplitRates/rates.md) (first review): Either reviewer: independent first review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping (the two constants need not agree by this argument); the other takes the second
 
 ## In progress, not yet offered for review (0)
 
 None.
 
-## Needs a first review (4)
+## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | none | Independent review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping. The two constants need not agree by this argument. | either reviewer | no | none |
+| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | none | Either reviewer: independent first review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping (the two constants need not agree by this argument); the other takes the second | either reviewer | no | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | none | Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
-| [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | none | Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
 | [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | none | Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
 
-## Needs a second review (4)
+## Needs a second review (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -76,6 +75,7 @@ None.
 | [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) | From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61). | 5 | Astra, first review (body d7a5a9ea0c26), no error (SplitSharpFirstReview.md) | Claude, independent second review of the uniform floor and critical-slope lower bound. Refresh the whole-file digest after changing this header. | Claude | yes | none |
 | [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106) | Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit) | Claude | yes | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | Gemini, first review (body f02e33747d01), no error (GEMINI_CHECKS §107) | Claude: independent second manuscript review of split-paper/manuscript.md (body f02e33747d01; archived e7e9744e9607 + citation-only edit). SplitSharp/sharp_lower.md and SplitRanks/ranks.md, still in review, may strengthen Part III | Claude | yes | none |
+| [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108) | Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16) | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (2)
 
