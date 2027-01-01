@@ -164,7 +164,7 @@ def over_limits(waits: dict, stages: dict) -> list[str]:
     return out
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version", "problems", "slot"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
-        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", ".work-ops/", "external433/", "reviews/", "problems/")
+        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", ".work-ops/", "external433/", "reviews/", "problems/", "now/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
 NAMED = re.compile(r"\b(Astra|Gemini|Claude|James)\b(?!['’]s\b| approved)")
 SITE_DATA = HERE.parent / "site" / "data"

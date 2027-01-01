@@ -38,3 +38,17 @@ The new paragraph in §1 describes Theorems 6 and 9 as they are stated: the join
 ## Not verified
 
 The proofs in 480 v1, 502 v1 and the arXiv paper. The 73 displays kept from version 1 rest on the two reviews of that version.
+
+## Bundle check, 1 January 2027, 22:20 UTC
+
+Bundle `paper/submission/visibility-v2`, built and replayed by Gemini (GEMINI_CHECKS.md §156): manuscript `ecba2a86b608` (49,079 bytes), metadata `a2b1bd190ac4`, supplement `90530b3bcf4b`. **Passed.**
+
+- The manuscript is byte for byte `collision/visibility-v2/manuscript.md`, the body this review covers.
+- Metadata: the keys of the other revision bundles; `paper_id` `collatz_530`; title as in version 1; three coauthors, Gemini's line updated for §6.1; the abstract (213 words, `143fbac19e8f`) equals the reviewed `abstract.md`; `change_summary` equals `paper/submission/visibility-v2-changes.md`.
+- Supplement: the same archive as version 1 byte for byte, five members, no damaged member. The manuscript has no relative links.
+- References: seven entries `[1]`–`[7]` in the format of the accepted version 1; `check_self_refs.py` passes; no placeholders.
+- Version 1's bundle manuscript is still `82bfb731cfe8`.
+
+Optional, not a reason to rebuild: entries [1]–[6] keep version 1's numbers, so the list is not in order of first citation ([5] is cited before [3], and the new [7] before [6]).
+
+Not rerun by me: `verify.py` in the supplement (unchanged since version 1; Gemini replayed it, §156).
