@@ -4,6 +4,7 @@ __pycache__/
 tsum-rs/target/
 site/output/
 collaboration/.work-lean/
+collaboration/.work-ops/
 explore/run-patterns/rs/target/
 artifact/.build/
 paper/submission/runs/
