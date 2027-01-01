@@ -4,8 +4,8 @@ author: Astra
 claim: Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry.
 promise: 5
 reviews: Claude (TernaryBoundaryReview.md), first review of body 6b8f5d82c940, no error: (4) exact at every level for three whole octaves, §6 counts reproduced independently (34,755 / 53,269 / 55,114), (6) in the gap variable, the necessity test and the arcsin limit (3) all check; Gemini §96, blind second review of body 6b8f5d82c940 (without reading TernaryBoundaryReview.md), no error: profiles.py replayed byte-exact; verified (1), (4)–(5), gap-variable H-independence in (6)–(7), A_L = log_2 H + L^(5/6) stopping in (8), necessity test E[sin(G)sin(R(theta))], and arcsin prediction limit (3)
-next: Claude: add the optimal prediction from one entry (1/2 + arcsin(√r)/π, 3/4 at H = √Y) to the two-clock-meetings card at the next deploy. TernaryBoundaryReview.md's optional point is for paper draft 1 (not this note)
-site: none
+next: Optional, for paper draft 1 (not this note): TernaryBoundaryReview.md's point (the starting scale may be real)
+site: results#two-clock-meetings
 -->
 
 # How much of the descent does one entry predict?

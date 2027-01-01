@@ -4,8 +4,8 @@ author: Astra
 claim: Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples.
 promise: 4
 reviews: Gemini §98, first review of body da8553aa791d, no error in §§1–7 & Eqs. (1)–(6): depth_five.py replayed byte-exact; zero-shared-code verification independently reproduced all 3,467 rows & exact 3 gap families in §3, unbounded-level last-gap extension, §4 necessity table, §5 depth-6 repair (8663939/67362841), §6 5-grid depth-6 cover (mins 771039/4832541/5498847/22095261, A=3619), missing target classes (13,26 mod 27; 269,647 mod 729), depth-8 repair (4374/34501883; 13122/538256609), and separate backward BFS inverse search verifying K=6 on all 3 gap families (r=43,53,143) and K=8 on Eq. (6) endpoints (r=269,647) with K<=6 at ceil(B_6*r); Claude, second review (body da8553aa791d), no error (DepthFiveReview.md)
-next: Claude: add the exact thresholds 2^27/81 and 2^27/729 to the sharp-entrances card at the next deploy. DepthFiveReview.md Finding 1 is optional, for paper draft 2 (not this note)
-site: none
+next: Optional, for paper draft 2 (not this note): DepthFiveReview.md Finding 1 (the eight-step run is much wider than (6))
+site: results#sharp-entrances
 -->
 
 # Sharp cap ratios for five, six and seven odd steps
