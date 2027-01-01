@@ -1,0 +1,32 @@
+c_1..c_5 = [0.75, 0.65625, 0.57421875, 0.5131835938, 0.4701538086]  sum c_k (k<=1600) = 8.77286517481
+c_1 = 3/4 directly: True
+U(1) = 6.892472273517925   max_j U_j/0.95^j = 1.0000
+B_inf,d for d = 1,2,3,10,20,50,100: ['0.854914178786', '0.746099812875', '0.657688140573', '0.311106229482', '0.126296569999', '0.0124536401745', '0.000409715449215']
+B_inf,53 = 0.01003848   B_inf,54 = 0.00934601
+target 1/2     least d =    6   B(d-1)/target = 1.042915   B(d)/target = 0.934880
+target 1/10    least d =   23   B(d-1)/target = 1.067483   B(d)/target = 0.982449
+target 1/20    least d =   32   B(d-1)/target = 1.033510   B(d)/target = 0.955904
+target 1/100   least d =   54   B(d-1)/target = 1.003848   B(d)/target = 0.934601
+target 1/1000  least d =   87   B(d-1)/target = 1.034073   B(d)/target = 0.967333
+target 2^-20   least d =  197   B(d-1)/target = 1.019990   B(d)/target = 0.959486
+target 2^-32   least d =  336   B(d-1)/target = 1.018816   B(d)/target = 0.960550
+target 2^-64   least d =  720   B(d-1)/target = 1.051566   B(d)/target = 0.993378
+target 2^-100  least d = 1162   B(d-1)/target = 1.023359   B(d)/target = 0.967413
+(4): V_j - (j+1)/U(1) - U'(1)/U(1)^2 at j = 10, 50, 200: ['-8.24e-02', '-2.50e-03', '-1.30e-07']
+rho = 0.94650457683258  a = 0.303621  b = 0.389526  psi(0)-psi(1-) = 0.00e+00
+(5) k=  50  sqrt(k) rho^-k c_k = 2.123241  psi(k kappa) = 2.425589  k*(difference) = -15.1174
+(5) k= 100  sqrt(k) rho^-k c_k = 2.239969  psi(k kappa) = 2.416334  k*(difference) = -17.6365
+(5) k= 200  sqrt(k) rho^-k c_k = 2.353927  psi(k kappa) = 2.451049  k*(difference) = -19.4244
+(5) k= 400  sqrt(k) rho^-k c_k = 2.398628  psi(k kappa) = 2.449982  k*(difference) = -20.5415
+(5) k= 800  sqrt(k) rho^-k c_k = 2.421424  psi(k kappa) = 2.447900  k*(difference) = -21.1804
+(5) k=1600  sqrt(k) rho^-k c_k = 2.430484  psi(k kappa) = 2.443938  k*(difference) = -21.5250
+F_inf mean = 176.62075409;  2*sum_{j<=400} |coef_j| / mean = 17717.4 ppb (program's certified bound 45404)
+max_x |F_inf(x)/mean - 1| (harmonics <= 200, grid 1/1000) = 17275.4 ppb
+Theorem 1 at n=12 (simulation, 400000 samples) vs U_j V_{n-j}/(n+1):
+  j=0  simulated 0.23809  exact 0.23792  (z = +0.24)
+  j=1  simulated 0.16955  exact 0.16964  (z = -0.16)
+  j=2  simulated 0.13070  exact 0.13061  (z = +0.16)
+  j=3  simulated 0.10283  exact 0.10278  (z = +0.12)
+  j=4  simulated 0.08198  exact 0.08205  (z = -0.16)
+  j=5  simulated 0.06624  exact 0.06629  (z = -0.15)
+nice -n 10 python3 -I -B check.py  10.65s user 0.03s system 99% cpu 10.696 total

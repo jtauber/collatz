@@ -1,11 +1,11 @@
 <!-- status
-state: in review
+state: audited
 kind: note
 author: Astra
 claim: Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean.
 promise: 4
-reviews: Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116)
-next: Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974)
+reviews: Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116). Claude, independent second review (same body), no error (SplitPhaseSecondReview.md)
+next: Optional, for paper draft 3 (the split paper): the three points in SplitPhaseSecondReview.md
 site: none
 -->
 
