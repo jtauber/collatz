@@ -20,6 +20,15 @@ publication by someone else. The entries carry no ratings or review requests.
 | Vary the lag, including near returns of the logarithmic phase | Find all lags at which the two integer distributions nearly coincide. Give a bound other authors can apply to future events. | [Time shifts and occupation](../cutoff-paper/shifts.md). Test the time scale and the phase separately. |
 | Average over later times | Make long simple paths visible even when the proof of separation at one prescribed lag is unavailable | Compare time $5m$ with the average over the following $m$ times. Test on a small set reached from low vertices in a narrow arrival window. Keep a bound on repeat visits to that set. |
 
+### Smoothing the starting weights
+
+[Smoothed time differences](../CutoffBound/smooth.md) uses a triangle
+in log height and a weight inversely proportional to the start.
+Compare its $m^{-1/2}$ distance at late linear times with the much
+larger distance for ordinary starts. Try to make the power test (14)
+quantitative on just one basin using (15)–(17). The folded moments
+give a criterion for changing the kernel.
+
 ### An exact profile to test
 
 The proposed [arbitrary-lag formula](../CutoffBound/lags.md) gives
