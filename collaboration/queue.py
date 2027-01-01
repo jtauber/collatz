@@ -16,6 +16,12 @@ does not show when the note is rendered:
     work: names                (optional: folders or words that MACHINE.md jobs on this note mention)
     -->
 
+Soft limits (James, 1 January 2027) keep the queue moving. At most WIP_AGENT cards should wait on one
+agent, and each column in WIP_STAGE has its own limit. Going over blocks nothing: the board shows the
+count in amber, and it is the cue to clear before adding. While a reviewer is over the limit, authors
+hold new notes for that reviewer and work on review points, papers or research that needs no review
+yet. Urgent work (a submission slot, an audit James has asked for) still jumps the queue.
+
 Promise rates what is proved today, on a fixed scale (James, 1 January 2027: nearly every new card
 was at 5, which hid what mattered). 5 is a headline: a result we would lead with, a proved statement
 about Collatz or 3x+d orbits that an outside reader would cite, and the lead theorem of a paper. At
@@ -95,6 +101,17 @@ STATES = ["in progress", "draft", "in review", "audited", "conditional", "in pap
 RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main theorem"),
           (3, "a solid result: a section of a paper"), (2, "a supporting step"), (1, "a record")]
 HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted on rStation
+WIP_AGENT = 6  # soft limit: cards waiting on one agent
+WIP_STAGE = {"first": 6, "second": 6, "audited": 8}  # soft limits: cards in one column
+
+
+def over_limits(waits: dict, stages: dict) -> list[str]:
+    """What is over a soft limit now, as short phrases."""
+    out = [f"{a} has {len(rows)} cards waiting (limit {WIP_AGENT})" for a, rows in waits.items()
+           if a in ("Astra", "Gemini", "Claude") and len(rows) > WIP_AGENT]
+    out += [f"{SHORT[k]} holds {len(stages[k][1])} cards (limit {n})" for k, n in WIP_STAGE.items()
+            if k in stages and len(stages[k][1]) > n]
+    return out
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
@@ -622,7 +639,13 @@ def main() -> None:
            "Promise rates what is proved today. " + " ".join(f"**{n}**: {what}." for n, what in RUBRIC) + " "
            f"At most {HEADLINES} cards that are not yet accepted on rStation may be at 5 (now {len(heads)}). "
            "An open question takes the rating of what it would add, at most 4. A revision is rated by what it adds. "
-           "A note that a paper collects is rated no higher than the paper. The full scale is at the top of `queue.py`.", ""]
+           "A note that a paper collects is rated no higher than the paper. The full scale is at the top of `queue.py`.", "",
+           "## Soft limits", "",
+           f"At most {WIP_AGENT} cards waiting on one agent; at most "
+           + ", ".join(f"{n} in {SHORT[k]}" for k, n in WIP_STAGE.items()) + ". "
+           "Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, "
+           "papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. "
+           "@@OVER@@", ""]
     if proposed:
         out += [f"### Proposed re-ratings, for the author to confirm ({len(proposed)})", "",
                 "A `?` in the tables below marks these. To answer, change the `promise:` line in the note's header to the "
@@ -655,6 +678,9 @@ def main() -> None:
     waits = {a: sorted((e for e in entries if e["waiting"] == a and "stage" in e),
                        key=lambda e: (order.index(e["stage"]), promise(e), e["paths"][0]))
              for a in [*AGENTS, "either reviewer"]}
+    over_now = over_limits(waits, stages)
+    out = [line.replace("@@OVER@@", "**Over now:** " + "; ".join(over_now) + "." if over_now else "Nothing is over a limit now.")
+           for line in out]
     out += ["## Waiting on each agent", "",
             "Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). "
             "To set an agent going: \"Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first.\"", ""]
@@ -703,6 +729,8 @@ def main() -> None:
     print(f"  promise 5, not yet on rStation: {len(heads)} of at most {HEADLINES}; {len(proposed)} proposed re-ratings open"
           + (f"; settled, remove from queue.json promise_proposals: {', '.join(settled)}" if settled else ""))
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
+    if over_now:
+        print("  over a soft limit: " + "; ".join(over_now))
     for a, what in idle.items():
         print(f"  {'between tasks' if what.startswith('between tasks') else 'idle'}: {a} (next up: {short(what.removeprefix('between tasks; '), 120)})")
     for p in problems:
@@ -764,6 +792,10 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:8px 7px 3px}
 .col h2{display:flex;align-items:center;gap:7px;margin:2px 2px 8px;font-size:.88rem;font-weight:600}
 .col h2 .count{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.col h2 .count.over{padding:0 7px;border-radius:999px;background:#f6e3b4;color:#6b4a00;font-weight:600}
+.tile .hint .over{padding:0 6px;border-radius:999px;background:#f6e3b4;color:#6b4a00;font-weight:600}
+.now li.wip-over{display:flex;align-items:baseline}
+.now li.wip-over .badge{flex:none;margin-right:7px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;background:#f6e3b4;color:#6b4a00}
 ol.cards{list-style:none;margin:0;padding:0}
 .card{margin:0 0 8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .card[hidden]{display:none}
@@ -1105,7 +1137,12 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
             idle[a] = ("between tasks; " if between else "") + what
             flag = (f'<li class="idle-flag{cls}{"" if first else " stall"}" title="{esc(what)}"><span class="badge">{badge}</span>'
                     f'<span class="t">{esc(last)}next up: {esc(what)}</span></li>')
-        cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{flag}{items}</ul></div>')
+        n_wait = len(waits.get(a, []))
+        over = (f'<li class="wip-over" title="Soft limit: {WIP_AGENT} cards waiting on one agent. Over it, authors hold new notes '
+                f'for {a} and work on review points, papers or research that needs no review yet."><span class="badge">{n_wait} waiting</span>'
+                f'<span class="t">over the soft limit of {WIP_AGENT}: clear before adding</span></li>'
+                if a != "James" and n_wait > WIP_AGENT else "")
+        cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{over}{flag}{items}</ul></div>')
     return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
 
 
@@ -1123,15 +1160,21 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
             hint = "rStation papers " + ", ".join(map(str, nums))
         elif key == "preprint" and rows:
             hint = "Site papers " + ", ".join(sorted({r.removeprefix("paper-") for e in rows for r, _, _ in e["papers"]}, key=int))
+        wip_over = len(rows) > WIP_STAGE.get(key, 10**9)
+        if wip_over:
+            hint = f'<span class="over">over the soft limit of {WIP_STAGE[key]}</span>'
         tiles.append(f'<div class="tile s-{key}"><span class="label"><span class="icon {ICONS[key]}" aria-hidden="true"></span>'
-                     f'{SHORT[key]}</span><span class="n" data-count="{key}">{len(rows)}</span>'
+                     f'{SHORT[key]}</span><span class="n{" over" if wip_over else ""}" data-count="{key}">{len(rows)}</span>'
                      f'<span class="hint">{hint}&nbsp;</span></div>')
         body = "".join(card(e, key) for e in rows) or '<li class="empty">None.</li>'
         n_done = sum(1 for e in rows if key == "site" and not e["waiting"] and not e["active"])
         fold = (f'<button class="fold" type="button" data-n="{n_done}" aria-pressed="false"></button>' if n_done else "")
+        count = (f'<span class="count over" data-count="{key}" title="Over the soft limit of {WIP_STAGE[key]} cards in this column: '
+                 f'clear before adding">{len(rows)}</span>' if len(rows) > WIP_STAGE.get(key, 10**9) else
+                 f'<span class="count" data-count="{key}">{len(rows)}</span>')
         cols.append(f'<section class="col s-{key}" data-stage="{key}" aria-label="{esc(title)}">'
                     f'<h2 title="{esc(title)}"><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(SHORT[key])}'
-                    f'<span class="count" data-count="{key}">{len(rows)}</span></h2>'
+                    f'{count}</h2>'
                     f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p>{fold}</section>')
     authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})
     busy = sum(1 for k in flow_keys for e in stages[k][1] if e["active"])
@@ -1177,6 +1220,9 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
             + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
             + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
             f'proposed by a reviewer and not yet confirmed by the author.</p>'
+            f'<p class="legend"><b>Soft limits.</b> At most {WIP_AGENT} cards waiting on one agent; at most '
+            + ", ".join(f"{n} in {esc(SHORT[k])}" for k, n in WIP_STAGE.items())
+            + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
             f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '
             f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
             f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '

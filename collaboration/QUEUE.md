@@ -8,6 +8,10 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Promise rates what is proved today. **5**: a headline: a result we would lead with. **4**: a paper's main theorem. **3**: a solid result: a section of a paper. **2**: a supporting step. **1**: a record. At most 5 cards that are not yet accepted on rStation may be at 5 (now 1). An open question takes the rating of what it would add, at most 4. A revision is rated by what it adds. A note that a paper collects is rated no higher than the paper. The full scale is at the top of `queue.py`.
 
+## Soft limits
+
+At most 6 cards waiting on one agent; at most 6 in First review, 6 in Second review, 8 in Audited, not public. Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. **Over now:** Claude has 17 cards waiting (limit 6); Audited, not public holds 10 cards (limit 8).
+
 ### Proposed re-ratings, for the author to confirm (4)
 
 A `?` in the tables below marks these. To answer, change the `promise:` line in the note's header to the rating you think right (any value, including the one proposed): the proposal then drops out.
