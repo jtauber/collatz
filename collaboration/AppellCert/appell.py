@@ -1,4 +1,4 @@
-"""Exact rational certificate for the Appell martingale family and C > 0.4411.
+"""Exact rational certificate for the Appell martingale family and C > 0.44102274.
 
 Run from the repository root with:
     python3 -I -B collaboration/AppellCert/appell.py | diff -u collaboration/AppellCert/appell.txt -
@@ -334,7 +334,7 @@ def check_side_conditions(a1, a2, a3, l_cap):
     rem = 1 - (b1 * lo + b2 * lo * lo + b3 * lo * lo * lo)
     i_ub = lo - b1 * lo * lo / 2 - b2 * (lo ** 3) / 3 - b3 * (lo ** 4) / 4 + (hi - lo) * rem
     d3_ub = mand3 + n0_sum + Fraction(1, 2) * i_ub
-    assert d3_ub < l_cap
+    assert d3_ub < 0 < l_cap
     return d3_ub
 
 
@@ -374,7 +374,8 @@ def make_min_g(a1_num, a2_num, a3_num, j_lim):
         del_x = qr - ql
         g0 = c1 * (x0 - D_GRID) + c2 * (x0 * (x0 - M)) + a3_num * (200 * x0 * x0 * x0 - 300 * M * x0 * x0 + 2 * M3)
         g10 = d1 + d2 * (x0 + x0 - M) + 3 * a3_num * (x0 * (x0 - M))
-        t1 = 200 * M * (-g10 if g10 < 0 else g10) * del_x
+        # The derivative with respect to x = M*q is 200*g10.
+        t1 = 200 * abs(g10) * del_x
         g2_num = 2 * d2 + 3 * a3_num * (x0 + x0 - M)
         t2 = 100 * g2_num * del_x * del_x if g2_num < 0 else 0
         return g0 - t1 + t2 - 200 * a3_num * del_x * del_x * del_x
@@ -408,6 +409,7 @@ def verify_corner(tbl, a1, a2, a3, j_lim, target_l):
     cells = 0
     max_num = 0
     for _, lb0_g, items in tbl:
+        # Half-open cells [lo, hi). The d >= 3 estimate includes the right endpoint.
         stack = [(lb0_g, 3 * D_GRID)]
         while stack:
             lo, hi = stack.pop()
@@ -438,8 +440,32 @@ def verify_corner(tbl, a1, a2, a3, j_lim, target_l):
     return cells, Fraction(max_num, den_all)
 
 
+def decimal_bound(x, places, *, upper):
+    """Round a rational outwards. Keep the final comparison in Fraction arithmetic."""
+    scale = 10 ** places
+    n = x.numerator * scale
+    d = x.denominator
+    m = -((-n) // d) if upper else n // d
+    assert (x <= Fraction(m, scale) if upper else x >= Fraction(m, scale))
+    whole, part = divmod(abs(m), scale)
+    return ("-" if m < 0 else "") + f"{whole}.{part:0{places}d}"
+
+
+def verify_positivity_constants():
+    # Theorem 1, (8a) and (8b). Bound exp(-x) by 1/(1+x+x^2/2).
+    def upper(x):
+        return 1 / (1 + x + x*x/2)
+
+    rem = Fraction(3, 2)**3 / 600 + Fraction(5, 96)
+    q = upper(Fraction(9, 16))
+    total = upper(Fraction(1, 2)) + upper(Fraction(3, 4)) + upper(Fraction(9, 8)) / (1 - q)
+    assert rem < Fraction(1, 16) and total < 2
+    assert Fraction(5, 4) - Fraction(29, 48)*total > Fraction(1, 24)
+    print(f"positivity remainder<={rem} series<={total} h>1/24")
+
+
 def verify_theorem2_certificate():
-    """Certify C > 0.4411 via exact Fraction / integer arithmetic over 5 subintervals of (1, 3/2]."""
+    """Certify C > 0.44102274 via exact Fraction / integer arithmetic over 6 subintervals of (1, 3/2]."""
     c1 = Fraction(27, 1000)
     c2 = Fraction(21, 200)
     c3 = Fraction(163, 1000)
@@ -449,7 +475,7 @@ def verify_theorem2_certificate():
         ("I3 [7/5, 36/25]",     Fraction(7, 5),     Fraction(36, 25),   Fraction(7, 5),   8,  8, Fraction(160, 100)),
         ("I4 [36/25, 37/25]",   Fraction(36, 25),   Fraction(37, 25),   Fraction(36, 25), 10, 9, Fraction(1568, 1000)),
         ("I5 [37/25, 599/400]", Fraction(37, 25),   Fraction(599, 400), Fraction(36, 25), 10, 9, Fraction(1555, 1000)),
-        ("I6 [599/400, 3/2]",   Fraction(599, 400), Fraction(3, 2),     Fraction(36, 25), 10, 10, Fraction(7767, 5000)),
+        ("I6 [599/400, 3/2]",   Fraction(599, 400), Fraction(3, 2),     Fraction(36, 25), 10, 10, Fraction(1553399, 1000000)),
     ]
 
     # Verify exact partition of (1, 3/2] and valid lower endpoints R0 <= R_lo, depth b + J - 1 <= 19
@@ -509,14 +535,16 @@ def verify_theorem2_certificate():
         c_lb = Fraction(1) / d_ub
         print(
             f"{name:20s} b={b:2d} J={j_lim:2d} res={len(tbl):2d} cells={tot_cells:5d} "
-            f"max_est={float(worst_est):.6f} < {float(l_cap):.4f} "
-            f"d3_ub={float(worst_d3):.4f} C_lb={float(c_lb):.6f}"
+            f"max_est<={decimal_bound(worst_est, 9, upper=True)} cap={decimal_bound(l_cap, 6, upper=True)} "
+            f"d3_ub={decimal_bound(worst_d3, 4, upper=True)} C_lb={decimal_bound(c_lb, 9, upper=False)}"
         )
 
     c_final = Fraction(1) / max_d
-    assert c_final > Fraction(441, 1000)
+    assert max_d < Fraction(2267457, 1000000)
+    assert c_final > Fraction(44102274, 100000000)
     print(f"z_crosscheck_candidates={total_z_checked} mismatches=0")
-    print(f"certified_exact_bound D_star < {float(max_d):.10f}  =>  C > {float(c_final):.10f} > 441/1000 = 0.4410")
+    print(f"certified_exact_bound D_star < {decimal_bound(max_d, 10, upper=True)}"
+          f"  =>  C > {decimal_bound(c_final, 10, upper=False)} > 0.44102274")
 
 
 def diagnostic_pantograph_asymptotics(p0):
@@ -567,6 +595,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so all assertions execute.")
     p0_seq = verify_theorem1_algebra()
+    verify_positivity_constants()
     verify_zero_false_rejections_depth7()
     verify_theorem2_certificate()
     diagnostic_pantograph_asymptotics(p0_seq)
