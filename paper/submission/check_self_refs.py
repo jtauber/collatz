@@ -5,7 +5,11 @@ cited as a numbered reference with authors, version and its immutable rStation l
   [8] James Tauber's Collatz collaboration (hailstone_trio). *Title*. rStation, Collatz paper 518, version 1
       (31 December 2026), Theorem 4. https://rstation.ai/problems/collatz/papers/518/v1
 A link to the project's papers page (collatz.jtauber.com/papers/#paper-N) is a failure when Paper N is accepted,
-and a warning otherwise (cite the preprint at a commit-pinned URL instead).
+and a warning otherwise (cite the preprint at a commit-pinned URL instead). A commit-pinned GitHub link to the
+source of a paper that is now accepted also fails (the paper's source is its papers.json file or a collaboration
+manuscript whose header has "number: N"). Any rStation paper link without a version (/vN) fails, ours or others':
+the 528 review asked for "conventional numbered bibliographic entries with authors, versions and immutable
+manuscript links".
 
 Usage: python3 -I check_self_refs.py FILE... ; exit status 1 if any failure.
 """
@@ -27,8 +31,28 @@ def accepted():
     return out
 
 
+def sources():
+    """Repository path -> site paper number, for each paper's source files."""
+    out = {}
+    for p in json.loads((ROOT / "site/data/papers.json").read_text(encoding="utf-8"))["papers"]:
+        if p.get("file"):
+            out[p["file"]] = str(p["number"])
+    for f in sorted((ROOT / "collaboration").glob("**/manuscript*.md")):
+        head = f.read_text(encoding="utf-8")[:3000]
+        m = re.search(r"^number:\s*(\d+)\s*$", head, re.M)
+        if m:
+            out[str(f.relative_to(ROOT))] = m.group(1)
+    return out
+
+
+SOURCES = None
+
+
 def findings(text, acc):
     """(level, line number, message) for each self-citation problem in a manuscript's text."""
+    global SOURCES
+    if SOURCES is None:
+        SOURCES = sources()
     out = []
     ours = " ".join(acc.values())
     for ln, line in enumerate(text.splitlines(), 1):
@@ -40,6 +64,12 @@ def findings(text, acc):
         for n in re.findall(r"rstation\.ai/problems/collatz/papers/(\d+)(?!/v\d|\d)", line):
             if f"/papers/{n}/v" in ours:
                 out.append(("FAIL", ln, f"link to our rStation paper {n} without a version (/vN)"))
+            else:
+                out.append(("FAIL", ln, f"link to rStation paper {n} without a version (/vN); use /papers/{n}/vN"))
+        for src in re.findall(r"github\.com/jtauber/collatz/blob/[0-9A-Za-z._-]+/([^\s)#>\]]+)", line):
+            n = SOURCES.get(src)
+            if n and n in acc:
+                out.append(("FAIL", ln, f"GitHub link to the source of Paper {n}, which is accepted as {acc[n]}; cite it by rStation number"))
     return out
 
 

@@ -300,10 +300,14 @@ def main() -> None:
     refs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(refs)
     acc = refs.accepted()
+    seen_refs = set()
     for x in entries:
         if any(badge == "accepted" for _, badge, _ in x.get("papers", [])):
             continue
         for f in (f for p in x["paths"] for f in files_of(p) if f.endswith("manuscript.md")):
+            if f in seen_refs:
+                continue
+            seen_refs.add(f)
             problems += [f"{f}:{ln}: {msg}" for level, ln, msg in
                          refs.findings((HERE / f).read_text(encoding="utf-8"), acc) if level == "FAIL"]
     for e in entries:

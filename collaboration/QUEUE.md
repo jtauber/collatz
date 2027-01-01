@@ -23,18 +23,18 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (6)
+### Gemini (4)
 
-- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (first review): Gemini: blind first manuscript review (see arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates); Claude takes the second
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (first review): Gemini: blind first manuscript review after arithmetic-paper (Part IV is new; see split-paper/REVIEW.md for the proof inputs and finite checks); Claude takes the second. SplitSharp/sharp_lower.md, still in review, may strengthen it
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (first review): Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second
-- [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (on rstation): Gemini: build the 528 v2 bundle from ancestor-paper/manuscript-v2.md (2d79e75f1ad9) with make_submission.py --revision and replay it (check_self_refs must pass). Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January)
 
-### Claude (10)
+### Claude (13)
 
+- [`SplitRanks/ranks.md`](SplitRanks/ranks.md) (second review): Claude: independent second review of SplitRanks/ranks.md (body 912c3f527727). Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
 - [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) (second review): Claude, independent second review of the uniform floor and critical-slope lower bound. Refresh the whole-file digest after changing this header.
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (second review): Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit)
 - [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (second review): Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527)
 - [`astra-31/synchronised.md`](astra-31/synchronised.md) (audited, not public): Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
@@ -44,6 +44,7 @@ When free (8, blocking nothing):
 - [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at 07:32 UTC, the next slot (Paper 9 was accepted as 528; promise order; bundle cleared, GEMINI_CHECKS §69)
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (preprint, awaiting rstation): Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint, awaiting rstation): Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL
+- [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (on rstation): Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9 / 7afe2c81ce27 / 71fae7f8f856; built with --revision, check_self_refs PASS, 4/4 byte-exact replay, GEMINI_CHECKS §104) as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January)
 
 When free (1, blocking nothing):
 
@@ -53,30 +54,26 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-### Either reviewer (1)
-
-- [`SplitRanks/ranks.md`](SplitRanks/ranks.md) (first review): Independent review of (1)–(8), especially the first-history expansion, overlapping starts and occupation count. Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
-
 ## In progress, not yet offered for review (0)
 
 None.
 
-## Needs a first review (6)
+## Needs a first review (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRanks/ranks.md`](SplitRanks/ranks.md) | Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound. | 5 | none | Independent review of (1)–(8), especially the first-history expansion, overlapping starts and occupation count. Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md. | either reviewer | yes | none |
-| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | none | Gemini: blind first manuscript review (see arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates); Claude takes the second | Gemini | yes | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | none | Gemini: blind first manuscript review after arithmetic-paper (Part IV is new; see split-paper/REVIEW.md for the proof inputs and finite checks); Claude takes the second. SplitSharp/sharp_lower.md, still in review, may strengthen it | Gemini | yes | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | none | Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | none | Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
-| [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | none | Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second | Gemini | no | none |
+| [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | none | Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
 
-## Needs a second review (2)
+## Needs a second review (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitRanks/ranks.md`](SplitRanks/ranks.md) | Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound. | 5 | Gemini, first review (body 912c3f527727), no error (GEMINI_CHECKS §105) | Claude: independent second review of SplitRanks/ranks.md (body 912c3f527727). Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md. | Claude | yes | none |
 | [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) | From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61). | 5 | Astra, first review (body d7a5a9ea0c26), no error (SplitSharpFirstReview.md) | Claude, independent second review of the uniform floor and critical-slope lower bound. Refresh the whole-file digest after changing this header. | Claude | yes | none |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106) | Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit) | Claude | yes | none |
 | [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102) | Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527) | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (3)
@@ -167,7 +164,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass. Claude, check of the v2 draft (manuscript-v2.md, body 2d79e75f1ad9), no error, presentation only (reviews/claude/ancestor-v2/REVIEW.md). | Gemini: build the 528 v2 bundle from ancestor-paper/manuscript-v2.md (2d79e75f1ad9) with make_submission.py --revision and replay it (check_self_refs must pass). Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January) | Gemini | yes | papers#paper-9 |
+| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass. Claude, check of the v2 draft (manuscript-v2.md, body 2d79e75f1ad9), no error, presentation only (reviews/claude/ancestor-v2/REVIEW.md). | Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9 / 7afe2c81ce27 / 71fae7f8f856; built with --revision, check_self_refs PASS, 4/4 byte-exact replay, GEMINI_CHECKS §104) as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January) | Claude | yes | papers#paper-9 |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | 4 | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
 | [`first-drop/onebit/sharma-paper.md`](first-drop/onebit/sharma-paper.md), [`first-drop/onebit/sharma-paper-v2.md`](first-drop/onebit/sharma-paper-v2.md), [`first-drop/onebit/sharma-paper-abstract.md`](first-drop/onebit/sharma-paper-abstract.md), [`first-drop/onebit/sharma-paper-v2-changes.md`](first-drop/onebit/sharma-paper-v2-changes.md) and 7 more | Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof | 3 | Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md); Gemini |  | – | yes | papers#paper-4 |
 | [`first-drop/paper3.md`](first-drop/paper3.md), [`first-drop/paper3-abstract.md`](first-drop/paper3-abstract.md), [`first-drop/paper3-replay/`](first-drop/paper3-replay/), [`first-drop/complete/`](first-drop/complete/) and 1 more | The order of the last 178 parities adds nothing to a first-fall forecast at 2^512; the deadline dependence | 3 | Claude (Paper3Review.md); Gemini replay |  | – | yes | papers#paper-3 |
@@ -198,3 +195,14 @@ None.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
+
+## Problems
+
+- first-drop/ordered/manuscript.md:242: link to rStation paper 464 without a version (/vN); use /papers/464/vN
+- collision/manuscript.md:361: link to rStation paper 401 without a version (/vN); use /papers/401/vN
+- collision/visibility/manuscript.md:557: link to rStation paper 502 without a version (/vN); use /papers/502/vN
+- interval-paper/manuscript.md:489: link to rStation paper 117 without a version (/vN); use /papers/117/vN
+- interval-paper/manuscript.md:491: link to rStation paper 91 without a version (/vN); use /papers/91/vN
+- interval-paper/manuscript.md:491: link to rStation paper 111 without a version (/vN); use /papers/111/vN
+- interval-paper/manuscript.md:493: link to rStation paper 90 without a version (/vN); use /papers/90/vN
+- two-clock-paper/manuscript.md:659: link to rStation paper 48 without a version (/vN); use /papers/48/vN
