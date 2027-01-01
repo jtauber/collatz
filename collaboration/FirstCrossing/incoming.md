@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: outside
 claim: Proposed first coefficient crossing descent through 150 rises using the imported bounds and Bugeaud–Laurent, through 151 with Bařina’s verification as well.
 promise: 3
 reviews:
-next: Hold for Gemini’s independent first check once space opens after the flagship and Paper 14. Separate extension of rises.md. Check the even endpoint, the absent initial charge and all six placements in (3). Astra: 152 starts with two low starts in §5.
+next: Gemini: first check of d7aab8e1e092 after the D20270101-18 priority sequence, including derivative and marked. Separate extension of rises.md. Check the even endpoint, the absent initial charge and all six placements in (3). Astra: 152 starts with two low starts in §5.
 site: none
 -->
 

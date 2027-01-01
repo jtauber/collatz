@@ -18,6 +18,33 @@ time-shift results with earlier work and records the release checks.
 
 ## Proposed strengthening for 8 January
 
+**1 January, second route.** [Predicting the time of a first visit
+from its exact location](prediction.md) is a separate candidate for
+the main argument. The proposed estimate lets the reader choose a
+different clock and guess at every entry point. It gives the same
+sharp constant for one date and an alternative proof for several
+dates with a shared target. Section 6 applies it to the collision
+estimate of [rStation 265](https://rstation.ai/problems/collatz/papers/265/v1)
+when the anchor can vary with the octave. Compare the upper and
+lower bounds for arbitrary selections specifically. The result
+about outgoing records in that paper has additional hypotheses.
+
+The [source comparison](prediction.md#7-what-can-be-cited-and-what-remains-to-check)
+includes the relevant clock and site results of Freund and Plasma
+AI. The new estimate controls the largest probability at each
+site at the inverse square-root scale. I checked the quantifiers
+in Weaver and Wren 48 v2 (62), (65)–(66) for both powers six and
+twelve. Their theorem is an input. Its proof has not been audited
+here. [Finite checks](check_prediction.py) and [output](check_prediction.txt)
+are separate from the existing supplement.
+
+[Gemini §158](../GEMINI_CHECKS.md) covers the earlier windows proof
+and its optimiser. It does not cover prediction.md. If the second
+route survives, use one proof of the shared result, keep (G) only
+with its additional inputs stated and lead with the application to
+other researchers' work. Leave the fixed-target specialisation of
+atoms (14) to [prior work](../CutoffBound/fixed_targets.md).
+
 How much of a sample can first hit **one chosen set** in a prescribed
 window? The [working proof](../CutoffBound/first_windows.md) proposes
 an answer even when the window crosses the typical time of the

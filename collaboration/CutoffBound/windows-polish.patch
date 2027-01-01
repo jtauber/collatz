@@ -1,0 +1,120 @@
+--- a/collaboration/CutoffBound/atoms.md
++++ b/collaboration/CutoffBound/atoms.md
+@@ -131,10 +131,10 @@
+             \{\tau_B=t+s,\ M\le H\},                               \tag{3}
+ $$
+ where $M$ is the global minimum of the respective start and $H$
+-is fixed. For this replacement assume every $y\in B$ satisfies
+-at least one of
+-$$
+-         y\le 2^{m-L/c+2L^{1/4}},\qquad M(y)>H.                    \tag{4}
++is fixed. For this replacement fix any constant $C_0>0$ and
++assume each $y\in B$ satisfies at least one of
++$$
++         y\le 2^{m-L/c+C_0\sqrt L},\qquad M(y)>H.                    \tag{4}
+ $$
+ If the whole target satisfies the first inequality, the restriction
+ $M\le H$ in (3) can simply be omitted. This version will give the
+@@ -216,8 +216,10 @@
+ as a lower bound for the actual log height up to $O(\log L)$,
+ by the positive affine shifts. Even inside a block one loses at
+ most $3l$ bits. The initial halvings are harmless. Thus the true
+-path through the cut stays above the first threshold in (4), and
+-the cut is earlier than the observation by more than $4S$, with
++path through the cut stays above the first threshold in (4),
++since $L^{2/3}/c$ dominates $(C_0+O((\ln L)^3))\sqrt L$ for
++each fixed $C_0$. The cut precedes the observation by more than
++$4S$, with
+ the stated error. No conditional comparison of earlier visits
+ has been used.
+
+--- a/collaboration/CutoffBound/first_windows.md
++++ b/collaboration/CutoffBound/first_windows.md
+@@ -91,7 +91,12 @@
+ Projecting the latter onto $[-\gamma C,0]$ can only increase the sum.
+ This gives the upper bound in (W).
+
+-**Lower bound.** Choose maximisers $z_*,v_*$. Write
++**Lower bound.** Take any sequence of admissible weights
++$w^{(N)}$, even one approaching the largest possible shortfall
++in (W). Choose maximisers $z_*,v_*$ separately at each size.
++The band estimates below hold for every such sequence since the
++allowed $u$ stay within $C\sqrt t$ of $t$ and the rotation bound
++is independent of the location of the arc. Write
+ $u=t+v_*\sqrt t/\gamma$, so $t-C\sqrt t\le u\le t$. At any fixed
+ $0<\epsilon<\alpha/4$, use a band as in atoms (9) with upper endpoint
+
+@@ -104,7 +109,7 @@
+ a fixed $k=k(\epsilon)$, since the finite rotation hitting bound
+ in atoms §4 is uniform under translation of the arc.
+
+-One detail requires a slight enlargement of atoms (4). For every
++Use the enlarged ceiling in atoms (4). For every
+ $i$, the logarithm of this upper endpoint is at most
+ $m-t_i/c+O_C(\sqrt{t_i})$. In atoms §3.1 the path before the cut
+ stays above log height
+@@ -131,12 +136,17 @@
+  p(z_*-\delta-i)\ge 2^{-3\epsilon}p(z_*-i)
+ $$
+
+-holds simultaneously for all $i$, even at jumps. This is the reason
+-to approach the maximising phase from the left. The common normal
++holds simultaneously for all $i$, even at jumps. Here (W) uses
++the **full** sample, $a=0$. Moving left multiplies $2^z$ by
++$2^{-\delta}$, with an additional factor three if it crosses
++the seam. The density for $a>0$ can have an upward jump in the
++other direction, so the argument is specific to the full sample. The common normal
+ displacement tends to $v_*$ in the sense that their difference
+ vanishes in probability. Let $\epsilon$ decrease after taking the
+-large-$t$ limit. This proves the matching bound subject to the
+-cited comparison and crossing estimates.
++large-$t$ limit. Since the weighted sum is bounded by $P\phi(0)$,
++the factor $2^{-3\epsilon}$ costs $O(\epsilon)$ independently of
++the weights. This proves the uniform lower bound under the cited
++comparison and crossing estimates.
+
+ **Growing windows.** For $h\to\infty$ the average of $p(z-i)$
+ over $0\le i<h$ tends to $1/\alpha$ uniformly in $z$ by irrational
+@@ -341,21 +351,25 @@
+
+ **A test for an individual seed.** In the $5m$ example above choose
+ any fixed $e$ and the single target $y_N=T^k e$. Then
+-$
++$$
+  \lim_{N\to\infty}
+  \frac{\Pr(t-h<\tau_{\{y_N\}}\le t)}{2\Phi(\gamma/2)-1}
+  =\begin{cases}
+  0 & \text{if the orbit of }e\text{ is bounded},\\
+  d_{[e]} & \text{otherwise},
+  \end{cases}
+-$
++$$
+ where $d_{[e]}$ is the natural density of starts whose paths
+ eventually meet the path of $e$. Indeed no other component can hit
+ this target. On truncating to any fixed finite range of minima, a
+ bounded path in the component hits this cycle point at
+ $\tau+O_{e,H}(1)$ for large $k$. On an escaping path in the component
+-the first hit is at $\tau+k+O_{e,H}(1)$ by the fixed meeting
+-offset in (R). Apply the ordinary joint clock law, then remove the
++write $T^{i_0}M=T^{k_0(M,e)}e$ for a fixed meeting. For each
++fixed $H$ take $k>\max_{M\in[e]\cap[1,H]} k_0(M,e)$, with no
++condition for an empty set. All these paths then reach $T^k e$
++at $\tau+k+O_{e,H}(1)$. For large $k$ its future stays above
++$H$, excluding any visit before the minimum. Nonrepetition
++gives the claimed first visit. Apply the ordinary joint clock law, then remove the
+ truncation. This argument needs neither the atom comparison nor the
+ optimiser. Positivity of $d_{[e]}$ uses the predecessor estimate
+ in [the main draft §2](../cutoff-paper/manuscript.md).
+@@ -370,8 +384,10 @@
+
+ Conversely, an escaping component has positive density by the
+ predecessor input in [the main draft §2](../cutoff-paper/manuscript.md).
+-By tightness some fixed escaping minimum $e$ has positive limiting
+-mass. For a sufficiently large fixed $C$, a positive mass has
++Let $\pi$ denote the limiting law of the global minimum. An
++escaping component $D$ contains the minimum of each path in it.
++By tightness of the minimum $d_D=\pi(D)>0$, so countable
++additivity gives a fixed $e\in D$ with $\pi(\{e\})>0$. For a sufficiently large fixed $C$, a positive mass has
+ $M=e$ and $|\tau-cm|\le C\sqrt m$. Some date $j$ in this interval
+ therefore has mass $\gg1/\sqrt m$ with this minimum. Take
+ $y=T^{t-j}e$. All these starts first hit $y$ at $t$, since a

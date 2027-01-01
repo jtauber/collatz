@@ -1,0 +1,18 @@
+Columns: shortcut, odd, ordinary, twice shortcut plus odd, pair
+Proposed constants: 0.172152813 0.229537084 0.137722250 0.121519633 0.114768542
+Distinct shifts checked in exact arithmetic: 69828
+Exact interval/shell comparisons, including jump endpoints: 648
+First hits checked using explicit inverse images: 12003
+Octave, anchors, visits before/after threshold, max pairs per triple: 128 395 3701 1044 1
+Octave, anchors, visits before/after threshold, max pairs per triple: 512 1658 19395 4145 1
+Octave, anchors, visits before/after threshold, max pairs per triple: 2048 6477 98585 16811 1
+Weight sum divided by predicted limit, as a diagnostic only
+16 1.003782 1.003776 1.003711 1.003656 1.003595
+64 1.000899 1.000899 1.000898 1.000898 1.000897
+256 1.000226 1.000226 1.000225 1.000225 1.000224
+1024 1.000056 1.000056 1.000056 1.000056 1.000056
+N R   best after seeing site / best blind   scaled site scores
+512 8 32/23 57/39 26/17 23/13 22/13 0.336068 0.598621 0.273055 0.241549 0.231047
+4096 16 204/113 329/177 164/86 147/72 145/71 0.309234 0.498715 0.248599 0.222830 0.219798
+32768 32 1221/812 1797/1122 971/656 858/581 822/556 0.258665 0.380688 0.205703 0.181764 0.174138
+262144 64 8269/5621 11569/7788 6586/4364 5728/3733 5492/3595 0.239869 0.335597 0.191049 0.166159 0.159313
