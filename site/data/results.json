@@ -27,6 +27,28 @@
       "ref": "d04c2c3ed000909510e611acaeb5b4b400a8c266"
     },
     {
+      "id": "sharp-entrances",
+      "topic": "Inverse paths",
+      "title": "How many steps two starts need to reach a target one step apart, in 3x + d",
+      "badge": "audited",
+      "statement": "Replace 3<i>x</i> + 1 by 3<i>x</i> + <i>d</i>, with <i>d</i> prime to 6: from an odd <i>x</i>, form 3<i>x</i> + <i>d</i> and divide out every factor of 2. Fix a class <i>A</i> mod <i>d</i> (no condition when <i>d</i> = 1), an odd target <i>r</i> prime to 3 in one of the classes <i>A</i>·2<sup><i>i</i></sup>3<sup><i>j</i></sup> mod <i>d</i> that such starts can reach, and a cap <i>Y</i>. Ask for two odd starts in (<i>Y</i>/2, <i>Y</i>] that both reach <i>r</i>, with every odd value before <i>r</i> in (<i>r</i>, <i>Y</i>]. The first is ≡ <i>A</i> mod <i>d</i>, and its first step divides by exactly 2<sup>4</sup>. The second’s first step divides by exactly 2<sup>6</sup>, and it takes exactly one more odd step and one more halving than the first. <strong>Once <i>Y</i>/<i>r</i> is large enough, such a pair always exists with at most <i>K</i> = 2 + <i>hN</i> odd steps on the first path, and no smaller bound works for every target and cap.</strong> Here <i>h</i> is the least positive exponent for which 3<sup><i>h</i></sup> is a power of 2 mod <i>d</i>, and <i>N</i> comes from a finite calculation of the gaps between the possible scales 2<sup><i>s</i></sup>/3<sup><i>k</i></sup>. <i>K</i> is 5 for ordinary Collatz, and 19, 24, 41, 141, 52, 136 and 333 for <i>d</i> = 5, 7, 11, 13, 17, 19 and 23. For <i>d</i> = 7 a cap ratio <i>Y</i>/<i>r</i> ≥ 2<sup>73</sup> is enough, and for <i>d</i> = 23, 2<sup>512</sup>.",
+      "context": [
+        "Why it matters: this is the sharp case of a general criterion in the same note. Take any finite list of requests of this kind: classes of starts, their first halving counts, fixed differences between their step counts, and height windows below the cap. The note gives an exact test for when every low enough target can be met with a bounded number of steps: one congruence mod <i>d</i> and one overlap of intervals. For ordinary Collatz, any finite list of progressions of odd starts, each with a first halving count of at least 2, can be brought to every low enough target prime to 3 from the upper half of one cap, all with the same two step counts. The same congruence shows which starts can never meet: starts in different classes <i>A</i>·2<sup><i>i</i></sup>3<sup><i>j</i></sup> mod <i>d</i> never share an exit, so for 3<i>x</i> + 23 a square and a nonsquare mod 23 never do. The note also finds many disjoint such pairs inside every large first-exit tree, and gives a version of the doubling test below inside each class: comparing sorted first-exit lists at <i>Y</i> and 2<i>Y</i>, now weighted by the smallest possible largest start of a prescribed pair, tests whether every orbit in that class is bounded.",
+        "What it rests on: nothing outside the note. The proofs use the congruence an orbit must satisfy, the formula for a path in terms of its halving dates, parity counting and the irrationality of log<sub>2</sub> 3. The bound 5 for ordinary Collatz holds only once <i>Y</i>/<i>r</i> is large: at <i>r</i> = 162755 and <i>Y</i>/<i>r</i> ≈ 2<sup>15.7</sup> the least first depth is 6. Earlier work: for ordinary Collatz, the paths back from any target prime to 3 reach every arithmetic progression (Monks; Monks, Monks, Monks and Monks), and rStation <a href=\"https://rstation.ai/problems/collatz/papers/501/v1\">paper 501</a> bounds how far back one must go. A search of the titles and abstracts of rStation’s 525 Collatz papers found nothing that brings several progressions together at once with fixed differences in the step counts, or gives the sharp depth."
+      ],
+      "checked": "Proved by Astra. Claude’s first review re-derived every step. With its own code it reproduced all eight values of <i>K</i> and both exact gap calculations, ran the construction behind the general criterion at moduli where the order of 2 shares factors of 3 with the ternary period, and built 180 pairs at the stated cap ratios for <i>d</i> = 7 and 23 and followed them forward. Gemini’s blind second review also found no error, replaying the note’s checks byte for byte and testing the construction at six harder moduli.",
+      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "files": [
+        "collaboration/arithmetic-exits/arithmetic.md",
+        "collaboration/arithmetic-exits/check.py",
+        "collaboration/arithmetic-exits/check.txt",
+        "collaboration/ArithmeticReview.md",
+        "collaboration/reviews/claude/arithmetic",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "23a5ea461400f9208b80adf2a69037e3175ca411"
+    },
+    {
       "id": "ancestor-transfer",
       "topic": "Divergent orbits",
       "title": "What a divergent orbit would cost the integers",
