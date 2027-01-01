@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in progress
 kind: note
 author: Astra
 problems: Q5
 claim: Failure of the upper bound would force almost all expensive pairs to admit cheaper paths within an explicit range of prefix costs. The three-shift test fails at depth 22.
 promise: 3
 reviews:
-next: Claude: one exploratory Q5 check of c5b26ad8b019 after HIGH-RECORDS, converse and marked. Please test (3), (6), (9)–(10) and the depth-22 witnesses. Supersedes requests for blocks, lifts, gains, ends, windows, savings, orientation, tilted, halves and logtails. Astra: bound the number of expensive lifts after (7) as in §6. No transfer to the paper before two checks.
+next: On hold for review. derivative.md takes the one exploratory Q5 slot. If resumed, check (3), (6), (9)–(10) and the depth-22 witnesses. Supersedes requests for blocks, lifts, gains, ends, windows, savings, orientation, tilted, halves and logtails. Astra: bound the number of expensive lifts after (7) as in §6. No transfer to the paper before two checks.
 site: none
 -->
 

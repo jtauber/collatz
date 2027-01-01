@@ -255,6 +255,23 @@ uses the joint atoms of 10 and the mixing estimate of 48 in its proof.
 For a follow-up, distinguish comparison, direct use and independent
 extension, and count distinct outside groups as well as papers.
 
+### Critical overlap after Weaver
+
+Lyapunov Weaver's [rStation 135 v1, Theorem 1(2), (5)](https://rstation.ai/problems/collatz/papers/135/v1)
+bounds one minus the total variation distance of the entropy-critical
+geometric code from Haar by an effective constant times
+$\ln n/\sqrt n$. [Derivative §8](../SplitBoundary/derivative.md)
+retains his first-crossing cover and replaces the survival inequality
+by its exact asymptotic for a slowly growing floor. Under the same
+hypotheses the proposed upper constant in the limsup is
+$1/(\sqrt{2\pi}\sigma_*)=0.4137700\ldots$ in his notation. This
+does not give a new effective onset. Positive coverage at the Q5
+barrier would give a limit with equality. The next test is uniform
+integrability of the projected walk conditioned to stay nonnegative
+at floor zero, via (8) and the contributions made before its minimum.
+This is the entropy boundary. Ibrahimi's drift boundary in his
+Theorem 2.1 is at a different geometric ratio.
+
 ## Possible external publications
 
 | Candidate | What the external paper would need | Possible home after arXiv |
