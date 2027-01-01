@@ -5,8 +5,8 @@ author: Astra
 collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information.
 promise: 5
-reviews: Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then.
-next: Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only.
+reviews: Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then. Claude, independent second review of CURRENT body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
+next: Gemini: confirm the revised Part III of bd9579904164 (its maths is the audited SplitSharp, SplitRanks and SplitCrest); then audited. Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry
 site: none
 -->
 

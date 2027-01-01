@@ -1,0 +1,9 @@
+t_1 on residues 0,1,2: ['0', '3/5', '12/5']
+91 t_2/t_1 on 1,2,4,5,7,8: ['64', '64', '205', '4', '4', '205']
+sum_i p_i == f_n^2 at n=5: True
+M_5 = 3.5341611513678  integral f_5^2 = 3.5341611513678
+E_{5,5} collision = 0.0260305487   uniform noise = 0.0264282264
+h=1: P(K<h) = 0.131718645  best binary error = 0.131718645  late always optimal: True  I(K;X_h) = 0.000000000 bits
+h=2: P(K<h) = 0.263069308  best binary error = 0.263069308  late always optimal: True  I(K;X_h) = 0.110324049 bits
+h=3: P(K<h) = 0.393673053  best binary error = 0.366776823  late always optimal: False  I(K;X_h) = 0.234196093 bits
+(6) holds on all cells for n=5, 1<=h<=5 (equality at l=1): True

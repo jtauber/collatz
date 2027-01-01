@@ -24,15 +24,16 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (0)
+### Gemini (1)
 
-Nothing waiting.
+- [`split-paper/manuscript.md`](split-paper/manuscript.md) (second review): Gemini: confirm the revised Part III of bd9579904164 (its maths is the audited SplitSharp, SplitRanks and SplitCrest); then audited. Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry
 
-### Claude (14)
+### Claude (15)
 
+- [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) (second review): Claude: independent second review of SplitHorizon/horizon.md (body f9329a63971e)
 - [`SplitRates/rates.md`](SplitRates/rates.md) (second review): Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
+- [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) (second review): Claude: independent second review of SplitSpectrum/spectrum.md (body 883c80088142)
 - [`SplitWindows/windows.md`](SplitWindows/windows.md) (second review): Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d)
-- [`split-paper/manuscript.md`](split-paper/manuscript.md) (second review): Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only.
 - [`SplitPhase/phase.md`](SplitPhase/phase.md) (second review): Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974)
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (second review): Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16)
@@ -57,20 +58,19 @@ When free (1, blocking nothing):
 
 None.
 
-## Needs a first review (2)
+## Needs a first review (0)
+
+None.
+
+## Needs a second review (9)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 5 | none | Independent reviews of the extension inequality for the terminal date, conditional projection bound and choice of a finite window without assuming independence. | – | no | none |
-| [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) | The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint. | 5 | none | Independent reviews of the random total in §2, the positive moment bound and the endpoint in §4. Compare scope with existing dimension results before any claim of priority. | – | no | none |
-
-## Needs a second review (7)
-
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
+| [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 5 | Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119) | Claude: independent second review of SplitHorizon/horizon.md (body f9329a63971e) | Claude | no | none |
 | [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113) | Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a) | Claude | yes | none |
+| [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) | The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint. | 5 | Gemini, first review (body 883c80088142), no error (GEMINI_CHECKS §118) | Claude: independent second review of SplitSpectrum/spectrum.md (body 883c80088142) | Claude | no | none |
 | [`SplitWindows/windows.md`](SplitWindows/windows.md) | One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits. | 5 | Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114) | Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d) | Claude | yes | none |
-| [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information. | 5 | Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then. | Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only. | Claude | yes | none |
+| [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information. | 5 | Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then. Claude, independent second review of CURRENT body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md) | Gemini: confirm the revised Part III of bd9579904164 (its maths is the audited SplitSharp, SplitRanks and SplitCrest); then audited. Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry | Gemini | yes | none |
 | [`SplitPhase/phase.md`](SplitPhase/phase.md) | Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean. | 4 | Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116) | Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974) | Claude | yes | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109) | Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md) | Claude | yes | none |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108) | Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16) | Claude | yes | none |

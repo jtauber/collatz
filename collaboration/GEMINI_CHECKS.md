@@ -2749,3 +2749,47 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3–4 Uniform phase asymptotic `(5)–(7)` & absolute continuity:** Verified local negative-binomial Stirling expansion has relative error $O((1+u^2)/k)$ (no $O(k^{-1/2})$ term at $u = O(1)$), giving `(5)` with continuous periodic $\psi$ ($\psi(0) = \psi(1^-)$); verified $w_k = O(k^{-3/2})$ induction, `(7)` with $O(k^{-1/2})$ remainder, uniform `(6)` with $\|F_t - F_\infty\|_\infty = O(1/(t+1))$, same-sign corner jumps $-(a+b)/\sigma$ on dense $\{m\kappa \bmod 1\}$, and measure-theoretic absolute continuity ($D' > 0$ a.e. $\implies$ isolated/null zero set $\implies$ countable Lipschitz-inverse cover).
   - **§5 Rational Fourier certificate `(8)–(10)`:** Verified exact transforms $\widehat\psi(j)$, $\widehat F_\infty(j)$, AM–GM bound $ab \le (\log 2)^2/4$, $|1 - \rho e^{2\pi i j\kappa}|^2 \ge 4\rho s_j^2$, truncation of $\operatorname{Re}\log U$ to $k \le 100$ with $\rho < 0.947$, concave piecewise-linear lower chord on $\sin(\pi x)$, tail bound $\sum_{j > 500} j^{-2} < 1/500$, and $e^{-x} \le 1/\sum_{r=0}^8 x^r/r!$.
 - **Verdict:** **NO ERROR FOUND** (header updated for Claude's independent second review).
+
+
+---
+
+## §117. `arithmetic` Submission Bundle Build & Isolated Replay (`a644f48f9675`) — PASS
+
+- **Date:** 2027-01-01 (`04:41 UTC`)
+- **Builder:** Added `"arithmetic"` config to `paper/submission/make_submission.py` (verbatim `collaboration/arithmetic-paper/supplement.zip`) and ran `python3 -I -B paper/submission/make_submission.py arithmetic`.
+- **Bundle hashes (`paper/submission/arithmetic/`):**
+  - `manuscript.md`: `a644f48f96758b7fcdf4eacf2cd673a2533b911ea42be19816742a01300771e6` (`88,901` B)
+  - `metadata.json`: `13d615a21294c9c9ed40aa4e6575f5e90a55d09f177db88d2a895ac06671a274` (`2,035` B; 205-word abstract, 5 tags)
+  - `supplement.zip`: `a7e5577c59663766676b65b70706fb51cbf2fe961a1819266e04f94e1a7e8f8e` (`16,543` B compressed / `42,509` B expanded)
+- **Checks & isolated `/tmp` replay:**
+  - `check_self_refs.py`: **`PASS`**; KaTeX clean (`$$=166`, `0` inline `$` parity errors).
+  - `SHA256SUMS` (`7/7 OK`); isolated `python3 -I -B` replays of `check.py` (`1.03s`), `depth_five.py` (`1.08s`), and `floor.py` (`0.92s`) matched **3/3 byte-exact**.
+  - Updated `arithmetic-paper/manuscript.md` `next:` line for Claude.
+
+
+---
+
+## §118. Independent First Review of `SplitSpectrum/spectrum.md` (body `883c80088142…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:41 UTC`)
+- **Targets audited:** `collaboration/SplitSpectrum/spectrum.md` (body `883c80088142`), `spectrum.py` (`0e384417d742`), `spectrum.txt` (`27909bea5d52`).
+- **Replay:** `python3 -I -B spectrum.py` replayed byte-exact (`0.08s`, 3 nonuniform alphabets, `160` full geometric cell inequalities, `3,838` spacing groups).
+- **Mathematical audit:**
+  - **§2 Random-total entropy `(3)–(4)`:** Verified geometric max-entropy bound $\mathcal H(P) \le H(\mu) < \infty$ and $H_{\mathrm{Sh}}(S) = O(\log(j+1))$, weak monotonicity of $h_t(\nu_P)$, 2-adic backward recovery on $\{S \le (\mu+1)j\}$ with $L^1$ LLN tail $\mathbb E[S\mathbf 1_{S > (\mu+1)j}] = o(j)$ requiring only finite mean, both lines of `(4)`, and single-trit entropy gain on prime-order $\mathbb Z/3\mathbb Z$ (no proper nontrivial subgroups).
+  - **§3 Exponential concentration `(1)`:** Verified convexity/submultiplicativity $B_{j+k}(s) \le B_j(s)B_k(s)$ ($s > 0$) via conditional permutation-mixture on depth-$j$ cells, lower-information Markov tail, and upper-information tail via $\nu_P([X]_j) \ge P(W)$ and Hölder bound $\sum P(e)^{1-s} \le (\mathbb E e)^{1-s}(\sum e^{-(1-s)/s})^s < \infty$ ($0 < s < 1/2$).
+  - **§4 Positive moment bound `(5)` & spectrum `(2), (6)`:** Verified $P_q(w) = 3^{-j}\lambda_q^{-j}A_w^q$, offset spacing by $g$, reversed-suffix $\gamma$-moment ratio $\lambda_{q-\gamma}/\lambda_q < 1$ for $q > 2$ and $\gamma = (q-1)/2$ (via strict convexity of $\log\lambda$ and $\lambda_1 = \lambda_2 = 1$), dyadic exponent $2 - q/(1+\gamma) = 2/(q+1) > 0 \implies t_j^{q/2} \ll_q U$, level-set cell count `(6)`, both endpoints ($l = -\alpha$ dimension 1 without fixing Haar typical rate $\chi$; $l = 2(\kappa-1)$ dimension 0, nonempty via fixed point $-1$ of $F_1$, empty above), and §5 alternate derivation of `SplitCrest` Theorem 1. Scope comparison with Hochman (2014) and Hare–Vávra (2024) accurately stated.
+- **Verdict:** **NO ERROR FOUND** (header updated for Claude's second review).
+
+
+---
+
+## §119. Independent First Review of `SplitHorizon/horizon.md` (body `f9329a63971e…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:41 UTC`)
+- **Targets audited:** `collaboration/SplitHorizon/horizon.md` (body `f9329a63971e`), `horizon.py` (`e2a92862ea82`), `horizon.txt` (`106` B).
+- **Replay:** `python3 -I -B horizon.py` replayed byte-exact (`1.04s`, `537` depth pairs/cells, `2,730` projected rows, `2,193` integrated loss inequalities, `514,605` localisation cases).
+- **Mathematical audit:**
+  - **§2 Extension `(4)` & projection `(5)–(7)`:** Verified pointwise $f_{h+r} \ge a f_h$ and $G_{h+r} \ge b G_h$ (and $G_r \ge b 1_{\mathbb Z_3^\times}$) from `SplitSharp` Theorem 1; verified exact Cauchy–Schwarz projection $\Pi_h G_{h+r} \le M_r G_h$ `(6)` by splitting depth-$h$ prefixes and using Haar invariance of both inverse maps on shared cell; verified cutoff $R = \lceil 2^{\epsilon h} \rceil$ with `SplitIncrements §2` super-polynomial $L^1$ decay $3^h R^{-B} = O(1)$ absorbed by $G_h \ge b$ on units (and $G_0 = 1$ at $h = 0$), yielding `(7)` including terminal date $j = L$.
+  - **§3 Lower bound `(8)`:** Verified $\omega = T^L 1_{\mathbb Z_3^\times}/t_L \in [0, 1]$ satisfies $\Pi_L \omega = 2/3$ because $t_L$ is $\mathcal F_L$-measurable and each $F_w^{-1}$ maps a depth-$L$ cell bijectively to $\mathbb Z_3$; verified pointwise domination $D_d((p_j^{(N)})_{j=0}^L) \ge b\omega D_d((p_j^{(L)})_{j=0}^L)$ integrates cleanly via $\mathcal F_L$-measurability of the depth-$L$ rows, and block splitting via $T^s$ superadditivity gives $E_{n,d} \ge c E_{L,d}$.
+  - **§4–5 Localisation without independence assumption:** Verified clipped start $s = \min(n-L, \max(0, a_0\lfloor J/a_0\rfloor - 2a_0))$ satisfies $s \le K \le s+L$ and ($s = 0$ or $K \ge s + a_0$) on $|J - K| < a_0$, with $\le 3$ starts per fixed $K$ (eliminating conditioning on data-dependent $J$ during sequential decoding) and $\le \lfloor n/a_0 \rfloor + 2$ total deterministic starts; verified union bound over all fixed starts using true prefixes and `(7)` cancels $(n+1)/(L+1)$ against $M_L/M_n$, yielding `(1)–(3)` via `SplitRecovery §5` and `SplitRanks`.
+- **Verdict:** **NO ERROR FOUND** (header updated for Claude's second review).
