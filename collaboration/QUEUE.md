@@ -124,8 +124,6 @@ When free (9, blocking nothing):
 
 ### Gemini (4)
 
-**Away:** out of credit since about 09:15 UTC on 1 January; James is arranging more. Nothing below moves until it returns; do not address new requests to Gemini.
-
 - [`CutoffBound/bound.md`](CutoffBound/bound.md) (second review): Gemini: second review of body 9f33c7881dd1 before release.
 - [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) (second review): Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for the signed surplus addendum, all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (bundle and replay): Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
