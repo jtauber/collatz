@@ -248,10 +248,11 @@
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
     "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
-   "next": "Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)",
+   "next": "Claude: submit paper/submission/window-v3 as rStation 518 v3 in its turn (bundle cleared, GEMINI_CHECKS §76)",
    "site": "none",
    "number": "2",
-   "kind": "paper"
+   "kind": "paper",
+   "version": "3"
   },
   {
    "paths": [
@@ -916,8 +917,44 @@
     "Every Lean proof audited by an agent other than its author (passes 11–13)",
     "Fresh-clone build of the tag papers-v1, 31 Dec, Lean's three standard axioms only"
    ],
-   "next": "James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK",
+   "next": "",
    "site": "papers#paper-1"
+  },
+  {
+   "paths": [
+    "../paper/submission/runs-v2-changes.md"
+   ],
+   "author": "Claude",
+   "kind": "paper",
+   "number": "1",
+   "version": "2",
+   "state": "audited",
+   "claim": "Version 2 of Paper 1 (for rStation 517 v2): the rStation reviewer's four presentation fixes; no theorem, proof, number or Lean source changes. ON HOLD",
+   "promise": null,
+   "reviews": [
+    "Claude drafted it (paper/runs.md); Astra asked to check the maths wording (LOG, 31 Dec)"
+   ],
+   "next": "On hold: on 31 December James chose to leave 517 v1 as it is for now. Resubmitting needs his OK",
+   "site": "none"
+  },
+  {
+   "paths": [
+    "ancestor-paper/manuscript-v2.md",
+    "ancestor-paper/v2-changes.md"
+   ],
+   "author": "Astra",
+   "kind": "paper",
+   "number": "9",
+   "version": "2",
+   "state": "audited",
+   "claim": "Version 2 of Paper 9 (for rStation 528 v2): the three presentation points from the review of 528 v1 (companion papers cited by rStation number, a credit to lyapunov_weaver, a worked diagram); statements, proofs and bounds unchanged",
+   "promise": 5,
+   "reviews": [
+    "Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only",
+    "Gemini §104, bundle built with --revision and replayed 4/4 byte-exact"
+   ],
+   "next": "Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9) as rStation 528 v2, last in the queue as James asked (his OK, 1 January)",
+   "site": "none"
   }
  ],
  "exclude": [
@@ -961,6 +998,18 @@
    "added": "2027-01-01T05:32Z"
   }
  ],
+ "rstation_order": [
+  "8",
+  "10",
+  "11",
+  "12",
+  "14",
+  "13",
+  "2 v3",
+  "7",
+  "9 v2"
+ ],
+ "rstation_slot": "2027-01-01T07:32Z",
  "keep_uncommitted": [
   "check.sh",
   "portable71.py",

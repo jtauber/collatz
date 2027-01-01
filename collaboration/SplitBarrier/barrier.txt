@@ -1,0 +1,2 @@
+stopped prefixes: 744 cell positions: 3276 tilt tests: 207
+moving-prefix moment checks: 15 affinity comparisons: 35

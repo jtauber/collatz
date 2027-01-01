@@ -35,7 +35,10 @@ cards being worked on), the rStation submissions it has scheduled, and tasks tha
 kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
 Under those it lists what each agent finished in the last RECENT_HOURS, from its own LOG.md rows (the
 bold headline of each, timed by the commit that added the row), so quick work such as a review
-that never shows as running still appears. Under the strip, "Decisions" lists James's standing decisions
+that never shows as running still appears. A revision of an accepted paper (Paper 2 v3, Paper 9 v2) has
+its own card: an entry with the paper's number and a version (queue.json "version", or a header's
+version: line), shown with a "v2" chip. The rStation queue is queue.json's "rstation_order", a list such as
+["8", "10", "2 v3"], with "rstation_slot" the time of the next open slot; each listed card shows its place. Under the strip, "Decisions" lists James's standing decisions
 from the LOG (rows starting **Decision D…**, see AGENTS.md) with who has acknowledged each (**Seen D…**). Queued tasks older than STALE_HOURS (by their "added" time)
 are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
 except the paths queue.json lists under "keep_uncommitted". An agent with nothing running is flagged Idle, with when it
@@ -74,7 +77,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
-KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work"}
+KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
@@ -102,6 +105,7 @@ def header(path: Path) -> dict | None:
             "next": h.get("next", ""), "site": h.get("site", "none"), "kind": h.get("kind", "note"),
             "collects": [c.strip() for c in h.get("collects", "").split(",") if c.strip()],
             "number": h.get("number", "") if h.get("number", "").isdigit() else "",
+            "version": h.get("version", "") if h.get("version", "").isdigit() else "",
             "work": [w.strip() for w in h.get("work", "").split(",") if w.strip()], "source": "header"}
 
 
@@ -145,7 +149,7 @@ def where(e: dict, papers: dict) -> str:
 def waiting_on(e: dict) -> str:
     """The agent the note's next step waits on, or "" if none is waiting (see the module docstring)."""
     nxt = e["next"]
-    if not nxt or e["state"] in ("superseded", "planning", "in progress") or nxt.lower().startswith("optional"):
+    if not nxt or e["state"] in ("superseded", "planning", "in progress") or nxt.lower().startswith(("optional", "on hold")):
         return ""
     if m := NAMED.search(nxt):
         return m.group(1)
@@ -453,13 +457,22 @@ def main() -> None:
     for e in entries:  # a paper's site number(s), from its number: line or its papers#paper-N
         e["numbers"] = list(dict.fromkeys(([str(e["number"])] if e.get("number") else [])
                                           + [r.removeprefix("paper-") for r, _, _ in e["papers"]]))
-    # The next paper due at rStation: of the papers whose next step is a submission, the one that
-    # waits on no other paper in that list ("at the slot after Paper 7" waits on Paper 7).
-    due = [e for e in entries if e["numbers"] and re.search(r"\bsubmit\b", e["next"], re.I) and "rStation" in e["next"]]
-    pending = {n for e in due for n in e["numbers"]}
-    for e in due:
-        after = re.search(r"after Paper (\d+)", e["next"])
-        e["next_up"] = not after or after.group(1) not in pending
+    # The rStation queue: queue.json's "rstation_order" lists what goes in next, in order. "8" names Paper 8's
+    # card; "9 v2" names the card of a revision of an accepted paper (an entry with number 9 and version 2).
+    rs_order, order_problems = [], []
+    for item in data.get("rstation_order", []):
+        n, _, v = item.partition(" v")
+        hits = [e for e in entries if n in e["numbers"] and str(e.get("version") or "") == v
+                and e["state"] not in ("superseded", "planning")]
+        hits.sort(key=lambda e: (e.get("kind") != "paper", e["state"] != "in paper"))
+        if not hits:
+            order_problems.append(f"queue.json rstation_order: no card for Paper {item}")
+        elif not v and papers.get(f"paper-{n}", ("",))[0] in ("accepted", "review"):
+            order_problems.append(f"queue.json rstation_order: Paper {n} is already at rStation; remove it from the list")
+        else:
+            rs_order.append(hits[0])
+    for k, e in enumerate(rs_order):
+        e["next_up"], e["queue_pos"] = k == 0, (k + 1, len(rs_order))
 
     drafts = [x for x in entries if x.get("kind") == "paper" and x["state"] not in ("superseded", "planning")]
     for x in drafts:
@@ -471,7 +484,7 @@ def main() -> None:
     untracked, edited = git_changes()
     now = time.time()
     machine = machine_rows()
-    problems, covered = [], set()
+    problems, covered = list(order_problems), set()
     problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
                  for e in entries if e["state"] == "in paper" and not e["papers"]]
     # Self-citations (James, 1 Jan 2027): a paper draft must cite our accepted papers by rStation number and version.
@@ -532,7 +545,7 @@ def main() -> None:
         ("second", "Needs a second review", lambda e: e["state"] == "in review"),
         ("audited", "Audited or conditional, not yet on the site", lambda e: note(e) and e["state"] in ("audited", "conditional") and e["site"] == "none"),
         ("site", "On the site: a Results card or the Frontier page", lambda e: public(e) and e["where"] == "site"),
-        ("paper", "Paper reviewed: building the submission bundle and replaying it",
+        ("paper", "Paper or revision reviewed: bundle being built and replayed, or queued for rStation without a preprint",
          lambda e: not note(e) and e["state"] not in ("superseded", "planning", "in progress", "draft", "in review")
          and e["where"] not in ("preprint", "rstation")),
         ("preprint", "In a paper posted as a preprint, awaiting rStation", lambda e: public(e) and e["where"] == "preprint"),
@@ -601,7 +614,8 @@ def main() -> None:
     page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
                                                            agent_activity(untracked | edited, time.time()),
                                                            last_active(entries, recent_log(time.time())),
-                                                           uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time())))
+                                                           uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time()),
+                                                           rs_order, data.get("rstation_slot", "")))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago|oldest \d+ min|\d+ min:", "", page).encode()).hexdigest()[:16]
@@ -748,6 +762,8 @@ font-size:.68rem;font-weight:700;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
 background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
+.ver{flex:none;align-self:center;margin-left:-.35rem;padding:0 .4rem;border-radius:999px;border:1.5px solid var(--c);
+ background:var(--panel);font-size:.72rem;font-weight:700;line-height:1.35}
 .pnum{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .files,.next,.meta{margin:4px 0 0;font-size:.72rem;color:var(--soft)}
@@ -876,8 +892,13 @@ def card(e: dict, stage: str) -> str:
     numbers = e["numbers"]
     up = " next-up" if e.get("next_up") else ""
     note = ", the next paper due at rStation" if up else ""
+    ver = str(e.get("version") or "")
     circles = "".join(f'<span class="pnum{up}" title="Site paper {esc(n)}{note}" aria-label="Paper {esc(n)}{note}">{esc(n)}</span>' for n in numbers)
-    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers)]).lower()
+    if ver:
+        circles += f'<span class="ver" title="A revision: version {esc(ver)} of Paper {esc(numbers[0] if numbers else "")}">v{esc(ver)}</span>'
+    if e.get("queue_pos"):
+        meta.append(f'rStation queue: {"next" if e["queue_pos"][0] == 1 else "number " + str(e["queue_pos"][0]) + " of " + str(e["queue_pos"][1])}')
+    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers), f"v{ver} revision version {ver}" if ver else ""]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
     medal += " active" if e["active"] else ""
     pulse = (f'<span class="pulse" role="img" aria-label="Being worked on: {esc(e["active"])}" title="Being worked on: {esc(e["active"])}"></span>'
@@ -906,29 +927,31 @@ def card(e: dict, stage: str) -> str:
             + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</div></li>")
 
 
-def submissions(entries: list[dict]) -> list[tuple[str, str]]:
-    """The rStation submission queue, in order, from the paper cards: (what, when). The first time
-    comes from its next: line; each later paper waits for the one before to be accepted, and the
-    platform allows one submission every four hours, so later times are the earliest possible."""
-    due = [e for e in entries if e.get("next_up") is not None]
-    by_after = {m.group(1): e for e in due if (m := re.search(r"after Paper (\d+)", e["next"]))}
-    order = [e for e in due if e.get("next_up")]
-    while order and (nxt := next((by_after[n] for n in order[-1]["numbers"] if n in by_after), None)) and nxt not in order:
-        order.append(nxt)
-    out, start = [], None
+def submissions(order: list[dict], slot: str) -> list[tuple[str, str, str]]:
+    """The rStation submission queue: (label, short time, full time) for each card in queue.json's
+    rstation_order. The first goes in at the next open slot (queue.json "rstation_slot"); each later one
+    waits for the one before to be accepted, and the platform allows one submission every four hours,
+    so later times are the earliest possible."""
+    try:
+        start = datetime.strptime(slot, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        start = None
+    out = []
     for k, e in enumerate(order):
-        m = re.search(r"at (\d\d):(\d\d) UTC", e["next"])
-        if k == 0 and m:
-            start = datetime.now(timezone.utc).replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
-        when = (start + timedelta(hours=4 * k)).strftime("%H:%M UTC") if start else ""
-        label = f"Submit Paper {e['numbers'][0]} to rStation" + (" (version 3)" if re.search(r"submit as rStation \d+ v3", e["next"]) else "")
-        out.append((label, when if k == 0 else (f"{when} at the earliest, if the one before is accepted" if when else "after the one before is accepted")))
+        label = f"Paper {e['numbers'][0]}" + (f" v{e['version']}" if e.get("version") else "")
+        if not start:
+            out.append((label, "", "after the one before is accepted" if k else "at the next slot"))
+            continue
+        when = start + timedelta(hours=4 * k)
+        day = "" if when.date() == start.date() else when.strftime("%-d %b ")
+        out.append((label, f"{day}{when:%H:%M}", f"{day}{when:%H:%M} UTC" + (" at the earliest, if the one before is accepted" if k else "")))
     return out
 
 
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
             waits: dict | None = None, spares: dict | None = None, idle: dict | None = None,
-            loose: dict | None = None, active: dict | None = None, arrivals: list | None = None) -> str:
+            loose: dict | None = None, active: dict | None = None, arrivals: list | None = None,
+            order: list | None = None, slot: str = "") -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
@@ -947,12 +970,11 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
             now[e["active_who"]].append((what, f"{what} ({e['active']})", e["active_guess"]))
     for a, rows in (loose or {}).items():  # work in progress that belongs to no card (agent_activity)
         now[a] += [(text, tip, True) for text, tip in rows]
-    subs = submissions(entries)
+    subs = submissions(order or [], slot)
     if subs:
-        line = " · ".join(re.search(r"Paper (\d+)", what).group(1) + (" v3" if "version 3" in what else "") + f" at {when[:5]}"
-                          for what, when in subs)
-        later["Claude"].append((f"rStation: Paper {line}",
-                                "; ".join(f"{w}: {when}" for w, when in subs), ""))
+        line = " · ".join(what.removeprefix("Paper ") + (f" at {short_when}" if short_when else "") for what, short_when, _ in subs)
+        later["Claude"].append((f"rStation queue: Paper {line}",
+                                "The rStation queue, in order (queue.json rstation_order): " + "; ".join(f"{w}: {full}" for w, _, full in subs), ""))
     if arrivals:
         oldest = max(age for _, age in arrivals)
         names = ", ".join(f for f, _ in arrivals[:6]) + (f" and {len(arrivals) - 6} more" if len(arrivals) > 6 else "")

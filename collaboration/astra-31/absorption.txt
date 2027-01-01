@@ -1,0 +1,20 @@
+local potential inequalities 4065
+obstruction J 12 distinct forced classes 1
+obstruction J 14 distinct forced classes 3
+obstruction J 16 distinct forced classes 8
+J 38 unrestricted charge times M exceeds 78113
+J 71 unrestricted charge times M exceeds 60488376707150
+J 38 six internal surpluses exceed initial debit, first below H 130 steps to 1 342
+J 71 six internal surpluses exceed initial debit, first below H 269 steps to 1 600
+J 38 q 63/20 last depth 1024 C_1..C_11 agree
+  class factor 1320502466431/2674139868400 partial <= 0.106178643639 tail <= 0.000000050781
+  budget <= 0.052431523691 gap <= 0.000000000001335213404106018100
+J 71 q 31/10 last depth 1024 C_1..C_11 agree
+  class factor 1320502466431/2674139868400 partial <= 0.018779613554 tail <= 0.000000050781
+  budget <= 0.009273483922 gap <= 0.000000000000000000000040583890
+J 38 q 3001/1000 last depth 1024 C_1..C_11 agree
+  class factor 1320502466431/2674139868400 partial <= 0.038106298510 tail <= 0.000000050781
+  budget <= 0.018817089121 root sum <= 0.028235042226
+J 71 q 3001/1000 last depth 1024 C_1..C_11 agree
+  class factor 1320502466431/2674139868400 partial <= 0.006590193002 tail <= 0.000000050781
+  budget <= 0.003254292445 root sum <= 0.004883065813
