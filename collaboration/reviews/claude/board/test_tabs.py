@@ -48,5 +48,10 @@ if real:  # use a real problem's own fields, so the test follows the agenda's sc
     check("a dot when the protected slot is next", 'class="dot"' in q.agenda_tab([base], (4, 1), today))
     check("a dot when a header needs fixing", 'class="dot"' in q.agenda_tab([dict(base, bad=["importance is missing"])], (1, 2), today))
     check("paused problems are counted apart", "1 paused" in q.agenda_tab([base, dict(base, id="Q2", state="paused")], (1, 2), today))
+import json
+revs = [e for e in json.loads((HERE / "queue.json").read_text(encoding="utf-8"))["notes"] if e.get("version")]
+check("every revision card has a short title and says what it changes inside the card",
+      revs and all(len(e["claim"]) <= q.REVISION_TITLE and e.get("detail") and f'<p class="detail">{q.html.escape(e["detail"])}</p>' in page for e in revs),
+      str([(e["paths"][0], len(e["claim"])) for e in revs]))
 check("no problems at all still gives a panel", 'class="agenda"' in q.agenda_html(HERE, [], (None, 1), today))
 print("ALL PASS" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)

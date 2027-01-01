@@ -117,6 +117,7 @@ STATES = ["in progress", "draft", "in review", "audited", "conditional", "in pap
 # The promise scale (see the top of this file). RUBRIC is shown on the board and in QUEUE.md.
 RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main theorem"),
           (3, "a solid result: a section of a paper"), (2, "a supporting step"), (1, "a record")]
+REVISION_TITLE = 70  # characters in the title of a revision's card (queue.json "claim"); the rest goes in "detail"
 HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted on rStation
 WIP_AGENT = 6  # soft limit: cards waiting on one agent
 WIP_STAGE = {"first": 6, "second": 6, "audited": 8}  # soft limits: cards in one column
@@ -825,6 +826,10 @@ def main() -> None:
     problems, covered = list(order_problems) + [f"research agenda: {x}" for x in agenda_issues], set()
     heads = sorted((e for e in entries if e["promise"] == 5 and e["where"] != "rstation"
                     and e["state"] not in ("superseded", "planning")), key=lambda e: e["paths"][0])
+    for e in entries:  # a revision's card is titled by paper and version; what it changes goes in "detail"
+        if e.get("version") and len(e["claim"]) > REVISION_TITLE:
+            problems.append(f"{e['paths'][0]}: a revision's claim is its card title, at most {REVISION_TITLE} characters "
+                            f"(this one has {len(e['claim'])}); put what it changes in \"detail\"")
     if len(heads) > HEADLINES:
         problems.append(f"promise 5 is for at most {HEADLINES} results not yet accepted on rStation, and {len(heads)} cards "
                         f"have it: lower some ({', '.join(e['paths'][0] for e in heads[:8])}{' and more' if len(heads) > 8 else ''})")
@@ -1209,6 +1214,7 @@ background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px 
 .pnum{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .files,.next,.meta{margin:4px 0 0;font-size:.72rem;color:var(--soft)}
+.detail{margin:4px 0 0;font-size:.76rem}
 .files a{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 ul.reviews{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
 ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14);font-size:.69rem}
@@ -1355,7 +1361,7 @@ def card(e: dict, stage: str) -> str:
         meta.append("Open problem: " + ", ".join(f'<a href="{esc(q["path"])}" title="{esc(q["title"])}">{esc(q["id"])}</a>' for q in e["questions"]))
     if e.get("queue_pos"):
         meta.append(f'rStation queue: {"next" if e["queue_pos"][0] == 1 else "number " + str(e["queue_pos"][0]) + " of " + str(e["queue_pos"][1])}')
-    text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers), f"v{ver} revision version {ver}" if ver else ""]).lower()
+    text = " ".join([e["claim"], e.get("detail", ""), e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers), f"v{ver} revision version {ver}" if ver else ""]).lower()
     medal = f" p{p}" if p and p >= 3 else ""
     medal += " active" if e["active"] else ""
     pulse = (f'<span class="pulse" role="img" aria-label="Being worked on: {esc(e["active"])}" title="Being worked on: {esc(e["active"])}"></span>'
@@ -1380,7 +1386,8 @@ def card(e: dict, stage: str) -> str:
             f'<span class="titles">{review}{who}<span class="claim">{pulse}{esc(e["claim"])}</span></span></button>'
             f'<div class="rest" id="{cid}">'
             f'<div class="top">{promise}<span class="author">{esc(e.get("author", "Astra"))}</span></div>'
-            f'<p class="files">{files}</p>{reviews}{nxt}'
+            + (f'<p class="detail">{esc(e["detail"])}</p>' if e.get("detail") else "")
+            + f'<p class="files">{files}</p>{reviews}{nxt}'
             + (f'<p class="meta">{" · ".join(meta)}</p>' if meta else "") + "</div></li>")
 
 
