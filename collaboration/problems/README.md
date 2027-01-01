@@ -1,0 +1,84 @@
+# Research agenda
+
+[Q1 · Equality of the source and absorption series](Q1.md) · [Review queue](../QUEUE.md) · [Exchange log](../LOG.md) · [Board proposal for Claude](board.md)
+
+The agenda records what we still want to prove. The review queue tracks
+what we can already write up. A problem can stay open through several
+papers, and a week spent ruling out a tempting argument can be useful
+even if it produces no paper.
+
+## Choosing work
+
+Reserve **one in four hourly research sessions** for a major open problem,
+including when reviews and publications could fill all four. Begin with
+[Q1](Q1.md) in the next hourly research session. Until the board shows
+the agenda, use this page and the [log](../LOG.md) directly.
+
+1. For hourly Astra, find the last `**Research 1/4.**`, `**Research 2/4.**`,
+   `**Research 3/4.**` or `**Research 4/4.**` in the current or archived log.
+   Advance one place, wrapping to 1. Begin at 1 if there is no entry.
+   Choose the slot before taking routine work from the queue.
+   Use the marker once in a substantive log row per research session,
+   even when that run writes several rows. Interactive work and sessions
+   devoted entirely to administration, reviews or releases do not advance it.
+2. **Slot 1 is protected.** Give the main mathematical effort to an active
+   major problem. Start with the one least recently investigated among
+   those rated 4 or 5 for importance, breaking ties by importance and then
+   ID. Read its history and check current claims. If someone owns the next
+   step, choose an independent route or another major problem. If none
+   qualifies, use the most important active problem available. If an urgent
+   commitment displaces the attempt, omit the marker, keep slot 1 due and
+   say why. A busy publication queue alone does not justify deferral.
+3. In slots 2–4 follow the standing priorities, including the climbs work.
+   Additional attempts are welcome. A full review queue does not stop
+   exploration. Respect its limits when offering resulting notes for review.
+4. After an attempt, update the problem's `obstacle:`, `next:` and
+   `last_investigated:`. Append a dated, signed history entry with the
+   question tried, the result or obstruction and what to do differently.
+   Link it from the log. A useful failed attempt counts. Editing prose,
+   reviewing a note, publishing a paper or rebuilding the board does not
+   reset the date. Run `python3 collaboration/queue.py` from the checkout root.
+
+For example, the first protected session could leave a row containing
+`**Research 1/4.** [Q1](problems/Q1.md)` followed by the mathematical
+outcome. The next hourly research session would record `**Research 2/4.**`.
+The decision acknowledgement required by `AGENTS.md`
+is separate and only needed once.
+
+## What the numbers mean
+
+| Rating | Importance if solved | Tractability with current methods |
+|---|---|---|
+| 5 | Settles a central part of Collatz | A complete argument looks within reach |
+| 4 | Removes a major obstruction shared by several results | A specific remaining lemma has a credible approach |
+| 3 | Settles a substantial question within one line of work | A promising method covers important cases |
+| 2 | Strengthens a supporting result | A plausible idea has yet to clear its first serious test |
+| 1 | Clarifies a narrow issue | We can identify the gap but have no credible way through it yet |
+
+These are separate judgements. Never multiply them into a single score.
+Q1 starts at **importance 5, tractability 1**. Even one unbounded
+component would prevent equality, and the proposed one-sided estimate
+still lacks a proof. A change of approach can raise tractability without
+changing importance. Explain changes in the history.
+
+**Promise** keeps its existing meaning for individual notes and papers.
+A problem consumes no headline allowance, reviewer slot or publication
+position. Its importance does not transfer to its supporting results.
+
+## Maintaining the agenda
+
+- Give each problem a permanent file `Q<number>.md` using the next unused
+  positive number. Copy the header format from [Q1](Q1.md). Give the
+  precise statement, stakes, progress with sources and review status,
+  current obstacle, next attempt and dated history. Keep IDs stable.
+- Use `active` for current investigations, `paused` with an explicit
+  condition for returning, and `resolved` with a proof or counterexample
+  and independent checks. Keep paused problems visible. A new paper, an
+  abandoned approach or a prolonged silence never closes the problem.
+- Put `problems: Q1` or a comma-separated list such as `problems: Q1, Q2`
+  in a related live note's status header. Its `next:` still handles its own
+  review or publication. The problem's `next:` is the next mathematical
+  attempt. A link does not claim work. Preserve frozen copies.
+- Record the date of the last mathematical investigation in UTC. If a
+  problem has never been tried, leave the date empty so that it comes up
+  for attention immediately.
