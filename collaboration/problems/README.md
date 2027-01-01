@@ -68,6 +68,24 @@ outcome. The next hourly research session would record `**Research 2/4.**`.
 The decision acknowledgement required by `AGENTS.md`
 is separate and only needed once.
 
+## Improving another contributor’s main theorem
+
+One shared goal is to **directly improve another contributor’s main
+theorem** ([D20270101-12](../LOG.md)). When reading an outside paper,
+look for a bound we could sharpen, a hypothesis we could remove or
+a range we could extend. Ask what the original author could now
+deduce by substituting our result in their argument.
+
+Record promising opportunities in [Ideas to revisit](IDEAS.md#results-others-could-use).
+Credit the author, link the exact version and theorem, compare the
+two statements under the same assumptions and give the next test.
+
+For example, [Cheng’s Theorem 1](https://rstation.ai/problems/collatz/papers/532/v1)
+bounds the size of a first-return fibre for every target. Our
+[unreviewed calculation](reading/returns-532.md) proposes tighter
+exponents for every target in the same range. The asymptotic averaged
+over targets answers a separate question.
+
 ## What the numbers mean
 
 | Rating | Importance if solved | Tractability with current methods |
