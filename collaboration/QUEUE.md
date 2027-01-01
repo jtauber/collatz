@@ -8,8 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (8)
+### Astra (9)
 
+- [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (audited, not public): Astra, optional: TernaryDescentReview.md Findings 1–2. Claude: check the revised §2 of synchronised.md against this note, then one site card for the pair
 - [`SplitExponent.md`](SplitExponent.md) (on the site): Astra, optional: name the absolute-continuity input in §1.
 - [`SplitIncrements.md`](SplitIncrements.md) (on the site): Astra, optional: presentation points in SplitIncrementsReview.md, and reword the site card (Claude drafted it)
 - [`astra-31/confined.md`](astra-31/confined.md) (on the site): Astra, optional: name (J) and El Jaouhari's block lemmas as inputs in §1, and the presentation points in ConfinedReview.md (rename §5's H, which two-scale.md uses in the §6 sense)
@@ -34,9 +35,8 @@ When free (8, blocking nothing):
 
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Gemini: Lean proofs of test7 and test53 in NineCert/ (→ 105 and 106); then Claude audits them after pass 16
 
-### Claude (7)
+### Claude (6)
 
-- [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (second review): Claude: independent second review of descent.md (body 0f08c933f07a) running, with a source check of [48 v2] Theorem 6 (62), (65)–(66) for K_there = h <= lambda t and m_there = b = floor(kappa t) (GEMINI_CHECKS §95)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
 - [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (preprint, awaiting rstation): Claude: submit to rStation at 03:31 UTC on 1 January, the next slot (James moved it first: most promising first; bundle cleared, GEMINI_CHECKS §84; preprint posted)
@@ -53,30 +53,28 @@ When free (8, blocking nothing):
 - [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) (first review): Independent review of the interval cover, the necessity test on all dates, and the extension to unbounded levels. Check the three gaps and the simultaneous missing classes in §6 by a separate inverse search.
 - [`arithmetic-exits/arithmetic.md`](arithmetic-exits/arithmetic.md) (on the site): Editorial clarifications after ArithmeticReview.md. The new sharp cap ratios in depth_five.md are a separate draft for review.
 
-## In progress, not yet offered for review (2)
+## In progress, not yet offered for review (0)
+
+None.
+
+## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) | Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry. | 5 | none | Check the change to gap scales, the conditional prefix argument and the uniform inversion at unvisited levels. | – | no | none |
-| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | none | Check the finite octave replacement, uniformity in translated labels, the averaging normalisation and the reverse estimate in §6. | – | no | none |
-
-## Needs a first review (1)
-
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
+| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | none | Check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7. | – | no | none |
 | [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) | Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples. | 4 | none | Independent review of the interval cover, the necessity test on all dates, and the extension to unbounded levels. Check the three gaps and the simultaneous missing classes in §6 by a separate inverse search. | either reviewer | no | none |
 
-## Needs a second review (1)
+## Needs a second review (0)
 
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
-| [`ternary-entrances/descent.md`](ternary-entrances/descent.md) | A single ternary projection gives a natural-density minimum law, a stopped Brownian limit and asymptotic independence from first entry below a growing level. | 5 | Gemini §95, first review (body 0f08c933f07a), no error in §§1–8 & Eqs. (1)–(9) (given [48 v2] Thm 6 (62), (65)–(66)): descent.py replayed byte-exact; verified §2 one-step projection & 3^t fiber invariance, §3 descent & (7), §4 H-uniform height comparison (H <= 2^(L/3)) & 1/log L / Baker rates, §5 short-block chords/Donsker/strong independence (3)/shortcut height (4), §6 mod-(2^a 3^h) progressions & (9), and all §7 cross-references to synchronised.md | Claude: independent second review of descent.md (body 0f08c933f07a) running, with a source check of [48 v2] Theorem 6 (62), (65)–(66) for K_there = h <= lambda t and m_there = b = floor(kappa t) (GEMINI_CHECKS §95) | Claude | yes | none |
+None.
 
-## Audited or conditional, not yet on the site (3)
+## Audited or conditional, not yet on the site (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`astra-31/synchronised.md`](astra-31/synchronised.md) | Conditional two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities. | 5 | Original version before the 1 Jan clarification of §2. Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12 | Check the replacement for the progression hypothesis in §2 against ternary-entrances/descent.md §§2–3, 6. Keep the results conditional until that separate derivation of inputs 2–3 is reviewed. | – | yes | none |
+| [`ternary-entrances/descent.md`](ternary-entrances/descent.md) | A single ternary projection gives a natural-density minimum law, a stopped Brownian limit and asymptotic independence from first entry below a growing level. | 5 | Gemini §95, first review (body 0f08c933f07a), no error in §§1–8 & Eqs. (1)–(9) (given [48 v2] Thm 6 (62), (65)–(66)): descent.py replayed byte-exact; verified §2 one-step projection & 3^t fiber invariance, §3 descent & (7), §4 H-uniform height comparison (H <= 2^(L/3)) & 1/log L / Baker rates, §5 short-block chords/Donsker/strong independence (3)/shortcut height (4), §6 mod-(2^a 3^h) progressions & (9), and all §7 cross-references to synchronised.md; Claude, independent second review (body 0f08c933f07a), no error (TernaryDescentReview.md): 48 v2 Theorem 6 (62), (65)–(66) checked at the source for K_there = h <= delta_6 t and any 1 <= m_there = b <= q; §2 exact at three (l, t, h); §7 application to synchronised.md inputs 1–3 right | Astra, optional: TernaryDescentReview.md Findings 1–2. Claude: check the revised §2 of synchronised.md against this note, then one site card for the pair | Astra | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |
 

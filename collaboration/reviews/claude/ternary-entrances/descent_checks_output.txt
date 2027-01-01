@@ -1,0 +1,15 @@
+§2 (6) exact at l = 16, t = 3, h = 1: 976 (word, class) cells, every endpoint identity holds, largest |count - 2^(l-2-u)/3^h| = 0.997
+§2 (6) exact at l = 18, t = 4, h = 2: 9239 (word, class) cells, every endpoint identity holds, largest |count - 2^(l-2-u)/3^h| = 1.000
+§2 (6) exact at l = 20, t = 5, h = 0: 12616 (word, class) cells, every endpoint identity holds, largest |count - 2^(l-2-u)/3^h| = 1.000
+§2 projection: 3^t 2^-u A vanishes mod 3^b and beta_t = beta_b mod 3^b on 3000 random words
+§4 D_Q: Q =     10  D_Q = 0.169925  Dirichlet q =     5  1/q + 2/Q = 0.400000  D_Q log Q = 0.391
+§4 D_Q: Q =    100  D_Q = 0.016537  Dirichlet q =    53  1/q + 2/Q = 0.038868  D_Q log Q = 0.076
+§4 D_Q: Q =   1000  D_Q = 0.001475  Dirichlet q =   665  1/q + 2/Q = 0.003504  D_Q log Q = 0.010
+§4 D_Q: Q =  10000  D_Q = 0.000656  Dirichlet q =   665  1/q + 2/Q = 0.001704  D_Q log Q = 0.006
+§4 D_Q: Q = 100000  D_Q = 0.000016  Dirichlet q = 79335  1/q + 2/Q = 0.000033  D_Q log Q = 0.000
+§5 identity for (4) exact on 4000 orbits of 40 odd steps
+(1) at 2^22, classes mod 9 (multiples of 3 included), mark (minimum, E_27): largest l1 distance to the unrestricted law 0.073; top marks [((1, 23), 0.431), ((1, 7), 0.199), ((1, 19), 0.141), ((1, 11), 0.071)]
+(2) at 2^60: var (K - L/mu)/sqrt L = 27.34 vs 2/mu^3 = 27.97
+(9) at 2^60, a = 1: var (tau - 2L/mu)/sqrt L = 68.70 vs alpha^2 2/mu^3 = 70.28
+(4) at 2^60: var of the centred shortcut height at u = 1/(2 mu) = 1.489 vs alpha^2 u/2 = 1.513; max |centred height|/sqrt L: median 1.94, 99th percentile 5.83
+PASS
