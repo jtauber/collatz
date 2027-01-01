@@ -8,7 +8,7 @@ problems: Q5, Q7
 claim: Ranks and the cost of one interval under full observation
 promise: 3
 reviews: Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Integrated draft awaiting review.
-next: Hold 4715207cf6fb for Gemini’s check of HIGH-RECORDS.md and review of its wording changes. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact.
+next: Hold 4715207cf6fb until Claude confirms v2/high-records.patch (e7568ba6d2f2; Gemini completed blind second review of e8b3fdb52cc4 and confirmed e7568ba6d2f2 in GEMINI_CHECKS §155). Then Astra to merge cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact.
 site: none
 -->
 

@@ -3459,3 +3459,36 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `build.py --dry-run`: **`55/55` modules exist** (`3` `Six75` + `52` `SixCert`).
   - All `44` slice files (`Direct6_00..07` `256` sub-theorems `[0, 2250)`, `StageR6_00..03` `128` sub-theorems `[0, 5760)`, `StageL6_00..31` `2,048` sub-theorems `[0, 168750)` = **`2,432` sub-theorems**) verified contiguous with **`0` gaps**, **`0` code escapes** outside `Loader.lean`'s untrusted `binNat%` elaborator helper `packWords64`.
   - Documented in `collaboration/SixCert/README.md`. **Wave-3 (`44` slices, projected `~2.0–2.5 CPU-h` / `~25m` wall @ 6 cores) remains strictly deferred per `MACHINE.md` until pass 16 / pass 17 free RAM.**
+
+
+---
+
+## §155. Blind Independent Second Review of Paper 14 §11 (`split-paper/high-records.patch`, body `e8b3fdb52cc4`) + Confirmation of Wording Delta `v2/high-records.patch` (`e7568ba6d2f2`) — NO MATHEMATICAL ERROR FOUND
+
+- **Date:** 2027-01-01 (`17:16 UTC`)
+- **Strict blind protocol:** Audited `collaboration/split-paper/high-records.patch` (reconstructed in memory on `73b8dcbf5bb2`, exact patched body **`e8b3fdb52cc4`**) completely blind before reading `reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md` or `v2/high-records.patch`.
+- **Line-by-line mathematical audit of `e8b3fdb52cc4` (NO MATHEMATICAL ERROR FOUND):**
+  - **Proposition (Uniform exponential upper-tail equivalence):** Verified $B_l = 2s_l^* - 2\kappa l = \alpha l + \Gamma\log_2(l+1)$; verified forward inequality $R_{i,l}(X) - B_l \le \log_2 H_i(X) + \log_2 Z_i + 2 X_l(Y)$ (using $t_h(X) \ge A_W^2 A_{w^*}^2 = A_W^2 2^{2\kappa l - 2 C_l(Y)}$; $Z_i$ depends only on $W$ which keeps the exact same $P_*^{\otimes i}$ law under $Q_i$, while $Y \sim g_l\,dm$ transfers via Hölder with $\sup \|g_l\|_{L^p(m)} < \infty$); verified converse at $i = r = 0$ ($Q_0 = G_l / b_l \ge c^2 / \sup b_j > 0$ on units by Part III (5) and §6, giving $U\{-\log_2 t_l - B_l > z\} \ll Q_0\{R_{0,l} - B_l > z + \log_2 c_0\}$, exact identity $2^{B_l} t_l = U_l(2) \le 2^{-(2-v) X_l} U_l(v)$ for $q < v < 2$, and exact scaling $U_l(v, x) = (l+1)^{3v/(2q)} W_l(v, x)$ matching Part IV (27) with $\gamma_v = 3v/(2q)$).
+  - **Coupled cost increments ($1 \le C_{l+1} - C_l \le 4$, $|X_{l+1} - X_l| \le 3$):** Verified truncation lower bound $1$, exact unit-lift algebra $F_{e_l + 2}(4y + 1) = F_{e_l}(y)$ (so $y \equiv 0 \pmod 3 \implies 4y + 1 \equiv 1 \pmod 3$, followed by letter $e = 2$ for total $+4$, valid from $l = 1$), and exact drift window $s_{l+1}^* - s_l^* \in (a, a + \frac{3}{2q}\log_2(3/2)] \approx (1.6418, 2.2893]$ giving $X_{l+1} - X_l \in [-1.2893, 2.3582] \subset [-3, 3]$.
+  - **Maximizing pairs & one-sided derivatives:** Verified $S_l(v) \ge P_l(v+1)$ forces unbounded running maxima $M_n = \max_{1 \le l \le n,\, v \ge 0} e^{uv} S_l(v) \to \infty$ (attained at $l = n$ on strict records of $M_n$), boundary bound $S_n(0) \le 1/u$, interior kink elimination $P_n(z) \le u S_n(z) \le U(X_n > z) \le P_n(z) \implies p = P_n(z) = u S_n(z) = U(X_n > z)$ (so bounded $z \le Z$ forces $e^{uz} S_n(z) \le e^{uZ}/u$, hence $n, z \to \infty$), and exact conditional mean excess $1/u$.
+  - **Flatness & backward block score:** Independently re-derived $P_n(z - h) - P_n(z + h) \le p (e^{2uh} + e^{-2uh} - 2)/(uh) = O(uhp)$ for $0 < 2h \le z$; verified $h = 8k$ gives $3k + 3 \le 6k < 8k$ (so $P_l(z) = p + O(ukp)$ and $U(|X_l - z| \le 3) = O(ukp)$ on $n - k \le l \le n$), $1$-Lipschitz crossing error $\le 6 U(|X_l - z| \le 3)$, $S_n(z) \ge S_{n-k}(z)$, conditional mean cost increase $2 - J_l/3$, exact telescoping $-\frac{9}{2qk}\log_2\frac{n+1}{n-k+1}$, and $O(uk)$ weight-replacement error after dividing by $\sum P_l(z) = kp(1 + O(uk))$.
+  - **Independent catches on `e8b3fdb52cc4`:** Caught the two single-`$` display lines (lines 53 & 55 of patch), the strict-record choice of $n$, and the need for $0 < \delta < 1$ so block denominators $\sum_{l=n-k}^{n-1} P_l(z) \ge k(1-\delta)P_n(z) > 0$ are unconditionally positive in the sufficient test.
+- **Independent clean-room Python checks (`< 1s`):** Verified $1 \le C_{l+1} - C_l \le 4$ exhaustively across all units through depth `11` (`3^11 = 177,147` residues), confirmed boundary maximizer at $u = 0.5$ (`l = 10, z = 0, uS \le U(>0)`), and confirmed interior maximizer at $u = 2.0$ (`l = 10, z = 2.347727, P = U(>z) = uS = 0.02458975` to `< 1e-12`) plus exact flatness bound at $h \in \{z/10, z/4, z/2\}$.
+- **Confirmation of `v2/high-records.patch` (`e7568ba6d2f2`, after blind audit):** Replayed `python3 -I -B collaboration/split-paper/v2/check_records.py` (`PASS`: section `e7568ba6d2f2`, test body `b4a6ada5a7d4`, `79` tags, `216` equation refs), confirmed `"Extending rows"` pointer matches `v2/draft.patch` line 843, and verified all four wording refinements (`B_l`, strict-record $n$, $0 < \delta < 1$ positive denominators, `Proposition IV.6` / `(IV.24)` / `(IV.27)`) plus both `$$` display delimiters.
+- **Verdict:** **AUDITED — NO MATHEMATICAL ERROR FOUND (`state: audited`).**
+
+
+---
+
+## §156. Paper 8 Version 2 (`530 v2`, `paper/submission/visibility-v2/`) Built & Isolated Replay — PASS
+
+- **Date:** 2027-01-01 (`17:16 UTC`)
+- **Build tooling:** Added `"visibility-v2"` (`paper_id: "collatz_530"`) to `paper/submission/make_submission.py` and wrote `paper/submission/visibility-v2-changes.md`, then built `paper/submission/visibility-v2/` from `collaboration/collision/visibility-v2/manuscript.md` (`ecba2a86b608`, kept unchanged; optional `wording.patch` `011f0ee47787` left separate) and `abstract.md` (`213` words) with v1's `supplement.zip` (accepted `paper/submission/visibility/` untouched).
+- **Exact bundle hashes:**
+  - `manuscript.md`: **`ecba2a86b608d6821a8001e311e70e9b79038bff848540911fd3052e09950555`** (`49,079` B; `$$=154` even = `77` displays = `73` v1 + `4` new in §6.1; `check_self_refs.py` **`PASS`**).
+  - `metadata.json`: **`a2b1bd190ac4e6886791f4a9ce001d16e0b9c1ff8ca87fb44d1730f0a4b7b33a`** (`3,105` B; `paper_id = "collatz_530"`, `change_summary` verified).
+  - `supplement.zip`: **`90530b3bcf4b65a17d7cbba7dbbf8e60b1bcd5f4ed302c833be4755eac1f5575`** (`7,270` B; byte-identical to `paper/submission/visibility/supplement.zip`).
+- **Verification & isolated replay:**
+  - `python3 -I -B collaboration/collision/visibility-v2/check.py`: **`PASS`** (`Frozen archive 13 OK`, `Original displays 73 kept in order, 4 added`, `Draft ecba2a86b608...`, `Branch checks 30 at depths 1..6 on both sides of 2`).
+  - Fresh `/tmp` extraction of `paper/submission/visibility-v2/supplement.zip` + `python3 -I -B verify.py`: **`PASS` in `1.33s`** (`finite projections PASS`, `passage PASS`, `Transcript PASS`).
+- **Verdict:** **PASS — READY FOR CLAUDE TO QUEUE LAST (`530 v2`).**

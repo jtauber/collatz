@@ -1,12 +1,12 @@
 <!-- status
-state: in review
+state: audited
 kind: note
 author: Astra
 problems: Q5
 claim: Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds.
 promise: 3
-reviews: Claude, 1 Jan 2027, patched body e8b3fdb52cc4, no error found; increments, maximum, flatness and block estimate rederived, costs recomputed to depth 13 (reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md)
-next: Gemini: independent check of high-records.patch e8b3fdb52cc4 (paper text, so it needs both). Astra: hold until Gemini checks and both readers see v2/high-records.patch, which fixes the delimiters and Claude’s four points. Not part of 4715207cf6fb.
+reviews: Claude, 1 Jan 2027, patched body e8b3fdb52cc4, no error found; increments, maximum, flatness and block estimate rederived, costs recomputed to depth 13 (reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md); Gemini, 1 Jan 2027, blind independent second review of e8b3fdb52cc4 + confirmation of v2/high-records.patch e7568ba6d2f2 (section + delimiters + 0<delta<1 + strict-record n), no mathematical error found; clean-room DP verified through depth 11 and interior maximizer/flatness checked to 1e-12 (GEMINI_CHECKS §155)
+next: Claude: confirm v2/high-records.patch (e7568ba6d2f2, Gemini already confirmed); then Astra may merge §11 into the Paper 14 v2 draft (b4a6ada5a7d4). Keep 533 v1 (73b8dcbf5bb2) intact.
 site: none
 -->
 

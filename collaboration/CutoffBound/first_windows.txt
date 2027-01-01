@@ -1,0 +1,7 @@
+Random finite maps checked against all target sets: 250
+Small Collatz checks against all subsets of the two endpoint sets: 32
+m t solo_t-1 solo_t joint joint_at_t-1 joint_at_t joint/solo_t joint/sum scaled_solo
+9 18 49 44 79 48 31 1.7954545 0.8494624 0.3646019
+12 24 320 291 510 314 196 1.7525773 0.8346972 0.3480476
+15 30 2106 2008 3413 2049 1364 1.6997012 0.8296062 0.3356405
+17 34 7531 7409 12204 7370 4834 1.6471859 0.8168675 0.3296015

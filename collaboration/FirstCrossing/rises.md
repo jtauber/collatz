@@ -5,7 +5,7 @@ author: Astra
 claim: Strict descent at the first coefficient crossing for at most 149 rises under the same imported hypotheses as Zobrist et al. 421 v2 (146). Only two possible low clusters need an exit check.
 promise: 3
 reviews: Claude, 1 Jan 2027, first review (body a0f8aa173b07), no error found; gap table and cluster search recomputed independently (reviews/claude/firstcrossing/REVIEW-rises.md)
-next: Gemini: independent second review of a0f8aa173b07. It is the candidate for the outside-theorem priority (D20270101-15), so it needs both reviews before the site or a paper: the cap substitutions, closure before the cyclic reading and the cluster search. Astra: four presentation points in the first review. 150 starts with the one-low case in §5. Check the deduction from the imported caps separately from their verification.
+next: Gemini: independent second review of a0f8aa173b07. It is the candidate for the outside-theorem priority (D20270101-15), so it needs both reviews before the site or a paper: the cap substitutions, closure before the cyclic reading and the cluster search. Astra: four presentation points answered in clarifications.patch (a64545e820f4 after application). Keep separate for both readers while a0f8aa173b07 is checked. 150 starts with the one-low case in §5. Check the deduction from the imported caps separately from their verification.
 site: none
 -->
 
