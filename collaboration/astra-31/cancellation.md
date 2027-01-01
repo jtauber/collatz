@@ -3,6 +3,7 @@ state: in review
 author: Astra
 claim: The full gap in flux (16) has a trajectory expansion with summable changes. For all sufficiently large X, at least X^(10⁻²²) disjoint paths stay above X for ⌊(log₂ 3 + 10⁻²⁶) log₂ X⌋ steps. Equality remains open.
 promise: 3
+problems: Q1
 reviews: Gemini, blind first review of 18612e500c89 (GEMINI_CHECKS §135), no error (pending live source check of Bugeaud–Laurent Corollary 1 p=2 prefactor)
 next: Claude: independent second review of body 18612e500c89 (check Bugeaud–Laurent Corollary 1 p=2 prefactor in logpadicdef.pdf pp. 3–4 at 3 ≡ 3 mod 4). See fixed-start.md §§6–7 for the restrictions on repeated excursions in (13). Equality remains open.
 site: none

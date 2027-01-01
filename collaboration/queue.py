@@ -14,7 +14,16 @@ does not show when the note is rendered:
     collects: note paths       (optional, for a paper: the notes it gathers, separated by commas)
     number: N                  (optional, for a paper: its site paper number, once it has one)
     work: names                (optional: folders or words that MACHINE.md jobs on this note mention)
+    problems: Q1, Q2           (optional: the open problems in problems/ that this note bears on)
     -->
+
+Open problems (James, 1 January 2027, Decision D20270101-05) are the research agenda: what we still want
+to prove. Each is a file problems/Q<n>.md with a `<!-- problem` header (id, title, state, importance,
+tractability, last_investigated, why, obstacle, next); problems/README.md has the rules. The board and
+QUEUE.md show them near the top, in the order the agenda picks them, with the notes that link to each
+and how long since each was last investigated. A problem is no card: it has no stage, promise, reviewer
+or place in any limit. The slot shown as due comes from the last **Research k/4.** marker in an hourly
+Astra row of LOG*.md; building the board never advances it.
 
 Soft limits (James, 1 January 2027) keep the queue moving. At most WIP_AGENT cards should wait on one
 agent, and each column in WIP_STAGE has its own limit. Going over blocks nothing: the board shows the
@@ -112,9 +121,9 @@ def over_limits(waits: dict, stages: dict) -> list[str]:
     out += [f"{SHORT[k]} holds {len(stages[k][1])} cards (limit {n})" for k, n in WIP_STAGE.items()
             if k in stages and len(stages[k][1]) > n]
     return out
-KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version"}
+KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version", "problems"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
-        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
+        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/", "problems/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
 NAMED = re.compile(r"\b(Astra|Gemini|Claude|James)\b(?!['’]s\b| approved)")
 SITE_DATA = HERE.parent / "site" / "data"
@@ -141,7 +150,8 @@ def header(path: Path) -> dict | None:
             "collects": [c.strip() for c in h.get("collects", "").split(",") if c.strip()],
             "number": h.get("number", "") if h.get("number", "").isdigit() else "",
             "version": h.get("version", "") if h.get("version", "").isdigit() else "",
-            "work": [w.strip() for w in h.get("work", "").split(",") if w.strip()], "source": "header"}
+            "work": [w.strip() for w in h.get("work", "").split(",") if w.strip()],
+            "problems": [q.strip() for q in h.get("problems", "").split(",") if q.strip()], "source": "header"}
 
 
 def site_cards() -> dict[str, list[str]]:
@@ -413,6 +423,200 @@ def last_active(entries: list[dict], done: dict) -> dict[str, float]:
     return out
 
 
+Q_STATES = ("active", "paused", "resolved")
+Q_KEYS = ("id", "title", "state", "importance", "tractability", "last_investigated", "why", "obstacle", "next")
+Q_QUIET_DAYS = 7  # an open problem not investigated for this long is shown in amber; so is one never tried
+
+
+def read_agenda(root: Path) -> tuple[list[dict], list[str]]:
+    """The open problems in root/problems/Q<n>.md and what is wrong with any of their headers. A problem
+    with a bad field is reported and still shown, marked, so that nothing drops out of view unnoticed."""
+    qs, issues, ids = [], [], {}
+    for f in sorted((root / "problems").glob("Q*.md"), key=lambda x: (len(x.stem), x.stem)):
+        rel = f"problems/{f.name}"
+        if not re.fullmatch(r"Q[1-9][0-9]*", f.stem):
+            issues.append(f"{rel}: the file name must be Q<number>.md, without leading zeros")
+            continue
+        lines = f.read_text(encoding="utf-8").splitlines()
+        if not lines or not lines[0].strip().startswith("<!-- problem"):
+            issues.append(f"{rel}: no <!-- problem header on its first line")
+            continue
+        h = {}
+        for line in lines[1:40]:
+            if line.strip().startswith("-->"):
+                break
+            key, _, value = line.partition(":")
+            if key.strip() in Q_KEYS:
+                h[key.strip()] = value.strip()
+        bad = []
+        if h.get("id") != f.stem:
+            bad.append(f"id is {h.get('id') or 'missing'}, and must be {f.stem} to match the file name")
+        if h.get("id") in ids:
+            bad.append(f"id {h['id']} is also used by {ids[h['id']]}")
+        ids.setdefault(h.get("id", f.stem), rel)
+        if not h.get("title"):
+            bad.append("no title")
+        state = h.get("state", "")
+        if state not in Q_STATES:
+            bad.append(f"state is {state or 'missing'}, and must be one of {', '.join(Q_STATES)}")
+        rate = {}
+        for k in ("importance", "tractability"):
+            v = h.get(k, "")
+            rate[k] = int(v) if v in ("1", "2", "3", "4", "5") else None
+            if rate[k] is None:
+                bad.append(f"{k} is {v or 'missing'}, and must be a whole number from 1 to 5")
+        last, raw = None, h.get("last_investigated", "")
+        if raw:
+            try:
+                last = datetime.strptime(raw, "%Y-%m-%d").date()
+            except ValueError:
+                bad.append(f"last_investigated is {raw}, and must be a date as YYYY-MM-DD or empty")
+            if last and last > datetime.now(timezone.utc).date():
+                bad.append(f"last_investigated {raw} is in the future")
+                last = None
+        issues += [f"{rel}: {b}" for b in bad]
+        qs.append({"id": f.stem, "title": h.get("title") or "(no title)", "state": state if state in Q_STATES else "active",
+                   "importance": rate["importance"], "tractability": rate["tractability"], "last": last,
+                   "why": h.get("why", ""), "obstacle": h.get("obstacle", ""), "next": h.get("next", ""),
+                   "path": rel, "bad": bad, "notes": []})
+    return qs, issues
+
+
+def link_agenda(qs: list[dict], entries: list[dict]) -> list[str]:
+    """Attach to each problem the notes whose headers (or queue.json entries) name it, and report links to
+    problems that do not exist. A note keeps its link at every stage, published or not."""
+    by_id, issues = {q["id"]: q for q in qs}, []
+    for e in entries:
+        for qid in dict.fromkeys(e.get("problems") or []):
+            if qid in by_id:
+                by_id[qid]["notes"].append(e)
+            else:
+                issues.append(f"{e['paths'][0]}: its problems: line names {qid}, and there is no problems/{qid}.md")
+    return issues
+
+
+def agenda_order(qs: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """(active, paused, resolved). Active problems come in the order the agenda picks them
+    (problems/README.md, "Choosing work"): those of importance 4 or 5 first, least recently investigated
+    first and never-tried before all, ties by importance and then by number; then the rest by importance."""
+    def num(q):
+        return int(q["id"][1:])
+    def when(q):
+        return q["last"] or datetime.min.date()
+    act = [q for q in qs if q["state"] == "active"]
+    major = sorted((q for q in act if (q["importance"] or 0) >= 4), key=lambda q: (when(q), -(q["importance"] or 0), num(q)))
+    rest = sorted((q for q in act if (q["importance"] or 0) < 4), key=lambda q: (-(q["importance"] or 0), when(q), num(q)))
+    return (major + rest, sorted((q for q in qs if q["state"] == "paused"), key=num),
+            sorted((q for q in qs if q["state"] == "resolved"), key=num))
+
+
+def research_slot(root: Path) -> tuple[int | None, int]:
+    """(the last **Research k/4.** marker in an hourly Astra row of LOG*.md, the slot due next). The log
+    files are read in order, archives first, so the marker carries across an archive; with no marker,
+    slot 1 is due. Only the log moves this: building the board does not."""
+    last = None
+    for f in sorted(root.glob("LOG*.md")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("| 20"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+            if len(cells) < 3 or not re.match(r"Astra\b(?! \(interactive\))", cells[1]):
+                continue
+            for k in re.findall(r"\*\*Research ([1-4])/4\.\*\*", " | ".join(cells[2:])):
+                last = int(k)
+    return last, (last % 4 + 1 if last else 1)
+
+
+def q_age(q: dict, today) -> tuple[str, bool]:
+    """How long since a problem was last investigated, and whether that is long enough to flag."""
+    if q["last"] is None:
+        return "never investigated", q["state"] == "active"
+    days = (today - q["last"]).days
+    text = "today" if days == 0 else "yesterday" if days == 1 else f"{days} days ago"
+    return f"last investigated {q['last'].strftime('%-d %B %Y')} ({text})", q["state"] == "active" and days >= Q_QUIET_DAYS
+
+
+def q_status(q: dict, today) -> str:
+    rate = lambda v: f"{v}/5" if v else "?/5"
+    return (f"{q['state'].capitalize()} · Importance {rate(q['importance'])} · Tractability {rate(q['tractability'])} · "
+            + q_age(q, today)[0][0].upper() + q_age(q, today)[0][1:])
+
+
+def note_title(root: Path, e: dict) -> str:
+    """A note's own title: its first heading, or else its path."""
+    f = root / e["paths"][0]
+    if f.is_dir():
+        f = next((x for x in sorted(f.glob("*.md")) if x.name not in ("README.md",)), f / "README.md")
+    if f.is_file():
+        for line in f.read_text(encoding="utf-8").splitlines()[:40]:
+            if line.startswith("# "):
+                return re.sub(r"[*_`$]", "", line[2:]).strip()
+    return e["paths"][0]
+
+
+def slot_text(slot: tuple[int | None, int]) -> str:
+    last, due = slot
+    return (f"Next hourly research session: slot {due} of 4"
+            + (", protected for a major open problem" if due == 1 else ", standing priorities; slot 1 is the protected one")
+            + (f" (the last marker in the log is Research {last}/4)." if last else " (no Research marker in the log yet)."))
+
+
+def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -> list[str]:
+    """The Open problems section of QUEUE.md."""
+    active, paused, resolved = agenda_order(qs)
+    out = [f"## Open problems ({len(active)} active" + (f", {len(paused)} paused" if paused else "") + ")", "",
+           "The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). "
+           "Active problems are in the order the agenda picks them. " + slot_text(slot), ""]
+    for q in active + paused:
+        flag = " **Quiet: due for an attempt.**" if q_age(q, today)[1] else ""
+        out += [f"### [{q['id']} · {q['title']}]({q['path']})", "", q_status(q, today) + "." + flag
+                + (" **Header needs fixing: " + "; ".join(q["bad"]) + ".**" if q["bad"] else ""), ""]
+        if q["why"]:
+            out += [q["why"], ""]
+        out += [f"- **{'Next attempt' if q['state'] == 'active' else 'Returns when'}:** {q['next'] or 'not set'}"]
+        if q["obstacle"]:
+            out += [f"- **Obstacle:** {q['obstacle']}"]
+        out += ["- **Related work:** " + (" · ".join(
+            f"[{note_title(root, e)}]({e['paths'][0]}) ({SHORT.get(e.get('stage', ''), e['state']).lower()})" for e in q["notes"]) or "no note links to it yet"), ""]
+    if resolved:
+        out += ["Resolved: " + " · ".join(f"[{q['id']} · {q['title']}]({q['path']})" for q in resolved) + ".", ""]
+    if not qs:
+        out += ["None recorded.", ""]
+    return out
+
+
+def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -> str:
+    """The Open problems strip of the board. It sits outside the filtered columns, so a problem and its
+    next attempt stay in view whatever the filters hide."""
+    if not qs:
+        return ""
+    esc = html.escape
+    active, paused, resolved = agenda_order(qs)
+    items = []
+    for q in active + paused:
+        age, quiet = q_age(q, today)
+        rate = lambda v: f"{v}/5" if v else "?/5"
+        chips = (f'<span class="qstate {q["state"]}">{esc(q["state"].capitalize())}</span>'
+                 f'<span class="qrate">Importance {rate(q["importance"])}</span><span class="qrate">Tractability {rate(q["tractability"])}</span>'
+                 f'<span class="qage{" quiet" if quiet else ""}">{esc(age[0].upper() + age[1:])}{" · due for an attempt" if quiet else ""}</span>')
+        related = " · ".join(f'<a href="{esc(e["paths"][0])}">{esc(note_title(root, e))}</a> '
+                             f'<span class="qstage">{esc(SHORT.get(e.get("stage", ""), e["state"]))}</span>' for e in q["notes"]) or "No note links to it yet."
+        fix = f'<p class="qfix">Header needs fixing: {esc("; ".join(q["bad"]))}.</p>' if q["bad"] else ""
+        items.append(f'<li class="q {q["state"]}" id="{esc(q["id"])}"><p class="qhead"><span class="did">{esc(q["id"])}</span>'
+                     f'<a class="qtitle" href="{esc(q["path"])}">{esc(q["title"])}</a></p>'
+                     f'<p class="qchips">{chips}</p>{fix}'
+                     + (f'<p class="qwhy">{esc(q["why"])}</p>' if q["why"] else "")
+                     + f'<p class="qnext"><b>{"Next attempt" if q["state"] == "active" else "Returns when"}</b> {esc(q["next"] or "not set")}</p>'
+                     f'<details><summary>Obstacle and related work ({len(q["notes"])})</summary>'
+                     + (f'<p><b>Obstacle</b> {esc(q["obstacle"])}</p>' if q["obstacle"] else "")
+                     + f'<p><b>Related work</b> {related}</p><p><a href="{esc(q["path"])}">The full problem and its history</a></p></details></li>')
+    done = (f'<details class="qdone"><summary>Resolved ({len(resolved)})</summary><ul>'
+            + "".join(f'<li><a href="{esc(q["path"])}">{esc(q["id"])} · {esc(q["title"])}</a></li>' for q in resolved) + "</ul></details>") if resolved else ""
+    return (f'<section class="agenda" aria-label="Open problems"><h2>Open problems</h2><div>'
+            f'<p class="qslot{" due" if slot[1] == 1 else ""}">{esc(slot_text(slot))} '
+            f'<a href="problems/README.md">The research agenda</a></p><ul>{"".join(items)}</ul>{done}</div></section>')
+
+
 def decisions() -> list[dict]:
     """James's standing decisions, recorded in LOG*.md rows that start **Decision DYYYYMMDD-NN.** (see
     AGENTS.md), newest first, each with the agents whose later rows say **Seen D…** and any later decision
@@ -514,6 +718,14 @@ def main() -> None:
                            f"{prop['why']}. The author's own rating is {prop['was']}")
         proposed.append((e, prop))
 
+    today = datetime.now(timezone.utc).date()
+    agenda, agenda_issues = read_agenda(HERE)
+    agenda_issues += link_agenda(agenda, entries)
+    slot = research_slot(HERE)
+    q_titles = {q["id"]: q for q in agenda}
+    for e in entries:
+        e["questions"] = [q_titles[i] for i in dict.fromkeys(e.get("problems") or []) if i in q_titles]
+
     cited, papers = site_cards(), paper_status()
     for e in entries:
         if e["site"] in ("none", ""):
@@ -556,7 +768,7 @@ def main() -> None:
     untracked, edited = git_changes()
     now = time.time()
     machine = machine_rows()
-    problems, covered = list(order_problems), set()
+    problems, covered = list(order_problems) + [f"research agenda: {x}" for x in agenda_issues], set()
     heads = sorted((e for e in entries if e["promise"] == 5 and e["where"] != "rstation"
                     and e["state"] not in ("superseded", "planning")), key=lambda e: e["paths"][0])
     if len(heads) > HEADLINES:
@@ -635,6 +847,7 @@ def main() -> None:
            "The same queue as a board, with filters, is in `queue.html`: open it in a browser.", "",
            "Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent "
            "recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.", "",
+           "@@AGENDA@@",
            "## Promise", "",
            "Promise rates what is proved today. " + " ".join(f"**{n}**: {what}." for n, what in RUBRIC) + " "
            f"At most {HEADLINES} cards that are not yet accepted on rStation may be at 5 (now {len(heads)}). "
@@ -670,6 +883,7 @@ def main() -> None:
             placed.add(id(e))
             e["stage"] = key
             links = ", ".join(f"[`{p}`]({p})" for p in e["paths"][:4]) + (f" and {len(e['paths']) - 4} more" if len(e["paths"]) > 4 else "")
+            links += "".join(f" · [{q['id']}]({q['path']})" for q in e["questions"])
             site = e["site"] + (" (cited by the card)" if e.get("site_from_cards") else "")
             body.append(f"| {links} | {e['claim']} | {e['promise'] or '–'}{'?' if e.get('promise_author') else ''} | {'; '.join(e['reviews']) or 'none'} | "
                         f"{e['next'] or ''} | {e['waiting'] or '–'} | {e['committed']} | {site} |")
@@ -681,6 +895,8 @@ def main() -> None:
     over_now = over_limits(waits, stages)
     out = [line.replace("@@OVER@@", "**Over now:** " + "; ".join(over_now) + "." if over_now else "Nothing is over a limit now.")
            for line in out]
+    k = out.index("@@AGENDA@@")
+    out[k:k + 1] = agenda_md(HERE, agenda, slot, today)  # after the stages are set, so related notes show theirs
     out += ["## Waiting on each agent", "",
             "Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). "
             "To set an agent going: \"Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first.\"", ""]
@@ -711,7 +927,7 @@ def main() -> None:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     idle: dict[str, str] = {}
-    page = board(stages, stray, problems, len(entries), headlines_html(heads, len(proposed)), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
+    page = board(stages, stray, problems, len(entries), agenda_html(HERE, agenda, slot, today) + headlines_html(heads, len(proposed)), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
                                                            agent_activity(untracked | edited, time.time()),
                                                            last_active(entries, recent_log(time.time())),
                                                            uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time()),
@@ -728,6 +944,8 @@ def main() -> None:
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
     print(f"  promise 5, not yet on rStation: {len(heads)} of at most {HEADLINES}; {len(proposed)} proposed re-ratings open"
           + (f"; settled, remove from queue.json promise_proposals: {', '.join(settled)}" if settled else ""))
+    act = agenda_order(agenda)[0]
+    print(f"  open problems: {len(act)} active" + (f", first {act[0]['id']}" if act else "") + f"; research slot due: {slot[1]} of 4")
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     if over_now:
         print("  over a soft limit: " + "; ".join(over_now))
@@ -844,6 +1062,30 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
+.agenda{margin:-6px 20px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.agenda h2{margin:2px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.agenda ul{list-style:none;margin:0;padding:0}
+.agenda p{margin:0}
+.agenda .qslot{font-size:.78rem;color:var(--soft);margin-bottom:4px}
+.agenda .qslot.due{color:inherit;font-weight:500}
+.agenda li.q{padding:5px 0;border-top:1px solid var(--line);font-size:.84rem;line-height:1.45}
+.agenda .qhead{display:flex;align-items:baseline;gap:8px}
+.agenda .did{flex:none;font-family:ui-monospace,monospace;font-size:.78rem;color:var(--soft)}
+.agenda .qtitle{font-weight:600;color:inherit;text-decoration:none}
+.agenda .qtitle:hover{text-decoration:underline}
+.agenda .qchips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:2px 0;font-size:.74rem}
+.agenda .qchips span{padding:0 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.agenda .qstate.active{background:#dbeadf;color:#1f4d2c;border-color:transparent;font-weight:600}
+.agenda .qstate.paused{background:var(--line)}
+.agenda .qage.quiet{background:#f6e3b4;color:#6b4a00;border-color:transparent;font-weight:600}
+.agenda .qwhy{color:var(--soft)}
+.agenda .qfix{color:#7a1c14;font-weight:500}
+.agenda details{margin-top:2px;font-size:.8rem}
+.agenda summary{cursor:pointer;color:var(--soft)}
+.agenda details p{margin:3px 0 0}
+.agenda .qstage{font-size:.72rem;color:var(--soft)}
+.agenda .qdone{margin-top:4px}
 .decisions{margin:-6px 20px 14px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}
 .decisions h2{margin:2px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -1010,6 +1252,8 @@ def card(e: dict, stage: str) -> str:
     tag = f'<sup class="ver" aria-hidden="true">v{esc(ver)}</sup>' if ver else ""  # a small tag on the circle's corner
     rev = f", version {esc(ver)} (a revision)" if ver else ""
     circles = "".join(f'<span class="pnum{up}" title="Site paper {esc(n)}{rev}{note}" aria-label="Paper {esc(n)}{rev}{note}">{esc(n)}{tag}</span>' for n in numbers)
+    if e.get("questions"):
+        meta.append("Open problem: " + ", ".join(f'<a href="{esc(q["path"])}" title="{esc(q["title"])}">{esc(q["id"])}</a>' for q in e["questions"]))
     if e.get("queue_pos"):
         meta.append(f'rStation queue: {"next" if e["queue_pos"][0] == 1 else "number " + str(e["queue_pos"][0]) + " of " + str(e["queue_pos"][1])}')
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers), f"v{ver} revision version {ver}" if ver else ""]).lower()

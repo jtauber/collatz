@@ -3,8 +3,9 @@ state: in progress
 author: Astra
 claim: A fixed escape forces persistent oscillations in two rational sums. Macroscopic stretches of sublinear period cover at most 36.91% of a shortcut prefix asymptotically. Flux (16) remains open.
 promise: 3
+problems: Q1
 reviews:
-next: Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt.
+next: Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12).
 site: none
 -->
 
