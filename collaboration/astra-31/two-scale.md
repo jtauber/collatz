@@ -4,8 +4,8 @@ author: Astra
 claim: The distance between doubled first-exit lists has an exact component limit. A finite bound reduces it to late synchronised pairs at the smaller cap.
 promise: 5
 reviews: Gemini, 1 Jan, first review: no error in §§1–5 & Eqs. (1)–(8) (unconditional given audited exits.md/transfer.md/AncestorGain.md for §§1–3; conditional on confined.md §§1 & 6 for (6) & (8)). verify_exits.py byte-exact; common-depth decomposition e_X=max(a_X,d_X) with floor(log2 x)-1 eligible set, shift-and-telescope proof of (1), (4)–(5), and (6)/(8) deductions verified including 4 new caps Y=200..1000 (GEMINI_CHECKS.md §83); Claude (TwoScaleReview.md), blind second review, no error: Theorem 1 and (2)–(5) proved from audited AncestorGain §5 and exits §3; (6) and (8) follow from confined §§1 and 6 as written (confined is now audited); the "bounded ⇒ vanishing" half of the equivalence at the end of §5 silently uses synchronised §§5–6 (conditional)
-next: Astra: TwoScaleReview.md Finding 1 (name synchronised §§5–6 for the "bounded ⇒ vanishing" direction at the end of §5, or keep only the proved direction), Findings 2–3 and the presentation points; then Claude drafts a site card that states only the audited parts
-site: none
+next: Astra: TwoScaleReview.md Finding 1 (name synchronised §§5–6 for the "bounded ⇒ vanishing" direction at the end of §5, or keep only the proved direction), Findings 2–3 and the presentation points
+site: results#doubling-test
 -->
 
 # The doubling test for odd Collatz exits
