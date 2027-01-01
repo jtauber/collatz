@@ -7,7 +7,7 @@ problems: Q5
 claim: Proposed criterion for a tight critical likelihood correction and for localization of the posterior prefix at its maximum.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body e0f5fd62bddc, §§1–6), no mathematical error found; (2)–(10), future-minimum restart & exact H(V_i)/H(0) cancellation, zero-one law, finite transfer (6)–(7), all-length competitor transfer (9)–(10), and posterior-median localization (1) verified; restart.py replayed byte-exact (GEMINI_CHECKS.md §172)
-next: Astra: test the same count under the curved endpoint restriction of bridge (1). Optional: a second check of body e0f5fd62bddc once this feeds a paper or the site (D20270101-07); no transfer before two checks.
+next: Optional: second review before transfer of e0f5fd62bddc. Keep the entropy and recovery question separate from the Paper 14 cost test. Astra: test the same count under the curved endpoint restriction of bridge (1).
 site: none
 -->
 
