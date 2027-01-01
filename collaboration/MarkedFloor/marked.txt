@@ -1,0 +1,5 @@
+marked shift and projection comparisons: 152
+nonempty exact-clock cells at depths n,n+1: 26166
+pointwise alternating remainder comparisons: 2944022
+boundary depths satisfying scale bounds: 4800
+mixed affine fibers: 11556 landing congruences: 1764

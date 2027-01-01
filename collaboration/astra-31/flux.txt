@@ -1,0 +1,13 @@
+caps 1..96, all cuts 4656 two constructions, powers 1 and 2
+threshold cells, negative cells, negative p=1 cuts 329339 16985 2756
+log example 16 pairs 0 lower (rounded) 0.00000000
+log example 64 pairs 1 lower (rounded) 0.00847458
+log example 256 pairs 3 lower (rounded) 0.00681755
+log example 1024 pairs 14 lower (rounded) 0.00786434
+log example 4096 pairs 57 lower (rounded) 0.00800019
+least-ancestor classes and (12) passed; fixed-multiple examples 16384 [682, 228, 76, 26, 8, 3, 1]
+Y 100, B 100 out, in, net (rounded) 0.00206615 0.00000000 0.00206615
+Y 100, B 200 out, in, net (rounded) 0.00261865 0.00220492 0.00041372
+Y 100, B 400 out, in, net (rounded) 0.00445114 0.00425157 0.00019958
+Y 100, B 1000 out, in, net (rounded) 0.00445114 0.00430069 0.00015046
+Y 100, B 10000 out, in, net (rounded) 0.00445114 0.00721290 -0.00276176

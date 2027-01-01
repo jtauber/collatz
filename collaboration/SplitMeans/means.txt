@@ -1,0 +1,6 @@
+y* in (164179412, 164179413) * 10^-8
+alpha in (11366324, 11366325) * 10^-8
+alpha/2 in (5683162, 5683163) * 10^-8
+1/(2 alpha) in (439895958, 439895959) * 10^-8
+block and one-step tests on unit cells: 180 rational, 156 decimal
+exact row/point mixture comparisons: 1462

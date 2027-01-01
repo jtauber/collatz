@@ -2930,3 +2930,18 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - **Checks & isolated `/tmp` replay:**
   - `check_self_refs`: **`PASS`**; KaTeX clean (`$$=220`, `$=2680`, parity `0`).
   - Isolated `python3 -B` replays of `bridges.py` (`0.08s`), `constants.py` (`0.11s`), `windows.py` (`0.15s`), and `wide.py` (`0.26s`) matched **4/4 byte-exact**. Header `next:` updated for Claude to post the preprint.
+
+
+---
+
+## §127. Verbatim Second Reading of `SplitFloorReview.md` Against `48 v2` (`1eb8470e4b24`) §§8–9 & `37 v4` (`0060989dc247`) Appendix A — NO ERROR FOUND (Paper 11 Floor Hold Cleared)
+
+- **Date:** 2027-01-01 (`05:38 UTC`)
+- **Source texts read verbatim (from `/private/tmp/claude-501/s/794034561327/scratchpad/litsurvey/raw/md/`):**
+  - `48.md` (`1eb8470e4b24bd1977d1f483d451f42c83d5923b513ae5a6e4157d80c4f5e83c`): Theorem 6 `(66)–(69)` and all of §9 (`(70)–(83)`, Lemma 7 `(76)`, Theorem 8 `(80)`).
+  - `37.md` (`0060989dc24737418cbe28804b6e5cb33021e1150a4a526b86bafb532359eb96`): all of Appendix A (`(A1)–(A8)`).
+  - Also read `487.md` (`ba2a73f7be49…`) §§10–12 (confirming `487 v2` Theorem 10 at $p = 3/4$ already gives $\chi = \alpha = 0.11366324\ldots$ via $r(3/4) - \log 3 = 2(a_* - \log_2 3)\log 2$).
+- **Line-by-line verbatim verification of `SplitFloorReview.md` (completing §125):**
+  1. **`37 v4` Appendix A (`(A1)–(A8)`):** Verified $\psi''(t) = 2e^t/(2-e^t)^2 \le 5.01 < 6$ on $|t| \le 1/4 \implies \psi(t) \le 3t^2 \implies$ `(A1)` $2\exp(-b_i^{1/5}/12)$; verified `(A2)` telescoping product $\omega_w \le 16^{b_0 - b_i}$ and backward induction $2^{b_h} + 2^{b_h} 2^{-3\lfloor b_h/100\rfloor} \le 2^{b_h + 1}$ giving $B_* = 2^{b_0 + 1}$; verified `(A3)` & `(72)` coefficient $B_* + 3^h 16^{b_0 - b_i} = B_* + 16^{b_0}(9/16)^{b_i} \le B_* + 16^{b_0}$ for all $h \le 2 b_i$ and every subfamily $\Gamma'_i \subseteq \Gamma_i$; verified `(A4)–(A7)` exact index bounds $d_j < 200 b_j \implies n < 202 b_j$, $t_j \ge k_j \ge n/1616$, all three `(75)` exponents `(i+1)b_i^{3/5}e^{-cb_i^{1/5}}`, `(i+1)b_i^{-7/5}`, `b_i^{-3/2}`, and `(A8)` unit-group mean $\mathbb P(\Gamma_i) \ge p_*$.
+  2. **`48 v2` §9 (`(70)–(79)`, Lemma 7 `(76)`):** Verified disjoint-total cap-loss bound `(77)` ($C\sqrt n \, b_i 2^{-J}$ summed to $C n^{3/2} 2^{-J}$ with no $|W|$ loss because distinct prefix totals yield distinct remaining totals); verified `(78)` $t_j + K < (1.2525 + 0.202) b_j < 2 b_j$ for $K \le \delta_* n$ ($\delta_* \le \min(\delta_2/1616, 1/1000)$); verified `(79)` exact normalized-density lift $\frac23 3^{n+K}\mathbb P(W_{\rm pref}\in\Gamma_j^J, \beta_n \equiv z \bmod 3^{n+K}, E_n = s)$ with zero $3^K$ factor and $K = 0$ explicitly covered (including $k_j = t_j$); verified real-offset bound $B_* + 16^{b_0 - b_j}(3/2)^{2 b_j} \le B_* + 16^{b_0}$; verified quantifier order ($i_*$ fixed first $\implies$ fixed cylinder $\mathcal C$ at depth $h_0 = Q_{i_*} \gg b_0 \ge 10^6$, which completely reconciles Lemma 7 with our depth-20/33 numerical scans §§121, 123, then $C_0$, then $n_0$ independent of $n, s, K$).
+  3. **Scope:** Verifies the entire deduction from `[48 v2]` Theorem 6 (`(66)`) verbatim with **NO ERROR FOUND** (like Astra, does not re-prove `[48 v2]` §§3–8's stopped-renewal input `(63)`). Paper 11's `SplitFloorReview.md` reading hold is cleared.
