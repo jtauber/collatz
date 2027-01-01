@@ -316,8 +316,8 @@ def main() -> None:
         print(f"  r={r:2d}:  a_r/r = {a_r / r:.7f}   lambda*(r) = {lam:.7f}")
         t2 = v
 
-    # Illustrative power-mean monotonicity check for u = 0.25, 0.5, u_* at r = 1..5
-    u_star = 0.6775453672
+    # Illustrative power-mean monotonicity check for u = 0.25, 0.5, u_* = q_*/2 at r = 1..5
+    u_star = 0.6775453736
     print("Power-mean monotonicity check (illustrative float, r = 1..5):")
     for u in (0.25, 0.5, u_star):
         _, tab_u = find_candidate_H(5, u=u)

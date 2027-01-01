@@ -2,4 +2,9 @@ Condition two independent Syracuse histories on producing the same residue modul
 
 With full observation, the optimal probability of missing the split with $d$ guesses decays exponentially, even with consecutive guesses. Its lower exponential base exceeds $0.95264249$, uniformly in $n\ge d$. Replacing the continuation after the common word by uniform noise gives a strictly smaller sharp base, $0.9465045768\ldots$. The separation follows by counting distinct residues of histories whose gain first rises and then falls.
 
-The trits give information about the split even when every observation favours the same side of the cut at $h$. For sufficiently large $h\le n$, the mutual information in bits is of order $(h/n)\min(h,\log_2(n+1))$. When a fixed positive fraction of the trits is visible and a fixed positive fraction remains hidden, uncertainty about the side of the cut contributes a correction of order $(\log n)^2/n$ to the conditional entropy.
+The trits give information about the split even when every observation favours the same side of the cut at $h$. Uniformly for $n\ge h\to\infty$, the mutual information in bits satisfies
+$$
+ n I(K;X_h)\sim\sum_{l=1}^h\min\{\alpha l,\log_2(n+1)\},
+ \qquad\alpha=0.11366324\ldots .
+$$
+Here $K$ is the split date and $X_h$ the visible residue. The constant comes from the known rate for geometric cell masses at parameter $3/4$. We transfer that rate through the hidden shared letters. If the visible fraction stays away from zero and one, uncertainty about the side of the cut contributes asymptotically $(\log_2 n)^2/(2\alpha n)$ bits to the conditional entropy.

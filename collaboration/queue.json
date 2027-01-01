@@ -948,13 +948,14 @@
    "version": "2",
    "state": "audited",
    "claim": "Version 2 of Paper 9 (for rStation 528 v2): the three presentation points from the review of 528 v1 (companion papers cited by rStation number, a credit to lyapunov_weaver, a worked diagram); statements, proofs and bounds unchanged",
-   "promise": 5,
+   "promise": 2,
    "reviews": [
     "Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only",
     "Gemini §104, bundle built with --revision and replayed 4/4 byte-exact"
    ],
    "next": "Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9) as rStation 528 v2, last in the queue as James asked (his OK, 1 January)",
-   "site": "none"
+   "site": "none",
+   "promise_by": "Claude: a revision is rated by what it adds, and version 2 changes presentation only (Paper 9 itself is at 5)"
   }
  ],
  "exclude": [
@@ -1026,5 +1027,265 @@
   "Five329/",
   "NineCert/",
   "FourFast/"
- ]
+ ],
+ "promise_proposals": {
+  "SplitConverse/converse.md": {
+   "to": 3,
+   "was": 5,
+   "why": "an open question; a matching upper bound would sharpen one second-order term of Paper 14",
+   "by": "Claude"
+  },
+  "SplitUpper/upper.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a step towards the converse of SplitBarrier; no theorem for a paper yet",
+   "by": "Claude"
+  },
+  "astra-31/cancellation.md": {
+   "to": 3,
+   "was": 5,
+   "why": "an investigation; what is proved so far is in absorption.md",
+   "by": "Claude"
+  },
+  "MarkedFloor/marked.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a sharp second-order term in the floor: a section of a paper, not its lead",
+   "by": "Claude"
+  },
+  "SplitPolicy/policy.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a quantitative comparison of two certificates: a section of a paper at most",
+   "by": "Claude"
+  },
+  "split-paper/manuscript.md": {
+   "to": 4,
+   "was": 5,
+   "why": "a paper's main theorems in a line we set up; the value chi = alpha rests on rStation 487 v2",
+   "by": "Claude"
+  },
+  "SplitBarrier/barrier.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a one-sided second-order term; the matching bound is open",
+   "by": "Claude"
+  },
+  "astra-31/absorption.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a numerical bound on the gap in flux (16); equality is open",
+   "by": "Claude"
+  },
+  "astra-31/flux.md": {
+   "to": 4,
+   "was": 5,
+   "why": "a component formula with no Haar constant, the strongest of the new ancestor notes; the limit is unknown and it is not yet in a paper",
+   "by": "Claude"
+  },
+  "SplitChi/chi.md": {
+   "to": 2,
+   "was": 5,
+   "why": "finite-depth certificates; the value of chi now comes from rStation 487 v2 Theorem 10",
+   "by": "Claude"
+  },
+  "SplitHorizon/horizon.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14",
+   "by": "Claude"
+  },
+  "SplitMeans/means.md": {
+   "to": 3,
+   "was": 5,
+   "why": "identifies chi = alpha by an outside theorem; its new limits are a section of Paper 14",
+   "by": "Claude"
+  },
+  "SplitRates/rates.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14",
+   "by": "Claude"
+  },
+  "SplitSpectrum/spectrum.md": {
+   "to": 3,
+   "was": 5,
+   "why": "an extension of the split results to general exponents: a section of a paper",
+   "by": "Claude"
+  },
+  "SplitWindows/windows.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14",
+   "by": "Claude"
+  },
+  "SplitPhase/phase.md": {
+   "to": 3,
+   "was": 4,
+   "why": "a section of Paper 14, on the level of SplitRates",
+   "by": "Claude"
+  },
+  "arithmetic-paper/manuscript.md": {
+   "to": 4,
+   "was": 5,
+   "why": "a paper's main theorem: sharp depth bounds inside our first-exit line",
+   "by": "Claude"
+  },
+  "collision/visibility/": {
+   "to": 4,
+   "was": 5,
+   "why": "a paper's main theorem: limit laws for the Syracuse density, inside the collision line",
+   "by": "Claude"
+  },
+  "shared-exits/manuscript.md": {
+   "to": 4,
+   "was": 5,
+   "why": "a paper's main theorem; its main use is as the input to Papers 11 and 12",
+   "by": "Claude"
+  },
+  "AppellCert/appell.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  },
+  "SplitCrest/crest.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "SplitExponent.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "SplitIncrements.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "SplitRanks/ranks.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "SplitRecovery.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "SplitSharp/sharp_lower.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 14; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "arithmetic-exits/arithmetic.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 12; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/confined.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/exits.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 9; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/floor.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 12; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/synchronised.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/threshold.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 9; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/transfer.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 9; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "astra-31/two-scale.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  },
+  "ternary-entrances/boundary.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  },
+  "ternary-entrances/delays.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  },
+  "ternary-entrances/descent.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "ternary-entrances/entrances.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "ternary-entrances/late.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "ternary-entrances/limits.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "ternary-entrances/local.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a section of Paper 11; the paper's card carries the rating of the line",
+   "by": "Claude"
+  },
+  "ternary-entrances/triples.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  },
+  "ternary-entrances/visitors.md": {
+   "to": 3,
+   "was": 5,
+   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
+   "by": "Claude"
+  }
+ }
 }

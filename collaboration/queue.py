@@ -6,7 +6,7 @@ does not show when the note is rendered:
     <!-- status
     state: in progress | draft | in review | audited | conditional | in paper | superseded | planning
     claim: one line saying what the note proves
-    promise: 1-5, the author's view of how far the idea could go
+    promise: 1-5 on the fixed scale below; 5 is a headline and is rationed
     reviews: who, when, verdict and where, separated by semicolons
     next: the check that is wanted next
     site: none | results#id | papers#paper-N | frontier#anchor
@@ -15,6 +15,20 @@ does not show when the note is rendered:
     number: N                  (optional, for a paper: its site paper number, once it has one)
     work: names                (optional: folders or words that MACHINE.md jobs on this note mention)
     -->
+
+Promise rates what is proved today, on a fixed scale (James, 1 January 2027: nearly every new card
+was at 5, which hid what mattered). 5 is a headline: a result we would lead with, a proved statement
+about Collatz or 3x+d orbits that an outside reader would cite, and the lead theorem of a paper. At
+most HEADLINES cards that are not yet accepted on rStation may hold it. 4 is a paper's main theorem:
+sharp and new, inside a line of questions we set up ourselves. 3 is a solid result: a section of a
+paper (an extension, a sharper constant, a second method), or an open direction with a first theorem.
+2 is a supporting step: a lemma, a certificate, a cross-check, or a revision of presentation only.
+1 is a record: a negative result, a check or housekeeping. An open question takes the rating of what
+it would add if it worked, at most 4. A revision is rated by what it adds. A note that a paper
+collects is a section of it, so it is rated no higher than the paper. Anyone who disagrees with a
+rating proposes another in queue.json's "promise_proposals" (path: {"to", "was", "why", "by"}); the
+board shows the proposal with a "?" until the author changes the header's promise: line, which
+settles it either way.
 
 Notes written before headers existed are described in queue.json instead; a header in the note
 itself wins. Authors write the header. `in progress` is work the author has started but not yet
@@ -77,6 +91,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
+# The promise scale (see the top of this file). RUBRIC is shown on the board and in QUEUE.md.
+RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main theorem"),
+          (3, "a solid result: a section of a paper"), (2, "a supporting step"), (1, "a record")]
+HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted on rStation
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
         "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/")
@@ -405,6 +423,28 @@ def decisions() -> list[dict]:
     return [dict(d, seen=seen.get(k, []), replaced_by=replaced.get(k)) for k, d in sorted(out.items(), reverse=True)]
 
 
+def headlines_html(heads: list[dict], n_proposed: int) -> str:
+    """The cards at promise 5 that are not yet accepted on rStation: what most needs to get out."""
+    esc = html.escape
+    rows = []
+    for e in heads:
+        label = (f"Paper {e['numbers'][0]}" + (f" v{e['version']}" if e.get("version") else "")) if e.get("numbers") else e["paths"][0]
+        place = SHORT.get(e.get("stage", ""), "")
+        if e.get("queue_pos"):
+            place += f" · rStation queue {e['queue_pos'][0]} of {e['queue_pos'][1]}"
+        mark = ' <span class="dstate new">proposed</span>' if e.get("promise_author") else ""
+        rows.append(f'<li title="{esc(e["claim"])}"><span class="did">{esc(label)}</span>'
+                    f'<span class="t">{esc(e["claim"])}</span><span class="dstate">{esc(place)}</span>{mark}</li>')
+    if not rows:
+        rows = ['<li><span class="t">No card is at promise 5 outside rStation.</span></li>']
+    over = f'<span class="dstate new">over the limit of {HEADLINES}</span>' if len(heads) > HEADLINES else ""
+    note = (f'<li class="hnote"><span class="t">Promise 5, not yet accepted on rStation: {len(heads)} of at most {HEADLINES}.'
+            + (f' {n_proposed} ratings on the board are proposals awaiting their authors (marked ?).' if n_proposed else "")
+            + f'</span>{over}</li>')
+    return (f'<section class="decisions headlines" aria-label="Headline results"><h2>Headlines</h2>'
+            f'<ul>{"".join(rows)}{note}</ul></section>')
+
+
 def decisions_html(ds: list[dict]) -> str:
     """A one-line-per-decision strip under "At work now"."""
     if not ds:
@@ -441,6 +481,21 @@ def main() -> None:
         if paths:
             entries.append({**e, "paths": paths, "source": "queue.json"})
     entries += headed.values()
+
+    # Proposed re-ratings. The author's promise: line stands in the note; the board shows the proposal,
+    # marked "?". Once the author's rating differs from "was", the author has answered and the header wins.
+    proposals, proposed, settled = data.get("promise_proposals", {}), [], []
+    for e in entries:
+        prop = proposals.get(e["paths"][0])
+        if not prop:
+            continue
+        if e["promise"] != prop["was"] or prop["to"] == prop["was"]:
+            settled.append(e["paths"][0])
+            continue
+        e["promise_author"], e["promise"] = e["promise"], prop["to"]
+        e["promise_by"] = (f"{prop.get('by', 'Claude')}'s proposal, for {e.get('author', 'Astra')} to confirm: "
+                           f"{prop['why']}. The author's own rating is {prop['was']}")
+        proposed.append((e, prop))
 
     cited, papers = site_cards(), paper_status()
     for e in entries:
@@ -485,6 +540,11 @@ def main() -> None:
     now = time.time()
     machine = machine_rows()
     problems, covered = list(order_problems), set()
+    heads = sorted((e for e in entries if e["promise"] == 5 and e["where"] != "rstation"
+                    and e["state"] not in ("superseded", "planning")), key=lambda e: e["paths"][0])
+    if len(heads) > HEADLINES:
+        problems.append(f"promise 5 is for at most {HEADLINES} results not yet accepted on rStation, and {len(heads)} cards "
+                        f"have it: lower some ({', '.join(e['paths'][0] for e in heads[:8])}{' and more' if len(heads) > 8 else ''})")
     problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
                  for e in entries if e["state"] == "in paper" and not e["papers"]]
     # Self-citations (James, 1 Jan 2027): a paper draft must cite our accepted papers by rStation number and version.
@@ -557,7 +617,21 @@ def main() -> None:
            "Do not edit by hand. The header format is described at the top of `queue.py`. "
            "The same queue as a board, with filters, is in `queue.html`: open it in a browser.", "",
            "Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent "
-           "recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.", ""]
+           "recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.", "",
+           "## Promise", "",
+           "Promise rates what is proved today. " + " ".join(f"**{n}**: {what}." for n, what in RUBRIC) + " "
+           f"At most {HEADLINES} cards that are not yet accepted on rStation may be at 5 (now {len(heads)}). "
+           "An open question takes the rating of what it would add, at most 4. A revision is rated by what it adds. "
+           "A note that a paper collects is rated no higher than the paper. The full scale is at the top of `queue.py`.", ""]
+    if proposed:
+        out += [f"### Proposed re-ratings, for the author to confirm ({len(proposed)})", "",
+                "A `?` in the tables below marks these. To answer, change the `promise:` line in the note's header to the "
+                "rating you think right (any value, including the one proposed): the proposal then drops out.", "",
+                "| Note | Author | Author's rating | Proposed | By | Why |", "|---|---|---|---|---|---|"]
+        out += [f"| [`{e['paths'][0]}`]({e['paths'][0]}) | {e.get('author', 'Astra')} | {prop['was']} | {prop['to']} | "
+                f"{prop.get('by', 'Claude')} | {prop['why']} |"
+                for e, prop in sorted(proposed, key=lambda x: (x[0].get("author", "Astra"), -x[1]["to"], x[0]["paths"][0]))]
+        out.append("")
     placed = set()
     stages = {}
     body = []
@@ -574,7 +648,7 @@ def main() -> None:
             e["stage"] = key
             links = ", ".join(f"[`{p}`]({p})" for p in e["paths"][:4]) + (f" and {len(e['paths']) - 4} more" if len(e["paths"]) > 4 else "")
             site = e["site"] + (" (cited by the card)" if e.get("site_from_cards") else "")
-            body.append(f"| {links} | {e['claim']} | {e['promise'] or '–'} | {'; '.join(e['reviews']) or 'none'} | "
+            body.append(f"| {links} | {e['claim']} | {e['promise'] or '–'}{'?' if e.get('promise_author') else ''} | {'; '.join(e['reviews']) or 'none'} | "
                         f"{e['next'] or ''} | {e['waiting'] or '–'} | {e['committed']} | {site} |")
         body.append("")
     order = [k for k, _, _ in sections]
@@ -611,7 +685,7 @@ def main() -> None:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     idle: dict[str, str] = {}
-    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
+    page = board(stages, stray, problems, len(entries), headlines_html(heads, len(proposed)), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
                                                            agent_activity(untracked | edited, time.time()),
                                                            last_active(entries, recent_log(time.time())),
                                                            uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time()),
@@ -626,6 +700,8 @@ def main() -> None:
     checked = datetime.now(timezone.utc).strftime("%H:%M UTC")
     (HERE / "queue-stamp.js").write_text(f"window.queueStamp&&queueStamp({json.dumps(stamp)},{json.dumps(checked)});\n", encoding="utf-8")
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
+    print(f"  promise 5, not yet on rStation: {len(heads)} of at most {HEADLINES}; {len(proposed)} proposed re-ratings open"
+          + (f"; settled, remove from queue.json promise_proposals: {', '.join(settled)}" if settled else ""))
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     for a, what in idle.items():
         print(f"  {'between tasks' if what.startswith('between tasks') else 'idle'}: {a} (next up: {short(what.removeprefix('between tasks; '), 120)})")
@@ -746,6 +822,11 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .decisions .dstate{flex:none;font-size:.74rem;color:var(--soft)}
 .decisions .dstate.new{padding:0 6px;border-radius:999px;background:#f6e3b4;color:#6b4a00;font-weight:600}
 .decisions .dstate.old{text-decoration:line-through}
+.headlines{margin-top:0;margin-bottom:10px;border-color:#c9a227}
+.headlines .did{font-family:inherit;font-weight:700;color:var(--ink)}
+.headlines .t{white-space:normal}
+.headlines .dstate{white-space:nowrap}
+.headlines .hnote .t{color:var(--soft);font-size:.78rem}
 @media (max-width:900px){.now{grid-template-columns:1fr}.now h2{writing-mode:horizontal-tb;transform:none;text-align:left}}
 @media (prefers-reduced-motion:reduce){.now li.run .pulse{animation:none}}
 /* the next paper due at rStation: only its number pulses */
@@ -1028,7 +1109,7 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
     return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
 
 
-def board(stages: dict, stray: list, problems: list, total: int, now_html: str = "") -> str:
+def board(stages: dict, stray: list, problems: list, total: int, heads_html: str = "", now_html: str = "") -> str:
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
     flow_keys = ["progress", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
@@ -1088,10 +1169,14 @@ def board(stages: dict, stray: list, problems: list, total: int, now_html: str =
             f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
             f'Each card says what the note claims, who has checked it and what comes next. '
             f'This page reloads itself when the board changes. <span id="checked"></span></p></header>'
-            f'{now_html}{decisions_html(decisions())}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
+            f'{now_html}{heads_html}{decisions_html(decisions())}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
+            f'<p class="legend"><b>Promise</b> rates what is proved today: '
+            + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
+            + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
+            f'proposed by a reviewer and not yet confirmed by the author.</p>'
             f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '
             f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
             f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '
