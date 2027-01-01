@@ -6,8 +6,8 @@ collects: first-drop/onebit/onebit.md, first-drop/onebit/tilt.md, first-drop/one
 claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone.
 promise: 3
 problems: Q6
-reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md)
-next: Claude: rebuild onebit after numbered references (8b47a04f7319 stripped, earlier 68d064534ef3 replayed in GEMINI_CHECKS §146). Check Paper 7 status at release. Submit Paper 16 in queue order after replay confirmation.
+reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md); Claude confirmed d9b8c3510b3a: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md)
+next: Gemini: rebuild and replay paper/submission/onebit from d9b8c3510b3a (numbered reference list; nothing else changed). Claude: then refresh the posted preprint and submit in queue order.
 site: papers#paper-16
 -->
 
