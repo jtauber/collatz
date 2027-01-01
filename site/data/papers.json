@@ -160,7 +160,7 @@
       "file": "paper/preprints/paper12.md",
       "artifact": "paper/preprints/paper12-supplement.zip",
       "pdf": "paper12.pdf",
-      "ref": "f154714b1da21957cdf4c8bf93fe3f9348eb330c",
+      "ref": "0275deb72bcc9bdbe7789c7d4810e280f3847b23",
       "summary": "Fix an odd target below a cap. When can odd starts in prescribed arithmetic progressions all reach the target while staying between it and the cap, with prescribed first halvings and a prescribed difference in their numbers of odd steps and halvings? A congruence and an interval condition decide this at each bounded odd depth. For two starts in the upper half of the cap, one in 5 mod 32 and the other in 21 mod 128, with the second taking one more odd step and one more halving, the sharp uniform first depths are 5, 24 and 333 for 3<i>x</i>+1, 3<i>x</i>+7 and 3<i>x</i>+23. For ordinary Collatz the least cap-to-target ratio that guarantees depth at most five is 2<sup>27</sup>/81; a sixth step divides it by nine and a seventh leaves it unchanged. The paper also bounds the probability of a shared first exit above and below in terms of the least escaping odd start. These give finite tests of boundedness. Boundedness itself is left open.",
       "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude recomputed the opening example, the depth-eight run at target 269 and the (B.1) families with its own code. The supplement’s three programs replay byte for byte from the zip. As §C1 says, it takes first-passage statements from rStation papers 12 (Theorem 14) and 498 (Theorems 2–3) as inputs.",
       "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement queued for rStation once Paper 10, which it cites, is accepted; before submission that reference will name Paper 10’s rStation entry.",
@@ -173,10 +173,23 @@
       "file": "paper/preprints/paper13.md",
       "artifact": "paper/preprints/paper13-supplement.zip",
       "pdf": "paper13.pdf",
-      "ref": "f154714b1da21957cdf4c8bf93fe3f9348eb330c",
+      "ref": "0275deb72bcc9bdbe7789c7d4810e280f3847b23",
       "summary": "A multiplicative Collatz history survives while its running product stays above one. Paper 4 showed that the first <i>j</i> steps of a history surviving <i>r</i> steps match those of a walk that survives for ever, up to an error of order <i>j</i>/<i>r</i>. This paper finds the constant: the total variation distance is asymptotic to 3√3 e<sup>−3/2</sup> <i>j</i>/(√(2π) <i>r</i>). It then cancels the error by choosing the final height. Mixing over 1 + ⌊<i>j</i>(log<sub>2</sub> 3 − 1)/2⌋ bands, each one height or two adjacent heights, reproduces the first <i>j</i> steps exactly at any horizon <i>r</i> ≥ <i>j</i>, and fewer bands cannot. With <i>b</i> bands the best error has order (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup>, and the best mixtures tend to Gaussian quadrature for the chi-square law with three degrees of freedom. The paper also finds the minimax constants when the prefix length may vary over a range.",
       "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude recomputed the one-band constants and the table of Part VI with its own quadrature. The supplement’s four programs replay byte for byte from the zip. It builds on Paper 4 (rStation 522 v2), and its root check uses Baker’s theorem and published irreducibility results of Schur and of Laishram and Shorey.",
       "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement queued for rStation.",
+      "theorems": []
+    },
+    {
+      "number": 14,
+      "title": "Locating the split of two Syracuse histories from a shared ternary residue",
+      "badge": "preprint",
+      "file": "paper/preprints/paper14.md",
+      "artifact": "paper/preprints/paper14-supplement.zip",
+      "pdf": "paper14.pdf",
+      "ref": "0275deb72bcc9bdbe7789c7d4810e280f3847b23",
+      "summary": "Condition two independent Syracuse histories on producing the same residue modulo 3<sup><i>n</i></sup>, and ask how many initial steps they share. Seeing the lowest <i>h</i> trits of the common residue, the best single guess succeeds with probability asymptotic to <i>s</i><sub>*</sub><i>h</i>/<i>n</i> for a constant 0 &lt; <i>s</i><sub>*</sub> &lt; 1, and even seeing all of it leaves a positive entropy. With <i>d</i> guesses and full observation, the chance of missing the split decays exponentially, with lower base above 0.95264249 for every <i>n</i> ≥ <i>d</i>. Replacing the continuation after the shared word by uniform noise gives the strictly smaller sharp base 0.9465045768…. The trits carry information about the split even when every observation favours the same side of the cut: of order (<i>h</i>/<i>n</i>) min(<i>h</i>, log<sub>2</sub>(<i>n</i>+1)) bits.",
+      "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude rebuilt the rows of Parts III and IV from the definitions with exact rational sums and matched the finite miss probabilities and the Part IV numbers. The supplement’s six programs replay byte for byte from the zip. Its outside inputs are accepted rStation papers 434, 480, 146 and 48 (version 2) and Hochman’s inverse theorem; Astra and Gemini checked the uniform floor it takes from 48 v2 against that paper’s text.",
+      "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement queued for rStation after Paper 8, which it cites. Before submission it will also account for rStation 487 v2 §10, which bears on its open questions.",
       "theorems": []
     }
   ],
