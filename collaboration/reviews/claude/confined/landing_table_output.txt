@@ -1,0 +1,10 @@
+Y = 262144  cap 3Y/8 = 98304
+ M  starts4 starts6 common_cells cross_pairs  biggest_cell(a,k,s) c4 c6  biggest_by_sum
+  1    2813     957           85       43254   (1, 19, 48)           87  30   (1, 19, 48)
+  5    2813     957          110       38689   (5, 16, 41)           73  31   (5, 16, 41)
+ 11    2813     957          188       19821   (5, 52, 98)           50  19   (5, 52, 98)
+ 31    2813     957          289       11977   (23, 49, 91)          35  14   (23, 49, 91)
+101    2813     957          492        4453   (61, 28, 56)          17   7   (61, 28, 56)
+cell (1,19,48): v=4 count 87  v=6 count 30  product 2610
+forward and backward enumerations agree start by start for all five M
+python3 -I -B landing_table.py  0.15s user 0.01s system 98% cpu 0.157 total

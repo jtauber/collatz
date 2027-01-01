@@ -1,0 +1,17 @@
+A. grouped counting bound: 14157 (d, t, r) cases, all hold
+B. integer inverse paths
+    a    M   e  r          n   s   H/Y     paths  pass_odd_tests
+    1    1   8 85          23  46  0.969      16       1
+    5    5   9 853         26  51  0.721      38       1
+    7   11  10 2389        25  49  0.757      55       2
+   13   31   8 1109        30  59  0.740     259      14
+  101  101   7 4309        30  59  0.719      18       0
+    1    1   8 85          30  60  0.908      98       2
+C. {alpha k}, k < 3, leaves no circular gap >= log2(3/2) = 0.5850; max gap 0.4150
+   min over sampled l in [100, 10^6] of (#good depths)/sqrt(l):
+   central window |n - l/mu| <= sqrt(l)/2: 0.551
+   shifted window H=0: 0.472
+   shifted window H=1: 0.525
+   shifted window H=3: 0.548
+All pointwise and path checks passed.
+nice -n 10 python3 -I -B pointwise_paths.py  1.95s user 0.01s system 99% cpu 1.970 total

@@ -1,0 +1,62 @@
+
+== 1. first-valuation residues
+v=4: odd x < 64 with v2(3x+1)=v: [5, 37]
+v=6: odd x < 256 with v2(3x+1)=v: [21, 149]
+
+== 2. exact barrier survival Pr(F_v) through odd j <= h
+v=4 floor p_v = 1/64 = 0.015625000000
+   h=  1  Pr(F_v) = 0.06250000000000   ratio to p_v 4.0000
+   h=  3  Pr(F_v) = 0.04687500000000   ratio to p_v 3.0000
+   h=  9  Pr(F_v) = 0.03633117675781   ratio to p_v 2.3252
+   h= 41  Pr(F_v) = 0.03371851135623   ratio to p_v 2.1580
+   h=101  Pr(F_v) = 0.03360112975149   ratio to p_v 2.1505
+   h=201  Pr(F_v) = 0.03360001944325   ratio to p_v 2.1504
+   h=401  Pr(F_v) = 0.03360001759521   ratio to p_v 2.1504
+v=6 floor p_v = 13/1024 = 0.012695312500
+   h=  1  Pr(F_v) = 0.01562500000000   ratio to p_v 1.2308
+   h=  3  Pr(F_v) = 0.01562500000000   ratio to p_v 1.2308
+   h=  9  Pr(F_v) = 0.01432800292969   ratio to p_v 1.1286
+   h= 41  Pr(F_v) = 0.01352475314428   ratio to p_v 1.0653
+   h=101  Pr(F_v) = 0.01348316286881   ratio to p_v 1.0621
+   h=201  Pr(F_v) = 0.01348275843494   ratio to p_v 1.0620
+   h=401  Pr(F_v) = 0.01348275775543   ratio to p_v 1.0620
+
+== 3. odd tests imply (7) for every j (brute force, letters 1..L)
+words passing the odd tests: 545989  max gain over all j: 729/2048 (<= 3/8)
+3b. compositions of 2n+2 into n parts, n<=10: 395693  passing (v=4, v=6): 23625 8513
+
+== 4. Markov tail
+E 2^{-e/2} = 1/(2 sqrt2 - 1) = 0.546918160678
+eta = sqrt3/(2sqrt2-1) = 0.947290041876462  (< 1)
+eta^(200 log n) = n^(200 log eta) = n^ -10.829992
+   j= 5 exact 5.000e-01  Markov 2*eta^j 1.526e+00
+   j=11 exact 3.238e-01  Markov 2*eta^j 1.102e+00
+   j=21 exact 1.553e-01  Markov 2*eta^j 6.415e-01
+   j=41 exact 3.201e-02  Markov 2*eta^j 2.172e-01
+   j=61 exact 9.845e-03  Markov 2*eta^j 7.353e-02
+
+== 5. margins
+1.8 - alpha - 0.02 = 0.1950374993 (> 0, section 2)
+0.1 mu - 0.02     = 0.02150374993 (> 0, (4))
+3 - alpha         = 1.415037499 ; 2^(alpha-3) = 0.375 (= 3/8)
+log2(3/2) (length of the s-interval in section 5) = 0.5849625007
+|s-2n| <= mu^(3/2)/2 sqrt(n) + O(1) in section 5: mu^(3/2)/2 = 0.13369064
+   H= 0: mu(H+1) = 0.415037 < (H+3)/sqrt(mu) = 4.65669
+   H= 1: mu(H+1) = 0.830075 < (H+3)/sqrt(mu) = 6.20892
+   H= 5: mu(H+1) = 2.49022 < (H+3)/sqrt(mu) = 12.4178
+   H=50: mu(H+1) = 21.1669 < (H+3)/sqrt(mu) = 82.2682
+p_4 = 1/64  p_6 = 13/1024
+E 2^-e = sum 4^-j = 1/3 exactly, so E A_k = 1 and E B_t = t/3; partial sum to 59 differs by 1.0030885127016853e-36
+
+== 6. negative-binomial ratios
+decrement identities hold exactly on 2496 pairs (b,u)
+   b=   10000 h= 20: max |ratio - 1| over window and w in {h,2h,3h} = 0.2754
+   b=  100000 h= 40: max |ratio - 1| over window and w in {h,2h,3h} = 0.217
+   b= 1000000 h= 60: max |ratio - 1| over window and w in {h,2h,3h} = 0.126
+   b=10000000 h= 80: max |ratio - 1| over window and w in {h,2h,3h} = 0.0653
+
+== 7. block parameters and the onset of (3)
+smallest tested n = 10^(k/10) with d <= d_j and |D_i - 2i| <= .02n guaranteed: 158489319 (about 10^8.2)
+   at that n: j = 95  b_j = 2573465  t = n - floor(.9n) = 15848932
+All constant and finite checks passed.
+nice -n 10 python3 -I -B constants_barrier.py  3.88s user 0.03s system 98% cpu 3.960 total

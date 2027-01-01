@@ -1,0 +1,8 @@
+1. fixed-total injectivity and decoding: 665873 words, all distinct and decoded
+2. toy stop: tau=12, lmax=13, B_i<=7; 16 (i,l) classes, dropped mass 0.3497
+   Plancherel/Cauchy-Schwarz bound held for 168 (i,l,s) triples; max lhs/rhs = 0.254
+   s=18: decomposition matches brute force (mass 9.243e-03)
+   s=20: decomposition matches brute force (mass 9.308e-03)
+   s=22: decomposition matches brute force (mass 7.334e-03)
+All stopping-cut checks passed.
+nice -n 10 uv run --offline --with numpy python -I -B stopping_cut.py  10.63s user 0.08s system 99% cpu 10.753 total
