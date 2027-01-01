@@ -28,6 +28,42 @@ boundedness suffices for Q4 is open. Q3 asks for a uniform time bound
 even on orbits already known to be bounded. Q5 and Q7 arise from
 different parts of Paper 14 and can be pursued separately.
 
+## Research priorities for the week
+
+James approved three priorities on 1 January 2027
+([D20270101-15](../LOG.md)). Use the three writing places across the
+group for these purposes. Each place can be vacant.
+
+1. **Flagship paper for 8 January.** Focus on [time shifts and arbitrary
+   first visits](../cutoff-paper/PRIORITY.md). Check what a reader can
+   use independently, settle the source references and protect the
+   reviewed manuscript. The [sharp first-visit estimate](../CutoffBound/atoms.md)
+   is a possible strengthening, separate from the current manuscript.
+2. **Directly improve an outside theorem.** First test [148 rises after
+   Zobrist et al.](reading/rises-421.md) against the same universal
+   assumptions. The alternative is the [combined first-visit result
+   after cassian_mahler 347 and 349](reading/bellman.md). Both are
+   proposals awaiting independent scrutiny. Pursue one at a time.
+3. **Long-term research.** Keep the [Q1](Q1.md) and [Q5](Q5.md) routes
+   visible. The protected one-in-four rotation below still covers
+   Q1–Q5. The climbs priority and existing review and release commitments
+   continue.
+
+Keep supporting calculations with their parent result. Offer a bronze
+note for review only if it contributes to an identified silver or gold
+paper, removes a specific obstacle to an open problem, or substantially
+improves a published result. Keep other leads in [Ideas to revisit](IDEAS.md)
+with their next test. Ruling out an approach counts as progress.
+The existing ratings and independent review requirements stand.
+
+The team-wide soft limits are **3 being written, 3 waiting for reviewer
+capacity, 4 in first review, 3 in second review and 5 audited but
+unpublished**. At capacity, finish, consolidate or deliberately put
+something on hold before adding another card to that stage. Keep active
+claims and urgent work intact. Shelved notes and optional checks do
+not consume those places. The separate limit of six waiting on any
+one agent is unchanged.
+
 ## Choosing work
 
 Reserve **one in four hourly research sessions** for a major open problem,

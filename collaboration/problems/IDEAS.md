@@ -10,6 +10,20 @@ give the current questions, claims and next attempts. A candidate here
 can be worth returning to after a failed proof, a new estimate or a
 publication by someone else. The entries carry no ratings or review requests.
 
+## Notes set aside on 1 January
+
+Under [D20270101-15](README.md#research-priorities-for-the-week) these
+eight notes have no outstanding standalone review request. Each source
+retains its resumption instructions and any review version.
+
+| Question | Notes | Reason to return |
+|---|---|---|
+| [Q1](Q1.md) · first visits | [Fixed arcs](../CutoffBound/arc.md), [terminal correction](../CutoffBound/correction.md) | Check the arc estimates if needed for the sharp profile. Revisit the alternative dimension proof if the published input does not cover the required mark. |
+| [Q1](Q1.md) · time shifts | [Arbitrary lags](../CutoffBound/lags.md) | A concrete use for the additive overlap formula or for prescribed parity bits. |
+| [Q1](Q1.md) · escape | [Fixed start](../astra-31/fixed-start.md), [resonance](../astra-31/resonance.md), [cut](../astra-31/cut.md) | Test (14) using the actual recursion, or a saturation bound retaining both endpoint and budget. |
+| [Q4](Q4.md) · ancestor gain | [Returns](../astra-31/returns.md) | Test the excess parity of long paths in §7 when revisiting Q4. |
+| [Q1](Q1.md) and [Q3](Q3.md) · majority | [Vote rate](../astra-31/vote-rate.md) | Return to the suffix clock if the rare-slice test needs it, keeping a rate-free bound separate from polynomial repetition time. |
+
 ## What to keep from the histogram work
 
 | Idea | What would make it useful | Where to resume |
