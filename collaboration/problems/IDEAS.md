@@ -165,6 +165,21 @@ uses a coupling to a rounded score independent of the disclosed
 digits under Haar sampling. For a positive split date the next
 test is on the logarithm of the posterior mixture.
 
+### Two independent halves
+
+[Joining two halves](../SplitBoundary/halves.md) reverses the
+comparison in the [short-block test](../SplitBoundary/tilted.md).
+The worst-case linear rate lets us sum backwards from large
+depths, so an upper bound on the mean saving would identify
+the logarithmic coefficients by [moment transfer](../SplitBoundary/transfer.md).
+To obtain the full exponential tail, keep [the two-high-input
+test](../SplitBoundary/logtails.md) in addition to the one-high-input
+test. A fraction that decreases with the excess can suffice if the
+logarithmic losses in (10) sum after division by the doubling factors.
+Try bounding this fraction using layers of competitors after fixing
+the first half. The abstract examples show why simply asking for all
+ordinary exponential moments of the excess saving can miss the issue.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)

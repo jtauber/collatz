@@ -1,0 +1,1 @@
+[('cell_floor', 242), ('cells', 2193), ('pairs_with_index', 797160), ('prefix_tails', 46404), ('projected_rows', 35), ('quantile_pieces', 65), ('telescopes', 45)]

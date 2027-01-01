@@ -1,0 +1,4 @@
+lambda delta m_interval gamma_upper gamma_with_epsilon_upper
+1.0986122886681 0.1625 2.29414018738459 2.2941401873846052 0.6523460666146054 0.6523470666146054
+1.5 0.19268 2.1053340902675344 2.1053340902675437 0.632898395019108 0.632966662961105
+[('adapted', 56), ('available', 2079596), ('cuts', 56), ('forced_good', 31324), ('parents', 59048), ('row_bounds', 4392), ('single_layer', 968), ('strict_union', 134), ('unions', 2904)]
