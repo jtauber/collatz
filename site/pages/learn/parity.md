@@ -45,11 +45,14 @@ because 7, 11 and 17 are odd, 26 is even, 13 is odd, and so on. The box shows th
 
 Here is a surprise. Take the first three steps of every number from 8 to 23, and write down only their parities.
 
-| start | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
-|---|---|---|---|---|---|---|---|---|
-| first three parities | 000 | 101 | 010 | 110 | 001 | 100 | 011 | 111 |
-| **start** | **16** | **17** | **18** | **19** | **20** | **21** | **22** | **23** |
-| first three parities | 000 | 101 | 010 | 110 | 001 | 100 | 011 | 111 |
+<table class="parities">
+<tbody>
+<tr><th scope="row">start</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+<tr><th scope="row">first three parities</th><td>000</td><td>101</td><td>010</td><td>110</td><td>001</td><td>100</td><td>011</td><td>111</td></tr>
+<tr><th scope="row">start</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th></tr>
+<tr><th scope="row">first three parities</th><td>000</td><td>101</td><td>010</td><td>110</td><td>001</td><td>100</td><td>011</td><td>111</td></tr>
+</tbody>
+</table>
 
 The two rows agree. Starts that differ by 8 have the same first three parities. And each of the eight possible patterns turns up exactly once in each row.
 

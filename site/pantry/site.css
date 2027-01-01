@@ -113,6 +113,7 @@ th{font-weight:500;font-size:.85rem;color:var(--dusk);text-align:left}
 th,td{padding:.45rem 1.2rem .45rem 0;border-bottom:1px solid rgb(var(--tint) / .25);vertical-align:baseline}
 td:last-child,th:last-child{padding-right:0}
 td:first-child{white-space:nowrap}
+.parities{font-variant-numeric:tabular-nums}.parities th[scope=row]{white-space:nowrap}.parities td{font-family:ui-monospace,monospace;color:var(--ink)}.parities tr:nth-child(3) th{padding-top:1.1rem}
 
 /* maths: Euleri's own spans; a displayed formula sits on a line of its own */
 .display{margin:1.1rem 0;text-align:center;font-size:1.08rem;overflow-x:auto}
