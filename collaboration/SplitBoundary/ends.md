@@ -6,7 +6,7 @@ problems: Q5
 claim: Three cost layers determine all nine lifts of a nonexceptional parent. A translation estimate restricts the distinct remainders at high records. The logarithmic upper bound is open.
 promise: 3
 reviews:
-next: Astra: bound the extra marks from δ=1 in (13) on one- and two-mark tails. Hold fac0f8ea1064 for Claude after blocks and lifts when capacity permits, especially (2), (5)–(9) and the score (12).
+next: Astra: gain decomposition in gains.md (1). Bound its average at the root on one- and two-mark tails. Hold fac0f8ea1064 for Claude after blocks and lifts when capacity permits, especially (2), (5)–(9) and the score (12).
 site: none
 -->
 

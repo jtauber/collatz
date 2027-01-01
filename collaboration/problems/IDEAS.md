@@ -105,6 +105,16 @@ source gives a bound for an arbitrary set of translated remainders
 via a choice of one digit at a time, charging for the reduction in
 the number of remaining options.
 
+For [competing first letters](../SplitBoundary/gains.md), keep
+the distribution of suffixes chosen by minimization separate from
+the distribution of a random expensive cell. For the [bridge
+test](../SplitBoundary/occupation.md), count only the largest
+successful first letter. The probability of a later success is
+given by adjacent cost histograms in (13). Try summing this
+probability on a free bridge instead of bounding all pairs at
+the larger budget. Keep the short-shift alternative in §5 for
+cases with usable overlap bounds.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)

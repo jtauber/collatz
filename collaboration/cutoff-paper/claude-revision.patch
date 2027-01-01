@@ -3,7 +3,7 @@
 @@ -72,7 +72,12 @@
  The polynomial is in the value of the start. No bound on a divergent
  orbit is assumed.
- 
+
 -For example, at $t=5m$ the limiting unmatched fraction is $d_\infty$.
 +For example, at $t=10m$ the limiting unmatched fraction is $d_\infty$.
 +The same is true at $5m$, but there the Gaussian tail in (1)
@@ -15,7 +15,7 @@
  one gives a limit of $\sum_{C\ne\{1,2\}} d_C$. By positivity in §2 the
  two limits vanish precisely when all orbits are bounded and when there
 @@ -226,8 +231,16 @@
- 
+
  **Choice of the shifts.** Take $\nu\ge1$ with
  $\|k/\alpha\|_{\mathbb R/\mathbb Z}\gg k^{-\nu}$ for positive $k$,
 -by a finite irrationality measure as in [descent §4](../ternary-entrances/descent.md)
@@ -69,11 +69,11 @@
 +compared with 0.503 for $G_m$ and 0.590 for this model.
 +Neither the model nor a fixed correction to the centre follows
 +from (1).
- 
+
  ## 6. The rate remembers every bounded start
- 
+
 @@ -377,7 +422,7 @@
- 
+
  Even a single logarithmic Fourier mode detects boundedness. Write
  $f(y)=\exp(2\pi i\log_3 y)$ and $w=\log_3(3/2)<1/2$. For
 -$N=2^m$ and $t=5m$,
@@ -89,10 +89,10 @@
 +$D_{2^m}(10m)=o(1)$ would suffice for boundedness. Asking for an
  inverse power from the outset would additionally require a
  polynomial delay bound.
- 
+
 --- a/collaboration/cutoff-paper/shifts.md
 +++ b/collaboration/cutoff-paper/shifts.md
-@@ -343,7 +343,10 @@
+@@ -343,6 +343,9 @@
  $\sqrt m$. Truncate to finitely many components, take their disjoint
  coordinate tests together, then let the omitted mass decrease to zero.
  Thus $D(5m,m)\to d_\infty$, also for $a=0$. This particular deduction
@@ -101,6 +101,5 @@
 +at $10m$ and $11m$. At $5m$ the Gaussian argument is only
 +$(5-c)\sqrt m/s$ with $s$ as in the main text, so convergence
 +in this example can be slow.
- 
+
  ## F. How close can the best return be?
- 
