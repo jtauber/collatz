@@ -1,0 +1,4 @@
+v=4 n=320 margin cap 120: survival through n = 0.883422875634; paper's enclosure [0.883422856683, 0.883422875635]; inside or above lower end: True
+v=4 n=320 margin cap 240: survival through n = 0.883422875634; paper's enclosure [0.883422856683, 0.883422875635]; inside or above lower end: True
+v=6 n=320 margin cap 120: survival through n = 0.970739683417; paper's enclosure [0.970739673941, 0.970739683417]; inside or above lower end: True
+v=6 n=320 margin cap 240: survival through n = 0.970739683417; paper's enclosure [0.970739673941, 0.970739683417]; inside or above lower end: True

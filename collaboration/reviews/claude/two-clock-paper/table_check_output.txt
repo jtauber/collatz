@@ -1,0 +1,4 @@
+d=1 Y=2^23 k=36 s=80 A=0 q=135: starts 2363, min for 4 = 7, min for 6 = 1, least start divisible by 9: v4 6436197, v6 6441237
+d=7 Y=2^21 k=35 s=77 A=5 q=9: starts 564, min for 4 = 40, min for 6 = 13, least start divisible by 9: v4 1452771, v6 1409427
+d=23 Y=2^21 k=29 s=67 A=1 q=9: starts 88, min for 4 = 4, min for 6 = 2, least start divisible by 9: v4 1212147, v6 1294947
+d=5 Y=2^21 k=21 s=54 A=3 q=9: starts 155, min for 4 = 7, min for 6 = 3, least start divisible by 9: v4 1512153, v6 1504233
