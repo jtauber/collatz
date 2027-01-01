@@ -9,8 +9,14 @@ The reference revision already removed the line break in a formula.
 The appendix review status and main credit are current. Relative
 file links become text. Retain the accompanying source list below or
 replace each entry with its stable published locator before release.
-The main text and appendix cite each other by section. The reference
-to Paper 11 should use the accepted version if available at release.
+The main text and appendix cite each other by section. Paper 11 was accepted on 1 January. Apply
+[the citation update](accepted-534.patch) **after** links.patch.
+This gives 2d8379d6518b for the main body and 1644d3268a4f for
+the appendix. Entry [6] in the main text and [5] in the appendix
+cite [534 v1](https://rstation.ai/problems/collatz/papers/534/v1).
+Theorem A and §§2.2, 6, 7 and 9.2 were located in the accepted
+bundle 5f7ae74ff744. The earlier locators below describe the
+review copy.
 
 The locators below are pinned to this project's local Git commit
 `a45aedc9ee740b14efda18b0a4762b4baf05cf32`.

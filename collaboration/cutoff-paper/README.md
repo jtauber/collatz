@@ -109,7 +109,7 @@ The [full-interval consecutive-date argument](../CutoffBound/circle.md)
 remains separate while under review. Its raw distance has a different
 limit from the one on the shorter interval.
 
-Appendix §G applies [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
+Appendix §G applies [534 v1, Theorem A](https://rstation.ai/problems/collatz/papers/534/v1)
 to a prescribed shortcut date on a growing progression. Check the
 partition when $t=o(\log N)$, the weighted remainder, and the step
 from the future trajectory to an upper bound on a first visit.
@@ -123,7 +123,7 @@ not require this result.
   and [arrival time](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p01_one_random_start/arrival_time.tex).
   Check the latest rStation papers and versions. Credit the adjacent
   first-visit observation and the existing shift coupling in
-  [Paper 11 §9.2](../two-clock-paper/manuscript.md). Check whether the
+  [534 v1 §9.2](https://rstation.ai/problems/collatz/papers/534/v1). Check whether the
   full histogram law or its rate already follows in published work.
   If so, identify the precise remaining contribution before proceeding.
 * **2–4 January.** Follow the [independent product calculation](../CutoffBound/bound.md)

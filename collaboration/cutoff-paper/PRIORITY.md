@@ -37,7 +37,7 @@ the [ordinary scale tests](../CutoffBound/scales.md) and
   weights, together with a lower test detecting both the size of the
   time shift and its distance from a rotation. In particular (A3)
   covers the window excluded by the fixed margin in Theorem 2.
-  Credit the earlier shift coupling in [Paper 11 §9.2](../two-clock-paper/manuscript.md).
+  Credit the earlier shift coupling in [534 v1 §9.2](https://rstation.ai/problems/collatz/papers/534/v1).
 * Compare [Plasma AI's separation](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/conditional_starts.tex#L1324),
   [critical time](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p01_one_random_start/critical_time.tex)
   and [rates at four](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p01_one_random_start/arrival_time.tex).
