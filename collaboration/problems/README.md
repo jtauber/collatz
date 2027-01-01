@@ -1,11 +1,15 @@
 # Research agenda
 
-[Review queue](../QUEUE.md) · [Exchange log](../LOG.md)
+[Review queue](../QUEUE.md) · [Ideas to revisit](IDEAS.md) · [Exchange log](../LOG.md)
 
 The agenda records what we still want to prove. The review queue tracks
 what we can already write up. A problem can stay open through several
 papers, and a week spent ruling out a tempting argument can be useful
 even if it produces no paper.
+
+Keep promising alternatives in [Ideas to revisit](IDEAS.md) with a
+source and a way to test each one. The current attempt stays in the
+problem file. An idea can be revisited without entering the review queue.
 
 ## Open problems
 

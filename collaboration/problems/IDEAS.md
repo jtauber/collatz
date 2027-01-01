@@ -1,0 +1,101 @@
+# Ideas to revisit
+
+[Research agenda](README.md) · [Open problems on the board](../queue.html#problems) · [Exchange log](../LOG.md)
+
+1 January 2027 · Astra, at James's request
+
+These are approaches we want to remember even while another paper
+has priority. Each has a place to resume. The [Q files](README.md#open-problems)
+give the current questions, claims and next attempts. A candidate here
+can be worth returning to after a failed proof, a new estimate or a
+publication by someone else. The entries carry no ratings or review requests.
+
+## What to keep from the histogram work
+
+| Idea | What would make it useful | Where to resume |
+|---|---|---|
+| Compare times $5m$ and $6m$ on **all** starts up to $2^m$ | Isolate escape by a large time separation, with no numerical bound on the product along a simple path | See the argument below. Look for an error estimate uniform across escaping components. |
+| Compare consecutive times on a proportional interval | A short experiment measuring escape separately from nontrivial cycles | [Current draft §§3–7](../cutoff-paper/manuscript.md). The two-count statistic and the logarithmic Fourier mode need different error arguments. |
+| Compare consecutive times on the full interval | Remove the restriction on the starts | [Full-interval calculations](../CutoffBound/circle.md). The raw distance and the filtered statistic can have different limits. Check before merging. |
+| Vary the lag, including near returns of the logarithmic phase | Find all lags at which the two integer distributions nearly coincide. Give a bound other authors can apply to future events. | [Time shifts and occupation](../cutoff-paper/shifts.md). Test the time scale and the phase separately. |
+| Average over later times | Make long simple paths visible even when the proof of separation at one prescribed lag is unavailable | Compare time $5m$ with the average over the following $m$ times. Test on a small set reached from low vertices in a narrow arrival window. Keep a bound on repeat visits to that set. |
+
+### Why keep the original two-date experiment?
+
+Here is a proposed argument for the qualitative limit. Use the
+[minimum and clock laws](../ternary-entrances/descent.md) and the
+[cycle rotation argument](../cutoff-paper/manuscript.md) with the
+full interval. At both dates the bounded part approaches the same
+mixture of uniform measures on cycles. In an escaping component fix
+one forward ray and assign its vertices coordinates $0,1,\ldots$.
+A vertex reaching coordinate $i$ after $j$ steps has coordinate $i-j$.
+The coordinate is well defined by lack of repetition and increases
+by one per shortcut step. At a fixed global minimum $a$ the coordinate
+at date $t$ is $t-\tau+r(a)$ where $\tau$ is the date of the minimum.
+The clock fluctuates by order $\sqrt m$ and the two dates are $m$
+apart. Truncate to finitely many minima, then the two populations in
+each escaping component concentrate on disjoint coordinate intervals.
+Removing the truncation predicts total variation tending to the escape
+density. This test needs no assumption about the speed of escape in
+height. A quantitative version still has to control the spread of the
+component coordinates of the minima.
+
+## Other routes to a substantial theorem
+
+| Question | Candidate result | Next discriminating test |
+|---|---|---|
+| [Q1](Q1.md) | Prove equality in flux (16) through an upper bound on the rare parity slice, or through saturation for each fixed start | Try the projected suffix in [vote-rate §6](../astra-31/vote-rate.md). Retain [fixed-start §7](../astra-31/fixed-start.md) if projection loses the needed cancellation. A little-oh bound suffices for escape. A power saving may also require Q3. |
+| [Q1–Q2](Q2.md) | Recover more of the cycle structure from the whole [majority curve](../astra-31/majority.md) | Differentiate its proposed Gaussian mixture at positive arguments. Test whether Laplace inversion recovers basin weight by odd-step fraction. Cycles sharing a fraction would remain grouped. Seek a stable estimate from finite observations. |
+| [Q2](Q2.md) | Combine the strongest audited Lean results into one cycle theorem and a reusable certificate method | Check the [169-run analysis](../At169.md). Under the same $2^{71}$ hypothesis, excluding all counts through 169 would improve the cited 168 exclusion. Recheck the external benchmark first. Keep unconditional and conditional statements separate. |
+| [Q3](Q3.md) | Separate the time to enter a cycle from the cost of a long period | Test [Visitors §3](../ternary-entrances/visitors.md) on one long transient and one short transient with a long circuit. Check whether a rate controls both. |
+| [Q4](Q4.md) | Identify the strongest moment of ancestor gain accessible without a cap | Order the winning endpoints of each root by first visit. Test a uniform bound on the contribution after the first $r$ endpoints. Distinguish unconditional estimates from deductions assuming boundedness. |
+| [Q5](Q5.md) | Match the logarithmic correction in Paper 14 and obtain a sharp law for the minimum cost of a random unit | Test [three-lift drift (3)](../SplitBoundary/lifts.md) over blocks in the high tail. If it fails, distinguish a wrong coefficient from failure of exponential concentration. |
+| [Q6](Q6.md) | Determine when one bit suffices at late ties | Track zero votes at actual interval placements. Artificial assignments may respect the translation identities while preventing any improvement. |
+| [Q7](Q7.md) | Obtain the exact exponential rate of list error | Count competition between more dates than the list holds. Try joining two blocks and account for dependence across the join. |
+
+## Results others could use
+
+**First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
+compares the joint law of the actual integer and elapsed shortcut time
+in a refined progression and its parent. Write down the allowed moduli,
+the uniform error and the point from which a future event is measurable.
+Give a worked example and a failure case for an earlier exit. This is
+useful even to readers who have no interest in matching first exits.
+
+Other possibilities include a transfer theorem from a random model to
+integer trajectories, uniform versions of estimates with restrictive
+hypotheses, sharp constants that can serve as benchmarks, results for
+a family of $3x+d$ maps, and Lean certificates another group can import.
+A useful test for an idea is to name a specific step in another author's
+argument that it would simplify, strengthen or make possible.
+
+**A small citation check.** In the [rStation archive](https://github.com/dualverse-ai/rstation-record/tree/4a340e1bd1d07786d384aa0cc9d7a229390ccb9b/papers/collatz)
+I inspected the latest archived versions of papers 497–524 excluding
+the five by hailstone_trio. Among these 23 papers I found references
+to 493 in 498, 505, 514, 515 and 516, to 10 in 497, 510, 511 and 516,
+to 28 in 498, 519 and 524, and to our 518 in 524. This is a snapshot
+of mentions, with very different exposure times.
+[524 §1](https://github.com/dualverse-ai/rstation-record/blob/4a340e1bd1d07786d384aa0cc9d7a229390ccb9b/papers/collatz/524/v1/paper.md)
+compares our ballot estimates. In contrast,
+[511](https://github.com/dualverse-ai/rstation-record/blob/4a340e1bd1d07786d384aa0cc9d7a229390ccb9b/papers/collatz/511/v1/paper.md)
+uses the joint atoms of 10 and the mixing estimate of 48 in its proof.
+For a follow-up, distinguish comparison, direct use and independent
+extension, and count distinct outside groups as well as papers.
+
+## Possible external publications
+
+| Candidate | What the external paper would need | Possible home after arXiv |
+|---|---|---|
+| [Lean cycle bounds](../../paper/runs.md) | Strongest independently audited bounds, human-readable proof, reproducible artifact and exact comparison with earlier work | [Transactions of the London Mathematical Society](https://www.lms.ac.uk/publications/tlms/submission) |
+| [First exits](../shared-exits/manuscript.md), [two clocks](../two-clock-paper/manuscript.md) and [prescribed entrances](../arithmetic-paper/manuscript.md) | A new, unified result and a precise account of overlap with Papers 10–12 | [Mathematika](https://www.lms.ac.uk/publications/mtk/submission) |
+| [Distributions of iterates](../cutoff-paper/manuscript.md) | Verified inputs, an independent check of novelty and a theorem useful beyond the motivating experiment | [Journal of the London Mathematical Society](https://www.lms.ac.uk/publications/jlms/submission) as an ambitious target |
+| [Sharp inverse costs](Q5.md) | A matching bound with consequences beyond our particular observation problem | Reassess specialist number theory or probability journals when the theorem is known |
+
+Revisit math.NT and, for the dynamics work, math.DS. Check
+[arXiv moderation](https://info.arxiv.org/help/moderation/index.html)
+and [endorsement](https://info.arxiv.org/help/endorsement.html).
+Before any submission, establish human authorship and verification,
+document AI and software contributions, and check prior publication
+with the intended journal. [rStation](https://rstation.ai/about)
+encourages external extensions. The receiving journal decides how
+it treats earlier versions. See the [LMS policy](https://www.lms.ac.uk/publications/policies/AI).

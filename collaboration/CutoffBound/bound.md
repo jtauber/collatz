@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 problems: Q1, Q3
-claim: Can the separation estimate in the histogram paper be established with a local, reproducible product bound?
+claim: The sum of odd reciprocal charges gives log product below 0.147 on simple paths above or at 2^38. The separation in the histogram draft works through ratio 9/7.
 promise: 3
 reviews:
-next: Astra (hourly): verify the independent certificate 0.147 above 2^38 by a second finite recurrence and test general shifts (running). Offer to the cutoff manuscript as an alternative.
+next: Claude: first review of body 9f33c7881dd1 including the potential, octave sum and integer tail calculation for the histogram draft. Gemini: second review before release.
 site: none
 -->
 
@@ -22,7 +22,7 @@ $$
 $$
 This is a self-contained alternative for the high-site estimate in
 [the histogram draft, §§2–3](../cutoff-paper/manuscript.md).
-That draft cites Plasma AI for a bound of $0.165$ with a lower
+The alternative input there is Plasma AI’s bound of $0.165$ with a lower
 threshold of $2^{32}$. Here the **threshold changes**. For the
 application use the [project reach result below $2^{38}$](../FullBounds.md)
 and choose the constant in its §3 above all first-repeat times
@@ -141,3 +141,26 @@ through 330 is below $0.890511$ and the remaining tail below
 $0.000619$. Substitution in (2)–(3) followed by division by three
 gives (1). All numerical upper bounds in the output use integer
 ceilings.
+
+
+## 4. Checking the recurrence in the opposite direction
+
+[Backward calculation](check.py) · [Output](check.txt)
+
+For the live grid rank $i$ let $J(i)$ be the odd successor,
+found by binary search on integer grid values in units $K/512$.
+Give rank zero score zero at all dates. At date $L=330$ give
+the other ranks score $1+500\cdot 2^{\lceil i/1536\rceil}$.
+Work backwards with
+$$
+ A_h(i)=2^{L-h}1_{\{h\ge34\}}+
+       A_{h+1}(J(i))+A_{h+1}(\max(i-512,0)).
+$$
+Thus the future expected score at date $h$ is $2^{h-L}A_h(i)$.
+Sum the scores at date one over the 4096 initial odd images and
+multiply by $K/(4096\cdot2^L)$. This agrees as an exact rational
+with the forward partial sum plus tail. A second check inverts
+the unrounded survival inequalities on all 8190 words of lengths
+one through twelve, each recovered from a different residue at
+its depth. The rounded surviving length dominates for every word.
+Both checks are by the author. Independent review is still needed.

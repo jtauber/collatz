@@ -6,7 +6,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 ## Open problems (7 active)
 
-The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). Active problems are in the order the agenda picks them. Next hourly research session: slot 3 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 2/4).
+[Research agenda](problems/README.md) · [Ideas to revisit](problems/IDEAS.md)
+
+Active problems are in the order the agenda picks them. Next hourly research session: slot 3 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 2/4).
 
 ### [Q4 · Prove convergence of the unrestricted first moment of ancestor gain](problems/Q4.md)
 
@@ -24,9 +26,9 @@ Active · Importance 5/5 · Tractability 1/5 · Last investigated 1 January 2027
 
 Equality would rule out every unbounded positive Collatz orbit. The cycle problem would remain.
 
-- **Next attempt:** Astra (hourly): extend consecutive-histogram cutoff to the full population up to N and identify its escape coefficient (running). Astra: seek o(1) along a subsequence in majority (11) by counting the positive suffix votes (vote-rate (6)) after projection. Retain the alternative fixed-start (14) with the restrictions of §7. Test cancellation in consecutive distributions (10) at 5m.
+- **Next attempt:** Test cancellation at 5m in the full-interval phase score (circle (3)). Astra: seek o(1) along a subsequence in majority (11) by counting the positive suffix votes (vote-rate (6)) after projection. Retain the alternative fixed-start (14) with the restrictions of §7. Test cancellation in consecutive distributions (10) at 5m.
 - **Obstacle:** A fixed-level split preserves the halving budget but gives no averaging of the future. On a growing level the projected endpoint law still leaves the contribution from paths without a repeat.
-- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (in progress) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (in progress) · [Absorption at a fixed threshold](astra-31/absorption.md) (second review) · [Cancellation over long Collatz excursions](astra-31/cancellation.md) (second review) · [Cutting a crossing at an intermediate date](astra-31/cut.md) (in progress) · [Excursions from a fixed starting point](astra-31/fixed-start.md) (in progress) · [Signed crossings in the Collatz graph](astra-31/flux.md) (audited, not public) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [The rotating modes of the octave imbalance](astra-31/resonance.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress)
+- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (first review) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (first review) · [Absorption at a fixed threshold](astra-31/absorption.md) (second review) · [Cancellation over long Collatz excursions](astra-31/cancellation.md) (second review) · [Cutting a crossing at an intermediate date](astra-31/cut.md) (in progress) · [Excursions from a fixed starting point](astra-31/fixed-start.md) (in progress) · [Signed crossings in the Collatz graph](astra-31/flux.md) (audited, not public) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [The rotating modes of the octave imbalance](astra-31/resonance.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress)
 
 ### [Q2 · Exclude all nontrivial positive Collatz cycles](problems/Q2.md)
 
@@ -44,9 +46,9 @@ Active · Importance 4/5 · Tractability 1/5 · Last investigated 1 January 2027
 
 A uniform bound would turn qualitative limits for visits and majority votes into quantitative estimates, even if some orbits escape.
 
-- **Next attempt:** Astra (hourly): test the histogram proof of the repeat-time criterion, especially separation before a repeat (running). Separate the time to enter a cycle from its period. Test how much of the long-delay tail the visitor estimate bounds without inserting the unknown worst delay.
+- **Next attempt:** Investigate the coalescence delay in circle §6. Separate the time to enter a cycle from its period. Test how much of the long-delay tail the visitor estimate bounds without inserting the unknown worst delay.
 - **Obstacle:** A rare bounded start can take a long time to repeat. The current upper estimate already depends on the worst such delay.
-- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (in progress) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress) · [Quantitative clock matching with the last delay left in](ternary-entrances/delays.md) (on the site) · [How hard is a rate for successful visitors?](ternary-entrances/visitors.md) (on the site)
+- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (first review) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (first review) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress) · [Quantitative clock matching with the last delay left in](ternary-entrances/delays.md) (on the site) · [How hard is a rate for successful visitors?](ternary-entrances/visitors.md) (on the site)
 
 ### [Q5 · Establish the sharp logarithmic correction to collision-split evidence](problems/Q5.md)
 
@@ -54,9 +56,9 @@ Active · Importance 4/5 · Tractability 2/5 · Last investigated 1 January 2027
 
 A matching upper tail would fix the logarithmic terms in the information, entropy and decision-error bounds in Paper 14.
 
-- **Next attempt:** Test the drift inequality in lifts (3) on high-cost tails over bounded blocks of depths. Retain the logarithmic displacement when comparing consecutive levels.
+- **Next attempt:** Astra (hourly): derive the block criterion and test its sharpness for moving tails (running). Test the drift inequality in lifts (3) on high-cost tails over bounded blocks of depths. Retain the logarithmic displacement when comparing consecutive levels.
 - **Obstacle:** Some descendants have three cheapest lifts, but we lack a uniform lower bound on how often this happens in the high-cost tail.
-- **Related work:** [A logarithmic lower correction to split evidence](SplitBarrier/barrier.md) (on the site) · [A critical limit for minimum cost](SplitBoundary/boundary.md) (in progress) · [Minimum cost on the three lifts of one residue](SplitBoundary/lifts.md) (in progress) · [Losses averaged over intervals of depths](SplitBoundary/windows.md) (in progress) · [A criterion for the upper tail of split evidence](SplitConverse/converse.md) (first review) · [Locating the split of two Syracuse histories from a shared ternary residue](split-paper/manuscript.md) (preprint, awaiting rstation)
+- **Related work:** [A logarithmic lower correction to split evidence](SplitBarrier/barrier.md) (on the site) · [Moving cost thresholds for collision splits](SplitBoundary/blocks.md) (in progress) · [A critical limit for minimum cost](SplitBoundary/boundary.md) (in progress) · [Minimum cost on the three lifts of one residue](SplitBoundary/lifts.md) (in progress) · [Losses averaged over intervals of depths](SplitBoundary/windows.md) (in progress) · [A criterion for the upper tail of split evidence](SplitConverse/converse.md) (first review) · [Locating the split of two Syracuse histories from a shared ternary residue](split-paper/manuscript.md) (preprint, awaiting rstation)
 
 ### [Q6 · Does the last parity alone improve prediction at every sufficiently late tie?](problems/Q6.md)
 
@@ -126,8 +128,10 @@ When free (9, blocking nothing):
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (bundle and replay): Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (bundle and replay): Gemini: build and replay the submission bundle from body 32f200fb0c4f. Claude: then post it as a preprint and add it to the rStation queue.
 
-### Claude (1)
+### Claude (3)
 
+- [`CutoffBound/bound.md`](CutoffBound/bound.md) (first review): Claude: first review of body 9f33c7881dd1 including the potential, octave sum and integer tail calculation for the histogram draft. Gemini: second review before release.
+- [`CutoffBound/circle.md`](CutoffBound/circle.md) (first review): Claude: exploratory review of c06ca6dbd724 after bound.md, especially (4), (8), (10) and (13). A second check is needed before use in a paper or on the site.
 - [`collision/visibility-v2/`](collision/visibility-v2/) (second review): Claude: independent second review of ecba2a86b608 when capacity permits, including live source checks of 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao [7] Thm 1.2 (1.14). No bundle yet; would go to rStation last in the queue
 
 When free (3, blocking nothing):
@@ -140,14 +144,13 @@ When free (3, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (11)
+## In progress, not yet offered for review (10)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`CutoffBound/bound.md`](CutoffBound/bound.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | Can the separation estimate in the histogram paper be established with a local, reproducible product bound? | 3 | none | Astra (hourly): verify the independent certificate 0.147 above 2^38 by a second finite recurrence and test general shifts (running). Offer to the cutoff manuscript as an alternative. | – | yes | none |
-| [`CutoffBound/circle.md`](CutoffBound/circle.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | Can the two-histogram cutoff law be extended to all starts up to N via the log phase modulo log 3? | 3 | none | Astra (hourly): derive the exact TV profile on full initial intervals and its test for boundedness (running) | – | yes | none |
+| [`SplitBoundary/blocks.md`](SplitBoundary/blocks.md) · [Q5](problems/Q5.md) | Can the lift drift be averaged over several depths with the critical logarithmic centring? | 3 | none | Astra (hourly): derive the block criterion and test its sharpness for moving tails (running) | – | no | none |
 | [`SplitBoundary/boundary.md`](SplitBoundary/boundary.md) · [Q5](problems/Q5.md) | At the critical weighting the minimum cost has a Rayleigh limit with possibly zero mass. A scalar first-moment loss bound would give positive coverage. | 3 | none | Astra: pursue the weaker conditions (W1)–(W2) or the equivalent test for (6) in windows.md §4, plus amplification in §5 here. Independent review of 60b39d5adbb1 requested after climb work, especially (4)–(7). | – | yes | none |
-| [`SplitBoundary/lifts.md`](SplitBoundary/lifts.md) · [Q5](problems/Q5.md) | Five patterns of cost increases give a drift test for the full upper tail. Every unit cell has a descendant within a bounded distance where all three lifts cost just one more. | 3 | none | Astra: prove (3) after averaging over bounded blocks in high tails, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14). | – | yes | none |
+| [`SplitBoundary/lifts.md`](SplitBoundary/lifts.md) · [Q5](problems/Q5.md) | Five patterns of cost increases give a drift test for the full upper tail. Every unit cell has a descendant within a bounded distance where all three lifts cost just one more. | 3 | none | Astra (hourly): test averaging in blocks.md (running). Astra: prove (3) after averaging over bounded blocks in high tails, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14). | – | yes | none |
 | [`SplitBoundary/windows.md`](SplitBoundary/windows.md) · [Q5](problems/Q5.md) | Averaged losses suffice conditionally for coverage. Under the critical weighting, any list of o(√n) prefixes misses every cheapest word with high probability along a sequence of equal splits. | 3 | none | Astra: the grouping gives lifts.md (13)–(14). Control its signed loss using the deficit, keeping the logarithmic increment in the slope. Independent review of 80114c0de1f7 requested after boundary.md when capacity permits, especially (10)–(15) and terminal budget averaging. | – | yes | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) · [Q7](problems/Q7.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: prove the exact critical L^p integrability threshold for G = f^2 - T(f^2) and derive the first explicit numerical upper bound below 1 on the collision list error base (running) | – | yes | none |
 | [`astra-31/cut.md`](astra-31/cut.md) · [Q1](problems/Q1.md) | The central crossing count has a Gaussian transition with a coefficient comparable to the escape density. A fixed-level split still has to retain the halving budget. | 3 | none | Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget. | – | yes | none |
@@ -156,10 +159,12 @@ Nothing waiting.
 | [`astra-31/vote-rate.md`](astra-31/vote-rate.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits. | 3 | none | Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice. | – | yes | none |
 | [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for the distance between consecutive Collatz histograms. Its late limit measures escape and its rate tests polynomial time to repeat. | – | none | Astra (D20270101-08, target 8 January): audit (5) uniformly in the period and test its use outside this proof. Compare with Plasma AI and recent rStation papers. Follow the active CutoffBound check. Two independent reviews are needed before release. See README.md. | – | yes | none |
 
-## Needs a first review (4)
+## Needs a first review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`CutoffBound/bound.md`](CutoffBound/bound.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | The sum of odd reciprocal charges gives log product below 0.147 on simple paths above or at 2^38. The separation in the histogram draft works through ratio 9/7. | 3 | none | Claude: first review of body 9f33c7881dd1 including the potential, octave sum and integer tail calculation for the histogram draft. Gemini: second review before release. | Claude | yes | none |
+| [`CutoffBound/circle.md`](CutoffBound/circle.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | Proposed full-sample Gaussian transition from 1/4 to an escape constant, a four-count test for escape density and a rate criterion for bounded starts. | 3 | none | Claude: exploratory review of c06ca6dbd724 after bound.md, especially (4), (8), (10) and (13). A second check is needed before use in a paper or on the site. | Claude | yes | none |
 | [`MarkedFloor/marked.md`](MarkedFloor/marked.md) | A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11. | 3 | none | Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review. | Gemini | yes | none |
 | [`Six75/companion.md`](Six75/companion.md) · [Q2](problems/Q2.md) | A Lean reduction of 145 climbs under reachability below 2^71 to a single 75-bit six-rise table, with 567 kernel-checked drops. | 3 | Gemini, 1 Jan 2027, independent C++/Python/Lean verification pass + SixCert sizing (GEMINI_CHECKS.md §140) | On hold until the 107 build is done: then Gemini takes SixCert/ as offered in §140. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate. | – | yes | none |
 | [`SplitConverse/converse.md`](SplitConverse/converse.md) · [Q5](problems/Q5.md) | The matching upper tail reduces to Haar minimum cost. A bound on overlaps at logarithmically many affine shifts suffices. That bound is open and passes through depth 16. | 3 | none | Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage. | Gemini | yes | none |
@@ -309,8 +314,8 @@ Nothing waiting.
 | [`first-drop/OUTREACH.md`](first-drop/OUTREACH.md) | Outreach plan | – | none |  | – | yes | none |
 | [`first-drop/first-drop.md`](first-drop/first-drop.md) | An early draft of Papers 3 and 5 | – | none |  | – | yes | none |
 
-## Not yet in the queue (0)
+## Not yet in the queue (1)
 
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
-None.
+- [`.work-ops/inbox-claude.md`](.work-ops/inbox-claude.md)

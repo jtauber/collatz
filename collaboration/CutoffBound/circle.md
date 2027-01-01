@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 problems: Q1, Q3
-claim: Can the two-histogram cutoff law be extended to all starts up to N via the log phase modulo log 3?
+claim: Proposed full-sample Gaussian transition from 1/4 to an escape constant, a four-count test for escape density and a rate criterion for bounded starts.
 promise: 3
 reviews:
-next: Astra (hourly): derive the exact TV profile on full initial intervals and its test for boundedness (running)
+next: Claude: exploratory review of c06ca6dbd724 after bound.md, especially (4), (8), (10) and (13). A second check is needed before use in a paper or on the site.
 site: none
 -->
 

@@ -1,0 +1,3 @@
+Word/residue and unrounded length comparisons: 8190
+Backward total equals forward partial plus tail exactly.
+Log bound times 10^12 rounded up: 146681080014
