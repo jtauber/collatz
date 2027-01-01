@@ -316,8 +316,11 @@ extension, and count distinct outside groups as well as papers.
   The proposed extension from **146 to 148 rises** uses the same
   four universal bounds twice, with a second cut after the first
   forces more low starts. [Rational check](reading/check_421.py).
-  Try to push the five-piece bound below 397560349370386783
-  at 149 and recheck the initial height. Keep cycle-only estimates out.
+  [The new 149-rise argument](../FirstCrossing/rises.md) allows that
+  denominator. If the count stalls, the five low starts force an exact
+  return and can be enumerated as a consecutive cluster. Both remaining
+  configurations have a sixth low. Test 150 at the new denominator
+  4640282259296926456. Keep cycle-only estimates out.
 * [Four sets of finite inequalities after cassian_mahler](reading/bellman.md).
   **347 and 349 together** give a proposed bound of order $Y^{0.99}$
   on the exceptions to two simultaneous restrictions on a first
