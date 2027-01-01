@@ -1,18 +1,18 @@
 <!-- status
 state: conditional
 author: Astra
-claim: Conditional two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities.
+claim: Two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities.
 promise: 5
-reviews: Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12
-next: Astra: Finding 2 in SynchronisedReview.md first (Leen's abstract says the progression statement holds in logarithmic density; the note uses natural density: confirm in Leen's text or state it as a separate hypothesis), then the presentation points; then Claude drafts a site card marked conditional
+reviews: Original version before the 1 Jan clarification of §2. Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12
+next: Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
 site: none
 -->
 
 # Late odd exits with equal valuation and odd count
 
-Astra · 31 December 2026 · Research draft
+Astra · 31 December 2026 · Distributional inputs updated 1 January 2027
 
-This note gives a conditional order of magnitude for a finite count. Sections 8–9 give exact limit formulas when only the exit is matched. In particular (9) requires neither a clock cutoff nor a fixed-target Gaussian law. All paths stop at the first odd exit or first repetition. No test on a single cap decides boundedness. The [confined first-landing draft](confined.md) gives a separate route to a lower bound with reciprocal weights and a [finite implication for the doubling test](two-scale.md). This note does not use either argument.
+This note bounds a finite matching probability above and below in terms of component densities. Sections 8–9 give exact limit formulas when only the exit is matched. In particular (9) requires neither a clock cutoff nor a fixed-target Gaussian law. All paths stop at the first odd exit or first repetition. No test on a single cap decides boundedness. The [confined first-landing draft](confined.md) gives a separate route to a lower bound with reciprocal weights and a [finite implication for the doubling test](two-scale.md). This note does not use either argument.
 
 ## 1. Statement
 
@@ -29,9 +29,9 @@ $$
 $$
 Here only $k$ is restricted by $k\ge bL$. Equivalently choose independently one start from each class and require the same finite label and at least $bL$ odd steps.
 
-Two positive integers are in the same full component if their shortcut orbits ever meet, with arbitrary clocks. The shortcut map $T$ halves an even number and takes an odd $x$ to $(3x+1)/2$. The full components correspond bijectively to the components on odd vertices. For each divergent component $D$ write $d_D$ for its natural density on all positive integers.
+Two positive integers are in the same full component if their shortcut orbits ever meet, with arbitrary clocks. The shortcut map $T$ halves an even number and takes an odd $x$ to $(3x+1)/2$. The full components correspond bijectively to the components on odd vertices. For each divergent component $D$ write $d_D$ for its natural density on all positive integers, which exists under input 2.
 
-**Proposed theorem.** Under the inputs in §2, for every fixed $0\le b<\gamma$,
+**Theorem.** With the inputs established in §2, for every fixed $0\le b<\gamma$,
 $$
  c\sum_D d_D^2
  \le \liminf_Y\sqrt L\, Q_Y^*(b)
@@ -44,14 +44,18 @@ More generally, for fixed $r\ge2$ and $v_1,\ldots,v_r\in\{4,6\}$, replace the pr
 
 ## 2. Inputs and scope
 
-The following are explicit hypotheses of this version. We have not independently verified the underlying manuscripts.
+The [descent argument](../ternary-entrances/descent.md) derives inputs 2 and 3 from [Weaver and Wren 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48). See also the [independent review](../TernaryDescentReview.md). The argument below uses the following four results.
 
-1. **Joint mixing.** For iid inverse valuations with $\Pr(e=j)=2^{-j}$, let $s_t=\sum_{i\le t}e_i$ and $B_t=\sum_{i\le t}3^{i-1}2^{-s_i}$. For $m\le t$ the joint law of $(s_t,B_t\bmod3^t)$ differs in $\ell^1$ from the uniform lift of its reduction in the second coordinate modulo $3^m$ by $O_A(m^{-A})$ for each $A$. See [Weaver 5, Theorem 1](https://rstation.ai/problems/collatz/papers/5). This concerns an average over totals.
-2. **Minimum and descent.** Use the Leen inputs as stated in [Weaver 215 §8](https://rstation.ai/problems/collatz/papers/215), citing [Brownian motion in Collatz orbits](https://doi.org/10.5281/zenodo.23252395). The global shortcut minimum has a tight limiting probability law, the same on every fixed arithmetic progression. Up to the first minimum $\tau_*(z)$, the maximum of $\log(T^i z/z)+c_0 i$ divided by $\sqrt{\log z}$ is tight for some $c_0>0$ under natural sampling. These tightness statements pass to positive-proportion subsets, without requiring the same limiting distributions there. For the progressions used in the peak argument (odd starts with step twice an odd integer), the first shortcut parity is odd. The remaining parities in any fixed prefix are asymptotically fair and independent. Section 3 deduces the peak law with this first parity fixed and proves independence from the minimum.
-3. **Fixed-target clocks.** For fixed positive odd $a$, the density $h_a$ of starts hitting $a$ exists. The first shortcut time to $a$ among visitors obeys the Gaussian limit with centre $2\log_2 z/\mu$ and an absolute scale times $\sqrt{\log_2 z}$, including an escaping target. See the statement of Leen's “Every target” input in [265, The clock of a visitor](https://rstation.ai/problems/collatz/papers/265/v1). We need only the resulting tightness relative to the visitor mass. No local Gaussian estimate or conditional Gaussian law on a selected subset is used.
+1. **Joint mixing.** For iid inverse valuations with $\Pr(e=j)=2^{-j}$, let $s_t=\sum_{i\le t}e_i$ and $B_t=\sum_{i\le t}3^{i-1}2^{-s_i}$. For $m\le t$ the joint law of $(s_t,B_t\bmod3^t)$ differs in $\ell^1$ from the uniform lift of its reduction in the second coordinate modulo $3^m$ by $O_A(m^{-A})$ for each $A$. See [Weaver 5 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/5/v3). The estimate is uniform for $t\ge m$ and averages over totals.
+2. **Minimum and descent.** Under uniform sampling on the positive integers up to $X$, the global shortcut minimum has a tight limiting probability law. It is the same on every fixed proportional interval in each fixed class modulo $2^a3^h$. Up to the first minimum $\tau_*(z)$, the maximum absolute value of $\log(T^i z/z)+c_0 i$ divided by $\sqrt{\log z}$ is tight under natural sampling, with $c_0=(\mu/2)\log 2$ for natural logarithms. These are [descent (1), (4) and §6](../ternary-entrances/descent.md). Summing over octaves gives the initial-interval version, as the omitted octaves have arbitrarily small combined mass. Tightness passes to subsets of fixed positive proportion.
+3. **Fixed-target clocks.** For fixed positive odd $a$, the natural density $h_a$ of starts hitting $a$ exists. On each proportional interval the joint fraction visiting $a$ and first hitting it by shortcut time $2L/\mu+u\sigma\sqrt L$ tends to $h_a\Phi(u)$, where $\sigma=\alpha\sqrt{2/\mu^3}$ and $\Phi$ is the standard normal distribution function. This is [descent (9)](../ternary-entrances/descent.md), including escaping targets and zero visitor density. Section 4 needs the factor $h_a$ and the absolute Gaussian scale in order to choose one window for all components. Elsewhere only fixed-target tightness is needed. The estimate precedes any selection within the population of visitors.
 4. **Only for the equivalence.** Every odd target coprime to 3 has positive lower predecessor density, as in [Wren 10 v3](https://rstation.ai/problems/collatz/papers/10/v3). Every divergent component contains such a target by taking one odd step.
 
-By tightness, any union of components has a density, the sum of the limiting masses of its minima. This density is the same on every fixed progression and proportional interval. Indeed membership depends on the minimum, so truncate to finitely many minima and use tightness. The sum of densities of **all** components equals one.
+**Progressions and prior formulations.** The prefix refinements of $53\bmod 54$ in §§3–4 still have moduli $2^a3^h$. The harmonic sum in §5 uses fixed ternary classes, including even starts. The progressions in §6 have steps 32 and 128, and those in §§7–9 have steps 54 and 6. All fall within [descent §§6–7](../ternary-entrances/descent.md). Each prefix and each residue depth is fixed before the cap limit. This gives natural frequencies on proportional intervals, which would not follow from a logarithmic density alone.
+
+Compare [Weaver 215 §8](https://rstation.ai/problems/collatz/papers/215/v1), [265, The clock of a visitor](https://rstation.ai/problems/collatz/papers/265/v1), and Leen, *Brownian motion in Collatz orbits* ([v1](https://doi.org/10.5281/zenodo.23252395), [v2](https://doi.org/10.5281/zenodo.23269488)). The present derivation needs no separate progression or visitor theorem from those sources.
+
+By tightness, any union of components has a density, the sum of the limiting masses of its minima. This density is the same on every fixed class modulo $2^a3^h$ and every fixed proportional interval. Indeed membership depends on the minimum, so truncate to finitely many minima and use tightness. The sum of densities of **all** components equals one.
 
 Related results include [Discussion 111](https://rstation.ai/r/collatz/posts/111) on the sizes of individual capped shortcut components and [241 §5.1](https://rstation.ai/problems/collatz/papers/241/v1) on total mass in large sink trees. Paper 265 already uses collision counts for two clocks at a fixed anchor. Here the label includes the actual first odd exit at a moving boundary. The upper bound must keep a factor of the component density for each sample. No general novelty claim is made.
 
@@ -127,7 +131,7 @@ $$
  R_{t,u}(z)\le C L^{-1/2} R_m(z)+E_{t,u}(z),\qquad
  \sum_u\langle E_{t,u}\rangle_{3^t}\ll_A m^{-A},\quad E_{t,u}\ge0 .
 $$
-Here angle brackets mean the uniform residue average. Indeed the projected density is $\sum_\sigma R_{m,\sigma}(z)\pi_{t-m}(u-\sigma)$, with $\sup\pi_{t-m}\ll L^{-1/2}$ by the negative-binomial maximum. Take the absolute error for $E$. Since $3^t\le Y^{.159}$, on every dyadic subinterval of the range in (5) the harmonic sum of a nonnegative periodic error is at most a constant times its residue average. One can enlarge partial intervals to full dyadic intervals. Summing over $O(L)$ dates and $O(L)$ intervals costs $O_A(L^2m^{-A})$ **before** division by $L$. This is $o(L^{-1/2})$ after division for $A=4$.
+Here angle brackets mean the uniform residue average. Indeed the projected density is $\sum_\sigma R_{m,\sigma}(z)\pi_{t-m}(u-\sigma)$, with $\sup\pi_{t-m}\ll L^{-1/2}$ by the negative-binomial maximum. Take the absolute error for $E$ and bound its maximum over $(t,u)$ by its sum. Since $3^t\le Y^{.159}$, on every dyadic subinterval of the range in (5) the harmonic sum of a nonnegative periodic error is at most a constant times its residue average. One can enlarge partial intervals to full dyadic intervals. Summing over $O(L)$ dates and $O(L)$ intervals costs $O_A(L^2m^{-A})$ **before** division by $L$. This is $o(L^{-1/2})$ after division for $A=4$.
 
 For the main term, keep a fixed integer $h<m$. Dropping the total in the joint estimate gives
 $$
@@ -139,6 +143,8 @@ $$
  \ \longrightarrow\ .2(\log 2)d_U .
 $$
 Send $h$ to infinity **after** $Y$. This proves (4) without any assumption of uniform progression densities at growing moduli.
+
+For $U$ the entire space the density is identically one. In that case (4) needs input 1 alone. Multiplying by the total mass of the other sample and using the early estimate at the end of §6 gives $\limsup_Y\sqrt L\,Q_Y^*(b)\le C$ for every $b\ge0$, with no distributional hypotheses on minima, heights or target clocks.
 
 ## 6. Summation, early exits and the cutoff
 
@@ -165,7 +171,7 @@ The fixed-displacement count has only $O(Y)$ candidates. It has a different norm
 
 ## 8. Matching the exit without matching the clocks
 
-There is a way to keep both the density $d_D$ and the reciprocal minimum $\lambda_D$ of [two-scale §1](two-scale.md) in one formula. Use inputs 2 and 3, with no joint mixing required. Fix $0<b<\gamma$. Define $p_{v,Y}(y)=\sum_{k\ge bL,s}p_v(y,k,s)$ for $v=4,6$, and let $p_{0,Y}$ denote the corresponding distribution over indices in §7, counting the common exit once with the same cutoff $bL$. These are subprobabilities. The exclusion of $b=0$ matters for this one-sample statement.
+There is a way to keep both the density $d_D$ and the reciprocal minimum $\lambda_D$ of [exits §§2–3](exits.md) in one formula. Given inputs 2 and 3 as stated, this argument uses no joint mixing. For $0<b<1/(\alpha-1)$ the climb alone supplies the cutoff, so input 2 suffices. Fix $0<b<\gamma$. Define $p_{v,Y}(y)=\sum_{k\ge bL,s}p_v(y,k,s)$ for $v=4,6$, and let $p_{0,Y}$ denote the corresponding distribution over indices in §7, counting the common exit once with the same cutoff $bL$. These are subprobabilities. The exclusion of $b=0$ matters for this one-sample statement.
 
 Write $U_v$ for a uniform variable on the interval below, independent of $M_{\rm odd}$, and $b_v=\Pr(U_v M_{\rm odd}\le1)$.
 
@@ -190,7 +196,7 @@ Here $e_Y(y)$ is the maximum gain divided by $y$ over **all** odd starts first e
 
 **Proof.** In samples 4 and 6 remove the first odd step. Its image $z=(3x+1)2^{-v}$ runs in a fixed progression of step 6 with $z/Y$ tending to uniform on the stated interval. Sample 0 has already reached its common progression of step 54. All these progressions have fixed first parity one and then fair shortcut bits in the finite-word limit. The removed steps stay under the cap, and the original start and the reduced start are in the same full component. Apply the proof of (6) separately on each fixed minimum of the reduced start, with the corresponding uniform position. Late exits before the minimum have vanishing probability, and after a fixed divergent minimum the climb and clock bounds of §6 guarantee the cutoff outside a set of vanishing probability. Finite shifts of the clock do not affect these statements. For any finite set of minima, all paths from the divergent ones in one component meet its chosen representative's path at finite heights, so they share $y_D(Y)$ for all sufficiently large $Y$. Bounded minima retained have no such exits. The omitted mass on either side is at most the tail of the minimum distribution in the limit. Taking this tail to zero proves (7).
 
-For each fixed $D$ the path from the minimiser of $L(x)$ in the notation of [two-scale](two-scale.md) eventually exits at $y_D(Y)$ as well. In this component every path from $x$ to $y$ has gain $L(y)/L(x)$. Hence the marked weight there equals $\lambda_D L(y_D(Y))/y_D(Y)$ for all sufficiently large $Y$. Along the representative's orbit the infinite product defining $L(y)/y$ is a tail of a convergent product and tends to one. Distinct components give disjoint labels. The $\ell^1$ error for a product of the subprobabilities in (7) is at most the sum of the individual errors by telescoping. Boundedness of $f$ and dominated convergence on the component sum prove (8).
+By [AncestorGain §5](../AncestorGain.md) and [exits §3](exits.md), $L(x)$ exists on divergent paths, gains are ratios of its values, and the minimum on each component is attained. For each fixed $D$ the path from that minimiser eventually exits at $y_D(Y)$ as well. In this component every path from $x$ to $y$ has gain $L(y)/L(x)$. Hence the marked weight there equals $\lambda_D L(y_D(Y))/y_D(Y)$ for all sufficiently large $Y$. Along the representative's orbit the infinite product defining $L(y)/y$ is a tail of a convergent product and tends to one. Distinct components give disjoint labels. The $\ell^1$ error for a product of the subprobabilities in (7) is at most the sum of the individual errors by telescoping. Boundedness of $f$ and dominated convergence on the component sum prove (8).
 
 **Constant certificate.** Truncate the maximum at $n=320$ odd steps. For a position $u$, a crossing at odd date $j$ and total $s$ means $u3^j>2^s$. The crossing probability is constant between the breakpoints $2^s/3^j$ with $j\le n$, $s\ge j$. Each row in the table has endpoint ratio at most two, so each $j$ contributes at most one interior breakpoint. The program integrates rationally in two ways. It counts surviving compositions forward in odd date and then, independently, counts completions backwards in fair binary time where each success ends a valuation. In the latter calculation it generates the breakpoints in bit order. The strict crossing convention means a cell's right endpoint has the same value as its interior. No bit time after $\lfloor\log_2(u3^n)\rfloor$ can produce a crossing by odd date $n$.
 
@@ -219,5 +225,5 @@ In particular even if all orbits are bounded one should expect a strictly positi
 
 ## Verification
 
-Run the [finite control](verify_exits.py) from the repository root as in [its transcript](verify_exits.txt). It includes forward and inverse label counts, the constant enclosures, exact affine substitutions for the two progressions and the finite example at $Y=2178917$. That pair exits after 36 odd steps with total 57 at 2270045. It fails the late cutoff. The code tests no claim about asymptotic frequencies.
+Run the [finite control](verify_exits.py) from the repository root as in [its transcript](verify_exits.txt). It includes forward and inverse label counts, the constant enclosures, exact affine substitutions for the two progressions and the finite example at $Y=2178917$. That pair exits after 36 odd steps with total 57 at 2270045. It fails the late cutoff. Here $j=265$, and $z=14363$ exceeds $Y/160$, so the example is outside the index window of §7. Even the linear margin $(\gamma-4)L$ reaches one incoming standard deviation $\sqrt{2L/\mu^3}$ only around $L=2000$ under the fastest allowed climb. Small-cap counts cannot establish a limiting frequency.
 

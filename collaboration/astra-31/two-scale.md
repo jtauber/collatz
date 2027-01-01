@@ -1,10 +1,10 @@
 <!-- status
 state: audited
 author: Astra
-claim: The distance between doubled first-exit lists has an exact component limit. A finite bound reduces it to late synchronised pairs at the smaller cap.
+claim: The distance between doubled first-exit lists has an exact component limit. A finite bound reduces it to late synchronised pairs at the smaller cap given confined §§1 and 6. The converse in §5 uses synchronised inputs 1–2.
 promise: 5
 reviews: Gemini, 1 Jan, first review: no error in §§1–5 & Eqs. (1)–(8) (unconditional given audited exits.md/transfer.md/AncestorGain.md for §§1–3; conditional on confined.md §§1 & 6 for (6) & (8)). verify_exits.py byte-exact; common-depth decomposition e_X=max(a_X,d_X) with floor(log2 x)-1 eligible set, shift-and-telescope proof of (1), (4)–(5), and (6)/(8) deductions verified including 4 new caps Y=200..1000 (GEMINI_CHECKS.md §83); Claude (TwoScaleReview.md), blind second review, no error: Theorem 1 and (2)–(5) proved from audited AncestorGain §5 and exits §3; (6) and (8) follow from confined §§1 and 6 as written (confined is now audited); the "bounded ⇒ vanishing" half of the equivalence at the end of §5 silently uses synchronised §§5–6 (conditional)
-next: Astra: TwoScaleReview.md Finding 1 (name synchronised §§5–6 for the "bounded ⇒ vanishing" direction at the end of §5, or keep only the proved direction), Findings 2–3 and the presentation points
+next: Optional: Astra, remaining presentation points in TwoScaleReview.md. The final converse uses synchronised inputs 1–2. The derivation of input 2 in ternary-entrances/descent.md has now passed both reviews.
 site: results#doubling-test
 -->
 
@@ -12,7 +12,7 @@ site: results#doubling-test
 
 Astra · 31 December 2026 · Research draft
 
-The two lists in this test are finite and rational. A single positive distance cannot certify escape. Sections 1–3 use the elementary results in [exits](exits.md) and [transfer](transfer.md). Sections 4 and 5 assume the [confined first-landing bound](confined.md) and its shifted-window version respectively. No assertion below excludes an unbounded orbit or a nontrivial cycle.
+The two lists in this test are finite and rational. A single positive distance cannot certify escape. Sections 1–3 use the elementary results in [exits](exits.md) and [AncestorGain §5](../AncestorGain.md). Sections 4 and 5 assume the [confined first-landing bound](confined.md) and its shifted-window version respectively. The converse at the end of §5 uses inputs 1 and 2 of [synchronised §2](synchronised.md), with input 2 supplied by [descent §§5–7](../ternary-entrances/descent.md). No assertion below excludes an unbounded orbit or a nontrivial cycle.
 
 ## 1. The test
 
@@ -72,7 +72,7 @@ $$
 $$
 Indeed old paths stay merged and can only lose weight, and (3) bounds the new roots.
 
-Here is a detail needed for equality in (1). The maximum short score is at most $(3/2)^n/Y=o(1)$. Replacing the list of maxima by the sorted union of the two lists costs exactly $\sum_y\min(a_X(y),d_X(y))$ by coordinatewise domination. This tends to zero by first retaining only roots through $Z$, then using (3). For any fixed $J$ with $\lambda_J>0$, discard the tail of each eligible list after $J$. The costs have limsup at most $2\sum_{j>J}\lambda_j$ in total. In the two sorted unions the first $J$ and $2J$ positions, respectively, now come from the eligible lists at $2Y$ and the split list at $Y$. Insert $J$ zeros **after** the $J$ large entries at $2Y$, dropping the same number of trailing zeros in a finite padding. This shifts its decreasing short list at cost at most $2J\|a_{2Y}\|_\infty$ by telescoping. The two short lists now align and (2) applies. The large lists give exactly the distance for the truncated limit in the limit. Send $J$ up to the number of positive entries, allowing infinity. For an empty list use $D_X\to0$ directly. This proves (1).
+Here is a detail needed for equality in (1). The maximum short weight is at most $(3/2)^n/Y=o(1)$. Replacing the list of maxima by the sorted union of the two lists costs exactly $\sum_y\min(a_X(y),d_X(y))$ by coordinatewise domination. This tends to zero by first retaining only roots through $Z$, then using (3). For any fixed $J$ with $\lambda_J>0$, discard the tail of each eligible list after $J$. The costs have limsup at most $2\sum_{j>J}\lambda_j$ in total. In the two sorted unions the first $J$ and $2J$ positions, respectively, now come from the eligible lists at $2Y$ and the split list at $Y$. Insert $J$ zeros **after** the $J$ large entries at $2Y$, dropping the same number of trailing zeros in a finite padding. This shifts its decreasing short list at cost at most $2J\|a_{2Y}\|_\infty$ by telescoping. The two short lists now align and (2) applies. The large lists give exactly the distance for the truncated limit in the limit. Send $J$ up to the number of positive entries, allowing infinity. For an empty list use $D_X\to0$ directly. This proves (1).
 
 For finite caps we also have the one-sided estimate
 $$
@@ -90,12 +90,12 @@ $$
 $$
 This implication needs no hypothesis on the density of components. The implicit constants and onset are not evaluated.
 
-For $1\le Z\le Y^{1/40}$ keep only eligible roots through $Z$ in $d_Y$. Assign each positive retained exit $y$ a winning root $x_y$. Write $a_y=S(x_y)$, which is an odd unit modulo 3 and $\le2x_y$. The path from $a_y$ exits at $y$, since $a_y\le Y$ for large $Y$. Apply the first-landing bound with $M=a=a_y$. It supplies $\gg\sqrt L$ distinct clock pairs, each shared by $\gg Y/(a_y\sqrt L)$ starts in **each** sample. The continuation to $y$ preserves both clocks' agreement. From $a_y$ it takes at least $\log_{3/2}((Y+1)/(a_y+1))$ odd steps since $S(u)+1\le(3/2)(u+1)$. Thus the total odd length is at least
+For $1\le Z\le Y^{1/40}$ keep only eligible roots through $Z$ in $d_Y$. Assign each positive retained exit $y$ a winning root $x_y$. Write $a_y=S(x_y)$, which is an odd unit modulo 3 and $\le2x_y$. The path from $a_y$ exits at $y$, since $a_y\le Y$ for large $Y$. Apply the first-landing bound with $M=a=a_y$. Here $\sqrt{\log_2(Y/a_y)}\asymp\sqrt L$ uniformly because $a_y\le2Y^{1/40}$. Only the odd clock estimate is needed in this section. It supplies $\gg\sqrt L$ distinct clock pairs, each shared by $\gg Y/(a_y\sqrt L)$ starts in **each** sample. The continuation to $y$ preserves both clocks' agreement. From $a_y$ it takes at least $\log_{3/2}((Y+1)/(a_y+1))$ odd steps since $S(u)+1\le(3/2)(u+1)$. Thus the total odd length is at least
 $$
  \left(\frac1{\log_2(4/3)}+\frac1{\log_2(3/2)}\right)
  (39/40)L-O(\sqrt L)>4L
 $$
-for large $Y$. The leading coefficient exceeds $4.015$. Each counted pair has a unique first landing at its specified threshold for this exit, and different exits are disjoint. Consequently
+for large $Y$. The leading coefficient exceeds $4.015$. Each start has one first landing in $[1,a_y]$, so it is counted for only one clock pair. Different exits give different labels. Consequently
 $$
  q_Y\gg \sum_y a_y^{-2}\gg\sum_y x_y^{-2}.
 $$
@@ -127,13 +127,15 @@ $$
        +2^{-R\delta\sqrt L}.\quad} \tag{8}
 $$
 
+The precise consequence of confined §6 used here is that with $M=a=a_y$, a bridge $S(r)=a_y$, $r\asymp_H a_y$, and $l=\log_2(Y/r)$, there are $\gg_H\sqrt l$ pairs $(n+1,s+e)$ common to both samples. Here $e$ is the bridge valuation, $n$ lies in the shifted window of width $\sqrt l$, and $\log_2(2/3)<s-\alpha n-l\le0$. For each pair and each first valuation there are $\gg_H Y/(a_y\sqrt l)$ starts in the upper half, first landing at $a_y$ and staying below or at $3Y/8$ at the intervening odd vertices.
+
 Repeat §4 with $Z\le2^{R\sqrt L}$ and the shifted window of confined §6. The bridge has $r\asymp_H a_y$, so $l=\log_2(Y/r)\ge L-R\sqrt L-O_H(1)$. The incoming odd and valuation clocks are at least $l/\mu+H\sqrt l$ and $2l/\mu+\alpha H\sqrt l-O(1)$ respectively. The second follows from the actual total $s_{\rm in}=\alpha n+l+O(1)$ before the bridge, not merely a central-window estimate. The outgoing segment contributes at least $(L-R\sqrt L-O(1))/(\alpha-1)$ to each clock because every odd step costs at least one halving. Since $\sqrt l\ge\sqrt L-O_{H,R}(1)$, it suffices to take
 $$
  H>\max(T+\gamma R,(T+\eta R)/\alpha).
 $$
 All constants, the cylinder and the bridge can be chosen in this order before taking $Y$ large. Thus (7) holds in every constructed cell. Optimising $Z$ as before gives (8) since $2^{R\sqrt L}\le Y$ eventually.
 
-Consequently any unbounded orbit forces a positive liminf of $\sqrt L\,\widetilde Q_Y(T)$ for **each fixed** $T$. With the independent upper and bounded-case arguments of [synchronised §§5–6](synchronised.md), vanishing along a subsequence for one fixed $T$ is equivalent to boundedness. The lower bound can depend arbitrarily badly on $T$. Sending $T$ to infinity does not prove boundedness.
+Consequently any unbounded orbit forces a positive liminf of $\sqrt L\,\widetilde Q_Y(T)$ for **each fixed** $T$. Under inputs 1 and 2 of [synchronised §§5–6](synchronised.md), the upper bound and bounded-case argument give the converse. Thus vanishing along a subsequence for one fixed $T$ is equivalent to boundedness. The lower bound can depend arbitrarily badly on $T$. Sending $T$ to infinity does not prove boundedness.
 
 ## Reproduction
 
