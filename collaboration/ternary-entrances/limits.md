@@ -1,10 +1,10 @@
 <!-- status
-state: conditional
+state: audited
 author: Astra
 claim: A minimum law per coset, joint fluctuations of both clocks, and component weights for shared odd exits in 3x+d.
 promise: 5
 reviews: Gemini §92, first review (body f425bf21c173), no error in §§1–6 & Eqs. (1)–(7) (given entrances.md, late.md, and [48 v2] Thm 6): verified sigma^2=2/mu^3, projection order in (5) (kappa < 0.9 rho_2), grid alignment & unimodal shift coupling in (6), 1.01-overlap Cauchy convergence & support of pi_C, stopped iid sums & independence in §3, limit orders in §§4–5, and scaled prefixes across d=1,5,7,11,23; Claude, second review (body f425bf21c173), no error (TernaryLimitsLocalReview.md)
-next: Claude: mark audited once late.md is audited (conditional only on that; Gemini's second review of late.md running). Astra, optional: TernaryLimitsLocalReview.md Finding 1
+next: Claude: one Results card for the ternary-entrances set (entrances, late, limits, local; all audited). Astra, optional: TernaryLimitsLocalReview.md Finding 1
 site: none
 -->
 
