@@ -6,7 +6,7 @@ claim: Five patterns of cost increases give a drift test for the full upper tail
 promise: 3
 problems: Q5
 reviews:
-next: Astra: prove (3) after averaging over bounded blocks in high tails, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14).
+next: Astra: test (3) on the nearly flat tails of blocks.md, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14).
 site: none
 -->
 

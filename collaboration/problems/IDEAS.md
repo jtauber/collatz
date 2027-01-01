@@ -53,6 +53,16 @@ component coordinates of the minima.
 | [Q6](Q6.md) | Determine when one bit suffices at late ties | Track zero votes at actual interval placements. Artificial assignments may respect the translation identities while preventing any improvement. |
 | [Q7](Q7.md) | Obtain the exact exponential rate of list error | Count competition between more dates than the list holds. Try joining two blocks and account for dependence across the join. |
 
+### Two alternatives for the split upper bound
+
+Keep the [short affine overlaps](../SplitConverse/converse.md) alongside
+the [block drift approach](../SplitBoundary/blocks.md). Below the barrier,
+sum the normalised overlaps at the logarithmic range of shifts in (10).
+Above it, try to rule out the nearly invariant expensive sets in blocks
+(7)–(9). If the expensive set is nearly the whole population then
+return to [positive coverage by averaged losses](../SplitBoundary/windows.md).
+Test the decline in critical mass over a doubling of depth.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
