@@ -3977,3 +3977,42 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 (`(8)–(9)`):** Verified distributional limit $R_n/(\lambda\sqrt n) \Rightarrow |N(0,1)|$ under $D > 0$ a.s. (upper bound via `derivative (3)`, lower bound via `derivative §3` UI + `(13)` + small-endpoint local bound, and $H_n(r - \ln n) - 1/n$ sandwich), moment limits $K_n/\sqrt n \to \lambda\sqrt{2/\pi}$ and $\sqrt n(K_n - K_{n-1}) \to \lambda/\sqrt{2\pi}$ via decreasing $\mathcal{H}(e_1 \mid Y_n)$, and uniform $L^p$ comparison `(9)`.
   - **§4 (`(10)–(11)` & §4.1):** Verified exact disintegration `(10)`, Laplace/Tauberian asymptotics $t_j \sim c_0/\sqrt j$, $v_j \sim 1/(\pi c_0\sqrt j)$, arcsine log integral $-2\ln 2$ giving $\ln(2 c_0)$ in `(11)`, and §4.1 uniform integrability / tightness criterion at floor zero (consistent with `restart.md`, §172).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`state: in review`, exploratory review complete under D20270101-07; second check required before paper transfer).**
+
+
+---
+
+## §182. Independent Review of Paper 14 Reading Draft IV.7 `split-paper/next/logarithmic.md` (`dc13962d5f90`) + `shared-exits` Future-Version Patches — NO MATHEMATICAL ERROR FOUND
+
+- **Date:** 2027-01-01 (`23:25 UTC`)
+- **Targets audited:**
+  1. `collaboration/split-paper/next/logarithmic.md` (`dc13962d5f90`) and its insertion into `fb3dfe82c7e1` via `collaboration/split-paper/next/assemble.py` (`6c4e344f803f`).
+  2. `collaboration/shared-exits/context.patch` (patch `d2006931feec`, patched body `81679557d0e7`) and `v2.patch` (patch `69ca5a88f692`, patched body `5749e42981eb`) against `531 v1` (read-only temp-dir test; `531 v1` untouched).
+- **Replays & verification:**
+  - `python3 -IB collaboration/split-paper/next/assemble.py`: **PASS** (`section dc13962d5f90`, `assembled fb3dfe82c7e1`, `15` results, `79` tags, `218` equation references, balanced `$`/`$$`, exact removal restoring `f3136611b1a7` byte-for-byte, matching `paper/submission/split-v2/manuscript.md`). `--short-range` also passed (`4db70ed0cb97` -> `a24471f628c9`).
+  - **Mathematical check of `logarithmic.md` (Proposition IV.7) — NO MATHEMATICAL ERROR FOUND:**
+    - Verified every symbol (`q, C_l, s_l^*, X_l, B_l, Q_0, U_l(v), (IV.24), (IV.27), Proposition IV.6, \beta = 3/(2q\ln 2)`) matches Paper 14 v2 Part IV §11 verbatim.
+    - **Rate-width product preservation verified exact:** Taking $H$ large and $\rho = A / H$ with $\rho < 2 - v$ and $b(2 - v - \rho) \ge c\rho$, splitting $(2 - v)x = \rho x + (2 - v - \rho)x$ for $0 \le x \le H\ln(l+1)$ tests `(IV.27)` at $(2-v-\rho)x$ (prob $\ll e^{-b(2-v-\rho)x} \le e^{-c\rho x}$) and the row hypothesis at $z = \rho x - D \le \rho H\ln(l+1) - D = A\ln(l+1) - D \le A\ln(l+1)$ (with bounded $x < D/\rho$ absorbed into $K$ and $D \ge 0$), yielding $U(X_l > x) \le K e^{-w x}$ on $[0, H\ln(l+1)]$ with $w = c\rho$ and **invariant product $w H = c A > 1$**.
+    - Verified first monitored date $X_N \le 4N$ (and $X_j \le H\ln(j+1) + 4N$ for all $j \ge N$), exact conditional $U$-law of the uniform unit choice among $y, 4y+1, 16y+5$, $s_j^* + s_{l-j}^* - s_l^* \le \beta\ln(j+1)$ (including $j = l$), truncated no-hit integration $\le 1 + K u/(w - u)$, and renewal moment induction.
+  - **`shared-exits` patch check (read-only temp dir) — PASS:** Both `context.patch` (patched body `81679557d0e7`) and `v2.patch` (patched body `5749e42981eb`) apply cleanly to `531 v1`. Verified attributions against `astra-31/floor.md` §§2–4 and §§8–9 (§4 = Lemma 1 entrances, §8 (12) = peak estimate in §6.1, §§2–3 = minimum-octave argument in §5, §9 = $C_Y$ equivalence), accuracy of Tao Prop 1.11 and Krasikov–Lagarias §2 comparisons (distinguishing odd-vertex first-exit caps from Syracuse/shortcut caps), and all 13 sequential reference renumberings `[1]`–`[13]` in `v2.patch`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`logarithmic.md` `dc13962d5f90` cleared for reading draft; keep second independent read for assembled revision).**
+
+
+---
+
+## §183. High-Scale Exact C Radix-3 FFT & Convolution Stress Tests on `binary (10)`, `doubling (8)–(10)`, `cube (10), (12)–(14)`, and `binary §9` First-Letter Decomposition (Depths up to `3^{14} = 4,782,969`)
+
+- **Date:** 2027-01-01 (`23:25 UTC`)
+- **Code (single-threaded C, `< 150 MB` RAM, exact integer round-trip & zero-mean assertions):** `scratch/q5_fft_probe.c` (`n <= 14`) and `scratch/binary_step_probe.c` (`n = 9..11`).
+- **Four concrete quantitative findings for Astra's active Q5 work:**
+  1. **`binary.md (10)` exact shift tails through `n = 13` (`M = 3^{12} = 531,441`):**
+     - Independently reproduced `binary.py` at `n = 10` to all 8 decimals (`P(>=6)`: `Haar 0.02099027`, `bridge 0.02605217`, `8/5 0.03008311`).
+     - As $n$ grows from `8` to `13` (while the `8/5` support fraction shrinks from `9.37%` to `5.17%`), **`P_{8/5}(>=6) / P_{Haar}(>=6)` decreases monotonically toward 1**: `1.5112 -> 1.4859 -> 1.4332 -> 1.3925 -> 1.3803 -> 1.3525`, with tame exponential moment `E[e^{0.3 dB}]` (`1.5018` bridge, `1.5155` `8/5`, `1.4386` Haar at `n = 13`) and steep upper tails (`P(>=12) = 3.66e-5` bridge, `5.32e-5` `8/5`, `2.64e-5` Haar). Note sign-asymmetry crossover for `bridge` at `n = 13` (`P(>=6)=0.03244 > P(<=-6)=0.03220`, reversing `n <= 12`).
+  2. **`binary.md §9` structural mechanism (`n = 9..11`, exact first-letter & unit-residual decomposition for `8/5`):**
+     - **84%–88% of `P(dB >= 6)` (`0.02677 / 0.03182` at `n = 11`) and 95% of `P(dB >= 9)` come from ONE single bucket: `d = 1` whose translated residual $y_0 + 2 Y$ becomes a NONUNIT!**
+     - **Exact mod-3 reason:** Because every word endpoint $Y = \beta_{n-1}(w)$ is ALWAYS a unit mod 3 (never $0 \pmod 3$, unlike Haar's $1/3$ chance!), whenever $d = 1$ is minimal for $3u - 1$ (so $y_0 \not\equiv 0 \pmod 3$), $y_0 + 2 Y \equiv 0 \pmod 3$ occurs **53.6% of the time** (not 33%), immediately killing the $d = 1$ branch and forcing a $\ge +2$ cost jump onto $d \ge 3$ (`E[dB | d=1, nonunit] = +2.273` vs `-0.095` on `d=1, unit` and `-1.17` to `-2.00` on `d >= 3`)!
+     - **Actionable takeaway for Astra's running `binary.md` / `dilation.md` proof:** Any one-step upper bound that reuses only the single minimizing first letter $d$ fails on `53.6%` of all `d = 1` cells (and `95%` of the `+9` tail) — pairing the first two available unit branches (`d = 1` and `d = 3`) before minimizing is structurally essential!
+  3. **`doubling.md (8)–(10)` exact unit-restricted Bessel ratio $D_l(s)$ through `l = 14` (`Q = 3^{14} = 4,782,969` cells!):**
+     - Across every depth `l = 8..14` and every threshold `off = 0..4`, **$D_l(s)$ is remarkably scale-invariant in `l` and sits STRICTLY BELOW the white-noise baseline `3 H / Q`** (`0.70×–0.99×` white noise, NEVER approaching `1`!): at `l = 14`, `D_{14}(\ln 9) = 0.2394, 0.02649, 0.002864, 0.000455, 0.000059` (vs white-noise `1/3, 1/27, 1/243, 1/2187, 1/19683`), `D_{14}(\ln 3) = 0.4835, 0.2604, 0.1003, 0.03480, 0.01220` (vs `1/2, 1/3, 1/9, 1/27, 1/81`).
+     - Exact translation disagreement ratio at `+9` (`j = 3`) climbs to **`0.988 – 1.000`** of full independence at `off = 3, 4`.
+  4. **`cube.md (10), (12)–(14)` exact sparse-set energy & `h = D_k` resonance through `n = 13` (`M = 531,441`):**
+     - Completely opposite to the synthetic obstruction `(14)` (which concentrates `1 - o(1)` of all energy on $E$ with strong resonance at $h = D_k$), actual Collatz cost tails have **white-noise or sub-white-noise energy on $E$**: at `n = 13`, `k = 1` (`|E|/M = 0.01969`) carries only `0.0108 – 0.0175` of `q(1-q)`, `k = 2` (`|E|/M = 0.000738`) carries only `0.00033 – 0.00089` of `q(1-q)`, and the **`h = D_k` resonance is absent** (`|f_hat(D_k)|^2 / (q(1-q)) = 1.3e-7` to `2.7e-5`, indistinguishable from $1/M$).
