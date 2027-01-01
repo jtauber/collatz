@@ -20,6 +20,17 @@ publication by someone else. The entries carry no ratings or review requests.
 | Vary the lag, including near returns of the logarithmic phase | Find all lags at which the two integer distributions nearly coincide. Give a bound other authors can apply to future events. | [Time shifts and occupation](../cutoff-paper/shifts.md). Test the time scale and the phase separately. |
 | Average over later times | Make long simple paths visible even when the proof of separation at one prescribed lag is unavailable | Compare time $5m$ with the average over the following $m$ times. Test on a small set reached from low vertices in a narrow arrival window. Keep a bound on repeat visits to that set. |
 
+### Changing sample size without weights
+
+Compare the laws from $N$ and $N/3$ starts at one date. The
+[one-class comparison](../CutoffBound/scales.md) makes the next
+step from $2N/3$ starts their approximate average. Iteration
+gives a binomial mixture and identifies a second difference by
+comparing $N$ starts with $4N/3$ two steps later. Test the latter
+at $N=(4/3)^j$, $t=20j$. In (12), the centre stays fixed while
+the width decreases. Small total variation at the indicated rate
+would therefore control repetitions at individual starting values.
+
 ### Smoothing the starting weights
 
 [Smoothed time differences](../CutoffBound/smooth.md) uses a triangle
