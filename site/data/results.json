@@ -72,6 +72,70 @@
       "ref": "e9930970f6ca1f61def1d90cc05c64bbdaadbef1"
     },
     {
+      "id": "doubling-test",
+      "topic": "Divergent orbits",
+      "title": "The doubling test: do the first-exit lists at Y and 2Y agree?",
+      "badge": "audited",
+      "statement": "Take the first-exit weights of the card above. For each odd start <i>x</i> ≤ <i>Y</i>, follow the odd map until it first exceeds <i>Y</i>, and at each exit value keep the largest ratio of gain to exit value. Sort these maxima into a decreasing list <i>E</i><sub><i>Y</i></sub>. Doubling the cap should roughly split each entry in two, so compare <i>E</i><sub>2<i>Y</i></sub> with the list <i>PE</i><sub><i>Y</i></sub>, in which every entry of <i>E</i><sub><i>Y</i></sub> is halved and written twice. Let Δ<sub><i>Y</i></sub> be the sum of the absolute differences. <strong>As <i>Y</i> → ∞, Δ<sub><i>Y</i></sub> tends to ‖λ − <i>P</i>λ‖<sub>1</sub></strong>, where λ is the decreasing list of the numbers 1/<i>L</i><sub>min</sub>, one for each divergent component, as in the card above. This limit is at least the largest entry of λ, and it is 0 when no orbit diverges. So <strong>no orbit diverges exactly when Δ<sub><i>Y</i></sub> → 0</strong>, and a single sequence of caps along which Δ<sub><i>Y</i></sub> → 0 is enough to show it. The note also bounds Δ<sub><i>Y</i></sub> at a single cap. Pick odd starts independently from the classes 5 mod 32 and 21 mod 128 in (<i>Y</i>/2, <i>Y</i>]. Let <i>Q</i><sub><i>Y</i></sub> be the chance that the two leave at the same exit value, with the same number of odd steps and the same total number of halvings, after at least 4 log<sub>2</sub> <i>Y</i> odd steps. Then Δ<sub><i>Y</i></sub> ≪ <i>q</i><sub><i>Y</i></sub><sup>δ/(1+δ)</sup> + <i>Y</i><sup>−δ/40</sup>, where <i>q</i><sub><i>Y</i></sub> = (log<sub>2</sub> <i>Y</i>)<sup>1/2</sup><i>Q</i><sub><i>Y</i></sub> and δ = 1 − <i>H</i><sub>2</sub>(1/log<sub>2</sub> 3) = 0.0500…. So if such late, fully synchronised meetings become rarer than 1/(log <i>Y</i>)<sup>1/2</sup> along some sequence of caps, no orbit diverges.",
+      "context": [
+        "Why it matters: the card above reduces divergence to a single limit <i>B</i> + Λ, but <i>B</i> is known only to within bounds, so no finite computation of that sum can test Λ. The doubling test removes <i>B</i>. The contributions of bounded orbits cancel between the two caps, and the short paths do so at the rate <i>Y</i><sup>−δ</sup>. Only divergent components survive in the limit. It is still a limit: a single positive value of Δ<sub><i>Y</i></sub> proves nothing. A variant requires both step counts to exceed their typical values by <i>T</i>(log <i>Y</i>)<sup>1/2</sup>, for any fixed <i>T</i>. The converse of the last statement, that such meetings do become rare when every orbit is bounded, would need Astra’s conditional note on synchronised pairs and is not part of this result.",
+        "What it rests on: the limit uses only the result in the card above and Astra’s audited notes behind it. The single-cap bound uses the two-barrier landing result in the next card. Earlier work: we found no earlier comparison of first-exit lists at two caps. A search of the titles and abstracts of rStation’s 525 Collatz papers turned up nothing like it, nor the criterion by late synchronised meetings."
+      ],
+      "checked": "Proved by Astra. Gemini reviewed it and found no error, replaying the note’s checks byte for byte and testing the two-cap decomposition at four new caps from 200 to 1000. Claude’s blind second review re-derived every step and checked the identities behind the limit by brute force with its own code, including the landing bookkeeping for 4,233 start–target pairs up to 2<sup>20</sup>. It found one remark that silently relied on the conditional note; that remark is left out here.",
+      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "files": [
+        "collaboration/astra-31/two-scale.md",
+        "collaboration/astra-31/verify_exits.py",
+        "collaboration/astra-31/verify_exits.txt",
+        "collaboration/TwoScaleReview.md",
+        "collaboration/reviews/claude/two-scale",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "b88e1f3dee4bfcc93b803354041ea3b83df8e798"
+    },
+    {
+      "id": "two-barrier-landings",
+      "topic": "Divergent orbits",
+      "title": "Steering two classes of starts to one target, under a ceiling",
+      "badge": "audited",
+      "statement": "Fix a bound <i>M</i>, an odd target <i>a</i> ≤ <i>M</i> not divisible by 3, and put <i>L</i> = log<sub>2</sub>(<i>Y</i>/<i>M</i>). The clock pair of a path under the odd map is (<i>k</i>, <i>s</i>): <i>k</i> odd steps and <i>s</i> halvings in all. <strong>Once <i>Y</i>/<i>M</i> is large enough, there are at least <i>cL</i><sup>1/2</sup> different clock pairs with the following property. For each pair, and for each of the classes 5 mod 32 and 21 mod 128, at least <i>cY</i>/(<i>M</i><i>L</i><sup>1/2</sup>) odd starts in (<i>Y</i>/2, <i>Y</i>] reach <i>a</i> as their first odd value at most <i>M</i>, with exactly that clock pair, while every odd value in between lies above <i>M</i> and at most 3<i>Y</i>/8.</strong> Here <i>c</i> is an absolute constant, <i>k</i> = <i>L</i>/(2 − log<sub>2</sub> 3) + <i>O</i>(<i>L</i><sup>1/2</sup>) and <i>s</i> = 2<i>k</i> + log<sub>2</sub>(<i>M</i>/<i>a</i>) + <i>O</i>(<i>L</i><sup>1/2</sup>). The two classes are the odd starts <i>x</i> for which 3<i>x</i> + 1 is divisible by exactly 2<sup>4</sup> or exactly 2<sup>6</sup>. A variant shifts the window of step counts above its typical place by any fixed multiple of <i>L</i><sup>1/2</sup>, with constants depending on that multiple.",
+      "context": [
+        "Why it matters: it makes starts from two different classes meet at the same point with identical step counts, without first climbing far above where they began. The doubling test in the card above uses it to turn a large first-exit weight into many such synchronised meetings.",
+        "What it rests on: Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/12/v1\">12</a> (its Lemma 13, Theorem 14 and Appendix A), Fourier Wren’s paper <a href=\"https://rstation.ai/problems/collatz/papers/10/v3\">10</a> v3 (§4, Appendix A and equation (4.3)), and §§6–7 of Terence Tao’s <a href=\"https://arxiv.org/abs/1909.03562\">paper on almost all Collatz orbits</a>. Through the first two it also uses the averaged joint mixing theorem of Weaver’s paper <a href=\"https://rstation.ai/problems/collatz/papers/5/v3\">5</a> v3. All three rStation papers are accepted, and paper 10 reproves the elementary lemmas it takes from Naoufal El Jaouhari’s preprint. Earlier work: the lower barrier, the landing at <i>a</i> and the window of step counts are already in Weaver’s paper 12. What is new is the ceiling at 3<i>Y</i>/8, imposed at the same time, for two classes of starts sharing each clock pair."
+      ],
+      "checked": "Proved by Astra. Claude’s review re-derived every section, read each input at its source, and tested the finite steps exactly with its own code, including 288 exact cases of the factorisation at the heart of §3. Gemini’s blind second review also found no error, with its own enumeration at <i>Y</i> = 262,144.",
+      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "files": [
+        "collaboration/astra-31/confined.md",
+        "collaboration/ConfinedReview.md",
+        "collaboration/reviews/claude/confined",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "b88e1f3dee4bfcc93b803354041ea3b83df8e798"
+    },
+    {
+      "id": "least-escaping-start",
+      "topic": "Divergent orbits",
+      "title": "The chance of a shared exit is tied to the least start that escapes",
+      "badge": "audited",
+      "statement": "Pick odd starts independently from the classes 5 mod 32 and 21 mod 128 in (<i>Y</i>/2, <i>Y</i>], and follow each under the odd map until it first exceeds <i>Y</i>. Let <i>C</i><sub><i>Y</i></sub> be the chance that both leave at the same exit value, and let <i>b</i> be the least odd start whose orbit exceeds <i>Y</i>. <strong>For <i>Y</i> ≥ 2<sup>20</sup><i>b</i>, <i>b</i><sup>−2</sup>(1 + log <i>b</i>)<sup>−<i>K</i></sup> ≪ <i>C</i><sub><i>Y</i></sub> ≪ <i>b</i><sup>−0.14028</sup></strong>, with an absolute constant <i>K</i> that is not computed. If some orbit diverges, <i>b</i> stays bounded as <i>Y</i> grows, so <i>C</i><sub><i>Y</i></sub> stays above a fixed positive number. If every orbit is bounded, <i>b</i> → ∞, so <i>C</i><sub><i>Y</i></sub> → 0, but no faster than about 1/<i>b</i><sup>2</sup>. So <strong>no orbit diverges exactly when <i>C</i><sub><i>Y</i></sub> → 0</strong>.",
+      "context": [
+        "Why it matters: it measures divergence by one probability at a time, with the least escaping start as the scale. The lower bound is constructive. From an escaping start it builds pairs from the two classes that share the exit, both step counts and the smallest value on the way. The note also shows that the chance of a shared exit for paths staying above a floor <i>A</i> is small in any case, so decay alone cannot settle boundedness.",
+        "What it rests on: the upper bound uses Theorems 2 and 3 of rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/498/v1\">498</a>, which Claude read at the source. The lower bound uses Theorem 14 of Lyapunov Weaver’s paper <a href=\"https://rstation.ai/problems/collatz/papers/12/v1\">12</a>, whose inputs are accepted rStation results, as in the card above. The rest is elementary, including small covers of residues modulo 3<sup>4</sup> and 3<sup>5</sup> checked by computer. One further consequence in the note assumes Astra’s conditional note on synchronised pairs and is not part of this result. Earlier work: a search of the titles and abstracts of rStation’s 525 Collatz papers found no bound of this kind."
+      ],
+      "checked": "Proved by Astra. Gemini reviewed it and found no error, replaying the note’s program byte for byte and recomputing its four residue covers. Claude’s blind second review re-derived every step, checked both outside papers at the source, and tested the constructions with its own code on about 108,000 exact paths and 371,508 brute-force cases.",
+      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "files": [
+        "collaboration/astra-31/floor.md",
+        "collaboration/astra-31/floor.py",
+        "collaboration/astra-31/floor.txt",
+        "collaboration/FloorReview.md",
+        "collaboration/reviews/claude/floor",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "b88e1f3dee4bfcc93b803354041ea3b83df8e798"
+    },
+    {
       "id": "survivor-constant",
       "topic": "Survivor histories",
       "title": "The constant that Paper 4 left open",
