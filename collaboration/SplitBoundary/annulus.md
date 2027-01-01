@@ -1,13 +1,13 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
-claim: An additive criterion for the matching upper bound using sibling differences on a fixed range of likelihoods.
+claim: Individual prefixes, shared final blocks of variation and small affine displacements satisfy the power saving in a test for Q5. The remaining signed sum is open.
 promise: 3
 reviews:
-next: Astra (hourly): bound the sum of sibling differences by grouping prefixes by their remaining height and length (running). Hold with bridge.md. After the bridge review ask for a check of (1)–(2) on 83ef7f1186f6. Astra: seek a power saving for the sum in (2) by grouping the remaining length in powers of two as in §3. No transfer before two checks.
+next: Gemini: one exploratory review of 42be39cf19f2 after bridge.md as space permits. Check (3), the exponent in (5), the two stopping directions in §5.1 and displacements (9)–(14). Sections 1–3 are unchanged from 83ef7f1186f6. Astra: bound the signed counts at (14) for the remaining displacements. No transfer before two checks.
 site: none
 -->
 
@@ -335,3 +335,222 @@ one another after division by $3^l$. The next estimate is to bound
 the **signed** average of (7) for the other displacements, first
 when the trit slopes agree. A bound on the number of partners
 alone would have to meet (6).
+
+## 5. Removing all small displacements
+
+We can improve (8) in the interior, and remove the restriction
+on $b$ in (9). Use $m_i=1+\min(i,n-i)$ throughout, and set
+$$
+ K_i=\frac{u^2\sqrt{m_i}}{(1+\ln m_i)^2},
+ \qquad A_i=C\big(t+\sqrt{m_i(t+\ln m_i)}\big).
+$$
+Here $u=2^{-t/8}$ and $C$ is an absolute constant chosen large.
+The following exclusions are on the length-$n$ word, before
+the $t$ extra letters are attached. At each date $0\le i\le n$
+write $B_i=S_i-s_n+s_{n-i}$, and retain only words satisfying
+$$
+   |B_i|\le A_i,\qquad
+   B_i\ge K_i\ \text{ if }K_i\ge1.                              \tag{10}
+$$
+In the test (7), keep the selection of parents by the **original**
+$Z_j$ but compute the increments with these retained words only.
+For $r_j=0$ it now suffices to bound the signed sum over pairs
+satisfying
+$$
+       |z|>2^{t/4}\exp(\theta K_j/4) .                            \tag{11}
+$$
+Here $z$ is the integer displacement of (9), with the larger total
+on the left of the affine relation. Require the same bound as
+in (3), for some $q>0$. This is necessary as well as sufficient.
+In particular the remaining pairs have exponentially large
+displacements in $t$, and for each fixed $t$ the logarithm of
+the threshold grows almost as the square root of the distance
+to the nearer end. The dependence on $u$ in $K_i$ is essential
+to the proof.
+
+### 5.1. Cost of the exclusions
+
+Give each suffix word probability proportional to
+$3^{-n}4^{s_n-S_n}16^{-b_n}$, as in [bridge (1)](bridge.md).
+The normalising constant is bounded above and below. We show
+that the excluded probability is $O(u^2)$ uniformly in $n$.
+This also bounds the mean contribution of the deleted words
+to $Z_n$, by invariance.
+
+Write $b=b_n$ for the **full** word deficit and $H=B_n+b$.
+On a fixed pair $(b,H)$ the density relative to the critical
+geometric law is at most
+$$
+   C_1(n+1)^{3/2} e^{-(\lambda+\theta)b-(\lambda-\theta)H}.
+                                                                    \tag{12}
+$$
+By the three-portion bound in §4.2, the geometric probability of
+this pair is at most $C_2(1+b)(1+H)(n+1)^{-3/2}$.
+Thus $b+H$ has an exponential tail in the weighted law.
+
+**Low heights.** Split each half into groups with $M\le m_i<2M$
+for dyadic $M$. Set $R=u^2\sqrt{2M}/(1+\ln M)^2$ and skip groups
+with $R<1$. In the first half, stop at the first date in the group
+with $B_i\le R$ if there is one. For a fixed $(b,H)$ require
+survival $B_l\ge-b$ so far. Reaching the stop in the geometric
+law costs at most $C_3(1+b)/\sqrt M$ by survival through $M-1$
+steps. Given this initial segment the probability of a compatible
+completion is at most
+$$
+ C_4(1+b+R)(1+H)(n+1)^{-3/2}.
+$$
+Indeed the remaining length is at least $n/2$, the starting
+allowance is $b+B_i$, and the reversed last third has allowance
+$H+1$ plus the logarithmic curve, exactly as in §4.2.
+
+In the last half read backwards and stop at the first such
+date in reverse order. At reverse time $k=n-i$ use
+$$
+ B_i=H-b+s_k-ak-\big(S_n-S_i-ak\big).
+$$
+For fixed $b,H$ this is observable from the reversed letters.
+Survival through $M-1$ now costs at most $C_5(1+H)/\sqrt M$
+by the logarithmic boundary. Complete with the independent
+prefix of length $i\ge n/2$. Its total is prescribed and
+its probability is at most
+$C_6(1+b)(1+b+R)(n+1)^{-3/2}$ by the same three portions.
+Both arguments include a stop at the first tested date.
+Multiplying by (12) and summing $b,H$ bounds each group's
+loss by $O(R/\sqrt M)$, summable to $O(u^2)$. This uses
+one stop per group, avoiding a sum over individual dates.
+
+**Large heights.** Discard $b+H>c_0 t$ at cost $O(u^2)$ by
+choosing $c_0$ sufficiently large. This deals with the negative
+side for $C>c_0$. For fixed $i\le n/2$, apply the completion
+bound above with the actual $B_i$ in place of $R$, and then
+(12). After summing the exponential weights, the remaining
+bound for $B_i>A_i$ is a constant times
+$$
+ \mathbb E_{\rm geom}\big[(1+i+|W_i|)1_{\{W_i>A_i-O(1)\}}\big],
+ \qquad W_i=S_i-ai .
+$$
+Here $s_n-s_{n-i}-ai$ is bounded. For $i\ge n/2$ use the
+reverse formula and the prefix bound instead. With $C$ large,
+$B_i>A_i$ requires $S_n-S_i-ak<-A_i/2$ since
+$s_k-ak\le\beta\ln(k+1)$ and $H\le c_0t$. In the prefix
+bound one may use $B_i\le c_0t+s_k$, so the remaining bound is
+$O((1+k+t)\mathbb P_{\rm geom}(W_k<-A_i/2))$.
+The moment generating function near zero gives
+$\mathbb P_{\rm geom}(|W_l|>x)\le 2\exp[-c\min(x,x^2/(l+1))]$
+by choosing the tilt proportional to $\min(1,x/(l+1))$.
+Use Cauchy–Schwarz in the first half. Since $\ln m\le m$ for
+$m\ge1$, increasing $C$ makes both bounds $O(u^2 m_i^{-2})$.
+This proves the exclusion estimate.
+
+### 5.2. Why a first moment bound suffices
+
+Let $E_j$ be the contribution to $Z_j$ from all the excluded
+words, by conditional expectation of their contribution at $n$.
+Thus $0\le E_j\le Z_j$, and $\mathbb E_U E_n\ll u^2$.
+Use the convex function equal to $x^2$ on $[0,1536u]$ and
+continued by its tangent line on the right. It is at most
+$3072u x$ for $x\ge0$. At every selected parent all $E$ values
+on the parent and children are in the quadratic piece because
+$Z_{j+1}\le3Z_j$. Telescoping as in §1 gives
+$$
+  \sum_{1\le j<n}\mathbb E_U
+    [1_{\{u/3\le Z_j\le512u\}}(E_{j+1}-E_j)^2]\ll u^3 .
+$$
+The triangle inequality in the resulting square norm shows that
+(3) is equivalent to the test with retained words, allowing
+$q$ to decrease to at most one. Recomputing the indicator with
+the retained words would not follow from this argument.
+
+### 5.3. Degree after exclusion
+
+At length $j$ the retained contribution to $a_v$ is at most the
+old one. Its square sum satisfies (4) with the extra factor
+$O(e^{-\theta K_j/2})$, by retaining half the exponential
+weight in $H$ in the proof there. Indeed the prefix variable
+$H$ of §4.2 is at least $K_j$ when $K_j\ge1$. Thus with
+$r_j=0$ the proof of (8) still works for
+$$
+              D_j\ll 2^{t/2}m_j^{1/4} e^{\theta K_j/2}.          \tag{13}
+$$
+On retained groups the total difference $b$ in (9) is at most
+$5t+2A_j$, since each extra letter is between 1 and 6.
+Therefore the degree for all pairs failing (11) is at most
+$C_7(t+A_j)2^{t/4}e^{\theta K_j/4}$. It fits (13).
+For details, put $m=m_j$ and note that
+$$
+ (t+A_j)m^{-1/4}\ll t+\sqrt t\, m^{1/4}+\sqrt{\ln m}\,m^{1/4}
+                       \ll (1+t)(1+(\sqrt m/(1+\ln m)^2)^{3/4}).
+$$
+The last inequality uses boundedness of
+$m^{-1/8}(1+\ln m)^2$ on $[1,\infty)$. Substituting
+$\sqrt m/(1+\ln m)^2=2^{t/4}K_j$ absorbs this bound into
+$O(2^{t/4}e^{\theta K_j/4})$ because $3/16<1/4$.
+This proves (11)'s reduction.
+
+### 5.4. What cancellation would suffice
+
+Use $r_j=0$. On a selected parent let $a_g$ now denote the retained
+contribution of $g=wv$ to $Z_j$, including $2^{-t}$. Omit groups
+of zero mass. For a continuation of this prefix, let $\pi_g(l)$
+be the proportion of this mass whose next letter $e$ has
+$2^{-e}\equiv l\bmod 3$. Thus $\pi_g(0)=0$. This vector is fixed
+by the suffix prefix total and deficit at $j$, once the prefix has
+passed (10). All future weights and tests use the past only through
+these two numbers. For $b,z$ as in (9) the exact contribution is
+$$
+ \langle R_g,R_{g'}\rangle
+    =a_g a_{g'}\left(3\sum_{l\bmod 3}\pi_g(l)
+                 \pi_{g'}(2^b l+z)-1\right).                    \tag{14}
+$$
+Indeed, the three lifts give the first remainder trit $l$ once
+each. At this lift the child contribution is $3a_g\pi_g(l)$.
+Apply (9) and centre both vectors. The coefficient in parentheses
+sums to zero over the three possible residues of $z$, with the
+types and $b$ fixed.
+
+For example, at each date form the three weighted counts of the
+remaining pairs in (11) by $z\bmod 3$, separately for each pair of
+types and parity of $b$. Order by total, breaking ties in a fixed
+way and counting both orientations by doubling the ordered
+representative. Use weights $a_g a_{g'}$ and integrate over the
+selected parents with their Haar probabilities **before** testing
+the discrepancies. It would suffice that the sum of absolute
+differences from each triple's average, over all dates and types,
+is $O(u^{2+q})$ for some $q>0$. The coefficient in (14) has modulus
+at most two. This stronger sufficient estimate is open. The
+necessary test keeps the signs even across different types.
+
+## 6. Finite checks of the pair arguments
+
+Run the following from this directory.
+
+    python3 -B pairs.py | diff -u pairs.txt -
+    python3 -B pairs_trits.py | diff -u pairs_trits.txt -
+
+[The first calculation](pairs.py) gives [the square sums](pairs.txt)
+through depth 12. It uses exact rationals with the integer budgets
+from bridge.py. Once $S_i-i\ge s_n-n$, no later prefix can increase
+the deficit. Each remaining letter then contributes a factor
+$1/9$ for a conditional mean or $1/45$ when each prefix is squared
+separately, from summing $4^{-e}/3$ or $16^{-e}/3$.
+
+Through depth three an independent enumeration takes the period
+$2\cdot3^{n-i}$ for letter $i$. Once that letter is at least
+$s_n-n+1$, an increase by one period changes the weight by a
+fixed factor $r$ without changing the cell or deficit. When
+squaring contributions separately for that letter, adjust the
+square of the geometric sum by $(1-r)/(1+r)$. The enumeration
+agrees for every depth and cut. It also checks 936 individual
+child differences at extra lengths one and two, the integrated
+factor $2^{-t}$ in §4.3, and 780 instances of (9).
+
+[The second calculation](pairs_trits.py) tests (14) with finite
+word lists. It uses $|B_i|\le3$ and $B_n\le0$, **all** parents,
+and the artificial cutoff $|z|>2$. At depths 2 through 5 and
+$t=1,2,3$ the phase formula matches direct child products on
+2,654,644 ordered pairs, including 2,321,332 beyond that cutoff.
+The [last column](pairs_trits.txt) divides the signed sum beyond
+the cutoff by its absolute sum, with each date weighted for its
+cylinder mass and the square of its density conversion. Only the
+printed ratios are rounded. The table tests the signs and
+normalisation. It gives no estimate in the growing range (11).
