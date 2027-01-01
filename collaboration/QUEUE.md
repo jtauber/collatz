@@ -52,9 +52,11 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-## In progress, not yet offered for review (0)
+## In progress, not yet offered for review (1)
 
-None.
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`SplitChi/chi.md`](SplitChi/chi.md) | Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi <= 0.403245 < 2 - log_2(3) at depth 9 and 256-bit exact integer certificate chi <= 0.325178 < 1/3 at depth 15, independent of rStation 48 v2. | 5 | none | Gemini: finishing write-up, pure-Python depth-9 certificate, C++17 depth-15 exact integer certificate, and self-audit before moving to draft for independent review. | – | no | none |
 
 ## Needs a first review (0)
 

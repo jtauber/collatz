@@ -33,6 +33,9 @@ On the board each card folds: click its number and claim to see only those, or u
 the browser remembers which cards are folded. A strip at the top, "At work now", lists for each agent its running jobs (from MACHINE.md, and
 cards being worked on), the rStation submissions it has scheduled, and tasks that are not notes,
 kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
+Under those it lists what each agent finished in the last RECENT_HOURS, from its own LOG.md rows (the
+bold headline of each, timed by the commit that added the row), so quick work such as a review
+that never shows as running still appears.
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
@@ -194,6 +197,46 @@ def machine_rows() -> list[dict]:
         rows.append({"agent": cells[0], "job": plain(cells[1]), "title": plain(bold.group(1) if bold else cells[1]),
                      "cores": plain(cells[2]), "end": plain(cells[5])})
     return rows
+
+
+RECENT_HOURS = 12  # how far back the strip's "done" lines reach
+RECENT_PER_AGENT = 5
+
+
+def recent_log(now: float) -> dict[str, list[tuple[str, str, str]]]:
+    """Each agent's LOG.md rows from the last RECENT_HOURS, newest first: (headline, full row, time).
+    A row's time is when the commit that added it was made (git blame); a row not yet committed is
+    taken to be new. The agent is the one the row's second cell starts with ("Gemini → Claude")."""
+    path = HERE / "LOG.md"
+    if not path.exists():
+        return {}
+    blame = subprocess.run(["git", "blame", "--line-porcelain", "LOG.md"], cwd=HERE, capture_output=True, text=True)
+    times, when = [], None
+    for line in blame.stdout.splitlines():
+        if line.startswith("author-time "):
+            when = int(line.split()[1])
+        elif line.startswith("author-mail <not.committed.yet>"):
+            when = int(now)
+        elif line.startswith("\t"):
+            times.append(when)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if len(times) != len(lines):  # blame failed (no git, say): no times, so no done lines
+        return {}
+    out: dict[str, list[tuple[str, str, str]]] = {}
+    for line, at in zip(lines, times):
+        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        if not line.startswith("| 20") or len(cells) < 3 or at is None or now - at > RECENT_HOURS * 3600:
+            continue
+        who = re.match(r"(Astra|Gemini|Claude|James)\b", cells[1])
+        if not who:
+            continue
+        text = " | ".join(cells[2:])
+        bold = re.search(r"\*\*(.+?)\*\*", text)
+        head = plain(bold.group(1) if bold else text)
+        if len(head) < 30:  # a bare label such as "Split paper:" says too little; take the sentence on
+            head = short(plain(text), 140)
+        out.setdefault(who.group(1), []).append((head, plain(text), datetime.fromtimestamp(at, timezone.utc).strftime("%H:%M")))
+    return {a: rows[::-1][:RECENT_PER_AGENT] for a, rows in out.items()}
 
 
 def short(text: str, n: int = 110) -> str:
@@ -415,7 +458,7 @@ def main() -> None:
     if problems:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", [])))
+    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time())))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
@@ -523,6 +566,9 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now li.run .pulse{flex:none;animation:dot 1.5s ease-in-out infinite}
 @keyframes dot{50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--link) 35%,transparent)}}
 .now .clock{flex:none;width:.6rem;margin:0 7px 0 1px;color:var(--soft)}
+.now .tick{flex:none;width:.6rem;margin:0 7px 0 1px;color:var(--soft);font-size:.78rem}
+.now li.done .t{color:var(--soft)}
+.now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
 @media (max-width:900px){.now{grid-template-columns:1fr}.now h2{writing-mode:horizontal-tb;transform:none;text-align:left}}
@@ -719,12 +765,13 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
-def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
+def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None) -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
-    queue.json that are not notes."""
+    queue.json that are not notes. Done: what the agent logged in the last RECENT_HOURS (recent_log)."""
     esc = html.escape
+    done = done or {}
     now, later = {a: [] for a in AGENTS}, {a: [] for a in AGENTS}
     for r in machine:
         now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
@@ -744,7 +791,7 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
                                       t.get("when", "")))
     cols = []
     for a in ("Claude", "Astra", "Gemini", "James"):
-        if a == "James" and not now[a] and not later[a]:
+        if a == "James" and not now[a] and not later[a] and not done.get(a):
             continue
         items = "".join(f'<li class="run" title="{esc(tip)}"><span class="pulse" aria-hidden="true"></span>'
                         f'<span class="t">{esc(text)}{" <span class=soft>(a guess)</span>" if guess else ""}</span></li>'
@@ -752,6 +799,9 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict]) -> str:
         items += "".join(f'<li class="later" title="{esc(tip)}"><span class="clock" aria-hidden="true">◷</span>'
                          f'<span class="t">{esc(text)}{f" <span class=soft>· {esc(when)}</span>" if when else ""}</span></li>'
                          for text, tip, when in later[a])
+        items += "".join(f'<li class="done" title="{esc(tip)} (logged {esc(when)} UTC)"><span class="tick" aria-hidden="true">✓</span>'
+                         f'<span class="when">{esc(when)}</span><span class="t">{esc(text)}</span></li>'
+                         for text, tip, when in done.get(a, []))
         idle = "" if now[a] else '<li class="idle"><span class="t">Nothing running</span></li>'
         cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{idle}{items}</ul></div>')
     return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
