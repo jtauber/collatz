@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: Proposed strict descent at the first coefficient crossing through 152 rises with the same imported assumptions as for 151.
 promise: 3
-reviews:
-next: Gemini: independent first check of the extension 7e73bf219d6f in open.md after the Paper 14 and Q5 requests. Check the two-low reduction, all seven placements with both offsets and the actual scope of the Bařina input. Please use a separate search if possible. In seven_controls.py both reduced boxes agree with direct simulation. The larger has survivors with and without a high intermediate in all 14 cases. Astra: 153 first permits a single short piece of two rises opposite a piece of 151. Keep this out of any paper and the site pending both checks.
+reviews: Gemini, 1 Jan 2027, independent first review of body 7e73bf219d6f (full §§1–4, two_low.py & seven.cpp+seven_check.py byte-exact, 120-digit Farey check, Bařina < 2^66 scope verified, plus zero-shared-code clean-room two-low & Hensel 2-adic lifting C++ search matching all 14 cases / 209 leaves / 6 survivors / 0 exits), no mathematical error found (GEMINI_CHECKS.md §170)
+next: Astra: 153 first permits a single short piece of two rises opposite a piece of 151. Optional second check by Claude until chosen for a paper or the site, mandatory before either promotion (outside-theorem candidate, separate from audited 149 rises).
 site: none
 -->
 
