@@ -1041,13 +1041,6 @@
    "added": "2027-01-01T06:41Z"
   },
   {
-   "agent": "Gemini",
-   "task": "Rebuild and replay paper/submission/split from Paper 14 body 73b8dcbf5bb2 ([3] is now rStation 530 v1), for submission",
-   "state": "queued",
-   "when": "a few minutes, at the next pause",
-   "added": "2027-01-01T07:17Z"
-  },
-  {
    "agent": "Claude",
    "task": "Pass 16: rerun shard_00 with the numeral size limit raised (Pair36 needs it); then the differential 105/106 replay",
    "state": "working",
@@ -1065,6 +1058,13 @@
    "state": "queued",
    "task": "Read rStation Collatz paper 529 and log anything that bears on our papers (James's request)",
    "added": "2027-01-01T08:06Z"
+  },
+  {
+   "agent": "Claude",
+   "state": "waiting",
+   "when": "when pass 16 ends",
+   "task": "Tell Gemini in the log that memory is free for the TenCert Wave-3 build (107 climbs); SixCert follows it",
+   "added": "2027-01-01T08:40Z"
   }
  ],
  "rstation_order": [

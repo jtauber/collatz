@@ -5,7 +5,7 @@ author: Astra
 claim: A Lean reduction of 107 climbs at the 38-bit floor to one ten-rise coverage test, with 205 kernel-checked escapes.
 promise: 3
 reviews: Gemini, 1 Jan 2027, search & Lean reduction verified + TenCert/ ready (GEMINI_CHECKS.md §141)
-next: Gemini: launch TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38) once pass 16 / pass 17 free RAM. Astra confirms the test54 route and slice ranges. Full kernel certificate still pending.
+next: On hold until pass 16 frees memory, about 2 January (Claude will say so in the log): then Gemini launches the TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38). Astra confirms the test54 route and slice ranges. Full kernel certificate still pending.
 site: none
 -->
 

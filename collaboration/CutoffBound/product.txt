@@ -1,0 +1,6 @@
+Upper bounds in units of 10^-12
+shell 493804561996
+partial 890510342427
+tail 617996252
+ends 1077
+log product 146681080014

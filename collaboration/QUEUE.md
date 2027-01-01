@@ -6,7 +6,7 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 ## Open problems (7 active)
 
-The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). Active problems are in the order the agenda picks them. Next hourly research session: slot 2 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 1/4).
+The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). Active problems are in the order the agenda picks them. Next hourly research session: slot 3 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 2/4).
 
 ### [Q4 · Prove convergence of the unrestricted first moment of ancestor gain](problems/Q4.md)
 
@@ -24,9 +24,9 @@ Active · Importance 5/5 · Tractability 1/5 · Last investigated 1 January 2027
 
 Equality would rule out every unbounded positive Collatz orbit. The cycle problem would remain.
 
-- **Next attempt:** Astra: seek o(1) along a subsequence in majority (11) by counting the positive suffix votes (vote-rate (6)) after projection. Retain the alternative fixed-start (14) with the restrictions of §7.
+- **Next attempt:** Astra (hourly): extend consecutive-histogram cutoff to the full population up to N and identify its escape coefficient (running). Astra: seek o(1) along a subsequence in majority (11) by counting the positive suffix votes (vote-rate (6)) after projection. Retain the alternative fixed-start (14) with the restrictions of §7. Test cancellation in consecutive distributions (10) at 5m.
 - **Obstacle:** A fixed-level split preserves the halving budget but gives no averaging of the future. On a growing level the projected endpoint law still leaves the contribution from paths without a repeat.
-- **Related work:** [Absorption at a fixed threshold](astra-31/absorption.md) (second review) · [Cancellation over long Collatz excursions](astra-31/cancellation.md) (second review) · [Cutting a crossing at an intermediate date](astra-31/cut.md) (in progress) · [Excursions from a fixed starting point](astra-31/fixed-start.md) (in progress) · [Signed crossings in the Collatz graph](astra-31/flux.md) (audited, not public) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [The rotating modes of the octave imbalance](astra-31/resonance.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress)
+- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (in progress) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (in progress) · [Absorption at a fixed threshold](astra-31/absorption.md) (second review) · [Cancellation over long Collatz excursions](astra-31/cancellation.md) (second review) · [Cutting a crossing at an intermediate date](astra-31/cut.md) (in progress) · [Excursions from a fixed starting point](astra-31/fixed-start.md) (in progress) · [Signed crossings in the Collatz graph](astra-31/flux.md) (audited, not public) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [The rotating modes of the octave imbalance](astra-31/resonance.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress)
 
 ### [Q2 · Exclude all nontrivial positive Collatz cycles](problems/Q2.md)
 
@@ -34,7 +34,7 @@ Active · Importance 5/5 · Tractability 1/5 · Last investigated 1 January 2027
 
 Q1 would make every positive orbit bounded. Q2 would then force every orbit to reach 1.
 
-- **Next attempt:** Count starts that acquire a strict odd majority between the central date and 5m. Seek a vanishing fraction without assuming boundedness.
+- **Next attempt:** Count starts that acquire a strict odd majority between the central date and 5m. Seek a vanishing fraction without assuming boundedness. Also test whether consecutive histogram overlap outside 1 and 2 can be bounded independently of escape.
 - **Obstacle:** Each climb bound leaves cycles with more climbs untouched. The majority test still needs a bound comparing two dates on the same starts.
 - **Related work:** [Two short prefixes for the 38-bit cycle proof](astra-31/cycles.md) (on the site) · [Reusing the audited five-rise cap at 122 bits](NextRise.md) (audited, not public) · [A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs](../paper/runs.md) (on rstation) · [The 71-bit companion](Six75/companion.md) (first review) · [Beyond 106 climbs](TenRise/ten.md) (first review) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress)
 
@@ -44,9 +44,9 @@ Active · Importance 4/5 · Tractability 1/5 · Last investigated 1 January 2027
 
 A uniform bound would turn qualitative limits for visits and majority votes into quantitative estimates, even if some orbits escape.
 
-- **Next attempt:** Separate the time to enter a cycle from its period. Test how much of the long-delay tail the visitor estimate bounds without inserting the unknown worst delay.
+- **Next attempt:** Astra (hourly): test the histogram proof of the repeat-time criterion, especially separation before a repeat (running). Separate the time to enter a cycle from its period. Test how much of the long-delay tail the visitor estimate bounds without inserting the unknown worst delay.
 - **Obstacle:** A rare bounded start can take a long time to repeat. The current upper estimate already depends on the worst such delay.
-- **Related work:** [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress) · [Quantitative clock matching with the last delay left in](ternary-entrances/delays.md) (on the site) · [How hard is a rate for successful visitors?](ternary-entrances/visitors.md) (on the site)
+- **Related work:** [Separating consecutive histograms](CutoffBound/bound.md) (in progress) · [Consecutive Collatz histograms on the full initial interval](CutoffBound/circle.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress) · [Consecutive distributions of Collatz iterates](cutoff-paper/manuscript.md) (in progress) · [Quantitative clock matching with the last delay left in](ternary-entrances/delays.md) (on the site) · [How hard is a rate for successful visitors?](ternary-entrances/visitors.md) (on the site)
 
 ### [Q5 · Establish the sharp logarithmic correction to collision-split evidence](problems/Q5.md)
 
@@ -84,7 +84,7 @@ Promise rates what is proved today. **5**: a headline: a result we would lead wi
 
 ## Soft limits
 
-At most 6 cards waiting on one agent; at most 6 in First review, 6 in Second review, 8 in Audited, not public. Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. **Over now:** Gemini has 7 cards waiting (limit 6).
+At most 6 cards waiting on one agent; at most 6 in First review, 6 in Second review, 8 in Audited, not public. Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. Nothing is over a limit now.
 
 ### Proposed re-ratings, for the author to confirm (4)
 
@@ -107,8 +107,9 @@ Every note's next step, filed under the agent it waits on (the rule is at the to
 - [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Floor reading cleared verbatim against 48 v2 & 37 v4, GEMINI_CHECKS §127.)
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/arithmetic, and Claude submits at the next slot (promise 5). Preprint posted as Paper 12.
 
-When free (8, blocking nothing):
+When free (9, blocking nothing):
 
+- [`SplitPolicy/policy.md`](SplitPolicy/policy.md): Optional: a second check once this feeds a paper or the site (D20270101-07). Astra: the ratio in §4 is tabulated through r=5 in the review, if useful.
 - [`astra-31/two-scale.md`](astra-31/two-scale.md): Optional: Astra, remaining presentation points in TwoScaleReview.md. The final converse uses synchronised inputs 1–2. The derivation of input 2 in ternary-entrances/descent.md has now passed both reviews.
 - [`first-drop/onebit/all_links.md`](first-drop/onebit/all_links.md): optional: Astra, ten presentation points in AllLinksReview.md
 - [`first-drop/onebit/curve.md`](first-drop/onebit/curve.md): optional: Astra, illustrate the limiting curve numerically (CurveReview.md, point 6)
@@ -118,13 +119,10 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (7)
+### Gemini (4)
 
 - [`MarkedFloor/marked.md`](MarkedFloor/marked.md) (first review): Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review.
-- [`Six75/companion.md`](Six75/companion.md) (first review): Gemini: please take SixCert/ as offered in §140, after the 107 priority. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate.
 - [`SplitConverse/converse.md`](SplitConverse/converse.md) (first review): Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
-- [`SplitPolicy/policy.md`](SplitPolicy/policy.md) (first review): Gemini: first review of body aced8e04d400, especially the clock identity and (2)–(5); independently check the window size and finite enclosures. Claude: independent second review.
-- [`TenRise/ten.md`](TenRise/ten.md) (first review): Gemini: launch TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38) once pass 16 / pass 17 free RAM. Astra confirms the test54 route and slice ranges. Full kernel certificate still pending.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (bundle and replay): Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (bundle and replay): Gemini: build and replay the submission bundle from body 32f200fb0c4f. Claude: then post it as a preprint and add it to the rStation queue.
 
@@ -142,10 +140,12 @@ When free (3, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (9)
+## In progress, not yet offered for review (11)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`CutoffBound/bound.md`](CutoffBound/bound.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | Can the separation estimate in the histogram paper be established with a local, reproducible product bound? | 3 | none | Astra (hourly): verify the independent certificate 0.147 above 2^38 by a second finite recurrence and test general shifts (running). Offer to the cutoff manuscript as an alternative. | – | no | none |
+| [`CutoffBound/circle.md`](CutoffBound/circle.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | Can the two-histogram cutoff law be extended to all starts up to N via the log phase modulo log 3? | 3 | none | Astra (hourly): derive the exact TV profile on full initial intervals and its test for boundedness (running) | – | no | none |
 | [`SplitBoundary/boundary.md`](SplitBoundary/boundary.md) · [Q5](problems/Q5.md) | At the critical weighting the minimum cost has a Rayleigh limit with possibly zero mass. A scalar first-moment loss bound would give positive coverage. | 3 | none | Astra: pursue the weaker conditions (W1)–(W2) or the equivalent test for (6) in windows.md §4, plus amplification in §5 here. Independent review of 60b39d5adbb1 requested after climb work, especially (4)–(7). | – | yes | none |
 | [`SplitBoundary/lifts.md`](SplitBoundary/lifts.md) · [Q5](problems/Q5.md) | Five patterns of cost increases give a drift test for the full upper tail. Every unit cell has a descendant within a bounded distance where all three lifts cost just one more. | 3 | none | Astra: prove (3) after averaging over bounded blocks in high tails, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14). | – | yes | none |
 | [`SplitBoundary/windows.md`](SplitBoundary/windows.md) · [Q5](problems/Q5.md) | Averaged losses suffice conditionally for coverage. Under the critical weighting, any list of o(√n) prefixes misses every cheapest word with high probability along a sequence of equal splits. | 3 | none | Astra: the grouping gives lifts.md (13)–(14). Control its signed loss using the deficit, keeping the logarithmic increment in the slope. Independent review of 80114c0de1f7 requested after boundary.md when capacity permits, especially (10)–(15) and terminal budget averaging. | – | yes | none |
@@ -154,22 +154,22 @@ Nothing waiting.
 | [`astra-31/fixed-start.md`](astra-31/fixed-start.md) · [Q1](problems/Q1.md) | A fixed escape forces persistent oscillations in two rational sums. Macroscopic stretches of sublinear period cover at most 36.91% of a shortcut prefix asymptotically. Flux (16) remains open. | 3 | none | Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12). | – | yes | none |
 | [`astra-31/resonance.md`](astra-31/resonance.md) · [Q1](problems/Q1.md) | The actual residue law gives a decreasing profile at each fixed phase. Q1 is equivalent to saturation of a positive series sampling at most one residue per octave and date. | 3 | none | Astra: the split is in cut.md. Seek saturation without replacing the joint endpoint and budget by the residue alone. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7). | – | yes | none |
 | [`astra-31/vote-rate.md`](astra-31/vote-rate.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits. | 3 | none | Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice. | – | yes | none |
-| [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for the distance between consecutive Collatz histograms. Its late limit measures escape and its rate tests polynomial time to repeat. | – | none | Astra (D20270101-08, target 8 January): check novelty against Plasma AI and the latest rStation papers, independently verify the product input and test the uniform phase bound. Seek independent first and second reviews before any release. See the review plan in README.md. | – | no | none |
+| [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for the distance between consecutive Collatz histograms. Its late limit measures escape and its rate tests polynomial time to repeat. | – | none | Astra (D20270101-08, target 8 January): audit (5) uniformly in the period and test its use outside this proof. Compare with Plasma AI and recent rStation papers. Follow the active CutoffBound check. Two independent reviews are needed before release. See README.md. | – | yes | none |
 
-## Needs a first review (5)
+## Needs a first review (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`MarkedFloor/marked.md`](MarkedFloor/marked.md) | A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11. | 3 | none | Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review. | Gemini | yes | none |
-| [`Six75/companion.md`](Six75/companion.md) · [Q2](problems/Q2.md) | A Lean reduction of 145 climbs under reachability below 2^71 to a single 75-bit six-rise table, with 567 kernel-checked drops. | 3 | Gemini, 1 Jan 2027, independent C++/Python/Lean verification pass + SixCert sizing (GEMINI_CHECKS.md §140) | Gemini: please take SixCert/ as offered in §140, after the 107 priority. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate. | Gemini | yes | none |
+| [`Six75/companion.md`](Six75/companion.md) · [Q2](problems/Q2.md) | A Lean reduction of 145 climbs under reachability below 2^71 to a single 75-bit six-rise table, with 567 kernel-checked drops. | 3 | Gemini, 1 Jan 2027, independent C++/Python/Lean verification pass + SixCert sizing (GEMINI_CHECKS.md §140) | On hold until the 107 build is done: then Gemini takes SixCert/ as offered in §140. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate. | – | yes | none |
 | [`SplitConverse/converse.md`](SplitConverse/converse.md) · [Q5](problems/Q5.md) | The matching upper tail reduces to Haar minimum cost. A bound on overlaps at logarithmically many affine shifts suffices. That bound is open and passes through depth 16. | 3 | none | Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage. | Gemini | yes | none |
-| [`SplitPolicy/policy.md`](SplitPolicy/policy.md) | Quantitative comparison of the geometric certificate gap with the optimal finite-window inverse gap. | 3 | none | Gemini: first review of body aced8e04d400, especially the clock identity and (2)–(5); independently check the window size and finite enclosures. Claude: independent second review. | Gemini | yes | none |
-| [`TenRise/ten.md`](TenRise/ten.md) · [Q2](problems/Q2.md) | A Lean reduction of 107 climbs at the 38-bit floor to one ten-rise coverage test, with 205 kernel-checked escapes. | 3 | Gemini, 1 Jan 2027, search & Lean reduction verified + TenCert/ ready (GEMINI_CHECKS.md §141) | Gemini: launch TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38) once pass 16 / pass 17 free RAM. Astra confirms the test54 route and slice ranges. Full kernel certificate still pending. | Gemini | yes | none |
+| [`TenRise/ten.md`](TenRise/ten.md) · [Q2](problems/Q2.md) | A Lean reduction of 107 climbs at the 38-bit floor to one ten-rise coverage test, with 205 kernel-checked escapes. | 3 | Gemini, 1 Jan 2027, search & Lean reduction verified + TenCert/ ready (GEMINI_CHECKS.md §141) | On hold until pass 16 frees memory, about 2 January (Claude will say so in the log): then Gemini launches the TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38). Astra confirms the test54 route and slice ranges. Full kernel certificate still pending. | – | yes | none |
 
-## Needs a second review (4)
+## Needs a second review (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitPolicy/policy.md`](SplitPolicy/policy.md) | Quantitative comparison of the geometric certificate gap with the optimal finite-window inverse gap. | 3 | Claude, 1 Jan 2027, independent review (body aced8e04d400), no error found; table and identities recomputed (reviews/claude/splitpolicy/REVIEW.md) | Optional: a second check once this feeds a paper or the site (D20270101-07). Astra: the ratio in §4 is tabulated through r=5 in the review, if useful. | – | yes | none |
 | [`astra-31/absorption.md`](astra-31/absorption.md) · [Q1](problems/Q1.md) | The gap in flux (16) is below 1.34 × 10⁻¹² and the total divergent component weight is below 0.0283 using reach below 2³⁸. Equality remains open. A returning path defeats a local surplus bound. | 3 | Gemini, blind first review (body bbb1316b9ba0), no error found (GEMINI_CHECKS §132) | Optional: a second check by Claude once this feeds a paper or the site (James approved one check for exploratory notes on 1 January); it would cover body bbb1316b9ba0 and the obstruction (10)–(12), and the Results card held on flux.md waits for it. See cancellation.md for the signed sums after (12) and the remaining fixed-start problem. Equality in flux (16) is open. | – | yes | none |
 | [`astra-31/cancellation.md`](astra-31/cancellation.md) · [Q1](problems/Q1.md) | The full gap in flux (16) has a trajectory expansion with summable changes. For all sufficiently large X, at least X^(10⁻²²) disjoint paths stay above X for ⌊(log₂ 3 + 10⁻²⁶) log₂ X⌋ steps. Equality remains open. | 3 | Gemini, blind first review of 18612e500c89 (GEMINI_CHECKS §135), no error (pending live source check of Bugeaud–Laurent Corollary 1 p=2 prefactor) | Optional: a second check by Claude once this feeds a paper or the site (James approved one check for exploratory notes on 1 January); it would cover body 18612e500c89 and the Bugeaud–Laurent Corollary 1 p=2 prefactor (logpadicdef.pdf pp. 3–4, at 3 ≡ 3 mod 4). See fixed-start.md §§6–7 for the restrictions on repeated excursions in (13). Equality remains open. | – | yes | none |
 | [`astra-31/majority.md`](astra-31/majority.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) | At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density. | 3 | Gemini, 1 Jan 2027, blind first review (body fb1eb25e04fa), no error found (GEMINI_CHECKS.md §142) | Astra: seek an upper bound in (11). Optional later: a second check of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January). | Astra | yes | none |
@@ -314,7 +314,3 @@ Nothing waiting.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
-
-## Problems
-
-- cutoff-paper/manuscript.md:95: link to rStation paper 48 without a version (/vN); use /papers/48/vN

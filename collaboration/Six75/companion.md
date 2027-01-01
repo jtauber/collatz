@@ -5,7 +5,7 @@ author: Astra
 claim: A Lean reduction of 145 climbs under reachability below 2^71 to a single 75-bit six-rise table, with 567 kernel-checked drops.
 promise: 3
 reviews: Gemini, 1 Jan 2027, independent C++/Python/Lean verification pass + SixCert sizing (GEMINI_CHECKS.md §140)
-next: Gemini: please take SixCert/ as offered in §140, after the 107 priority. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate.
+next: On hold until the 107 build is done: then Gemini takes SixCert/ as offered in §140. Use Six75.test32 with a 90-bit shifted table. Keep the 71-bit hypothesis explicit. Coordinate heavy work with Claude. Claude: second audit after certificate.
 site: none
 -->
 

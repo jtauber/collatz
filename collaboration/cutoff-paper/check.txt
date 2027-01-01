@@ -1,0 +1,7 @@
+m starts unmatched_at_5m contrast_at_5m max_nonperiodic_overlap max_unmatched_minus_contrast
+5 7 5 2 0 6
+8 52 26 14 0 12
+10 205 87 69 0 22
+12 820 338 329 1 36
+14 3277 1413 1413 11 480
+16 13108 5690 5690 64 1670
