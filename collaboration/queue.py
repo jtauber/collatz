@@ -71,7 +71,7 @@ version: line), shown with a "v2" chip. The rStation queue is queue.json's "rsta
 ["8", "10", "2 v3"], with "rstation_slot" the time of the next open slot; each listed card shows its place. Under the strip, "Decisions" lists James's standing decisions
 from the LOG (rows starting **Decision D…**, see AGENTS.md) with who has acknowledged each (**Seen D…**). Queued tasks older than STALE_HOURS (by their "added" time)
 are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
-except the paths queue.json lists under "keep_uncommitted". An agent with nothing running is flagged Idle, with when it
+except the paths queue.json lists under "keep_uncommitted". An agent listed under "away" in queue.json (out of quota, say) is flagged Away with the reason. An agent with nothing running is flagged Idle, with when it
 last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
 else its first queued task, else its first "When free" item; with none of those it is flagged as
 needing a task. An agent seen in the last IDLE_GRACE minutes (a LOG row, or an edit to its notes, checks
@@ -420,6 +420,7 @@ def agent_activity(changed: set[str], now: float) -> dict[str, list[tuple[str, s
 
 
 IDLE_GRACE = 20  # minutes: an agent active this recently is "between tasks", not idle
+AWAY: dict[str, str] = {}  # agent -> why it cannot work now (queue.json "away"); shown in place of the Idle flag
 STALE_HOURS = 4  # a queued task older than this is flagged as stale
 ARRIVAL_MINUTES = 10  # others' uncommitted files older than this are flagged for Claude to commit
 
@@ -778,6 +779,7 @@ def files_of(p: str) -> list[str]:
 
 def main() -> None:
     data = json.loads((HERE / "queue.json").read_text(encoding="utf-8"))
+    AWAY.clear(); AWAY.update(data.get("away", {}))
     registry, exclude = data["notes"], set(data.get("exclude", []))
     headed = {}
     for f in sorted(HERE.rglob("*.md")):
@@ -1010,6 +1012,8 @@ def main() -> None:
         if not rows and a == "either reviewer":
             continue
         out += [f"### {a.capitalize() if a == 'either reviewer' else a} ({len(rows)})", ""]
+        if a in AWAY:
+            out += [f"**Away:** {AWAY[a]}. Nothing below moves until it returns; do not address new requests to {a}.", ""]
         out += [f"- [`{e['paths'][0]}`]({e['paths'][0]}) ({SHORT[e['stage']].lower()}): {e.get('todo') or e['next']}" for e in rows] or ["Nothing waiting."]
         spare = [e for e in entries if "stage" in e and (e["next"] or "").lower().startswith("optional")
                  and (m := NAMED.search(e["next"])) and m.group(1) == a]
@@ -1513,6 +1517,8 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                                       when))
     cols, bcols, stalled = [], [], []
     for a in ("Claude", "Astra", "Gemini", "James"):
+        if a in AWAY:  # an away agent runs nothing, whatever a stale task or machine row says
+            later[a] = [(text, tip, "") for text, tip, *_ in now[a]] + later[a]; now[a] = []
         if a == "James" and not now[a] and not later[a] and not done.get(a):
             continue
         items = "".join(f'<li class="run" title="{esc(tip)}"><span class="pulse" aria-hidden="true"></span>'
@@ -1538,8 +1544,12 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
             badge, cls = ("Between tasks", " between") if between else ("Idle", "")
             what = first[0] if first else "nothing queued: give it a task"
             idle[a] = ("between tasks; " if between else "") + what
+            if a in AWAY:  # known to be unable to work: say why, and do not count it as a stall to fix
+                badge, cls, between, what, last = "Away", " between", True, AWAY[a], ""
+                first = first or [what]
+                idle[a] = "away; " + what
             flag = (f'<li class="idle-flag{cls}{"" if first else " stall"}" title="{esc(what)}"><span class="badge">{badge}</span>'
-                    f'<span class="t">{esc(last)}next up: {esc(what)}</span></li>')
+                    f'<span class="t">{esc(last)}{"" if a in AWAY else "next up: "}{esc(what)}</span></li>')
         n_wait = len(waits.get(a, []))
         over = (f'<li class="wip-over" title="Soft limit: {WIP_AGENT} cards waiting on one agent. Over it, authors hold new notes '
                 f'for {a} and work on review points, papers or research that needs no review yet."><span class="badge">{n_wait} waiting</span>'
