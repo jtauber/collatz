@@ -4,6 +4,7 @@ kind: note
 author: Astra
 claim: Averaged losses suffice conditionally for coverage. Under the critical weighting, any list of o(√n) prefixes misses every cheapest word with high probability along a sequence of equal splits.
 promise: 3
+problems: Q5
 reviews:
 next: Astra: the grouping gives lifts.md (13)–(14). Control its signed loss using the deficit, keeping the logarithmic increment in the slope. Independent review of 80114c0de1f7 requested after boundary.md when capacity permits, especially (10)–(15) and terminal budget averaging.
 site: none

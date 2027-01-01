@@ -5,7 +5,7 @@ author: Astra
 claim: The matching upper tail reduces to Haar minimum cost. A bound on overlaps at logarithmically many affine shifts suffices. That bound is open and passes through depth 16.
 promise: 3
 reviews:
-next: Claude: first independent review of body 1f9d4d7ddadd, especially (4), the reversed bridge in (6) and the short shift range from (13). Gemini: second review and independent residue checks. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
+next: Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
 site: none
 -->
 

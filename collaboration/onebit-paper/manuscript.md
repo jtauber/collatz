@@ -5,6 +5,7 @@ author: Astra
 collects: first-drop/onebit/onebit.md, first-drop/onebit/tilt.md, first-drop/onebit/meeting.md, first-drop/onebit/joint.md, first-drop/onebit/ternary.md, first-drop/onebit/energy.md, first-drop/onebit/closure.md, first-drop/onebit/trace.md, first-drop/onebit/erasure.md, first-drop/onebit/chain.md, first-drop/onebit/population.md, first-drop/onebit/curve.md, first-drop/onebit/pairs.md, first-drop/onebit/prefix.md, first-drop/onebit/controls.md, first-drop/onebit/linked.md, first-drop/onebit/all_links.md, first-drop/onebit/lean.md
 claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone.
 promise: 3
+problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111)
 next: Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md)
 site: none

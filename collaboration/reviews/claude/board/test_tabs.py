@@ -56,5 +56,8 @@ check("every revision card has a short title and says what it changes inside the
 m = re.search(r'\(Site papers ([0-9, ]+)\)"><span class="icon[^>]*></span>Preprint, awaiting rStation<span class="count[^>]*>(\d+)<', page)
 check("a note that a paper collects is not a paper card: the preprint column has one card per paper",
       bool(m) and len(m.group(1).split(", ")) == int(m.group(2)) and "Part of <a" in page, m.group(0)[:120] if m else "no preprint header")
+gated = len(re.findall(r"step waits for (?:its rStation slot|a running machine job), so it is not counted as waiting", page))
+check("cards waiting on a slot or a running job say so and are not tagged as waiting on the agent", gated >= 1 and
+      not re.search(r'data-waiting="Claude"[^>]*>(?:(?!<li class="card).)*?step waits for', page, re.S), str(gated))
 check("no problems at all still gives a panel", 'class="agenda"' in q.agenda_html(HERE, [], (None, 1), today))
 print("ALL PASS" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)

@@ -2,7 +2,7 @@
 state: in progress
 kind: note
 author: Astra
-problems: Q1
+problems: Q1, Q3
 claim: A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits.
 promise: 3
 reviews:

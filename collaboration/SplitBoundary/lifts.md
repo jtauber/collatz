@@ -4,6 +4,7 @@ kind: note
 author: Astra
 claim: Five patterns of cost increases give a drift test for the full upper tail. Every unit cell has a descendant within a bounded distance where all three lifts cost just one more.
 promise: 3
+problems: Q5
 reviews:
 next: Astra: prove (3) after averaging over bounded blocks in high tails, using (10). Hold 53eb10cbe846 for independent review after windows.md when capacity permits, especially inheritance, (4a)–(5) and (8)–(14).
 site: none

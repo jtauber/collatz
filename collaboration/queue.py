@@ -23,7 +23,8 @@ tractability, last_investigated, why, obstacle, next); problems/README.md has th
 QUEUE.md show them near the top, in the order the agenda picks them, with the notes that link to each
 and how long since each was last investigated. A problem is no card: it has no stage, promise, reviewer
 or place in any limit. The slot shown as due comes from the last **Research k/4.** marker in an hourly
-Astra row of LOG*.md; building the board never advances it.
+Astra row of LOG*.md; building the board never advances it. For frozen notes or notes another
+agent is editing, queue.json's problem_links maps note paths to additional lists of problem IDs.
 
 Soft limits (James, 1 January 2027) keep the queue moving. At most WIP_AGENT cards should wait on one
 agent, and each column in WIP_STAGE has its own limit. Going over blocks nothing: the board shows the
@@ -351,7 +352,7 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
         return "", "", False
     for row in machine:  # a running job in MACHINE.md whose title (its bold part) names one of the note's work folders
         if any(w.lower() in row["title"].lower() for w in e.get("work", [])):
-            e["active_job"] = row["job"]
+            e["active_job"], e["active_job_agent"] = row["job"], row["agent"]
             e["active_doing"] = doing(row["title"], "running")
             return short(row["job"], 90), row["agent"], False
     if re.search(r"\brunning\b", e["next"], re.I):
@@ -513,16 +514,26 @@ def read_agenda(root: Path) -> tuple[list[dict], list[str]]:
     return qs, issues
 
 
-def link_agenda(qs: list[dict], entries: list[dict]) -> list[str]:
+def link_agenda(qs: list[dict], entries: list[dict], extra: dict | None = None) -> list[str]:
     """Attach to each problem the notes whose headers (or queue.json entries) name it, and report links to
     problems that do not exist. A note keeps its link at every stage, published or not."""
     by_id, issues = {q["id"]: q for q in qs}, []
+    pending = dict(extra or {})
     for e in entries:
+        # A checksummed note cannot carry a new header. Keep its extra links in the registry.
+        for path in e["paths"]:
+            if path in pending:
+                more = pending.pop(path)
+                if not isinstance(more, list) or not all(isinstance(q, str) for q in more):
+                    issues.append(f"queue.json problem_links: {path} needs a list of problem IDs")
+                    continue
+                e["problems"] = list(dict.fromkeys([*(e.get("problems") or []), *more]))
         for qid in dict.fromkeys(e.get("problems") or []):
             if qid in by_id:
                 by_id[qid]["notes"].append(e)
             else:
                 issues.append(f"{e['paths'][0]}: its problems: line names {qid}, and there is no problems/{qid}.md")
+    issues.extend(f"queue.json problem_links: no note for {p}" for p in pending)
     return issues
 
 
@@ -573,9 +584,21 @@ def q_status(q: dict, today) -> str:
             + q_age(q, today)[0][0].upper() + q_age(q, today)[0][1:])
 
 
+def agenda_note_path(root: Path, e: dict, *, local_board: bool = False) -> str:
+    """Prefer a folder's namesake note. The local server only serves collaboration/."""
+    path = e["paths"][0]
+    if local_board and path.startswith("../") and e.get("committed") == "yes":
+        return note_url(e, path)
+    if path.endswith("/"):
+        main_note = path + Path(path).name + ".md"
+        if (root / main_note).is_file():
+            return main_note
+    return path
+
+
 def note_title(root: Path, e: dict) -> str:
     """A note's own title: its first heading, or else its path."""
-    f = root / e["paths"][0]
+    f = root / agenda_note_path(root, e)
     if f.is_dir():
         f = next((x for x in sorted(f.glob("*.md")) if x.name not in ("README.md",)), f / "README.md")
     if f.is_file():
@@ -608,7 +631,7 @@ def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -
         if q["obstacle"]:
             out += [f"- **Obstacle:** {q['obstacle']}"]
         out += ["- **Related work:** " + (" · ".join(
-            f"[{note_title(root, e)}]({e['paths'][0]}) ({SHORT.get(e.get('stage', ''), e['state']).lower()})" for e in q["notes"]) or "no note links to it yet"), ""]
+            f"[{note_title(root, e)}]({agenda_note_path(root, e)}) ({SHORT.get(e.get('stage', ''), e['state']).lower()})" for e in q["notes"]) or "no note links to it yet"), ""]
     if resolved:
         out += ["Resolved: " + " · ".join(f"[{q['id']} · {q['title']}]({q['path']})" for q in resolved) + ".", ""]
     if not qs:
@@ -642,7 +665,7 @@ def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today)
                  f'<span class="qrate">Importance {rate(q["importance"])}</span><span class="qrate">Tractability {rate(q["tractability"])}</span>'
                  f'<span class="qage{" quiet" if quiet else ""}">{esc(age[0].upper() + age[1:])}{" · due for an attempt" if quiet else ""}</span>')
         related = ('<ul class="qrel">' + "".join(
-            f'<li><a href="{esc(e["paths"][0])}">{esc(note_title(root, e))}</a> '
+            f'<li><a href="{esc(agenda_note_path(root, e, local_board=True))}">{esc(note_title(root, e))}</a> '
             f'<span class="qstage">{esc(SHORT.get(e.get("stage", ""), e["state"]))}</span></li>' for e in q["notes"]) + "</ul>") if q["notes"] else " No note links to it yet."
         fix = f'<p class="qfix">Header needs fixing: {esc("; ".join(q["bad"]))}.</p>' if q["bad"] else ""
         items.append(f'<li class="q {q["state"]}" id="{esc(q["id"])}"><p class="qhead"><span class="did">{esc(q["id"])}</span>'
@@ -775,7 +798,7 @@ def main() -> None:
 
     today = datetime.now(timezone.utc).date()
     agenda, agenda_issues = read_agenda(HERE)
-    agenda_issues += link_agenda(agenda, entries)
+    agenda_issues += link_agenda(agenda, entries, data.get("problem_links"))
     slot = research_slot(HERE)
     q_titles = {q["id"]: q for q in agenda}
     for e in entries:
@@ -955,6 +978,12 @@ def main() -> None:
                         f"{e['next'] or ''} | {e['waiting'] or '–'} | {e['committed']} | {site} |")
         body.append("")
     order = [k for k, _, _ in sections]
+    # Not work in progress: a bundle waiting for its rStation slot, or an audit whose machine job is running.
+    # Such a card waits on the clock or the machine, so it does not count against the agent's soft limit.
+    for e in entries:
+        slot_wait = bool(e.get("queue_pos")) and e["waiting"] == "Claude"  # Claude submits; the platform sets the time
+        if e["waiting"] and "stage" in e and (slot_wait or e.get("active_job_agent") == e["waiting"]):
+            e["gated"], e["waiting"] = (e["waiting"], "its rStation slot" if slot_wait else "a running machine job"), ""
     waits = {a: sorted((e for e in entries if e["waiting"] == a and "stage" in e),
                        key=lambda e: (order.index(e["stage"]), promise(e), e["paths"][0]))
              for a in [*AGENTS, "either reviewer"]}
@@ -1347,6 +1376,8 @@ def card(e: dict, stage: str) -> str:
         meta.append(f'<span class="warn">Not committed{"" if e["committed"] == "no" else ": " + esc(e["committed"])}</span>')
     if e["site"] not in ("none", ""):
         meta.append("On the site: " + site_link(e["site"]))
+    if e.get("gated"):
+        meta.append(f"{esc(e['gated'][0])}'s step waits for {esc(e['gated'][1])}, so it is not counted as waiting")
     if e.get("collects"):
         meta.append("Collects " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["collects"]))
     if e.get("in_paper"):
@@ -1617,7 +1648,8 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
             + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
             f'proposed by a reviewer and not yet confirmed by the author.{heads_note}</p>'
-            f'<p class="legend"><b>Soft limits.</b> At most {WIP_AGENT} cards waiting on one agent; at most '
+            f'<p class="legend"><b>Soft limits.</b> At most {WIP_AGENT} cards waiting on one agent (a bundle waiting for its rStation slot and an '
+            f'audit whose machine job is running are not counted); at most '
             + ", ".join(f"{n} in {esc(SHORT[k])}" for k, n in WIP_STAGE.items())
             + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
             f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '

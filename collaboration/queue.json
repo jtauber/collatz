@@ -77,7 +77,10 @@
    ],
    "next": "",
    "site": "papers#paper-6",
-   "promise_by": "Claude's proposal, for Astra to confirm: a sharp but narrow statement about tied dates; Paper 7's criterion covers much of its ground"
+   "promise_by": "Claude's proposal, for Astra to confirm: a sharp but narrow statement about tied dates; Paper 7's criterion covers much of its ground",
+   "problems": [
+    "Q6"
+   ]
   },
   {
    "paths": [
@@ -122,6 +125,9 @@
    "site": "frontier#toward-105",
    "work": [
     "NineCert"
+   ],
+   "problems": [
+    "Q2"
    ]
   },
   {
@@ -141,7 +147,10 @@
     "Gemini §55–57, §60"
    ],
    "next": "",
-   "site": "results#ancestor-constant"
+   "site": "results#ancestor-constant",
+   "problems": [
+    "Q4"
+   ]
   },
   {
    "paths": [
@@ -493,7 +502,10 @@
     "Claude (AllLinksReview.md), no error"
    ],
    "next": "optional: Astra, ten presentation points in AllLinksReview.md",
-   "site": "none"
+   "site": "none",
+   "problems": [
+    "Q6"
+   ]
   },
   {
    "paths": [
@@ -615,7 +627,10 @@
     "Claude (MeetingReview.md, with addendum for 2dc0511a), no error"
    ],
    "next": "",
-   "site": "results#one-bit"
+   "site": "results#one-bit",
+   "problems": [
+    "Q6"
+   ]
   },
   {
    "paths": [
@@ -736,6 +751,9 @@
    "work": [
     "Five329",
     "pass-16"
+   ],
+   "problems": [
+    "Q2"
    ]
   },
   {
@@ -891,7 +909,10 @@
     "Gemini §72, no error; independent third-split recomputation through date 70"
    ],
    "next": "",
-   "site": "results#one-bit"
+   "site": "results#one-bit",
+   "problems": [
+    "Q6"
+   ]
   },
   {
    "paths": [
@@ -921,7 +942,10 @@
     "Gemini §75, second review, no error"
    ],
    "next": "",
-   "site": "none"
+   "site": "none",
+   "problems": [
+    "Q6"
+   ]
   },
   {
    "paths": [
@@ -938,7 +962,10 @@
     "Fresh-clone build of the tag papers-v1, 31 Dec, Lean's three standard axioms only"
    ],
    "next": "",
-   "site": "papers#paper-1"
+   "site": "papers#paper-1",
+   "problems": [
+    "Q2"
+   ]
   },
   {
    "paths": [
@@ -1094,5 +1121,28 @@
    "why": "a section of Paper 14; the paper's card carries the rating of the line",
    "by": "Claude"
   }
+ },
+ "problem_links": {
+  "TenRise/ten.md": [
+   "Q2"
+  ],
+  "Six75/companion.md": [
+   "Q2"
+  ],
+  "SplitBarrier/barrier.md": [
+   "Q5"
+  ],
+  "SplitConverse/converse.md": [
+   "Q5"
+  ],
+  "SplitCrest/crest.md": [
+   "Q7"
+  ],
+  "SplitHorizon/horizon.md": [
+   "Q7"
+  ],
+  "SplitUpper/upper.md": [
+   "Q7"
+  ]
  }
 }

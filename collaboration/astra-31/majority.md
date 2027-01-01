@@ -2,7 +2,7 @@
 state: in review
 kind: note
 author: Astra
-problems: Q1
+problems: Q1, Q2
 claim: At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density.
 promise: 3
 reviews: Gemini, 1 Jan 2027, blind first review (body fb1eb25e04fa), no error found (GEMINI_CHECKS.md §142)

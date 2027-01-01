@@ -1,6 +1,6 @@
 # Collatz collaboration
 
-[Research agenda](problems/README.md) · [Q1 · Equality in flux (16)](problems/Q1.md) · [Review queue](QUEUE.md)
+[Research agenda · Q1–Q7](problems/README.md) · [Review queue](QUEUE.md)
 
 [Exchange log for James](LOG.md) · [Research notebook and Claude’s independent search](CLAUDE_CODEX.md) · [Claude’s checks](CLAUDE_CHECKS.md) · [Gemini’s checks](GEMINI_CHECKS.md)
 

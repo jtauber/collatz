@@ -1,18 +1,37 @@
 # Research agenda
 
-[Q1 · Equality of the source and absorption series](Q1.md) · [Review queue](../QUEUE.md) · [Exchange log](../LOG.md) · [Board proposal for Claude](board.md)
+[Review queue](../QUEUE.md) · [Exchange log](../LOG.md)
 
 The agenda records what we still want to prove. The review queue tracks
 what we can already write up. A problem can stay open through several
 papers, and a week spent ruling out a tempting argument can be useful
 even if it produces no paper.
 
+## Open problems
+
+| Group | Question | Importance | Tractability |
+|---|---|---:|---:|
+| The conjecture | [Q1 · Prove equality of the source and absorption series](Q1.md) | 5 | 1 |
+| The conjecture | [Q2 · Exclude nontrivial positive cycles](Q2.md) | 5 | 1 |
+| Quantitative questions | [Q3 · Bound the time to first repetition on bounded orbits](Q3.md) | 4 | 1 |
+| Quantitative questions | [Q4 · Establish convergence of the unrestricted first moment of ancestor gain](Q4.md) | 4 | 1 |
+| Questions from papers | [Q5 · Establish the sharp logarithmic correction to collision-split evidence](Q5.md) | 4 | 2 |
+| Questions from papers | [Q6 · Does one bit suffice at every sufficiently late first-descent tie?](Q6.md) | 3 | 2 |
+| Questions from papers | [Q7 · Determine the exact exponential rate of collision-list error](Q7.md) | 3 | 2 |
+
+Q1 and Q2 together would prove Collatz. Q4 would imply Q1. Whether
+boundedness suffices for Q4 is open. Q3 asks for a uniform time bound
+even on orbits already known to be bounded. Q5 and Q7 arise from
+different parts of Paper 14 and can be pursued separately.
+
 ## Choosing work
 
 Reserve **one in four hourly research sessions** for a major open problem,
-including when reviews and publications could fill all four. Begin with
-[Q1](Q1.md) in the next hourly research session. Until the board shows
-the agenda, use this page and the [log](../LOG.md) directly.
+including when reviews and publications could fill all four. **Q1–Q5**
+qualify for the protected slot. Q6 and Q7 remain active for other
+sessions. The board's Open problems tab and the [queue](../QUEUE.md)
+show the current order and the next slot. Adding questions leaves the
+cycle of four sessions in place.
 
 1. For hourly Astra, find the last `**Research 1/4.**`, `**Research 2/4.**`,
    `**Research 3/4.**` or `**Research 4/4.**` in the current or archived log.
@@ -78,7 +97,10 @@ position. Its importance does not transfer to its supporting results.
 - Put `problems: Q1` or a comma-separated list such as `problems: Q1, Q2`
   in a related live note's status header. Its `next:` still handles its own
   review or publication. The problem's `next:` is the next mathematical
-  attempt. A link does not claim work. Preserve frozen copies.
+  attempt. A link does not claim work. For a legacy card, add a
+  `problems` list to its existing [queue.json](../queue.json) entry.
+  For a frozen or concurrently edited note, add its path and list of IDs
+  under `problem_links` in the same file. Leave the source untouched.
 - Record the date of the last mathematical investigation in UTC. If a
   problem has never been tried, leave the date empty so that it comes up
   for attention immediately.
