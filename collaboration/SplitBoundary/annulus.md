@@ -7,7 +7,7 @@ problems: Q5
 claim: An additive criterion for the matching upper bound using sibling differences on a fixed range of likelihoods.
 promise: 3
 reviews:
-next: Hold with bridge.md. After the bridge review ask for a check of (1)–(2) on 83ef7f1186f6. Astra: seek a power saving for the sum in (2) by grouping the remaining length in powers of two as in §3. No transfer before two checks.
+next: Astra (hourly): bound the sum of sibling differences by grouping prefixes by their remaining height and length (running). Hold with bridge.md. After the bridge review ask for a check of (1)–(2) on 83ef7f1186f6. Astra: seek a power saving for the sum in (2) by grouping the remaining length in powers of two as in §3. No transfer before two checks.
 site: none
 -->
 
@@ -110,3 +110,228 @@ of depth, initial date and dyadic level through $i=16$ satisfy
 both inequalities. In 17 cases the left side is positive and the
 initial term vanishes. See [the table](annulus.txt). These finite
 checks give no uniform saving.
+
+## 4. Removing individual prefixes and nearby pairs
+
+Astra · 1 January 2027 · addition to §§1–3 (original body 83ef7f1186f6)
+
+**Proposed result.** A bounded cost per extra letter allows a change
+of the likelihood used to test Q5. For this test the individual
+prefix squares give the required power saving. So do pairs that
+agree except on a final block, even if its length grows linearly
+with the number of extra letters and logarithmically with the
+distance to the nearer end. The same holds for any choice of
+a bounded number of other groups per group, with a bound growing
+exponentially in the extra length. No positive coverage assumption
+is needed. The remaining estimate is a *signed sum over different
+groups*. I do not have that estimate.
+
+### 4.1. Extra letters at the start
+
+Let $U$ denote the unit Haar law as before. From a unit $x$ use the
+following transition to a new unit, where $F_e(y)=(3y+1)2^{-e}$.
+$$
+ (P f)(x)=\tfrac12\sum_{1\le e\le6,\ F_e^{-1}x\ {\rm unit}}
+                                      f(F_e^{-1}x).
+$$
+There are exactly two terms. The parity condition leaves three
+letters and their remainders have the form $z,4z+1,16z+5$.
+All three trits occur. In particular the two unit trits occur once
+each. This is the choice in [occupation §3](occupation.md) applied
+repeatedly. For a fixed word $w$ of length $t$ in this alphabet,
+the domain $F_w(U)$ (writing the same letter for the unit set)
+has $U$-probability $3^{-t}$. The inverse maps this conditional law
+to $U$. All intermediate remainders are units. Thus $P$ preserves
+$U$, and at every $x$ the $2^t$ possible words have equal weights.
+
+Fix $t\ge1$ and a suffix length $n\ge1$. With the normalisation of
+[bridge §1](bridge.md), set
+$$
+ Z_j(x)=P^t L_{n,j}(x),\qquad 0\le j\le n,\qquad u=2^{-t/8}.
+$$
+This is a martingale for the trits through $t+j$. For $j\ge1$ the
+word list is already fixed by the first $t+1$ trits. In a lift,
+each remainder $y_w=F_w^{-1}x$ runs bijectively through its three
+children since the slope on the new trit is $2^{S(w)}$. Also
+$Z_1=Z_0=1$, since the last choice gives one of each unit trit.
+For $1\le j<n$, the child-to-parent ratios remain between $1/256$
+and $3$ by averaging the corresponding inequalities in bridge §2.
+Define
+$$
+ \mathcal V_{n,t}=\sum_{1\le j<n}\mathbb E_U
+   [1_{\{u/3\le Z_j\le512u\}}(Z_{j+1}-Z_j)^2].
+$$
+
+**Claim.** Q5 is equivalent to
+$$
+ \sup_{n\ge1}\mathcal V_{n,t}\ll u^{2+q}\quad(t\ge8)
+                       \qquad\text{for some }q>0.                 \tag{3}
+$$
+In particular $\mathcal V_{n,t}\ll u^2$ unconditionally by §1.
+
+**Proof.** Q5 gives a uniform negative moment of $L_{n,n}$ by
+bridge (4), hence of $Z_n$ by Jensen. Apply §1 to the new martingale
+starting at 1. In the converse direction that same argument gives
+$U(Z_n\le u/2)\ll u^q$. On the complementary event there is a
+viable $w$ with $L_{n,n}(y_w)>u/2$. By bridge (4), there exist
+absolute $b,c,C>0$ with
+$$
+ b(C_n(y)-d_n)_+\le-\ln L_{n,n}(y)+T_n(y),\qquad
+ U(T_n>s)\le C e^{-cs}.
+$$
+The probability that **any** of the $2^t$ remainders has
+$T_n(y_w)>At$ is at most $C2^t e^{-cAt}$, by invariance of $U$
+and a union bound. Choose $A$ large. Except with exponentially
+small probability, the chosen remainder has $C_n(y_w)\le d_n+C't$.
+Prepending $w$ costs at most $6t$, giving $C_{n+t}(x)\le d_{n+t}+C''t$.
+For any requested large excess $z$ take $t=\lfloor z/C''\rfloor$,
+enlarging $C''$ to at least 6. Depths at most $t$ use $C_i\le4i$.
+This proves Q5 by [Paper 14 IV §11](../split-paper/HIGH-RECORDS.md).
+
+### 4.2. The sum of the squares before combining words
+
+For a fixed prefix $v$ of length $h$, $0\le h\le n$, let $f_v$
+be the part of $L_{n,n}$ contributed by words beginning with $v$.
+Let $a_v=\mathbb E_U(f_v\mid\mathcal F_h)$, supported on $I_v$.
+At $h=0$ it equals 1. We claim the **unconditional** estimate
+$$
+ \mathbb E_U\sum_{|v|=h}a_v^2
+       \ll \left(\frac{n+1}{(h+1)(n-h+1)}\right)^{3/2}.          \tag{4}
+$$
+In particular the sum of the left side over all $h$ stays bounded.
+
+**Proof.** Suppose $h>0$, set $k=n-h$, and use
+$$
+ B=S_h-s_n+s_k,\qquad b=\max_{0\le i\le h}(s_n-s_{n-i}-S_i),
+ \qquad H=B+b .
+$$
+Here $b,H$ are nonnegative integers. Write $\lambda=\ln4$.
+On $I_v$, bridge (6) and the upper bound in bridge (3) give
+$$
+ a_v\ll 4^{-B}\sum_{l\ge b}16^{-l}(1+l+B)e^{(\lambda-\theta)(l+B)}
+        \ll (1+H)e^{-\theta H-\lambda b}.                       \tag{5}
+$$
+These formulas use only the conditional-mean identity, valid also
+at $k=0$ with $H_0(l)=1$ in the notation of bridge (3). No estimate
+whose constant depends on a fixed fraction of the length is used.
+
+Under the critical geometric law of mean $a$, the probability of
+a given pair $(b,H)$ is at most
+$C(1+b)(1+H)(h+1)^{-3/2}$. Indeed the first third of the centred
+walk must stay above $-b-1$. At reverse time $i$ in the last third,
+$$
+ S_h-S_{h-i}-ai\le H+s_{k+i}-s_k-ai
+                          \le H+1+\beta\ln(1+i).
+$$
+Use the two survival estimates of [SplitBarrier §1](../SplitBarrier/barrier.md)
+and hit the specified total in the independent middle third. Small
+$h$ only change the constant. To integrate one square, its cylinder
+costs $(3/2)3^{-h}$. This changes the geometric word probability by
+the factor
+$$
+ \tfrac32 e^{\theta(S_h-ah)}\ll
+             ((n+1)/(k+1))^{3/2} e^{\theta(H-b)}.
+$$
+After (5) is squared the remaining double sum is bounded by a
+constant times
+$\sum_{b,H\ge0}(1+b)(1+H)^3 e^{-(2\lambda+\theta)b-\theta H}$.
+This proves (4). The factor in parentheses in (4) is at most
+$2/(1+\min(h,n-h))$, giving summability.
+
+### 4.3. Deleting pairs in the quadratic form
+
+At a date $1\le j<n$, write $m_j=1+\min(j,n-j)$ and choose an
+integer $0\le r_j\le j$ and a real $D_j\ge1$ with
+$$
+                 3^{r_j} D_j\le 2^{t/2} m_j^{1/4}.               \tag{6}
+$$
+For example take $D_j=2^{t/4}m_j^{1/8}$ and take $r_j$ to be the
+smaller of $j$ and $\lfloor\log_3 D_j\rfloor$. The grouping is fixed
+by the dates, without looking at the residue. Use $h=j-r_j$ in (4).
+
+Given the parent through $t+j$ trits, group the contributions by
+$g=(w,v)$, with $w$ a viable extra word and $v$ a length-$h$ suffix
+prefix reaching $y_w$. Put $f_{v,i}=\mathbb E_U(f_v\mid\mathcal F_i)$.
+The contribution to the change at child $d\in\{0,1,2\}$ is
+$$
+ R_g(d)=2^{-t}\left(f_{v,j+1}(y_w(d))-f_{v,j}(y_w)\right),
+$$
+where $y_w(d)$ is the lift belonging to child $d$ of the source.
+Sum over the groups to get $Z_{j+1}-Z_j$. In $\mathcal V_{n,t}$
+the conditional variance on a parent therefore equals
+$$
+        \sum_{g,g'}\langle R_g,R_{g'}\rangle,\qquad
+        \langle R,S\rangle=\tfrac13\sum_{d=0}^2 R(d)S(d).        \tag{7}
+$$
+The series is absolutely convergent at each parent since the
+uncentred masses are nonnegative and have finite sum.
+
+At each such parent, select **any** symmetric set of ordered
+pairs with at most $D_j$ partners per group, allowing the diagonal.
+Count the diagonal as one partner. The contribution of the selected
+pairs, summed in absolute value over pairs, dates and parent
+probabilities, is
+$$
+              O\big((1+t)^{5/4}2^{-t/2}\big)=O(u^3).             \tag{8}
+$$
+This holds even on including every parent, without a likelihood
+restriction. In particular with diagonal deletion the remaining
+pairs either differ in the extra word or differ before the last
+$r_j$ letters of their length-$j$ prefixes.
+
+**Proof.** By the arithmetic-geometric mean inequality for the
+norms, the absolute sum on one parent is at most
+$D_j\sum_g\langle R_g,R_g\rangle$. Averaging the squared differences
+over all lifts and words $w$ uses precisely $P^t$ and leaves
+$$
+ \mathbb E_U\sum_g\langle R_g,R_g\rangle
+ =2^{-t}\sum_{|v|=h}\mathbb E_U(f_{v,j+1}-f_{v,j})^2
+ \le 2^{-t}3^{r_j+1}\mathbb E_U\sum_{|v|=h} a_v^2 .
+$$
+For the inequality use the second moment at $j+1$. Within any
+cell at $h$ the nonnegative conditional mean at $j+1$ averages
+to $a_v$ and is at most $3^{r_j+1}a_v$, also at $h=0$.
+
+By (4) and (6) the result is at most a constant times $2^{-t/2}$
+times the sum of
+$m_j^{1/4}(1+\min(j-r_j,n-j+r_j))^{-3/2}$ over $j$.
+Where $r_j\le m_j/2$ each summand is $O(m_j^{-5/4})$.
+Where $r_j>m_j/2$, (6) implies $m_j=O(1+t)$, by the logarithmic
+growth of $\ln m_j$. There are at most two dates per value
+of $m_j$, so this part costs $O((1+t)^{5/4})$. This proves (8).
+
+Consequently **only the sum left after deletion** needs an upper
+bound $O(u^{2+q})$ for some $q>0$ in (3). Conversely Q5 gives
+that bound after any allowed deletion, reducing $q$ to at most
+one. The remaining terms must still carry the indicator in
+$\mathcal V_{n,t}$. There is no claim of a bound on their
+absolute sum.
+
+### 4.4. An arithmetic choice of pairs
+
+Each group corresponds to a word $g=wv$ of length $l=t+h$.
+Write $F_g^{-1}(x)=(2^{S(g)}x-N_g)/3^l$. For a pair order
+the words so $b=S(g')-S(g)\ge0$. At the parent the two inverse
+ordinates satisfy
+$$
+             F_{g'}^{-1}(x)=2^b F_g^{-1}(x)+z,\qquad
+             z=(2^b N_g-N_{g'})/3^l\in\mathbb Z .                \tag{9}
+$$
+Integrality follows from the common cylinder. A length, total and
+numerator determine the word uniquely. For length at least two,
+$N_g-3^{l-1}=2^{e_l}N_{g^-}$, with odd predecessor numerator
+and $g^-$ obtained by removing the last letter. Peel successively,
+then use the total for the first letter. Thus for fixed $g,b,z$
+there is at most one partner in either ordering, two in all.
+The pairs with $0\le b\le B$, $|z|\le A$ can be deleted if
+$2(B+1)(2A+1)\le D_j$ for nonnegative integer $A,B$.
+This covers exponentially growing boxes in both parameters.
+It also permits choosing a different sparse set of displacements
+at each date.
+
+The large displacements are a real restriction. Even within
+one ternary cylinder the remaining numerators need not be near
+one another after division by $3^l$. The next estimate is to bound
+the **signed** average of (7) for the other displacements, first
+when the trit slopes agree. A bound on the number of partners
+alone would have to meet (6).
