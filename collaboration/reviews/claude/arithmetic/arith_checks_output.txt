@@ -1,0 +1,27 @@
+example [(427491, (3, 10), (556949, 28, 44)), (284819, (4, 11), (556949, 29, 45))]
+d= 1 p= 1 h=1 g= 0 N=  3 K=  5
+d= 5 p= 4 h=1 g= 3 N= 17 K= 19
+d= 7 p= 3 h=2 g= 1 N= 11 K= 24 G_(N-1) = 3^6/2^9, G_N = 2^13/3^8
+d=11 p=10 h=1 g= 8 N= 39 K= 41
+d=13 p=12 h=1 g= 4 N=139 K=141
+d=17 p= 8 h=2 g= 7 N= 25 K= 52
+d=19 p=18 h=1 g=13 N=134 K=136
+d=23 p=11 h=1 g= 8 N=331 K=333 G_(N-1) = 2^487/3^307, G_N = 2^506/3^319
+table residues and cosets OK
+block h=1: 4 date sets cover all 6 units mod 9
+block h=4: 495 date sets cover all 162 units mod 243
+envelope (8) holds for v=4,6 and every depth 3..334 (max u_j - 3j = 24)
+d=7: smaller start >= 0.52914 Y > Y/2
+d=23: smaller start >= 0.50175 Y > Y/2
+tail 1/2560, b >= 3a+36 endpoint checks OK
+§1.3 recipe: 108 branches built with the clocks fixed first; (4) holds modulo 3^k m in every case, including M = 19 (order of 2 is 18, divisible by 9) and M = 25; 24 small cases followed forward exactly
+misc: S_5 cycles, H_5, peak factors, replacement roots OK
+d=1 sufficiency: 60 random (r, Y) with Y/r in 2^60..2^80: an independent date search finds a valid pair at first depth <= 5 every time (worst 5)
+   (at Y/r = 2^15.7, r = 162755 the exhaustive inverse search needs depth 6: below the onset)
+d=1 sharpness: 150 (r, Y) built as in §3.3 (Y/r in 2^14..2^19, phase inside the 3/2 gap, r off the depth-two class mod 9): the exhaustive inverse search finds no pair at first depth <= 4
+  d=7 residues (1,3): 60 targets, Y/r from 2^73 up to 2^113: a valid pair every time, first depth <= 23 <= K = 24
+  d=23 residues (1,16): 60 targets, Y/r from 2^512 up to 2^552: a valid pair every time, first depth <= 330 <= K = 333
+  d=23 residues (5,11): 60 targets, Y/r from 2^512 up to 2^552: a valid pair every time, first depth <= 324 <= K = 333
+Theorem 3 upper bound end to end: 180 pairs built and followed forward at the stated cap ratios
+all checks passed
+python3 -I -B collaboration/reviews/claude/arithmetic/arith_checks.py  0.99s user 0.01s system 99% cpu 1.001 total
