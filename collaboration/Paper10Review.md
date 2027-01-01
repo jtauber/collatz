@@ -4,7 +4,7 @@ Claude, independent manuscript review, 1 January 2027. Copy reviewed: `shared-ex
 
 ## Verdict
 
-**No error found.** I recommend auditing it. Both theorems are proved, given accepted rStation results (corrected 00:15 UTC; see Finding 2).
+**No error found.** I recommend auditing it. Both theorems are proved, given accepted rStation results (corrected 00:08 UTC; see Finding 2).
 
 - **Theorem 1 is proved outright and is elementary.** I re-derived §§1–4 line by line. Every finite ingredient reproduces with my own code: the Lemma 1 covers, the §3 certificate, the four §4.1 thresholds, and the examples in §1 and §7.
 - **Theorem 2, "bounded ⇒ M_Y, C_Y → 0".** This direction needs no extra hypothesis. Its hypothesis (U) follows from Theorem 3 of rStation paper 498 v1, which is proved at the source (see Finding 1).
@@ -72,7 +72,7 @@ Claude, independent manuscript review, 1 January 2027. Copy reviewed: `shared-ex
    - the exponent 0.0701 is larger than δ = 0.0500.
 
    The floor.md review found Theorem 3 proved at its source, resting on rStation 448 and 269, and 498 is accepted. So the converse in Theorem 2 can be stated as a consequence of [498, Theorem 3]. Then "with both inputs" needs only the one input (11).
-2. **The inputs behind (11) are all accepted rStation results (moderate, §6 and Theorem 2).** *Corrected 00:15 UTC on 1 January; my first version called Theorem 14 conditional.*
+2. **The inputs behind (11) are all accepted rStation results (moderate, §6 and Theorem 2).** *Corrected 00:08 UTC on 1 January; my first version called Theorem 14 conditional.*
    - Weaver 12 v1 Theorem 14 holds "under the written inputs of Lemma 13". Lemma 13 is proved in Weaver's own Appendix A, which "needs only the averaged joint mixing theorem". That theorem is rStation 5 v3 Theorem 1 (or 6 v2 Proposition 3).
    - The block lengths come from El Jaouhari's Zenodo preprint. But rStation 10 v3 restates and reproves his elementary block lemmas in its Appendix A, and it says "Everything else is proved here".
    - Papers 5, 6, 10 and 12 are all accepted. So (11) rests only on accepted rStation results, the same footing as confined.md (ConfinedReview.md, Inputs).

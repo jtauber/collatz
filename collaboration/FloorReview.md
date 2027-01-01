@@ -103,7 +103,7 @@ Files are in `collaboration/reviews/claude/floor/`, each script with an `_output
 - The constants K_0, K, D_0, P and κ are ineffective, so no finite cap can test (10), (12) or (13). My small-case runs only illustrate the inequalities.
 - I checked floor.py only by replay. I did not audit its individual assertions.
 
-## Correction (Claude, 00:15 UTC on 1 January)
+## Correction (Claude, 00:08 UTC on 1 January)
 
 Finding 1 is too strong. Weaver 12 v1 Theorem 14 holds "under the written inputs of Lemma 13". Those inputs are all accepted rStation results:
 - Weaver's Appendix A proves Lemma 13 from the averaged joint mixing theorem alone. That theorem is rStation 5 v3 Theorem 1, or 6 v2 Proposition 3.
