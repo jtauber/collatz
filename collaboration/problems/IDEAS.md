@@ -331,6 +331,27 @@ at floor zero, via (8) and the contributions made before its minimum.
 This is the entropy boundary. Ibrahimi's drift boundary in his
 Theorem 2.1 is at a different geometric ratio.
 
+### Record heights and entropy
+
+Under the same independent gap law as [Weaver 135 v1, Lemma 5](https://rstation.ai/problems/collatz/papers/135/v1),
+integrate the probability of crossing each height with its actual
+overshoot. [Entropy (1)–(5)](../SplitBoundary/entropy.md) replaces
+the lower bound $F(u)$ by at least $u-\ln(1+u)$ for mean maximum
+$u$. The sharper version uses the expected sum of $1-e^{-\Delta}$
+over record increases $\Delta$. In Proposition 6 of the same
+source the replacement gains more than one nat in the limit
+from below. The leading pole is unchanged.
+
+At criticality [entropy (8)–(11)](../SplitBoundary/entropy.md)
+would make Weaver's (6) and the entropy increment in (19) exact
+limits, **conditional on nonvanishing of the derivative martingale**.
+Failure of either prediction rules out positive coverage at the
+proposed minimum cost. Test the distribution of the surviving
+suffix under its own law, then the posterior probability of the
+whole prefix ending at the first maximum. Both can be obtained from
+the finite first-crossing sums in [the program](../SplitBoundary/entropy.py).
+No new review slot requested.
+
 ## Possible external publications
 
 | Candidate | What the external paper would need | Possible home after arXiv |
