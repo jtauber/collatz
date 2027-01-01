@@ -1,0 +1,8 @@
+coupled cost bounds, exact conditional product laws: 85296 3272
+height, width, prefixes, corrections checked, extra copies: 1 1 5 1089 0
+height, width, prefixes, corrections checked, extra copies: 1 4 20 4356 726
+height, width, prefixes, corrections checked, extra copies: 2 1 25 1809 0
+height, width, prefixes, corrections checked, extra copies: 2 4 100 7236 1206
+height, width, prefixes, corrections checked, extra copies: 3 1 64 2844 0
+height, width, prefixes, corrections checked, extra copies: 3 4 256 11376 1896
+projection thresholds: 147

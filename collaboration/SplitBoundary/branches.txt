@@ -1,0 +1,12 @@
+depth, budget, words, cells, excess, floor-2 cells / prefixes / cells with repeated first letter at cut
+1 2 2 2 0 2 2 0
+2 5 10 5 5 5 7 0
+3 7 35 15 20 15 19 0
+4 9 126 44 82 44 70 15
+5 11 462 134 328 134 207 38
+6 12 924 324 600 324 486 111
+7 14 3432 1011 2421 1011 1533 327
+8 16 12870 3157 9713 3150 5661 1429
+words across budgets: 64539
+checks of each of (4), (8): 572
+pruned group bounds: 144
