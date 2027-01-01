@@ -1,0 +1,53 @@
+y* = 1.6417941208  alpha = 0.1136632401  q* = 1.3550907472  Gamma = 3/q* = 2.213874
+
+-- Part IV §9: constants
+PASS  d_2 = alpha and d_q = 0   d_q = -4.4e-16
+PASS  abstract: 2.21 < 3/q*
+PASS  1/2 < q*/2 < 1, so the interval 1/2 < s < q*/2 is not empty   q*/2 = 0.677545
+PASS  gamma_2 = 3*2/(2q) equals Gamma
+PASS  exponent in the retained sum: -3/2 - (v-q)*3/(2q) = -3v/(2q) at v = 2, 3, 5
+
+-- Part IV §9: the count m_L and (26)
+PASS  B_60 < 20 < B_61, so m_20 = 60   B_60 = 19.9497, B_61 = 20.1153
+PASS  the first expression in (26) at L = 20 is about 92   91.78
+PASS  Gamma log2(alpha)/alpha is about -61.1   -61.104
+   L, m_L, root x of B_x = L, x - [(L - Gamma log2 L)/alpha + Gamma log2(alpha)/alpha]  (data; tends to 0)
+PASS     m_L = floor(root) at L = 20   m_L = 60, x = 60.303, gap = +29.6291
+PASS     m_L = floor(root) at L = 100   m_L = 695, x = 695.834, gap = +6.5512
+PASS     m_L = floor(root) at L = 1000   m_L = 8543, x = 8543.528, gap = +0.8212
+PASS     m_L = floor(root) at L = 10000   m_L = 87659, x = 87659.379, gap = +0.1020
+PASS     m_L = floor(root) at L = 100000   m_L = 879407, x = 879407.312, gap = +0.0123
+PASS     m_L = floor(root) at L = 1000000   m_L = 8797469, x = 8797469.859, gap = +0.0014
+PASS  the gap decreases in absolute value along these L
+PASS  successive B_l differ by at least alpha
+   L, [sum_{l<=m_L}(L - B_l) - (L^2/(2 alpha) - (Gamma/alpha) L log2 L)] / L  (data; (26) says bounded)
+        100  -13.802
+       1000  -29.846
+      10000  -32.926
+     100000  -33.420
+    1000000  -33.493
+   h, [sum_{l<=h} log2(l+1) - h log2(h+1)] / h  (data; tends to -1/ln 2 = -1.4427)
+         10  -0.9344
+        100  -1.3440
+       1000  -1.4279
+      10000  -1.4407
+     100000  -1.4424
+    1000000  -1.4427
+PASS  that ratio stays in [-1.5, 0], so the sum is h log2(h+1) + O(h)
+   j, (j+1)^1.5 * sum_{k=1}^{j} [(k+1)(j-k+1)]^-1.5  (data; the cover needs it bounded)
+         10  3.2602
+        100  4.1057
+       1000  4.2126
+      10000  4.2235
+     100000  4.2246
+    1000000  4.2247
+PASS  the cover sum stays below 5 at these j
+
+-- Part III §8: the start s = min(n-l, max(0, a0*floor(J/a0) - 2*a0))
+PASS  s <= K <= s+l, and s = 0 or K >= s+a0, in all 447277 cases (5 <= l <= 60, seven lengths n each)
+PASS  a fixed date meets at most three starts   most = 3
+PASS  at most floor(n/a0) + 2 starts in all
+PASS  full blocks of l+1 dates number at least (n+1)/(2(l+1)) (same cases)
+   -log2(0.95264249) = 0.069993: (19) needs beta*A above this, with beta not effective
+
+ALL EXACT TESTS PASS
