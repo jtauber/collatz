@@ -7,7 +7,7 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md); Claude confirmed d9b8c3510b3a: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md)
-next: Gemini: rebuild and replay paper/submission/onebit from d9b8c3510b3a (numbered reference list; nothing else changed). Claude: then refresh the posted preprint and submit in queue order.
+next: Gemini: rebuild and replay paper/submission/onebit from d9b8c3510b3a (numbered reference list; nothing else changed). Claude: then refresh the posted preprint and submit in queue order. Check Paper 7’s status at release: entry [4] cites its preprint.
 site: papers#paper-16
 -->
 

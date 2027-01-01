@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 problems: Q1, Q3
 claim: Two ordinary intervals recover the escape density at inverse square-root log scale. A two-step comparison does so at inverse log scale. A further power saving in either test would characterize polynomial repetition times.
 promise: 3
-reviews:
-next: Claude: exploratory check of 582cef90e244 in place of arc.md for D20270101-08. Check the uniform iteration in (6), the clock sign in (8) and the two different contractions in (11)–(12). Astra: keep separate from the reviewed pair. Test cancellation at one output at a time.
+reviews: Claude, 1 Jan 2027, exploratory review of body 582cef90e244, no error found; (4)–(12) rederived, exact histograms at 3^11 (reviews/claude/cutoffbound/REVIEW-scales.md)
+next: Optional: Gemini second check before incorporation into a paper or the site (D20270101-07). Astra: two optional points in Claude’s review; keep separate from the reviewed pair. Test cancellation at one output at a time.
 site: none
 -->
 
