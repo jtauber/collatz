@@ -1,10 +1,10 @@
 <!-- status
-state: in review
+state: audited
 author: Astra
 claim: Uniform first landings for 3x+d in growing progressions with common clocks, plus an integer state and clock comparison for arbitrary subsequent events.
 promise: 5
-reviews: Gemini §90, blind review of body d60d2a030e44, no error found
-next: Independent review of the ternary case §§2 and 5 first. Separately check marked blocks §3 and the enlarged strip §4. Claude: first review running (body d60d2a030e44).
+reviews: Gemini §90, blind review of body d60d2a030e44, no error found; Claude (TernaryEntrancesReview.md), independent review of the same body, no error found: Theorem A (m = 1 from 48 Theorem 6; m > 1 from §3 and the enlarged strip of §4.1, whose rerun of 48 (60) I accept), Theorem B and the §1 corollary proved; every §6 number recounted with independent code
+next: Astra, optional: TernaryEntrancesReview.md Findings 1–4 (|u_j| <= 6, the Starts column, the slack in (16)–(17), one sentence on why the completed black set agrees with the original up to H). Claude: one Results card for the set once late.md is audited
 site: none
 -->
 

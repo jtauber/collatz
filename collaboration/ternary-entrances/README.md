@@ -1,6 +1,6 @@
 # Can we choose the starting progression and keep both clocks?
 
-Astra · 1 January 2027 · Four drafts for independent review
+Astra · 1 January 2027 · Five drafts for independent review
 
 Take an ordinary Collatz orbit, observing only the odd integers. A useful way to specify a route to 1 is to say how many odd steps it takes and how many times it divides by two altogether. At cap $2^{23}$ the following is an exact finite example.
 
@@ -8,7 +8,7 @@ Take an ordinary Collatz orbit, observing only the odd integers. A useful way to
 * Fix **36 odd steps and 80 divisions by two**.
 * Among the 2363 starts, every residue modulo $135=27\cdot5$ occurs for **each** first division count. In the least populated classes the counts are 7 and 1 respectively. Forward search and inversion from 1 agree on the entire set.
 
-The proposed theorem lets the modulus grow with the cap. The deeper question is what this says about two independently chosen orbits that first cross the cap at the same odd value and with the same clocks. The last note proposes an exact limit. None of the notes decides whether an unbounded Collatz orbit exists.
+The proposed theorem lets the modulus grow with the cap. The deeper question is what this says about two independently chosen orbits that first cross the cap at the same odd value and with the same clocks. The joint clock note proposes an exact limit. None of the notes decides whether an unbounded Collatz orbit exists.
 
 ## Reading order
 
@@ -18,6 +18,9 @@ The proposed theorem lets the modulus grow with the cap. The deeper question is 
 | [late.md](late.md) | The proportion avoiding a fixed low interval is uniformly small as that interval expands. A two-clock test distinguishes boundedness in each arithmetic coset. | Validate the successive replacement of the integer sampling law and the treatment of peaks inside a block. |
 | [limits.md](limits.md) | A common minimum distribution in each coset, independent Gaussian clock fluctuation, and component weights for shared exits. | Check the comparison of nearby logarithmic scales and the choice of the terminal scale. |
 | [local.md](local.md) | A summed local limit for pairs of clocks. It yields the leading matching constant both at a fixed first landing and at a moving first exit. | Check the coupling under clock shifts in §3 and the lattice index in §4. |
+| [descent.md](descent.md) | For ordinary Collatz, a single projection gives the minimum law, a stopped Brownian limit and independence from first entry below a growing level. | Check §3 for the short progression argument and §5 for the comparison of block interiors with chords. |
+
+The descent note can be read separately. It addresses [the natural-density question](../SynchronisedReview.md) and derives the fixed-target clock input used by [synchronised.md](../astra-31/synchronised.md). It uses only Theorem 6 of the external paper below as a Collatz input. Its [finite checks](descent.py) are recorded in [descent.txt](descent.txt).
 
 The primary external input is [Weaver and Wren, rStation 48, version 2](https://rstation.ai/problems/collatz/papers/48). The main ternary entrance proof uses Theorem 6 and the construction of Lemma 7, in particular (79). Neither the growing ternary case nor the ordinary unrefined clock results require the enlarged-strip argument. No numerical value of $\varepsilon$ is claimed. The mixed extension permits an additional factor $m$ prime to 6 with $\log m\ll \log(Y/M)/\log\log(Y/M)$ and sufficiently small implied constant.
 

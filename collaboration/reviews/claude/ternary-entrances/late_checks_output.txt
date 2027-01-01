@@ -1,0 +1,17 @@
+gamma = 1/mu + 1/(alpha-1) = 4.118932
+d 1 L 14  sqrt(L) max label prob 0.058   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 1 L 16  sqrt(L) max label prob 0.016   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 1 L 18  sqrt(L) max label prob 0.004   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 1 L 20  sqrt(L) max label prob 0.002   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 1 L 22  sqrt(L) max label prob 0.000   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 5 L 14  sqrt(L) max label prob 0.018   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 5 L 16  sqrt(L) max label prob 0.020   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 5 L 18  sqrt(L) max label prob 0.005   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 5 L 20  sqrt(L) max label prob 0.003   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 5 L 22  sqrt(L) max label prob 0.001   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 7 L 14  sqrt(L) max label prob 0.069   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 7 L 16  sqrt(L) max label prob 0.018   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 7 L 18  sqrt(L) max label prob 0.005   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 7 L 20  sqrt(L) max label prob 0.003   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+d 7 L 22  sqrt(L) max label prob 0.002   sqrt(L) Q(0) 0.0000   sqrt(L) Q(4) 0.00000
+PASS

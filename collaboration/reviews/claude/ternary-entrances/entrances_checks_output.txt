@@ -1,0 +1,57 @@
+(4) endpoint formula and exact endpoint sets: starts 15000
+§2.2 bijection and fiber translates: cases 33
+(8) parity form of beta: words 461
+§3.1 block codes: max |u_j| 6 blocks 2169 max count / C(b,<=2k+1) 13^i 0.061
+§3.2 compensator c = 0.009654
+(7) n  8 m  5  sum_s l1 error 1.180e-01  mass s>3n 3.20e-02
+(7) n 12 m  5  sum_s l1 error 2.828e-02  mass s>3n 1.44e-02
+(7) n 16 m  5  sum_s l1 error 6.815e-03  mass s>3n 6.64e-03
+(7) n 20 m  5  sum_s l1 error 1.642e-03  mass s>3n 3.11e-03
+(7) n 12 m  7  sum_s l1 error 3.604e-03  mass s>3n 1.44e-02
+(7) n 16 m  7  sum_s l1 error 3.240e-04  mass s>3n 6.64e-03
+(7) n 20 m  7  sum_s l1 error 3.394e-05  mass s>3n 3.11e-03
+(7) n 16 m 11  sum_s l1 error 3.694e-04  mass s>3n 6.64e-03
+(7) n 20 m 11  sum_s l1 error 3.476e-05  mass s>3n 3.11e-03
+(7) n 20 m 25  sum_s l1 error 1.643e-03  mass s>3n 3.11e-03
+§4.1 Q 14 m  5 xi  1 black   82 triangles   9  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi  2 black   81 triangles   8  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi  5 black   67 triangles  13  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi  7 black   57 triangles   5  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi 10 black   67 triangles  13  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi 13 black   62 triangles   9  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 14 m  5 xi 22 black   56 triangles   7  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 16 m  7 xi  1 black  100 triangles   7  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi  2 black   99 triangles   7  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi  5 black   80 triangles   5  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi  7 black   82 triangles  10  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi 10 black   80 triangles   5  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi 13 black   85 triangles   8  closest different data log f 4.39 >= log(1/2eps) 3.69
+§4.1 Q 16 m  7 xi 22 black   74 triangles   5  closest different data log f 10.99 >= log(1/2eps) 3.69
+§4.1 Q 13 m 25 xi  1 black   88 triangles   6  closest different data log f 4.39 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi  2 black   88 triangles   6  closest different data log f 4.39 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi  5 black   81 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi  7 black   74 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi 10 black   81 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi 13 black   70 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.22
+§4.1 Q 13 m 25 xi 22 black   75 triangles  11  closest different data log f 4.16 >= log(1/2eps) 3.22
+§4.1 Q 12 m  1 xi  1 black   47 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi  2 black   47 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi  5 black   46 triangles  10  closest different data log f 4.28 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi  7 black   31 triangles   8  closest different data log f 8.79 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi 10 black   46 triangles  10  closest different data log f 4.28 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi 13 black   37 triangles  10  closest different data log f 4.16 >= log(1/2eps) 3.40
+§4.1 Q 12 m  1 xi 22 black   41 triangles  10  closest different data log f 4.28 >= log(1/2eps) 3.40
+§4.1 Q 15 m 11 xi  1 black   84 triangles   3  closest different data log f 14.56 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi  2 black   84 triangles   3  closest different data log f 14.56 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi  5 black   70 triangles   5  closest different data log f 7.05 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi  7 black   72 triangles   7  closest different data log f 4.85 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi 10 black   71 triangles   5  closest different data log f 7.05 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi 13 black   64 triangles   5  closest different data log f 6.93 >= log(1/2eps) 3.91
+§4.1 Q 15 m 11 xi 22 black   64 triangles   6  closest different data log f 4.85 >= log(1/2eps) 3.91
+(13) max of W sum f^2 - (1 + 2r/3): -1.521 (must be <= 0)
+§5 constants: {'excess/N at N=1e7, b0=100': 0.0263, 'excess/N at N=1e7, b0=1000': 0.0257, 'cheb': 0.14572680788897005}
+§6 d  1 Y 2^23 k 36 s 80 A 0 q 135: starts (all, v=4 or 6) (5795, 2363), minima v=4 7 v=6 1, least x=0 mod 9 {4: 6436197, 6: 6441237}
+§6 d  7 Y 2^21 k 35 s 77 A 5 q   9: starts (all, v=4 or 6) (1370, 564), minima v=4 40 v=6 13, least x=0 mod 9 {4: 1452771, 6: 1409427}
+§6 d 23 Y 2^21 k 29 s 67 A 1 q   9: starts (all, v=4 or 6) (243, 88), minima v=4 4 v=6 2, least x=0 mod 9 {4: 1212147, 6: 1294947}
+§6 d  5 Y 2^21 k 21 s 54 A 3 q   9: starts (all, v=4 or 6) (382, 155), minima v=4 7 v=6 3, least x=0 mod 9 {4: 1512153, 6: 1504233}
+PASS

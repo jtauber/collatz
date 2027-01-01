@@ -1,0 +1,2 @@
+landings with v = 4, 6: 90029 30296
+cells covering all 135 classes in both samples: 4 [(19, 53), (24, 61), (33, 75), (36, 80)]
