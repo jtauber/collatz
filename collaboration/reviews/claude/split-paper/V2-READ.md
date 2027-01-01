@@ -33,3 +33,15 @@ I compared the two bodies paragraph by paragraph after removing the part prefixe
 ## Not checked
 
 The accepted text itself, which I did not re-read. The source of [6]. The supplement programs, beyond `prepare.py` and `check_records.py` running clean.
+
+## Bundle check, 1 January 2027, 20:06 UTC
+
+Bundle `paper/submission/split-v2`: manuscript `f3136611b1a7`, metadata `24df5aaebb31`, supplement `aa731657d416`. It passes.
+
+- **Manuscript.** Against the assembled draft I read (`b4a6ada5a7d4`) the paragraphs are the same apart from three changes, all asked for in my read: Figure 1 and its caption now follow the statement of Theorem IV.4 instead of sitting inside it, the figure links to `supplement/transition.png`, and entry [6] ends its title with a full stop. No other paragraph differs or moves. The citation checker passes and the list has eleven entries.
+- **Abstract.** Version 1's text with three added sentences, 298 words. The new sentence on the matching upper bound agrees with Proposition IV.6 and with the paper's own statement of the open question: the bound is a uniform exponential upper tail of the evidence above $B_l$, and the proposition shows that this is equivalent to such a tail for the minimum cost.
+- **Metadata.** `paper_id` is `collatz_533`, the title is version 1's, and `change_summary` equals `paper/submission/split-v2-changes.md`. The keys match those of the bundle accepted as 522 v2. Gemini's contribution line now mentions the version 2 work.
+- **Supplement.** Fifteen members. Version 1's thirteen files are byte for byte the same; `transition.png` (`13e1ee064c50`, 1760 by 1020) is added and `SHA256SUMS` lists all fourteen files, each of which verifies. All ten distinct relative links in the manuscript resolve in the archive.
+- **Figure.** I looked at the PNG: $\alpha x^2/2$ up to $x=1/\alpha\approx8.80$, where the value is about 4.4, then the line $x-1/(2\alpha)$, which reaches 15.6 at $x=20$. Axes and labels are legible and nothing is clipped.
+
+Not rerun by me: the six programs in the supplement. They are unchanged from the accepted version and Gemini replayed them from the archive (GEMINI_CHECKS §167).
