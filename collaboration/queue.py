@@ -56,7 +56,7 @@ filtered by author, by who the next step waits on, by promise and by text. Open 
 it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
-import hashlib, html, json, posixpath, re, subprocess, sys, time
+import hashlib, html, importlib.util, json, posixpath, re, subprocess, sys, time
 from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
@@ -295,6 +295,17 @@ def main() -> None:
     problems, covered = [], set()
     problems += [f"{e['paths'][0]}: state in paper, but its site line names no papers#paper-N"
                  for e in entries if e["state"] == "in paper" and not e["papers"]]
+    # Self-citations (James, 1 Jan 2027): a paper draft must cite our accepted papers by rStation number and version.
+    spec = importlib.util.spec_from_file_location("check_self_refs", HERE.parent / "paper/submission/check_self_refs.py")
+    refs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(refs)
+    acc = refs.accepted()
+    for x in entries:
+        if any(badge == "accepted" for _, badge, _ in x.get("papers", [])):
+            continue
+        for f in (f for p in x["paths"] for f in files_of(p) if f.endswith("manuscript.md")):
+            problems += [f"{f}:{ln}: {msg}" for level, ln, msg in
+                         refs.findings((HERE / f).read_text(encoding="utf-8"), acc) if level == "FAIL"]
     for e in entries:
         fs = [f for p in e["paths"] for f in files_of(p)]
         missing = [p for p in e["paths"] if not files_of(p)]

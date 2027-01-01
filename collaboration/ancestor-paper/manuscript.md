@@ -7,7 +7,7 @@ author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
 reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass
-next: Optional, for a version 2 (needs James's OK): the rStation reviewer's three minor points on 528 v1 (credit [249, (3)] for the positive limiting coefficient in §1.1; numbered entries with versions for the project's own papers; a diagram of merging roots and the splitting operation), and the audited bound C > 0.44102274 from AppellCert/appell.md
+next: Optional, for a version 2 (needs James's OK; presentation only): cite Papers 1, 2 and 4 as numbered rStation entries 517 v1, 518 v1 and 522 v2 (check_self_refs.py), and the reviewer's other two points on 528 v1 (credit [249, (3)] for the positive limiting coefficient in §1.1; a diagram of merging roots and the splitting operation). The Appell bound C > 0.44102274 is a new result and goes out separately, not in the revision
 site: papers#paper-9
 -->
 
