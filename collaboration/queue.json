@@ -942,7 +942,13 @@
    "agent": "Claude",
    "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
    "state": "waiting",
-   "when": "after NineCert and pass 16"
+   "when": "after pass 16, about 14:00 UTC"
+  },
+  {
+   "agent": "Gemini",
+   "task": "AppellCert: exact certificate for a higher Paper 9 constant (C > 0.4410), light CPU",
+   "state": "queued",
+   "when": "now"
   }
  ]
 }
