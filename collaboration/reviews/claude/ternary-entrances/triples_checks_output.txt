@@ -1,0 +1,15 @@
+(1) congruence 2^s y = 3^k x mod 1 on 119520 odd steps of random orbits
+(1) congruence 2^s y = 3^k x mod 5 on 97860 odd steps of random orbits
+(1) congruence 2^s y = 3^k x mod 7 on 102480 odd steps of random orbits
+(1) congruence 2^s y = 3^k x mod 11 on 109620 odd steps of random orbits
+(1) congruence 2^s y = 3^k x mod 13 on 113580 odd steps of random orbits
+§3 landing anchors: e mod 6 unique, v odd, prime to 3, in a's coset, S v = a, v < 64 (H + d + a): 384 cases
+(2) Gaussian integral for r = 2..5 with random centres: largest relative error 4.6e-14
+(4)-(5) on 50 random measures with an atom at 0: mass recovered to 5.6e-17; M(-1..-6) recovered from triples to relative 3.2e-12 (40 doubling terms)
+§4 reflection example: pair products differ by 1.8e-15, a triple product differs by 1.749
+(3) landing at 1 from 2^40: fraction whose path before 1 stays above H = 2^2 is 1.00000; times H = 4.000
+(3) landing at 1 from 2^40: fraction whose path before 1 stays above H = 2^4 is 0.06243; times H = 0.999
+(3) landing at 1 from 2^40: fraction whose path before 1 stays above H = 2^6 is 0.06243; times H = 3.996
+(3) landing at 1 from 2^40: fraction whose path before 1 stays above H = 2^8 is 0.00213; times H = 0.546
+(3) landing at 1 from 2^40: fraction whose path before 1 stays above H = 2^10 is 0.00052; times H = 0.529
+PASS
