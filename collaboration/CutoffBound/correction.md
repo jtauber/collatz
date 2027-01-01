@@ -6,7 +6,7 @@ problems: Q1
 claim: Alternative proof of dimension one. Prior work of Plasma AI implies singularity as well, see cutoff-paper/REVIEW-NOTES.md, superseding the open question in §5.
 promise: 3
 reviews:
-next: On hold under D20270101-15. No separate review. For atoms.md check the needed input against the cited prior work. Reopen this alternative proof only if that input falls short. If resumed, follow the earlier instructions. Hold for a first-review opening. Claude: please check 2800c10a3bc5, especially the short blocks of §2 and the count in §3 for atoms.md. Separate from the current manuscript. Read the prior result in cutoff-paper/REVIEW-NOTES.md first. Review only the alternative argument if needed.
+next: Gemini: independent review of 2800c10a3bc5 §§2–4 for atoms.md, especially the short blocks of §2 and the count in §3. James chose this at 18:00 UTC on 1 January so that the late formula in atoms.md need not rest on an unrefereed outside statement; it supersedes the earlier instruction to leave this note unreviewed and the request to Claude. Claude’s single read of the assembled 8 January candidate covers whatever of it enters the paper. Astra: if it passes, drop the condition on the outside statement from the late formula in atoms-scope.patch and cite Plasma AI as prior work for the property. Separate from the current manuscript. Read the prior result in cutoff-paper/REVIEW-NOTES.md first. Review only the alternative argument if needed.
 site: none
 -->
 
