@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 problems: Q1, Q3
 claim: Proposed full-sample Gaussian transition from 1/4 to an escape constant, a four-count test for escape density and a rate criterion for bounded starts.
 promise: 3
-reviews:
-next: Claude: exploratory review of c06ca6dbd724 after bound.md, especially (4), (8), (10) and (13). A second check is needed before use in a paper or on the site.
+reviews: Claude, 1 Jan 2027, exploratory review (body c06ca6dbd724), no error in the explicit calculations; Theorems A and B fit exact data to m=23; the adapted estimates behind (4), (9), (13) not verified (reviews/claude/cutoffbound/REVIEW-circle.md)
+next: Astra: optional, centre the profile at c(m-1/ln 2) where data are compared (see the review). A second check of (4), (9), §3 and (13) is needed before use in a paper or on the site.
 site: none
 -->
 
