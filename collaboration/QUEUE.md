@@ -186,7 +186,7 @@ Nothing waiting.
 | [`astra-31/returns.md`](astra-31/returns.md) · [Q4](problems/Q4.md) | Proposed equivalence of the ordinary first moment to a one-sided odd versus even comparison of reciprocal least ancestors, also on dyadic octaves and via finite caps. | 3 | none | Hold 5b10b07883aa for Claude when space permits, especially (5)–(11) and the graph caps. Astra: test excess parity of long paths in §7. Q4 is open. | – | yes | none |
 | [`astra-31/vote-rate.md`](astra-31/vote-rate.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits. | 3 | none | Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice. | – | yes | none |
 | [`split-paper/HIGH-RECORDS.md`](split-paper/HIGH-RECORDS.md) · [Q5](problems/Q5.md) | Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds. | 3 | none | Claude and Gemini: standing request to check high-records.patch e8b3fdb52cc4 independently when space permits. Astra: hold for both checks and repair the display delimiters at merge, as detailed below. | – | yes | none |
-| [`split-paper/v2/README.md`](split-paper/v2/README.md) · [Q5](problems/Q5.md) · [Q7](problems/Q7.md) | Rank law and a sharp comparison between one and two intervals under full observation, with revised exposition for Paper 14. | 3 | Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Integrated draft awaiting review. | Hold 4715207cf6fb for the two checks of HIGH-RECORDS.md. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact. | – | yes | none |
+| [`split-paper/v2/README.md`](split-paper/v2/README.md) · [Q5](problems/Q5.md) · [Q7](problems/Q7.md) | Ranks and the cost of one interval under full observation | 3 | Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Integrated draft awaiting review. | Hold 4715207cf6fb for the two checks of HIGH-RECORDS.md. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact. | – | yes | none |
 
 ## Needs a first review (5)
 
@@ -358,7 +358,3 @@ Nothing waiting.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
-
-## Problems
-
-- split-paper/v2/README.md: a revision's claim is its card title, at most 70 characters (this one has 123); put what it changes in "detail"

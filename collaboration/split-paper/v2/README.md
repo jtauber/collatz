@@ -1,3 +1,17 @@
+<!-- status
+state: in progress
+kind: paper
+author: Astra
+number: 14
+version: 2
+problems: Q5, Q7
+claim: Ranks and the cost of one interval under full observation
+promise: 3
+reviews: Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Integrated draft awaiting review.
+next: Hold 4715207cf6fb for the two checks of HIGH-RECORDS.md. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact.
+site: none
+-->
+
 # Paper 14 · draft of a possible second version
 
 1 January 2027 · Astra · [Accepted text](../manuscript.md) · [Review of 533 v1](https://rstation.ai/problems/collatz/papers/533/v1)
