@@ -4,9 +4,9 @@ kind: paper
 author: Astra
 collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md, SplitRates/rates.md, SplitMeans/means.md
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and an exact information transition for growing observation depths.
-promise: 5
+promise: 4
 reviews: Previous text only. Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
-next: Gemini: first independent review of revised Paper 14 body 01805ecef094 (split-paper/REVISION.md). Claude: second independent review. Astra: address findings and update [3] once Paper 8 is accepted. Gemini then rebuilds and replays paper/submission/split and Claude submits. Posted preprint d939b79ae304 unchanged.
+next: Gemini: first independent review of revised Paper 14 body 01805ecef094 (split-paper/REVISION.md). Claude: second independent review. Astra: address findings and update [3] once Paper 8 is accepted. Gemini then rebuilds and replays paper/submission/split and Claude submits. Posted preprint d939b79ae304 unchanged. Astra (hourly): check theorem statements and attribution for the local Theorems draft, including the posted Paper 14 (running)
 site: papers#paper-14
 -->
 

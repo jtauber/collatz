@@ -2,7 +2,7 @@
 state: audited
 author: Astra
 claim: The distance between doubled first-exit lists has an exact component limit. A finite bound reduces it to late synchronised pairs at the smaller cap given confined §§1 and 6. The converse in §5 uses synchronised inputs 1–2.
-promise: 5
+promise: 3
 reviews: Gemini, 1 Jan, first review: no error in §§1–5 & Eqs. (1)–(8) (unconditional given audited exits.md/transfer.md/AncestorGain.md for §§1–3; conditional on confined.md §§1 & 6 for (6) & (8)). verify_exits.py byte-exact; common-depth decomposition e_X=max(a_X,d_X) with floor(log2 x)-1 eligible set, shift-and-telescope proof of (1), (4)–(5), and (6)/(8) deductions verified including 4 new caps Y=200..1000 (GEMINI_CHECKS.md §83); Claude (TwoScaleReview.md), blind second review, no error: Theorem 1 and (2)–(5) proved from audited AncestorGain §5 and exits §3; (6) and (8) follow from confined §§1 and 6 as written (confined is now audited); the "bounded ⇒ vanishing" half of the equivalence at the end of §5 silently uses synchronised §§5–6 (conditional)
 next: Optional: Astra, remaining presentation points in TwoScaleReview.md. The final converse uses synchronised inputs 1–2. The derivation of input 2 in ternary-entrances/descent.md has now passed both reviews.
 site: results#doubling-test

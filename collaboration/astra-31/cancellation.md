@@ -151,159 +151,215 @@ Compare the different, successful-visitor rate question in
 [visitors §1](../ternary-entrances/visitors.md). Here the assertion
 covers **every** start and permits any eventual cycle.
 
-## 3. An obstruction to short cut tests
+## 3. Two later blocks force a delay beyond the initial climb
 
-From (3), $E=0$ iff arbitrarily large $Y$ admit some $n$ with
-$P_n(Y)=0$. Can one always find such a cut with a logarithmic clock?
-The following is a lower bound on the time any such proof would have
-to allow.
+Set $\alpha=\log_2 3$, $\beta=\alpha-1$ and $\epsilon=10^{-26}$.
+The next result concerns actual positive integers. All clocks count
+shortcut steps.
 
-Use $L=\log_2 Y$, $\alpha=\log_2 3$ and $D_L=\log L/\log\log L$ for
-large $Y$, with natural logs in the latter ratio. For any fixed
-$\sigma>0$, $\tau\ge0$ with $\sigma+\tau<1$, put
+**Theorem.** For every integer $X$ with $L=\log_2 X\ge10^{30}$ there
+are at least $X^{10^{-22}}$ odd starts $x\equiv1\bmod3$ in $(3X/4,X]$
+whose paths up to date
 $$
- n=\lfloor\alpha(L+\tau D_L)\rfloor.
+                  N=\lfloor(\alpha+6\epsilon)L\rfloor
 $$
-**Claim.** For all sufficiently large $Y$,
+are simple and mutually vertex-disjoint. Every value after date zero
+through $N$ exceeds $9X/8$. The **same starts** supply disjoint traces
+at every integer cut
 $$
-                      P_n(Y)\gg_{\sigma,\tau} 2^{\sigma D_L}.       \tag{6}
+ X\le Y\le X^{1+\epsilon},\qquad
+ n(Y)=\lfloor(\alpha+\epsilon)\log_2 Y\rfloor,\qquad
+ P_{n(Y)}(Y)\ge X^{10^{-22}}.                                      \tag{6}
 $$
-In fact the constructed starts are odd units in $(3Y/4,Y]$, with
-every subsequent value through $n$ above $9Y/8$. Thus even a
-disjoint family in (2) retains total weight $\gg 2^{\sigma D_L}/Y$
-on these finite prefixes. The threshold $9Y/8$ uses the strict left
-endpoint. [Floor §7](floor.md) already constructs long initial climbs.
-Here the extra issues are the time after the climb, avoiding a repeat,
-and excluding meetings between different starts at any pair of dates.
+At a higher cut use the edge on the initial climb that crosses that
+cut, then observe $n(Y)$ successive vertices above it, including the
+arrival. Observations from the same start can overlap. Observations
+from different starts never intersect, even across cuts.
 
-### Two standard logarithm estimates used below
+In particular $\sigma(x)=\inf\{i\ge1:T^ix<x\}>N$ for these starts.
+No finiteness of $\sigma(x)$ is claimed. The contribution in (2) is
+at least $1/(9X)$ per start through date $N$. The exponents and the
+onset were chosen to simplify verification.
 
-For clarity, these are external inputs to the obstruction, not to
-(1)–(5). Use [Yann Bugeaud, *Estimates for linear forms in logarithms*,
-Theorems A and G](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf)
-for Matveev's real and Yu's $2$-adic bounds, respectively. We only
-need rational numbers and a bounded number of factors. A nonzero real
-form $i\log2+j\log3+\log(u/v)$ with $u,v$ positive integers has
-absolute value at least
-$$
- \exp\{-C(1+\log\max(u,v))\log(3+|i|+|j|)\}.                       \tag{7}
-$$
-Omit zero terms. Also for odd positive $u$, nonzero odd $d$ of either
-sign, and integer $b\ge2$ with $3^bu\ne d$,
-$$
- v_2(3^bu-d)\le C(1+\log\max(u,|d|))\log(2+b).                     \tag{8}
-$$
-Use factors $3,u/d$ with exponents $b,1$, since $v_2(d)=0$.
-The rational height of the quotient after reduction is bounded by the
-logarithm of the larger absolute entry. These bounds require no
-independence between the factors once the indicated nonvanishing is
-checked.
+[Floor §7](floor.md) gives long initial climbs. Even $L$ consecutive
+odd inputs followed by worst-case halving would only give about
+$\alpha L$ steps. Here we deliberately allow some even inputs near
+the end of the first $L$ steps. This creates many choices. **Each of
+two later parity blocks separately identifies the choice.** Too few
+words with very few odd inputs are available in either block. On most
+paths the two blocks together therefore more than repay the lost odd
+inputs. The remaining issue is to exclude mergers at unequal dates.
 
-### Construction and control of the next odd steps
+### 3.1. The initial words
 
-Take $h=\lfloor L-\sigma D_L\rfloor$ and all
+Take
 $$
-        x=2^h u-1\in(3Y/4,Y],\qquad u\text{ odd},\quad x\equiv1\pmod3.
+ \ell=\lfloor10^{-13}L\rfloor,\quad d=\lfloor10^{-10}\ell\rfloor,
+ \quad h=\lfloor L\rfloor-4-\ell,\quad K=10^6 .
 $$
-One class of $u$ modulo 6 works, with $3\nmid u$. There are
-$\asymp 2^{\sigma D_L}$ choices. The first $h$ inputs are odd and
-$x_i+1=3^i 2^{h-i}u$ for $0\le i\le h$. The next input $x_h=3^h u-1$
-is even.
+Here $d\ge10^7$, $d\ge0.999\cdot10^{-23}L$ and
+$10^{10}\le\ell/d\le1.001\cdot10^{10}$.
+Prescribe $h$ odd inputs, then $\ell$ inputs beginning with an even
+input and containing exactly $d$ even inputs. Each word specifies one
+residue of $x$ modulo $2^{h+\ell}$. Indeed lifting a start by $2^j$
+preserves the first $j$ bits and changes the next value by $3^k$, where
+$k$ counts the odd inputs. Thus the
+next bit flips. We can impose $x\equiv1\bmod3$ too since
+$3\cdot2^{h+\ell}<X/4$. Choose one representative in $(3X/4,X]$
+per word. The number of choices retained is
+$$
+ M=\binom{\ell-1}{d-1}\ge(\ell/d)^{d-1}\ge10^{10(d-1)}.             \tag{7}
+$$
+Each start has $x=2^h u-1$ where $u$ is prime to 6 and
+$u\le2^{\ell+6}$. In fact $x_i+1=3^i 2^{h-i}u$ through $i=h$ and
+$x_h$ is even.
 
-For the path from $x_h$, after $s$ further steps with $k$ odd inputs,
+Write $k_s$ for the number of odd inputs from date $h$ through date
+$h+s-1$. Then
 $$
- 2^s x_{h+s}=3^{h+k}u-d_s,\quad d_s=3^k-B_s,
- \qquad B_0=0,\quad
- B_{s+1}=\begin{cases}
- B_s& x_{h+s}\text{ even},\\
- 3B_s+2^s& x_{h+s}\text{ odd}.
- \end{cases}                                                       \tag{9}
+ 2^s(x_{h+s}+1)=3^{h+k_s}u+F_s,\qquad F_0=0,\qquad
+ F_{s+1}=\begin{cases}
+ 3F_s & x_{h+s}\text{ odd},\\
+ F_s+2^s & x_{h+s}\text{ even}.
+ \end{cases}                                                       \tag{8}
 $$
-Here $B_s$ is even because the first input in this block is even, and
-$0\le B_s\le3^s-2^s$ by induction. Thus $d_s$ is odd and $|d_s|\le3^s$.
-The difference in (9) is positive. Let $s_i$ be the elapsed time just
-after the $i$th odd input of this block, $s_0=0$. From date $s_i$ it
-takes $v_2(x_{h+s_i})$ halvings before the next odd input. Hence (8)
-gives, as long as $i\le h$,
-$$
- s_{i+1}=1+v_2(3^{h+i}u-d_{s_i})
-       \le C'(1+\log u+s_i)\log(2h).
-$$
-Choose $\sigma+\tau<\gamma<1$ and $r=\lfloor\gamma D_L\rfloor$.
-Iteration yields
-$$
- s_r\le (1+\log u)(C''\log(2h))^r=L^{\gamma+o(1)}=o(L),             \tag{10}
-$$
-where the exponent follows by taking logarithms of the upper bound.
-Between $h$ and $h+s_r$ even pure halving stays above $9Y/8$ since
-$x_h/x\ge(3/2)^h$. Thereafter through date $n$ the gain from the
-original start is at least
-$$
-       3^{h+r}2^{-n}\ge 2^{\alpha(\gamma-\sigma-\tau)D_L-O(1)}
-       \longrightarrow\infty .
-$$
-Before $h$ the first step already exceeds $9Y/8$. This proves the
-required height property, even after allowing worst-case subsequent
-halvings.
+In particular $0\le F_s\le3^s-1$ by induction.
 
-### Separation at unequal dates
+### 3.2. Why each later block identifies the start
 
-For each constructed trajectory let $k_i$ count odd inputs up to date
-$i$, excluding $x_i$. Since all visited values are $>3Y/4$, multiplying
-the local corrections $1+1/(3x_j)$ at odd inputs gives, uniformly,
-$$
- x_i=2^{h-i}3^{k_i}u\,(1+O(L/Y)),\qquad 0\le i\le n.
-$$
-If $x_i(u)=x_j(v)$, this gives a real logarithmic form
-$$
- |(j-i)\log2+(k_i(u)-k_j(v))\log3+\log(u/v)|\ll L/Y.
-$$
-The lower bound (7) for a nonzero form is
-$\exp(-O((1+D_L)\log L))$, strictly larger for large $Y$. Thus the
-form vanishes. The valuations at 2 and 3 of the rational identity force
-$i=j$ and equal odd counts since $u,v$ are prime to 6. Then $u=v$.
-This proves both simplicity and disjointness, completing (6).
+For **each** $s=\ell,K\ell$, the map from the $M$ starts to the
+parity word on dates $h+s,\ldots,h+Ks-1$ is injective.
 
-### A larger family before the critical time
+To prove this, take distinct parameters $u,v$. Subtract (8) at date
+$h+s$ to get
+$$
+ 2^s\big(x_{h+s}(u)-x_{h+s}(v)\big)=3^h A-B,\qquad
+ A=3^{k_s(u)}u-3^{k_s(v)}v,\quad B=F_s(v)-F_s(u).
+$$
+Since $3\nmid uv$, $A\ne0$. Also $|B|<3^s<3^h$, so $3^hA-B\ne0$.
+Both coefficients have absolute value at most $\exp(3s)$ by the
+bound on $u,v$. We claim
+$$
+                       v_2(3^h A-B)<Ks.                             \tag{9}
+$$
+If $B=0$ or the two valuations differ, the smaller finite valuation
+is at most $3s/\log2$. Otherwise put $z=B/A$, a rational 2-adic
+unit of logarithmic height at most $3s$. It suffices to add
+$v_2(A)\le3s/\log2$ to a bound on $v_2(3^h-z)$.
 
-For fixed $0<c<\alpha$ and $n=\lfloor cL\rfloor$ there is a stronger
-bound in terms of the number of paths,
+If $3,z$ are multiplicatively dependent, unique factorisation gives
+$z=\pm3^j$ with $|j|\le3s/\log3$. For nonzero $m=h-j$,
+$v_2(3^m\pm1)\le2+v_2(m)$ by factoring the difference of squares
+repeatedly (odd $m$ gives valuations 1 and 2). For $m=0$ only the
+sum is possible, with valuation 1. This proves (9) in this case
+since $h\le 2\cdot10^{13}s$.
+
+For the independent case use [Bugeaud and Laurent, *Minoration effective
+de la distance p-adique entre puissances de nombres algébriques*,
+Theorem 3 and Corollary 1, pp. 3–4](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf).
+Take $p=2$, $D=f=1$, bases $3,z$, exponents $h,1$ and
+$\log A_1=\log3$, $\log A_2=3s$. Both bases are rational units at 2,
+including when $z$ is negative. The key is the **normalised** parameter
 $$
-             P_n(Y)\gg_c Y^{1-c/\alpha}/(1+\log Y).                \tag{11}
+ b'=\frac{h}{3s}+\frac1{\log3}<10^{13}.
 $$
-This part only uses the real estimate (7). Take
-$h=\lceil n/\alpha\rceil+2$ and the same family of starts. There are
-$\gg_c Y^{1-c/\alpha}$ of them. Eventually $h<n<2h$. After the first
-$h$ steps the gain through any later date up to $n$ is at least
-$3^h/2^n\ge9$. A repeat on one path is excluded by (7) applied with
-$u=v$, exactly as above. The height of the quotient $u/v=1$ costs
-nothing here, so no smallness condition on $u$ is needed.
+Thus $\max\{\log b'+\log\log2+0.4,10\log2,10\}<31$ and
+$$
+ v_2(3^h-z)\le\frac{48}{(\log2)^4}\log3\,(3s)\,31^2
+              <700000s.
+$$
+This proves (9). A bound with a bare $\log h$ factor here would not
+give the fixed improvement in (6). Equal parity words on the indicated
+block would give congruence modulo $2^{(K-1)s}$ at its start, forcing
+valuation at least $Ks$ after the multiplication in (8). This proves
+injectivity.
+
+### 3.3. Paying for the missing odd inputs
+
+For blocks one and two take $a_1=0.59$, $a_2=0.43$. Block $j$ has
+length $t_j=(K-1)K^{j-1}\ell$. By injectivity, the number of starts
+with at most $r=a_jd$ odd inputs there is at most
+$$
+ \sum_{i\le r}\binom{t_j}{i}\le(e t_j/r)^r<10^{9.9d}.              \tag{10}
+$$
+For the first inequality evaluate the binomial at $r/t_j<1$.
+For the second, $e t_j/r$ is below $5\cdot10^{16}$ and
+$7\cdot10^{22}$ respectively. By (7) more than $M/2$ starts pass
+both tests. **No independence of the two blocks is assumed.**
+
+Through date $h+K^2\ell$ the first climb followed even by pure
+halving stays above $9X/8$ after the first step. Indeed the first step
+already exceeds that threshold and $\beta h-K^2\ell>0.48L$.
+By this date each retained path has had more than
+$h+\ell-d+1.02d\ge L-5+0.02d$ odd inputs. From then through date $N$
+the gain from the original start has base-two logarithm at least
+$$
+           \alpha(L-5+0.02d)-N>20\epsilon L.                        \tag{11}
+$$
+This completes the height bound.
+
+For $Y$ as in (6), the last date $i$ on the initial climb with
+$x_i\le Y$ is at most $(\epsilon L+\log_2(4/3))/\beta\le2\epsilon L$.
+Thus $i+n(Y)\le N$. Through the rest of the climb the path is strictly
+increasing, then the two height bounds just proved keep it above
+$X^{1+\epsilon}$. This gives the simultaneous claim apart from
+disjointness.
+
+## 4. Excluding repeats and meetings at unequal dates
+
+A repeat on one path at two dates at distance $p>0$, with $m$ odd
+inputs between them, gives
+$$
+ 0<p\log2-m\log3
+   =\sum_{\text{odd inputs }z\text{ on this segment}}\log(1+1/(3z))
+   \le 2L/X .
+$$
+Here $m\ge1$ since pure halving cannot return. By
+[Matveev's estimate as stated in Bugeaud, *Estimates for linear forms
+in logarithms*, Theorem A](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf),
+the left side is greater than
+$\exp(-2\cdot10^{12}\log(2eL))$. Use the two fixed bases 2 and 3,
+degree one, $\log A_1=\log2$, $\log A_2=\log3$ and $p,m\le2L$.
+This contradicts the upper bound for $L\ge10^{30}$.
 
 Within the initial climbs through date $h$, equality of vertices forces
-equality of dates by the valuation of $x_i+1$ at 2, then equality of
-$u$. Within the portions from $h$ onwards, compare dates $h+s,h+t$,
-$0\le s\le t\le n-h<h$. The shifted form of (9) is
+equality of dates by $v_2(x_i+1)=h-i$, then equality of $u$. Within
+the portions from date $h$ onwards, compare dates $h+s,h+t$ where
+$0\le s\le t\le N-h<h$. By (8) a meeting gives
 $$
-     2^s(x_{h+s}+1)=3^{h+k_s}u+F_s,\quad 0\le F_s\le3^s-1,
+              2^{t-s}F_s(u)\equiv F_t(v)\pmod{3^h}.
 $$
-where $k_s$ counts odd inputs after date $h$. Indeed $F_0=0$ and the
-updates at odd and even inputs are $3F_s$ and $F_s+2^s$ respectively.
-A meeting gives $2^{t-s}F_s(u)\equiv F_t(v)\pmod{3^h}$. Both sides
-are below $3^h$, hence equal. Cancelling leaves
+Both sides lie in $[0,3^t)$, hence are equal. Cancelling leaves
 $2^{t-s}3^{k_s(u)}u=3^{k_t(v)}v$, so $t=s$ and $u=v$ since the
 parameters are prime to 6.
 
-Only meetings between one climb and another path's later portion remain.
-Each vertex can occur on at most one climb and at most one later portion.
-Hence each path conflicts with at most $n+1$ other paths. Greedily
-retaining one path and removing its neighbours loses at most a factor
-$n+2$, proving (11).
+Only meetings between one climb and another path's later portion
+remain. Each vertex occurs on at most one climb and at most one later
+portion. Hence each path conflicts with at most $N+1$ others. Greedily
+retaining a path and removing its neighbours yields at least
+$$
+                  \frac{M}{2(N+2)}\ge X^{10^{-22}}                 \tag{12}
+$$
+paths, by (7) and $d\ge0.999\cdot10^{-23}L$. For example,
+$\log_2(2(N+2))\le\log_2(6L)<10^{-24}L$ in the stated range.
+This completes the proof of (6).
 
-## 4. What still has to cancel
+### A trade-off at earlier dates
+
+For fixed $0<c<\alpha$ and $n=\lfloor cL\rfloor$ there is also a
+bound $P_n(X)\gg_c X^{1-c/\alpha}/(1+\log X)$ that needs only the
+real logarithm estimate. Take $h=\lceil n/\alpha\rceil+2$ and all
+$x=2^h u-1\in(3X/4,X]$ with $u$ odd and $x\equiv1\bmod3$. One
+class of $u$ modulo 6 works, giving $\gg_c X^{1-c/\alpha}$ choices.
+Eventually $h<n<2h$. The first climb followed by pure halving has
+gain at least $3^h/2^n\ge9$ from date $h$ through date $n$. The
+repeat and meeting arguments above apply with $n$ in place of $N$.
+
+## 5. What still has to cancel
 
 A large number of finite candidates at every cut is compatible with
-$R=0$. The starts in §3 depend on $Y$. The proof there never links
-them into one path through infinitely many cuts. Here are two precise
+$R=0$. Even the simultaneous family in §4 depends on its lowest cut $X$.
+It gives no one path through infinitely many cuts. Here are two precise
 ways to state the missing estimate.
 
 * A zero at arbitrarily large cuts with unrestricted clocks suffices
@@ -320,17 +376,18 @@ $N+1$ vertices include at most $Y$ visits to $[1,Y]$. Hence if
 $N+1>Yn$, at least one of the excursions starting at such a visit
 lasts $n$ steps above $Y$. This supplies $P_n(Y)\ge1$. The argument
 uses **the same original path** at every cut up to $\lfloor N/n\rfloor$,
-unlike the independent starts of §3. Summing yields
+even when the ratio of the last cut to the first is arbitrarily large
+for a fixed $x$. Summing yields
 $$
  R_n\ge\frac1{x(x+1)}-
  \frac1{(\lfloor N/n\rfloor+1)(\lfloor N/n\rfloor+2)}
-                  \qquad(N\ge nx).                                \tag{12}
+                  \qquad(N\ge nx).                                \tag{13}
 $$
 A possible way forward is to bound the number of levels that can
 have these compatible excursions from one start. The present estimates
 only give a lower bound under a long simple trajectory.
 
-## 5. Checks
+## 6. Checks
 
 ~~~sh
 python3 -IB collaboration/astra-31/cancellation.py

@@ -2,7 +2,7 @@
 state: in review
 author: Astra
 claim: The gap in flux (16) is below 1.34 × 10⁻¹² and the total divergent component weight is below 0.0283 using reach below 2³⁸. Equality remains open. A returning path defeats a local surplus bound.
-promise: 5
+promise: 3
 reviews: Gemini, blind first review (body bbb1316b9ba0), no error found (GEMINI_CHECKS §132)
 next: Claude: independent second review of body bbb1316b9ba0, including the obstruction (10)–(12). Astra: seek cancellation between later negative and earlier positive terms after (12).
 site: none

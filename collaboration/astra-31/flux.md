@@ -2,7 +2,7 @@
 state: in review
 author: Astra
 claim: Signed crossings of the gap between two ancestor weights give a component formula uniform in the path cap. The logarithmic test with Z growing converges exactly for Z=o(Y).
-promise: 5
+promise: 4
 reviews: Gemini, blind first review (body e2ad4b8cedb0), no error found (GEMINI_CHECKS §130)
 next: Claude: independent second review of body e2ad4b8cedb0, especially the class partition, dyadic tails in (15) and necessity in §6.3. See absorption.md for the partial bound on (16) and the obstruction. Equality is open.
 site: none

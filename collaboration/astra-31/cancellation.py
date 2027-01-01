@@ -123,6 +123,7 @@ def family(j, lost, extra):
     y = 1 << j
     h = j-lost
     n = (3**j).bit_length()-1 + extra
+    uniform = (3**(j+4)).bit_length()-1 + extra
     used = set()
     heights, counts = [], []
     for u in range(1, (1 << lost)+1, 2):
@@ -130,21 +131,29 @@ def family(j, lost, extra):
         if u % 3 == 0 or start % 3 != 1 or not 3*y < 4*start <= 4*y:
             continue
         x, path, k, b = start, set(), 0, 0
-        for i in range(n+1):
+        last_low = 0
+        # All lower cuts through 16*y are crossed in the initial climb.
+        # The final date for the last of those cuts dominates all others.
+        for i in range(uniform+9):
             assert x not in used and x not in path
             path.add(x)
             if i:
                 assert x > y
             if i <= h:
                 assert x+1 == u*3**i*2**(h-i)
-            if i >= h:
+            if x <= 16*y:
+                assert i < h and i <= 8
+                last_low = i
+            if i >= h and i <= n:
                 assert 2**(i-h)*x == u*3**(h+k) - (3**k-b)
                 assert (3**k-b) % 2 == 1
                 if i < n and x % 2:
                     b = 3*b + (1 << (i-h))
                     k += 1
-            if i < n:
-                x = step(x)
+            if i == uniform+last_low:
+                break
+            x = step(x)
+        assert i == uniform+last_low
         used.update(path)
         heights.append(min(path-{start}))
         counts.append(k)
@@ -152,6 +161,7 @@ def family(j, lost, extra):
     print('family J', j, 'h', h, 'n', n, 'disjoint', len(counts),
           'minimum post-prefix odd count', min(counts),
           'minimum height > H by factor (rounded)', f'{min(heights)/y:.5f}')
+    print('  all cuts H..16H, uniform clock', uniform, 'distinct vertices', len(used))
 
 
 if __name__ == '__main__':

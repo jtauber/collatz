@@ -1,0 +1,26 @@
+n 1 through Y=256 raw 5547 packed 5547 partial R (rounded) 0.444845181591
+n 2 through Y=256 raw 2774 packed 2774 partial R (rounded) 0.074261211293
+n 4 through Y=256 raw 1624 packed 1624 partial R (rounded) 0.018574294567
+n 8 through Y=256 raw 666 packed 604 partial R (rounded) 0.001448056091
+n 16 through Y=256 raw 446 packed 272 partial R (rounded) 0.001316272535
+n 24 through Y=256 raw 348 packed 230 partial R (rounded) 0.001307669731
+n 32 through Y=256 raw 168 packed 140 partial R (rounded) 0.001287108323
+n 48 through Y=256 raw 92 packed 64 partial R (rounded) 0.001203305551
+n 64 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
+n 80 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
+n 96 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
+n 128 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
+n 160 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
+exhaustive comparisons 1488 strict packing reductions 2286
+J 38 first corrected cancellation 81 first raw 84 first <= start 123 first < H 130 reach 1 342
+at first < H, scaled by start (rounded): raw, discount, net -51.27318721 72.45862146 -123.73180867
+J 71 first corrected cancellation 188 first raw 188 first <= start 268 first < H 269 reach 1 600
+at first < H, scaled by start (rounded): raw, discount, net -399440.09388676 58740.23020126 -458180.32408802
+family J 128 h 118 n 206 disjoint 42 minimum post-prefix odd count 35 minimum height > H by factor (rounded) 1.13232
+  all cuts H..16H, uniform clock 213 distinct vertices 9271
+family J 256 h 246 n 409 disjoint 42 minimum post-prefix odd count 70 minimum height > H by factor (rounded) 1.13232
+  all cuts H..16H, uniform clock 416 distinct vertices 17797
+family J 512 h 502 n 815 disjoint 42 minimum post-prefix odd count 135 minimum height > H by factor (rounded) 1.13232
+  all cuts H..16H, uniform clock 821 distinct vertices 34807
+family J 1024 h 1014 n 1627 disjoint 42 minimum post-prefix odd count 286 minimum height > H by factor (rounded) 1.13232
+  all cuts H..16H, uniform clock 1633 distinct vertices 68911

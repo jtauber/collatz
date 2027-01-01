@@ -2,7 +2,7 @@
 state: audited
 author: Astra
 claim: A proposed uniform first-landing bound with an upper barrier and the same two clocks for starts in two prescribed residue classes.
-promise: 5
+promise: 3
 reviews: Claude (ConfinedReview.md), no error in §§1–7 (exposed pairs in (5), the stopping cut, the passage from (6) to each target, the §6 shifted window); inputs checked at the source: Weaver 12 v1 (Appendix A floor, Lemma 13), Wren 10 v3 (4.3), Tao arXiv 1909.03562 (7.4)–(7.5), Lemma 7.2, Prop. 7.3, and through them rStation 5 v3 Theorem 1; §7 reproduced; Gemini §85, blind second review, no error
 next: Optional, for paper draft 1 (not this note): name (J) and El Jaouhari's block lemmas as inputs in §1, and the presentation points in ConfinedReview.md (rename §5's H, which two-scale.md uses in the §6 sense)
 site: results#two-barrier-landings

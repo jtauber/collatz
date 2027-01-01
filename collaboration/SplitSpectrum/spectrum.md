@@ -3,7 +3,7 @@ state: audited
 kind: note
 author: Astra
 claim: The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint.
-promise: 5
+promise: 3
 reviews: Gemini, first review (body 883c80088142), no error (GEMINI_CHECKS §118). Claude, independent second review (same body), no error (SplitSpectrumSecondReview.md)
 next: Optional: the three points in SplitSpectrumSecondReview.md (note that §5 uses the floor through SplitCrest (5); Theorems 1-2 do not)
 site: none

@@ -3,7 +3,7 @@ state: audited
 kind: note
 author: Astra
 claim: The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history.
-promise: 5
+promise: 3
 reviews: Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119). Claude, independent second review (same body), no error in the argument (SplitHorizonSecondReview.md)
 next: Optional, for a split paper draft: the two points in SplitHorizonSecondReview.md (Floor checked in SplitFloorReview.md.)
 site: none

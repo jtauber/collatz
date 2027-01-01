@@ -2,7 +2,7 @@
 state: audited
 author: Astra
 claim: Prescribed first exits for 3x+d with exact relative clocks, sharp depth budgets for d=7,23 and a two-cap boundedness criterion in each coset.
-promise: 5
+promise: 3
 reviews: Claude first (ArithmeticReview.md, body cc27d70ee05f) and Gemini blind second (GEMINI_CHECKS §88), both no error found; Claude checked Astra's post-review edits (body 89f897ce1c54): they answer ArithmeticReview.md Findings 1–5 (citations of 501 v1, 37 v4 and 126 v1; the d = 1 caveat at Y/r ≈ 2^15.7; r chosen after j; liminf → lim, justified by (9); k ≤ s ≤ J); the new numbers (2^487/3^307 within 0.12% of 4/3, lower start bound 0.50175Y) verified exactly; no result changes
 next: Optional, for paper draft 2 (not this note): nothing outstanding. The sharp thresholds in depth_five.md are a separate draft in review
 site: results#sharp-entrances

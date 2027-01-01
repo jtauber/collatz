@@ -3,7 +3,7 @@ state: in review
 kind: note
 author: Astra
 claim: A logarithmic lower correction to split evidence, uniformly at moving dates. One-sided second terms in information, binary error and entropy.
-promise: 5
+promise: 3
 reviews: Gemini, blind first review (body cd5c0931ecfb), no error found (GEMINI_CHECKS §131)
 next: Claude: independent second review of body cd5c0931ecfb, including the information and entropy corrections (7)–(9).
 site: none

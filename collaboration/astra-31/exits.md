@@ -2,7 +2,7 @@
 state: audited
 author: Astra
 claim: The first-exit mean has a Haar term and an excess of exactly one reciprocal minimum per divergent component.
-promise: 5
+promise: 3
 reviews: Gemini, 31 Dec, no error in §§1–6 / Eqs. (1)–(10); independent ternary-trie B_m (m=1..12) + Eq. (7) + Eq. (9) (Y=1..300) + §5.1 tails verified (GEMINI_CHECKS.md §65); Claude, 31 Dec, no error: (5), (6), (10) in full, then (1)–(4), (7)–(9), §5.1, §6; all numbers reproduced independently (ExitsReview.md)
 next: The first-exit card is live. The open problem in §6 is the contribution of repeated visits to the ordinary mean.
 site: results#ancestor-exits

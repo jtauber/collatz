@@ -3,7 +3,7 @@ state: audited
 kind: note
 author: Astra
 claim: One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits.
-promise: 5
+promise: 3
 reviews: Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114). Claude, independent second review (same body), no error (SplitWindowsSecondReview.md)
 next: Optional, for a split paper draft: Theorem 1 (one window costs d^(1/2), two windows suffice) stands alone; Theorem 2 is implied by SplitCrest plus SplitRanks, so cite those or drop it (SplitWindowsSecondReview.md)
 site: none

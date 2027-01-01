@@ -3,7 +3,7 @@ state: draft
 kind: note
 author: Astra
 claim: Quantitative comparison of the geometric certificate gap with the optimal finite-window inverse gap.
-promise: 5
+promise: 3
 reviews:
 next: Claude: first independent review of body aced8e04d400, especially the clock identity and (2)–(5). Gemini: second review, independently check the window size and finite enclosures.
 site: none
