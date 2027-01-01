@@ -1,56 +1,50 @@
 --- a/collaboration/CutoffBound/atoms.md
 +++ b/collaboration/CutoffBound/atoms.md
-@@ -23,8 +23,8 @@
-                                  \frac1{\sqrt t}
- $$
- for the uniform sample through $N$. A moving band selected by a
--logarithmic phase approaches the optimum. For sufficiently late
--dates the largest atom is $o(1/\sqrt{\log N})$ precisely if every
-+logarithmic phase approaches the optimum. Under the additional hypothesis on the correction laws in §1,
-+for sufficiently late dates the largest atom is $o(1/\sqrt{\log N})$ precisely if every
- positive orbit is bounded. We also obtain a profile through the
- window. The argument for the sharp early constant does not need
- a lower bound on predecessor density, a product certificate, or
-@@ -68,8 +68,25 @@
+@@ -68,8 +68,30 @@
   W(x)=\sum_{i\ge0,\ T^i x\ {\rm odd}}\log_2(1+1/(3T^i x)).
  $$
  It has mass $d_D$ with $\sum_D d_D=d_\infty$, the natural density
 -of escape. The measures and their absence of atoms are discussed in
 -[correction §§1–4](correction.md). Put
-+of escape. For the limiting measures see [correction §1](correction.md).
++of escape. To see that $\omega_D$ has no atoms, apply the
++[correction estimate (2)](correction.md) to the set of global
++minima in $D$, with reward equal to the full correction starting
++at the minimum. The sum before the minimum and this reward add
++to $W(x)$. One interval shrinking to a point has limiting mass
++zero by that estimate with $J=1$. The same holds after reduction
++modulo $\alpha$ since each fibre is countable.
 +
-+**Scope of the atom assumption.** For the late profile on
-+escaping components assume that the limiting first-visit mark
-+measures at fixed sites have no atoms. This is stated in Plasma
-+AI's [Arrival profiles](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/arrival_profiles.tex#L35-L49).
-+The input is pending verification here. Indeed the restriction
-+to global minimum $y$ is dominated by the first-visit measure
-+at $y$ on nonnegative continuous tests, first at finite size,
-+then in the limit. The earlier mark is $2^{-W_{\tau_y}}$.
-+Taking $-\log_2$, adding the correction from $y$ onwards and
-+summing over the countably many minima preserve absence of
-+atoms. Multiples of three have zero first-visit density.
-+Thus each $\omega_D$ is atomless under this assumption.
-+The sharp early envelope for $t\le cm$ and the late envelope
-+when $d_\infty=0$ do not need this input. Section 7 uses the
-+first-visit input even for bounded orbits.
++**Prior work.** For a fixed first visit, Plasma AI's
++[dimension theorem](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/arrival_profiles.tex#L761-L926)
++already implies absence of atoms and also gives singularity.
++Their mark at $y$ is $2^{-W_{\tau_y}}$. Restricting to starts
++with minimum $y$ gives a submeasure of that first-visit law
++by domination on nonnegative continuous tests at every finite
++size and hence in the limit. Multiples of three have zero
++first-visit density. On positive marks $-\log_2$ is injective
++and locally Lipschitz. Translation by the remaining correction
++and summation over the countably many minima preserve both
++properties.
++See [the comparison](../cutoff-paper/REVIEW-NOTES.md). We use
++the direct count in [correction §§1–4](correction.md) for the
++absence of atoms needed here.
 +
 +Put
  $$
   U=P\phi(\min(b,0)),\qquad
   H_D(b)=\max_{\theta\bmod\alpha}\int
-@@ -99,7 +116,9 @@
+@@ -99,7 +121,9 @@
  unbounded ray. The maximum **inside** the integral permits different
  choices on paths with different corrections. The phase **outside**
  has to be shared on a common ray. Continuity in $\theta$ follows
 -by the absence of atoms, so the maximum exists.
-+by the absence of atoms just assumed. Indeed translations of
++by the absence of atoms proved above. Indeed translations of
 +$p$ converge pointwise away from the finitely many limiting
 +jumps and are uniformly bounded. Compactness gives a maximum.
 
  ## 2. A comparison at the scale of a single atom
 
-@@ -405,10 +424,12 @@
+@@ -405,10 +429,12 @@
  All $E_s$ hits after the path has met the ray, beyond the
  bounded initial meeting indices, must be at **one common index**
  $d$ on that ray. More precisely discard the negligible label
@@ -67,29 +61,33 @@
  be preceded by the earlier target on the same path within $4S$
  dates, which is impossible. This argument is within one component
  and requires no bound on its height growth.
-@@ -421,8 +442,8 @@
+@@ -421,8 +447,8 @@
  case gives the integral defining $H_D(b)$ as an upper bound
  up to $o(1)$. Indeed pass to a limit of the common phase in
  (13), taking any phase if no such hit occurs. The jump set of
 -$p$ is finite, and the correction measure has no atoms by
 -[the dimension estimate](correction.md). Thus weak convergence
-+$p$ is finite, and the correction measure has no atoms under the
-+hypothesis of §1. Thus weak convergence
++$p$ is finite, and the correction measure has no atoms by §1.
++Thus weak convergence
  suffices even at moving phases, by discarding small neighbourhoods
  of the limiting jumps. One can use the full component law in
  the upper bound by nonnegativity. Finally let $H$ grow. Tightness
-@@ -509,8 +530,8 @@
+@@ -509,9 +535,11 @@
        W_{\tau_B}(X)-\log_2 T^{\tau_B}X\pmod\alpha ,
  $$
  where $W_j$ stops the departure sum just before date $j$.
 -This law exists and has no atoms by [correction (2)](correction.md):
 -from the first odd entry at most $\max B$, success and the remaining
-+This law exists and has no atoms under the fixed-site input
-+in §1. Indeed, from the first odd entry at most $\max B$, success and the remaining
- correction up to the target are determined. On success
+-correction up to the target are determined. On success
++Apply [correction (2)](correction.md) at the first odd entry at
++most $\max B$. Its value determines success and, on success,
++the remaining correction up to the target and the terminal
++logarithm. Taking their difference as the reward and folding
++modulo $\alpha$ proves existence and absence of atoms. On success
  $|\tau_B-\tau|=O_B(1)$ as both dates are determined relative to
  the first such entry, with finitely many possible entrance values.
-@@ -537,8 +558,15 @@
+ Then uniformly for growing $N,t$,
+@@ -537,8 +565,15 @@
  §3 with this constant density, gives simply $\gamma\phi(b)$
  times the density of successful starts. These statements are local
  at a single shortcut date. They do not give relative errors on
@@ -107,7 +105,7 @@
 
  ## 8. Finite checks and scope
 
-@@ -561,6 +589,11 @@
+@@ -561,6 +596,11 @@
  * The same script checks the integer recovery identity used
    for dimension on 4096 segments by exact rational arithmetic.
 

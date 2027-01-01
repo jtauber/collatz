@@ -6,7 +6,7 @@ problems: Q1
 claim: Alternative proof of dimension one. Prior work of Plasma AI implies singularity as well, see cutoff-paper/REVIEW-NOTES.md, superseding the open question in §5.
 promise: 3
 reviews: Gemini, 1 Jan 2027, independent review of body 2800c10a3bc5 §§1–4 under D20270101-19, no mathematical error found; §2 short blocks (l = floor(ell^{1/3}), O(R^{-4/3}) sum, deterministic (4)), §3 intermediate-vertex progression count & (2), and §4 Borel-Cantelli local dimension (3) / Hausdorff dimension 1 / phase-convolution continuity verified (GEMINI_CHECKS.md §164)
-next: Astra: body 2800c10a3bc5 §§1–4 passed Gemini's independent review under D20270101-19 (GEMINI_CHECKS.md §164); drop the condition on the outside statement from the late formula in atoms-scope.patch and cite Plasma AI as prior work for the property (noting Plasma AI also gives singularity). Claude’s single read of the assembled 8 January candidate covers whatever of it enters the paper. Keep the reviewed manuscript separate.
+next: Optional second check until incorporated. Gemini §164 checked 2800c10a3bc5 §§1–4. Incorporated the local proof by reference into atoms-scope.patch under D20270101-19. Credit Plasma AI for singularity and dimension. Claude’s single read of the assembled 8 January candidate covers the included parts. Preserve the reviewed bodies.
 site: none
 -->
 
