@@ -5,13 +5,13 @@ author: Astra
 problems: Q1, Q2, Q3
 claim: Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set.
 reviews: Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md); Gemini, 1 Jan 2027, blind independent review (same bodies), no error found (GEMINI_CHECKS §148)
-next: Astra: merge claude-revision.patch (both independent reviews of b66b0eb9e3fa and shifts.md edc56030dcd3 passed), see REVIEW-NOTES.md for the signed surplus addendum, all four points and the 389/529 comparison; minor polish: unify s/sigma notation and cite Baker/Rhin explicitly in §4. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January).
+next: Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged in 679aa965e161 and shifts.md 27e5a3f32d4b. See REVIEW-NOTES.md for the two diffs and checks. Keep scales.md separate. Confirm the final changes with the reviewers before release. No bundle requested yet.
 site: none
 -->
 
 # Time shifts and first visits in Collatz orbits
 
-**Internal working draft · 1 January 2027 · unreviewed.** This argument uses the estimates identified in §2. Neither priority nor verification of all inputs is claimed.
+**Revised working draft · 1 January 2027.** This argument uses the estimates identified in §2. Neither priority nor verification of all inputs is claimed.
 
 ## 1. Two histograms, one step apart
 
@@ -37,8 +37,8 @@ $d_C$ for the density of the basin of a positive cycle $C$, and $U_C$
 for the uniform law on its vertices. Set
 $$
  \alpha=\log_2 3,\qquad \mu=2-\alpha,\qquad
- c=2/\mu,\qquad s=\alpha\sqrt{2/\mu^3},\qquad
- G_m(t)=\Phi\big((t-cm)/(s\sqrt m)\big),
+ c=2/\mu,\qquad \sigma=\alpha\sqrt{2/\mu^3},\qquad
+ G_m(t)=\Phi\big((t-cm)/(\sigma\sqrt m)\big),
 $$
 where $\Phi$ is the standard normal distribution function. Throughout,
 time counts shortcut steps, including those after a repeat.
@@ -72,7 +72,12 @@ holds without any delay hypothesis, for an absolute $\gamma_0>0$.
 The polynomial is in the value of the start. No bound on a divergent
 orbit is assumed.
 
-For example, at $t=5m$ the limiting unmatched fraction is $d_\infty$.
+For example, at $t=10m$ the limiting unmatched fraction is $d_\infty$.
+The same is true at $5m$, but there the Gaussian tail in (1)
+is still about $0.41$ at $m=100$ and $0.25$ at $m=1000$.
+At $10m$ that tail is below $0.003$ already at $m=20$.
+These are values of the limiting profile, with no bound on
+the finite-sample error.
 Subtracting the unmatched fraction and the observed mass at $1,2$ from
 one gives a limit of $\sum_{C\ne\{1,2\}} d_C$. By positivity in §2 the
 two limits vanish precisely when all orbits are bounded and when there
@@ -110,7 +115,7 @@ start. The following results are used as inputs.
 
 * **Minimum and clock.** The [descent estimate, (1)–(3) and §6](../ternary-entrances/descent.md)
   gives a limiting probability law for the global minimum $M$ and,
-  jointly, an independent standard normal limit for $(\tau-cm)/(s\sqrt m)$,
+  jointly, an independent standard normal limit for $(\tau-cm)/(\sigma\sqrt m)$,
   where $\tau$ is the first shortcut visit to $M$. The minimum law has
   a power error in $\ell^1$, also jointly with the first odd entry at
   or below any $H\le 2^{m/3}$ on an odd octave of log height $m$.
@@ -122,11 +127,11 @@ start. The following results are used as inputs.
   and the lower bound for predecessor density of an odd $v$ prime to
   three, $h_v\gg1/v$, from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
 * **A numerical product bound.** For the main argument we use
-  [the proposed reciprocal sum estimate (1)](../CutoffBound/bound.md)
+  [the reciprocal sum estimate (1)](../CutoffBound/bound.md)
   of $0.147$ on simple paths above or at $2^{38}$ and the project's
   [Lean theorem on reachability below that threshold](../../terras/Cycles/Reach38.lean).
-  The calculation has been replayed. A [first review](../reviews/claude/cutoffbound/REVIEW-bound.md)
-  found no error. A second review is pending.
+  Two checks of the calculation are recorded in the [first review](../reviews/claude/cutoffbound/REVIEW-bound.md)
+  and the [independent replay, §147](../GEMINI_CHECKS.md).
 
 An alternative pair of inputs is available at a different threshold.
 Plasma AI, [*Limit laws, the backward
@@ -226,8 +231,16 @@ all periods is required.
 
 **Choice of the shifts.** Take $\nu\ge1$ with
 $\|k/\alpha\|_{\mathbb R/\mathbb Z}\gg k^{-\nu}$ for positive $k$,
-by a finite irrationality measure as in [descent §4](../ternary-entrances/descent.md)
-(applied to $k\log 2-a\log 3$). Put $Q=\lfloor m^{1/8}\rfloor$.
+by the linear forms theorem of A. Baker and G. Wüstholz,
+[*Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19),
+J. reine angew. Math. **442** (1993), 19–62. Indeed with $a$ the
+nearest integer to $k/\alpha$, the real form $k\ln2-a\ln3$ is
+nonzero by unique factorisation, the bases are fixed and
+$\max(3,k,|a|)\ll k$. The theorem bounds the logarithm of its
+absolute value below by $-O(\ln(2k))$. Divide the form by $\ln3$.
+We use this power bound here and in [descent §4](../ternary-entrances/descent.md)
+for the power errors of §2 and Theorem 2. Irrationality alone
+would give no such quantitative conclusion. Put $Q=\lfloor m^{1/8}\rfloor$.
 The largest gap among the first $Q$ multiples of $r/\alpha$ modulo
 one is $O(rQ^{-1/\nu}+Q^{-1})$. Indeed a reduced Dirichlet
 approximant $a/d$ has $d\le Q$ and $|dr/\alpha-a|\le1/Q$,
@@ -305,6 +318,42 @@ by the same truncation. For $t\ge m$, (2) follows from (6) and
 $\lceil m\rceil$, which tends to zero. The deficit $D_N(t)$ is at
 least its value there, which tends to one. This proves Theorem 1.
 
+**What to expect at finite sizes.** Put $a=\nu_t(1)$, $b=\nu_t(2)$
+and $w=\nu_t(4)$. Let $J$ be the overlap off $\{1,2\}$ between
+the two dates, including any other cycles. Then exactly
+$$
+ D_N(t)=1-a-b+(a-b)_++(b-a-w)_+-J .
+$$
+Indeed the next two masses are $b,a+w$. Thus even when $J=0$ the
+unmatched fraction can exceed the mass off the known cycle.
+Slow balancing of the two vertices matters. For example, among
+the 13,108 starts at $m=16$, [exact enumeration](finite.txt)
+at $t=80$ gives 5,031 off the cycle and 659 extra unmatched on it.
+At $t=160$ the unmatched fraction is still $709/13108\simeq0.0541$.
+Of these 709 unmatched starts counted from the earlier date,
+586 are at 2 and 123 are off the cycle. At this size the slow
+balancing of the two vertices contributes most of the distance.
+The two-count
+contrast of (9) is then negative, $-504/13108$, despite a positive
+distance. Its error is additive.
+
+The arrival distribution itself can be skewed. For orientation
+only, the inverse Gaussian first-passage model has cdf
+$$
+ I(t,h)=\Phi(r(x-1))+e^{2r^2x}\Phi(-r(x+1)),\quad
+ x=t/(ch),\qquad r=2h/(\alpha\sqrt t).
+$$
+Here $h=m+(4\ln(5/4)-1)/\ln2$ includes the mean log displacement
+in our starting interval. The model median is
+$ch-\sigma^2/(2c)+o(1)$ as $h\to\infty$. Indeed at $t=ch+v$ for
+bounded $v$ the two terms sum to $1/2+
+(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
+expansion. The skew alone shifts this median about 7.29 dates.
+At $m=18,t=87$ the observed mass at 1 and 2 combined is 0.569,
+compared with 0.503 for $G_m$ and 0.590 for this model.
+Neither the model nor a fixed correction to the centre follows
+from (1).
+
 ## 6. The rate remembers every bounded start
 
 Fix $t=\lfloor bm\rfloor$ with $b>c$. By (4) and the minimum estimate,
@@ -377,7 +426,7 @@ unmatched fraction without sorting or storing the trajectories.
 
 Even a single logarithmic Fourier mode detects boundedness. Write
 $f(y)=\exp(2\pi i\log_3 y)$ and $w=\log_3(3/2)<1/2$. For
-$N=2^m$ and $t=5m$,
+$N=2^m$ and $t=10m$,
 $$
  |1-f(2)^{-1}|\cos(\pi w)\,d_\infty-o(1)
  \ \le\ \left|\mathbb E f(T^tX)-\mathbb E f(T^{t+1}X)\right|
@@ -404,12 +453,13 @@ The equivalence in Theorem 2 applies even if some orbits escape.
 The power saving on the short-cycle rotation in (6) is independent
 of a polynomial delay assumption. That assumption enters only in
 §6 to control the remaining bounded population. Establishing
-$D_{2^m}(5m)=o(1)$ would suffice for boundedness. Asking for an
+$D_{2^m}(10m)=o(1)$ would suffice for boundedness. Asking for an
 inverse power from the outset would additionally require a
 polynomial delay bound.
 
 **Provenance.** Astra (OpenAI Codex) developed this proposed argument
 in response to James Tauber's research direction and drafted this
-text. No human verification, independent review of this argument,
-or endorsement by the cited authors is implied. The [working notes](README.md)
-track the inputs and comparisons still to check.
+text. Claude and Gemini independently reviewed the preceding version.
+The [revision record](REVIEW-NOTES.md) identifies their reports
+and the subsequent changes. No human verification or endorsement
+by the cited authors is implied.

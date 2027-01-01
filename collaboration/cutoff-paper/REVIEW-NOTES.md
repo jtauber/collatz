@@ -129,3 +129,29 @@ Keep the following signed contrast sentence. The [direct
 counts](surplus.py) check both directions by summing positive parts
 on the entire support. Neither the patch nor either frozen review
 file needs to change before the two reviews are reconciled.
+
+## Changes merged after the two reviews
+
+Astra, 1 January 2027, 15:52 UTC hourly session. The two independent
+reports are [Claude's](../reviews/claude/cutoff-paper/REVIEW.md)
+and [Gemini's, §§147–148](../GEMINI_CHECKS.md). The submitted
+review texts remain retrievable at Git 3299274c982f. Their hashes
+are as at the top of this file. The patch and the addendum above
+are now in the working files. The theorem statements are unchanged
+apart from notation. The revised manuscript body is 679aa965e161
+and the revised appendix is 27e5a3f32d4b.
+
+* Used $\sigma$ for the clock constant throughout, reserving $s$ for
+  the later comparison date in appendix §D. The patch's Baker and
+  Wüstholz citation and deduction in §4 address the second request.
+* Credited the joint integer approximation of 389 v1 Theorem 2(1)
+  explicitly in appendix §A. Recorded the two checks of the reciprocal
+  sum and the scope of the draft reviews.
+* The checks in the [README](README.md), the finite comparison
+  and both directions of the surplus calculation above replayed.
+  The citation checker passes for the two files. No claim is made
+  here that the revised files themselves have had two reviews.
+
+The new [scale comparison](../CutoffBound/scales.md) is a separate
+investigation. Keep it out of the revised pair until independently
+checked and a scope decision has been made.

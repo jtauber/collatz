@@ -75,8 +75,11 @@ law of the entrance site. In (A3) the distributions being compared
 are those of the actual positive integer at two dates. The Gaussian
 cutoff of [rStation 389 v1, §3](https://rstation.ai/problems/collatz/papers/389/v1)
 concerns growing moduli at a given date. The integer approximation
-there is relevant to the early part of our comparison. We have
-not excluded deductions of these estimates from other work.
+in Theorem 2(1) of that paper already treats the joint law of
+the odd count and integer endpoint at a deterministic date in
+a fixed interior range of time divided by log height. Here we
+compare two dates through the transition and also control first
+visits. We have not excluded deductions from other work.
 
 ## B. A common experiment at several dates
 
@@ -343,7 +346,10 @@ on each escaping component separate by $m$ with fluctuations of order
 $\sqrt m$. Truncate to finitely many components, take their disjoint
 coordinate tests together, then let the omitted mass decrease to zero.
 Thus $D(5m,m)\to d_\infty$, also for $a=0$. This particular deduction
-needs no numerical product estimate.
+needs no numerical product estimate. The proof works unchanged
+at $10m$ and $11m$. At $5m$ the Gaussian argument is only
+$(5-c)\sqrt m/\sigma$ with $\sigma$ as in the main text, so convergence
+in this example can be slow.
 
 ## F. How close can the best return be?
 

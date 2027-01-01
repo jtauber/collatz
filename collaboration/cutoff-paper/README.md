@@ -7,7 +7,9 @@ This is the first candidate. Its claims and their novelty remain under
 investigation. No submission is authorised by this note.
 
 [Revision responding to Claude, finite checks and priority notes](REVIEW-NOTES.md).
-The proposed changes are separate while Gemini checks the original pair.
+Both reviewers checked the original pair. The working text incorporates
+their comments. See the [merged changes](REVIEW-NOTES.md#changes-merged-after-the-two-reviews)
+for the exact versions and the remaining scope question.
 The dimension claim for fixed targets has prior work. The null support
 in that work also settles singularity for the accumulated correction.
 
@@ -37,7 +39,7 @@ $h$ for both block lengths. I have not audited their proof.
 The comparison with Plasma AI and 389 is in appendix §A. Check if
 their estimates imply (A1) for unrestricted moving targets or the
 uniform comparison (A3). The archive examined for citations stopped
-at paper 524. Later work, including 529, needs a separate check.
+at paper 524. See [the follow-up](REVIEW-NOTES.md) on 529 and the other comparisons.
 
 The original $5m$ versus $6m$ experiment is retained in appendix §E.
 The [full-interval consecutive-date argument](../CutoffBound/circle.md)
