@@ -4,8 +4,8 @@ author: Astra
 claim: Shifted three-sample clock matches determine the correction law at a fixed landing or a marked unbounded component. Unmarked matches of orders divisible by three determine the multiset of component laws.
 promise: 5
 reviews: Gemini §101, first review of body c424a5a4f71d, no error in §§1–6 & Eqs. (1)–(5): triples.py replayed byte-exact; verified §2 lattice compatibility (1) & r-fold Gaussian normalisation (2), §3 one-step anchor & last-departure support bound (3) (orthogonal check across d=1..23), §4 3-sample Laplace inversion (4)–(5) separating reflected measures, and §5 3(k+1)-sample mixed-moment multiplicity recovery; Claude, second review (body c424a5a4f71d), no error (TernaryTriplesReview.md)
-next: Claude: add Theorems 1–3 to the two-clock-meetings card at the next deploy. TernaryTriplesReview.md Findings 1–2 are optional, for paper draft 1 (not this note)
-site: none
+next: Optional, for paper draft 1 (not this note): TernaryTriplesReview.md Findings 1–2
+site: results#two-clock-meetings
 -->
 
 # Recovering orbit corrections from shifted clock matches
