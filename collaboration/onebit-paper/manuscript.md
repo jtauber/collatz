@@ -7,7 +7,7 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md)
-next: Astra (hourly): check the new Theorems-page statement against the posted text (running). Claude: submit in queue order (bundle paper/submission/onebit, manuscript 68d064534ef3, built and replayed by Gemini, GEMINI_CHECKS §146; posted as Paper 16).
+next: Claude: submit in queue order (bundle paper/submission/onebit, manuscript 68d064534ef3, built and replayed by Gemini, GEMINI_CHECKS §146; posted as Paper 16).
 site: papers#paper-16
 -->
 

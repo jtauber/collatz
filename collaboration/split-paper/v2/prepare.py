@@ -1,0 +1,163 @@
+"""Reproduce the 533 v1 presentation diff without touching the working text."""
+import argparse
+import difflib
+from hashlib import sha256
+from pathlib import Path
+import math
+import re
+from xml.etree import ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+PAPER = HERE.parent
+PREFIX = "collaboration/split-paper/"
+
+
+def digest(s):
+    return sha256(s.encode()).hexdigest()[:12]
+
+
+def qualify(i, line):
+    # Line numbers in the pinned input, including its 13-line status header.
+    part = ("IV" if i < 29 or i >= 810 else "I" if i < 228 else
+            "II" if i < 430 else "III")
+    line = re.sub(r"\\tag\{(.*?)\}", lambda m: r"\tag{" + part + "." + m[1] + "}", line)
+    if (i < 1222 or i == 1237) and i not in (35, 503, 566, 1025, 1128):
+        line = re.sub(r"\b(Theorem|Proposition) (\d+)", rf"\1 {part}.\2", line)
+    if i < 1222 and i not in (78, 98, 221, 266):
+        def qualify_eq(m):
+            num = m[1]
+            if num.isdigit() and int(num) >= 30:
+                return m[0]  # External sources.
+            target = {778:"II", 796:"II", 857:"II", 886:"III", 924:"II",
+                      1039:"II"}.get(i, part)
+            if (i, num) in ((935,"6"), (935,"8"), (935,"15"), (983,"4"), (1193,"4")):
+                target = "II"
+            if (i, num) in ((1045,"12"), (1189,"12"), (1218,"19")):
+                target = "III"
+            return f"({target}.{num})"
+        line = re.sub(r"(?<![^ –])\((\d+[a-z]?|[AB])\)", qualify_eq, line)
+    line = re.sub(r"Part (I+|IV) \((\1\.)", r"(\2", line)
+    return line.replace("(II.4) of Part II", "(II.4)").replace("Part IV Theorem IV.", "Theorem IV.")
+
+
+BACKGROUND = r"""For a single history with independent letters of probabilities $(1-q)q^{e-1}$, Ibrahimi [11, Theorem 2.1 and §2.6] proves exponential decay of the first-letter error for $0<q<1-1/\log_2 3$ and deduces an entropy expansion for the coded residue. This includes $q=1/4$, the law obtained by squaring and normalising our letter probabilities. Here the unknown is a date. Even given its value, the shared letters are followed by a residual law conditioned on disagreement unless the histories coincide throughout. We need the effect of deleting a letter on all the competing dates at once."""
+CITE = "* [11] Arber Ibrahimi. *[Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics](https://doi.org/10.5281/zenodo.25128829)*, version 1.0 (12 December 2026), Theorem 2.1 and §2.6."
+FIG = r"""![Asymptotic information as a function of relative observation depth. The quadratic branch meets the linear branch with slope one at about 8.80.](v2/transition.svg)
+
+**Figure 1.** Limiting value of $nI(K;X_h)/N^2$ as a function of $x=\lim h/N$. At $x=1/\alpha$ the marginal gain reaches one. The curve shows the asymptotic formula, with no finite-depth data."""
+
+
+def revised(original):
+    lines = [""]*14 + original.splitlines()
+    def passage(lo, hi):
+        return "\n".join(qualify(i, lines[i]) for i in range(lo, hi+1))
+    assert lines[1216] == "## Open questions" and lines[1002] == "$$"
+    appendix = [
+        "## Appendix. Finite checks",
+        "### A. Single guesses and entropy (Part I)", passage(204,217),
+        "### B. Lists and certified rounding (Part II)", passage(407,428),
+        "### C. Collision and uniform-noise errors (Part III)",
+        passage(804,806).replace("in §4", "in Part III §4"),
+        "### D. Partial observations (Part IV)",
+        passage(1214,1214).replace("in §1", "in Part IV §1")
+    ]
+    blocks = [
+        passage(14,202).replace("Sections, theorem numbers and displayed equation numbers are local to each part.",
+              "Sections are numbered within each part. Roman numerals identify the part in theorem and equation labels."),
+        "Appendix A gives the transfer recurrence, error bounds and a table of finite scores.",
+        passage(219,234), BACKGROUND, passage(236,405),
+        "Appendix B checks the projected branches and the cancellation for lists. It includes the depth-eleven scores and their rounding proof.",
+        passage(430,802),
+        "The decimal separation in Part III §4 uses rational enclosures. Appendix C describes these checks and the finite comparisons in both experiments.",
+        passage(808,1002), FIG, passage(1003,1212).strip(),
+        "Appendix D checks the decision rule and mutual information at all cuts through depth five.",
+        passage(1216,1220), *appendix, passage(1222,1235)+"\n"+CITE, passage(1237,len(lines)-1),
+    ]
+    out = "\n\n".join(blocks).rstrip()+"\n"
+    tags = re.findall(r"\\tag\{([^}]+)\}", out)
+    refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", out)
+    assert len(set(tags)) == len(tags) == original.count(r"\tag{")
+    assert set(refs) <= set(tags), set(refs)-set(tags)
+    labels = re.findall(r"\*\*((?:Theorem|Proposition) [IV]+\.\d+)", out)
+    cites = re.findall(r"(?:Theorem|Proposition) [IV]+\.\d+", out)
+    assert len(labels) == len(set(labels)) == 12 and set(cites) == set(labels)
+    assert sorted(re.findall(r"\]\(([^)]+)\)", original)) == sorted(
+        p for p in re.findall(r"\]\(([^)]+)\)", out) if p not in ("v2/transition.svg","https://doi.org/10.5281/zenodo.25128829"))
+    print(f"{len(tags)} tags, {len(refs)} equation references, {len(labels)} results")
+    return out
+
+
+def patch(name, source, target):
+    path = PREFIX+name
+    return "".join("\n" if line==" \n" else line for line in difflib.unified_diff(
+        source.splitlines(True), target.splitlines(True), "a/"+path, "b/"+path))
+
+
+
+def plot():
+    lo, hi = 1.5, 2.
+    for _ in range(60):
+        a = (lo+hi)/2
+        if a*math.log(a)-(a-1)*math.log(a-1) < math.log(3):
+            lo = a
+        else:
+            hi = a
+    alpha = 2*(a-math.log2(3))
+    assert 0.11366324 < alpha < 0.11366325
+    join = 1/alpha
+    # Plot coordinates are 36 pixels per x unit and 21 per y unit.
+    x = lambda t: 92+36*t
+    y = lambda t: 416-21*t
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" role="img" aria-labelledby="title desc">',
+           '<title id="title">Asymptotic information transition</title>',
+           '<desc id="desc">The function alpha times x squared over two up to x equals one over alpha, followed by its tangent of slope one. Alpha is approximately 0.11366324.</desc>',
+           '<rect width="880" height="510" fill="#ffffff"/>',
+           '<g font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#193142">',
+           '<text x="92" y="35" font-size="22" font-weight="bold">Asymptotic information transition</text>',
+           '<text x="92" y="65">Limit of n I(K; Xₕ) / N²</text>']
+    for v in range(4,17,4):
+        svg.append(f'<path d="M92 {y(v)} H812" stroke="#d8e1e6"/>')
+    for v in range(0,17,4):
+        svg.append(f'<text x="76" y="{y(v)+6}" text-anchor="end">{v}</text>')
+    for v in range(0,21,4):
+        svg.append(f'<path d="M{x(v)} 416 v7" stroke="#193142"/>')
+        svg.append(f'<text x="{x(v)}" y="446" text-anchor="middle">{v}</text>')
+    svg += ['<path d="M92 80 V416 H812" stroke="#193142" stroke-width="1.5" fill="none"/>',
+            f'<path d="M{x(join):.4f} 156 V416" stroke="#718494" stroke-dasharray="6 6" stroke-width="1.5"/>',
+            f'<text x="{x(join):.4f}" y="143" text-anchor="middle">1/α ≈ {join:.2f}</text>',
+            '<g fill="none" stroke-width="4">',
+            f'<path d="M92 416 Q{x(join/2):.4f} 416 {x(join):.4f} {y(join/2):.4f}" stroke="#175592"/>',
+            f'<path d="M{x(join):.4f} {y(join/2):.4f} L812 {y(20-join/2):.4f}" stroke="#a53c16"/>',
+            '</g>',
+            f'<circle cx="{x(join):.4f}" cy="{y(join/2):.4f}" r="5" fill="#193142"/>',
+            '<text x="217" y="344" fill="#175592" font-size="20">αx²/2</text>',
+            '<text x="602" y="274" fill="#a53c16" font-size="20">x − 1/(2α)</text>',
+            '<text x="452" y="486" text-anchor="middle">Relative observation depth x = lim h/N,   N = log₂(n + 1)</text>',
+            '</g></svg>']
+    image = "\n".join(svg)+"\n"
+    ET.fromstring(image)
+    return image
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="replace only the v2 patch and plot")
+    args = parser.parse_args()
+    source = (PAPER/"manuscript.md").read_text()
+    abstract = (PAPER/"abstract.md").read_text()
+    original = source.split("-->\n\n",1)[1]
+    assert digest(original) == "73b8dcbf5bb2" and digest(abstract) == "2181eb2bb7fa"
+    new = revised(original)
+    metadata = (r"Each history has independent positive integer letters with geometric law $\Pr(e=j)=2^{-j}$ for $j\ge1$. "
+                +abstract.strip()+"\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.\n")
+    assert len(metadata.split()) <= 300
+    changes = patch("manuscript.md",source,source[:-len(original)]+new) + patch("abstract.md",abstract,metadata)
+    for name, content in [("presentation.patch", changes), ("transition.svg",plot())]:
+        if args.write:
+            (HERE/name).write_text(content)
+        assert (HERE/name).read_text() == content
+    print(f"body {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}")
+
+
+if __name__ == "__main__":
+    main()

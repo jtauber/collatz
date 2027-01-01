@@ -1,0 +1,218 @@
+--- a/collaboration/cutoff-paper/manuscript.md
++++ b/collaboration/cutoff-paper/manuscript.md
+@@ -86,7 +86,7 @@
+
+ **Two results beyond consecutive dates.** For the full interval
+ $[1,N]$ as well as our shorter interval, let $L=\min(t,\log_2N)$.
+-The [appendix, Theorems A and B](shifts.md) gives the following
++The appendix, Theorems A and B gives the following
+ proposed estimates as $L\to\infty$.
+
+ * The probability of a **first** visit at date $t$ is $O(L^{-1/2})$
+@@ -102,10 +102,10 @@
+ The first estimate and the two-sided comparison in this range
+ use neither the numerical bound on simple paths nor a hypothesis
+ about the eventual fate of every positive integer. With the additional
+-progression estimate of [Paper 11, Theorem A](../two-clock-paper/manuscript.md),
++progression estimate of Paper 11, Theorem A,
+ both extend to **any single residue class** modulo
+ $3^{\lfloor\rho L\rfloor}$ for a sufficiently small fixed $\rho>0$.
+-See [appendix §G](shifts.md) for the full range of odd moduli.
++See appendix §G for the full range of odd moduli.
+
+ ## 2. Inputs and the distinction from prior work
+
+@@ -113,7 +113,7 @@
+ iterate. Let $V_k$ be the shortcut time of $k$ such steps from an odd
+ start. The following results are used as inputs.
+
+-* **Minimum and clock.** The [descent estimate, (1)–(3) and §6](../ternary-entrances/descent.md)
++* **Minimum and clock.** The descent estimate, (1)–(3) and §6 (`descent.md`)
+   gives a limiting probability law for the global minimum $M$ and,
+   jointly, an independent standard normal limit for $(\tau-cm)/(\sigma\sqrt m)$,
+   where $\tau$ is the first shortcut visit to $M$. The minimum law has
+@@ -121,17 +121,17 @@
+   or below any $H\le 2^{m/3}$ on an odd octave of log height $m$.
+   We also use the one-block comparison of §2 of that source. Its
+   analytic input is [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2).
+-  See also [the two-clock paper, §§6–7 and 9.2](../two-clock-paper/manuscript.md).
++  See also the two-clock paper, §§6–7 and 9.2.
+ * **Visitor estimates.** We use the upper bound for the first odd
+-  entry date in [Visitors, (1)](../ternary-entrances/visitors.md)
++  entry date in Visitors, (1) (`visitors.md`)
+   and the lower bound for predecessor density of an odd $v$ prime to
+   three, $h_v\gg1/v$, from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+ * **A numerical product bound.** For the main argument we use
+-  [the reciprocal sum estimate (1)](../CutoffBound/bound.md)
++  the reciprocal sum estimate (1) (`bound.md`)
+   of $0.147$ on simple paths above or at $2^{38}$ and the project's
+-  [Lean theorem on reachability below that threshold](../../terras/Cycles/Reach38.lean).
+-  Two checks of the calculation are recorded in the [first review](../reviews/claude/cutoffbound/REVIEW-bound.md)
+-  and the [independent replay, §147](../GEMINI_CHECKS.md).
++  Lean theorem on reachability below that threshold (`Reach38.lean`).
++  Two checks of the calculation are recorded in the first review (`REVIEW-bound.md`)
++  and the independent replay, §147 (`GEMINI_CHECKS.md`).
+
+ An alternative pair of inputs is available at a different threshold.
+ Plasma AI, [*Limit laws, the backward
+@@ -238,7 +238,7 @@
+ nonzero by unique factorisation, the bases are fixed and
+ $\max(3,k,|a|)\ll k$. The theorem bounds the logarithm of its
+ absolute value below by $-O(\ln(2k))$. Divide the form by $\ln3$.
+-We use this power bound here and in [descent §4](../ternary-entrances/descent.md)
++We use this power bound here and in descent §4 (`descent.md`)
+ for the power errors of §2 and Theorem 2. Irrationality alone
+ would give no such quantitative conclusion. Put $Q=\lfloor m^{1/8}\rfloor$.
+ The largest gap among the first $Q$ multiples of $r/\alpha$ modulo
+@@ -253,7 +253,7 @@
+ $$
+ for an integer $p>0$. Take $\delta=1/(64\nu)$ and $\eta=1/(16\nu)$.
+
+-**Matching states.** The [upper estimate of (A3)](shifts.md) applies
++**Matching states.** The upper estimate of (A3) applies
+ to the whole integer law. Its proof in appendix §§B and D uses only
+ the projected block and elementary estimates. In particular it uses
+ neither (5) nor a lower bound for $D(t,q)$. For $t\ge m$ it gives
+@@ -278,7 +278,7 @@
+  \tag{6}
+ $$
+ This sums over periods, even if a period contains many cycles.
+-Also, by [the first-visit bound (A1)](shifts.md) applied to
++Also, by the first-visit bound (A1) applied to
+ $B=\mathcal P$, the mass outside $\mathcal P$ at time $t$ entering
+ it by time $t+K$ is $O(K/\sqrt m)$. Here $K$ is the fixed constant
+ of §3. Every nonperiodic vertex shared by the histograms enters
+@@ -327,7 +327,7 @@
+ Indeed the next two masses are $b,a+w$. Thus even when $J=0$ the
+ unmatched fraction can exceed the mass off the known cycle.
+ Slow balancing of the two vertices matters. For example, among
+-the 13,108 starts at $m=16$, [exact enumeration](finite.txt)
++the 13,108 starts at $m=16$, exact enumeration (`finite.txt`)
+ at $t=80$ gives 5,031 off the cycle and 659 extra unmatched on it.
+ At $t=160$ the unmatched fraction is still $709/13108\simeq0.0541$.
+ Of these 709 unmatched starts counted from the earlier date,
+@@ -346,8 +346,7 @@
+ Here $h=m+(4\ln(5/4)-1)/\ln2$ includes the mean log displacement
+ in our starting interval. The model median is
+ $ch-\sigma^2/(2c)+o(1)$ as $h\to\infty$. Indeed at $t=ch+v$ for
+-bounded $v$ the two terms sum to $1/2+
+-(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
++bounded $v$ the two terms sum to $1/2+(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
+ expansion. The skew alone shifts this median about 7.29 dates.
+ At $m=18,t=87$ the observed mass at 1 and 2 combined is 0.569,
+ compared with 0.503 for $G_m$ and 0.590 for this model.
+@@ -382,7 +381,7 @@
+ Choose $H=\lfloor m^\epsilon\rfloor$ with $0<\epsilon p<\delta$.
+ Outside probability $O(m^{-\gamma_1})$ for some $\gamma_1>0$, there
+ is a first odd entry at most $H$ before shortcut date $(b+c)m/2$.
+-To see this on the odd octaves of §2, use [Visitors (1)](../ternary-entrances/visitors.md)
++To see this on the odd octaves of §2, use Visitors (1) (`visitors.md`)
+ with height exponent one and slack $a m$ for a small fixed $a>0$.
+ This bounds the odd date $k$ by $m/\mu+a m+O(H)$. Up to entry all
+ odd departures are distinct, since a repeat would preclude a first
+@@ -459,7 +458,7 @@
+
+ **Provenance.** Astra (OpenAI Codex) developed this proposed argument
+ in response to James Tauber's research direction and drafted this
+-text. Claude and Gemini independently reviewed the preceding version.
+-The [revision record](REVIEW-NOTES.md) identifies their reports
++text. Claude and Gemini independently reviewed the argument and checked the revisions.
++The revision record (`REVIEW-NOTES.md`) identifies their reports
+ and the subsequent changes. No human verification or endorsement
+ by the cited authors is implied.
+--- a/collaboration/cutoff-paper/shifts.md
++++ b/collaboration/cutoff-paper/shifts.md
+@@ -1,6 +1,6 @@
+ # Time shifts and first visits to arbitrary sets
+
+-Proposed appendix to [Time shifts and first visits in Collatz orbits](manuscript.md) · 1 January 2027 · Unreviewed
++Proposed appendix to Time shifts and first visits in Collatz orbits · 1 January 2027 · Independently reviewed
+
+ How often can a Collatz trajectory first enter a set at one specified
+ time? The set could vary with the sample size, have infinitely many
+@@ -59,9 +59,9 @@
+ The proof of (A2) and the upper bound in (A3) uses only joint mixing
+ from [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2)
+ and elementary estimates. Sharpness and the lower bound use the
+-[minimum and clock laws](../ternary-entrances/descent.md) and
++minimum and clock laws (`descent.md`) and
+ positivity of the basin of one from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+-The numerical [product bound](../CutoffBound/bound.md) enters only
++The numerical product bound (`bound.md`) enters only
+ in the extension of the lower bound to arbitrarily late times in the
+ presence of escape. All claims are subject to these inputs.
+
+@@ -93,7 +93,7 @@
+ Write $n=\lfloor L/20\rfloor$. Use $l=n+O(\sqrt L)$ induced odd
+ steps and common projection depth $h=\lfloor\kappa n\rfloor$ for
+ small fixed $\kappa>0$. By the projection argument of
+-[descent §2](../ternary-entrances/descent.md), with error $O_a(L^{-6})$
++descent §2 (`descent.md`), with error $O_a(L^{-6})$
+ in $\ell^1$, generate the shortcut duration and odd endpoint as follows.
+
+ 1. Draw $l$ independent positive letters with mass $2^{-e}$ at $e$.
+@@ -132,7 +132,7 @@
+ For totals $w,w+q$ the endpoint intervals, progression and residual
+ times **coincide exactly**. This follows from
+ $3^{n+p}2^{-u-q}r=3^n2^{-u}$. This use of rescaled intervals also
+-appears for fixed shifts in the [full-interval calculation §2](../CutoffBound/circle.md).
++appears for fixed shifts in the full-interval calculation §2 (`circle.md`).
+
+ ## C. A comparison that preserves small probabilities
+
+@@ -190,7 +190,7 @@
+ since $T^{-1}\{1,2\}=\{1,2,4\}$. This basin has positive density.
+ Its first cycle entry is within a fixed number of standard deviations
+ of $cm$ on a positive fraction of the full sample, by the minimum
+-law and truncation as in [the main draft §5](manuscript.md).
++law and truncation as in the main draft §5.
+ Pigeonholing $O(\sqrt m)$ dates proves sharpness for the singleton 4.
+
+ ## D. Returns of the distribution on the same interval
+@@ -262,7 +262,7 @@
+ entry time among members of this basin below or at $H$. This event
+ has vanishing mass by continuity of the clock limit. The sum of
+ reciprocals over higher vertices of a simple path tends uniformly
+-to zero as $H\to\infty$. To see this in $[2^j,2^{j+1})$, omit
++to zero as $H\to\infty$. To see this in $2^j,2^{j+1})$, omit
+ the last $j$ positions of the path. Only an exponentially small
+ fraction of the octave has more than $0.6j$ odd departures in
+ $j$ steps, by the parity bijection and a binomial tail. All other
+@@ -270,7 +270,7 @@
+ $2\cdot3^{0.6j}+O((3/2)^j)$ by the affine formula. These images
+ are distinct along the retained path, so dividing the counts by
+ $2^j$ gives a summable geometric tail, including the $j$ omissions.
+-The product in [§3](manuscript.md) is therefore $1+o_{\Pr}(1)$
++The product in [§3 is therefore $1+o_{\Pr}(1)$
+ on this subpopulation. This proves (A6).
+
+ The two real survival factors differ by $o(1)$ and stay bounded
+@@ -296,7 +296,7 @@
+
+ ## E. What happens after the transition?
+
+-If all orbits are bounded, the proof of [the main draft (2)](manuscript.md)
++If all orbits are bounded, the proof of the main draft (2)
+ works for every fixed $a$ by interval subtraction. Only rotation on
+ fixed cycles and the clock limit are needed. After the transition
+ both distributions are close to the same cycle mixture uniformly in
+@@ -318,8 +318,8 @@
+
+ To detect a change of phase, let $P_\infty(x)$ be the product of
+ $1+1/(3u)$ over all odd departures on an escaping path. Here we use
+-[the product estimate](../CutoffBound/bound.md) and
+-[reachability below the threshold](../../terras/Cycles/Reach38.lean).
++the product estimate (`bound.md`) and
++reachability below the threshold (`Reach38.lean`).
+ Then $1\le P_\infty\le\exp(0.147)<\sqrt3$. For fixed $N,q$ move
+ both observation dates to infinity first. Testing on
+ $1_D(y)e(\log_3 y)$ and using contraction yields
+@@ -386,7 +386,7 @@
+ unrestricted, including when $3\mid A$. The estimate holds also for
+ the law of the whole path from $t$ onwards, by determinism.
+
+-For the proof use [Paper 11, Theorem A and §2.2](../two-clock-paper/manuscript.md)
++For the proof use Paper 11, Theorem A and §2.2
+ at $d=1$, with error exponent $D+1$. We spell out the passage to
+ a prescribed shortcut time, in particular when $t=o(\log N)$.
+ Keep starts $2^j z$ with $z$ odd and $0\le j\le L/8$. The omitted

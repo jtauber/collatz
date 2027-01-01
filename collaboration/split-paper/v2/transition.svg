@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" role="img" aria-labelledby="title desc">
+<title id="title">Asymptotic information transition</title>
+<desc id="desc">The function alpha times x squared over two up to x equals one over alpha, followed by its tangent of slope one. Alpha is approximately 0.11366324.</desc>
+<rect width="880" height="510" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#193142">
+<text x="92" y="35" font-size="22" font-weight="bold">Asymptotic information transition</text>
+<text x="92" y="65">Limit of n I(K; Xₕ) / N²</text>
+<path d="M92 332 H812" stroke="#d8e1e6"/>
+<path d="M92 248 H812" stroke="#d8e1e6"/>
+<path d="M92 164 H812" stroke="#d8e1e6"/>
+<path d="M92 80 H812" stroke="#d8e1e6"/>
+<text x="76" y="422" text-anchor="end">0</text>
+<text x="76" y="338" text-anchor="end">4</text>
+<text x="76" y="254" text-anchor="end">8</text>
+<text x="76" y="170" text-anchor="end">12</text>
+<text x="76" y="86" text-anchor="end">16</text>
+<path d="M92 416 v7" stroke="#193142"/>
+<text x="92" y="446" text-anchor="middle">0</text>
+<path d="M236 416 v7" stroke="#193142"/>
+<text x="236" y="446" text-anchor="middle">4</text>
+<path d="M380 416 v7" stroke="#193142"/>
+<text x="380" y="446" text-anchor="middle">8</text>
+<path d="M524 416 v7" stroke="#193142"/>
+<text x="524" y="446" text-anchor="middle">12</text>
+<path d="M668 416 v7" stroke="#193142"/>
+<text x="668" y="446" text-anchor="middle">16</text>
+<path d="M812 416 v7" stroke="#193142"/>
+<text x="812" y="446" text-anchor="middle">20</text>
+<path d="M92 80 V416 H812" stroke="#193142" stroke-width="1.5" fill="none"/>
+<path d="M408.7251 156 V416" stroke="#718494" stroke-dasharray="6 6" stroke-width="1.5"/>
+<text x="408.7251" y="143" text-anchor="middle">1/α ≈ 8.80</text>
+<g fill="none" stroke-width="4">
+<path d="M92 416 Q250.3625 416 408.7251 323.6218" stroke="#175592"/>
+<path d="M408.7251 323.6218 L812 88.3782" stroke="#a53c16"/>
+</g>
+<circle cx="408.7251" cy="323.6218" r="5" fill="#193142"/>
+<text x="217" y="344" fill="#175592" font-size="20">αx²/2</text>
+<text x="602" y="274" fill="#a53c16" font-size="20">x − 1/(2α)</text>
+<text x="452" y="486" text-anchor="middle">Relative observation depth x = lim h/N,   N = log₂(n + 1)</text>
+</g></svg>
