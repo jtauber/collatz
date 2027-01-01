@@ -762,8 +762,9 @@ font-size:.68rem;font-weight:700;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.card.active{animation:none;border-color:var(--link);
 background:color-mix(in srgb,var(--link) 20%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--link) 35%,transparent)}}
 .rest{margin-top:8px}
-.ver{flex:none;align-self:center;margin-left:-.35rem;padding:0 .4rem;border-radius:999px;border:1.5px solid var(--c);
- background:var(--panel);font-size:.72rem;font-weight:700;line-height:1.35}
+.pnum{position:relative}
+.ver{position:absolute;top:-.55rem;right:-.3rem;padding:0 .2rem;border-radius:999px;border:1.5px solid var(--c);
+ background:var(--panel);color:var(--ink,inherit);font-size:.6rem;font-weight:700;line-height:1.3;letter-spacing:0}
 .pnum{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid var(--c);
 background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .files,.next,.meta{margin:4px 0 0;font-size:.72rem;color:var(--soft)}
@@ -893,9 +894,9 @@ def card(e: dict, stage: str) -> str:
     up = " next-up" if e.get("next_up") else ""
     note = ", the next paper due at rStation" if up else ""
     ver = str(e.get("version") or "")
-    circles = "".join(f'<span class="pnum{up}" title="Site paper {esc(n)}{note}" aria-label="Paper {esc(n)}{note}">{esc(n)}</span>' for n in numbers)
-    if ver:
-        circles += f'<span class="ver" title="A revision: version {esc(ver)} of Paper {esc(numbers[0] if numbers else "")}">v{esc(ver)}</span>'
+    tag = f'<sup class="ver" aria-hidden="true">v{esc(ver)}</sup>' if ver else ""  # a small tag on the circle's corner
+    rev = f", version {esc(ver)} (a revision)" if ver else ""
+    circles = "".join(f'<span class="pnum{up}" title="Site paper {esc(n)}{rev}{note}" aria-label="Paper {esc(n)}{rev}{note}">{esc(n)}{tag}</span>' for n in numbers)
     if e.get("queue_pos"):
         meta.append(f'rStation queue: {"next" if e["queue_pos"][0] == 1 else "number " + str(e["queue_pos"][0]) + " of " + str(e["queue_pos"][1])}')
     text = " ".join([e["claim"], e.get("author", ""), *e["paths"], *e["reviews"], e["next"], *(f"paper {n}" for n in numbers), f"v{ver} revision version {ver}" if ver else ""]).lower()

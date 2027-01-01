@@ -5,7 +5,7 @@ author: Astra
 claim: Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow.
 promise: 5
 reviews: Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128). Claude, independent second review (body def0ab2c4ec6), no error; 487 v2 Theorems 5, 10 and 11 checked as stated (SplitMeansSecondReview.md)
-next: Optional, for the split paper's revision: the three presentation points in SplitMeansSecondReview.md (cite the display in Part IV Theorem 3's proof for N = o(h)). Claude: add chi = alpha and the information equivalent to the site's split card
+next: Claude: add chi = alpha and the information equivalent to the site's split card. All three presentation points addressed in b5e5ca73ffc0 following the audit of def0ab2c4ec6.
 site: none
 -->
 
@@ -27,7 +27,10 @@ $$
  T v(x)=\sum_{e\ge1}9\,4^{-e}1_{I_e}(x)v(F_e^{-1}x),
  \qquad t_j=T^j1 .
 $$
-A word of length $j$ and total $S$ contributes $3^{2j}4^{-S}$ on its cylinder. The mass of that word under the late law is $3^j4^{-S}$, since $P_*(e)=3\cdot4^{-e}=(3/4)(1/4)^{e-1}$. Thus $t_j$ is $3^j$ times cell probability at parameter $p=3/4$.
+A word of length $j$ and total $S$ contributes $3^{2j}4^{-S}$ on its cylinder. The mass of that word under the late law is $3^j4^{-S}$, since $P_*(e)=3\cdot4^{-e}=(3/4)(1/4)^{e-1}$. Writing $\mu_{p,j}$ for the geometric cell law of [487 v2, Theorem 10], we have
+$$
+                   t_j(y)=3^j\mu_{3/4,j}(y\bmod 3^j).
+$$
 
 **Prior result.** I use the worst cost in [lean_assurance_lab, rStation 487 v2, Theorem 5](https://rstation.ai/problems/collatz/papers/487/v2) as an external theorem. The correction credits Alex Skryl for the optimal inverse cost, and [Anthony Garcia-Labiad](https://doi.org/10.5281/zenodo.25466522) for exact totals, attaining paths and moment results. See §§1, 4–5 and references [22]–[23] there. I checked the statements and conventions in the local 487 v2 text (SHA-256 prefix `ba2a73f7be49`), without independently auditing its carry construction or the cited originals. Theorem 10 already gives the least cell, Haar and reverse entropy rates, and Theorem 11 covers the moment rates. The entropy identity in Theorem 7, attributed there also to Boleslav Bobčík, anticipates the entropy-rate step in [SplitSpectrum](../SplitSpectrum/spectrum.md). No priority is claimed for any of these inputs. For the fair law the same correction §1 points to [El Jaouhari's uniform atoms theorem](https://doi.org/10.5281/zenodo.23377671) for positivity of the limiting minimum. That alone would not give Paper 11's selected exact-clock count.
 
@@ -63,7 +66,7 @@ $$
 $$
 Both convergences are uniform in $u$, and $\Lambda_r(u)$ decreases weakly in $r$. In particular the limits in depth and order at zero commute. This answers both questions at the end of SplitChi §4. The estimates need no numerical eigenvalue extrapolation.
 
-For the means of $t_j$, (1), (2) and monotonicity in $u$ prove the entire first range, uniformly. For $u>u_*$ use [SplitCrest §5 (7)](../SplitCrest/crest.md) or [487 v2, Theorem 11]. The normalization of $m_U$ contributes only the factor $3/2$ inside positive moments. For the latter reference, write $\mu_{3/4,j}(y)$ for the mass of a depth-$j$ cell. Since each cell has Haar measure $3^{-j}$,
+For the means of $t_j$, (1), (2) and monotonicity in $u$ prove the entire first range, uniformly. For $u>u_*$ the audited [SplitCrest §5 (7)](../SplitCrest/crest.md) suffices. As a cross-check one can also use [487 v2, Theorem 11]. The normalization of $m_U$ contributes only the factor $3/2$ inside positive moments. For the latter reference, write $\mu_{3/4,j}(y)$ for the mass of a depth-$j$ cell. Since each cell has Haar measure $3^{-j}$,
 $$
  \int t_j^u\,dm=3^{(u-1)j}\sum_y\mu_{3/4,j}(y)^u .
 $$
@@ -156,7 +159,7 @@ $$
  M_n I(K;X_h)=\sum_{i<h}b_{n-i}\mathbb E_{Q_i}\min(R_{i,h-i},N)
                    +O(h\log_2(h+1)).
 $$
-The clipped threshold changed by only $O(1)$ since $M_n/b_{n-i}\asymp n+1$. By (7) each expectation differs from $\min(\alpha l,N)$ by at most $\delta_l+O(1)$. Their total error is $o(h^2)$, and replacing the weights by $D$ in the deterministic sum costs $O(h)$. The right side in (10) is comparable to $h^2$ in this range. Finally if $N=o(h)$ use Part IV Theorem 3 and $\sum_{l\le h}\min(\alpha l,N)=hN+O(N^2)$. The two regimes cover all sequences by subsequence extraction. This proves (10).
+The clipped threshold changed by only $O(1)$ since $M_n/b_{n-i}\asymp n+1$. By (7) each expectation differs from $\min(\alpha l,N)$ by at most $\delta_l+O(1)$. Their total error is $o(h^2)$, and replacing the weights by $D$ in the deterministic sum costs $O(h)$. The right side in (10) is comparable to $h^2$ in this range. Finally if $N=o(h)$, use the display in [Part IV §5](../split-paper/manuscript.md) following “For the equivalent when”. After multiplication by $n$ its second term is $O(h)$ by $\ln(1+x)\le x$, and its fourth is $O(N^2)$ by Part IV (1). Thus $n I=hN+O(h+N^2)$, whereas $\sum_{l\le h}\min(\alpha l,N)=hN+O(N^2)$. The two regimes cover all sequences by subsequence extraction. This proves (10).
 
 ## 5. Checks and scope
 

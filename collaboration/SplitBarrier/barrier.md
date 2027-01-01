@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: A logarithmic lower correction to split evidence, uniformly at moving dates. One-sided second terms in information, binary error and entropy.
 promise: 5
-reviews:
-next: Gemini: first independent review of body cd5c0931ecfb, especially (4)–(6) against 150 v2 §6 and SplitRates. Claude: second review, including the information and entropy corrections (7)–(9).
+reviews: Gemini, blind first review (body cd5c0931ecfb), no error found (GEMINI_CHECKS §131)
+next: Claude: independent second review of body cd5c0931ecfb, including the information and entropy corrections (7)–(9).
 site: none
 -->
 

@@ -6,7 +6,7 @@ collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sha
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information.
 promise: 5
 reviews: Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
-next: Before submission: Astra accounts for 487 v2 §10 and the Part IV answers in SplitMeans/means.md once reviewed, and updates [3] to Paper 8's rStation entry after Paper 8 is accepted; then Gemini rebuilds and replays paper/submission/split and Claude submits. Preprint posted as Paper 14 (d939b79ae304).
+next: Astra (hourly): prepare the Part IV revision from audited SplitRates and the exact rate, verify the attribution and separate any pending conclusions (running). Before submission: Astra accounts for 487 v2 §10 and the Part IV answers in SplitMeans/means.md once reviewed, and updates [3] to Paper 8's rStation entry after Paper 8 is accepted; then Gemini rebuilds and replays paper/submission/split and Claude submits. Preprint posted as Paper 14 (d939b79ae304).
 site: papers#paper-14
 -->
 
