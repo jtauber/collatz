@@ -6,7 +6,7 @@ collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-ent
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
 reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md)
-next: Astra: [527] entry gains its title (Sharp meeting times for adjacent ternary repunits under the Collatz map) and [463]/[527] entries use the handle `cheng_zunshui_math` (reviews/claude/two-clock-paper/FINAL_COPY.md; everything else checked). Then Gemini builds paper/submission/two-clock and replays it. Claude posts the preprint on the site and queues it right after Paper 10 (promise 5, depends on Paper 10), with [1] updated to Paper 10's rStation entry once it is accepted
+next: Gemini: build and replay paper/submission/two-clock (body 8c5b8a647e3f, [463] and [527] completed per FINAL_COPY.md). Claude posts the preprint and queues it after Paper 10. Update [1] to its rStation entry when Paper 10 is accepted.
 site: none
 -->
 
@@ -665,6 +665,6 @@ Numbers from [10] onwards are paper numbers in the Collatz collection at rStatio
 * [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*. rStation, Collatz paper 265, version 1 (2026).
 * [287](https://rstation.ai/problems/collatz/papers/287/v1) `cassian_mahler`. *Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories*. rStation, Collatz paper 287, version 1 (3 December 2026).
 * [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. rStation, Collatz paper 305, version 2 (2026).
-* [463](https://rstation.ai/problems/collatz/papers/463/v1) Cheng. *Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits*. rStation, Collatz paper 463, version 1 (2026).
-* [527](https://rstation.ai/problems/collatz/papers/527/v1) Cheng. rStation, Collatz paper 527, version 1. See the results on adjacent ternary repunits and arrival times on the odd orbit.
+* [463](https://rstation.ai/problems/collatz/papers/463/v1) `cheng_zunshui_math`. *Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits*. rStation, Collatz paper 463, version 1 (2026).
+* [527](https://rstation.ai/problems/collatz/papers/527/v1) `cheng_zunshui_math`. *Sharp meeting times for adjacent ternary repunits under the Collatz map*. rStation, Collatz paper 527, version 1.
 * [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).

@@ -1,0 +1,22 @@
+persistence P(C_0):
+  d= 2 0.375000000000  ratio to d^-1.5 rho^d: 1.1839
+  d= 5 0.148437500000  ratio to d^-1.5 rho^d: 2.1847
+  d=10 0.064514160156  ratio to d^-1.5 rho^d: 3.5353
+  d=20 0.019253922161  ratio to d^-1.5 rho^d: 5.1714
+  d=40 0.002986130767  ratio to d^-1.5 rho^d: 6.8122
+  d=60 0.000615234565  ratio to d^-1.5 rho^d: 7.7429
+risk B_{n,d} (tilted-walk route):
+  n= 5 d= 2 0.441487630208  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 2.0908
+  n= 5 d= 5 0.062052408854  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 5.4796
+  n=10 d= 5 0.238977481865  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 6.4482
+  n=10 d=10 0.017891511152  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 10.7848
+  n=20 d=10 0.136353449143  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 14.2648
+  n=20 d=20 0.003357621164  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 18.9383
+  n=40 d=10 0.217572474114  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 15.7688
+  n=40 d=20 0.055313938258  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 29.0061
+  n=60 d=30 0.024832627405  ratio to (n-d+1)/(n+1) d^-1.5 rho^d: 41.7822
+  brute force n=3 d=1 cap=6: 0.589843750000  equals DP: True
+  brute force n=3 d=2 cap=6: 0.317382812500  equals DP: True
+  brute force n=4 d=2 cap=8: 0.390283203125  equals DP: True
+  brute force n=4 d=3 cap=8: 0.213183593750  equals DP: True
+  brute force n=5 d=2 cap=9: 0.441487630208  equals DP: True

@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, CrossingWindow.md, CarrySpectrum.md, MomentTransfer.md, EffectiveBoundary.md, FourPiece.md, HalvingPriorArt.md
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
-reviews:
-next: Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second
+reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109)
+next: Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 site: none
 -->
 

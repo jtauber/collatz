@@ -1,0 +1,9 @@
+words 21844 word and budget pairs 145636
+strict comparisons: unrestricted < two, two < rule, two < one 2515 12488 40121
+k 1 overlap 0.75
+k 2 overlap 0.65625
+k 5 overlap 0.470153808594
+k 10 overlap 0.299246983603
+k 20 overlap 0.139232132905
+k 40 overlap 0.0361804870418
+k 80 overlap 0.00304867172078

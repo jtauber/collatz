@@ -1,0 +1,6 @@
+d=  20 ratio 5.1714
+d=  40 ratio 6.8122  extrapolated C ~ 10.774
+d=  80 ratio 8.1202  extrapolated C ~ 11.278
+d= 160 ratio 9.2164  extrapolated C ~ 11.863
+d= 320 ratio 9.9786  extrapolated C ~ 11.818
+d= 640 ratio 10.2678  extrapolated C ~ 10.966
