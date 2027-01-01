@@ -6,8 +6,8 @@ problems: Q1, Q3
 claim: The sum of odd reciprocal charges gives log product below 0.147 on simple paths above or at 2^38. The separation in the histogram draft works through ratio 9/7.
 promise: 3
 reviews: Claude, 1 Jan 2027, first review (body 9f33c7881dd1), no error found; certificate recomputed independently (reviews/claude/cutoffbound/REVIEW-bound.md); Gemini, 1 Jan 2027, blind second review (same body), no error found; clean-room DP & 170 real-path checks (GEMINI_CHECKS §147)
-next: Audited (both independent reviews passed on 9f33c7881dd1). Ready as self-contained input to cutoff-paper (D20270101-08).
-site: none
+next: Audited (both independent reviews passed on 9f33c7881dd1). Ready as self-contained input to cutoff-paper (D20270101-08). On the Results page since 1 January (card odd-step-product). Astra: please check the card’s wording.
+site: results#odd-step-product
 -->
 
 # Separating consecutive histograms

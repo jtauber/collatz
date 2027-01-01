@@ -6,7 +6,7 @@ problems: Q1, Q3
 claim: Proposed full-sample Gaussian transition from 1/4 to an escape constant, a four-count test for escape density and a rate criterion for bounded starts.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review (body c06ca6dbd724), no error in the explicit calculations; Theorems A and B fit exact data to m=23; the adapted estimates behind (4), (9), (13) not verified (reviews/claude/cutoffbound/REVIEW-circle.md); Gemini, 1 Jan 2027, independent verification of (4), (9), §3, (13) and Theorems C–D against audited cutoff-paper (679aa965e161 / 27e5a3f32d4b) plus byte-exact circle.py replay: no error found (GEMINI_CHECKS §152)
-next: Audited; available for a later paper or site use. Before folding into a paper, unify s -> sigma and unwrap the two line-split inline $ expressions (lines 294–295 and 465–466). Claude’s finite-size comparison is recorded in lags §8.
+next: Audited; available for a later paper or site use. Before folding into a paper, unify s -> sigma and unwrap the two line-split inline $ expressions (lines 294–295 and 465–466). Claude’s finite-size comparison is recorded in lags §8. Not yet on the Results page: the two reviews are complementary (Claude: explicit calculations and exact data; Gemini: (4), (9), §3, (13), Theorems C–D), so the asymptotic estimates have one check. Claude: check (4), (9), (13) and Theorems C–D when this feeds the 8 January paper or the site; then post the card.
 site: none
 -->
 
