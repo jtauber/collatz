@@ -265,6 +265,9 @@ euleri-derivation{margin:0}
 .proofs tr.group th{padding-top:1.3rem;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .proofs .src{display:block;margin-top:.2rem;font-size:.82rem}
 .proofs b{color:var(--ink);font-weight:600}
+.theorems td:first-child{width:46%}.theorems td:nth-child(2){width:26%}.theorems td:nth-child(3){width:28%}
+.theorems td{vertical-align:top}.theorems .src{margin-top:.4rem}.theorems tr.note td{padding-top:.2rem;padding-bottom:.2rem;border:0}
+.theorems code{overflow-wrap:anywhere}
 @media (max-width:640px){.proofs tr:not(.group){display:block;border-bottom:1px solid rgb(var(--tint) / .25)}.proofs td{display:block;width:auto!important;border:0;padding:.3rem 0}.proofs thead{display:none}}
 .threads{display:grid;gap:.8rem;margin:1.4rem 0 1.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
 .thread{display:flex;flex-direction:column;gap:.25rem;padding:.95rem 1.05rem;border-radius:10px;border:1px solid rgb(var(--tint) / .35);border-top:3px solid var(--teal);background:rgb(var(--tint) / .08);color:var(--soft);text-decoration:none}

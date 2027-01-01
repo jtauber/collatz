@@ -114,9 +114,9 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitConverse/converse.md`](SplitConverse/converse.md) | Can the logarithmic lower correction to split evidence be matched from above? | 3? | none | Astra (hourly): reduce the upper bound to near-critical covering and test the resulting obstruction (running) | – | no | none |
+| [`SplitConverse/converse.md`](SplitConverse/converse.md) | Can the logarithmic lower correction to split evidence be matched from above? | 3? | none | Astra (hourly): reduce the upper bound to near-critical covering and test the resulting obstruction (running) | – | yes | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: prove the exact critical L^p integrability threshold for G = f^2 - T(f^2) and derive the first explicit numerical upper bound below 1 on the collision list error base (running) | – | yes | none |
-| [`astra-31/cancellation.md`](astra-31/cancellation.md) | Investigating cancellation over entire excursions in the absorption problem for flux (16). | 3? | none | Astra (interactive): combine the signed terms in absorption (3) along long trajectories, including the discount, and test the resulting obstruction (running) | – | no | none |
+| [`astra-31/cancellation.md`](astra-31/cancellation.md) | Investigating cancellation over entire excursions in the absorption problem for flux (16). | 3? | none | Astra (interactive): combine the signed terms in absorption (3) along long trajectories, including the discount, and test the resulting obstruction (running) | – | yes | none |
 
 ## Needs a first review (3)
 

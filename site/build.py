@@ -33,6 +33,8 @@ shows in pink). Beyond Markdown, a page can contain
     {{papers: name}}      the papers listed in data/name.json
     {{proofs: name}}      the Lean theorems listed in data/name.json, as a table; its
                           headline bounds must match the last row of charts/race.json
+    {{theorems: name}}    the original theorems listed in data/name.json, as a table: the
+                          statement, where it is written up and whether it has a Lean proof
 
 Every diagram, derivation and outline is compiled during the build, so one that
 is broken stops the build instead of shipping.
@@ -103,7 +105,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs|results):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs|results|theorems):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -451,6 +453,62 @@ def proofs(name: str) -> str:
             f'</tr></thead><tbody>{body}</tbody></table></div>')
 
 
+def theorems(name: str) -> str:
+    """The original theorems we believe we have proved, from data/name.json, as one table by topic.
+
+    Each row gives the statement, where it is written up and whether it has a Lean proof. The review
+    status and the paper's title come from papers.json, and the Lean theorem names from its Lean
+    table, so this page cannot disagree with Papers and proofs. A theorem with "result" takes its
+    statement from that card of results.json. Every paper in papers.json must have a row here, so a
+    new paper cannot be left off."""
+    path = DATA_DIR / f"{name}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        lib = json.loads((DATA_DIR / "papers.json").read_text(encoding="utf-8"))
+        cards = {r["id"]: r for r in json.loads((DATA_DIR / "results.json").read_text(encoding="utf-8"))["results"]}
+        by_number = {p["number"]: p for p in lib["papers"]}
+        lean_rows = {r["id"]: r for g in lib["groups"] for r in g["rows"]}
+        body, seen, tally = "", set(), {"yes": 0, "part": 0, "no": 0}
+        for group in data["groups"]:
+            body += f'<tr class="group"><th colspan="3">{group["title"]}</th></tr>'
+            if "intro" in group:
+                body += f'<tr class="note"><td colspan="3"><span class="hyp">{group["intro"]}</span></td></tr>'
+            for t in group["theorems"]:
+                if "result" in t:
+                    card = cards[t["result"]]
+                    statement, badge = card["statement"], card["badge"]
+                    where = f'<a href="../results/#{card["id"]}">Audited results</a>: {card["title"]}'
+                elif "paper" in t:
+                    p = by_number[t["paper"]]
+                    seen.add(p["number"])
+                    statement, badge = t["statement"], p["badge"]
+                    where = f'<a href="../papers/#paper-{p["number"]}">Paper {p["number"]}</a>: {p["title"]}'
+                else:
+                    statement, badge = t["statement"], "audited"
+                    where = f'<a href="../{t["page"][0]}/">{t["page"][1]}</a>'
+                kind = t["lean"]["kind"]
+                tally[kind] += 1
+                named = "; ".join(f'<code>{html.escape(lean_rows[i]["theorem"])}</code> in '
+                                  f'{at_tag(lib, lean_rows[i]["file"], lean_rows[i].get("ref"))}' for i in t["lean"].get("rows", []))
+                lean = ({"yes": "<b>Yes.</b>", "part": "<b>In part.</b>", "no": "<b>No.</b>"}[kind]
+                        + (f' {t["lean"]["note"]}' if "note" in t["lean"] else "")
+                        + (f'<span class="who">{named}</span>' if named else ""))
+                body += (f'<tr id="{t["id"]}"><td><span class="what">{statement}</span>'
+                         + (f'<span class="hyp">New here: {t["new"]}</span>' if "new" in t else "")
+                         + (f'<span class="hyp">Rests on: {t["rests"]}</span>' if "rests" in t else "")
+                         + f'</td><td>{where}<span class="src"><span class="badge badge-{badge}">{BADGES[badge]}</span></span></td>'
+                         f'<td>{lean}</td></tr>')
+        if missing := set(by_number) - seen:
+            raise ValueError(f"no row for Paper {', '.join(str(n) for n in sorted(missing))}")
+    except (OSError, ValueError, KeyError) as problem:
+        raise SystemExit(f"Not built. {path.name} (theorems): {problem}")
+    total = sum(tally.values())
+    return (f'<p class="sure">{total} theorems: {tally["yes"]} with a Lean proof, {tally["part"]} with part of the proof in Lean, '
+            f'and {tally["no"]} proved on paper.</p>'
+            '<div class="proofs theorems"><table><thead><tr><th>Theorem</th><th>Where it is written up</th><th>Lean proof</th>'
+            f'</tr></thead><tbody>{body}</tbody></table></div>')
+
+
 def check_tiles(pages: list[dict]) -> None:
     """Stop the build if the overview's tiles do not show the headline bounds in charts/race.json."""
     overview = next(p for p in pages if p["url"] == "/index.html")
@@ -483,7 +541,8 @@ def widget(name: str) -> str:
 
 INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
           "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js"),
-          "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json"), "results": (DATA_DIR, ".json")}
+          "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json"), "results": (DATA_DIR, ".json"),
+          "theorems": (DATA_DIR, ".json")}
 
 
 def directives(ryland: Ryland, context: dict) -> dict:
@@ -496,8 +555,10 @@ def directives(ryland: Ryland, context: dict) -> dict:
         inputs.append(folder / (f"learn{suffix}" if kind == "widget" else f"{name}{suffix}"))
         if kind == "proofs":
             inputs.append(CHARTS_DIR / "race.json")
+        if kind == "theorems":  # its review status and Lean names come from these two
+            inputs.extend([DATA_DIR / "papers.json", DATA_DIR / "results.json"])
         return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history,
-                "widget": widget, "papers": papers, "proofs": proofs, "results": results}[kind](name)
+                "widget": widget, "papers": papers, "proofs": proofs, "results": results, "theorems": theorems}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "inputs": inputs,

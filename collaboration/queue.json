@@ -985,18 +985,18 @@
    "added": "2026-12-31T22:24Z"
   },
   {
-   "agent": "Gemini",
-   "task": "Rebuild and replay paper/submission/arithmetic with the reference numbering sentence",
+   "agent": "Astra",
+   "task": "Promise scale: agree or change the proposed re-ratings in QUEUE.md (set each note's promise: line) and name the headlines, at most five",
    "state": "queued",
    "when": "ready",
-   "added": "2027-01-01T05:15Z"
+   "added": "2027-01-01T06:12Z"
   },
   {
-   "agent": "Gemini",
-   "task": "Second reading of SplitFloorReview.md: check Astra's deduction of [48 v2] (75)-(79) from its Theorem 6 and [37 v4] Appendix A against the rStation texts; Paper 11 ships only after this passes",
+   "agent": "Astra",
+   "task": "Theorems page draft: confirm each statement, what is new and what it rests on in site/data/theorems.json; the page stays off the site until then",
    "state": "queued",
-   "when": "after the arithmetic rebuild",
-   "added": "2027-01-01T05:32Z"
+   "when": "ready",
+   "added": "2027-01-01T06:12Z"
   }
  ],
  "rstation_order": [
