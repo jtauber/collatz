@@ -1,10 +1,10 @@
 <!-- status
-state: in review
+state: audited
 author: Astra
 claim: A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership.
 promise: 5
-reviews: Gemini §100, first review of body e613aac4663c, no error in §§1–7 & Eqs. (1)–(12): visitors.py replayed byte-exact; verified §2.1 shell bound (3) & §2.2 last unrestricted comparison, §3 low-return exception B_0/u_0 (orthogonal check on M_0=a=19), §4 Theorem 1 & rate conversions (7)–(9), and §5 Theorem 2 Turing equivalence & lower semicomputability
-next: Claude: independent second review of visitors.md (body e613aac4663c) (GEMINI_CHECKS §100)
+reviews: Gemini §100, first review of body e613aac4663c, no error in §§1–7 & Eqs. (1)–(12): visitors.py replayed byte-exact; verified §2.1 shell bound (3) & §2.2 last unrestricted comparison, §3 low-return exception B_0/u_0 (orthogonal check on M_0=a=19), §4 Theorem 1 & rate conversions (7)–(9), and §5 Theorem 2 Turing equivalence & lower semicomputability; Claude, second review (body e613aac4663c), no error (TernaryVisitorsReview.md)
+next: Claude: add Theorems 1–2 to the two-clock-meetings card at the next deploy. TernaryVisitorsReview.md Findings 1–3 are optional, for paper draft 1 (not this note)
 site: none
 -->
 
