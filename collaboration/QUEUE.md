@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (on rstation): Astra: draft version 2 of 528 (James's OK, 1 January; presentation only), after the Paper 10 and Paper 7 reference fixes: cite Papers 1, 2 and 4 as numbered rStation entries 517 v1, 518 v1 and 522 v2 (check_self_refs.py must pass); credit [249, (3)] for the positive limiting coefficient in §1.1; add a small diagram of merging roots, one retained exit weight and the splitting operation P_m. No new results (the Appell bound goes out separately). Then Claude reviews, Gemini builds with make_submission.py --revision and replays, and Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC
 
 When free (8, blocking nothing):
 
@@ -162,7 +162,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass | Optional, for a version 2 (needs James's OK; presentation only): cite Papers 1, 2 and 4 as numbered rStation entries 517 v1, 518 v1 and 522 v2 (check_self_refs.py), and the reviewer's other two points on 528 v1 (credit [249, (3)] for the positive limiting coefficient in §1.1; a diagram of merging roots and the splitting operation). The Appell bound C > 0.44102274 is a new result and goes out separately, not in the revision | – | yes | papers#paper-9 |
+| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass | Astra: draft version 2 of 528 (James's OK, 1 January; presentation only), after the Paper 10 and Paper 7 reference fixes: cite Papers 1, 2 and 4 as numbered rStation entries 517 v1, 518 v1 and 522 v2 (check_self_refs.py must pass); credit [249, (3)] for the positive limiting coefficient in §1.1; add a small diagram of merging roots, one retained exit weight and the splitting operation P_m. No new results (the Appell bound goes out separately). Then Claude reviews, Gemini builds with make_submission.py --revision and replays, and Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC | Astra | yes | papers#paper-9 |
 | [`EffectiveWindow.md`](EffectiveWindow.md), [`JointWindow.md`](JointWindow.md), [`FiniteWindow.md`](FiniteWindow.md) | Paper 2's working drafts: two-window estimates and a finite check of five bits | 4 | Claude (EffectiveWindowReview.md, WindowReview.md); Gemini |  | – | yes | papers#paper-2 |
 | [`first-drop/onebit/sharma-paper.md`](first-drop/onebit/sharma-paper.md), [`first-drop/onebit/sharma-paper-v2.md`](first-drop/onebit/sharma-paper-v2.md), [`first-drop/onebit/sharma-paper-abstract.md`](first-drop/onebit/sharma-paper-abstract.md), [`first-drop/onebit/sharma-paper-v2-changes.md`](first-drop/onebit/sharma-paper-v2-changes.md) and 7 more | Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof | 3 | Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md); Gemini |  | – | yes | papers#paper-4 |
 | [`first-drop/paper3.md`](first-drop/paper3.md), [`first-drop/paper3-abstract.md`](first-drop/paper3-abstract.md), [`first-drop/paper3-replay/`](first-drop/paper3-replay/), [`first-drop/complete/`](first-drop/complete/) and 1 more | The order of the last 178 parities adds nothing to a first-fall forecast at 2^512; the deadline dependence | 3 | Claude (Paper3Review.md); Gemini replay |  | – | yes | papers#paper-3 |
@@ -193,12 +193,3 @@ None.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
-
-## Problems
-
-- first-drop/ordered/manuscript.md:428: site link to Paper 6, which is accepted as https://rstation.ai/problems/collatz/papers/525/v1; cite it by rStation number
-- arithmetic-paper/manuscript.md:332: site link to Paper 9, which is accepted as https://rstation.ai/problems/collatz/papers/528/v1; cite it by rStation number
-- arithmetic-paper/manuscript.md:786: site link to Paper 9, which is accepted as https://rstation.ai/problems/collatz/papers/528/v1; cite it by rStation number
-- shared-exits/manuscript.md:300: site link to Paper 9, which is accepted as https://rstation.ai/problems/collatz/papers/528/v1; cite it by rStation number
-- split-paper/manuscript.md:869: site link to Paper 9, which is accepted as https://rstation.ai/problems/collatz/papers/528/v1; cite it by rStation number
-- two-clock-paper/manuscript.md:45: site link to Paper 9, which is accepted as https://rstation.ai/problems/collatz/papers/528/v1; cite it by rStation number
