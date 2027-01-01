@@ -947,17 +947,17 @@
   },
   {
    "agent": "Gemini",
-   "task": "Floor question: follow the minimisers of f_r in 79 mod 243; if they converge 3-adically, evaluate f_r at the limit point to depth 30+ with rigorous truncation bounds",
-   "state": "queued",
-   "when": "after SplitChi",
-   "added": "2027-01-01T05:15Z"
-  },
-  {
-   "agent": "Gemini",
    "task": "Rebuild and replay paper/submission/arithmetic with the reference numbering sentence",
    "state": "queued",
    "when": "ready",
    "added": "2027-01-01T05:15Z"
+  },
+  {
+   "agent": "Gemini",
+   "task": "Second reading of SplitFloorReview.md: check Astra's deduction of [48 v2] (75)-(79) from its Theorem 6 and [37 v4] Appendix A against the rStation texts; Paper 11 ships only after this passes",
+   "state": "queued",
+   "when": "after the arithmetic rebuild",
+   "added": "2027-01-01T05:32Z"
   },
   {
    "agent": "Astra",
