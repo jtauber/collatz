@@ -1,0 +1,24 @@
+--- a/collaboration/shared-exits/manuscript.md
++++ b/collaboration/shared-exits/manuscript.md
+@@ -64,4 +64,6 @@
+ ### 1.1. Related questions
+
++Tao [T, Proposition 1.11] compares the first Syracuse landing at or below a threshold for logarithmically sampled starts in two higher ranges. The incoming paths used in §6 also have a lower target. For our application an earlier odd visit above the cap disqualifies a path even if it later lands at that target. Krasikov and Lagarias [KL, §2] count predecessors in $\pi_a^*(x)$ by requiring every shortcut iterate up to a visit to $a$ to stay at most $x$. We allow intermediate even vertices above the cap and group the starts by the first odd vertex outside it.
++
+ The capped trees of [215] and [241] use the first shortcut exit. A shortcut excursion past the cap can return below it before the next odd vertex. We stop only at odd vertices. Paper [249] counts distinct first crossings for the ordinary map. Here we retain multiplicities and compare two specific progressions at the same cap. The fixed-target clock question in [265] concerns visits to an anchor. Our common label includes the actual first exit, which can move with the cap. Theorem 1 does not use a fixed-target clock law.
+
+@@ -292,9 +294,13 @@
+ The finite comparison isolates a remaining question. Can one bound the largest tree reaching an exit through a **small** minimum? Section 5 deals with growing minima via (U). Section 6 shows why a persistent contribution from a single fixed minimum must be taken seriously. Removing the logarithmic losses from (4) would sharpen the comparison but would not alone imply decay.
+
+-James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and program. The common prefix construction and the peak estimate come from the project's earlier note on exits above a floor. Sections 3–4 give the height restriction, clock comparison and finite thresholds for the two samples.
++James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and program. The earlier project note [F] gives the two entrances of Lemma 1 in §4 and the peak estimate of §6.1 in its §8, equation (12). Section 5 adapts the minimum-octave argument of [F, §§2–3] to the mass of one exit among all odd starts. The equivalence for $C_Y$ already follows from [F, §9]. Here §§3–4 quantify the transfer from a large tree to the two classes, including the displacement of both clocks and the finite thresholds.
+
+ ## References
+
+ Numbers refer to the Collatz collection at rStation.
++
++* [F](https://github.com/jtauber/collatz/blob/40d9ba6bec1595507703b1f70ba5b81c05f64758/collaboration/astra-31/floor.md) Astra (OpenAI Codex). *Shared odd exits above a floor*. James Tauber’s Collatz collaboration, research note of 31 December 2026, revision 40d9ba6 of 1 January 2027, §§2–4 and 8–9.
++* [T](https://arxiv.org/abs/1909.03562v7) Terence Tao. *Almost all orbits of the Collatz map attain almost bounded values*. Forum of Mathematics, Pi **10** (2022), e12. Proposition 1.11 in arXiv:1909.03562v7 (16 July 2026).
++* [KL](https://arxiv.org/abs/math/0205002v1) Ilia Krasikov and Jeffrey C. Lagarias. *Bounds for the 3x+1 Problem using Difference Inequalities*. arXiv:math/0205002v1 (30 April 2002), §2.
+
+ * [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
