@@ -5,7 +5,7 @@ author: Astra
 claim: Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean.
 promise: 3
 reviews: Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116). Claude, independent second review (same body), no error (SplitPhaseSecondReview.md)
-next: Optional, for paper draft 3 (the split paper): the three points in SplitPhaseSecondReview.md
+next: Theorem 1 and the 99% budget in proposed Paper 14 v2, III.8b. Keep the oscillation analysis separate. For a later use see SplitPhaseSecondReview.md.
 site: none
 -->
 

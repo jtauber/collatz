@@ -142,6 +142,24 @@ def plot():
     return image
 
 
+CALC = r"""For the example following (III.8b), set $U_0=1$ and compute $kU_k=\sum_{i=1}^k c_i U_{k-i}$ for $1\le k\le400$ by logarithmic differentiation. Use $s_k$ equal to the binary length of $3^k$ minus one. The two binomial tails give rational inputs. Since $c_k\le(19/20)^k$, comparison of the exponential series gives $U_j\le(19/20)^j$. Thus $U(1)$ lies between the partial sum and that sum plus $20(19/20)^{401}$. Substituting these endpoints into $1-\sum_{j<d}U_j/U(1)$ gives $(0.01003848,0.01003849)$ for $d=53$ and $(0.00934601,0.00934602)$ for $d=54$. These are limiting errors for the revealed word."""
+
+
+def integrated(base):
+    section = (HERE/"comparison.md").read_text().strip()
+    out = base
+    for anchor, block in (("### 4. A rising prefix", section),
+                          ("### D. Partial observations", CALC)):
+        assert out.count(anchor) == 1
+        out = out.replace(anchor, block+"\n\n"+anchor)
+    labels = re.findall(r"\\tag\{([^}]+)\}", out)
+    refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", out)
+    assert len(set(labels)) == len(labels) == 79 and set(refs) <= set(labels)
+    assert out.count("$$") % 2 == 0 and all(l.count("$") % 2 == 0 for l in out.splitlines())
+    print(f"with comparison {digest(out)}, {len(labels)} tags, {len(refs)} equation references")
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="replace only the v2 patch and plot")
@@ -161,12 +179,13 @@ def main():
     metadata = (r"Each history has independent positive integer letters with geometric law $\Pr(e=j)=2^{-j}$ for $j\ge1$. "
                 +abstract.strip()+"\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.\n")
     assert len(metadata.split()) <= 300
-    changes = patch("manuscript.md",source,source[:-len(original)]+new) + patch("abstract.md",abstract,metadata)
-    for name, content in [("presentation.patch", changes), ("transition.svg",plot())]:
+    full = integrated(new)
+    changes = patch("manuscript.md",source,source[:-len(original)]+full) + patch("abstract.md",abstract,metadata)
+    for name, content in [("draft.patch", changes), ("transition.svg",plot())]:
         if args.write:
             (HERE/name).write_text(content)
         assert (HERE/name).read_text() == content
-    print(f"body {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}")
+    print(f"before comparison {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}")
 
 
 if __name__ == "__main__":

@@ -581,7 +581,7 @@
  $$
 
  **Rearranging increments.** Mark each increment by the sign of the partial sum at its end. The subsequence marked positive has strictly positive partial sums in original order, and the negative subsequence has strictly negative partial sums. Indeed when a positive step is appended to its group, the other group's sum is nonpositive and their total is positive. The negative case is identical with signs reversed. Reverse the order of the positive group and append the negative group in its original order. The new walk attains its unique maximum at time $N_l$. The operation is injective. The time of the maximum gives the two pieces. Undo the reversal and reconstruct the original from the end, using the sign of the remaining total to determine the group from which to remove the last increment. A nonempty partial sum cannot be zero. Word probabilities are preserved by permutation. Thus $\Pr(N_l=k)$ is at most the probability of staying strictly positive for $k$ steps, by reading the first $k$ increments of the rearranged word backwards from the maximum. This is the usual occupation-time and maximum-time correspondence.
-@@ -548,9 +516,9 @@
+@@ -548,9 +516,59 @@
 
  We give the needed centred estimates for either sign of $X$. From height $y\ge0$, survival above zero for $k$ steps costs at most $C(1+y)/\sqrt k$ in probability. For $y< H=\sqrt k$ stop at the first exit from $[0,H)$. A sufficiently long run of the same step forces exit with positive probability, so the stopping time has a geometric tail for fixed $H$. Overshoots on both sides have uniformly bounded first and second moments conditional on the exit side, by boundedness on one side and geometric memorylessness on the other. The stopped mean gives upper exit probability at most $(y+C)/H$. The stopped square martingale then gives mean exit time $O((1+y)H)$, using the upper exit probability to bound the second moment at exit. Markov's inequality proves the survival estimate. Larger $y$ are immediate. The largest atom after $k$ steps is $O(k^{-1/2})$ by the negative binomial mass formula and Stirling's formula.
 
@@ -591,10 +591,60 @@
 +For a prescribed positive final height $x$ split the $k$ steps into three pieces of comparable length. The first must survive from zero. The last, reversed with signs changed, must survive from $x$, allowing equality at zero. Given both outer pieces the middle must attain one specified displacement. Independence and the preceding estimates give probability $O((1+x)k^{-3/2})$ under the centred law. Sum with weights $\rho^k e^{-\alpha x}$ on the positive lattice of spacing $\log 2$, absorbing $k<3$ in the constant. This proves (III.8a).
 +
 +Finally fix counts $a,b\ge0$ with $a+b=s\ge d$. In (III.8) only $a\le i\le n-b$ can contribute, at most $n-d+1$ indices. The convolution of $(1+k)^{-3/2}$ with itself is $O((1+s)^{-3/2})$ by splitting at the midpoint. Summation over $s\ge d$ costs $O((1+d)^{-3/2}\rho^d)$ by the geometric factor. This proves the upper estimate in (III.6). The first inequality of (III.6) only gives a lower bound for the collision error.
++
++#### What a gap in the list buys
++
++In the comparison experiment one can calculate the entire rank law. A second calculation measures the cost of insisting on consecutive guesses. Throughout this subsection **the observer sees the whole word**. Write $R_n$ for the number of likelihoods strictly greater than that of the true date, so $B_{n,d}=\Pr(R_n\ge d)$. Let $B^{(h)}_{n,d}$ be the optimal miss probability when the list is a union of at most $h$ integer intervals of total size at most $d$.
++
++**Proposition III.2a.** Put $s_k=\lfloor k\kappa\rfloor$ and define
++$$
++ \begin{aligned}
++ c_k&=\mathbb E\min(1,A_k)
++   =\Pr(\operatorname{Bin}(s_k,1/2)\ge k)+\Pr(\operatorname{Bin}(s_k,3/4)<k),\\
++ U(z)&=\exp\left(\sum_{k\ge1}c_k z^k/k\right),\qquad V(z)=(1-z)^{-2}/U(z).
++ \end{aligned}
++$$
++With subscripts denoting coefficients,
++$$
++ (n+1)\Pr(R_n=j)=U_j V_{n-j}\quad(0\le j\le n).
++ \tag{III.8b}
++$$
++As $n$ tends to infinity, $R_n$ converges in law to a sum $\sum_{k\ge1} kP_k$ of independent Poisson counts $P_k$ of means $c_k/k$, weighted by $k$. Uniformly for $1\le d\le n$, with $b=(n-d+1)/(n+1)$,
++$$
++ B^{(1)}_{n,d}\asymp b\,d^{-1/2}\rho^d,\qquad
++ B^{(h)}_{n,d}\asymp B_{n,d}\asymp b\,d^{-3/2}\rho^d
++ \quad(h\ge2).                                                 \tag{III.8c}
++$$
++Thus a single gap recovers the unrestricted order. The constants are absolute.
++
++**Rank.** The two terms in $c_k$ represent waiting for $k$ successes. On $A_k>1$ the ordinary exponent sum is at most $s_k$. On $A_k<1$ weighting by $A_k$ changes the success probability to $3/4$ and the sum exceeds $s_k$.
++
++The rearrangement used for (III.8a) is bijective on permutations of each fixed multiset by finiteness. For either walk let $u_l,v_l$ be the probabilities that all nonempty partial sums are positive, respectively negative, with $u_0=v_0=1$. The maximum occurs at $j$ with probability $u_jv_{l-j}$ by reversing the prefix. Use superscripts $-,+$ for the two walks in (III.8). Summing over the true date gives the product of coefficient $j$ in $u^-u^+$ and coefficient $n-j$ in $v^-v^+$ for the left side of (III.8b).
++
++To identify the series, retain terminal displacement as a measure in each coefficient, and multiply by convolution. For a walk with increment law $\mu$, splitting at the maximum gives $uv=(1-z\mu)^{-1}$. In the formal logarithm the nonconstant coefficients of $\log u$ are supported on the positive half-line, those of $\log v$ on the negative half-line. Restrict $\sum_{k\ge1}z^k\mu^{*k}/k$ to positive positions and take masses. For the two walks the positive probabilities add to $c_k$, proving $u^-u^+=U$, $v^-v^+=V$ as scalar series.
++
++Since $\min(1,x)\le\sqrt x$, we have $c_k\le(\sqrt3/(2\sqrt2-1))^k<(19/20)^k$. Thus $1/U$ is analytic on a disc of radius greater than one, and $V_j=(j+1)/U(1)+O(1)$. The limiting probabilities are $U_j/U(1)$ and sum to one. Their generating function gives the Poisson representation. For instance, in the limiting experiment the least unrestricted budget for a success probability of at least $99\%$ is 54 guesses. At 53 the error is about $1.00385\%$ and at 54 about $0.93460\%$ (Appendix C).
++
++**One interval.** On an interval $[i,j]$ of remaining dates with $k=j-i\ge d$, put $C_{ij}=\min(A_i,A_j)$. The optimal excluded mass is at least $\sum_{i=0}^{n-d}C_{i,i+d}$. Indeed extend the selected interval to $[a,a+d-1]$ and charge each term to position $i$ for $i<a$, to $i+d$ otherwise. All charged positions are distinct and excluded. An upper bound is $\sum_{j-i\ge d} C_{ij}$ by repeatedly deleting the cheaper endpoint. By homogeneity, independent increments and $\mathbb E A_i=1$, the mean cost per pair is $c_k$. Under the centred law of (III.8a), write $S_t=\log A_t$ and $\xi=q_0-1\in(0,1)$. The ordinary likelihood is $\rho^k e^{-\xi S_k}$. The atoms of $S_k$ have probability $O(k^{-1/2})$, and the first above zero has probability $\gg k^{-1/2}$ by Stirling. Summing $e^{-\xi s}\min(1,e^s)$ on the lattice of spacing $\log2$ therefore gives $c_k\asymp k^{-1/2}\rho^k$. There are $n-k+1\le n-d+1$ pairs at separation $k$. Sum and divide by $n+1$.
++
++**Two intervals.** At each pair also price the cheapest run of $r=k+1-d$ positions inside $[i,j]$. If it costs at most $C_{ij}$, remove that run and stop. Otherwise remove the cheaper endpoint and repeat. Each payment is the smaller price $H_{ij}$ for a distinct pair. Its expectation equals $\mathbb E H_{0k}$ by the same reduction. With $M=\min_{0\le t\le k}S_t$ and $L=(r-1)\log(3/2)+\log r$,
++$$
++ H_{0k}\le\min(1,e^{S_k},e^{M+L}).
++$$
++Start a run at the minimum and use the upper bound $\log(3/2)$ on each step. If the run does not fit, the final endpoint gives the bound.
++
++For $z\ge0$ and attainable $s\ge-z$, the three-piece proof of (III.8a) gives
++$P_0(M\ge-z,S_k=s)\ll k^{-3/2}(1+z)(1+z+s)$ by starting the outer pieces at $z$ and $z+s$. Integrating at levels $e^{-x}$ gives
++$$
++ \rho^{-k}\mathbb E H_{0k}
++ \le\int_0^\infty e^{-x}\sum_{s\ge-x}e^{-\xi s}P_0(M\ge-x-L,S_k=s)\,dx
++ \ll k^{-3/2}\int_0^\infty e^{-(1-\xi)x}(1+x+L)(1+L)\,dx .
++$$
++Here $s+x$ runs through a shifted lattice. The integral is $O((1+r)^2)$. The sum over separations now costs the convergent factor $\sum_{r\ge1}\rho^{r-1}(1+r)^2$. The lower bound follows from (III.6), completing (III.8c). Whether a single gap has a comparable benefit for collision splits observed only through the residue remains open.
 
  ### 4. A rising prefix and a declining continuation
 
-@@ -561,11 +529,11 @@
+@@ -561,11 +579,11 @@
  Put $Q=3^k$. Use a fixed alphabet of $M$ distinct words of length $k$, all with the same exponent sum $s$. Concatenate $j$ blocks. Let $N_j$ be the number of distinct images modulo $Q^j$. We prove
  $$
               \lim_{j\to\infty}\frac{\log_2 N_j}{j}
@@ -611,7 +661,7 @@
 
  **Separation at a finer precision.** The maps are $z\mapsto c_w+\lambda z$, with the same $\lambda=Q/2^s$. For a concatenation $w$ of $j$ blocks, put $s_i=\sum_{l\le i}e_l$. The integer
  $$
-@@ -589,7 +557,7 @@
+@@ -589,7 +607,7 @@
  \begin{aligned}
   \mathbb E_z \mathcal H_L(\eta_z)&=j\log_2 M-\mathcal H_j(\nu),\\
   \mathbb E_z\big[\mathcal H_L(\eta_z*\nu)-\mathcal H_L(\nu)\big]
@@ -620,7 +670,7 @@
  \end{aligned}
  $$
  The first identity uses separation modulo $Q^{j+L}$. In the second, subtraction and division simply relabel the descendants of each $z$. The first line is bounded below by $\delta L$ for some $\delta>0$ and all large $j$.
-@@ -606,17 +574,17 @@
+@@ -606,17 +624,17 @@
  $$
  uniformly for these laws. Equality to zero would force all translates of $R$ by the support of $P$ to coincide by strict concavity. Two support points differ by an element nonzero modulo $Q$. The subgroup generated by that difference contains all multiples of $Q$ because $Q$ is a power of three. Invariance would make the second block uniform given the first. Compactness gives the stated positive minimum.
 
@@ -644,7 +694,7 @@
  $$
  Indeed, for $i<\tau$, retain the term for the indicated first $i$ shared letters in $T^i$. In $G_{N-i}(z_i)$ keep the first continuation following letters $i+1,\ldots,\tau$ and then **all** possible completions. Their density is $(A_\tau/A_i) f_{N-\tau}(z_\tau)$. The second continuation is free except for avoiding letter $e_{i+1}$ at its start, giving density at least $c$. Multiplication by $A_i^2$ proves the first line. For $i\ge \tau$ use the same prefix term and the pointwise lower bound for $G_{N-i}$, including $G_0=1$. The argument imposes no condition on $N-d$.
 
-@@ -626,7 +594,7 @@
+@@ -626,7 +644,7 @@
  $$
   \sigma_k(z)=\frac1k\min\left(\log_2\binom{kz-1}{k-1},k\kappa\right).
  $$
@@ -653,7 +703,7 @@
 
  For all sufficiently large $d$ take
  $$
-@@ -639,17 +607,17 @@
+@@ -639,17 +657,17 @@
  $$
  distinct depth-$d$ cells. In each, keep the image of the units under the chosen whole word. Its Haar mass is $(2/3)3^{-d}$.
 
@@ -674,7 +724,7 @@
 
  **Numerical certificate.** One can stop at the rational pair
  $$
-@@ -670,11 +638,11 @@
+@@ -670,11 +688,11 @@
  **Multiplicity of an observed word.** Sample $i$ letters with law $P_*(e)=3\cdot4^{-e}$ and let $x$ be any point of their cylinder. Then, for $0<s<1/2$,
  $$
               \sup_{i\ge0}\ \mathbb E_*
@@ -691,7 +741,7 @@
 
  Choose $s/(1-s)<\gamma<1$. Put $U=\sum_g g^2 N_g^{1+\gamma}$. By spacing, within one group $N_g^{1+\gamma}\ll\sum_w(1+c_w/g)^\gamma$. Thus
  $$
-@@ -687,7 +655,7 @@
+@@ -687,7 +705,7 @@
  $$
            \sum_g g^{2-2s}N_g\ll U^{1-s}.
  $$
@@ -700,7 +750,7 @@
 
  **A family of tests.** Let $q_0=\log_2(\kappa/(\kappa-1))$, the unique minimiser of $\lambda_q$. For $q_0\le q<2$ define
  $$
-@@ -702,41 +670,41 @@
+@@ -702,41 +720,41 @@
   \begin{aligned}
   \mathbb P_j^0(\text{choose }i)&\ll_q l^{-1/2}e^{-l I(u)},\\
   \mathbb P_i^0(\text{choose }j)&\ll_q l^{-1/2}e^{-l (I(u)+2u)} .
@@ -755,7 +805,7 @@
 
  Each word in this event has probability
  $$
-@@ -745,10 +713,10 @@
+@@ -745,10 +763,10 @@
  Hence there are at least $3^d \rho^d e^{-Cw}$ such words. The total exponent has $O(1+w)$ choices. Within one cylinder and one total the offsets are spaced by at least $e^{-w}$, and all lie in $[0,de^w/3]$. Thus at most $O((1+w)(1+de^{2w}))$ selected words occupy a cell. The union of the cells has Haar measure at least $\rho^d e^{-C'w}$. On it **every** $t_i$, $0\le i\le d$, is at least $e^{-2w}$ from the corresponding prefix of a single witness. It follows that
  $$
                     \int\min_{0\le i\le d} t_i\,dm
@@ -770,7 +820,7 @@
 
  The upper bound tests only two dates at a time. The lower bound forces all $d+1$ dates to be plausible at one observation, which is essential when a list may skip arbitrary dates.
 
-@@ -756,36 +724,36 @@
+@@ -756,36 +774,36 @@
 
  The additive expansion of Part II can have an error larger than the miss probability. For the exponential rate we can instead compare misses at two lengths directly. Write $E_{\infty,d}=1-s_d$.
 
@@ -818,7 +868,7 @@
 
  **Upper comparison.** Take $l\ge5$ and $a_0=\lfloor l/5\rfloor$. Apply the interval rule of §6 with budget $a_0$. With conditional error $O(2^{-\eta a_0})$ at each date, the left endpoint $J$ satisfies $|J-K|<a_0$. Set
  $$
-@@ -793,19 +761,17 @@
+@@ -793,19 +811,17 @@
  $$
  On success $s\le K\le s+l$ and either $s=0$ or $K\ge s+a_0$. Indeed before clipping the start lies between $a_0$ and $4a_0$ positions behind $K$. Clipping up to zero preserves the upper endpoint inequality. Clipping down to $n-l$ places the upper endpoint at $n$.
 
@@ -846,7 +896,7 @@
 
  ## Part IV. How much does a partial observation tell us?
 
-@@ -821,40 +787,40 @@
+@@ -821,40 +837,40 @@
  $$
  All information quantities are in bits. Constants in $\asymp$ are positive and absolute.
 
@@ -899,7 +949,7 @@
  $$
   Q_i=p_i/b_{n-i},\quad
   A=\sum_{i<h}p_i,\quad B=\sum_{i\ge h}p_i=M_r t_h,\quad
-@@ -863,7 +829,7 @@
+@@ -863,7 +879,7 @@
  Here $Q_i$ is the observation density conditional on $K=i$, and $P$ is the unconditional observation density in the collision experiment. Densities on a finite quotient are lifted uniformly as before. Write $b_-=\inf_j b_j>0$, $b_+=\sup_j b_j<\infty$. Part II shows $Q_i=t_h$ for $i\ge h$. In fact
  $$
   Q_{h-1}=t_h,\qquad
@@ -908,7 +958,7 @@
  $$
 
  To see the equality, take $y\equiv2\bmod3$. For $s\ge1$ the exponent shift in Part I §7 gives $f_s(y/2)=f_s(y)/2$ and $Tg(y/2)=Tg(y)/4$. Thus $G_s(y/2)=G_s(y)/4$. The two unit cosets have the same Haar measure, and $G_s$ vanishes on nonunits. Consequently
-@@ -876,72 +842,72 @@
+@@ -876,72 +892,72 @@
  $$
                      (64,64,205,4,4,205)/91.
  $$
@@ -1009,7 +1059,7 @@
 
  Use the relative entropy $\mathcal D(Q\Vert P)=\int Q\log_2(Q/P)\,dm$. Since all the late laws agree, the information identity with reference density $t_h$ reads
  $$
-@@ -950,45 +916,45 @@
+@@ -950,45 +966,45 @@
   &=\sum_{i=0}^n b_{n-i}\mathcal D(Q_i\Vert P)\\
   &=\sum_{i<h} b_{n-i}\mathcal D(Q_i\Vert t_h)
                       -M_n\mathcal D(P\Vert t_h).
@@ -1074,7 +1124,7 @@
  $$
  In particular, for $h=o(N)$ the equivalent is $\alpha h^2/2$. For $h/N\to x\in(0,\infty)$,
  $$
-@@ -1000,49 +966,54 @@
+@@ -1000,49 +1016,54 @@
     x-1/(2\alpha)&x\ge1/\alpha .
   \end{cases}
  $$
@@ -1146,7 +1196,7 @@
  $$
   R_{i,l}(X)\le \alpha l+\delta_l+\log_2 H_i(X)+\log_2 Z_i,
  $$
-@@ -1054,58 +1025,58 @@
+@@ -1054,58 +1075,58 @@
   \le \mathbb E Z_i^{1-u_*}\int t_l^{u_*}\,dm
   \ll 2^{-\alpha u_* l}.
  $$
@@ -1228,7 +1278,7 @@
 
  Uniformly for $n\ge h\ge1$,
  $$
-@@ -1115,17 +1086,17 @@
+@@ -1115,17 +1136,17 @@
   M_n\mathcal E_{h,r}/D &\le \min(h,m_L)+O(1),\\
   J_{h,r}/D &\le \sum_{l=1}^h(L-B_l)_++O(1+\min(h,L)),\\
   nI(K;X_h)&\ge \sum_{l=1}^h\min(B_l,N)-O(h).
@@ -1252,7 +1302,7 @@
 
  Write $a=y_*$ and $q=q_*$. For $v>0$ let $P_v(e)=(2^v-1)2^{-ve}$ for $e\ge1$ and let $t_j^{(v)}$ be the density on depth-$j$ cells under independent letters of this law. With $Y_k=\sum_{i=1}^k(e_i-a)$ and $d_v=va-\kappa-\log_2(2^v-1)$,
  $$
-@@ -1140,10 +1111,10 @@
+@@ -1140,10 +1161,10 @@
   \begin{cases}
    3v/(2q)&v>q,\\
    1/2&v=q .
@@ -1267,7 +1317,7 @@
  $$
   b+C+\sum_{i=1}^k(g(i)-g(i-1))\Pr(\tau\ge i)\ll_{c_0}1+b.
  $$
-@@ -1160,7 +1131,7 @@
+@@ -1160,7 +1181,7 @@
          \sum_{k=1}^j[(k+1)(j-k+1)]^{-3/2}
   \ll (1+b)2^{-qb},
  $$
@@ -1276,7 +1326,7 @@
 
  Outside this union we may retain just the words with $\sigma=\infty$. For integers $k\ge0$ the same three portions now give
  $$
-@@ -1173,65 +1144,130 @@
+@@ -1173,65 +1194,132 @@
   \ll_v(1+b)(j+1)^{-3/2}2^{-(v-q)u_j}
   =(1+b)(j+1)^{-3v/(2q)}2^{(v-q)b}.
  $$
@@ -1396,6 +1446,8 @@
 +The [finite checks](supplement/split_exponent.py) use exact rational transfers through depth five for the two sets of rows, their projections, the rotation count, multiplicity of the first words and the interval bound. For $d=n=5$ the two exact miss probabilities rounded to ten decimals are $0.0260305487$ for collisions and $0.0264282264$ with uniform noise. These finite values do not approximate the limiting bases. The [rank checks](supplement/ranks.py) verify the rearrangement on a finite alphabet and the comparison experiment under the full geometric laws through depth twenty.
 +
 +The [separation checks](supplement/crest.py) certify the decimal inequalities in Part III §4 by rationals. They also enumerate five small block families and make 3,240 finite comparisons of the simultaneous row bounds with the true rows through depth four. Only the rational bounds on the displayed constants enter the proof. Neither the uniform floor nor the entropy limit follows from a finite test.
++
++For the example following (III.8b), set $U_0=1$ and compute $kU_k=\sum_{i=1}^k c_i U_{k-i}$ for $1\le k\le400$ by logarithmic differentiation. Use $s_k$ equal to the binary length of $3^k$ minus one. The two binomial tails give rational inputs. Since $c_k\le(19/20)^k$, comparison of the exponential series gives $U_j\le(19/20)^j$. Thus $U(1)$ lies between the partial sum and that sum plus $20(19/20)^{401}$. Substituting these endpoints into $1-\sum_{j<d}U_j/U(1)$ gives $(0.01003848,0.01003849)$ for $d=53$ and $(0.00934601,0.00934602)$ for $d=54$. These are limiting errors for the revealed word.
 +
 +### D. Partial observations (Part IV)
 +
