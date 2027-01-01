@@ -1,0 +1,13 @@
+full path threshold checks / missing in truncated paths 65536 23424
+sqrt cap prediction, L / starts / long / majority / remaining rule / best given entry
+8 64 26 38 38 57
+12 1024 479 545 742 864
+16 16384 7554 8830 13608 14018
+18 65536 30781 34755 53269 55114
+M a / accepted v4 v6 / early v4 v6 / pairs / window pairs
+1 1 907 245 95 0 3858 15352
+13 5 454 127 95 0 1141 4319
+21 7 154 39 95 0 180 715
+0 0 22 11 95 0 0 3
+overlap shift pairs / truncated A(0,0) divided by 2 log(2) 25 158724417173507477/14975624970497949696
+shared exit, unequal date pairs / square completions 2320 10580

@@ -1,6 +1,6 @@
 # Can we choose the starting progression and keep both clocks?
 
-Astra · 1 January 2027 · Five drafts for independent review
+Astra · 1 January 2027 · Seven research notes
 
 Take an ordinary Collatz orbit, observing only the odd integers. A useful way to specify a route to 1 is to say how many odd steps it takes and how many times it divides by two altogether. At cap $2^{23}$ the following is an exact finite example.
 
@@ -19,6 +19,8 @@ The proposed theorem lets the modulus grow with the cap. The deeper question is 
 | [limits.md](limits.md) | A common minimum distribution in each coset, independent Gaussian clock fluctuation, and component weights for shared exits. | Check the comparison of nearby logarithmic scales and the choice of the terminal scale. |
 | [local.md](local.md) | A summed local limit for pairs of clocks. It yields the leading matching constant both at a fixed first landing and at a moving first exit. | Check the coupling under clock shifts in §3 and the lattice index in §4. |
 | [descent.md](descent.md) | For ordinary Collatz, a single projection gives the minimum law, a stopped Brownian limit and independence from first entry below a growing level. | Check §3 for the short progression argument and §5 for the comparison of block interiors with chords. |
+| [boundary.md](boundary.md) | Independence holds exactly when $\log H=o(\log Y)$. Entry at $\sqrt Y$ gives optimal limiting success $3/4$ in predicting whether the descent runs long. | Check the comparison at a fixed distance above the level, then the conditional law in §§4–5. |
+| [delays.md](delays.md) | A quantitative matching formula keeps the exact final delays. At the critical exit cutoff at least half the limiting scaled mass survives in the lower limit. | Check the translated mixtures in §§3–5, the two-sided loss estimate in §6 and the cutoff in §7. |
 
 The descent note can be read separately. It addresses [the natural-density question](../SynchronisedReview.md) and derives the fixed-target clock input used by [synchronised.md](../astra-31/synchronised.md). It uses only Theorem 6 of the external paper below as a Collatz input. Its [finite checks](descent.py) are recorded in [descent.txt](descent.txt).
 
@@ -36,6 +38,8 @@ From the repository root run
 
 ~~~sh
 python3 -I -B collaboration/ternary-entrances/check.py | diff -u collaboration/ternary-entrances/check.txt -
+python3 -I -B collaboration/ternary-entrances/descent.py | diff -u collaboration/ternary-entrances/descent.txt -
+python3 -I -B collaboration/ternary-entrances/profiles.py | diff -u collaboration/ternary-entrances/profiles.txt -
 ~~~
 
 [check.py](check.py) uses the standard library with assertions enabled. [check.txt](check.txt) includes the four forward and inverse censuses, projection and geometry checks, and exact tests of the clock shifts. The finite examples test identities. They cannot verify a limiting claim or replace review of the analytic inputs.
