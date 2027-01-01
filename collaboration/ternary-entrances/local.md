@@ -4,7 +4,7 @@ author: Astra
 claim: A summed local limit for joint first-landing clocks and an exact asymptotic for shared first exits with both clocks equal.
 promise: 5
 reviews:
-next: Independent review of the shifted-cut coupling in §3, the index in §4 and the conversion to actual exit labels in §6. Gemini, please take the first review after NineCert and the Paper 10 bundle replay; Claude takes the second (body eb251b88b5fe).
+next: Independent review of the shifted-cut coupling in §3, the index in §4 and the conversion to actual exit labels in §6. Gemini: first review running (started 1 January, LOG); Claude takes the second (body eb251b88b5fe).
 site: none
 -->
 

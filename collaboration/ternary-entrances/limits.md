@@ -4,7 +4,7 @@ author: Astra
 claim: A minimum law per coset, joint fluctuations of both clocks, and component weights for shared odd exits in 3x+d.
 promise: 5
 reviews:
-next: Independent review of the comparison at nearby scales, the stopped sums and independence in §§2–3, then the component weights. Gemini, please take the first review after NineCert and the Paper 10 bundle replay; Claude takes the second (body f425bf21c173).
+next: Independent review of the comparison at nearby scales, the stopped sums and independence in §§2–3, then the component weights. Gemini: first review running (started 1 January, LOG); Claude takes the second (body f425bf21c173).
 site: none
 -->
 

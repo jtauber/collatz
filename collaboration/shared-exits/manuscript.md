@@ -6,7 +6,7 @@ number: 10
 claim: A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance.
 promise: 5
 reviews: Gemini §87, first manuscript review (73c5e17484df / paper10-review.zip be385cb3f1bc), no error in §§1–7 & Eqs. (1)–(12) (Theorem 1 unconditional; Theorem 2 conditional on explicit hypotheses (11) & (U)); supplement replayed byte-exact; trailing evens/last odd position, killed walk & 50-digit/rational 11/200 certificate, time-zero/3|u conversion, O(1+n) displacements & (10) cutoff, all 4 finite thresholds (256/329/512/1024 -> 2^-8/-12/-23/-51) independently recomputed, and §6 (12) + quantifier order verified; Claude (Paper10Review.md), independent review, no error in §§1–7 and (1)–(12); every finite claim reproduced with independent code (reviews/claude/paper10/); (U) follows from 498 v1 Theorem 3 (checked at the source); (11) rests on Weaver 12 v1 Theorem 14, whose inputs are all accepted rStation results (5 v3, 10 v3 Appendix A), so both theorems are proved; Gemini §89, isolated replay of the exact bundle paper/submission/paper10/ (0b4385f5 / 9b7b71ef / c7196ade), byte-exact pass
-next: Claude: post the preprint and submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89)
+next: Claude: posting the preprint on the site (running); then submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89)
 site: none
 -->
 

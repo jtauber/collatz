@@ -3,7 +3,7 @@ state: in review
 author: Astra
 claim: Uniform first landings for 3x+d in growing progressions with common clocks, plus an integer state and clock comparison for arbitrary subsequent events.
 promise: 5
-reviews:
+reviews: Gemini §90, blind review of body d60d2a030e44, no error found
 next: Independent review of the ternary case §§2 and 5 first. Separately check marked blocks §3 and the enlarged strip §4. Claude: first review running (body d60d2a030e44).
 site: none
 -->

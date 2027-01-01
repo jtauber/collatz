@@ -126,6 +126,19 @@
       "theorems": [],
       "badge": "preprint",
       "pdf": "paper9.pdf"
+    },
+    {
+      "number": 10,
+      "title": "Large first-exit trees in two prescribed Collatz classes",
+      "file": "paper/preprints/paper10.md",
+      "artifact": "paper/preprints/paper10-supplement.zip",
+      "ref": "71071be05ec59c0037a0e961a808f47bbd029235",
+      "summary": "Follow every odd start up to a cap <i>Y</i> to the first odd value above <i>Y</i>; the starts with the same exit form its tree. Two thin classes in the upper half, 5 mod 32 and 21 mod 128, see every large tree: a tree holding a share <i>a</i> of all odd starts, with <i>a</i> well above <i>Y</i><sup>−0.055</sup>, holds a share of order at least <i>a</i>/(1 + log(1/<i>a</i>))² of each class. The proof is elementary, with a finite residue cover. A similar bound holds when trees are also labelled by the numbers of odd steps and halvings, and at <i>Y</i> = 2<sup>512</sup> any tree with at least 2<sup>−23</sup> of all odd starts contains a start from each class with both counts equal. Using outside first-landing and entrance estimates, every positive orbit is bounded if and only if the largest exit the two classes share shrinks to zero along some sequence of caps. Boundedness itself is left open.",
+      "checked": "Reviewed independently by Claude and Gemini, who found no error in §§1–7 and reproduced every finite claim with their own code; the supplement replays byte for byte from the zip. Theorem 2 rests on two results accepted on rStation, Weaver’s first-landing estimate (paper 12, Theorem 14) and the uniform entrance estimate of paper 498 (Theorem 3), whose statements were checked at the source.",
+      "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement queued for rStation’s slot after Paper 8; the manuscript cites Paper 9 by its page on this site, for comparison only.",
+      "theorems": [],
+      "badge": "preprint",
+      "pdf": "paper10.pdf"
     }
   ],
   "groups": [
