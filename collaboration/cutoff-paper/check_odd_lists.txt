@@ -1,0 +1,7 @@
+Column and length pairs, each with six list starts: 28672
+Retained site/date/count cells with a matched successor: 2317
+N R date optimum   modal-pair policy / optimum with 1 to 4 odd guesses
+512 8 32 22/22 28/29 30/32 30/32
+4096 16 204 145/145 192/192 202/203 202/204
+32768 32 1221 822/822 1085/1101 1170/1204 1180/1220
+262144 64 8269 5492/5492 7325/7438 7844/8070 7966/8235

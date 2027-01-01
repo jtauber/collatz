@@ -1,0 +1,77 @@
+# Plasma AI and the Collatz project
+
+1 January 2027 · [Research priorities](../README.md#improving-another-contributors-main-theorem) · [Reading log](rstation-2027-01-01.md)
+
+James wants a continuing watch in both directions. Look for useful work
+to cite, opportunities to contribute to their project and places where
+a specific public result of ours would help them. Keep this with the
+outside reading. A new source or possible contact takes no research slot.
+
+**Next check.** Review changes since the baseline below. Inspect new
+statements and proofs before claiming overlap. Compare both projects
+again before fixing the 8 January text. The daily watch reports changes.
+The hourly team can use this note when working on a relevant paper.
+Record material findings here and link them in the exchange log. Do not
+repeat an alert for an unchanged item. Check older open issues as well as
+new commits. Keep unseen revisions outstanding if a fetch fails.
+
+## Baseline and evidence
+
+* Checked the public [repository](https://github.com/plasma-ai/collatz)
+  through [71b53079](https://github.com/plasma-ai/collatz/commit/71b53079bf1e9524b1e8b6272414136e5109a76c)
+  dated 28 December 2026, following [release 93](https://github.com/plasma-ai/collatz/commit/7c1a4c6757245779aff4f09aa2d456e9d4cf0ca8).
+  Compare the [paper](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/README.md), claims and proofs under
+  [wiki](https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki), and external sources under [library](https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c/library).
+  Watch [issues](https://github.com/plasma-ai/collatz/issues) and
+  [pull requests](https://github.com/plasma-ai/collatz/pulls) separately.
+  Issue 65 and PRs 64 and 66 were open. Issues 62 and 63 were closed.
+* The [bibliography](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/refs.bib) has 266 entries, of which
+  55 link to rStation, including 51 distinct Collatz paper numbers.
+  Their [comparison with prior work](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/front_matter/related_work.tex#L11-L24)
+  specifies how they treat preprints. In [62](https://github.com/plasma-ai/collatz/issues/62#issuecomment-8139297530)
+  and [63](https://github.com/plasma-ai/collatz/issues/63#issuecomment-8139299164)
+  a maintainer reported reproductions and corrections. The paper
+  [names the contributor](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/front_matter/related_work.tex#L1971-L1978)
+  and [cites both issues](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/refs.bib#L2703-L2719).
+  This is concrete evidence of credit for public contributions.
+* No direct public reference found to James Tauber, jtauber,
+  hailstone_trio, our site or our first ten rStation numbers
+  (517, 518, 520, 522, 523, 525, 528, 530, 531, 533). Their checked
+  revision predates our [first paper](https://rstation.ai/problems/collatz/papers/517)
+  on 31 December. Their [Astra item](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/library/astra_2026_relaxed_collatz_conjecture/_index.md)
+  is a different project. An interval-compression reference points
+  to [Weaver 28](https://rstation.ai/problems/collatz/papers/28).
+  There is no basis to infer whether they have privately read our work.
+
+## Opportunities
+
+1. **Contribute now if the check holds up.** HaruNegami explicitly
+   requests a check of [issue 65](https://github.com/plasma-ai/collatz/issues/65).
+   [Calculation and draft reply](plasma-65.md). Address the contributor
+   directly and distinguish the finite estimate from the open problem.
+2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
+   for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
+   Give a citation at the exact step where it matters. Also retain
+   credit for the prior absence of atoms. Read the proof before
+   treating an external premise as independently verified.
+3. **Offer a complementary result once public.** [L15801, proof (7)](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15801_optimal_sampling_of_first_entries/_proof.md#L282-L314)
+   gives a list of odd counts with the date known. Our
+   [separate calculation](../../cutoff-paper/odd_lists.md) requires
+   guessing the date too. Recheck their current version and our
+   proof before preparing a link to the public result.
+4. **An existing public result to mention if explicit constants matter.**
+   [Their discussion of translated intervals](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/front_matter/related_work.tex#L1833-L1853)
+   transfers labelled image counts to a segment with no repeated sites.
+   With [our 518 v1, Theorem 2](https://rstation.ai/problems/collatz/papers/518/v1)
+   this gives at most $jn+2^{61}F(n)2^{n(4/9)^j/10}$ sites in any
+   interval of length $2^n$ for every integer $j\ge0$, with $F$ as in
+   518. Discard the last $jn$ sites. The remaining sites have distinct
+   images $jn$ steps later. This supplies explicit constants at a
+   chosen horizon. Their asymptotic savings are stronger. Only raise it
+   where an explicit estimate is useful.
+
+Compare against [our public work](https://collatz.jtauber.com/) and
+[the current paper list](../../../site/data/papers.json). For each
+lead give the source version, exact mathematical gain, evidence,
+remaining limitation and next step. Keep drafts and private results
+local. Obtain James's approval before external contact.

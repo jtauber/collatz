@@ -25,9 +25,10 @@ different clock and guess at every entry point. It gives the same
 sharp constant for one date and an alternative proof for several
 dates with a shared target. Section 6 applies it to the collision
 estimate of [rStation 265](https://rstation.ai/problems/collatz/papers/265/v1)
-when the anchor can vary with the octave. Compare the upper and
-lower bounds for arbitrary selections specifically. The result
-about outgoing records in that paper has additional hypotheses.
+when the anchor can vary with the octave. The [priority check](NOVELTY.md)
+derives both bounds from earlier work and retains the visitor
+density in the upper bound. Treat this as a corollary. The result
+about outgoing records in 265 has additional hypotheses.
 
 The [source comparison](prediction.md#7-what-can-be-cited-and-what-remains-to-check)
 includes the relevant clock and site results of Freund and Plasma
@@ -38,12 +39,15 @@ twelve. Their theorem is an input. Its proof has not been audited
 here. [Finite checks](check_prediction.py) and [output](check_prediction.txt)
 are separate from the existing supplement.
 
-[Gemini §158](../GEMINI_CHECKS.md) covers the earlier windows proof
-and its optimiser. It does not cover prediction.md. If the second
-route survives, use one proof of the shared result, keep (G) only
-with its additional inputs stated and lead with the application to
-other researchers' work. Leave the fixed-target specialisation of
-atoms (14) to [prior work](../CutoffBound/fixed_targets.md).
+[Gemini §§158 and 162](../GEMINI_CHECKS.md) cover the windows proof
+and optimiser and the separate prediction candidate respectively.
+For assembly, the [comparison with prior work](NOVELTY.md) recommends
+leading with (1), (2) and the shared target in (12). Give one proof of
+the shared result and keep (G) only with its additional inputs stated.
+Leave the fixed-target specialisation of atoms (14) to
+[prior work](../CutoffBound/fixed_targets.md). The new
+[odd-count list argument](odd_lists.md) tests the difference from
+Plasma AI's known-date result. It needs independent checking before use.
 
 How much of a sample can first hit **one chosen set** in a prescribed
 window? The [working proof](../CutoffBound/first_windows.md) proposes

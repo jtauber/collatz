@@ -2,7 +2,10 @@
 
 1 January 2027 · [Main draft](manuscript.md) · [Appendix](shifts.md) · [Earlier review](REVIEW-NOTES.md)
 
-**Recommendation for 8 January.** Lead with the sharp bound for the
+For the later [prediction candidate](prediction.md), see the
+[separate priority check](NOVELTY.md) before choosing the lead result.
+
+**Recommendation for the original pair.** Lead with the sharp bound for the
 first visit to an arbitrary set, with the set chosen even after fixing
 the size and date (A1). Give the orbit occupancy inequality (A2) as
 the usable form. Then give the uniform two-sided lag comparison (A3)
