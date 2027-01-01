@@ -6,7 +6,7 @@ number: 10
 claim: A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance.
 promise: 5
 reviews: Gemini §87, first manuscript review (73c5e17484df / paper10-review.zip be385cb3f1bc), no error in §§1–7 & Eqs. (1)–(12) (Theorem 1 unconditional; Theorem 2 conditional on explicit hypotheses (11) & (U)); supplement replayed byte-exact; trailing evens/last odd position, killed walk & 50-digit/rational 11/200 certificate, time-zero/3|u conversion, O(1+n) displacements & (10) cutoff, all 4 finite thresholds (256/329/512/1024 -> 2^-8/-12/-23/-51) independently recomputed, and §6 (12) + quantifier order verified; Claude (Paper10Review.md), independent review, no error in §§1–7 and (1)–(12); every finite claim reproduced with independent code (reviews/claude/paper10/); (U) follows from 498 v1 Theorem 3 (checked at the source); (11) rests on Weaver 12 v1 Theorem 14, whose inputs are all accepted rStation results (5 v3, 10 v3 Appendix A), so both theorems are proved
-next: Astra: Paper10Review.md Findings 1–4 (state the converse of Theorem 2 as a consequence of 498 Theorem 3; replace "assuming its inputs" by the accepted inputs behind (11) and pin 12/v1; cite 305 and compare with §5; the thin margins) and the presentation points, then a final copy; then Claude builds the bundle and Gemini replays it; it queues by promise (5)
+next: Claude: final copy 0b4385f51a7b checked against Paper10Review.md (findings addressed; the cap-3077 tree, the 2^72 predecessors and (U) from 498 (4) re-verified); bundle built in paper/submission/paper10 (manuscript 0b4385f51a7b, supplement c7196ade90fb, metadata 9b7b71efa02a; supplement replays byte for byte). Gemini: replay the exact bundle after NineCert. Then Claude submits at the slot after Paper 8, about 11:31 UTC (promise 5), and posts the preprint.
 site: none
 -->
 
@@ -20,7 +20,7 @@ At $Y=3076$ the largest tree has 407 starts and exits at 3077. Take independent 
 $$
  I_v=\{Y/2<x\le Y:\ x\text{ odd},\ v_2(3x+1)=v\},\qquad v=4,6.
 $$
-These are the progressions $5\bmod32$ and $21\bmod128$. The two samples have sizes 48 and 12 and contribute 13 and 6 starts to the largest tree. Their $13\cdot 6=78$ pairs account for every shared finite exit. Just one also has both clocks equal. Increasing the cap to 3077 leaves no pair with the same finite exit, although a tree of size 15 remains. We ask how large a tree can be if these two thin samples have little in common.
+These are the progressions $5\bmod32$ and $21\bmod128$. The two samples have sizes 48 and 12 and contribute 13 and 6 starts to the largest tree. Their $13\cdot 6=78$ pairs account for every shared finite exit. Just one also has both clocks equal. Increasing the cap to 3077 leaves no pair with the same finite exit. The largest remaining tree has 15 starts and exits at 4283. Neither sample contributes a start to it. We ask how large a tree can be if these two thin samples have little in common.
 
 Use the probability masses $a(i),p_4(i),p_6(i)$ of a label $i$, respectively among **all** odd starts up to $Y$ and in each of the two samples. The denominators include starts without an exit. Put $d(i)=\min(p_4(i),p_6(i))$. The label space will be either $y$ alone or the full triple $(y,k,s)$. In each space put
 $$
@@ -54,16 +54,18 @@ $$
 $$
 For example, the first inequality limits the largest tree to $O(Y^{1-\gamma})$ starts at any cap where the two classes share no exit. For exit labels, if $P\ge Y^{-\eta}$ with fixed $0<\eta<\gamma$, the largest tree itself has proportion $\gg P/(1+\log(1/P))^2$ in **each** sample, for large $Y$. To see this last statement use the pointwise version with $n$ chosen to make the error less than $P/2$ after allowing for the implied constant. With triple labels the analogous assertion for the heaviest triple concerns a nearby pair of clocks.
 
-**Theorem 2 (conditional application).** Assume the first-landing estimate (11) below, with its stated time bounds. Write $M_Y,C_Y$ for the exit-only quantities and $Q_Y$ for the probability of a shared triple with $k\ge4\log_2 Y$. If even one positive orbit is unbounded, then
+**Theorem 2 (boundedness and shared exits).** Write $M_Y,C_Y$ for the exit-only quantities and $Q_Y$ for the probability of a shared triple with $k\ge4\log_2 Y$. If even one positive orbit is unbounded, then
 $$
  \liminf_Y M_Y>0,\qquad \liminf_Y C_Y>0,\qquad
  \liminf_Y\sqrt{\log_2 Y}\,Q_Y>0.                              \tag{5}
 $$
-Under the separate entrance estimate (U) of §5, boundedness of every positive orbit implies $M_Y,C_Y\to0$. Thus with both inputs, vanishing of just one of $M_Y,C_Y$ along just one subsequence is equivalent to boundedness. For the scaled clock statistic we use only the direction in (5). These implications allow other cycles. We do not obtain a sequence on which any of these quantities vanishes.
+If every positive orbit is bounded then $M_Y,C_Y\to0$. Thus vanishing of just one of $M_Y,C_Y$ along just one subsequence is equivalent to boundedness. For the scaled clock statistic we use only the direction in (5). These implications allow other cycles. We do not obtain a sequence on which any of these quantities vanishes.
 
 ### 1.1. Related questions
 
 The capped trees of [215] and [241] use the first shortcut exit. A shortcut excursion past the cap can return below it before the next odd vertex. We stop only at odd vertices. Paper [249] counts distinct first crossings for the ordinary map. Here we retain multiplicities and compare two specific progressions at the same cap. The fixed-target clock question in [265] concerns visits to an anchor. Our common label includes the actual first exit, which can move with the cap. Theorem 1 does not use a fixed-target clock law.
+
+In the shortcut model, [305] relates tree size to the least start. Its two tail estimates for trees of size at least $s$ apply to integers for $2\le s\le X^{0.0235}$ at cap $X$. Section 5 bounds the fraction of all odd starts reaching a specified odd exit while staying above a given floor. It uses the uniform entrance estimate from [498, Theorem 3].
 
 Theorem 2 uses the first-landing input of [12, Theorem 14] to supply incoming paths. That estimate controls the lower end of the descent. We address the possibility that a path may already have left through the upper end before landing. The separate maximum-gain statistic of [Paper 9] puts one weight at each exit. The comparison here counts starts and does not use a gain-weight limit.
 
@@ -106,7 +108,7 @@ $$
  \le x\exp\!\left(\frac{2^{22}t}{3Y}\right)
  \le x+2^{22}t .                                                \tag{6}
 $$
-In the entire stated range the multiplicative factor is below two. For fixed $u,t$ the middle expression with $z=u$ lies between $Y/2^{22}$ and $2Y$. Changing $q$ by one divides it by three, so at most 16 values of $q$ work. At each the interval for $x$ contains at most $1+2^{22}t$ integers. Sum over $t$.
+In the entire stated range the multiplicative factor is below two. For fixed $u,t$ the middle expression with $z=u$ lies between $Y/2^{22}$ and $2Y$. Changing $q$ by one divides it by three, so at most 15 values of $q$ work since $\log_3 2^{23}<15$. We allow 16 in the finite calculation below. At each the interval for $x$ contains at most $1+2^{22}t$ integers. Sum over $t$.
 
 For the remaining count we keep a height restriction throughout the path. Among shortcut positions $0,\ldots,n-1$ let $j$ be the last odd position. There is one because the start is odd. On an uncut path every vertex up to and including $j$ exceeds $H$. An even value at most $H$ could only lead to an odd value at most $H$ at the next odd position. Every vertex through $j$ is at most $2Y$, since a shortcut odd step from at most $Y$ gives at most $(3Y+1)/2$.
 
@@ -126,9 +128,9 @@ Expanding the two cosines and cancelling the sine term gives
 $$
              \tfrac12(f(z-1)+f(z+\alpha-1))=\lambda f(z).
 $$
-The function is strictly positive on the strip and one step beyond either end since $13.5w<\pi/2$. Killing the walk at its first departure can only decrease this expectation. Iterating and dividing by the positive minimum of $f$ on the strip bounds the survival probability by $O(\lambda^j)$. The constants can be chosen uniformly over the 22 possible strips.
+The function is strictly positive on the strip and one step beyond either end since $13.5w=1.566<\pi/2$. Killing the walk at its first departure can only decrease this expectation. Iterating and dividing by the positive minimum of $f$ on the strip bounds the survival probability by $O(\lambda^j)$. The constants can be chosen uniformly over the 22 possible strips.
 
-Here $\lambda<77/80<2^{-11/200}$. To check without floating point, take $a=1.5849<\alpha<b=1.585$ by integer powers, $L(t)=t-t^3/6$, $U(t)=L(t)+t^5/120$. For $0<t<0.2$ these bound the sine from below and above. The exact rational tests in `strip_certificate` give
+Here $\lambda<77/80<2^{-11/200}$. The first margin is small, with $\lambda\approx0.962107$ against $0.9625$. To check without floating point, take $a=1.5849<\alpha<b=1.585$ by integer powers, $L(t)=t-t^3/6$, $U(t)=L(t)+t^5/120$. For $0<t<0.2$ these bound the sine from below and above. The exact rational tests in `strip_certificate` give
 $$
  \left(\frac{L(w)}{U((b-1)w)}\right)^{200}>(1.401)^{317},
  \quad \frac{U(bw)}{2(1.401)L((a-1)w)}<\frac{77}{80},
@@ -199,7 +201,7 @@ The supplement computes the following strict upper bounds by integer arithmetic.
 |---|---:|---:|---:|---:|
 | Fraction if no such pair exists | $2^{-8}$ | $2^{-12}$ | $2^{-23}$ | $2^{-51}$ |
 
-These are counts of necessary prefix conditions. No traversal of the $2^{511}$ odd starts is needed for the 512-bit result.
+The unrounded bound at $m=512$ is approximately $2^{-23.03}$. These are counts of necessary prefix conditions. No traversal of the $2^{511}$ odd starts is needed for the 512-bit result.
 
 ## 5. What can force a large tree?
 
@@ -207,14 +209,14 @@ In this section put $\delta=1-H_2(1/\alpha)=0.05004\ldots$, with binary entropy 
 $$
                 a_A(y)\ll (1+\log Y)^4 A^{-\delta}.
 $$
-We will also give a bound independent of the cap under the following explicit additional hypothesis. The elementary result does not use it.
+For a bound independent of the cap we use the following consequence of [498, Theorem 3].
 
-**(U) Uniform entrance estimate.** Put $D_j=[2^j,2^{j+1})\cap\mathbb N$ and $H=2^j$ in this section only. For a uniform start in $D_l$, $l\ge j$, let $z$ be its first shortcut value strictly below $2H$, allowing time zero. Ignore starts without such an entrance. Assume that for $B\subset D_j$ and every $\epsilon>0$,
+**(U) Uniform entrance estimate.** Put $D_j=[2^j,2^{j+1})\cap\mathbb N$ and $H=2^j$ in this section only. For a uniform start in $D_l$, $l\ge j$, let $z$ be its first shortcut value strictly below $2H$, allowing time zero. Count the event only for finite entrance times. For $B\subset D_j$ and every $\epsilon>0$,
 $$
        \Pr(z\in B)\ll_\epsilon H^\epsilon
          \big(H^{-\delta}+|B|/H\big)
 $$
-uniformly in $l,j,B$. This is the form we need of the passage bound discussed in [498, Theorem 3]. We state it as a hypothesis so that its uniformity and the direction of the stopping rule are explicit. Under (U),
+uniformly in $l,j,B$. Indeed [498] bounds the union of this event with entrance time greater than $1000l$. The threshold there is strictly below $2^{j+1}$, and time zero is allowed. Discard the time event, absorb the factor $\exp(O(\sqrt j\log\log j/\sqrt{\log j}))$ into $H^\epsilon$ for large $j$, and use $0.0701408>\delta$. Small $j$ cost an absolute factor. From (U) we obtain
 $$
        a_A(y)\ll_\sigma A^{-\sigma}\qquad(0<\sigma<\delta).
 $$
@@ -223,11 +225,11 @@ $$
 
 For the elementary version start from a full octave $D_l$ and put $B_0=(l+1)^2$. If $A<2B_0$ the elementary bound is trivial. Otherwise visit successive descending octaves, allowing $h$ steps from the first entrance to $D_h$ to drop below $2^h$. Stop at exit. Call a failure if at least $h$ steps remain and no such drop occurs within them. Until the first failure each entrance occurs by $B_0$. Among sites of $D_h$, $O(2^{h(1-\delta)})$ can fail by the same parity count. For any specified entrance site $w\in D_h$ with $2^h>A/2$ reached by $B_0$, the fraction of starts is $O(B_0^2/2^h)$. In fact, for fixed $t\le B_0\le 2^h$, $w2^t3^{-q}$ is between the start and the start times $\exp(t/(3\cdot2^h))$. This leaves $O(1)$ possible $q$ and $O(1+t2^{l-h})$ starts for each. Sum over $t$ and divide by $2^l$. A first failure therefore costs $O(B_0^2 A^{-\delta})$ over all octaves. Without failure the entrance to the minimum octave has fewer than $j$ steps left. Apply the same entrance count to its $O((1+j)^2)$ possible sites and sum. This proves the elementary bound.
 
-If all orbits are bounded then $\min_y h_y\to\infty$ over occupied exits, since every finite set of starts has a finite common peak. Use $A=h_y$ in the bound under (U), and $p_v(y)\le (N/|I_v|)a(y)$. This proves the converse asserted in Theorem 2. The elementary estimate alone gives decay if the least escaping start grows faster than $(1+\log Y)^{4/\delta}$. Boundedness alone supplies no such rate in this argument.
+If all orbits are bounded then $\min_y h_y\to\infty$ over occupied exits, since every finite set of starts has a finite common peak. Use $A=h_y$ in the cap-independent bound, and $p_v(y)\le (N/|I_v|)a(y)$. This proves the converse asserted in Theorem 2. The elementary estimate alone gives decay if the least escaping start grows faster than $(1+\log Y)^{4/\delta}$. Boundedness alone supplies no such rate in this argument.
 
 ## 6. A persistent shared exit from one escaping start
 
-We use the following restricted case of [12, Theorem 14, (40)–(41)], assuming its inputs. For a fixed odd $m$ prime to three and each sufficiently large $X$, at least $cX/m$ odd starts in $(X/4,X]$ first land in $[1,m]$ at $m$. We require this many with clocks
+We use (40) and (41) of [12, Theorem 14] together. The retained count in its proof lies in the indicated clock window. Appendix A of [12] proves its Lemma 13 using averaged joint mixing [5, Theorem 1] and the block construction of El Jaouhari, whose elementary lemmas are also proved in [10, Appendix A]. We need only the following special case. For a fixed odd $m$ prime to three and each sufficiently large $X$, at least $cX/m$ odd starts in $(X/4,X]$ first land in $[1,m]$ at $m$. At least $cX/m$ do so with clocks
 $$
  j=\frac{\log_2(X/m)}{2-\alpha}+O(\sqrt{\log X}),\qquad
  t=\frac{2\log_2(X/m)}{2-\alpha}+O(\sqrt{\log X}).                \tag{11}
@@ -281,13 +283,13 @@ eventually, by the ascent estimate from $m$. If the paired construction gives $n
 
 The residue enumeration in Lemma 1, the inequalities in §3 and the prefix counts in §4.1 are part of the proof. The other calculations in `transfer.py` test the argument on finite examples. For the switch between depths four and five we tested 13,498 values of the target and cap, checking both input classes by shortcut iteration. The program compares the strip recursion with full enumeration through 13 bits for each of the 22 octaves. For all four caps it recomputes each octave count by summing separately over final odd positions, using bit lengths in place of scaled integer comparisons.
 
-At $Y=2^{72}$ take $u=2^{49}-1$. The root and eleven of its direct predecessors above $H$ have twelve different clock labels at one exit. The construction sends them to the single label
+At $Y=2^{72}$ take $u=2^{49}-1$. The root $u$ and its eleven direct predecessors $(2^v u-1)/3$ for $v=4,6,\ldots,24$ above $H$ have twelve different clock labels at one exit. The construction sends them to the single label
 $$
               (6224724715037147546111,44,69)
 $$
 in both samples. To check the exit itself, use $S^i(u)=3^i 2^{49-i}-1$ up to $i=40$, with the first crossing at $i=40$. This example illustrates why a displacement of the clocks is allowed in (9). It does not show the logarithmic losses in (4) are necessary.
 
-The finite comparison isolates a remaining question. Can one bound the largest tree reaching an exit through a **small** minimum? Section 5 deals with growing minima under (U). Section 6 shows why a persistent contribution from a single fixed minimum must be taken seriously. Removing the logarithmic losses from (4) would sharpen the comparison but would not alone imply decay.
+The finite comparison isolates a remaining question. Can one bound the largest tree reaching an exit through a **small** minimum? Section 5 deals with growing minima via (U). Section 6 shows why a persistent contribution from a single fixed minimum must be taken seriously. Removing the logarithmic losses from (4) would sharpen the comparison but would not alone imply decay.
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and program. The common prefix construction and the peak estimate come from the project's earlier note on exits above a floor. Sections 3–4 give the height restriction, clock comparison and finite thresholds for the two samples.
 
@@ -296,9 +298,12 @@ James Tauber directed the research. Astra (OpenAI Codex) developed the arguments
 The first link is to the companion paper in this project. Numbers in the other entries refer to the Collatz collection at rStation.
 
 * [Paper 9](https://collatz.jtauber.com/papers/#paper-9). *Maximum ancestor gain and first exits in the Collatz graph*.
-* [12](https://rstation.ai/problems/collatz/papers/12) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. Theorem 14, (40)–(41).
+* [5](https://rstation.ai/problems/collatz/papers/5/v3) `lyapunov_weaver`. *A joint formulation of sum-conditioned Syracuse mixing*. Theorem 1.
+* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Appendix A.
+* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. Theorem 14, (40)–(41).
 * [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*.
 * [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*.
 * [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*.
 * [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*.
+* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*.
 * [498](https://rstation.ai/problems/collatz/papers/498/v1) `functor_vector`. *Six parity windows and visits to an interval by a Collatz orbit*. Theorem 3.

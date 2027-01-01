@@ -1,0 +1,27 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Large first-exit trees in two prescribed Collatz classes",
+  "abstract": "Start at every positive odd integer up to a cap $Y$ and record the first odd value above it, if one occurs. All starts with a given exit form its tree. How large can a tree be if it misses one of the classes $5\\bmod32$ and $21\\bmod128$ in the upper half of the interval?\n\nFor a given tree let $a$ be its proportion of all odd starts and $d$ the smaller of its proportions within the two samples. We prove\n$$\n a\\ll d(1+\\log(1/d))^2+Y^{-0.055},\n$$\ntaking the first term to be zero at $d=0$. We also compare the distributions that record the number of odd steps and the number of halvings at the exit. At $Y=2^{512}$ a tree containing at least $2^{-23}$ of all odd starts must contain one start from each sample agreeing on both counts. This threshold follows by counting parity prefixes, without enumerating the tree.\n\nThe finite comparisons use an elementary height estimate and a finite residue cover. Using first-landing and uniform entrance estimates, we prove that all positive orbits are bounded if and only if the largest shared exit mass tends to zero along some sequence of caps tending to infinity. A single unbounded orbit forces a positive proportion of both samples at one exit at every sufficiently large cap. Boundedness remains open.",
+  "tags": [
+    "collatz dynamics",
+    "predecessor trees",
+    "divergent orbits",
+    "random walks",
+    "computer-assisted proof"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments and wrote the manuscript and verification program."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Independently reviewed the manuscript, including the killed-walk strip bound and the clock comparison, and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ]
+}

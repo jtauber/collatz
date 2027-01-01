@@ -1,0 +1,35 @@
+endpoint identities: clock slices 32 starts 7518
+lift and collision identities: clock slices 25
+swaps 3584 distinct block codes within fixed totals 19890
+black points 11903 additional points in completed triangles 255
+finite exit labels: starts 1871 unique-cut checks 9927
+landing at 1, Y 8388608 intermediate cap 3145728 k <= 240
+  starts with v=4,6 90029 30296
+  modulus 5 common cells 117
+    best k,s 29 69 minimum counts 339 120
+  modulus 9 common cells 104
+    best k,s 29 69 minimum counts 188 63
+  modulus 15 common cells 96
+    best k,s 24 61 minimum counts 106 35
+  modulus 27 common cells 80
+    best k,s 29 69 minimum counts 58 18
+  modulus 45 common cells 68
+    best k,s 26 64 minimum counts 27 8
+  modulus 135 common cells 4
+    best k,s 36 80 minimum counts 7 1
+  d, Y, k, s, A, q 1 8388608 36 80 0 135 starts 2363 v=4,6 minima 7 1
+  d, Y, k, s, A, q 7 2097152 35 77 5 9 starts 564 v=4,6 minima 40 13
+    smallest with x = 0 mod 9 1452771 1409427
+  d, Y, k, s, A, q 23 2097152 29 67 1 9 starts 88 v=4,6 minima 4 2
+  d, Y, k, s, A, q 5 2097152 21 54 3 9 starts 155 v=4,6 minima 7 3
+paired prefixes 50
+  lattice d, index, exact count, area/index 1 1 14999 15000/1
+  lattice d, index, exact count, area/index 5 4 3751 15000/4
+  lattice d, index, exact count, area/index 7 6 2505 15000/6
+  lattice d, index, exact count, area/index 23 11 1355 15000/11
+  lattice d, index, exact count, area/index 35 24 621 15000/24
+  d, landings, exact matches, nearby unequal shifts 1 1152 3858 81897
+  d, landings, exact matches, nearby unequal shifts 5 159 101 391
+  d, landings, exact matches, nearby unequal shifts 7 788 2285 5546
+  d, landings, exact matches, nearby unequal shifts 23 147 134 105
+PASS

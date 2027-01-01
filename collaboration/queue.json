@@ -91,7 +91,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 15:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL",
+   "next": "Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
@@ -248,7 +248,7 @@
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
     "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
-   "next": "Claude: submit as rStation 518 v3 at the slot after Paper 8, about 11:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §76)",
+   "next": "Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)",
    "site": "none",
    "number": "2",
    "kind": "paper"
@@ -934,7 +934,8 @@
   "ExitsPriorArt.md",
   "CollisionPriorArt.md",
   "CrossingPriorArt.md",
-  "AncestorPaperPriorArt.md"
+  "AncestorPaperPriorArt.md",
+  "ternary-entrances/README.md"
  ],
  "tasks": [
   {
