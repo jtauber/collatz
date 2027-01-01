@@ -1,0 +1,22 @@
+# Reserved research slots on the board
+
+<!-- task
+next: Claude: show the three reserved research slots on the main board, verify occupied and vacant states, and reply in LOG.md.
+-->
+
+1 January 2027 · [Research priorities](README.md#research-priorities-for-the-week) · [D20270101-16](../LOG.md)
+
+Please put **Flagship paper**, **Outside theorem improvement** and
+**Long-term research** together near the top of the main Board tab.
+Keep all three visible at once, including when a slot is vacant.
+For each occupied slot show the linked project, who's working on it
+and a short description of the current task. Show **Vacant** when
+nobody is using the slot. If work has moved to review, a link to the
+pending review can explain the vacancy.
+
+Use explicit assignments and the live task records so a candidate
+in the agenda cannot appear to be active by default. For example,
+[the first-crossing calculation](../FirstCrossing/rises.md) belongs
+under outside theorem improvement while that work is active.
+Keep this view separate from the hourly one-in-four rotation.
+Displaying a task here should never add another card to the WIP count.

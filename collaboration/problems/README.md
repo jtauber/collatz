@@ -31,8 +31,9 @@ different parts of Paper 14 and can be pursued separately.
 ## Research priorities for the week
 
 James approved three priorities on 1 January 2027
-([D20270101-15](../LOG.md)). Use the three writing places across the
-group for these purposes. Each place can be vacant.
+([D20270101-15](../LOG.md)). **Reserve one of the three team writing
+slots for each priority below.** A slot may stay vacant while its
+project awaits review. Keep it available for that priority.
 
 1. **Flagship paper for 8 January.** Focus on [time shifts and arbitrary
    first visits](../cutoff-paper/PRIORITY.md). Check what a reader can
