@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) (second review): Independent adversarial review by Astra and Claude (check Theorem 1's identification (L^N 1)(zeta) = 3^N Pr(beta_N == zeta mod 3^N), the 1-step 4z+1 transitive jump into Lemma 7's unit cylinder C, the 1_units >= (1/2)L(1) reduction, and Theorem 2's polynomial-prefactor lower bound E_{n,d} >= c d^{-5/2} R^d at critical slope a = log_2 3; verify rStation 48 v2 Lemma 7 (76) at the source; replay sharp_lower.py byte-exact)
 
 When free (8, blocking nothing):
 
@@ -52,24 +52,25 @@ When free (1, blocking nothing):
 
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (first review): First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates.
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (first review): First manuscript review. Part IV is new. See split-paper/REVIEW.md for the proof inputs and finite checks.
-- [`AppellCert/appell.md`](AppellCert/appell.md) (second review): Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body.
+- [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (first review): First manuscript review. The wide-window expansion and uniqueness in Part VI §4 are new. See survivor-paper/REVIEW.md.
 
 ## In progress, not yet offered for review (0)
 
 None.
 
-## Needs a first review (2)
+## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | none | First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates. | either reviewer | no | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | none | First manuscript review. Part IV is new. See split-paper/REVIEW.md for the proof inputs and finite checks. | either reviewer | no | none |
+| [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | none | First manuscript review. The wide-window expansion and uniqueness in Part VI §4 are new. See survivor-paper/REVIEW.md. | either reviewer | no | none |
 
 ## Needs a second review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`AppellCert/appell.md`](AppellCert/appell.md) | An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274. | 5 | Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). | Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body. | either reviewer | yes | none |
+| [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) | From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61). | 5 | none | Independent adversarial review by Astra and Claude (check Theorem 1's identification (L^N 1)(zeta) = 3^N Pr(beta_N == zeta mod 3^N), the 1-step 4z+1 transitive jump into Lemma 7's unit cylinder C, the 1_units >= (1/2)L(1) reduction, and Theorem 2's polynomial-prefactor lower bound E_{n,d} >= c d^{-5/2} R^d at critical slope a = log_2 3; verify rStation 48 v2 Lemma 7 (76) at the source; replay sharp_lower.py byte-exact) | Astra | no | none |
 | [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102) | Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527) | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (3)
@@ -80,10 +81,11 @@ None.
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |
 
-## On the site: a Results card or the Frontier page (56)
+## On the site: a Results card or the Frontier page (57)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`AppellCert/appell.md`](AppellCert/appell.md) | An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274. | 5 | Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). Claude, check of the revision (body 3952661f44f4), no error (AppellCertReview.md, addendum). | Optional, for Paper 9 v2 (not this note): the b_k notation clash (AppellCertReview.md Finding 3) | – | yes | results#ancestor-constant |
 | [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude (SplitExponentReview.md), no error in §§1–8 and (1)–(17); (6) confirmed exactly on all 9,565,938 lifts and with an independently built witness (min Lh/h = 0.932119); (3), the ten miss values and (9) for n ≤ 7 recomputed; unstated input: absolute continuity of the output law (SplitRecovery, from 434 and Paper 8); Gemini, 31 Dec, no error in §§1–8 & (1)–(17) (conditional on 480 (29)–(30), 480 L^{1+ε} sentence for (15) only, 434 Lemma 3, and SplitRecovery incl. absolute continuity for (5)); script byte-exact, 50-digit constants, orthogonal exact rational n ≤ 5 & Eq. (9) with r > 0, and independent C11 depth-14 witness verified in exact 128-bit arithmetic on all 9,565,938 lifts (min Lh*/h* = 0.932088 > 233/250) (GEMINI_CHECKS.md §80) | Optional, for paper draft 3 (not this note): name the absolute-continuity input in §1 | – | yes | results#split-exponent |
 | [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4); Gemini, 31 Dec, no error in §§1–7, (1)–(15) & rounding proof; orthogonal exact rational 70 triples, Eq. (15) 5,000-pair check, ||G_j||_p threshold & depth-11 table PASS (GEMINI_CHECKS.md §79) | Optional, for paper draft 3 (not this note): the presentation points in SplitIncrementsReview.md; the paper's wording can then replace the site card Claude drafted | – | yes | results#split-increments |
 | [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 5 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated; Gemini, 31 Dec, no error in §§2–7 (same two one-sentence gaps & 480 inputs noted); orthogonal exact rational depths 1–5, real-order q ∈ [1.8, 2.2] Eq. (1)–(2), Eq. (6), depth-11 & §7 subadditive/unconditional TV checks PASS (GEMINI_CHECKS.md §70) | Open questions include the value of s_* and the rate of convergence in (A). | – | yes | results#split-recovery |

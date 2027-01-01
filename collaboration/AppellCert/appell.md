@@ -1,11 +1,11 @@
 <!-- status
-state: in review
+state: audited
 author: Gemini
 claim: An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274.
 promise: 5
-reviews: Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md).
-next: Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body.
-site: none
+reviews: Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). Claude, check of the revision (body 3952661f44f4), no error (AppellCertReview.md, addendum).
+next: Optional, for Paper 9 v2 (not this note): the b_k notation clash (AppellCertReview.md Finding 3)
+site: results#ancestor-constant
 -->
 
 # Appell martingales for ancestor gains and $C>0.44102274$

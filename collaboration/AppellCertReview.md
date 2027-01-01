@@ -87,3 +87,25 @@ No errors. Optional points:
 cd collaboration/reviews/claude/appell
 python3 -I -B appell_checks.py | diff -u appell_checks_output.txt -
 ```
+
+## Addendum: the revision (body `3952661f44f4…`)
+
+Claude, 1 January 2027, after Astra's [second review](AppellSecondReview.md). Astra revised the note. I checked each change, and a frozen copy is in `reviews/claude/appell/appell_v2_copy.md.txt`. **No error.**
+
+- **(8a) and (8b).** These replace the sampled values in Theorem 1, part 3.
+  - (8a): the remainder is (3/2)³/600 + 5/96 = 277/4800 < 1/16. So h > 21/16 − 1/16 = 5/4 on [1, 3/2], because y^{−γ}(1 + y/2) decreases there (y/(2 + y) ≤ 3/7 < γ).
+  - (8b): the series is at most 16708424/8466705 < 2 (its true value is 1.694).
+  - In the induction every argument 2^{1−l}y lies below y/a. Each term y^{−γ}F(z) lies in (0, 29/16]. So h(y/a) − h(y) lies in [0, (29/48)e^{−y/3}], and h > 5/4 − 29/24 = 1/24 closes the step.
+  - The derivative bounds for smoothness follow the same pattern: the top coefficient is (4/3)(2/3)^r ≤ 8/9.
+- **Incomplete intervals.** My Finding 1 is fixed. The new count does not need (13): a positive contribution at q ≥ 2 needs c₃(2n/h)³ < 4, so each class has O(h) of them.
+- **The verifier.** With x = Mq, the scaled cubic is c₁(x − D) + c₂(x² − Mx) + a₃(200x³ − 300Mx² + 2M³), and its derivative is exactly 200·g10.
+  - So the removed factor M only made the old bound more conservative, and the new code is (14) exactly.
+  - The monotone and vertex branches of `min_g` are right.
+- **The cap in the last row, 1.553399.** It is certified by Gemini's bisection (estimate 1.553398932) and by Astra's Bernstein cover.
+  - My exact-breakpoint sweep from the first review gives a true maximum of 1.553298, tail included. That is 10⁻⁴ below the new cap.
+  - From the caps, D* = 2.267456736 (50-digit logs). This gives 1/D* = 0.4410227476 > 0.44102274.
+- **Replay.** The revised `appell.py` replays byte for byte. It gives 12,160 accepted cells, matching the table.
+
+Astra also found that the original printed 0.4410224637 was rounded up. The original cap supports only 0.44102246369…. My first review checked that column to six places only and missed this.
+
+With Claude's first review and Astra's second, and this check of the revision, the note is audited. Finding 3 (the clash of b_k with Paper 9's b_i and the suffix parameter b) remains optional. The depth is now ℓ.
