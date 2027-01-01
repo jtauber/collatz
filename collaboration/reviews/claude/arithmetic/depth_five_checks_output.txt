@@ -1,0 +1,14 @@
+opening example, target 143: the n = 25 row is caps 236939306..236939332, 27 caps; the note's first failing cap is 236939306: True
+  least first depth at 143: 3 just before, 6 on the row, 4 just after (note: three, six, four)
+(6) example at 269: clocks (8, 30) and (9, 31); first valuations 4 and 6; both starts above Y/2 and the path below Y throughout 47869148..48045349: True
+ArithmeticReview Finding 2 example, r = 162755, Y = 8519539726: least first depth 6
+B = 2^27/81 = 134217728/81; B_6 = 2^27/729 = 134217728/729; B - (1049131 + 81)/(81 r) at r = 143 gives 1656918.4055944055
+Theorem (B_5), caps 2^25 r/81 .. 2^28 r/81, all 1000 targets below 3000 (every odd class mod 2·3^6): K > 5 exactly on the rows of (1), where K = 6; 56 targets have failures, with failing-cap counts {27: 37, 24283: 19}
+  targets with failures, by residue mod 162: {43: 19, 53: 19, 143: 18}
+the same up to 2^29 r/81 for the 167 targets below 500
+(5) B_6: K <= 6 on [B_6 r, 2^25 r/81) for all 1000 targets below 3000
+  (6) at r = 269: K = 8 on all 176202 caps; the whole run of caps with no pair at depth <= 7 is 44021802..49519044 (ratios 163650..184086 against B_6 = 184112)
+  (6) at r = 647: K = 8 on all 176202 caps; the whole run of caps with no pair at depth <= 7 is 105884714..119113668 (ratios 163655..184101 against B_6 = 184112)
+  (6) at r = 1727: K = 8 on all 176202 caps; the whole run of caps with no pair at depth <= 7 is 282632234..317954500 (ratios 163655..184108 against B_6 = 184112)
+  (6) at r = 2105: K = 8 on all 176202 caps; the whole run of caps with no pair at depth <= 7 is 344492074..387549124 (ratios 163654..184109 against B_6 = 184112)
+PASS
