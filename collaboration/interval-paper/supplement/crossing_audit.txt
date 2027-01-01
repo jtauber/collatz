@@ -1,0 +1,12 @@
+Short clock and survival constants checked, thresholds 31, 209, 329, 943
+Flat barrier, atom and halving budget checked
+Six-bit barrier and compression constants checked
+log n =  100000: t =         0, 2t =         0, saving t/18 >= 0 bits
+log n =  125000: t =         0, 2t =         0, saving t/18 >= 0 bits
+log n =  150000: t =     40047, 2t =     80094, saving t/18 >= 2224 bits
+log n =  200000: t =    365362, 2t =    730724, saving t/18 >= 20297 bits
+log n =  500000: t =   9198635, 2t =  18397270, saving t/18 >= 511035 bits
+log n = 1000000: t =  37481312, 2t =  74962624, saving t/18 >= 2082295 bits
+27 six-bit barriers, 5464 failure classes, 117 double failures, 27 extra width bits
+52640 two-path comparisons, 13933 use extra precision with nonzero difference, 21790 paths leave the centred representative before crossing
+16128 source/translate/length cases, 19008 orientation flips

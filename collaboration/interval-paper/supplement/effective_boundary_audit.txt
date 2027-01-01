@@ -1,0 +1,3 @@
+Rational checks passed for the two stops, radical, bandwidth and 11 restarts.
+28396 exact phase checks including empty suffixes.
+Restart checks passed. First failure, second failure, both pass = [5240, 515, 2373].
