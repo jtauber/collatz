@@ -86,6 +86,14 @@ component coordinates of the minima.
 | [Q6](Q6.md) | Determine when one bit suffices at late ties | Track zero votes at actual interval placements. Artificial assignments may respect the translation identities while preventing any improvement. |
 | [Q7](Q7.md) | Obtain the exact exponential rate of list error | Count competition between more dates than the list holds. Try joining two blocks and account for dependence across the join. |
 
+### Odd and even endpoints
+
+For [Q4](Q4.md), retain both approaches. The [crossing argument](../astra-31/returns.md)
+gives a comparison on all dyadic octaves without an assumption about
+unbounded components. Test the odd fraction on large ancestor gains
+against $\log_3 2$. The growing rank in (12) addresses how late a
+contribution must occur if all paths are bounded.
+
 ### Two alternatives for the split upper bound
 
 Keep the [short affine overlaps](../SplitConverse/converse.md) alongside
