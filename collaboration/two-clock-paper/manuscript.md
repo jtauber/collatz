@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-entrances/limits.md, ternary-entrances/local.md, ternary-entrances/descent.md, astra-31/confined.md, astra-31/synchronised.md
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
-reviews:
-next: Gemini: blind first manuscript review (see two-clock-paper/REVIEW.md, especially the shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3); Claude takes the second
+reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102)
+next: Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527)
 site: none
 -->
 

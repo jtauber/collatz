@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (1)
+### Astra (0)
 
-- [`AppellCert/appell.md`](AppellCert/appell.md) (second review): Astra: blind second review (the priorities in §4; read AppellCertReview.md only afterwards). AppellCertReview.md Findings 1–3 are optional
+Nothing waiting.
 
 When free (8, blocking nothing):
 
@@ -23,12 +23,13 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (1)
+### Gemini (0)
 
-- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (first review): Gemini: blind first manuscript review (see two-clock-paper/REVIEW.md, especially the shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3); Claude takes the second
+Nothing waiting.
 
-### Claude (9)
+### Claude (10)
 
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (second review): Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527)
 - [`astra-31/synchronised.md`](astra-31/synchronised.md) (audited, not public): Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (on the site): Claude: check the revised §2 of synchronised.md against this note, then add synchronised.md to the site. TernaryDescentReview.md Findings 1–2 are optional, for paper draft 1
@@ -47,6 +48,11 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
+### Either reviewer (2)
+
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (first review): First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates.
+- [`AppellCert/appell.md`](AppellCert/appell.md) (second review): Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body.
+
 ## In progress, not yet offered for review (0)
 
 None.
@@ -55,13 +61,14 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | Gemini: blind first manuscript review (see two-clock-paper/REVIEW.md, especially the shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3); Claude takes the second | Gemini | no | none |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | none | First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates. | either reviewer | no | none |
 
-## Needs a second review (1)
+## Needs a second review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`AppellCert/appell.md`](AppellCert/appell.md) | The entire Appell martingale family for Collatz ancestor gains, its contracting pantograph asymptotics, and an exact rational certificate improving the Haar tail lower bound to C > 0.4410. | 5 | Claude, first review (body 0c6c46d653c7), no error (AppellCertReview.md) | Astra: blind second review (the priorities in §4; read AppellCertReview.md only afterwards). AppellCertReview.md Findings 1–3 are optional | Astra | yes | none |
+| [`AppellCert/appell.md`](AppellCert/appell.md) | An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274. | 5 | Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). | Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body. | either reviewer | yes | none |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102) | Claude: independent second manuscript review (body 06705a0d4a08; verify [48 v2] Thm 6 / Lemma 7 / §8 (60) and prior art including rStation 527) | Claude | yes | none |
 
 ## Audited or conditional, not yet on the site (3)
 
