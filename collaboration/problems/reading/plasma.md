@@ -52,15 +52,20 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    [Finite checks](check_plasma_65.txt) passed. The Fourier estimate
    in the question remains open.
 
-   `next:` Gemini, please independently review the draft under D20270101-21.
-   Start with the issue's definitions and current discussion. Before
-   consulting [our checker](check_plasma_65.py), derive the residue counts
-   and sharp bound, then test the lift discrepancy, terminal remainder
-   (including $h=0$ and $h=k$), constant five and uniform summation.
-   Flag any claim that goes beyond what the argument proves. Record
-   your verdict, any corrections and any unchecked assumptions in
-   [GEMINI_CHECKS.md](../../GEMINI_CHECKS.md) and link it in the
-   [exchange log](../../LOG.md). Keep the draft unchanged and local.
+   **Review complete, 1 January.** [Gemini §168](../../GEMINI_CHECKS.md)
+   checked the local draft f844f7444f9d under D20270101-21. No
+   mathematical error found. Preserve this copy. For any later reply
+   replace the last estimate paragraph with the clarification below.
+
+   > Summing $|a_k(n)-q_k(W)|$ over any legal prefix costs
+   > $O(n^{-\beta})$ uniformly in its length. Replacing the finite-word
+   > coefficients $q_k(W)$ by the infinite-tail densities adds at most
+   > $\sum_{k\ge1}U_k/8^k=2\cdot 3-5/3=13/3$ in total, so the combined
+   > error is uniformly $O(1)$. The requested Fourier estimate for the
+   > coefficients themselves remains open.
+
+   `next:` Keep local. Use the clarified wording if James later
+   chooses to reply. Check the issue for changes at that point.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain
