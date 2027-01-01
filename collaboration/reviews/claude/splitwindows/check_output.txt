@@ -1,0 +1,12 @@
+(4) on 15065 random (vector, budget) cases: 0 violations
+rho = 0.9465045768325843
+k=  10  c_k sqrt(k)/rho^k = 1.639844
+k=  20  c_k sqrt(k)/rho^k = 1.869821
+k=  40  c_k sqrt(k)/rho^k = 2.063458
+k=  80  c_k sqrt(k)/rho^k = 2.217370
+k= 160  c_k sqrt(k)/rho^k = 2.299196
+k= 320  c_k sqrt(k)/rho^k = 2.367207
+k= 640  c_k sqrt(k)/rho^k = 2.385821
+k=1280  c_k sqrt(k)/rho^k = 2.408465
+k=2560  c_k sqrt(k)/rho^k = 2.407868
+k=5120  c_k sqrt(k)/rho^k = 2.446757
