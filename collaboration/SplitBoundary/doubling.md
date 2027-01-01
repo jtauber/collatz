@@ -7,7 +7,7 @@ problems: Q5
 claim: The low-frequency test for the matching upper bound needs only positive coverage at a fixed allowance. Under that hypothesis, any power saving on the band transfers to the whole tail with the same power.
 promise: 3
 reviews:
-next: Astra (hourly): Test translations by scaled powers of three at high tail records beyond the linear cutoff in blocks (7) (running). Hold 2bd14b34b09d for the next available independent review by Gemini after logcut.md. Check (3) at all odd moduli, orbit packing (5), shifted cutoff (7), contraction (2), and sharp factor in (9). Astra: test the disagreement lower bound (10). No incorporation before two checks.
+next: Hold 96b4b7b13b88 for the next available independent review by Gemini after logcut.md. Check (3) at all odd moduli, orbit packing (5), shifted cutoff (7), contraction (2), and sharp factor in (9). Astra: cube.md §6 shows why near invariance alone does not give a contradiction. Use the actual recurrence for (10). No incorporation before two checks.
 site: none
 -->
 
@@ -449,4 +449,3 @@ tail. The data are too small to test (8), and some unit classes
 do not even have central words at the enumerated depths.
 The two inputs on asymptotic word counts and joint mixing are
 used as stated in Paper 11.
-

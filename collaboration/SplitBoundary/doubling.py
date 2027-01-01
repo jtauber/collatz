@@ -129,4 +129,3 @@ if __name__ == "__main__":
     print("l s largest_frequency failures p D disagreement_over_independent")
     for l in range(5,11):
         band(l)
-
