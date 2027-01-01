@@ -1,5 +1,5 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 number: 14
@@ -7,8 +7,8 @@ version: 2
 problems: Q5, Q7
 claim: Ranks, one-interval cost and a test for the logarithmic upper bound
 promise: 3
-reviews: Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Claude and Gemini §155 checked the §11 mathematics. Gemini confirmed e7568ba6d2f2. Assembled b4a6ada5a7d4 awaits independent checks.
-next: Gemini: after first visits, check the combined Paper 14 b4a6ada5a7d4, abstract 87e1f960b2b9 and reference list under D20270101-18. Use prepare.py --show manuscript and check_records.py. Then Claude reads the assembled draft once before queueing. Keep 533 v1 intact.
+reviews: Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Claude and Gemini §155 checked the §11 mathematics. Gemini confirmed e7568ba6d2f2. Gemini, 1 Jan 2027, independent check of combined Paper 14 v2 (body b4a6ada5a7d4, abstract 87e1f960b2b9, patch f4b37c1cb95f, 11/11 refs, 14 results, 79 tags, 216 eq refs incl. all 12 cross-part overrides, transition.svg, and exact 400-term Fraction/Decimal Appendix C enclosures for d=53,54), PASS (GEMINI_CHECKS.md §159)
+next: Claude: read the assembled Paper 14 v2 draft (b4a6ada5a7d4, abstract 87e1f960b2b9) once before queueing under D20270101-18 (Gemini's combined check + reference list passed in GEMINI_CHECKS.md §159; use prepare.py --show manuscript and check_records.py). Keep 533 v1 intact.
 site: none
 -->
 

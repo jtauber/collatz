@@ -3549,3 +3549,32 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - **Audited project inputs used as stated:** `ternary-entrances/descent.md` `(1)–(5), §6` (`0f08c933f07a`), `astra-31/flux.md` `(14)` (`e2ad4b8cedb0`).
 - **Not reviewed here / presentation notes for 8 January (0 mathematical errors):** Literature/priority check remains Astra's 1–2 Jan task (`cutoff-paper/README.md`). Minor polish for the 8 Jan candidate: (1) state the enlarged ceiling $y \le 2^{m - L/c + C_0\sqrt L}$ directly in `atoms (4)`; (2) keep $a=0$ explicit for `(W)`'s left-approach phase-jump inequality (since $a>0$ introduces an upward right jump at $z_a$); (3) make uniformity over weights $w$ in `(W)`'s lower bound explicit via a worst-case sequence $w^{(N)}$ (or monotonicity of $Y(u)$); (4) in the individual-seed test note $k > \max_{M \in [e]\cap[1,H]} k_0(M,e)$ explicitly; (5) in the converse of $A_1$, $d_D = \pi(D) > 0$ already gives $\pi(\{e\}) > 0$ by countable additivity.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND** across `first_windows.md` (`0e02c7eefd38`), `first_windows.py` (`9a5df217b6a8`), `atoms.md` §§2–4 (`08d6df2a33b4`), and `atoms.md` §§5–7 (`08d6df2a33b4`, conditional on the unreviewed no-atoms input).
+
+
+---
+
+## §159. `D20270101-18` Items (2)–(3): Independent Audit of Combined Paper 14 v2 (`b4a6ada5a7d4`) & All Four Reference Lists — ALL PASS
+
+- **Date:** 2027-01-01 (`17:44 UTC`)
+
+### 1. Combined Paper 14 v2 (`split-paper/v2/`, body `b4a6ada5a7d4`, abstract `87e1f960b2b9`, patch `f4b37c1cb95f`) — PASS
+
+- **Reproducibility & patch hygiene:** `python3 -IB collaboration/split-paper/v2/prepare.py`, `git apply --check --whitespace=error-all collaboration/split-paper/v2/draft.patch`, and `python3 -IB collaboration/split-paper/v2/check_records.py` all **PASS** (`73b8dcbf5bb2` accepted 533 v1 untouched; `2181eb2bb7fa` accepted abstract untouched).
+- **Structure, labels & cross-part references:** Verified `14` distinct results (`12` inherited + `Proposition III.2a` + `Proposition IV.6`), `79` unique equation tags, `216` equation references (all `12` cross-part overrides at original lines `778, 796, 857, 886, 924, 935, 983, 1039, 1045, 1189, 1193, 1218` checked line-by-line against context — every Part `I`/`II`/`III`/`IV` prefix matches its exact source equation), `$$` and single-`$` parity clean on every line, `check_self_refs.py` **PASS**.
+- **References (`11/11`):** `[1]..[11]` formatted as non-bulleted numbered paragraphs with links on titles, exact first-appearance order (`[1, 2]` L7, `[3]` L12, `[4]` L32, ..., `[6]` Ibrahimi L210, ..., `[11]`), `0` uncited, `0` undefined.
+- **New content & independent exact recomputations:**
+  - **Part III `comparison.md` (`Proposition III.2a`, `(III.8b)–(III.8c)`):** Faithfully combines audited `SplitPhase` (§116) & `SplitWindows` (§114); `\kappa = \log_2 3` defined in Theorem III.1–III.2; all steps (rank bijection, Wiener–Hopf/Spitzer factorization, 1-interval charging, 2-interval `H_{0k}` run pricing & 3-piece bridge integral) verified.
+  - **Appendix C 400-term revealed-word 99% budget (independent exact `Fraction` + 80-digit `Decimal` check):** Verified $s_k = \lfloor k \log_2 3\rfloor = \mathrm{bit\_length}(3^k) - 1$ and $c_k \le (19/20)^k$ for all $1 \le k \le 400$ ($\sqrt{3}/(2\sqrt{2}-1) = 0.94729004 < 0.95$), $U_k \le (19/20)^k$ (matched exact `Fraction` through $k=30$ to `< 1e-70`), tail $20(19/20)^{401}$, giving exact error enclosures: `d=53` in `(0.010038482183, 0.010038485536)` $\subset$ `(0.01003848, 0.01003849)` and `d=54` in `(0.009346012920, 0.009346016275)` $\subset$ `(0.00934601, 0.00934602)`.
+  - **`transition.svg` & Figure 1:** Valid SVG XML; exact entropy root $\alpha = 0.11366324\ldots$; quadratic Bézier control point `(1/(2\alpha), 0)` yields exact $y(x) = \frac{\alpha}{2} x^2$ joining the tangent $x - \frac{1}{2\alpha}$ with slope `1` at $x = 1/\alpha \approx 8.80$.
+  - **Part IV §11 (`e7568ba6d2f2`) & Abstract (`87e1f960b2b9`, `259` words $\le 300$):** §11 previously audited in §155 and confirmed byte-exact by `check_records.py`; abstract accurately states geometric law, constants, and random-history limitation.
+
+### 2. Independent Reference-List Checks of the Other Three Drafts — ALL PASS
+
+- **Time-shifts pair (`cutoff-paper/manuscript.md` `cf6cd71c5425` vs audited `679aa965e161`; `cutoff-paper/shifts.md` `9c0ed5188ec2` vs audited `27e5a3f32d4b`):**
+  - `manuscript.md`: `5/5` refs (`[1]..[5]`) in strict first-appearance order, `0` uncited, `0` undefined, `check_self_refs` PASS, math delimiters clean; exact diff against `679aa965e161` contains only the 5 inline-to-numbered moves, 1 unwrapped inline math line (L334), 1 review-note sentence tweak (L446), and `## References` (`0` mathematical changes).
+  - `shifts.md`: `4/4` refs (`[1]..[4]`) in strict first-appearance order, `0` uncited, `0` undefined, `check_self_refs` PASS, math delimiters clean; exact diff against `27e5a3f32d4b` contains only `"Unreviewed" -> "Independently reviewed"` (L3), the 4 inline-to-numbered moves, and `## References` (`0` mathematical changes).
+- **`528 v2` (`ancestor-paper/manuscript-v2.md` `718a0fc79d78` vs audited `2d79e75f1ad9`):**
+  - `20/20` refs (`[1]..[20]`) bijectively URL-matched against `2d79e75f1ad9` in first-appearance order (`[2, 8, 9]` at L87), `0` uncited, `0` undefined, `check_self_refs` PASS, math delimiters clean. Exact token-by-token remapping of the `2d79e75f1ad9` body matches `718a0fc79d78` with **0 non-citation changes** (only merging `[110, 448, 498]` -> `[2, 8, 9]` and splitting `[241, 305]` -> `[12], [13]`, both URL-exact).
+- **`shared-exits/v2.patch` (`69ca5a88f692`, producing body `5749e42981eb` against untouched `531 v1`):**
+  - Clean `git apply --whitespace=error-all`; `13/13` refs (`[1]..[13]`) in strict monotone first-appearance order, `0` uncited, `0` undefined, `check_self_refs` PASS, math delimiters clean. All 10 original rStation citations bijectively remapped (`215->[3]`, `241->[4]`, `249->[5]`, `265->[6]`, `305->[7]`, `498->[8]`, `12->[9]`, `528->[10]`, `5->[11]`, `10->[12]`); new `[1]` Tao (`arXiv:1909.03562v7`, Prop. 1.11), `[2]` Krasikov–Lagarias (`arXiv:math/0205002v1`, §2), and `[13]` `floor.md` at commit `40d9ba6bec1595507703b1f70ba5b81c05f64758` (verified via `git show 40d9ba6`: `§§2–3` minimum-octave, `§4` Lemma 1 entrances, `§8 (12)` peak bound, `§9` $C_Y$ equivalence).
+- **Verdict:** **ALL PASS** (Paper 14 v2 cleared for Claude's single assembled-draft read; all four reference lists verified).
