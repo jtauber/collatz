@@ -36,6 +36,7 @@ PAPERS = {
                 "tex": [("\\mathcal M_Y(A)=\\{m\\in[A,3A/2]", "\\begin{gathered}\\mathcal M_Y(A)=\\{m\\in[A,3A/2]"),
                         ("smaller value}\\},\n \\qquad N_Y(A)=|\\mathcal M_Y(A)|.", "smaller value}\\},\\\\ N_Y(A)=|\\mathcal M_Y(A)|.\\end{gathered}")]},
     "paper13": {"number": 13, "running": "Terminal heights for survivors", "status": "Preprint, 1 January 2027"},
+    "paper14": {"number": 14, "running": "Locating the split", "status": "Preprint, 1 January 2027"},
 }
 
 TEMPLATE = r"""
@@ -123,8 +124,12 @@ def make(name: str) -> None:
     title, content = raw.decode("utf-8").split("\n", 1)
     title = title.removeprefix("# ").strip()
     # A paper without a "## References" section (Paper 7 cites its one companion in its last section) gets none.
-    body, _, refs = content.partition("## References\n")
+    # The references start at a "## References" heading ("## References and inputs" in Paper 14).
+    split = re.search(r"^## References[^\n]*\n", content, re.M)
+    body, refs = (content[:split.start()], content[split.end():]) if split else (content, "")
     refs = re.sub(r"^\{\[\}(\d+)\{\]\} ", r"\\refnum{\1}", latex(refs), flags=re.M)
+    # A linked entry number ("* [5](url) ...") keeps its brackets, like the unlinked ones.
+    refs = re.sub(r"(\\item\n\s*)\\href\{([^{}]*)\}\{(\d+)\}", r"\1\\href{\2}{[\3]}", refs)
     body = latex(body)
     for old, new in cfg.get("tex", []):  # per-paper layout fixes for the reading copy; the maths is unchanged
         assert body.count(old) == 1, (name, old)
