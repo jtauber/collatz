@@ -4,6 +4,9 @@
 
 reads paper3.md and the abstract in paper3-metadata.json, and writes paper3.pdf.
 The PDF is a reading copy: the Markdown manuscript is the version of record.
+A figure is an image alone in a paragraph, linked as supplement/<file> (PNG, JPEG or PDF); it is taken
+from paper3-supplement.zip, set at the text width with the "**Figure n.**" paragraph after it as its
+caption, and copied to supplement/<file> here so that the link in the Markdown also works.
 Uses Pandoc and Tectonic, with Tectonic's cached packages only (no downloads).
 Adapted from Astra's typesetter for Paper 5.
 """
@@ -13,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -133,7 +137,30 @@ def make(name: str) -> None:
     refs = re.sub(r"^\{\[\}(\d+)\{\]\} ", r"\\refnum{\1}", latex(refs), flags=re.M)
     # A linked entry number ("* [5](url) ...") keeps its brackets, like the unlinked ones.
     refs = re.sub(r"(\\item\n\s*)\\href\{([^{}]*)\}\{(\d+)\}", r"\1\\href{\2}{[\3]}", refs)
+    figures: list[tuple[str, bytes, str, str]] = []  # file in the build folder, its bytes, caption in LaTeX, link
+
+    def figure(m: re.Match) -> str:
+        target, caption = m.group(1), m.group(2) or ""
+        kind = Path(target).suffix.lower()
+        if not target.startswith("supplement/") or kind not in (".png", ".jpg", ".jpeg", ".pdf"):
+            sys.exit(f"{name}: cannot set the figure {target}: it must be a PNG, JPEG or PDF linked under supplement/")
+        with zipfile.ZipFile(HERE / f"{name}-supplement.zip") as z:
+            if target.removeprefix("supplement/") not in z.namelist():
+                sys.exit(f"{name}: the figure {target} is not in {name}-supplement.zip")
+            data = z.read(target.removeprefix("supplement/"))
+        figures.append((f"figure{len(figures) + 1}{kind}", data, latex(caption), target))
+        return f"TYPESETFIGURE{len(figures)}END\n"
+
+    # An image alone on its line, then (after a blank line) the paragraph that starts "**Figure", if there is one.
+    body = re.sub(r"^!\[[^\]\n]*\]\((\S+?)\)[ \t]*\n(?:\n(\*\*Figure(?:[^\n]|\n(?!\n))*)\n)?", figure, body, flags=re.M)
     body = latex(body)
+    for i, (file, _, caption, _) in enumerate(figures, 1):  # one unbreakable block: the image, then its caption
+        assert body.count(f"TYPESETFIGURE{i}END") == 1, (name, "figure", i)
+        body = body.replace(f"TYPESETFIGURE{i}END",
+                            "\\par\\medskip\\noindent\\begin{minipage}{\\linewidth}\n"
+                            f"{{\\centering\\includegraphics[width=\\linewidth,height=0.42\\textheight,keepaspectratio]{{{file}}}\\par}}\n"
+                            + (f"\\smallskip{{\\small {caption}\\par}}\n" if caption else "")
+                            + "\\end{minipage}\\par\\medskip")
     for old, new in cfg.get("tex", []):  # per-paper layout fixes for the reading copy; the maths is unchanged
         assert body.count(old) == 1, (name, old)
         body = body.replace(old, new)
@@ -155,6 +182,8 @@ def make(name: str) -> None:
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         (folder / f"{name}.tex").write_text(tex, encoding="utf-8")
+        for file, data, _, _ in figures:
+            (folder / file).write_bytes(data)
         proc = subprocess.run(["tectonic", "--only-cached", "--keep-logs", f"{name}.tex"],
                               cwd=folder, capture_output=True, text=True)
         if proc.returncode:
@@ -165,7 +194,13 @@ def make(name: str) -> None:
             if any(t in line for t in ("Overfull", "Missing character", "Warning:")):
                 print(f"{name}: {line[:200]}")
         (HERE / f"{name}.pdf").write_bytes((folder / f"{name}.pdf").read_bytes())
-    print(f"{name}.pdf written")
+    for _, data, _, target in figures:  # beside the Markdown, so that its own link to the figure resolves
+        copy = HERE / target
+        if copy.exists() and copy.read_bytes() != data:
+            sys.exit(f"{name}: {target} exists here with other contents (another paper's figure of the same name?)")
+        copy.parent.mkdir(exist_ok=True)
+        copy.write_bytes(data)
+    print(f"{name}.pdf written" + (f", {len(figures)} figure{'s' if len(figures) > 1 else ''}" if figures else ""))
 
 
 if __name__ == "__main__":
