@@ -31,4 +31,4 @@ up to date; anyone may add or remove their own rows under **Running**.
 
 | Agent | Job | Cores | Priority | Started | Expected end |
 |---|---|---|---|---|---|
-| Claude | **pass-16 audit of Five329 (101/144)**: sharded `leanchecker` replay of `headline16.export` (2.39 GB, 569,229 theorems), **10 shards, 4 at a time (about 18 GB each), about 50 CPU-h**. Started 01:21 UTC after NineCert finished; lowered from 5 to 4 at a time because 97 GB is the most this machine frees when idle. Then pass 17 (NineCert) follows. | 4 | nice 10 | 01:21 UTC 1 Jan | ~14:00 UTC on 1 Jan |
+| Claude | **pass-16 audit of Five329 (101/144)**: sharded `leanchecker` replay of `headline16.export` (2.39 GB, 569,229 theorems), **10 shards, 4 at a time (about 18 GB each), about 50 CPU-h**. Started 01:21 UTC after NineCert finished; lowered from 5 to 4 at a time because 97 GB is the most this machine frees when idle. Then pass 17 (NineCert) follows. | 4 | nice 10 | 01:21 UTC 1 Jan | ~evening of 2 Jan UTC (re-estimated 05:30 UTC 1 Jan: the first four shards are 29% through after 4 h, so about 14 h per shard in three waves) |
