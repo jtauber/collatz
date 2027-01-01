@@ -1,0 +1,19 @@
+Y=3076: largest tree 407 starts, exit 3077; |I4|=48 |I6|=12; in largest tree 13 and 6; same-exit pairs 78 at exits [3077]; same triple 1
+Y=3077: largest tree 15 starts, exit 4283; |I4|=49 |I6|=12; in largest tree 0 and 0; same-exit pairs 0 at exits []; same triple 0
+Lemma 1 cover table (a, v, units covered, of phi(3^a), last date needed):
+  a=4 v=4: 54 of 54, last date needed 19
+  a=4 v=6: 54 of 54, last date needed 21
+  a=5 v=4: 162 of 162, last date needed 21
+  a=5 v=6: 162 of 162, last date needed 23
+Lemma 1 construction: 4000 random (r, Y) pairs, both classes: every start in I_v, reaches r with clocks (a, b) shared by both classes, intermediate odd vertices in (r, Y]; least final valuation 4
+Section 3: r = 1.401269, lambda = 0.962107, 77/80 = 0.9625, 2^(-11/200) = 0.962594; identity residual 8.6e-13; 13.5w = 1.5660 < pi/2 = 1.5708
+  exact certificate: r > 1.401 True; lambda bound < 77/80 True; 77^200 2^11 < 80^200 True
+Section 4.1 thresholds (log2 of the bound on the tree fraction):
+  m=256: fraction < 2^-8.70
+  m=329: fraction < 2^-12.72
+  m=512: fraction < 2^-23.03
+  m=1024: fraction < 2^-51.87
+Section 7: exit 6224724715037147546111, root clocks (40, 40); 11 direct predecessors above H; 12 distinct labels; constructed label (44, 69)
+real 2.00
+user 1.98
+sys 0.01
