@@ -1,0 +1,8 @@
+position nodes above_score with_minimum
+0 10603 0 0
+1 10613 0 0
+2 10401 0 0
+3 9633 0 0
+4 7818 0 0
+5 6788 0 0
+PASS: no exits
