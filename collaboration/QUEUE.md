@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7)
 
 When free (8, blocking nothing):
 
@@ -23,14 +23,14 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (1)
 
-- [`SplitWindows/windows.md`](SplitWindows/windows.md) (first review): Gemini: independent first review of the two-window rule, the bridge bound and the transfer of the one-window lower bound (keep the two observation models separate); then Claude, second review
 - [`SplitPhase/phase.md`](SplitPhase/phase.md) (first review): Gemini: independent first review of the occupation factorisation, uniform phase asymptotic and rational Fourier bound (the numerical budgets refer only to the revealed word); then Claude, second review
-- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (bundle and replay): Gemini: build and replay paper/submission/two-clock (body 8c5b8a647e3f, [463] and [527] completed per FINAL_COPY.md). Claude posts the preprint and queues it after Paper 10. Update [1] to its rStation entry when Paper 10 is accepted.
 
-### Claude (12)
+### Claude (14)
 
+- [`SplitRates/rates.md`](SplitRates/rates.md) (second review): Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
+- [`SplitWindows/windows.md`](SplitWindows/windows.md) (second review): Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d)
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (second review): Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit)
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (second review): Claude: independent second manuscript review of split-paper/manuscript.md (body f02e33747d01; archived e7e9744e9607 + citation-only edit). SplitSharp/sharp_lower.md and SplitRanks/ranks.md, still in review, may strengthen Part III
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
@@ -52,10 +52,6 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-### Either reviewer (1)
-
-- [`SplitRates/rates.md`](SplitRates/rates.md) (first review): Either reviewer: independent first review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping (the two constants need not agree by this argument); the other takes the second
-
 ## In progress, not yet offered for review (0)
 
 None.
@@ -64,14 +60,16 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | none | Either reviewer: independent first review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping (the two constants need not agree by this argument); the other takes the second | either reviewer | yes | none |
-| [`SplitWindows/windows.md`](SplitWindows/windows.md) | One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits. | 5 | none | Gemini: independent first review of the two-window rule, the bridge bound and the transfer of the one-window lower bound (keep the two observation models separate); then Claude, second review | Gemini | no | none |
-| [`SplitPhase/phase.md`](SplitPhase/phase.md) | Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean. | 4 | none | Gemini: independent first review of the occupation factorisation, uniform phase asymptotic and rational Fourier bound (the numerical budgets refer only to the revealed word); then Claude, second review | Gemini | no | none |
+| [`SplitCrest/crest.md`](SplitCrest/crest.md) | The actual collision list error has lower exponential base above 0.95264249, strictly larger than the sharp Haar-noise base. An entropy calculation for fixed-total blocks also gives the full fractional moment rate of the late density. | 5 | none | Priority for two independent reviews. Check the entropy increment argument in §2 and the simultaneous row bounds in §3 before using this to revise Part III of the split paper. | – | no | none |
+| [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) | The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint. | 5 | none | Independent reviews of the random total in §2, the positive moment bound and the endpoint in §4. Compare scope with existing dimension results before any claim of priority. | – | no | none |
+| [`SplitPhase/phase.md`](SplitPhase/phase.md) | Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean. | 4 | none | Gemini: independent first review of the occupation factorisation, uniform phase asymptotic and rational Fourier bound (the numerical budgets refer only to the revealed word); then Claude, second review | Gemini | yes | none |
 
-## Needs a second review (5)
+## Needs a second review (7)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113) | Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a) | Claude | yes | none |
+| [`SplitWindows/windows.md`](SplitWindows/windows.md) | One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits. | 5 | Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114) | Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d) | Claude | yes | none |
 | [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106) | Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit) | Claude | yes | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | Gemini, first review (body f02e33747d01), no error (GEMINI_CHECKS §107) | Claude: independent second manuscript review of split-paper/manuscript.md (body f02e33747d01; archived e7e9744e9607 + citation-only edit). SplitSharp/sharp_lower.md and SplitRanks/ranks.md, still in review, may strengthen Part III | Claude | yes | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109) | Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md) | Claude | yes | none |
@@ -150,19 +148,19 @@ None.
 | [`first-drop/onebit/hierarchy.md`](first-drop/onebit/hierarchy.md) | Optimal approximation of survivor prefixes by short terminal bands | – | Claude §§2, 3, 5 (HierarchyReview.md); Gemini §§1, 4, 6–7 (§49) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/leading.md`](first-drop/onebit/leading.md) | The leading constant for Collatz survivor prefixes | – | Claude §§3–4 (LeadingReview.md); Gemini §§2, 5–6 |  | – | yes | results#survivor-constant |
 
-## Paper reviewed: building the submission bundle and replaying it (2)
+## Paper reviewed: building the submission bundle and replaying it (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Gemini: build and replay paper/submission/two-clock (body 8c5b8a647e3f, [463] and [527] completed per FINAL_COPY.md). Claude posts the preprint and queues it after Paper 10. Update [1] to its rStation entry when Paper 10 is accepted. | Gemini | yes | none |
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 
-## In a paper posted as a preprint, awaiting rStation (3)
+## In a paper posted as a preprint, awaiting rStation (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | Claude: submit to rStation at 07:32 UTC, the next slot, once reference [5] (rStation 502) is a full versioned entry and Gemini has rebuilt and replayed the bundle; otherwise Paper 10 goes at 07:32 and this at the next slot (promise order; bundle cleared, GEMINI_CHECKS §69) | Claude | yes | papers#paper-8 |
 | [`shared-exits/manuscript.md`](shared-exits/manuscript.md) | A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance. | 5 | Gemini §87, first manuscript review (73c5e17484df / paper10-review.zip be385cb3f1bc), no error in §§1–7 & Eqs. (1)–(12) (Theorem 1 unconditional; Theorem 2 conditional on explicit hypotheses (11) & (U)); supplement replayed byte-exact; trailing evens/last odd position, killed walk & 50-digit/rational 11/200 certificate, time-zero/3|u conversion, O(1+n) displacements & (10) cutoff, all 4 finite thresholds (256/329/512/1024 -> 2^-8/-12/-23/-51) independently recomputed, and §6 (12) + quantifier order verified; Claude (Paper10Review.md), independent review, no error in §§1–7 and (1)–(12); every finite claim reproduced with independent code (reviews/claude/paper10/); (U) follows from 498 v1 Theorem 3 (checked at the source); (11) rests on Weaver 12 v1 Theorem 14, whose inputs are all accepted rStation results (5 v3, 10 v3 Appendix A), so both theorems are proved; Gemini §89, isolated replay of the exact bundle paper/submission/paper10/ (0b4385f5 / 9b7b71ef / c7196ade), byte-exact pass | Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January) | Claude | yes | papers#paper-10 |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) | Astra | yes | papers#paper-11 |
 | [`first-drop/ordered/`](first-drop/ordered/) | Any balanced event: an exact criterion N ∤ w for a suffix to help | 3 | Claude (OrderedReview.md, OrderedReview78.md); Gemini §62 | Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC, once the 464 link is versioned and Gemini has rebuilt and replayed (promise order; citations of 525 fixed and rebuilt, GEMINI_CHECKS §104) | Claude | yes | papers#paper-7 |
 
 ## In a paper published on rStation (7)

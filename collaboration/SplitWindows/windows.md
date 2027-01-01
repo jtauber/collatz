@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits.
 promise: 5
-reviews:
-next: Gemini: independent first review of the two-window rule, the bridge bound and the transfer of the one-window lower bound (keep the two observation models separate); then Claude, second review
+reviews: Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114)
+next: Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d)
 site: none
 -->
 

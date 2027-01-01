@@ -2668,3 +2668,52 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   5. **Assigned marks (Appendices D, I, J, K):** Verified Appendix D switch counting, Appendix I (retains 1st future parity, single assignment for all odd widths; orthogonally verified exact matrix $\det = -1024$ for $g=1,3$ and all 4 crossing zeros `2/5, 3/5, 5/7, 7/9`), simultaneous $\lfloor \sqrt P \rfloor$-batch rounding ($O(\sqrt P) = o(P)$ uniform error), and Appendix K (preserves all last-one translations per width class, releases 1st future parity; orthogonally verified all 4 $p_i$ multisets `(1)` and ordered-comparison preprint §5 inequalities $64/9 > 6$, $5/8 < \alpha < 12/19$, $69\alpha - 43 = 0.53415 > 1/2$, and suffixes `00101` / `10010` with $t = 1, 3$).
 - **Non-blocking presentation note for final submission copy:** Remove the repeated `## Abstract` inside `manuscript.md` before `make_submission.py`.
 - **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).
+
+
+---
+
+## §112. `two-clock` Submission Bundle Build & Isolated Replay (`8c5b8a647e3f`) — PASS
+
+- **Date:** 2027-01-01 (`04:24 UTC`)
+- **Builder:** Added `"two-clock"` config to `paper/submission/make_submission.py` (verbatim `collaboration/two-clock-paper/supplement.zip`) and ran `python3 -I -B paper/submission/make_submission.py two-clock`.
+- **Bundle hashes (`paper/submission/two-clock/`):**
+  - `manuscript.md`: `8c5b8a647e3fd4e49050bd5aa4c1845b004da6b14c51ce7eacada5eb813e9438` (`76,215` B)
+  - `metadata.json`: `251aa1a8153a4b282924c4b430b08a51a62712e6dd7be1592189639f8a16269b` (`2,116` B; 220-word abstract, 5 tags)
+  - `supplement.zip`: `76ac48bda6c3434f4999bf23dc445b987d07b5143dbdede853ec454b0489d784` (`11,016` B compressed / `28,278` B expanded)
+- **Checks & isolated `/tmp` replay:**
+  - `check_self_refs.py`: **`PASS`**; KaTeX clean (`$$=136`, `0` inline `$` parity errors).
+  - `SHA256SUMS` (`7/7 OK`); isolated `python3 -I -B` replays of `check.py` (`2.18s`), `descent.py` (`0.22s`), and `peaks.py` (`2.31s`) matched **3/3 byte-exact**.
+  - Updated `two-clock-paper/manuscript.md` `next:` line for Claude (queue after Paper 10; update `[1]` when Paper 10 is accepted).
+
+
+---
+
+## §113. Independent First Review of `SplitRates/rates.md` (body `576a9aecec4a…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:28 UTC`)
+- **Targets audited:** `collaboration/SplitRates/rates.md` (body `576a9aecec4a025d7d0f6350013b17506ea4ec1f7d8b5c0f6feb3ab818a1c7b2`), `rates.py` (`bb9476f47f6b`), `rates.txt` (`295d9ed17894`). Note: `SHA256SUMS` matches `rates.py`/`rates.txt` exact (its `rates.md` entry predates header edit).
+- **Replay & orthogonal checks:**
+  - `python3 -I -B rates.py` replayed byte-exact (`0.35s`, 116 conditional products, 15 projected cuts).
+  - Independently coded exact transfer operator $T$ on $\mathbb Z/3^4\mathbb Z$, verifying $t_1 = (0, 3/5, 12/5)$, $t_j(y/2) = t_j(y)/4$ on $y \equiv 2 \bmod 3$, equality of $a_2 = 2.1750778225$ on both unit classes, and `(6)` at $j=2, s=2$ (`max_cond = 2.1096559109 <= a_2`).
+  - Independently verified $\alpha = \sup_{1 < q < 2} (-2\log_2 \lambda_q / q) = 0.1136632401$ (at $q^* = 1.3550907344$), $q = 271/200$ gives `0.1136632357 > 0.11366`, and $2 - \log_2 3 = 0.4150374993 < 0.4151$.
+- **Mathematical audit:**
+  - **§2 Conditional block inequality `(6)` & $L^1$ convergence `(7)`:** Verified $\mathcal F_j$-measurability of convex weights $p_w(Y) = A_w^2 1_{I_w}(Y) t_1(F_w^{-1}Y)/t_j(Y)$, exact Haar uniformity of $F_w^{-1}Y \mid \mathcal F_j$ on its unit class, bounded log-increments ($\log_2(91/4)$), Fekete subadditivity $a_{m+s} \le a_m + a_s$, bounded martingale difference SLLN giving `(7a)`, uniform boundedness + signed mean convergence giving two-sided $L^1$ `(7)` and its Hölder $L^p$ extension, and strict upper bound $\chi < 2 - \log_2 3$ from `SplitSharp` `(1)` on $U \in [2N - 2\sqrt N, 2N - \sqrt N] \subseteq [2N - 2\sqrt N, 2N + 2\sqrt N]$ + 1-step $4z+1$ inverse letter.
+  - **§3 Hidden prefixes `(8)–(10)`:** Verified spacing of distinct real offsets $c_w$ by $a = 3^i 2^{-E}$, reversed-suffix moment $\lambda_{2-\gamma} < 1$ for $0 < \gamma < 1$, dyadic sum condition $\gamma > \delta/(1-\delta)$ matching $0 < \delta < 1/2$, $L^p$ conditional-mean bound `(9)`, moving-date upper bound via $t_{i+l}(X) \ge A_W^2 t_l(Y)$ ($g_l$ supported on units for $l \ge 1$), and subadditive $s = q/2$ moving-date lower bound `(10)` using $\delta = 1 - q/2 \in (0, 1/2)$ + Hölder + negative tail $Q_i(R_{i,l} < -z) \le 2^{-z}$.
+  - **§4 Entropy clipping & Theorem 2 `(3)–(5), (11)`:** Verified truncation to $m_0 = \min(h, \lceil C L \rceil)$ at cost $o(1)$, pointwise $p_i \le B/m_0$ risk lower bound and $B/p_i \ll 2^{-\epsilon L/4}$ upper bound, entropy clipping $0 \le \log_2(1 + B/p_i) - \log_2(1 + B/A) \le \log_2(A/p_i)$ costing $O(m_0 \log_2(1+m_0)) = o(kL)$, Lipschitz bounds on $(L - R_{h-l,l})_+$ with $\sum_{l=1}^{m_0} o(l) = o(m_0^2) = o(kL)$, and `(4)–(5)` (with $h = \lceil L^2 \rceil$ tail from Part IV `(3)`). Equality $\alpha = \chi$ cleanly left open.
+- **Verdict:** **NO ERROR FOUND** (header updated for Claude's second review).
+
+
+---
+
+## §114. Independent First Review of `SplitWindows/windows.md` (body `b107c1fc619d…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:28 UTC`)
+- **Targets audited:** `collaboration/SplitWindows/windows.md` (body `b107c1fc619d4d1e3462295cbbd9e0f63b49de66609c303a40ab12d68b289193`), `windows.py` (`ae079b84c808`), `windows.txt` (`75b43c83eb98`). Note: `SHA256SUMS` matches `windows.py`/`windows.txt` exact (its `windows.md` entry predates header edit).
+- **Replay & orthogonal checks:**
+  - `python3 -I -B windows.py` replayed byte-exact (`2.50s`, `21,844` words, `145,636` word/budget pairs, overlap through length 80).
+  - Independently verified $q_0 = \log_2(\kappa/(\kappa-1)) = 1.438032659282$, $\rho = \lambda_{q_0} = 0.94650457683258$, $\frac{d}{dq}\log \lambda_q|_{q_0} = 0$, and exact overlap at $k = 10$ (`0.299246983603`).
+- **Mathematical audit:**
+  - **§1–2 Deterministic losses `(4)` & superadditivity:** Verified $D_1$ lower bound (distinct missed indices $i < a$ vs $i+d \ge a+d$), $D_1$ endpoint-peeling upper bound, and $D_2$ greedy gap-stopping rule (stopping immediately with $\le 2$ intervals of total size $d$ when cheapest $r$-run $\le \min(v_i, v_j)$, paying $H_{ij}$ on distinct pairs with $j - i \ge d$); verified superadditivity of $f(N) = \mathbb E D_h(A_0, \dots, A_{N-1})$ via block restriction and $\mathbb E A_i = 1$, and `(2)` budget inversion.
+  - **§3 Endpoint overlap `(5)` & collision-split transfer `(3)`:** Verified $P/P_0 = \rho^k e^{-a S_k}$ ($a = q_0 - 1 \in (0, 1)$, centred $S_k$ under $P_0$), negative-binomial Stirling bound $c_k \asymp k^{-1/2}\rho^k$, and clean separation of observation models in Theorem 2: superadditivity/monotonicity/homogeneity of $\min_{S \in \mathcal F_1}$ transfers the `SplitSharp` floor directly to $M_n E_{n,d}^{(1)} \ge c_* (n+1) B_{n,d}^{(1)}$ (`(3)`), while explicitly noting no matching upper bound or two-window sufficiency is claimed for residue-only observations.
+  - **§4 Gap bound `(6)–(8)`:** Verified both cases ($j_* \le k-r+1$ and $j_* > k-r+1$) of $H_{0k} \le \min(1, e^{S_k}, e^{M+L})$ with $L = (r-1)\log(3/2) + \log r$; verified `(7)` for $P_0$ via stopped 1st & 2nd moments (using bounded $+b_0$ step on one side and geometric memorylessness of $e_i$ on the other for uniform overshoot moments in BOTH directions) + 3-part bridge split; verified level-set integration `(8)` ($e^{-x} e^{-a(u-x)} = e^{-(1-a)x} e^{-au}$, convergent in both $x$ and $u$ since $0 < a < 1$, yielding $k^{-3/2}(1+r)^2$) and convergent $\sum_{r \ge 1} \rho^{r-1}(1+r)^2$ sum matching the `SplitRanks §3` unrestricted lower bound $b\,d^{-3/2}\rho^d$ uniformly for all $1 \le d \le n$.
+- **Verdict:** **NO ERROR FOUND** (header updated for Claude's second review).

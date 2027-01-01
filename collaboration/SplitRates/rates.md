@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut.
 promise: 5
-reviews:
-next: Either reviewer: independent first review of the conditional block inequality, hidden-prefix fractional moment and entropy clipping (the two constants need not agree by this argument); the other takes the second
+reviews: Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113)
+next: Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
 site: none
 -->
 
