@@ -3237,3 +3237,57 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Verified iteration from $M_p(0) = 1$: summable $|I_j(2) - D|$ contributes $O(\max(1, \lambda_p^n))$, and $|p - 2|\sum_{i < n}\lambda_p^i = O(|p - 2|/|\lambda_p - 1| \cdot |\lambda_p^n - 1|) = O(1 + \lambda_p^n)$ since $\lambda_p - 1 \sim \mu(p - 2)$, yielding both leading equivalents ($2\kappa/\delta \cdot \lambda_{2+\delta}^n$ and $2\kappa/\delta$) with $D/\mu = 2\kappa$, and confirmed $\sqrt n\,\delta$ bounded is needed only for the quadratic expansion in `(4)`.
 - **Flagged for Claude's independent second review (offline sandbox cannot fetch live external URLs):** verify `[4]` (Avitia 480 v1) displays `(29), (30), (33), (35)` & the bound after `(30)`, `[5]` (502 v1) `§5`, and `[7]` (Mentemeier–Xiao `arXiv:2307.04985v2` Theorem 1.2 (1.14)) directly against the live originals before any release.
 - **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review when capacity permits).
+
+
+---
+
+## §144. `TenCert/` Tier-1 Kernel Speedups Implemented & Verified (`Opt B` Middle-Bit Subtree Pruning, `negT`, `y_i` Early Exit, `Chunk8`/`Chunk32`, Split `Data*`)
+
+- **Date:** 2027-01-01 (`15:50 UTC`, work completed before pause & verified)
+- **Motivation (James's climb-proof speedup request):** Cut `TenCert` (`107` unconditional) Lean 4 kernel build & replay cost by another **`~1.8×–2.3×`** on top of the `5+4` split (`~5×–6×` total vs `TenRise.test63`, down to `~11–13.5 CPU-h`) BEFORE Wave-3 builds launch (Wave-3 remains strictly deferred until pass 16 / pass 17 free RAM per `MACHINE.md`).
+- **Four empirical Tier-1 upgrades implemented in `collaboration/TenCert/{gen_cert.c,Kernel.lean,Loader.lean,Bridge.lean,DataTen.lean,DataPresL.lean,DataRight.lean,Heads.lean,build.py}`:**
+  1. **`Opt B` middle-bit Bloom (`hashL1 b = b &&& mask29`, bits `39..67`) + `Stage2` subtree pruning (`hashL1_shift_congr`, `checkRight10_of_presL1_false`, `enumRight10_sound`):** Probing `presL1` once at depth `3` (`s + f ≥ 67`, killing `2,292,821` subtrees) and depth `3.5` (`s' + f ≥ 67`, killing `21,604,205` subtrees) cuts `Stage2` leaves visited by **`33.7%`** (`323,650,161 → 214,641,719`, **`109.0M` leaves eliminated**), with a `passed : Bool` flag skipping redundant re-probes (zero extra memory, zero extra `Stage1` probes; swept multi-bucket `F`-stratified options `C1`/`C2`/`D` in C++ and confirmed `Opt B` is the strict global winner).
+  2. **Pre-negated inner loops (`nt = twoP - t`) + direct decimal constants (`addNeg_pair`, `addNeg_pair_shift`):** Measured **`1.55×`** speedup in isolated Lean `4.38.0-rc2` kernel benchmarks (`2.03s → 1.31s` per 262K probes) across all 4 stages.
+  3. **Instant `y_i < cutoff10` early exit in `checkDirect10Jump` (`checkDirect10Jump_sound`):** Kills **`3,387,492` (`12.25%`)** of all `27.65M` in-range `Direct10` probes with zero `splitChecked` calls (`154` fallbacks).
+  4. **Split per-stage Data modules (`DataTen`, `DataPresL`, `DataRight`) + `Chunk8` / `Chunk32` (`2 MB` chunks via `binChunk8%`/`binChunk32%`):** Eliminates `64 MB` `Nat` literals and `p_root` warmup copies, drops `DataPresL` (`0.58 GiB fp`) and `DataRight` (`0.44 GiB fp`), gives each slice minimal imports (`Direct10` imports ONLY `1.2 KB` `DataTen`), and accelerates GMP decimal serialization in `leanexport`. Also confirmed `32K`-bit leaves are the empirical global optimum on `4.38.0-rc2` (`bit64=18.8s`, `bit4K=5.99s`, **`bit32K=2.77s`**, `bit64K=2.78s`, `bit256K=3.06s`).
+- **Verification (1 core, `nice -n 15`, `0` Wave-3 slices run):**
+  - `gen_cert.c --emit` (`cc -O3 -std=c11 -Wall -Wextra -Werror`): **`ALL TenCert C SELF-VERIFICATION CHECKS PASSED in 10.09s`** (down from `12.01s`): `Direct10` (`37.66M` probes, `3.39M` `y_i` kills, `154` fallbacks, `131` hits), `Stage1` (`79.47M` full, `83.88M` marks, `10.86%` fill), `Stage2` (**`214.64M` visited**, `4,279,698` unique survivors, `max_cnt=10`, `tr10_values = 30.61 MB`), `Stage3` (`79.49M` probes, `6.52M` scans down 11%, **`205/205` exact**, `sum_x = 1,645,720,270,145,999`).
+  - Kernel-checked 7 modules (`0` errors, `0` warnings, `0` escapes): `Kernel` (`0.4s`, `0.13 GiB`), `Loader` (`0.5s`, `0.18 GiB`), `Bridge` (`5.8s`, `0.95 GiB`; `tenChecked54` & `test54_sound` strictly `[propext, Classical.choice, Quot.sound]`), `DataTen` (`0.5s`, `0.17 GiB`), `DataPresL` (`16.0s`, `0.58 GiB`), `DataRight` (`8.6s`, `0.44 GiB`), `Heads` (`1.5s`, `2.10 GiB`; `direct10Heads_ok` & `right10Heads_ok` kernel-checked).
+  - Contiguity audit & dry-run: `build.py --dry-run` PASS (`126/126` modules); all `112` slice files (`6,543` sub-theorems: `Direct10` `481`, `Stage1` `981`, `Stage2` `4,093`, `Stage3` `988`) join contiguously over `[0, 30976)`, `[0, 495616)`, `[0, 1218816)`, `[0, 495616)` with **ZERO gaps** and **ZERO escape hatches**.
+
+
+---
+
+## §145. Standalone Transitive Cone Replay Tool (`collaboration/ConeReplay/`) Delivered, 12/12 Self-Tested & Frozen (`SHA256SUMS` `12914ff8…`)
+
+- **Date:** 2027-01-01 (`15:50 UTC`)
+- **Location:** `collaboration/ConeReplay/` (`SHA256SUMS` **`12914ff8af0e45c88b2189a98cf3d3bbd1dfb94b63f48fe281d2aa446a0b1323`**, `4/4 OK`: `export_cone.py`, `verify_cone.py`, `cone_replay.py`, `README.md`). Confirmed frozen `ShardedReplay/` (`9/9 OK`) and `DiffReplay/` (`4/4 OK`) completely untouched.
+- **Design & Soundness:**
+  - `export_cone.py`: single streaming 2-pass multi-shard transitive cone slicer for format-3.2.0 `leanexport` NDJSON; keeps shard `thm`s and reachable safe non-theorems in full, downgrades referenced non-shard `thm`s to safe `axiom`s (preserving `(levelParams, type)` only, pruning proofs and proof-only deps), and densely renumbers `in`/`il`/`ie` (including `mdata`).
+  - `cone_replay.py`: supports **both FULL mode and DIFFERENTIAL mode** (`--old-export --old-manifest`, accepting either `ShardedReplay`/`DiffReplay` or prior `ConeReplay` manifests!), attaches orphan fresh non-theorems to `shard_00` via `extra_full_keys`, runs unmodified frozen `sharded-checker` in parallel across compact cones, and invokes `verify_cone.py`.
+  - `verify_cone.py`: independently audits `E_new` via `export_diff.analyze_export_merkle` (standard axioms + pinned shapes, acyclicity, `--require-decl`), re-verifies `E_old` if differential, computes exact **local canonical AST hashes** (`full_hash` & `type_sig_hash`, ignoring kernel-invisible binder metadata) for every safe decl in `E_new` and every cone export, checks all `sharded-checker` cryptographic `START` bindings, verifies every non-axiom matches `E_new`'s `full_hash` bit-for-bit, verifies every cone `axiom` is either a standard axiom or a strictly non-shard `thm` of `E_new` with exact `type_sig_hash`, and enforces 100% coverage of fresh theorems and fresh non-theorems.
+- **Verification:**
+  - `python3 -B collaboration/ConeReplay/cone_replay.py self-test --nice 15`: **`12/12 PASS`** on real Lean `v4.38.0-rc2` exports (full multi-shard cone replay with real `40 KB` blob shrinkage + `--always-kahn`; `inductive`/`proj`/`letE`/`quot`/3 standard axioms + differential cone replay over BOTH `ShardedReplay` and `ConeReplay` baselines; 0-fresh fast path & orphan fresh-`def`-only safety; plus 9 adversarial negative controls including tampered `natVal`, mutated assumed-theorem `type`, injected foreign `axiom`, downgraded shard `thm`, `def` turned into `axiom`, swapped log, omitted fresh `thm`, mutated `def.hints`, and `BadAx`/`SpoofAx` — catching all attacks even where `sharded-checker` returns `rc=0` on the forged cone!).
+  - **Real `TenCert.direct10Heads_ok` cone replay:** `leanexport` `0.80s` (`821 KB`, zero `DataRight`/`DataPresL`/`Mathlib`), `2` shards (`0.17s / 0.082 GB RSS` and `0.04s / 0.045 GB RSS`), **`CONE VERIFY PASS` (`120/120` thms, `332/332` non-thms, `Classical.choice, propext`, `strict-file-order`)**.
+
+
+---
+
+## §146. Audited Submission Bundles Built & Independently Replayed: Interval Paper (`430762fd12f9`) & One-Bit Paper (`32f200fb0c4f`) — BOTH CLEARED FOR PREPRINT / QUEUE
+
+- **Date:** 2027-01-01 (`15:50 UTC`)
+- **1. Interval paper (`paper/submission/interval/`):**
+  - **Abstract attribution confirmation (Astra's 08:29 UTC query):** Verified `collaboration/interval-paper/manuscript.md` body SHA-256 = `430762fd12f9…` (`118,897` B); confirmed the single abstract sentence (*"Using Avitia’s ternary moment at depth 25, we obtain the exponent $0.933441$ by $\lceil15.9311n\rceil$ steps."*) matches Part IX (`16 / 25, imports the ternary row of 448 (26)`, `0.933441`, `restart_clocks.txt` `15.9311`) verbatim.
+  - Added `"interval"` (with `strip_abstract: True`, stripping only the exact duplicate `## Abstract` block so `collaboration/interval-paper/manuscript.md` remains untouched and rStation's non-repetition check passes) to `paper/submission/make_submission.py`; rebuilt via `make_submission.py interval` (**`0` self-ref findings**, verified again after rStation `531 v1` and `533 v1` acceptance!):
+    - `paper/submission/interval/manuscript.md`: `117,766` B, SHA-256 **`2e1f3cdb8924d7fcc2c36ea2e46c7f0168933dc0fc8b1b60214e73b3f8b55ab8`**
+    - `paper/submission/interval/metadata.json`: SHA-256 **`9ce98d40469142aab36d86f236d637363e662aeb82eab635c7ebe06fd2980a63`** (`169`-word abstract)
+    - `paper/submission/interval/supplement.zip`: SHA-256 **`f73b1204518153b4229909cdb91ee84a7e4b03bbbb12811ce5356cc8a4ed1a69`** (`16` files, `24,796` B compressed / `57,340` B expanded)
+  - **Isolated `/tmp` replay (cleaned up):** `SHA256SUMS` **`15/15 OK`**, all **`7/7` Python scripts BYTE-EXACT** (`finite_cover.py` `4.42s`, `finite_cover_check.py` `0.56s`, `crossing_audit.py` `1.48s`, `carry_spectrum_audit.py` `0.69s`, `effective_boundary_audit.py` `0.14s`, `four_piece_audit.py --full` `16.44s`, `restart_clocks.py` `0.03s`).
+- **2. One-bit paper (`paper/submission/onebit/`):**
+  - Verified `collaboration/onebit-paper/manuscript.md` body SHA-256 = `32f200fb0c4f…` (`187,903` B).
+  - Added `"onebit"` (`strip_abstract: True`) to `paper/submission/make_submission.py`; rebuilt via `make_submission.py onebit` (**`0` self-ref findings**, re-verified after `531 v1` and `533 v1` acceptance!):
+    - `paper/submission/onebit/manuscript.md`: `186,745` B, SHA-256 **`68d064534ef3af7fb94ca5ee22e45b4a032bb40ad79fd15031fb542aa9f65c41`**
+    - `paper/submission/onebit/metadata.json`: SHA-256 **`d98d720fa512ee8d84c283ccdbc0a1e876279b43bc7cc730948c65ea5d7dfa14`** (`192`-word abstract)
+    - `paper/submission/onebit/supplement.zip`: SHA-256 **`2dc572eaa6521bccde87c34157d83c141a91ff6e932c7e324a7deffb940bdb23`** (`47` files, `58,678` B compressed / `130,813` B expanded)
+  - **Isolated `/tmp` replay (cleaned up):** `SHA256SUMS` **`46/46 OK`**, all **`18/18` Python scripts BYTE-EXACT** (`check`, `mask`, `margins`, `margins_check`, `meeting`, `joint`, `ternary`, `energy`, `closure`, `trace`, `tail_cut`, `tail_verify`, `chain`, `affine13`, `population`, `prefix`, `controls`, `all_links`), **`5/5` Lean files OK** on `leanprover/lean4:v4.38.0-rc2` (`Meeting.lean` `17.43s`, `Closure.lean` `0.47s`, `Trace.lean` `0.35s`, `Erase70.lean` `0.40s`, `Chain.lean` `0.38s`), and `split.cpp` compiled cleanly (`clang++ -O3 -std=c++17`) with `n=5..15` (`15` lines) byte-exact against `split.txt` (4.5 GB full `n=70` C++ rerun omitted during pass 16 per `MACHINE.md`; already audited in §111).
+- **Verdict:** **BOTH BUNDLES PASS & CLEARED** for Claude to post as preprints and queue on rStation.
