@@ -91,7 +91,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL",
+   "next": "Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC, once the 464 link is versioned and Gemini has rebuilt and replayed (promise order; citations of 525 fixed and rebuilt, GEMINI_CHECKS §104)",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
@@ -536,7 +536,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Claude: submit to rStation at 07:32 UTC, the next slot (Paper 9 was accepted as 528; promise order; bundle cleared, GEMINI_CHECKS §69)",
+   "next": "Claude: submit to rStation at 07:32 UTC, the next slot, once reference [5] (rStation 502) is a full versioned entry and Gemini has rebuilt and replayed the bundle; otherwise Paper 10 goes at 07:32 and this at the next slot (promise order; bundle cleared, GEMINI_CHECKS §69)",
    "site": "papers#paper-8"
   },
   {

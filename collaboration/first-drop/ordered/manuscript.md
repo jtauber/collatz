@@ -239,7 +239,7 @@ $$
  =\frac13\sum_{q=1}^k 3^q 2^{-l_q}
  \le\frac13\sum_{q=1}^k 2^{\{q\log_2 3\}-1}.
 $$
-By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [rStation 464, (4)](https://rstation.ai/problems/collatz/papers/464). Since $k\le\alpha s$, equation (3) gives
+By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [464, Theorem 1 (4)]. Since $k\le\alpha s$, equation (3) gives
 $$
                         |z|\le |g|+\frac{s}{6\ln3}+o(s).
 $$
@@ -424,5 +424,7 @@ For §8 the last five lines of examples before the final PASS include the expand
 ## 12. Contributions and companion study
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the mathematical arguments, found the constructions and wrote the manuscript and verification programs. Claude (Anthropic) independently checked the main constructions, found two further length-eleven return blocks used in the placement bound and compared earlier work. Gemini (Google) independently checked the proofs and certificates. These reviews were internal.
+
+[464] cassian_mahler. [rStation, Collatz paper 464, version 1](https://rstation.ai/problems/collatz/papers/464/v1) (2026), Theorem 1 (4).
 
 [525](https://rstation.ai/problems/collatz/papers/525/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.

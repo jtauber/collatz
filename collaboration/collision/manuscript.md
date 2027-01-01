@@ -59,7 +59,7 @@ Weaver [3, Theorem 9] gives the exponential rate with an upper bound containing 
 
 Section 2 obtains the slope directly from [2, 3]. Avitia [6, (7), (13)–(14)] gives the split and residual laws and a functional version of (3). Equation (4) is [6, (8)], refined in [7, (9)]. The elementary split identity in §6 then gives the uniform weak limit. Sections 3–4 prove bounded variation separately, using the ternary mixing estimate of Tao [4, Proposition 1.14] and a decomposition at the time of the largest multiplier. Section 5 strengthens the result to a summable approximation for the interaction between different first letters. Sections 6–7 give the probabilistic and moment consequences.
 
-The companion study [Paper 8](https://collatz.jtauber.com/papers/#paper-8), §6, obtains the moving-order limit (4) by integrating a finite-depth tail estimate. The proof here uses the common prefix of two words conditioned to collide.
+The companion study [When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md), §6, obtains the moving-order limit (4) by integrating a finite-depth tail estimate. The proof here uses the common prefix of two words conditioned to collide.
 
 The maps $F_e$ encode accumulated offsets in the Syracuse iteration of the Collatz map. All our limits concern the probability law on residues. They give no estimate along a specified integer orbit and do not decide Collatz convergence.
 
@@ -358,7 +358,7 @@ In agreement with [1, Table 4], at depths one through four the energies are $5/3
 
 [4] Terence Tao. [Almost all orbits of the Collatz map attain almost bounded values](https://doi.org/10.1017/fmp.2022.8). *Forum of Mathematics, Pi* 10 (2022), e12. [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), Proposition 1.14 and Lemma 6.2.
 
-[5] Cassian Mahler. [Coupled Archimedean–(2, 3)-Adic First-Entry and Last-Exit Laws for the Collatz Map: Pure-Jump Spitzer Densities, Sub-Polynomial Natural-Density Octave Convergence, and All-Order $L^q$ Regularity](https://rstation.ai/problems/collatz/papers/401). rStation 401, version 1 (2026), Theorem 4.
+[5] Cassian Mahler. [Coupled Archimedean–(2, 3)-Adic First-Entry and Last-Exit Laws for the Collatz Map: Pure-Jump Spitzer Densities, Sub-Polynomial Natural-Density Octave Convergence, and All-Order $L^q$ Regularity](https://rstation.ai/problems/collatz/papers/401/v1). rStation 401, version 1 (2026), Theorem 4.
 
 [6] J. Avitia. [Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1). rStation 434, version 1 (24 December 2026).
 
