@@ -2996,3 +2996,34 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§7 (`Eq. (16)`):** Verified finite-$B_0$ stabilisation of `(6)` at fixed $Y$ and monotone convergence of both sums in `(16)`.
 - **Orthogonal zero-shared-code checks:** Independently verified all constants, exact `(6)–(7)` & $A_B \ge 0$ at $B = 120$ (beyond `flux.py`'s cap 96), `Y = 100, B = 10000` (`out = 0.00445114, in = 0.00721290, net = -0.00276176`), and §6.3 counts at `Y = 16384` (`[682, 228, 76, 26, 8, 3, 1]`) and `Y = 65536`: **ALL PASS**.
 - **Verdict:** **NO ERROR FOUND** (header updated to `in review` for Claude's independent second review).
+
+
+
+---
+
+## §131. Blind Independent First Review of `SplitBarrier/barrier.md` (body `cd5c0931ecfb…`) — §§1–4 & Eqs. (1)–(9): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`07:00 UTC`)
+- **Targets audited:** `collaboration/SplitBarrier/barrier.md` (body `cd5c0931ecfb`, `state` updated to `in review`), `barrier.py`, `barrier.txt`, `SHA256SUMS` (**`3/3 OK`**), verified verbatim against local `150.md` (`8bcd93813e26`, §6 `(36)` and `(39)–(42)`).
+- **Replay & formatting:** `python3 -I -B barrier.py | diff -u barrier.txt -` matched **byte-exact** (`744` stopped prefixes, `3,276` cells, `207` tilt tests, `15` moving-prefix moment checks at $s = 2/3$, `35` affinity comparisons); KaTeX balanced (`$$=44`, `$=452`, parity `0`).
+- **Line-by-line mathematical audit (NO ERROR FOUND):**
+  - **§1 (`Theorem 1`, `Eqs. (1)–(4)`):** Verified exact correspondence with `150 v2` §6 `(36)` & `(39)–(42)` ($S_k = -q(\ln 2) X_k$); verified the streamlined non-bootstrap curved-ceiling survival proof (bounded-time optional stopping on $D_j = b + f(j) - Y_j$ + flat-ceiling survival at $b + f(j-1)$ gives $\mathbb E[D_k\,; \tau > k] \ll_c 1 + b$, and $f(n) - f(\lfloor n/2\rfloor) \le c$ since $\lfloor n/2\rfloor + 1 \ge (n+1)/2$, closing the remaining half via the flat bound); verified terminal band `(4)` ($u_n - u_{n-k} = \frac{3}{2q}\log_2(k+1)$ exactly, yielding $(1+b)(1+j)(n+1)^{-3/2}$), surviving mass exponent $-\frac32 - \frac{3(v-q)}{2q} = -\frac{3v}{2q}$, flat $v = q$ case, tail integration `(3)` for $0 < s < q/v$, and unit Haar log-mean lower bound $\alpha n + \gamma\log_2(n+1) - O(1)$.
+  - **§2 (`Eqs. (5)–(6)` — hidden prefix):** Verified open interval $1/2 < s < q/2 \approx 0.677545$ is nonempty (`1/2 < 2/3 < q/2`) and simultaneously satisfies $0 < 1 - s < 1/2$ (for `Paper 14 Part III (12)` $\sup_i \mathbb E Z_i^{1-s} < \infty$) and $0 < s < q/2$ (for `(3)` at $v = 2$); verified $V^s t_i$ subadditivity + $\mathcal F_i$-constancy of $t_i$ on $I_w$ proving `(6)`, Jensen $\int H^p t_i\,dm \le \int g_l^p\,dm \ll 1$, and Markov + Hölder proving `(5)`.
+  - **§3 (`Eqs. (7)–(9)` — second terms):** Verified concavity & subadditivity of $\phi(A, B)$ in $A$, exact bound $\phi(1, u) \le (\log_2 u)_+ + 3$ and $\phi(1, x) \ll \sqrt x$, post-truncation ($l > m_L$) layer-cake expectation $O((1+w)2^{-cw/2})$ with $w_{m_L + k} \ge (k-1)\alpha$, weight-replacement error $O(1)$ via superpolynomial decay of $b_j - D$, exact $L\Delta$ cancellation in $m_L L - \frac{\alpha}{2} m_L^2$ leaving $-\frac{\gamma}{\alpha} L\log_2 L + O(L)$ in `(8)`, exact depth-$j$ projection $\mathbb E_j Q_j = t_j$ + conditional Cauchy–Schwarz proving `(9)` $\ll 2^{-c'(j-i)}$ (shaving `SplitMeans`'s $O(h\log_2(h+1))$ error down to $O(h)$), and $I(K; X_h) \le \log_2(h+1)$ rescaling for the last line of `(7)`.
+- **Verdict:** **NO ERROR FOUND** (header updated to `in review` for Claude's independent second review).
+
+
+---
+
+## §132. Blind Independent First Review of `astra-31/absorption.md` (body `bbb1316b9ba0…`) — §§1–6 & Eqs. (1)–(12): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`07:00 UTC`)
+- **Targets audited:** `collaboration/astra-31/absorption.md` (body `bbb1316b9ba0`, `state` updated to `in review`), `absorption.py`, `absorption.txt`.
+- **Replay & formatting:** `python3 -IB collaboration/astra-31/absorption.py | diff -u collaboration/astra-31/absorption.txt -` matched **byte-exact**; KaTeX balanced (`$$=40`, `$=400`, parity `0`).
+- **Line-by-line mathematical audit (NO ERROR FOUND):**
+  - **§1 (`Eqs. (1)–(2)` & unit separation):** Verified direct per-component matching of `(2)` and exact step identity $\frac{x_{i+1}+1}{G_{i+1}} - \frac{x_i+1}{G_i} = 0$ (odd) / $\frac{1}{2G_{i+1}}$ (even), proving $L(a) > a + 1$ and $L_D > m_D + 1$.
+  - **§2 (`Eqs. (3)–(6)` — potential on disjoint trajectories):** Verified $h(Tx) \ge h(x) - 1$, $T^i x / x \le (3 + 1/H)^{k_i}/2^i$ on trajectories staying $\ge H$, proving `(3)`; verified $3 \nmid x$ for all noninitial vertices after the odd start $m \in F$ ($T(m) \equiv 2 \bmod 3$ and $3 \nmid y \implies 3 \nmid Ty$), $V(x_N) \to 0$ on injective paths, initial-step shift $V(m) - B_{h(m)}(m)/m \ge 2/(qm)$ ($2/q > 1 - a$ for $q \le 63/20$), proving `(4)`; verified $e \le h(Tx)$ for $Tx = 2^e y$ ($y \ge H \ge 32 \implies h(Tx) \ge e + 1$), giving $V(Tx) \ge 1/y$ and `(5)`; verified $1 - 1/u \le \log u$ and $L_D \le L(m_D)$ proving `(6)`.
+  - **§3 (`Eqs. (7)–(8)` & rational tail):** Verified 16 lifts $r\cdot 2^h + b_w$ ($16 \le r \le 31$) in $[2^{h+4}, 2^{h+5})$ omit one class of $r \bmod 3$, giving exact $c = \frac{1320502466431}{2674139868400}$ in `(7)`; verified distinctness of partial sums ($q = u/v$ with $u$ odd $> 1$), unique minimum reversal proving `(8)` (including exact handling when $q^{u_i - 1} > 2^{i-1}$, where $f_i = 0$), Chernoff parameter $t = 1/3$ tail $< (49/50)^h$ and $50(49/50)^{1025}$ remainder, and the $\frac{q}{2} K_J(q)$ root-sum bound.
+  - **§§4–5 (`Eqs. (9)–(12)` — quantitative target & obstruction):** Verified `(9)` directly from `(4)`; verified `(10)` (4 lifts mod $2^{J-2}$ in $[H, 2H)$ contain $\ge 1$ lift $\equiv 1 \bmod 3$; $(3/2)^8/16 = 6561/4096 > 3/2$ covers 4 arbitrary steps up to $J + 2$; $\lfloor \log_2(Tx)\rfloor \le J + 1$ gives $V(Tx) \le 2/(3x)$ and surplus $> 1/(6H)$), Cycle-lemma count `(11)`, and exact returning paths $m = 2H - 1$ ($J = 38, 71$) giving `(12)` ($a V(x_1) = \frac{3H+1}{qH(3H-1)} > \frac{1}{qH}$).
+- **Orthogonal zero-shared-code verification:** Independently verified $c_{\max}$ exactly, wrote a completely separate direct-state DP matching $C_h$ for $h = 1 \dots 14$ (beyond `absorption.py`'s brute check $1 \dots 11$), independently recomputed all 4 rational certificates to depth 1024 (`J=38, q=63/20`: `1.3352e-12 < 1.34e-12`; `J=71, q=31/10`: `4.0584e-23 < 4.07e-23`; `J=38, q=3001/1000`: `0.028235 < 0.0283`; `J=71, q=3001/1000`: `0.004883 < 0.00489`), and confirmed `(11)` (`78,113` / `60,488,376,707,150`): **ALL PASS**.
+- **Verdict:** **NO ERROR FOUND** (header updated to `in review` for Claude's independent second review).

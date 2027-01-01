@@ -1,0 +1,21 @@
+y* = 1.6417941208  alpha = 0.1136632401  alpha/2 = 0.0568316201  1/(2 alpha) = 4.39895959
+q* = 1.35509075  u* = 0.67754537  log2 lambda_q* + alpha u* = -3.19e-16
+  u = 0.1000: sup = -0.01136670, formula = -0.01136632
+  u = 0.3000: sup = -0.03410011, formula = -0.03409897
+  u = 0.5000: sup = -0.05683308, formula = -0.05683162
+  u = 0.6775: sup = -0.07701200, formula = -0.07701200
+  u = 0.7000: sup = -0.07884478, formula = -0.07884478
+  u = 0.8000: sup = -0.07152038, formula = -0.07152038
+  u = 0.9000: sup = -0.04365067, formula = -0.04365067
+  u = 1.0000: sup = -0.00000000, formula = +0.00000000
+variational expression vs (4): largest difference 1.5e-06 (grid step 1e-5 in a)
+  j = 2: -log2(min t_j)/j = 2.6224 (limit alpha = 0.1137, from above);  int t_j^u* = 0.738905 <= lambda^j = 0.898740: True
+  j = 4: -log2(min t_j)/j = 2.1387 (limit alpha = 0.1137, from above);  int t_j^u* = 0.592802 <= lambda^j = 0.807734: True
+  j = 6: -log2(min t_j)/j = 1.9290 (limit alpha = 0.1137, from above);  int t_j^u* = 0.491384 <= lambda^j = 0.725943: True
+  j = 8: -log2(min t_j)/j = 1.6335 (limit alpha = 0.1137, from above);  int t_j^u* = 0.414899 <= lambda^j = 0.652434: True
+witness of (6): least value of (G h)/(c^(1/s) h) over the unit cells mod 3^(s+1) (must be >= 1)
+  s = 1: u=-inf: 1.061266 (G^s v / c v >= 1.061266); u=-1: 1.056324 (G^s v / c v >= 1.056324); u=0: 1.019559 (G^s v / c v >= 1.019559); u=0.5: 1.004231 (G^s v / c v >= 1.004231); u=0.678: 1.001960 (G^s v / c v >= 1.001960); u=1: 1.000000 (G^s v / c v >= 1.000000)
+  s = 2: u=-inf: 1.134419 (G^s v / c v >= 1.205987); u=-1: 1.123214 (G^s v / c v >= 1.176409); u=0: 1.030043 (G^s v / c v >= 1.047558); u=0.5: 1.004242 (G^s v / c v >= 1.008096); u=0.678: 1.001716 (G^s v / c v >= 1.003378); u=1: 1.000000 (G^s v / c v >= 1.000000)
+  s = 3: u=-inf: 1.040222 (G^s v / c v >= 1.065716); u=-1: 1.186906 (G^s v / c v >= 1.324123); u=0: 1.041743 (G^s v / c v >= 1.085948); u=0.5: 1.004755 (G^s v / c v >= 1.012841); u=0.678: 1.001713 (G^s v / c v >= 1.004935); u=1: 1.000000 (G^s v / c v >= 1.000000)
+  s = 4: u=-inf: 1.539120 (G^s v / c v >= 2.196635); u=-1: 1.215514 (G^s v / c v >= 1.477079); u=0: 1.041871 (G^s v / c v >= 1.104090); u=0.5: 1.004487 (G^s v / c v >= 1.015181); u=0.678: 1.001537 (G^s v / c v >= 1.005731); u=1: 1.000000 (G^s v / c v >= 1.000000)
+(5): least ratio left/right over 1920 unit cells and 80 random vectors: 1.000000 (must be >= 1)
