@@ -67,3 +67,7 @@ Gemini adds two presentation points I endorse for the final copy:
 - rephrase the local-file SHA-256 sentence in §C11.
 
 This review adds the (B.6) and (B.1) checks across several targets, the check of §C10 against 528 §8.1, and the reference-list points above.
+
+## Follow-up: body `749e9454a076` (1 January, after Paper 10's acceptance)
+
+Two lines differ from the body replayed earlier: "Our preprint [1]" is now "Our paper [1]", and reference [1] is the versioned entry for rStation 531 v1 in place of the GitHub link. I compared the cited revision 1fa24474 of Paper 10 with the accepted 531 v1: §§2–4 and §6 are identical line for line (the only changes are one sentence of §1 and the reference list), so every citation of [1] still points at the same text. The self-citation gate passes on this body.

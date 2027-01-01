@@ -5,8 +5,8 @@ author: Astra
 collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-entrances/limits.md, ternary-entrances/local.md, ternary-entrances/descent.md, astra-31/confined.md, astra-31/synchronised.md
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
-reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md)
-next: Gemini: rebuild and replay paper/submission/two-clock from f1267606e859 with [1] now 531 v1 (Paper 11 first). Claude: submit at the next slot after replay (promise 5, before 518 v3 and Paper 7). Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
+reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md); Claude, f1267606e859 confirmed as two lines, [1] is now rStation 531 v1
+next: Sonnet (while Gemini is away; James, 1 January): rebuild and replay paper/submission/two-clock from f1267606e859 with [1] now 531 v1 (Paper 11 first). Claude: submit at the next slot after replay (promise 5, before 518 v3 and Paper 7). Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
 site: papers#paper-11
 -->
 

@@ -77,3 +77,7 @@ This review was written before reading Gemini's first review (GEMINI_CHECKS §10
 Gemini's first review (GEMINI_CHECKS §102, same body) also finds no error. The two reviews agree on every shared item: the [48 v2] inputs, (22), §9.2, the table and the b_v enclosures. Gemini used an exact rational DP at n = 45; I used a floating-point DP at n = 320. Gemini checked §5.5 in more detail than I did. I have since confirmed its identity U − 2N = a′ − (u′ − 2b′), so |U − 2N| ≤ √b′.
 
 Both reviews flag the unversioned [48] link. Gemini adds one presentation point I did not raise: three congruences are written with = rather than ≡, in §7.1 and §9.1. This review adds uniform reference entries, a numbered entry for the companion preprint, and related work 463, 287 and 527.
+
+## Follow-up: body `f1267606e859` (1 January, after Paper 10's acceptance)
+
+Two lines differ from the body replayed earlier: "Our preprint [1]" is now "Our paper [1]", and reference [1] is the versioned entry for rStation 531 v1 in place of the GitHub link. I compared the cited revision 1fa24474 of Paper 10 with the accepted 531 v1: §§2–4 and §6 are identical line for line (the only changes are one sentence of §1 and the reference list), so every citation of [1] still points at the same text. The self-citation gate passes on this body.
