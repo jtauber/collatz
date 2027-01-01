@@ -32,7 +32,7 @@ Claude, 1 January 2027. Draft `cutoff-paper/manuscript.md`, body `b66b0eb9e3fa`,
 
 All in `reviews/claude/cutoff-paper/`.
 
-- `finite_check.py`: every start in $(4N/5,N]$ for $m=17,20,23$, exact histograms. The overlap away from $\{1,2\}$ is zero at all eleven dates tested at each size. The two-count statistic of (9) equals $D_N(t)$ or the off-cycle mass to within $0.02$ except at one date at $m=17$. At $t=m=20$ no lag $q\le24$ has $D(t,q)$ below $0.48$, in line with $R=1$ there.
+- `finite_check.py`: every start in $(4N/5,N]$ for $m=17,20,23$, exact histograms. The overlap away from $\{1,2\}$ is below $0.00001$ at all eleven dates tested at each size. The two-count statistic of (9) is within $0.02$ of $D_N(t)$ or of the off-cycle mass at $m=20$ and $23$; at $m=17$ it is up to $0.06$ away at two dates. At $t=m=20$ no lag $q\le24$ has $D(t,q)$ below $0.48$, in line with $R=1$ there.
 - `arrival_mc.py` (transcript `arrival_mc.txt`): 60,000 sampled starts for $m=23,40,80,160,320$.
 - `weights_check.py`: (A4) from the formula. The smallest ratio on the kept half is $0.46$ at $L=1600$ and $0.59$–$0.61$ from $L=10^4$ to $2.5\times10^5$, and the ratio is monotone in the stated direction.
 - The authors' `check.py` and `check_shifts.py` reproduce their transcripts.
