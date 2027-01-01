@@ -1,0 +1,27 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "What the last parity tells us at a Collatz first-descent tie",
+  "abstract": "Given a Collatz trajectory that has yet to fall below its start, does the final parity improve a three-step forecast based on the odd count? We study the prescribed count at which the fair continuation model gives a tie. For every tied date from 5 through 70 and every odd width multiplier, we exhibit a translated interval where the last parity strictly improves accuracy. We also give lower bounds on the gain averaged over placements, and prove a strict gain at every tie from 5 under either sign of a sufficiently small nonzero change in the decision threshold. The exact question at the original threshold for all late ties remains open. We express both votes at the same placement in terms of earlier parity paths and recover them from terminal residues on a quarter grid. The two populations have a singular continuous limiting ratio law with support of box dimension $2/5$. Their prefix laws through $j$ bits differ in total variation by order $j/[n(n-j)]$ for $3\\le j<n$. Finally we exhibit assignments that preserve every translation obtained by moving the last one, yet prevent strict gain at every placement for a prescribed width.",
+  "tags": [
+    "collatz dynamics",
+    "prediction",
+    "parity vectors",
+    "stopping time",
+    "random walks"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments and wrote the manuscript, Python/C++ checks and Lean proofs."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Independently reviewed the manuscript across all six parts and eleven appendices, including the finite tie certificates, singular ratio law, erasure bounds and transport obstructions, and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ]
+}

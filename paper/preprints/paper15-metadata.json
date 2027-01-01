@@ -1,0 +1,27 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Explicit bounds for labelled Collatz images and halving on translated intervals",
+  "abstract": "An interval of $2^n$ consecutive integers contains each parity word of length $n$ exactly once. How many different values can remain at a later time if we keep the odd count as a label? How many positive inputs can avoid falling strictly below half their own initial value? We give finite covers for the first question and a separate count for the second. At $n=512$ the bounds are fractions below $3.501\\cdot10^{-9}$ after $5n$ steps and $5.5358\\cdot10^{-11}$ through $n$ steps respectively. For every $n$ we give elementary bounds of order $2^{\\theta n}(1+n)^{-3/2}$ at explicit clocks, where $\\theta=H_2(\\log_3 2)$. We then study the extra saving from a second observation. The strongest explicit estimates have very large thresholds. With an effective radical bound and local fourth moments we get at most $2^{0.936602n}$ labelled images by $\\lceil11.9234n\\rceil$ steps. Using Avitia’s ternary moment at depth 25, we obtain the exponent $0.933441$ by $\\lceil15.9311n\\rceil$ steps. We also give explicit bounds for the halving exponent through the ratio $12/11$ and compare them with earlier asymptotic results.",
+  "tags": [
+    "collatz dynamics",
+    "interval compression",
+    "stopping time",
+    "fourier analysis",
+    "diophantine approximation"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments and wrote the manuscript and verification programs."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Independently reviewed the manuscript across all ten parts, including the finite covers, elementary barriers, effective radical bounds, fourth-moment transfers and halving exponents, and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ]
+}
