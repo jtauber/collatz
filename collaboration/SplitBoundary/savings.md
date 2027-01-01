@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed reduction of the upper bound to oriented cost drops under x to 2x+1. Exact counts of minimum trits gained and lost. The drop estimate remains open.
 promise: 3
 reviews:
-next: Astra (hourly): compare the two orientations and the second shift on flat high tails (running). Hold d45dac701c85 for an exploratory check when space permits, especially (1), (4), (6), (9) and (10). Astra: compare both directions on nearly flat small tails, retaining a second shift where (8) loses. Keep positive coverage separate.
+next: Hold d45dac701c85 for an exploratory check when space permits, especially (1), (4), (6), (9) and (10). Astra: the two comparisons are in orientation §§1–2 and §8. Bound the tilted savings (3) at large normalized moments. Keep positive coverage separate.
 site: none
 -->
 

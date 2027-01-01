@@ -1,0 +1,10 @@
+depth cells_trit2 distinct_masses min_score2 max_score2 max_mean_W1
+1 1 1 -2 -2 0
+2 3 3 -3 3 8/3
+3 9 9 -4 5 28/9
+4 27 27 -5 6 284/81
+5 81 81 -6 8 24044/6561
+6 243 243 -8 9 20056/6561
+7 729 729 -9 10 171068/59049
+8 2187 2187 -10 11 493996/177147
+[('direct_periods', 363), ('oscillations', 9840), ('thresholds', 2710), ('window_laws', 148)]

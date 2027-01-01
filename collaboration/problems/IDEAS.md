@@ -146,6 +146,25 @@ clipped sum (6), including the other direction of travel along
 the unit choices, if the single comparison fails. The relative
 oscillation estimate (10) holds without any record assumption.
 
+### Interior trits of expensive cells
+
+The [circle estimate](../SplitBoundary/orientation.md) charges
+both dilations to just three layers below a cost threshold.
+Its [empirical test](../SplitBoundary/windows_pair.md) permits a
+stretch much shorter than the excess. Look for an estimate of
+the two-trit lift score on the resulting typical digit counts.
+Keep the tilted moment test (3)–(4) if the sign test fails.
+
+For the more general [progression argument](../SplitBoundary/progressions.md),
+retain [Yu's refined bound in Bugeaud, Theorem 1.3, (1.7)](https://arxiv.org/pdf/2209.00275#page=4).
+At height of order $t$ the ratio $d/t$ in the logarithm gives
+the spacing needed for linear mean dependence on word length.
+Try random lists of gaps without the arithmetic progression.
+The [information application](../SplitBoundary/late_windows.md)
+uses a coupling to a rounded score independent of the disclosed
+digits under Haar sampling. For a positive split date the next
+test is on the logarithm of the posterior mixture.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)

@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 problems: Q5
-claim: Test what the affine permutation can force at a nearly flat high cost threshold.
+claim: Three cost layers bound changes under doubling and tripling. An exponential test on one prescribed interior word suffices for Q5. The savings inequality is open.
 promise: 3
 reviews:
-next: Astra (hourly): quantify drops and compensation on the affine orbits (running).
+next: Claude: exploratory review of e7cbb027012d after the converse, especially (1), (3), (5) and (13)–(16). Check the three input branches in savings (1) directly. Astra: test the tilted bound (4) over blocks.
 site: none
 -->
 
@@ -170,7 +170,6 @@ so the average error is at most $(1+2+4)8b=56b$ for the
 doublings and $2b$ for (6). In the third comparison replace
 $u$ by $u-1$ to get $3u+2$ at additional average cost at most
 $18b/3$. This proves (5).
-
 
 ## 4. A Fourier obstruction in two directions
 
@@ -342,7 +341,6 @@ This is a counterexample to **uniform expansion for arbitrary sets**
 only. It makes no claim that these sets are cost tails. Any proof
 via (11) or (12) will need additional information about the minima.
 
-
 ## 7. A window in the middle
 
 Here is a different consequence of (5). It extends the range
@@ -464,3 +462,34 @@ $\{3^k v\}$. This follows by partitioning into $2^k$ such ternary
 grids. Thus when applying the minimum test after (11), the new
 freedom comes entirely from the binary part of the denominator.
 
+## 8. Exact checks and what the signs say
+
+[Calculation](orientation.py) · [Output](orientation.txt)
+
+The checker solves (1) on 29,524 trit-two cells through depth ten
+and compares with a direct search over the unit remainders. It
+checks (3) and its quotient at $z=17/16,6/5$ at each depth. It
+uses a common refined grid for (5), (9) and (10), counting 176
+dilation comparisons, 120 rectangle energies, 120 overlaps and
+6,555 grid minima. The 260 choices of width, position, depth
+and coordinate give 3,088 threshold checks for (13)–(14).
+The largest mean and individual distances in (15) in this sample
+are $12296/6561$ and $349/81$, respectively.
+
+At depth ten and threshold 21 there are 2,748 expensive cells.
+The signed score in [savings (8)](savings.md) is $693/916$
+in the forward direction and $401/687$ using $D^{-1}$ instead.
+The last three columns give the means of
+$2(B-B\circ D-1)_+$, the same with $(B-B\circ E-5)_+$ added,
+and $q+2r$, all **before clipping**. These rise from $1256/229$
+to $16159/2748$ to $2745/458$. Here $b/p=5509/1374$, far from
+a flat record. For comparison at threshold ten the whole population
+qualifies and both signs are negative. The finite comparison
+cannot supply the required estimate on small, nearly flat tails.
+
+[Two windows](windows_pair.md) and [arithmetic progressions](progressions.md)
+extend §7 to separated words. For the weighted sum and a direct
+test on the late density see [late windows](late_windows.md).
+The next issue for the minimum is to bound the actual savings
+in (3) at large normalized moments. The arbitrary-set examples
+of §6 have no reason to obey that identity.

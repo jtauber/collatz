@@ -1,0 +1,25 @@
+w h  sum of Delta_l through l=12, upper bound including remainder
+1 0 28667/12288 7169/3072
+1 1 30859/12288 15437/6144
+1 2 30245/12288 15139/6144
+1 3 32753/12288 4105/1536
+1 4 30113/12288 15181/6144
+1 5 10287/4096 2633/1024
+1 6 30731/12288 8231/3072
+1 7 11693/4096 6941/2048
+2 0 77077/36864 4819/2304
+2 1 78691/36864 4921/2304
+2 2 79181/36864 4955/2304
+2 3 79595/36864 4991/2304
+2 4 78643/36864 39695/18432
+2 5 78865/36864 40535/18432
+2 6 81775/36864 44177/18432
+2 7 80371/36864 12509/4608
+max absolute joint discrepancy / preceding three-layer mass 80/81
+t mean_U maximum_U gaps_attaining_maximum
+1 255/64 10 [127]
+2 197/32 11 [126, 127]
+3 33/4 13 [90, 91, 92]
+4 1297/128 14 [89, 90, 91, 92]
+max positive excess over diagonal allowance / band 0
+[('brute_spans', 256), ('candidates', 320512), ('close_pairs', 417), ('eliminations', 32005), ('empirical', 230), ('event_thresholds', 78156), ('exact_zeros', 10), ('fourier_bound', 144), ('grids', 208), ('joint_tv', 2696), ('nearby_relations', 120), ('periods', 66), ('resonances', 10)]

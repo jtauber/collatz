@@ -1,0 +1,8 @@
+k t G mean_U maximum_U steps_attaining_maximum
+3 1 64 207/32 16 [64]
+3 2 64 285/32 17 [64]
+3 3 64 23/2 18 [64]
+4 1 64 145/16 18 [64]
+4 2 64 805/64 24 [64]
+max unnormalized TV / preceding three-layer mass 6560/6561
+[('cost_laws', 2406), ('exact_zeros', 62), ('grid_relations', 32616), ('grids', 360), ('partitions', 24), ('polynomials', 828672), ('shell_cutoffs', 2292)]
