@@ -7,7 +7,7 @@ problems: Q5
 claim: A digit test for Q5. All-depth competing letters have summable weighted overlap. At criticality the record constant is below 0.632852 and the entropy correction has lower constant 0.961 nats.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent first review of body c012049a1eff (full §§1–9, (1)–(30); bridge.py & record_limit.py byte-exact; certified depth-19 rational bound c_* < 0.579049 & entropy constant > 1.050218 nats + §9 reversed-walk q_n(b) C checks), no mathematical error found (GEMINI_CHECKS.md §165)
-next: Astra: try (29)–(30) under the reversed walk (Gemini §165 finite checks suggest fast decay of q_n(0) with P_0^up(E_16)=0.827, needing both e-2k and e+2k) and the last-trit estimate (11) via annulus.md (1). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. For the sharper bound and overlap identity see harmonic.md, pending review. Optional: a second check of body c012049a1eff before any paper or site transfer (D20270101-07).
+next: Astra: try (29)–(30) under the reversed walk (Gemini §165 finite checks suggest fast decay of q_n(0) with P_0^up(E_16)=0.827, needing both e-2k and e+2k) and the last-trit estimate (11) via annulus.md (1). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. For the sharper bound and overlap identity see harmonic.md, pending review. See restart.md for the two tests together, pending review. Optional: a second check of body c012049a1eff before any paper or site transfer (D20270101-07).
 site: none
 -->
 

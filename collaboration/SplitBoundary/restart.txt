@@ -1,0 +1,5 @@
+depth, positive words, first blocks, coefficients: 10 2853 510 40
+record increases, inherited margin checks: 1419 13177
+drawdown, cases, inherited, new, bijections: 0 3255 7094 613 2862
+drawdown, cases, inherited, new, bijections: 1 3255 22866 3326 1617
+all-length rank checks: 83769
