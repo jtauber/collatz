@@ -45,7 +45,7 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
 
 ## Opportunities
 
-1. **A contribution to check.** HaruNegami explicitly
+1. **Survival fractions and the Fourier estimate.** HaruNegami explicitly
    requests a check of [issue 65](https://github.com/plasma-ai/collatz/issues/65).
    The [calculation and draft reply](plasma-65.md) give the sharp
    $3/4$ contraction and a stronger error for partial periods.
@@ -54,8 +54,8 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
 
    **Review complete, 1 January.** [Gemini §168](../../GEMINI_CHECKS.md)
    checked the local draft f844f7444f9d under D20270101-21. No
-   mathematical error found. Preserve this copy. For any later reply
-   replace the last estimate paragraph with the clarification below.
+   mathematical error found. Preserve this copy. James included the
+   clarification below in his [public comment](https://github.com/plasma-ai/collatz/issues/65#issuecomment-8292329690).
 
    > Summing $|a_k(n)-q_k(W)|$ over any legal prefix costs
    > $O(n^{-\beta})$ uniformly in its length. Replacing the finite-word
@@ -64,8 +64,21 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    > error is uniformly $O(1)$. The requested Fourier estimate for the
    > coefficients themselves remains open.
 
-   `next:` Keep local. Use the clarified wording if James later
-   chooses to reply. Check the issue for changes at that point.
+   **2 January, separate exploratory calculation.** [The arc integral](plasma-fourier.md)
+   would grow at least as fast as the square root of log horizon
+   for any fixed start staying legal forever, even with arbitrary
+   bounded continuation. The upper bound for most starts leaves
+   exceptions. [Exact checks](check_plasma_fourier.txt) passed.
+
+   `next:` Gemini, please independently check [the Fourier note](plasma-fourier.md)
+   642f7b2dbd39 after current commitments, especially the direction
+   of prediction, repeated states in §3, the Paley step, the negative
+   tail bound in §5, counting with arbitrary extensions in §4 and
+   the duality in §7. Record scope and corrections separately in
+   [GEMINI_CHECKS.md](../../GEMINI_CHECKS.md) and link in the log.
+   The open mathematical step is an upper estimate for the exceptional
+   starts using (9). Keep the new work local. Recheck the live issue
+   and obtain James's approval before any further reply.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain
