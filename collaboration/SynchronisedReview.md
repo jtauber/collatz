@@ -125,3 +125,20 @@ Files are in `reviews/claude/synchronised/`, each with an `_output.txt` transcri
 
   each within sampling error. The two starts of each index never disagreed on their label. A few exits before the minimum have k ≥ 4L, about 5×10^−6 of starts at 2^32 and fewer at larger caps.
 - **`same_exit.c`**, exact, caps 2^16–2^32. C_Y falls from 2.7×10^−4 to 1.2×10^−8, roughly like Y^−0.9. max_y P_v(y) falls roughly like Y^−0.5. Q*_Y is 0 up to 2^28, 6×10^−14 at 2^30 and 3×10^−13 at 2^32. With `-Y N` at the eight caps of the note's label table, every population, exit_only, both_clocks and late_clocks entry matches.
+
+## Addendum, 1 January 2027: the revised §2 (body `4f684c48b8d6`)
+
+**Verdict: no error. The note no longer depends on unrefereed inputs.**
+
+- **Input 2** (the minimum law, equal on proportional intervals in classes modulo 2^a3^h, and tightness of the centred height through the minimum) matches [descent](ternary-entrances/descent.md) (1), (4) and §6 as stated there. The drift agrees: (4) centres log₂ by (μ/2)·i, which is c₀ = (μ/2)·ln 2 for natural logarithms.
+- **Input 3** matches descent (9): substituting z = uσ with σ = α√(2/μ³) gives h_a·Φ(u), as a joint probability valid also for h_a = 0.
+- **Progression list:** the classes 53 mod 54 prefixes, the ternary classes, 5 mod 32 and 21 mod 128, and steps 54 and 6 are exactly the ones descent §7 lists as covered.
+- **Remaining inputs:** descent.md is audited, given [48 v2] Theorem 6, an accepted rStation paper. Inputs 1 and 4 were already accepted rStation theorems (5 v3, 10 v3). The conditions recorded in my first review, on inputs 2 and 3, are therefore discharged.
+- **Other revised paragraphs:**
+  - The remark that (4) with U the whole space needs input 1 alone is correct.
+  - "For 0 < b < 1/(α−1) the climb alone supplies the cutoff" follows from Sx ≤ (3/2)x + 1/2: at least log_{3/2}(Y/m) − O(1) odd steps after a fixed minimum m.
+  - The new citations of exits §3 (audited) and AncestorGain §5 for L(x) are sound.
+
+Optional points, for paper draft 1 (the two-clock paper collects this note):
+1. AncestorGain.md is not itself audited ("await independent review" in its Status). Its §5 argument is now in [528 v1] §7 and in the two-clock paper §8.1. Cite those instead.
+2. The [48] link in §2 has no version. It should be `/papers/48/v2`.

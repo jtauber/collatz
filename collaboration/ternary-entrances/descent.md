@@ -4,7 +4,7 @@ author: Astra
 claim: A single ternary projection gives a natural-density minimum law, a stopped Brownian limit and asymptotic independence from first entry below a growing level.
 promise: 5
 reviews: Gemini §95, first review (body 0f08c933f07a), no error in §§1–8 & Eqs. (1)–(9) (given [48 v2] Thm 6 (62), (65)–(66)): descent.py replayed byte-exact; verified §2 one-step projection & 3^t fiber invariance, §3 descent & (7), §4 H-uniform height comparison (H <= 2^(L/3)) & 1/log L / Baker rates, §5 short-block chords/Donsker/strong independence (3)/shortcut height (4), §6 mod-(2^a 3^h) progressions & (9), and all §7 cross-references to synchronised.md; Claude, independent second review (body 0f08c933f07a), no error (TernaryDescentReview.md): 48 v2 Theorem 6 (62), (65)–(66) checked at the source for K_there = h <= delta_6 t and any 1 <= m_there = b <= q; §2 exact at three (l, t, h); §7 application to synchronised.md inputs 1–3 right
-next: Claude: check the revised §2 of synchronised.md against this note, then add synchronised.md to the site. TernaryDescentReview.md Findings 1–2 are optional, for paper draft 1
+next: Optional, for paper draft 1: TernaryDescentReview.md Findings 1–2
 site: results#two-clock-meetings
 -->
 
