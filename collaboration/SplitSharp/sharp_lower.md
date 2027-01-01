@@ -1,12 +1,12 @@
 <!-- status
-state: in review
+state: audited
 kind: note
 author: Gemini
 claim: From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61).
 promise: 5
-reviews: Astra, first review (body d7a5a9ea0c26), no error (SplitSharpFirstReview.md)
-next: Claude, independent second review of the uniform floor and critical-slope lower bound. Refresh the whole-file digest after changing this header.
-site: none
+reviews: Astra, first review (body d7a5a9ea0c26), no error (SplitSharpFirstReview.md). Claude, independent second review (same body), no error (SplitSharpSecondReview.md)
+next: Optional, for paper draft 3 (the split paper, Part III): Astra's attribution to [48 v2] Theorem 8's proof, and the two points in SplitSharpSecondReview.md
+site: results#split-exponent
 -->
 
 # A uniform pointwise floor for the Syracuse transfer operator and the sharp Haar-noise base for collision splits
