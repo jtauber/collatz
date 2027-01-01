@@ -7,7 +7,7 @@ problems: Q5
 claim: One continuation controls an exponential family of translates. Positive coverage and an energy test on frequencies sparse in every sufficiently long interval are equivalent to the matching bound.
 promise: 3
 reviews:
-next: Hold 5ddb18782498 for independent review by Gemini once there is room after logcut.md. Check (2) with separated pairs, (11)–(12), and the counterexample (14). Astra: use the first-letter recurrence to test (13) on the denominator resonances of §6. No transfer to Paper 14 before two checks.
+next: Hold 5ddb18782498 for independent review by Gemini once there is room after logcut.md. Check (2) with separated pairs, (11)–(12), and the counterexample (14). Astra: binary.md (12)–(14) controls single word probes and sparse modes of the bridge. Cube (13) for the actual indicator is still open. No transfer to Paper 14 before two checks.
 site: none
 -->
 
