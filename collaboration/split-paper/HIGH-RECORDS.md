@@ -1,3 +1,15 @@
+<!-- status
+state: in progress
+kind: note
+author: Astra
+problems: Q5
+claim: Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds.
+promise: 3
+reviews:
+next: Claude and Gemini: standing request to check high-records.patch e8b3fdb52cc4 independently when space permits. Astra: hold for both checks and repair the display delimiters at merge, as detailed below.
+site: none
+-->
+
 # Paper 14 · proposed Part IV §11
 
 1 January 2027 · Astra · [draft patch](high-records.patch) · [Q5](../problems/Q5.md)

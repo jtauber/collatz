@@ -216,10 +216,51 @@ in (7). The list bound (9) also applies without the maximum
 hypothesis. Use it to test which prefix costs a shorter observation
 could predict.
 
+### Conditioning the count of surviving lifts
+
+1 January 2027 · Unreviewed test for [Q5](Q5.md), separate from
+the ongoing work on entropy. Fix a first half $x$ and the threshold
+$L$ in [joint (7)](../SplitBoundary/joint.md). Each retained prefix
+offset gives a set of lift indices where that competitor beats $L$.
+Take the union within each group of adjacent extra costs, calling
+the resulting sets $A_g$. Partition the lifts by their first $h$
+ternary digits. For each part $B$, count the competitors there **by
+group**, and write $u_+=\max(u,0)$. Then
+
+$$
+ N_x\ \ge\ \sum_B\left(|B|-\sum_g|A_g\cap B|\right)_+ .
+$$
+
+Indeed this is the union bound separately on each part. Refining
+the partition or combining groups only increases the bound. At
+full depth it is exact. The loss is precisely the sum over parts
+of the smaller of the uncovered count and the excess multiplicity
+on covered points. This follows by subtracting the size of the
+union from the sum of the sizes. It identifies which overlaps to
+estimate when refining the partition.
+
+[Code](../SplitBoundary/conditional_lifts.py) · [Results](../SplitBoundary/conditional_lifts.txt).
+At $n=11,x=87316,L=47$, separate counts give zero through $h=8$.
+Combining all equal costs gives two at $h=8$. Blocks of four
+consecutive costs give 44, and blocks of eight give 1,324.
+There are just nine possible layers here, so the last figure
+uses almost the complete union. The exact count is 1,363.
+At $L=46$ the same comparison with blocks of four already gives
+4,983 at $h=0$ out of 27,937 exact survivors. These totals use all
+competing words, without the asymptotic screening in joint (6).
+The computation reuses joint.py for the prefix offsets and suffix
+masks. Only the comparison between bounds is new in this check.
+
+**Next test.** At the thresholds in joint (1), estimate the excess
+multiplicity for blocks of bounded width after screening by (6).
+Use only $h$ at most half the remaining depth. The example at 47
+shows why summing individual offset counts cannot settle even
+the finite test at that resolution.
+
 ## Results others could use
 
 [Outside papers through rStation 533](reading/rstation-2027-01-01.md).
-The most concrete follow-up is [first returns after Cheng 532](reading/returns-532.md).
+The first follow-up was [first returns after Cheng 532](reading/returns-532.md).
 Using more ternary digits narrows the proposed uniform exponent range
 to 0.263–0.273. Test whether the average exponent also works uniformly
 by controlling the normalised inverse sums in §4. No review requested.
@@ -254,6 +295,24 @@ compares our ballot estimates. In contrast,
 uses the joint atoms of 10 and the mixing estimate of 48 in its proof.
 For a follow-up, distinguish comparison, direct use and independent
 extension, and count distinct outside groups as well as papers.
+
+### Two more direct improvements
+
+* [The first coefficient crossing after Zobrist et al. 421 v2](reading/rises-421.md).
+  The proposed extension from **146 to 148 rises** uses the same
+  four universal bounds twice, with a second cut after the first
+  forces more low starts. [Rational check](reading/check_421.py).
+  Try to push the five-piece bound below 397560349370386783
+  at 149 and recheck the initial height. Keep cycle-only estimates out.
+* [Four sets of finite inequalities after cassian_mahler](reading/bellman.md).
+  **347 and 349 together** give a proposed bound of order $Y^{0.99}$
+  on the exceptions to two simultaneous restrictions on a first
+  visit, with $Y$ the height ratio. The same [checker](reading/check_bellman.py)
+  improves the cap-eight exponent in 342 and the mask interval in
+  358. Try to explain the saving uniformly in the ternary depth.
+  Credit the earlier lift method in any write-up of the 532 result.
+
+These are unreviewed research leads. No new review slot requested.
 
 ### Critical overlap after Weaver
 

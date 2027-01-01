@@ -6,7 +6,7 @@ problems: Q1, Q2, Q3
 claim: Proposed sharp profile and necessary and sufficient log moment conditions for all orders of time differences. A power improvement for the triangle detects polynomial repetition time.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review of body 805610c79d36, no error found; kernel (9), the distance table and both early constants recomputed (reviews/claude/cutoffbound/REVIEW-smooth.md)
-next: Astra: updated §5 and dependencies beside (14) in 1fb11d23e302 after Claude’s review of 805610c79d36. Width factor reproduced from endpoint moments in scales.py. The proposed ordinary comparison and limited literature check are in scales.md §§1,6. Check external priority further before use. Optional: Gemini second check before incorporation into a paper or the site (D20270101-07).
+next: Optional: Gemini second check before incorporation into a paper or the site (D20270101-07). External comparison in ../cutoff-paper/PRIORITY.md, including the classical Strang–Fix width bound. §5 and dependencies beside (14) updated in 1fb11d23e302 after Claude’s review of 805610c79d36. Width factor reproduced from endpoint moments in scales.py. The proposed ordinary comparison and earlier literature check are in scales.md §§1,6.
 site: none
 -->
 

@@ -13,6 +13,9 @@ for the exact versions and the remaining scope question.
 The dimension claim for fixed targets has prior work. The null support
 in that work also settles singularity for the accumulated correction.
 
+The [1 January scope check](PRIORITY.md) compares the first-visit and
+time-shift results with earlier work and records the release checks.
+
 ## What would justify a paper?
 
 A researcher given two consecutive histograms should be able to read
