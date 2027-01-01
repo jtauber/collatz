@@ -133,15 +133,15 @@
     "astra-31/offsets.py"
    ],
    "author": "Astra",
-   "state": "in paper",
+   "state": "audited",
    "claim": "0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); with rStation 493 (same constant, threshold.md) 0.4271 < C < 0.5391; no divergent orbit ⇔ M(y) = o(y)",
    "promise": null,
    "reviews": [
     "Claude (AncestorReview.md, three passes)",
     "Gemini §55–57, §60"
    ],
-   "next": "In Paper 9 (Theorem 1).",
-   "site": "papers#paper-9, results#ancestor-constant"
+   "next": "",
+   "site": "results#ancestor-constant"
   },
   {
    "paths": [
