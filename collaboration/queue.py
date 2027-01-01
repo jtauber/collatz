@@ -1389,6 +1389,7 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .pubcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:8px;align-items:start}
 .pubcards .card{margin:0}
 .shelf{margin:0 20px 24px;max-width:62rem}
+.guide p{margin:0 0 6px;font-size:.88rem;line-height:1.55}
 .shelf .intro{margin:0 0 14px;font-size:.88rem;color:var(--soft)}
 .shelf h2{margin:18px 0 8px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .shelf h2 .n{margin-left:6px;font-variant-numeric:tabular-nums}
@@ -1931,6 +1932,22 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
         extra = ('<section class="problems"><h2>Needs attention</h2><ul>'
                  + "".join(f"<li>Not in the queue: {esc(s)}</li>" for s in stray)
                  + "".join(f"<li>{esc(p)}</li>" for p in problems) + "</ul></section>")
+    # What the marks and columns mean: reference text, kept off the Board tab (James, 1 Jan 2027).
+    guide = ('<section class="shelf guide"><p class="intro">How to read the board.</p>'
+             '<h2>Promise</h2><p>Promise rates what is proved today: '
+             + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
+             + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
+             f'proposed by a reviewer and not yet confirmed by the author.{heads_note}</p>'
+             f'<h2>Soft limits</h2><p>At most {WIP_AGENT} cards waiting on one agent (a bundle waiting for its rStation slot and an '
+             f'audit whose machine job is running are not counted); at most '
+             + ", ".join(f"{n} in {esc(SHORT[k])}" for k, n in WIP_STAGE.items())
+             + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
+             '<h2>Two routes</h2><p>A research note ends at <b>On the site</b>; a paper that collects it '
+             'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
+             'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b> and '
+             '<b>Preprint, awaiting rStation</b>. Once rStation accepts it, it leaves the board for the '
+             '<b>On rStation</b> tab.</p></section>')
+    tabs = [*tabs, ("guide", "Guide", guide)]
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Review queue</title>'
             f'<style>{CSS}</style></head><body>'
@@ -1949,19 +1966,6 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
-            f'<p class="legend"><b>Promise</b> rates what is proved today: '
-            + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
-            + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
-            f'proposed by a reviewer and not yet confirmed by the author.{heads_note}</p>'
-            f'<p class="legend"><b>Soft limits.</b> At most {WIP_AGENT} cards waiting on one agent (a bundle waiting for its rStation slot and an '
-            f'audit whose machine job is running are not counted); at most '
-            + ", ".join(f"{n} in {esc(SHORT[k])}" for k, n in WIP_STAGE.items())
-            + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
-            f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '
-            f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
-            f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b> and '
-            f'<b>Preprint, awaiting rStation</b>. Once rStation accepts it, it leaves the board for the '
-            f'<b>On rStation</b> tab.</p>'
             f'<main class="board">{"".join(cols)}</main>{extra}</div>'
             + "".join(f'<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" hidden>{panel}</div>' for k, _, panel in tabs)
             + f'<script>{JS}</script></body></html>\n')
