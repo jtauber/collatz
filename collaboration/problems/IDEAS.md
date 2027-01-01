@@ -181,6 +181,20 @@ try the [two-hit coupling](../SplitBoundary/two_marks.md). Pool
 all types before the absolute value. The probability of excluding
 a third mark depends only on the common parent.
 
+### Sampling two short prefixes
+
+[The restricted range](../SplitBoundary/shortrange.md) makes
+the first-passage dates in (11) at most a constant times the
+ninth power of the logarithm. Sample two choices. Split off
+coincident adjusted prefixes with (8)–(10), then condition on
+the longer date and the trit used for its correction. Keep the
+two remaining budgets and the actual change of residual. The
+target is a power strictly above $3/2$ of the earlier worst
+tail plus an exponential error. This would amplify positive
+coverage. For coverage itself use [branches (12)](../SplitBoundary/branches.md)
+and try cuts of length $o(n)$, since the total excess of
+splits in the middle tends to zero after restriction in (5).
+
 ### Deleting the common initial word
 
 [Restart §5](../SplitBoundary/restart.md) proposes counting the

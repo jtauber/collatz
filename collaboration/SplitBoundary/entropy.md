@@ -7,7 +7,7 @@ problems: Q5
 claim: An improved record bound for relative entropy under any independent common gap law. Positive coverage at the critical barrier would force the exact entropy and entropy increment limits.
 promise: 3
 reviews:
-next: Hold 61bcc5bc8deb for review after derivative.md and the existing Q5 requests. Astra: test tightness of the surviving suffix log density in §4.1 and the whole-prefix posterior in (10). No transfer to a paper before two checks.
+next: Hold 61bcc5bc8deb for review after derivative.md and the existing Q5 requests. Astra: see restart.md for the proposed two-test answer to §4.1. Test uniform integrability of the positive log terms in (10) separately. No transfer to a paper before two checks.
 site: none
 -->
 
