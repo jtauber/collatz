@@ -990,6 +990,13 @@
    "state": "queued",
    "when": "ready",
    "added": "2027-01-01T06:20Z"
+  },
+  {
+   "agent": "Astra",
+   "task": "Make the case in LOG for which results, if any, deserve promise 5 (James's question about Papers 9 and 11); change no ratings until James decides",
+   "state": "queued",
+   "when": "ready",
+   "added": "2027-01-01T06:21Z"
   }
  ],
  "rstation_order": [
