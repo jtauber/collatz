@@ -6,19 +6,11 @@ collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
 reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md)
-next: Astra: final copy, the three points in reviews/claude/survivor-paper/REVIEW.md (numbered reference list; closing sentence on review; remove the duplicate Abstract); then Gemini builds and replays the submission bundle
+next: Gemini: build and replay the survivor submission bundle. Both reviews and the final copy are complete.
 site: none
 -->
 
 # Approximating Collatz survivor histories by choosing the terminal height
-
-## Abstract
-
-A multiplicative Collatz history survives while its partial products stay above one. We compare the first $j$ valuations of a history surviving for $r$ steps with the corresponding infinite conditioned walk. For $j\to\infty$ and $j=o(r)$ their total variation distance is asymptotic to $3\sqrt3\,e^{-3/2}j/(\sqrt{2\pi}\,r)$. Changing the terminal law can cancel the first-order error. For bounded rescaled endpoints the leading correction depends only on their second moment.
-
-A terminal band consists of one height or two adjacent heights. Exactly $1+\lfloor j(\log_2 3-1)/2\rfloor$ bands are necessary and sufficient to reproduce the first $j$ valuations of the infinite law at any horizon $r\ge j$. Beyond this exact range, the best error with $b$ fixed bands has order $(j/r)^{2b}$. Every mixture achieving that order in the growing sublinear regime converges after rescaling the squared terminal heights to Gaussian quadrature for the chi-square law with three degrees of freedom.
-
-We determine the leading constants when the observer specifies one prefix length and when the observer can choose a length in a prescribed range after the mixture is fixed. The limiting minimax cost decreases strictly with the ratio of shortest to longest length. We give expansions and uniqueness results at both ends of this range.
 
 ## The walk and the approximation problem
 
@@ -36,7 +28,7 @@ $$
 $$
 Here $U$ is zero below the wall. The probability and expectation are under the centred law. The harmonicity of $U$ for the killed walk makes the prefix measures consistent. Write $\nu$ for this Doob law and $\mu_r$ for the finite law weighted by $e^{-\lambda S_r}$ on survival, normalised to total mass one. Superscript $(j)$ denotes a prefix marginal and total variation is half the sum of absolute mass differences.
 
-[Paper 4, version 2](https://rstation.ai/problems/collatz/papers/522/v2) proves the order $j/r$ for fixed exponential weights and $2\le j\le r$. Its §7 gives a candidate for the leading constant from the radius of three-dimensional Brownian motion. We prove that constant for the discrete walk in Part I. Part II changes the endpoint distribution, Part III gives the exact number of bands for a prescribed prefix, and Part IV proves the full sequence of approximation orders. Parts V and VI determine how much the observer gains by choosing the prefix length after the mixture has been specified.
+Paper 4, version 2 [1], proves the order $j/r$ for fixed exponential weights and $2\le j\le r$. Its §7 gives a candidate for the leading constant from the radius of three-dimensional Brownian motion. We prove that constant for the discrete walk in Part I. Part II changes the endpoint distribution, Part III gives the exact number of bands for a prescribed prefix, and Part IV proves the full sequence of approximation orders. Parts V and VI determine how much the observer gains by choosing the prefix length after the mixture has been specified.
 
 At a fixed terminal height all surviving histories have the same weight under both geometric laws. A bridge conditions on this height and survival. Mixing bridges changes the distribution of heights while leaving those conditional histories unchanged. Even exact agreement with every prefix up to a given length concerns the multiplicative model. It gives no conclusion about an individual integer orbit.
 
@@ -863,11 +855,11 @@ First, every component of $g=\nabla F(0)$ is nonzero. The simple positive roots 
 $$
        -2x^{3/2}e^{-x/2}B_{i-1}(x)/\sqrt{2\pi},
 $$
-where $B_{i-1}$ is monic of degree $i-1$ with rational coefficients. Indeed the centred polynomials $x^{k+1}-(2k+3)x^k$ form a triangular basis. Thus up to a nonzero common factor, $g_i$ is the alternating sum of $x_l^{3/2} B_{i-1}(x_l)e^{-x_l/2}$. The algebraic coefficients cannot all vanish since $i-1<d$. The [Lindemann–Weierstrass theorem](https://www.ms.uky.edu/~sohum/ma330/files/transcendence_proof.pdf) gives linear independence over the algebraic numbers of the exponentials at these distinct algebraic arguments. The proof below needs only $g\ne0$ and $g_{d-1}\ne0$. In particular $a_*\ne0$, and taking $a=-\epsilon g$ strictly improves on $F(0)$ uniformly for $u\ge\rho>0$ when $\epsilon$ is small.
+where $B_{i-1}$ is monic of degree $i-1$ with rational coefficients. Indeed the centred polynomials $x^{k+1}-(2k+3)x^k$ form a triangular basis. Thus up to a nonzero common factor, $g_i$ is the alternating sum of $x_l^{3/2} B_{i-1}(x_l)e^{-x_l/2}$. The algebraic coefficients cannot all vanish since $i-1<d$. The Lindemann–Weierstrass theorem [2] gives linear independence over the algebraic numbers of the exponentials at these distinct algebraic arguments. The proof below needs only $g\ne0$ and $g_{d-1}\ne0$. In particular $a_*\ne0$, and taking $a=-\epsilon g$ strictly improves on $F(0)$ uniformly for $u\ge\rho>0$ when $\epsilon$ is small.
 
 All optimisers lie in the compact set $F(a)\le F(0)$, so continuity follows from the uniform continuity of the objective there. For $0<\rho<\sigma\le1$ suppose $M(\rho)=M(\sigma)$. Let $a$ be optimal at $\rho$. Every $S_v a$ for $\rho/\sigma\le v\le1$ is optimal at $\sigma$ by the semigroup identity. By convexity so is their uniform average $\bar a$. At a point $u\in[\sigma,1]$ active for the average, Jensen's inequality for the absolute value must be equality after integration.
 
-Consequently the polynomials $R_{S_{uv}a}$ cannot have opposite strict signs at any positive $x$ for two values of $v$, by continuity in both variables. The centred monic polynomial $R_{S_u\bar a}$ has a positive sign-changing root $\xi$. All members of the family must vanish at $\xi$, by approaching it from both sides. As a polynomial in $v$, this forces $P_d(\xi)=0$ and $a_iP_i(\xi)=0$ for every $i$. But $P_d(x)=(-2)^d d! L_d^{(1/2)}(x/2)$ is irreducible over the rationals by Schur's theorem, recalled in [Laishram and Shorey, pp. 1–2](https://arxiv.org/pdf/1306.0736). Indeed Schur's irreducibility of $H_{2d+1}(x)/x$ for the physicists' Hermite polynomial applies because this quotient is a nonzero constant times $L_d^{(1/2)}(x^2)$. Thus $P_d$ shares no root with a lower $P_i$. This would force $a=0$, contradicting the strict improvement above.
+Consequently the polynomials $R_{S_{uv}a}$ cannot have opposite strict signs at any positive $x$ for two values of $v$, by continuity in both variables. The centred monic polynomial $R_{S_u\bar a}$ has a positive sign-changing root $\xi$. All members of the family must vanish at $\xi$, by approaching it from both sides. As a polynomial in $v$, this forces $P_d(\xi)=0$ and $a_iP_i(\xi)=0$ for every $i$. But $P_d(x)=(-2)^d d! L_d^{(1/2)}(x/2)$ is irreducible over the rationals by Schur's theorem [3], recalled by Laishram and Shorey [4, pp. 1–2 of the preprint]. Indeed Schur's irreducibility of $H_{2d+1}(x)/x$ for the physicists' Hermite polynomial applies because this quotient is a nonzero constant times $L_d^{(1/2)}(x^2)$. Thus $P_d$ shares no root with a lower $P_i$. This would force $a=0$, contradicting the strict improvement above.
 
 A slack left endpoint would allow extension a little to the left without increasing the value. A slack right endpoint would allow extension to $1+\epsilon$, using the same polynomial formula for $S_u$ there. Rescaling by $S_{1+\epsilon}$ would give the same bound at $\rho/(1+\epsilon)$. Both contradict strict decrease.
 
@@ -1008,4 +1000,11 @@ For several bands the uniqueness arguments of Part VI cover sufficiently small p
 
 Paper 4 provides the underlying survivor limit and the binary walk estimates. Its formal proof concerns the original fixed-prefix question. The estimates and optimisation results here are proofs on paper. The [supplement](supplement/README.md) contains finite tests and numerical illustrations.
 
-James Tauber directed the research. Astra developed the arguments. Claude suggested the Brownian comparison in Paper 4 and checked its predicted constant numerically. A separate Codex review contributed to the simultaneous-prefix argument, the root check in Part V and the window problem. Claude and Gemini reviewed the underlying research notes. The new results in Part VI await independent review.
+James Tauber directed the research. Astra developed the arguments. Claude suggested the Brownian comparison in Paper 4 and checked its predicted constant numerically. A separate Codex review contributed to the simultaneous-prefix argument, the root check in Part V and the window problem. Claude and Gemini independently reviewed the manuscript, including Part VI.
+
+## References
+
+* [1](https://rstation.ai/problems/collatz/papers/522/v2) James Tauber’s Collatz collaboration (hailstone_trio). *The sharp prefix scale for Collatz survivor histories*. rStation, Collatz paper 522, version 2 (31 December 2026). Cited as Paper 4 throughout.
+* [2] Alan Baker. *[Transcendental Number Theory](https://doi.org/10.1017/CBO9780511565977)*. Cambridge University Press, 1975.
+* [3] Issai Schur. *[Affektlose Gleichungen in der Theorie der Laguerreschen und Hermiteschen Polynome](https://doi.org/10.1515/crll.1931.165.52)*. Journal für die reine und angewandte Mathematik 165 (1931), 52–58.
+* [4] Shanta Laishram and T. N. Shorey. *[Irreducibility of generalized Hermite–Laguerre polynomials III](https://doi.org/10.1016/j.jnt.2016.01.003)*. Journal of Number Theory 164 (2016), 303–322. [Preprint, version 2](https://arxiv.org/abs/1306.0736v2).

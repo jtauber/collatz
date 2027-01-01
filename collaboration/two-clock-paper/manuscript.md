@@ -6,7 +6,7 @@ collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-ent
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
 reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md)
-next: Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Floor cleared in SplitFloorReview.md.)
+next: Astra: compare draft 1 requests to the reviewed preprint (running). Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Also require Gemini’s independent reading of SplitFloorReview.md before submission.)
 site: papers#paper-11
 -->
 

@@ -5,20 +5,12 @@ author: Astra
 collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information.
 promise: 5
-reviews: Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of CURRENT body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
-next: Astra: edit Part III notation and references, check against reviewed copy (running). Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (Floor cleared in SplitFloorReview.md.)
+reviews: Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
+next: Gemini: build and replay the split bundle. [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (floor checked in SplitFloorReview.md).
 site: none
 -->
 
 # Locating the split of two Syracuse histories from a shared ternary residue
-
-## Abstract
-
-Condition two independent Syracuse histories on producing the same residue modulo $3^n$. How many initial letters do they share? From the lowest $h$ trits of the common residue the best single guess succeeds with probability asymptotic to $s_* h/n$ whenever $h\to\infty$, for a constant $0<s_*<1$. Even full observation leaves a positive finite limiting entropy. We construct the limiting posterior centred at the true split and obtain a second term for optimal list success, uniform in the number of guesses and the unseen depth.
-
-With full observation, the optimal probability of missing the split with $d$ guesses decays exponentially, even with consecutive guesses. Its lower exponential base exceeds $0.95264249$, uniformly in $n\ge d$. Replacing the continuation after the common word by uniform noise gives a strictly smaller sharp base, $0.9465045768\ldots$. The separation follows by counting distinct residues of histories whose gain first rises and then falls.
-
-The trits give information about the split even when every observation favours the same side of the cut at $h$. For sufficiently large $h\le n$, the mutual information in bits is of order $(h/n)\min(h,\log_2(n+1))$. When a fixed positive fraction of the trits is visible and a fixed positive fraction remains hidden, uncertainty about the side of the cut contributes a correction of order $(\log n)^2/n$ to the conditional entropy.
 
 ## From localisation to a decision
 
@@ -31,7 +23,7 @@ Avitia [1, 2] gave estimates for the location of the first disagreement. Our sta
 * Part III bounds the cost of missing the split by constructing observations compatible with many dates. It separates collision splits from a comparison experiment with uniform noise and gives an interval rule based on pairwise likelihood comparisons.
 * Part IV uses those comparisons for partial observations. One additional early date is indistinguishable from all late dates. Comparing their likelihoods with those of the remaining dates gives two scales for the information in the observation.
 
-Sections, theorem numbers and displayed equation numbers are local to each part. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. In Part III $H_b(a)=H(a)/\log 2$ is the corresponding counting function in bits. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
+Sections, theorem numbers and displayed equation numbers are local to each part. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. In Part III $H_b(a)=H(a)/\log 2$ is the corresponding counting function in bits. The restricted density $H_{s,e}$ in Part III §3 excludes the first letter $e$. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
 
 ## Part I. The conditional law seen from the split
 
@@ -447,7 +439,7 @@ $$
  \kappa=\log_2 3,\quad H(a)=a\log a-(a-1)\log(a-1),\quad
  H_b(a)=H(a)/\log 2\quad(a>1).
 $$
-Let $y_*$ be the unique root $h(y_*)=\kappa$ in $(\kappa,2)$ and set $\alpha=2(y_*-\kappa)$. For every $1<x<\kappa$ we have
+Let $y_*$ be the unique root $H_b(y_*)=\kappa$ in $(\kappa,2)$ and set $\alpha=2(y_*-\kappa)$. For every $1<x<\kappa$ we have
 $$
  \liminf_{d\to\infty}\ \inf_{n\ge d} E_{n,d}^{1/d}
  \ \ge\ 2^{-J(x)},\qquad
@@ -570,7 +562,7 @@ $$
              \lim_{j\to\infty}\frac{\log_2 N_j}{j}
                          =\min(\log_2 M,\log_2 Q).                \tag{9}
 $$
-We give the entropy argument for (9). The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
+The proof of (9) follows the strategy of entropy growth under convolution for self-similar measures on the real line [7]. Here the gain comes from strict concavity on a finite cyclic group. The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
 
 **Separation at a finer precision.** The maps are $z\mapsto c_w+\lambda z$, with the same $\lambda=Q/2^s$. For a concatenation $w$ of $j$ blocks, put $s_i=\sum_{l\le i}e_l$. The integer
 $$
@@ -580,81 +572,81 @@ determines the word. Subtract the last term and take the 2-adic valuation to rec
 
 **Entropy increments.** Choose independent uniform blocks. Write $\nu$ for the law of the infinite output $X$ on $\mathbb Z_3$, so
 $$
-           X=D+\lambda X',\qquad D\ \text{uniform on the offsets},
-           \quad X'\sim\nu\ \text{independent of }D .
+           X=\Delta+\lambda X',\qquad \Delta\ \text{uniform on the offsets},
+           \quad X'\sim\nu\ \text{independent of }\Delta .
 $$
-For a law $\xi$, let $H_t(\xi)$ be the Shannon entropy of the residue modulo $Q^t$ and $h_t(\xi)=H_{t+1}(\xi)-H_t(\xi)$. Put $B=\log_2 Q$. The $h_t(\nu)$ increase weakly with $t$. Conditioning also on $D$ when predicting block $t+2$ from the first $t+1$ blocks gives exactly $h_t(\nu)$, since subtracting the offset and dividing by $\lambda$ identifies the corresponding residue classes. Thus $H_j(\nu)/j\to h=\lim h_t(\nu)$ and $h\le\min(B,\log_2 M)$.
+For a law $\xi$, let $\mathcal H_t(\xi)$ be the Shannon entropy of the residue modulo $Q^t$ and $\gamma_t(\xi)=\mathcal H_{t+1}(\xi)-\mathcal H_t(\xi)$. Put $\beta=\log_2 Q$. The $\gamma_t(\nu)$ increase weakly with $t$. Conditioning also on $\Delta$ when predicting block $t+2$ from the first $t+1$ blocks gives exactly $\gamma_t(\nu)$, since subtracting the offset and dividing by $\lambda$ identifies the corresponding residue classes. Thus $\mathcal H_j(\nu)/j\to \gamma=\lim \gamma_t(\nu)$ and $\gamma\le\min(\beta,\log_2 M)$.
 
-Suppose $h<\min(B,\log_2 M)$. Write
+Suppose $\gamma<\min(\beta,\log_2 M)$. Write
 $$
- X=Z_j+\lambda^j X',\qquad Z_j=\sum_{a=0}^{j-1}\lambda^aD_{a+1}.
+ X=Z_j+\lambda^j X',\qquad Z_j=\sum_{a=0}^{j-1}\lambda^a\Delta_{a+1}.
 $$
 Given $X\bmod Q^j=z$ in standard representatives, the same condition holds on $Z_j$. Denote the conditional law of $(Z_j-z)/\lambda^j$ by $\eta_z$. The tail $X'$ remains independent. With $L=(C-1)j$ we obtain
 $$
 \begin{aligned}
- \mathbb E_z H_L(\eta_z)&=j\log_2 M-H_j(\nu),\\
- \mathbb E_z\big[H_L(\eta_z*\nu)-H_L(\nu)\big]
-     &=H_{j+L}(\nu)-H_j(\nu)-H_L(\nu)=o(L).                      \tag{10}
+ \mathbb E_z \mathcal H_L(\eta_z)&=j\log_2 M-\mathcal H_j(\nu),\\
+ \mathbb E_z\big[\mathcal H_L(\eta_z*\nu)-\mathcal H_L(\nu)\big]
+     &=\mathcal H_{j+L}(\nu)-\mathcal H_j(\nu)-\mathcal H_L(\nu)=o(L).                      \tag{10}
 \end{aligned}
 $$
 The first identity uses separation modulo $Q^{j+L}$. In the second, subtraction and division simply relabel the descendants of each $z$. The first line is bounded below by $\delta L$ for some $\delta>0$ and all large $j$.
 
 **Entropy gain.** We show why these lines are incompatible. For independent variables with laws $\eta,\nu$, condition on both residues modulo $Q^t$. Above them the next $b$ blocks of the sum have distribution, up to a carry translation, equal to the convolution of the two conditional distributions on $\mathbb Z/Q^b\mathbb Z$. Conditioning on both residues can only reduce the entropy relative to conditioning on the residue of the sum. Convolution on the finite group cannot decrease entropy, by concavity applied to a mixture of translates. In particular
 $$
-                     e_t=h_t(\eta*\nu)-h_t(\nu)\ge0 .
+                     e_t=\gamma_t(\eta*\nu)-\gamma_t(\nu)\ge0 .
 $$
 For $b=2$, $e_t+e_{t+1}$ is at least the mean entropy gain on the two conditional blocks. The prefix of the sum is a function of the two separate prefixes, so conditioning on the latter gives the lower bound.
 
-On $\mathbb Z/Q^2\mathbb Z$, take independent laws $P,R$. If $P$ has first-block entropy at least $\delta/2$, and the second block of $R$ conditioned on its first has entropy at most $B-(B-h)/2$, then
+On $\mathbb Z/Q^2\mathbb Z$, take independent laws $P,R$. If $P$ has first-block entropy at least $\delta/2$, and the second block of $R$ conditioned on its first has entropy at most $\beta-(\beta-\gamma)/2$, then
 $$
-                   H(P*R)-H(R)\ge c>0
+                   \mathcal H(P*R)-\mathcal H(R)\ge\varepsilon_0>0
 $$
 uniformly for these laws. Equality to zero would force all translates of $R$ by the support of $P$ to coincide by strict concavity. Two support points differ by an element nonzero modulo $Q$. The subgroup generated by that difference contains all multiples of $Q$ because $Q$ is a power of three. Invariance would make the second block uniform given the first. Compactness gives the stated positive minimum.
 
-Take $t$ uniformly from $0,\ldots,L-2$, $z$ with its law in (10) and independent prefixes from $\eta_z$ and $\nu$ given $t,z$. Let $P,R$ be the two conditional laws just described. The expected first-block entropy of $P$ is at least $(\delta L-B)/(L-1)$ by (10), hence at least $3\delta/4$ for large $j$. So the first entropy condition holds with probability at least $\delta/(4B)$. For **each** $t$ the expected second-block entropy of $R$ given its first is $h_{t+1}(\nu)\le h$. Consequently the second condition has probability at least $(B-h)/(2B)$ at every $t$, independently of $z$ and the prefix of $\eta_z$. The mean gain is bounded away from zero. Summing the estimates for $e_t+e_{t+1}$ counts each nonnegative $e_t$ at most twice. This forces the second line of (10) to be at least a positive multiple of $L$, a contradiction.
+Take $t$ uniformly from $0,\ldots,L-2$, $z$ with its law in (10) and independent prefixes from $\eta_z$ and $\nu$ given $t,z$. Let $P,R$ be the two conditional laws just described. The expected first-block entropy of $P$ is at least $(\delta L-\beta)/(L-1)$ by (10), hence at least $3\delta/4$ for large $j$. So the first entropy condition holds with probability at least $\delta/(4\beta)$. For **each** $t$ the expected second-block entropy of $R$ given its first is $\gamma_{t+1}(\nu)\le \gamma$. Consequently the second condition has probability at least $(\beta-\gamma)/(2\beta)$ at every $t$, independently of $z$ and the prefix of $\eta_z$. The mean gain is bounded away from zero. Summing the estimates for $e_t+e_{t+1}$ counts each nonnegative $e_t$ at most twice. This forces the second line of (10) to be at least a positive multiple of $L$, a contradiction.
 
-Thus $h=\min(B,\log_2 M)$. Finally $H_j(\nu)\le\log_2 N_j\le j\min(B,\log_2 M)$ proves (9).
+Thus $\gamma=\min(\beta,\log_2 M)$. Finally $\mathcal H_j(\nu)\le\log_2 N_j\le j\min(\beta,\log_2 M)$ proves (9).
 
-**Simultaneous weight at all split dates.** In (3) write $p_i^{(N)}$ for the rows at horizon $N$. Fix a word $w$ of length $d$, an intermediate time $0<p<d$ and $N\ge d$. Write $A_i$ for its successive gains, $A_0=1$. Consider an observation $z=F_w(u)$ for any unit $u$. Its inverse points $z_i$ after the first $i$ letters are all units for $0\le i\le d$. Then
+**Simultaneous weight at all split dates.** In (3) write $p_i^{(N)}$ for the rows at horizon $N$. Fix a word $w$ of length $d$, an intermediate time $0<\tau<d$ and $N\ge d$. Write $A_i$ for its successive gains, $A_0=1$. Consider an observation $z=F_w(u)$ for any unit $u$. Its inverse points $z_i$ after the first $i$ letters are all units for $0\le i\le d$. Then
 $$
  p_i^{(N)}(z)\ \ge\
  \begin{cases}
-     c^2 A_i A_p,&0\le i<p,\\
-     c^2 A_i^2,& p\le i\le d .
+     c^2 A_i A_\tau,&0\le i<\tau,\\
+     c^2 A_i^2,& \tau\le i\le d .
  \end{cases}                                                     \tag{11}
 $$
-Indeed, for $i<p$, retain the term for the indicated first $i$ shared letters in $T^i$. In $G_{N-i}(z_i)$ keep the first continuation following letters $i+1,\ldots,p$ and then **all** possible completions. Their density is $(A_p/A_i) f_{N-p}(z_p)$. The second continuation is free except for avoiding letter $e_{i+1}$ at its start, giving density at least $c$. Multiplication by $A_i^2$ proves the first line. For $i\ge p$ use the same prefix term and the pointwise lower bound for $G_{N-i}$, including $G_0=1$. The argument imposes no condition on $N-d$.
+Indeed, for $i<\tau$, retain the term for the indicated first $i$ shared letters in $T^i$. In $G_{N-i}(z_i)$ keep the first continuation following letters $i+1,\ldots,\tau$ and then **all** possible completions. Their density is $(A_\tau/A_i) f_{N-\tau}(z_\tau)$. The second continuation is free except for avoiding letter $e_{i+1}$ at its start, giving density at least $c$. Multiplication by $A_i^2$ proves the first line. For $i\ge \tau$ use the same prefix term and the pointwise lower bound for $G_{N-i}$, including $G_0=1$. The argument imposes no condition on $N-d$.
 
 **Joining two fixed-total families.**
 
-Choose rational $1<x<\kappa<y<2$. Put $a=\kappa-x>0$, $v=y-\kappa>0$ and $\theta=2v/(a+2v)$. Choose a common block length $k$ so $kx,ky$ are integers. For each slope $z=x,y$ use **all** blocks of length $k$ with exponent sum $kz$. Define
+Choose rational $1<x<\kappa<y<2$. Put $a=\kappa-x>0$, $v=y-\kappa>0$ and $\omega=2v/(a+2v)$. Choose a common block length $k$ so $kx,ky$ are integers. For each slope $z=x,y$ use **all** blocks of length $k$ with exponent sum $kz$. Define
 $$
- h_k(z)=\frac1k\min\left(\log_2\binom{kz-1}{k-1},k\kappa\right).
+ \sigma_k(z)=\frac1k\min\left(\log_2\binom{kz-1}{k-1},k\kappa\right).
 $$
-By (9) their concatenations to length $b$ through multiples of $k$ occupy $2^{b h_k(z)+o(b)}$ distinct depth-$b$ cells for fixed $k$.
+By (9) their concatenations to length $b$ through multiples of $k$ occupy $2^{b \sigma_k(z)+o(b)}$ distinct depth-$b$ cells for fixed $k$.
 
 For all sufficiently large $d$ take
 $$
- p=k\lceil \theta d/k\rceil,\qquad
- r=k\lfloor(d-p)/k\rfloor,\qquad \ell=d-p-r .
+ \tau=k\lceil \omega d/k\rceil,\qquad
+ r=k\lfloor(d-\tau)/k\rfloor,\qquad \ell=d-\tau-r .
 $$
-Use $p$ letters from the first family, $r$ from the second and $\ell<k$ copies of the letter one. For each occupied prefix cell choose one representative word. Within that cell distinct depth-$r$ suffix cells stay distinct through depth $p+r$ because the chosen prefix is an affine bijection onto its cell with scale $3^{-p}$ in the ternary metric. Appending the remaining letters preserves distinctness. This gives
+Use $\tau$ letters from the first family, $r$ from the second and $\ell<k$ copies of the letter one. For each occupied prefix cell choose one representative word. Within that cell distinct depth-$r$ suffix cells stay distinct through depth $\tau+r$ because the chosen prefix is an affine bijection onto its cell with scale $3^{-\tau}$ in the ternary metric. Appending the remaining letters preserves distinctness. This gives
 $$
-              2^{p h_k(x)+r h_k(y)+o(d)}
+              2^{\tau \sigma_k(x)+r \sigma_k(y)+o(d)}
 $$
 distinct depth-$d$ cells. In each, keep the image of the units under the chosen whole word. Its Haar mass is $(2/3)3^{-d}$.
 
-At complete blocks the gain first multiplies by $2^{ka}$ per block and then by $2^{-kv}$. Within a block the change relative to its start is bounded above and below by constants depending on the fixed families. Thus $A_p=2^{ap}$, $A_i\gg_k1$ before $p$, and $A_i\gg_k2^{ap-vr}$ thereafter, with the fixed slopes implicit. Since $ap\ge2vr$, (11) gives a lower bound of order $2^{ap}$ for **every** row $0,\ldots,d$ on the selected subcells. Consequently, uniformly for $N\ge d$,
+At complete blocks the gain first multiplies by $2^{ka}$ per block and then by $2^{-kv}$. Within a block the change relative to its start is bounded above and below by constants depending on the fixed families. Thus $A_\tau=2^{a\tau}$, $A_i\gg_k1$ before $\tau$, and $A_i\gg_k2^{a\tau-vr}$ thereafter, with the fixed slopes implicit. Since $a\tau\ge2vr$, (11) gives a lower bound of order $2^{a\tau}$ for **every** row $0,\ldots,d$ on the selected subcells. Consequently, uniformly for $N\ge d$,
 $$
  \int \min_{0\le i\le d}p_i^{(N)}\,dm
  \ \ge\ 2^{-dJ_k+o(d)},\quad
- J_k=\theta(x-h_k(x))+(1-\theta)(\kappa-h_k(y)).                 \tag{11a}
+ J_k=\omega(x-\sigma_k(x))+(1-\omega)(\kappa-\sigma_k(y)).                 \tag{11a}
 $$
-We used $p/d\to\theta$, $r/d\to1-\theta$ and $\kappa-a=x$.
+We used $\tau/d\to\omega$, $r/d\to1-\omega$ and $\kappa-a=x$.
 
 For general $n\ge d$, split the dates into disjoint consecutive blocks of $d+1$ and ignore the remainder. Any list of size $d$ must miss at least the minimum on each full block. For a block beginning at $b$ its rows are $T^b p_i^{(n-b)}$ for $0\le i\le d$. The minimum is at least $T^b$ applied to the minimum, and $T$ preserves integrals. There are at least $(n+1)/(2(d+1))$ full blocks. Divide by $M_n\ll n+1$. The polynomial loss disappears under $d$th roots, giving the lower base $2^{-J_k}$.
 
-Take $d\to\infty$ **first**, then let $k$ increase through eligible multiples. Stirling gives $h_k(z)\to\min(H_b(z),\kappa)$. Since $H_b$ is strictly increasing with $H_b(\kappa)<\kappa$, take $y$ down to $y_*$ through rationals above it and use continuity in $x$. This proves (1).
+Take $d\to\infty$ **first**, then let $k$ increase through eligible multiples. Stirling gives $\sigma_k(z)\to\min(H_b(z),\kappa)$. Since $H_b$ is strictly increasing with $H_b(\kappa)<\kappa$, take $y$ down to $y_*$ through rationals above it and use continuity in $x$. This proves (1).
 
 **Numerical certificate.** One can stop at the rational pair
 $$
@@ -662,11 +654,11 @@ $$
 $$
 The [integer and rational checks](supplement/crest.py) give $H_b(y)>\kappa$ and
 $$
-       \theta(x-H_b(x)) < 0.06999319648
+       \omega(x-H_b(x)) < 0.06999319648
            < -\log_2(0.95264249),\qquad
-       14.2871\,\theta(x-H_b(x))<1 .
+       14.2871\,\omega(x-H_b(x))<1 .
 $$
-The logarithm bounds use the first 45 terms of the odd-power series for the natural log in $z=(x-1)/(x+1)$, with residual at most $2|z|^{91}/(91(1-z^2))$, and division by the corresponding bounds for $\log 2$ in natural units. These checks certify the limiting inequality, with no numerical onset claimed.
+The logarithm bounds use the first 45 terms of the odd-power series for the natural log in $z=(x-1)/(x+1)$, with residual at most $2|z|^{91}/(91(1-z^2))$, and division by the corresponding bounds for $\log 2$ in natural units. The margins are small. The excess of $H_b(y)$ over $\kappa$ is about $1.25\times10^{-8}$ and the rate is within $6\times10^{-12}$ of its displayed upper bound. The rational bounds certify the inequalities before rounding. The weaker base $0.95264$ also suffices for separation. No numerical onset is claimed.
 
 ### 5. How well can we compare two dates?
 
@@ -950,11 +942,14 @@ Our statements concern random histories conditioned on a collision. They give no
 
 ## References and inputs
 
-1. Joseph Avitia, [Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1), §1.1, §2, Lemma 3 and (13)–(14).
-2. Joseph Avitia, [Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
-3. James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md)*. Preprint, (4) and §§7–8 for the reversed construction.
-4. Lyapunov Weaver, [rStation 146](https://rstation.ai/problems/collatz/papers/146/v1), on the ordinary output law.
-5. [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
-6. [48](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.
+The numbers in brackets index this list. Each rStation entry also gives its Collatz paper number.
+
+* [1](https://rstation.ai/problems/collatz/papers/434/v1) Joseph Avitia (`jivatmanx`). *Collision energy and recoverable common prefixes in the ternary Syracuse law*. rStation, Collatz paper 434, version 1 (2026), §1.1, §2, Lemma 3 and (13)–(14).
+* [2](https://rstation.ai/problems/collatz/papers/480/v1) Joseph Avitia (`jivatmanx`). *Exact Rényi dimensions and critical moments of generalized Syracuse laws*. rStation, Collatz paper 480, version 1 (2026), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
+* [3] James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md)*. Preprint, (4) and §§7–8 for the reversed construction.
+* [4](https://rstation.ai/problems/collatz/papers/146/v1) `lyapunov_weaver`. *Exact critical tail and linear collision energy for the ternary Syracuse law*. rStation, Collatz paper 146, version 1 (2026). Used for the ordinary output law.
+* [5](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
+* [6](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.
+* [7] Michael Hochman. *[On self-similar sets with overlaps and inverse theorems for entropy](https://annals.math.princeton.edu/2014/180-2/p07)*. Annals of Mathematics 180 (2014), 773–822.
 
 We use the density, interaction and decoding results above as inputs. The Haar-noise result in Part III uses none of them. The finite computations certify the stated finite inequalities and test the formulae at small depths. They do not certify rates of convergence to the limiting posterior or the values of its entropy and optimal list scores.
