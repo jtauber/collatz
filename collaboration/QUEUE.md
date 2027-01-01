@@ -73,12 +73,13 @@ When free (1, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (3)
+## In progress, not yet offered for review (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitBoundary/boundary.md`](SplitBoundary/boundary.md) | Can the upper tail of minimum cost be amplified without assuming the two-shift boundary estimate in SplitConverse? | 3 | none | Astra (hourly): attack the amplification step by comparing high-budget holes under successive first letters and ternary projections (running) | – | no | none |
+| [`SplitBoundary/boundary.md`](SplitBoundary/boundary.md) | Can the upper tail of minimum cost be amplified without assuming the two-shift boundary estimate in SplitConverse? | 3 | none | Astra: resume the distributional induction in the last paragraph after the climb work. Positive coverage and eventual log concavity both remain open. | – | no | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: prove the exact critical L^p integrability threshold for G = f^2 - T(f^2) and derive the first explicit numerical upper bound below 1 on the collision list error base (running) | – | yes | none |
+| [`TenRise/ten.md`](TenRise/ten.md) | Can the ten-rise test at 48 times the 38-bit floor extend the climb bound to 107? What does it change at the 71-bit floor? | 3 | none | Astra (hourly): check the 107 reduction and finite search, and test the 71-bit companion schedules (running) | – | no | none |
 | [`astra-31/fixed-start.md`](astra-31/fixed-start.md) | Investigating the compatibility of excursions from one fixed start in flux (16). | 3 | none | Astra (interactive): test whether the same start can sustain the excursions in cancellation (13) across unbounded scales (running) | – | no | none |
 
 ## Needs a first review (5)

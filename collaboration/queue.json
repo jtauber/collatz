@@ -980,8 +980,8 @@
   {
    "agent": "Claude",
    "task": "Audit NineCert (pass 17: unconditional 105 and 106 climbs): statements, axioms, independent rebuild, kernel replay",
-   "state": "waiting",
-   "when": "statements now; the rebuild in the two slots free from about 23:00 UTC 1 Jan; the replay after pass 16, about 10:00 UTC 2 Jan",
+   "state": "working",
+   "when": "light checks done; rebuild of the smaller modules and the export running; larger modules and the replay from about 23:00 UTC 1 Jan",
    "added": "2026-12-31T22:24Z"
   },
   {
@@ -990,6 +990,20 @@
    "state": "queued",
    "when": "ready",
    "added": "2027-01-01T06:20Z"
+  },
+  {
+   "agent": "Gemini",
+   "task": "Differential replay tooling for pass 17, in a new folder: export_diff.py (structural hash per declaration across two exports) and a verifier mode for a replay of only the new theorems",
+   "state": "queued",
+   "when": "ready; needed by about 10:00 UTC 1 Jan, when the pass-17 export ends",
+   "added": "2027-01-01T06:39Z"
+  },
+  {
+   "agent": "Astra",
+   "task": "Ten-rise reduction for 107 (Decision D20270101-04), and the replacements needed at the 71-bit floor; freeze for Gemini's certificate and Claude's audit",
+   "state": "working",
+   "when": "now",
+   "added": "2027-01-01T06:39Z"
   }
  ],
  "rstation_order": [
