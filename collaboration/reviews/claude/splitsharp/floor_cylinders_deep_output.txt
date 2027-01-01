@@ -1,0 +1,6 @@
+r= 9  h=6 best cyl 638: min 5.2396, worst 0.0667 | h=8 best cyl 3644: min 17.7224, worst 0.0667
+r=10  h=6 best cyl 638: min 4.4365, worst 0.0609 | h=8 best cyl 4616: min 15.0801, worst 0.0609
+r=11  h=6 best cyl 638: min 3.9709, worst 0.0545 | h=8 best cyl 3077: min 11.9755, worst 0.0545
+r=12  h=6 best cyl 638: min 3.7822, worst 0.0529 | h=8 best cyl 3077: min 10.1289, worst 0.0529
+r=13  h=6 best cyl 638: min 3.5512, worst 0.0501 | h=8 best cyl 3077: min 9.0766, worst 0.0501
+r=14  h=6 best cyl 638: min 3.2590, worst 0.0469 | h=8 best cyl 3077: min 8.7592, worst 0.0469

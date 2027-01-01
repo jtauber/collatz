@@ -1,0 +1,9 @@
+r= 5  h=2 best cyl 2: min 0.8643, worst 0.1080 | h=3 best cyl 17: min 1.8282, worst 0.1080 | h=4 best cyl 71: min 3.3922, worst 0.1080
+r= 6  h=2 best cyl 2: min 0.7231, worst 0.0904 | h=3 best cyl 20: min 1.4067, worst 0.0904 | h=4 best cyl 26: min 2.8194, worst 0.0904
+r= 7  h=2 best cyl 2: min 0.6168, worst 0.0771 | h=3 best cyl 17: min 1.1934, worst 0.0771 | h=4 best cyl 71: min 2.2027, worst 0.0771
+r= 8  h=2 best cyl 2: min 0.6005, worst 0.0751 | h=3 best cyl 20: min 1.0342, worst 0.0751 | h=4 best cyl 71: min 1.8683, worst 0.0751
+r= 9  h=2 best cyl 2: min 0.5333, worst 0.0667 | h=3 best cyl 17: min 1.0031, worst 0.0667 | h=4 best cyl 71: min 1.6446, worst 0.0667
+r=10  h=2 best cyl 2: min 0.4870, worst 0.0609 | h=3 best cyl 20: min 0.8829, worst 0.0609 | h=4 best cyl 71: min 1.5835, worst 0.0609
+r=11  h=2 best cyl 2: min 0.4356, worst 0.0545 | h=3 best cyl 17: min 0.8129, worst 0.0545 | h=4 best cyl 71: min 1.3973, worst 0.0545
+r=12  h=2 best cyl 2: min 0.4233, worst 0.0529 | h=3 best cyl 20: min 0.7441, worst 0.0529 | h=4 best cyl 71: min 1.2932, worst 0.0529
+r=13  h=2 best cyl 2: min 0.4008, worst 0.0501 | h=3 best cyl 20: min 0.7191, worst 0.0501 | h=4 best cyl 71: min 1.2130, worst 0.0501

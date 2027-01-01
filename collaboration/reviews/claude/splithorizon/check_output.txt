@@ -1,0 +1,7 @@
+(6) Pi_h G_{h+r} <= M_r G_h on every cell, h+r <= 5: True
+(4) min f_{h+r}/f_h = 0.108034, min G_{h+r}/G_h = 0.009598 over h>=1, h+r<=5
+    G_r >= b on units: min over r=1..5 = 0.003839
+L=1: Pi_L(T^L 1_units) / t_L = 2/3 on all cells with t_L>0: True
+L=2: Pi_L(T^L 1_units) / t_L = 2/3 on all cells with t_L>0: True
+L=3: Pi_L(T^L 1_units) / t_L = 2/3 on all cells with t_L>0: True
+L=4: Pi_L(T^L 1_units) / t_L = 2/3 on all cells with t_L>0: True

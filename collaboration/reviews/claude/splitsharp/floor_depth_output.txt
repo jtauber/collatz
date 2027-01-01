@@ -1,0 +1,12 @@
+r= 1  min f_r on units 1.000000 (at y=1)  min G_r on units 0.400000  mean f on units 1.500
+r= 2  min f_r on units 0.285714 (at y=7)  min G_r on units 0.037677  mean f on units 1.500
+r= 3  min f_r on units 0.164590 (at y=25)  min G_r on units 0.012729  mean f on units 1.500
+r= 4  min f_r on units 0.144916 (at y=34)  min G_r on units 0.005497  mean f on units 1.500
+r= 5  min f_r on units 0.108034 (at y=79)  min G_r on units 0.003839  mean f on units 1.500
+r= 6  min f_r on units 0.090393 (at y=565)  min G_r on units 0.003092  mean f on units 1.500
+r= 7  min f_r on units 0.077101 (at y=2023)  min G_r on units 0.002617  mean f on units 1.500
+r= 8  min f_r on units 0.075067 (at y=2023)  min G_r on units 0.001837  mean f on units 1.500
+r= 9  min f_r on units 0.066664 (at y=14902)  min G_r on units 0.001623  mean f on units 1.500
+r=10  min f_r on units 0.060876 (at y=34585)  min G_r on units 0.001348  mean f on units 1.500
+r=11  min f_r on units 0.054456 (at y=87316)  min G_r on units 0.001255  mean f on units 1.500
+r=12  min f_r on units 0.052915 (at y=441610)  min G_r on units 0.001073  mean f on units 1.500

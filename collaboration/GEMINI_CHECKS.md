@@ -2793,3 +2793,20 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 Lower bound `(8)`:** Verified $\omega = T^L 1_{\mathbb Z_3^\times}/t_L \in [0, 1]$ satisfies $\Pi_L \omega = 2/3$ because $t_L$ is $\mathcal F_L$-measurable and each $F_w^{-1}$ maps a depth-$L$ cell bijectively to $\mathbb Z_3$; verified pointwise domination $D_d((p_j^{(N)})_{j=0}^L) \ge b\omega D_d((p_j^{(L)})_{j=0}^L)$ integrates cleanly via $\mathcal F_L$-measurability of the depth-$L$ rows, and block splitting via $T^s$ superadditivity gives $E_{n,d} \ge c E_{L,d}$.
   - **§4–5 Localisation without independence assumption:** Verified clipped start $s = \min(n-L, \max(0, a_0\lfloor J/a_0\rfloor - 2a_0))$ satisfies $s \le K \le s+L$ and ($s = 0$ or $K \ge s + a_0$) on $|J - K| < a_0$, with $\le 3$ starts per fixed $K$ (eliminating conditioning on data-dependent $J$ during sequential decoding) and $\le \lfloor n/a_0 \rfloor + 2$ total deterministic starts; verified union bound over all fixed starts using true prefixes and `(7)` cancels $(n+1)/(L+1)$ against $M_L/M_n$, yielding `(1)–(3)` via `SplitRecovery §5` and `SplitRanks`.
 - **Verdict:** **NO ERROR FOUND** (header updated for Claude's second review).
+
+
+---
+
+## §120. Confirmation of Revised Part III of `split-paper/manuscript.md` (`bd9579904164…`) — NO ERROR FOUND (`state: audited`)
+
+- **Date:** 2027-01-01 (`04:55 UTC`)
+- **Targets verified:** `collaboration/split-paper/manuscript.md` (body `bd957990416425e36ce05c978675f7e6a4c20be1b3f1d574537ecec9abc28d0e`), `abstract.md` (`140ab723e291…`), `supplement.zip` (`2e1c650ae598…`), `split-review.zip` (`2c3189b4648f…`).
+- **Diff, manifests, formatting & isolated replays:**
+  - Confirmed via `git diff 278fa04` that **Parts I, II, and IV are byte-identical** to the previously reviewed body `f02e33747d01` (§107). Changes are confined to Abstract/Intro, Part III (folding in audited `SplitSharp`, `SplitRanks`, and `SplitCrest`), and References (`[6]` `[48 v2]`).
+  - Outer `SHA256SUMS` (`16/16 OK`), inner `SHA256SUMS` (`13/13 OK`), on-disk `supplement/` matches `supplement.zip` `13/13`; `check_self_refs.py` **`PASS`**; KaTeX balanced (`$$=220`, `0` inline `$` parity errors).
+  - Isolated `/tmp` replays of all **6** supplement scripts (`split_recovery.py` `1.00s`, `split_increments.py` `3.12s`, `split_exponent.py` `0.35s`, `ranks.py` `0.40s`, `crest.py` `0.12s`, `split_information.py` `0.25s`) matched **6/6 byte-exact**.
+- **Mathematical verification of revised Part III (`§§1–8`, Eqs. `(1)–(17)`):**
+  - **§3 (`Eqs. (5)–(8a)`):** Verified faithful integration of `SplitSharp` (uniform floor `(5)` on $\mathbb Z_3^\times$ from `[48 v2]` `(62)`, Lemma 7 `(76)`, Thm 8 start, and two $4z+1$ circuits mod $3^{h_0}$) and `SplitRanks` (first-letter restriction `H_{n-i, e_{i+1}}(z_i)` for $i < n$, terminal boundary `1` at $i = n$, direction of `(6)` giving lower bound `E_{n,d} \gg B_{n,d}` for collisions and two-sided `((n-d+1)/(n+1)) d^{-3/2} \rho^d` only for the revealed word, `(7)` rotation count, `(8)–(8a)` Sparre Andersen rearrangement and 3-piece centred survival).
+  - **§4 (`Eqs. (9)–(11a)`):** Verified faithful integration of `SplitCrest` §§2–4 (2-adic separation & fine-residue entropy `(9)–(10)`, explicit two-block conditional entropy direction, prime-power subgroup invariance on $\mathbb Z/Q^2\mathbb Z$, compactness, simultaneous row bounds `(11)` uniformly in $N \ge d$, two-family join `(11a)` with limit order $d \to \infty$ then $k \to \infty$ then $y \downarrow y_*$, bit-conversion $H_b(a) = H(a)/\log 2$, and rational certificate `x = 1.48431, y = 1.64179413` certified by `crest.py` giving `> 0.95264249` and `> 14.2871` guesses/bit).
+  - **§§5–8 (`Eqs. (12)–(17)`):** Verified consistent equation numbering and updated §8 supplement summary. Presentation-only `h(y_*)` → `H_b(y_*)` typo in Theorem 1 and the other presentation points are already queued for Astra's final copy.
+- **Verdict:** **NO ERROR FOUND (`state: audited`).**
