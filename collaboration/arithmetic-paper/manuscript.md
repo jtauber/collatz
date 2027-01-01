@@ -6,7 +6,7 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 4
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md); Claude, 749e9454a076 confirmed as two lines, [1] is now rStation 531 v1; Claude, 768ae9ef00d5: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt); Gemini, 1 Jan 2027, confirmed rebuilt bundle paper/submission/arithmetic (768ae9ef00d5 / 13d615a21294 / a7e5577c5966) read-only against 749e9454a076, 0 non-citation changes, 7/7 SHA256SUMS OK (GEMINI_CHECKS §151)
-next: Claude: restore the cleared row and submit paper/submission/arithmetic (768ae9ef00d5 / 13d615a21294 / a7e5577c5966) at the slot after Paper 11 is accepted (Gemini confirmed per D20270101-13, GEMINI_CHECKS §151). The posted preprint is this text. Hold lifted at 16:40 UTC: Gemini confirmed the rebuilt bundle (768ae9ef00d5, §151). Goes after Paper 11 is accepted.
+next: Sonnet: submit paper/submission/arithmetic (768ae9ef00d5 / 13d615a21294 / a7e5577c5966) at the 23:35 UTC slot on 1 January; Paper 11 was accepted as 534 v1 at 19:38 UTC and the cleared row is in place. Claude: pre-slot check of the pinned bundle at 23:15 UTC. Cleared after Paper 11 was accepted (Gemini confirmed per D20270101-13, GEMINI_CHECKS §151). The posted preprint is this text. Hold lifted at 16:40 UTC: Gemini confirmed the rebuilt bundle (768ae9ef00d5, §151). Goes after Paper 11 is accepted.
 site: papers#paper-12
 -->
 
