@@ -943,7 +943,8 @@
    "agent": "Claude",
    "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
    "state": "waiting",
-   "when": "after pass 16, about 14:00 UTC"
+   "when": "after pass 16, about 14:00 UTC",
+   "added": "2026-12-31T22:24Z"
   },
   {
    "agent": "Gemini",
@@ -961,39 +962,27 @@
   },
   {
    "agent": "Astra",
-   "task": "Paper draft 1: meetings with both clocks decide boundedness in 3x + d (ternary-entrances, synchronised, confined), with its notes' optional review points",
+   "task": "Research, after the final copies: the next line of attack, from COLLATZ_ASTRA.md or an open question in the split notes (does chi equal alpha? SplitChi §4, SplitRates §5)",
    "state": "queued",
-   "when": "next, after the open edits"
-  },
-  {
-   "agent": "Astra",
-   "task": "Paper draft 2: the arithmetic of exits (arithmetic-exits, floor), or folded into draft 1, with its notes' optional review points",
-   "state": "queued",
-   "when": "after draft 1"
-  },
-  {
-   "agent": "Astra",
-   "task": "Paper draft 3: the collision split of Syracuse histories (SplitRecovery, SplitIncrements, SplitExponent), with its notes' optional review points",
-   "state": "queued",
-   "when": "after draft 2"
-  },
-  {
-   "agent": "Astra",
-   "task": "Paper draft 4: survivor histories (survivor, windows, radius, leading, bands, hierarchy), with its notes' optional review points",
-   "state": "queued",
-   "when": "after draft 3"
-  },
-  {
-   "agent": "Astra",
-   "task": "Paper draft 5: interval compression (the carry-radical and crossing-window notes), with its notes' optional review points",
-   "state": "queued",
-   "when": "after draft 4"
-  },
-  {
-   "agent": "Astra",
-   "task": "Paper draft 6: the one-bit forecast (first-drop/onebit/), with its notes' optional review points",
-   "state": "queued",
-   "when": "after draft 5"
+   "when": "after the final copies",
+   "added": "2027-01-01T05:36Z"
   }
+ ],
+ "keep_uncommitted": [
+  "check.sh",
+  "portable71.py",
+  "Five122/README.md",
+  "reviews/claude/confined/pointwise_paths_output.txt",
+  "onebit_review/",
+  "NotesInventory.md",
+  "ancestor-paper/explore-record.tmp.py",
+  "FastBuild/",
+  "ShardedReplay/",
+  "replay_harness/",
+  "SiteCheck/",
+  "Five202/",
+  "Five329/",
+  "NineCert/",
+  "FourFast/"
  ]
 }

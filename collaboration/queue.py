@@ -35,7 +35,9 @@ cards being worked on), the rStation submissions it has scheduled, and tasks tha
 kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
 Under those it lists what each agent finished in the last RECENT_HOURS, from its own LOG.md rows (the
 bold headline of each, timed by the commit that added the row), so quick work such as a review
-that never shows as running still appears. An agent with nothing running is flagged Idle, with when it
+that never shows as running still appears. Queued tasks older than STALE_HOURS (by their "added" time)
+are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
+except the paths queue.json lists under "keep_uncommitted". An agent with nothing running is flagged Idle, with when it
 last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
 else its first queued task, else its first "When free" item; with none of those it is flagged as
 needing a task. An agent seen in the last IDLE_GRACE minutes (a LOG row, or an edit to its notes, checks
@@ -326,6 +328,24 @@ def agent_activity(changed: set[str], now: float) -> dict[str, list[tuple[str, s
 
 
 IDLE_GRACE = 20  # minutes: an agent active this recently is "between tasks", not idle
+STALE_HOURS = 4  # a queued task older than this is flagged as stale
+ARRIVAL_MINUTES = 10  # others' uncommitted files older than this are flagged for Claude to commit
+
+
+def uncommitted_arrivals(changed: set[str], keep: list[str], now: float) -> list[tuple[str, float]]:
+    """Files other agents have changed that are still uncommitted after ARRIVAL_MINUTES (Claude commits
+    notes on arrival). Claude's own review files, the board's outputs and the paths queue.json lists
+    under keep_uncommitted (left uncommitted on purpose) are ignored. Returns (file, age in minutes)."""
+    out = []
+    for f in sorted(changed):
+        if f.startswith(("reviews/claude/", "__pycache__/")) or "/__pycache__/" in f or f in ("QUEUE.md", "queue.html", "queue-stamp.js"):
+            continue
+        if any(f == k or f.startswith(k.rstrip("/") + "/") for k in keep):
+            continue
+        q = HERE / f
+        if q.is_file() and (age := (now - q.stat().st_mtime) / 60) >= ARRIVAL_MINUTES:
+            out.append((f, age))
+    return out
 
 
 def last_active(entries: list[dict], done: dict) -> dict[str, float]:
@@ -537,10 +557,11 @@ def main() -> None:
     idle: dict[str, str] = {}
     page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
                                                            agent_activity(untracked | edited, time.time()),
-                                                           last_active(entries, recent_log(time.time()))))
+                                                           last_active(entries, recent_log(time.time())),
+                                                           uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time())))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
-    stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
+    stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago|oldest \d+ min|\d+ min:", "", page).encode()).hexdigest()[:16]
     page = page.replace("<body>", f'<body data-stamp="{stamp}">', 1)
     old = (HERE / "queue.html").read_text(encoding="utf-8") if (HERE / "queue.html").exists() else ""
     if f'data-stamp="{stamp}"' not in old:
@@ -854,7 +875,7 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
 
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
             waits: dict | None = None, spares: dict | None = None, idle: dict | None = None,
-            loose: dict | None = None, active: dict | None = None) -> str:
+            loose: dict | None = None, active: dict | None = None, arrivals: list | None = None) -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
@@ -879,11 +900,25 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                           for what, when in subs)
         later["Claude"].append((f"rStation: Paper {line}",
                                 "; ".join(f"{w}: {when}" for w, when in subs), ""))
+    if arrivals:
+        oldest = max(age for _, age in arrivals)
+        names = ", ".join(f for f, _ in arrivals[:6]) + (f" and {len(arrivals) - 6} more" if len(arrivals) > 6 else "")
+        later["Claude"].insert(0, (f"Commit on arrival: {len(arrivals)} file{'s' if len(arrivals) > 1 else ''}",
+                                   f"Uncommitted changes by other agents, oldest {round(oldest)} min: {names}",
+                                   f"oldest {round(oldest)} min"))
     for t in tasks:
         if t.get("state") in ("queued", "waiting", "scheduled") and t.get("agent") in AGENTS:
             since = f", queued since {t['added']}" if t.get("added") else ""
+            when = t.get("when", "")
+            if t.get("added"):
+                try:
+                    hours = (time.time() - datetime.strptime(t["added"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp()) / 3600
+                except ValueError:
+                    hours = 0
+                if hours >= STALE_HOURS and t.get("state") == "queued":  # waiting or scheduled tasks wait by design
+                    when = (when + " · " if when else "") + f"STALE: queued {int(hours)} h"
             later[t["agent"]].append((t["task"], f"{t['task']} ({t['state']}{', ' + t['when'] if t.get('when') else ''}{since})",
-                                      t.get("when", "")))
+                                      when))
     cols = []
     for a in ("Claude", "Astra", "Gemini", "James"):
         if a == "James" and not now[a] and not later[a] and not done.get(a):
