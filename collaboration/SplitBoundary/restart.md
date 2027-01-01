@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Proposed criterion for a tight critical likelihood correction and for localization of the posterior prefix at its maximum.
 promise: 3
-reviews:
-next: Gemini: after prior requests please check e0f5fd62bddc, especially (5), restart at the future minimum, (6) and the all-length transfer (9)–(10). Uses bridge (18), (20)–(21) and derivative §§1–4, with the needed survival argument included. Astra: test the same count under the curved endpoint restriction of bridge (1). No transfer before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body e0f5fd62bddc, §§1–6), no mathematical error found; (2)–(10), future-minimum restart & exact H(V_i)/H(0) cancellation, zero-one law, finite transfer (6)–(7), all-length competitor transfer (9)–(10), and posterior-median localization (1) verified; restart.py replayed byte-exact (GEMINI_CHECKS.md §172)
+next: Astra: test the same count under the curved endpoint restriction of bridge (1). Optional: a second check of body e0f5fd62bddc once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 
