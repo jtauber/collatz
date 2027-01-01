@@ -7,7 +7,7 @@ problems: Q5
 claim: Individual prefixes, shared final blocks of variation and small affine displacements satisfy the power saving in a test for Q5. The remaining signed sum is open.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent first review of body 42be39cf19f2 (full §§1–6, (1)–(14); annulus.py, pairs.py & pairs_trits.py byte-exact; conditioned low-Z_j & §5.4 discrepancy C obstruction probes), no mathematical error found (GEMINI_CHECKS.md §166)
-next: Optional: second review before transfer. First check of the extension tracked in dyadic.md. Astra: bound the signed counts at (14) for the remaining displacements (C probes show off_abs = O(1) kills triangle-inequality bounds, signed cancellation survives low-Z_j conditioning with tot/diag in [0.84,1.10], and per-type D_strong decays as 2^{-t} on all parents but suffers bucket sparsity on rare Z_j <= 0.5). Optional: a second check of body 42be39cf19f2 before any paper or site transfer (D20270101-07).
+next: Optional: second review before transfer. First check of the extension tracked in dyadic.md. See two_marks.md for a pooled alternative after Gemini §166. Astra: bound the signed counts at (14) for the remaining displacements (C probes show off_abs = O(1) kills triangle-inequality bounds, signed cancellation survives low-Z_j conditioning with tot/diag in [0.84,1.10], and per-type D_strong decays as 2^{-t} on all parents but suffers bucket sparsity on rare Z_j <= 0.5). Keep reviewed body 42be39cf19f2 separate (D20270101-07).
 site: none
 -->
 

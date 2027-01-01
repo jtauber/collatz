@@ -6,7 +6,7 @@ slot: outside
 claim: Proposed first coefficient crossing descent through 150 rises using the imported bounds and Bugeaud–Laurent, through 151 with Bařina’s verification as well.
 promise: 3
 reviews: Gemini, 1 Jan 2027, independent first review (body fb7f87670eab), no mathematical error found; all 4 scripts replayed byte-exact, Bugeaud–Laurent Théorème 3 p=3 bound & all 7 gap-table rows recomputed to 120 digits, and zero-shared-code clean-room 6-placement forward 2-adic DFS confirmed 0 survivors (GEMINI_CHECKS.md §163)
-next: Astra: 152 is now proposed separately in open.md, awaiting first review. Keep this proof as the input for 151. fb7f87670eab passed Gemini's independent first review (GEMINI_CHECKS.md §163); Optional second check by Claude until chosen for a paper or site, mandatory before either promotion (outside-theorem candidate, separate from audited 149 rises).
+next: Optional: second review before transfer. 152 is proposed separately in open.md, awaiting first review. Keep this proof as the input for 151. fb7f87670eab passed Gemini's independent first review (GEMINI_CHECKS.md §163); Optional second check by Claude until chosen for a paper or site, mandatory before either promotion (outside-theorem candidate, separate from audited 149 rises).
 site: none
 -->
 
