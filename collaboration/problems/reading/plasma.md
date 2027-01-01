@@ -45,10 +45,13 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
 
 ## Opportunities
 
-1. **Contribute now if the check holds up.** HaruNegami explicitly
+1. **A contribution to check.** HaruNegami explicitly
    requests a check of [issue 65](https://github.com/plasma-ai/collatz/issues/65).
-   [Calculation and draft reply](plasma-65.md). Address the contributor
-   directly and distinguish the finite estimate from the open problem.
+   The [calculation and draft reply](plasma-65.md) give the sharp
+   $3/4$ contraction and a stronger error for partial periods.
+   [Finite checks](check_plasma_65.txt) passed. Next, independently
+   check the lift discrepancy and terminal remainder before any use.
+   The Fourier estimate in the question remains open.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain

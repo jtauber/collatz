@@ -287,6 +287,11 @@ the finite test at that resolution.
 
 ## Results others could use
 
+[Plasma AI watch](reading/plasma.md) under D20270101-20. Check for
+work to cite, opportunities to contribute and results that would help
+them. The first leads are [issue 65](reading/plasma-65.md) and
+[predicting the date as well as the odd count](../cutoff-paper/odd_lists.md).
+
 [Outside papers through rStation 533](reading/rstation-2027-01-01.md).
 The first follow-up was [first returns after Cheng 532](reading/returns-532.md).
 Using more ternary digits narrows the proposed uniform exponent range
