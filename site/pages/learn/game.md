@@ -47,7 +47,9 @@ Suppose some start never reaches 1. What could its trajectory do? There are only
 
 Why only these two? If the trajectory does not grow without limit, all its numbers stay below some ceiling. There are only finitely many whole numbers below the ceiling, so sooner or later one of them comes round again. Each step depends only on the current number, so once a number repeats, everything after it repeats too.
 
-This site is about the second possibility. No cycle other than $1 → 4 → 2 → 1$ has ever been found, and nobody has proved that none exists. But a great deal is known about how a cycle would have to look. In particular, it would have to be enormous. The rest of this tutorial explains how we know.
+This tutorial is about the second possibility. No cycle other than $1 → 4 → 2 → 1$ has ever been found, and nobody has proved that none exists. But a great deal is known about how a cycle would have to look. In particular, it would have to be enormous. The rest of this tutorial explains how we know.
+
+The site also studies a question that covers both possibilities: when does a trajectory first fall below the number it started from? If every trajectory does, the conjecture is true. [Lesson 10](../density/) introduces that question, and the [stopping times](../../stopping/) page has the results.
 
 <details class="try"><summary>Try it: a short trajectory</summary><p class="q">Follow 9 to 1. How many steps does it take, and how high does it go?</p><p><span class="label">Answer</span>$9 → 28 → 14 → 7$, and then it follows 7's trajectory above. So it takes 3 + 16 = 19 steps, and the highest number on the way is 52.</p></details>
 

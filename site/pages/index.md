@@ -12,20 +12,20 @@ Halve an even number, or triple an odd one and add 1: the Collatz conjecture say
 
 ## Status
 
-<span class="updated">31 December 2026.</span> A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
+<span class="updated">1 January 2027.</span> A **climb** is a maximal run of odd steps; a cycle with ${m}$ climbs is an ${m}$-cycle.
 
 <div class="status pairs">
 <div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">100</span><span class="note">in any nontrivial cycle, proved in Lean from Lean's own check of every ${n} < 2^(38)$. Next best in Lean: 90.</span></div>
 <div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">143</span><span class="note">proved in Lean, if every ${n} < 2^(71)$ reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every ${n} < 2^(38)$ reaches 1, in about 38 hours of computing.</span></div>
-<div class="tile"><span class="label">Papers accepted</span><span class="value">4</span><span class="note">on rStation, 31 December: one on cycles, two on stopping times, one on survivor histories. <a href="papers/">The papers</a></span></div>
+<div class="tile"><span class="label">Papers accepted</span><span class="value">11</span><span class="note">on rStation, on 31 December and 1 January. <a href="papers/">The papers</a></span></div>
 </div>
 
 <div class="threads">
 <a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 100 times, and 143 times given $2^(71)$, with every step checked by Lean's kernel. Given $2^(71)$, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
 <a class="thread stopping" href="stopping/"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Stopping times</span></a>
 <a class="thread lean" href="#the-lean-library"><span class="kicker">Lean library</span><b>Every proof checked by machine</b><span class="blurb">The cycle bounds, Lean's own check of every ${n} < 2^(38)$ and Terras's theorem are proved in Lean 4, from Lean's three standard axioms alone. The headline bounds were each rebuilt and audited by an agent other than their author.</span><span class="go">Below</span></a>
-<a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review, and so were Paper 3, also on stopping times, and Paper 4, which proves a hypothesis of Sharma's.</span><span class="go">Papers and proofs</span></a>
+<a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review, and so were Paper 3, also on stopping times, and Paper 4, which proves a hypothesis of Sharma's. Seven more have been accepted since.</span><span class="go">Papers and proofs</span></a>
 </div>
 
 How each number got here, and what moved it: the [status history](history/).
