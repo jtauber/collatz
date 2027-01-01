@@ -1,0 +1,26 @@
+section 4, small z, all matching u: paths checked=35395 failures=0
+section 4, depth switch caps: paths checked=68556 failures=0 depth counts={4: 13790, 5: 20488}
+section 4, random z<2^64: paths checked=3936 failures=0
+section 4, classes 4 and 6 get the same (k,s): True
+
+two exponents e in [2,7] with 2^e w mod 9 in {4,7} for every unit w mod 9: True
+m=15393162788863 d=0 sources/class=1 all exit at y with min m: True identical clock histograms: True odd counts=[40] (d+4+36, d+5+36) distinct clocks=1 same-label ordered pairs=1
+m=1441151880758558719 d=2 sources/class=4 all exit at y with min m: True identical clock histograms: True odd counts=[61] (d+4+55, d+5+55) distinct clocks=1 same-label ordered pairs=16
+m=851083777008698938993147903 d=5 sources/class=32 all exit at y with min m: True identical clock histograms: True odd counts=[92] (d+4+83, d+5+83) distinct clocks=1 same-label ordered pairs=1024
+
+section 5 last crossing: exiting b<A tested=371508 failures=0
+section 7 obstruction formula: steps tested=61 failures=0
+
+odd peaks of 1,3,5,7,9: {1: 1, 3: 5, 5: 5, 7: 17, 9: 17}  all < 2^20*3: True
+b=105553116266495 Y/b=1048576: m-b=52776558133248 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=105553116266495 Y/b=1572864: m-b=52776558133248 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=105553116266495 Y/b=221360928884512522239/105553116266495: m-b=52776558133248 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None
+b=105553116266495 Y/b=8388608: m-b=52776558133248 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None
+b=14636698788954111 Y/b=1048576: m-b=7318349394477056 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=14636698788954111 Y/b=1572864: m-b=7318349394477056 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=14636698788954111 Y/b=30695382138652691791871/14636698788954111: m-b=7318349394477056 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None
+b=14636698788954111 Y/b=8388608: m-b=7318349394477056 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None
+b=11529215046068469759 Y/b=1048576: m-b=5764607523034234880 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=11529215046068469759 Y/b=1572864: m-b=5764607523034234880 chain ok=True branch: 2^20 b<=Y<2^20 m (use section 4) pair shares exit and full label=True
+b=11529215046068469759 Y/b=24178516392292583492026367/11529215046068469759: m-b=5764607523034234880 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None
+b=11529215046068469759 Y/b=8388608: m-b=5764607523034234880 chain ok=True branch: Y>=2^20 m (use (10)) pair shares exit and full label=None

@@ -1,0 +1,21 @@
+Section 4 covers (range [v+1, 2k+13]):
+k=4 v=4 top=21 vectors=135 residues hit=54/54 full=True max over residues of least u_(k-1)=19
+k=4 v=6 top=21 vectors=105 residues hit=54/54 full=True max over residues of least u_(k-1)=21
+k=5 v=4 top=23 vectors=952 residues hit=162/162 full=True max over residues of least u_(k-1)=21
+k=5 v=6 top=23 vectors=680 residues hit=162/162 full=True max over residues of least u_(k-1)=23
+
+Least top of range that still gives a full cover:
+k=4 v=4 least full top=19 (stated top 21)
+k=4 v=6 least full top=21 (stated top 21)
+k=5 v=4 least full top=21 (stated top 23)
+k=5 v=6 least full top=23 (stated top 23)
+
+least s with 2^s > 81*2^18: 25  depth five gives s+2 = 27
+k=4: last valuation >= s - (2k+13) = 4
+k=5: last valuation >= s - (2k+13) = 4
+k=4: (1/16)*sum (3/2)^i = 65/128 = 0.507812 < 1: True
+k=5: (1/16)*sum (3/2)^i = 211/256 = 0.824219 < 1: True
+(3/5)*(1-1/11) = 6/11 > 1/2: True
+(1/2)*(4/3) = 2/3  (3/5)*(4/3) = 4/5
+3Y/8+(3/2)^4 < Y at Y=2^19*11: True
+(2/3)^r (16z+2)/3 > z+1 for r<=3, odd z in [11,2000): True

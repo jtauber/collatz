@@ -1,0 +1,51 @@
+(a) section 3: failing sites in D_h versus 2^{(1-delta)h}
+  h= 8 failing=      41 ratio to 2^((1-delta)h) = 0.211
+  h=10 failing=     120 ratio to 2^((1-delta)h) = 0.166
+  h=12 failing=     364 ratio to 2^((1-delta)h) = 0.135
+  h=14 failing=    1214 ratio to 2^((1-delta)h) = 0.120
+  h=16 failing=    4138 ratio to 2^((1-delta)h) = 0.110
+  h=18 failing=   13619 ratio to 2^((1-delta)h) = 0.097
+  h=20 failing=   44282 ratio to 2^((1-delta)h) = 0.085
+  h=22 failing=  156837 ratio to 2^((1-delta)h) = 0.080
+(b) section 2: sites per exit within 4j steps, all vertices >= H
+  j= 6 max over odd y>4H of sites in D_j =    6   (1+j)^2 = 49
+  j= 8 max over odd y>4H of sites in D_j =    8   (1+j)^2 = 81
+  j=10 max over odd y>4H of sites in D_j =    8   (1+j)^2 = 121
+  j=12 max over odd y>4H of sites in D_j =   14   (1+j)^2 = 169
+  j=14 max over odd y>4H of sites in D_j =   15   (1+j)^2 = 225
+  j=16 max over odd y>4H of sites in D_j =   20   (1+j)^2 = 289
+  j=18 max over odd y>4H of sites in D_j =   22   (1+j)^2 = 361
+(c) section 5: largest sum of log2(1+1/(3u)) on a simple segment, starts x < 2*10^5
+  max sum = 0.7406 at x=993; inline argument gives sum 1/(3u) <= 38.7
+(d) section 7: N_Y(A) * R / A for A = 2^18
+  R=2^ 1: N= 15991  N*R/A=0.122  upper A/R+A^(1-delta)= 271473.6
+  R=2^ 2: N=  6677  N*R/A=0.102  upper A/R+A^(1-delta)= 205937.6
+  R=2^ 3: N=  3069  N*R/A=0.094  upper A/R+A^(1-delta)= 173169.6
+  R=2^ 4: N=  1507  N*R/A=0.092  upper A/R+A^(1-delta)= 156785.6
+  R=2^ 5: N=   712  N*R/A=0.087  upper A/R+A^(1-delta)= 148593.6
+  R=2^ 6: N=   366  N*R/A=0.089  upper A/R+A^(1-delta)= 144497.6
+  R=2^ 7: N=   187  N*R/A=0.091  upper A/R+A^(1-delta)= 142449.6
+  R=2^ 8: N=    92  N*R/A=0.090  upper A/R+A^(1-delta)= 141425.6
+  R=2^ 9: N=    58  N*R/A=0.113  upper A/R+A^(1-delta)= 140913.6
+  R=2^10: N=    29  N*R/A=0.113  upper A/R+A^(1-delta)= 140657.6
+  R=2^11: N=    16  N*R/A=0.125  upper A/R+A^(1-delta)= 140529.6
+  R=2^12: N=     3  N*R/A=0.047  upper A/R+A^(1-delta)= 140465.6
+(e) (12): odd n in (X/4,X], landing at 1 within the odd budget, peak above Y
+  Y=X*2^ 0: count=  91444  count/(X^2/Y)=0.0872   (landers in budget: 214780)
+  Y=X*2^ 2: count=  14566  count/(X^2/Y)=0.0556   (landers in budget: 214780)
+  Y=X*2^ 4: count=   1797  count/(X^2/Y)=0.0274   (landers in budget: 214780)
+  Y=X*2^ 6: count=    174  count/(X^2/Y)=0.0106   (landers in budget: 214780)
+  Y=X*2^ 8: count=      6  count/(X^2/Y)=0.0015   (landers in budget: 214780)
+  Y=X*2^10: count=      0  count/(X^2/Y)=0.0000   (landers in budget: 214780)
+(f) C_Y(A), J_Y(A) at Y = 2^22 by enumeration
+  A=       1 R=2^22: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=       4 R=2^20: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=      16 R=2^18: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=      64 R=2^16: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=     256 R=2^14: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=    1024 R=2^12: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=    4096 R=2^10: C=2.972e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=0 realised subset of M:True
+  A=   16384 R=2^ 8: C=2.916e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=3 realised subset of M:True
+  A=   65536 R=2^ 6: C=1.871e-06 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=75 realised subset of M:True
+  A=  262144 R=2^ 4: C=0.000e+00 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=1507 realised subset of M:True
+  A= 1048576 R=2^ 2: C=0.000e+00 J=0.000e+00 J<=C:True |realised minima|=0 |M_Y(A)|=26702 realised subset of M:True

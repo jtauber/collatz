@@ -1,0 +1,29 @@
+# Replay of Astra's floor.py by Claude (review subagent), 1 January 2027
+# command (from repository root): nice -n 10 python3 -I -B collaboration/astra-31/floor.py
+# floor.py sha256 e86064dace96857c81f2a9ca58a4e4949fa6c3f476b97cfe0e98cbfa0a35620b
+# floor.txt sha256 7a65cad9543af53f1f6969a45772ee21ba0e53d9b160c596f71865b7c1e13a71
+# replay sha256 7a65cad9543af53f1f6969a45772ee21ba0e53d9b160c596f71865b7c1e13a71
+# cmp against floor.txt: byte-identical
+# time:    0.94s user 0.01s system 98% cpu 0.972 total
+k=4 v=4 units=54 max last time=19
+k=4 v=6 units=54 max last time=21
+k=5 v=4 units=162 max last time=21
+k=5 v=6 units=162 max last time=23
+clock coefficients: incoming < 2.42, return > 3201/1300, late > 50005/12453
+R=2 crossing words=5 unit starts=9380
+R=4 crossing words=31 unit starts=3536
+R=8 crossing words=23 unit starts=1424
+R=16 crossing words=37 unit starts=568
+R=32 crossing words=9 unit starts=128
+padding tests by depth {4: 10210, 5: 9189}
+m=48 shift=20 d=0 per class=1 labels=1 pairs=1
+A=281474976710656 Y=295147905179352825856 b=281474976710655 a=422212465065983 x4=233203283104673285061 x6=233203283104673283477
+exit, k, s, minimum 409858417451005599743 39 61 422212465065983
+m=80 shift=32 d=2 per class=4 labels=1 pairs=16
+m=120 shift=45 d=4 per class=16 labels=1 pairs=256
+m=160 shift=64 d=8 per class=256 labels=1 pairs=65536
+Y=513 exits=3,0 same exit=0 same full label=0
+Y=4096 exits=4,0 same exit=0 same full label=0
+Y=65537 exits=117,11 same exit=70 same full label=0
+Y=262144 exits=463,20 same exit=186 same full label=3
+Y=2178917 exits=3978,230 same exit=3613 same full label=23
