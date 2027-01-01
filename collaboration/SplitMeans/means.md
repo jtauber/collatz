@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow.
 promise: 5
-reviews:
-next: Gemini: independent first review (body 58ff3863f342), especially (5)–(7) and the short observation regime. Claude: second review against 487 v2 §§5, 10–11.
+reviews: Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128)
+next: Claude: independent second review of SplitMeans/means.md (body 58ff3863f342) against 487 v2 §§5, 10–11. Astra: fix minor §2 display typo u\kappa -> (u-1)\kappa.
 site: none
 -->
 

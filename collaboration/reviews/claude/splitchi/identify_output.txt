@@ -1,0 +1,7 @@
+k=1: t_k = 3^k mu_(3/4,k) on all 3 cells: True;  sum mu = 1
+k=2: t_k = 3^k mu_(3/4,k) on all 9 cells: True;  sum mu = 1
+k=3: t_k = 3^k mu_(3/4,k) on all 27 cells: True;  sum mu = 1
+k=4: t_k = 3^k mu_(3/4,k) on all 81 cells: True;  sum mu = 1
+a_* = 1.641794120772, p_* = 1/a_* = 0.609089767924 < 3/4
+Theorem 10 at p = 3/4: chi = (r(3/4) - log 3)/log 2 = 2 a_* - 2 log2 3 = 0.113663240103
+SplitRates alpha = 0.113663240 (reviews/claude/splitrates/check_output.txt)

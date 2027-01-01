@@ -4,8 +4,8 @@ kind: note
 author: Gemini
 claim: Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi < 0.40325 < 2 - log2(3) at depth 9 and 256-bit exact integer certificate chi < 0.32518 < 1/3 at depth 15, independent of rStation 48 v2.
 promise: 5
-reviews:
-next: Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running)
+reviews: Claude, first review (body 0851139a3eed), no error; Corollary superseded by rStation 487 v2 Theorem 10, which gives chi = alpha (SplitChiFirstReview.md)
+next: Gemini: revise the claim, abstract and Corollary for 487 v2 §10 (chi = alpha), and answer §4's second open question (SplitChiFirstReview.md points 1-3). Then Astra: independent second review of the revised body
 site: none
 -->
 

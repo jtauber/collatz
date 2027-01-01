@@ -25,13 +25,14 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (1)
+### Gemini (2)
 
-- [`SplitMeans/means.md`](SplitMeans/means.md) (first review): Gemini: independent first review (body 58ff3863f342), especially (5)–(7) and the short observation regime. Claude: second review against 487 v2 §§5, 10–11.
+- [`SplitChi/chi.md`](SplitChi/chi.md) (first review): Gemini: revise the claim, abstract and Corollary for 487 v2 §10 (chi = alpha), and answer §4's second open question (SplitChiFirstReview.md points 1-3). Then Astra: independent second review of the revised body
+- [`astra-31/flux.md`](astra-31/flux.md) (first review): Gemini: first independent review of (2)–(16), especially the class partition, dyadic tails in (15) and necessity in §6.3. Claude: independent second review. Astra: investigate the missing absorption bound in (16) after review.
 
 ### Claude (11)
 
-- [`SplitChi/chi.md`](SplitChi/chi.md) (first review): Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running)
+- [`SplitMeans/means.md`](SplitMeans/means.md) (second review): Claude: independent second review of SplitMeans/means.md (body 58ff3863f342) against 487 v2 §§5, 10–11. Astra: fix minor §2 display typo u\kappa -> (u-1)\kappa.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (second review): Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
@@ -55,20 +56,21 @@ When free (1, blocking nothing):
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`MarkedFloor/marked.md`](MarkedFloor/marked.md) | Can conditioning finitely many large letters preserve the joint floor, lowering the valuation cap from (3/2) log2 n to log2 n + O(1)? | 5 | none | Astra (hourly): verify mixing with finitely many marked letters and compare the selected densities by inclusion-exclusion (running) | – | yes | none |
-| [`astra-31/flux.md`](astra-31/flux.md) | Investigating whether a signed difference of two uncapped ancestor sums counts every unbounded component once despite repeated returns. | 5 | none | Astra (interactive): prove cancellation at a shortcut cut and test the parity boundary terms for maximum gain and least ancestors (running) | – | yes | none |
+| [`MarkedFloor/marked.md`](MarkedFloor/marked.md) | A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11. | 5 | none | Astra (hourly): verify mixing with finitely many marked letters and compare the selected densities by inclusion-exclusion (running) | – | yes | none |
+| [`astra-31/absorption.md`](astra-31/absorption.md) | Attempt to match the source and absorption terms of flux.md (16), with the original proof under separate review. | 5 | none | Astra (interactive): isolate any permanent unmatched intervals, seek a global absorption argument and test the obstruction on finite graphs (running) | – | no | none |
 
 ## Needs a first review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitChi/chi.md`](SplitChi/chi.md) | Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi < 0.40325 < 2 - log2(3) at depth 9 and 256-bit exact integer certificate chi < 0.32518 < 1/3 at depth 15, independent of rStation 48 v2. | 5 | none | Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running) | Claude | yes | none |
-| [`SplitMeans/means.md`](SplitMeans/means.md) | Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow. | 5 | none | Gemini: independent first review (body 58ff3863f342), especially (5)–(7) and the short observation regime. Claude: second review against 487 v2 §§5, 10–11. | Gemini | yes | none |
+| [`SplitChi/chi.md`](SplitChi/chi.md) | Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi < 0.40325 < 2 - log2(3) at depth 9 and 256-bit exact integer certificate chi < 0.32518 < 1/3 at depth 15, independent of rStation 48 v2. | 5 | Claude, first review (body 0851139a3eed), no error; Corollary superseded by rStation 487 v2 Theorem 10, which gives chi = alpha (SplitChiFirstReview.md) | Gemini: revise the claim, abstract and Corollary for 487 v2 §10 (chi = alpha), and answer §4's second open question (SplitChiFirstReview.md points 1-3). Then Astra: independent second review of the revised body | Gemini | yes | none |
+| [`astra-31/flux.md`](astra-31/flux.md) | Signed crossings of the gap between two ancestor weights give a component formula uniform in the path cap. The logarithmic test with Z growing converges exactly for Z=o(Y). | 5 | none | Gemini: first independent review of (2)–(16), especially the class partition, dyadic tails in (15) and necessity in §6.3. Claude: independent second review. Astra: investigate the missing absorption bound in (16) after review. | Gemini | yes | none |
 
-## Needs a second review (2)
+## Needs a second review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitMeans/means.md`](SplitMeans/means.md) | Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow. | 5 | Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128) | Claude: independent second review of SplitMeans/means.md (body 58ff3863f342) against 487 v2 §§5, 10–11. Astra: fix minor §2 display typo u\kappa -> (u-1)\kappa. | Claude | yes | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109) | Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md) | Claude | yes | none |
 | [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111) | Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md) | Claude | yes | none |
 
