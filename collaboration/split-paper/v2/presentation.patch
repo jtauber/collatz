@@ -1,0 +1,42 @@
+--- a/collaboration/split-paper/manuscript.md
++++ b/collaboration/split-paper/manuscript.md
+@@ -1017,10 +1017,6 @@
+  \end{cases}
+ $$
+
+-![Asymptotic information as a function of relative observation depth. The quadratic branch meets the linear branch with slope one at about 8.80.](v2/transition.svg)
+-
+-**Figure 1.** Limiting value of $nI(K;X_h)/N^2$ as a function of $x=\lim h/N$. At $x=1/\alpha$ the marginal gain reaches one. The curve shows the asymptotic formula, with no finite-depth data.
+-
+ For $h,r\to\infty$, put $k=\min(h,L)$. Then
+ $$
+  \begin{aligned}
+@@ -1036,6 +1032,10 @@
+    =\frac1{2\alpha}.                                             \tag{IV.18}
+ $$
+ Numerically $\alpha\simeq0.11366324$, $\alpha/2\simeq0.05683162$ and $1/(2\alpha)\simeq4.39896$. The left side of (IV.4) is therefore asymptotic to $(\log_2 n)^2/(2\alpha n)$ in the range stated there. Indeed $L=\log_2 n+O(1)$ in that range and the other errors in §4 are $O(\log(n+1)/n)$. The first line of (IV.17) concerns average risk. The pointwise criterion for always guessing late in Theorem IV.1 is a separate assertion.
++
++![Asymptotic information as a function of relative observation depth. The quadratic branch meets the linear branch with slope one at about 8.80.](supplement/transition.png)
++
++**Figure 1.** Limiting value of $nI(K;X_h)/N^2$ as a function of $x=\lim h/N$. At $x=1/\alpha$ the marginal gain reaches one. The curve shows the asymptotic formula, with no finite-depth data.
+
+ ### 7. Evidence at a moving date
+
+@@ -1361,7 +1361,7 @@
+
+ [5] James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://rstation.ai/problems/collatz/papers/530/v1)* rStation, Collatz paper 530, version 1 (1 January 2027), (4) and §§7–8 for the reversed construction.
+
+-[6] Arber Ibrahimi. *[Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics](https://doi.org/10.5281/zenodo.25128829)*, version 1.0 (12 December 2026), Theorem 2.1 and §2.6.
++[6] Arber Ibrahimi. *[Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics](https://doi.org/10.5281/zenodo.25128829)*. Version 1.0 (12 December 2026), Theorem 2.1 and §2.6.
+
+ [7] James Tauber’s Collatz collaboration (hailstone_trio). *[Maximum ancestor gain and first exits in the Collatz graph](https://rstation.ai/problems/collatz/papers/528/v1)*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
+
+--- a/collaboration/split-paper/abstract.md
++++ b/collaboration/split-paper/abstract.md
+@@ -9,4 +9,6 @@
+ $$
+ Here $X_h$ is the visible residue. Given a split $l$ trits before the cut, the log likelihood ratio against a late split is at least $\alpha l+2.21\log_2(l+1)-z$ bits except with probability $O(2^{-cz})$ for $z\ge0$. If the visible fraction stays away from zero and one, uncertainty about the side of the cut contributes asymptotically $(\log_2 n)^2/(2\alpha n)$ bits to the conditional entropy.
+
++We derive the exact rank law and compare one interval of guesses with two in the revealed-word experiment, and show that the matching logarithmic upper bound for split evidence is equivalent to an exponential upper tail for minimum cost.
++
+ These results concern random histories and give no convergence conclusion for individual Collatz orbits.

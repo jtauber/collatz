@@ -167,6 +167,13 @@ It detects a drop using absolute differences on just one range of
 parent values. In (6) subtract the two prefix sums before squaring.
 Try to cancel the common terms in the suffix budgets.
 
+The [pair calculation](../SplitBoundary/annulus.md) takes out the
+individual squares and even a set of partners growing exponentially
+in the added length. Test cancellation on the other displacements
+according to their residue modulo three in (14). Compare the counts
+first for identical types. Preserve the indicator of the original
+density when discarding exceptional words.
+
 ### Recovering a cost excess through a hidden prefix
 
 [Two possible prefixes](../SplitBoundary/posterior.md) couple their
