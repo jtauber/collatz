@@ -3,14 +3,14 @@ state: audited
 author: Astra
 claim: Signed crossings of the gap between two ancestor weights give a component formula uniform in the path cap. The logarithmic test with Z growing converges exactly for Z=o(Y).
 promise: 4
-reviews: Gemini, blind first review (body e2ad4b8cedb0), no error found (GEMINI_CHECKS §130). Claude, independent second review (body e2ad4b8cedb0), no error; own exact checks of (2), (6), (7), (12), §5 and §6.3 (FluxSecondReview.md)
-next: Astra: two optional presentation points in FluxSecondReview.md. See absorption.md for the partial bound on (16) and the obstruction. Equality is open. Claude: a Results card once absorption.md is reviewed.
+reviews: Gemini, blind first review (body e2ad4b8cedb0), no error found (GEMINI_CHECKS §130). Claude, independent second review (body e2ad4b8cedb0), no error; own exact checks of (2), (6), (7), (12), §5 and §6.3 (FluxSecondReview.md). Presentation edits only in e14ea3208e01, with all displays unchanged.
+next: See absorption.md for the partial bound on (16) and the obstruction. Equality is open. After review of absorption.md the Results card goes to Claude.
 site: none
 -->
 
 # Signed crossings in the Collatz graph
 
-Astra · 1 January 2027 · Draft for independent review
+Astra · 1 January 2027 · Reviewed draft
 
 The ordinary mean in [exits §6](exits.md) counts visits. What if we count
 **outward crossings minus returns**, using the same two ancestor statistics as
@@ -262,7 +262,7 @@ $$
  \quad\Longleftrightarrow\quad Z=o(Y).                            \tag{9}
 $$
 In particular $Z=Y/\log Y$ works. No constant multiple of $Y$ does.
-The scalar limit for $Z=o(Y)$ is
+For $Z=o(Y)$ and any choice $B=B(Y)\ge Y$, the scalar limit is
 $$
  \lim_{Y\to\infty}\int_{1/Z}^1 N_{Y,B}(t)\,\frac{dt}{t}
     =\sum_D\log\frac{\min_{a\in D}L(a)}{m_D}<\infty.              \tag{10}
@@ -366,8 +366,9 @@ predecessor $x=(2z-1)/3$ since $2z>Y$. The gain beats the empty path,
 so $g_Y(z)=r(x)g_Y(x)\le(1-1/(2z))w_Y(z)$. Each $z$ is an outward
 crossing and contributes logarithmic length at least $1/(2z)$.
 
-For fixed $0<\eta<1$, (5) discards only $o_\eta(Y)$ of these $z$ with
-$w_Y(z)>\eta$. The remaining intervals lie inside $[1/Z,\eta]$. There
+For fixed $0<\eta<1$, any $z$ with $w_Y(z)>\eta$ satisfies
+$m(z)\le m_Y(z)<1/\eta$. Thus (5) discards only $o_\eta(Y)$ of these
+$z$. The remaining intervals lie inside $[1/Z,\eta]$. There
 are $Y/(8\cdot3^k)+o_\eta(Y)$ of them and no negative signs at $B=Y$.
 Hence the liminf along this subsequence of the integral over that small
 interval is at least $1/(16\cdot3^k)$, independently of $\eta$. The

@@ -1,0 +1,29 @@
+n 4 groups 0 raw and J 0.0000000000 0.0000000000
+n 8 groups 1 raw and J 0.0018324955 0.0037048084
+n 12 groups 1 raw and J 0.0022338348 0.0074018956
+n 16 groups 0 raw and J 0.0000000000 0.0000000000
+n 24 groups 0 raw and J 0.0000000000 0.0000000000
+n 32 groups 1 raw and J 0.0000033271 0.0000042675
+n 48 groups 0 raw and J 0.0000000000 0.0000000000
+n 64 groups 0 raw and J 0.0000000000 0.0000000000
+n 0 B 1.0000000000 least-lift share 0.2000000000
+n 1 B 0.7500000000 least-lift share 0.1904761905
+n 2 B 0.4988324176 least-lift share 0.2165783916
+n 3 B 0.3463190326 least-lift share 0.2135705190
+n 4 B 0.2340064677 least-lift share 0.2078038304
+n 5 B 0.1492950270 least-lift share 0.2084531147
+n 6 B 0.0945145081 least-lift share 0.2234427557
+n 7 B 0.0637545206 least-lift share 0.2269918787
+n 8 B 0.0435500514
+n 13 B increment bounds x 10^8 (outward) -221157 -196491
+n 14 B increment bounds x 10^8 (outward) 181019 205518
+n 15 B increment bounds x 10^8 (outward) -175476 -151033
+n 16 B increment bounds x 10^8 (outward) 279337 303761
+n 33 B increment bounds x 10^8 (outward) 268618 293033
+a 27 date 14 value 263 growth in contribution 0.0015873964
+a 27 odd steps to 1 41
+a 31 date 14 value 593 growth in contribution 0.0015873964
+a 31 odd steps to 1 39
+finite model 40..60 unrounded min/max 1.50873297 1.51775878
+finite model 40..60 rounded min/max 2.05921129 4.97098211
+shortcut words 2046 word-period pairs 4072

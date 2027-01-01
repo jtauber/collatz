@@ -1,0 +1,2 @@
+parity inequalities 424
+unit upper tail log concavity failures (n,u,counts) [(2, 3, [5, 3, 2])]

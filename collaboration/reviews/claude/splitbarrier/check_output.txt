@@ -1,0 +1,41 @@
+1. a = 1.6417941208, q = 1.3550907472, alpha = 0.1136632401, gamma = 3/q = 2.213874
+   d_q = -4.44e-16, d_2 - alpha = 0.00e+00, E_q[e] - a = 0.00e+00, 1/2 < q/2 = 0.6775
+2. Theorem 1 under P_q, v = 2 (the proof bounds each column uniformly in n and b; see trend.py for large n):
+   n     b   max_k P(sigma=k)(k+1)^1.5/(1+b)   cover/((1+b)2^-qb)   good/((1+b)(n+1)^-3v/2q 2^(v-q)b)   flat: P(sigma>n)sqrt(n+1)/(1+b)
+     25   0       1.7228                     1.5867                   1.1292                         0.3991
+     25   3       1.6479                     1.7550                   1.9672                         0.6196
+     25  10       0.8897                     0.7241                   1.6265                         0.4544
+     50   0       1.7228                     1.7568                   1.9984                         0.4000
+     50   3       2.2326                     2.0720                   3.4675                         0.6305
+     50  10       1.7908                     1.4327                   3.2204                         0.5653
+    100   0       1.8729                     1.9409                   3.6930                         0.4001
+    100   3       2.9706                     2.2707                   5.8743                         0.6355
+    100  10       2.7522                     1.9247                   5.7153                         0.6395
+    200   0       2.0740                     1.9783                   5.3827                         0.3997
+    200   3       3.3057                     2.3433                   8.5881                         0.6373
+    200  10       3.3793                     2.2339                   8.9354                         0.6815
+    400   0       2.7976                     3.0398                   5.7181                         0.3996
+    400   3       4.4678                     4.0444                   9.1344                         0.6383
+    400  10       4.8082                     4.1946                   9.8742                         0.7040
+   largest over all 25 pairs: 4.8279 4.2639 9.8827 0.7040
+3. The late density t_n (v = 2) on residues modulo 3^n, letters up to 64:
+   n   mean_U[-log2 t_n] - alpha n - gamma log2(n+1)   same without the log term   int t_n^s dm * 2^(s B_n): s = 0.6, s = 0.3   max t_n
+    1        -2.5906                                  -0.3767               2.1298     1.1673             2.4000   (total mass 1.000000000000)
+    2        -2.7180                                   0.7909               3.3045     1.3389             5.4066   (total mass 1.000000000000)
+    3        -2.8567                                   1.5711               4.4548     1.4632            12.1660   (total mass 1.000000000000)
+    4        -3.0343                                   2.1061               5.5889     1.5679            27.3742   (total mass 1.000000000000)
+    6        -3.3449                                   2.8702               7.8243     1.7407           138.5833   (total mass 1.000000000000)
+    8        -3.5467                                   3.4711              10.0070     1.8726           701.5787   (total mass 1.000000000000)
+   10        -3.6852                                   3.9735              12.1257     1.9755          3551.7437   (total mass 1.000000000000)
+   12        -3.7884                                   4.4039              14.1761     2.0584         17980.7035   (total mass 1.000000000000)
+   13        -3.8321                                   4.5969              15.1761     2.0945         40456.5831   (total mass 1.000000000000)
+   the log mean exceeds alpha n by a growing amount: differences -0.38 0.79 1.57 2.11 2.52 2.87 3.19 3.47 3.73 3.97 4.20 4.40 4.60
+4. Elementary inequalities:
+   sup phi(1,x)/sqrt(x) = 2.0000; sup [phi(1,x) - (log2 x)_+] = 2.0000; sup log2(1+x)/sqrt(x) = 1.1610
+   L = 20: m_L = 60, m_L - (L - gamma log2 L)/alpha = -31.778; [sum (L - B_l)_+ - L^2/(2 alpha) + (gamma/alpha) L log2 L]/L = 15.021
+   L = 100: m_L = 695, m_L - (L - gamma log2 L)/alpha = -55.386; [sum (L - B_l)_+ - L^2/(2 alpha) + (gamma/alpha) L log2 L]/L = -13.802
+   L = 1000: m_L = 8543, m_L - (L - gamma log2 L)/alpha = -60.811; [sum (L - B_l)_+ - L^2/(2 alpha) + (gamma/alpha) L log2 L]/L = -29.846
+   L = 10000: m_L = 87659, m_L - (L - gamma log2 L)/alpha = -61.381; [sum (L - B_l)_+ - L^2/(2 alpha) + (gamma/alpha) L log2 L]/L = -32.926
+   L = 1000000: m_L = 8797469, m_L - (L - gamma log2 L)/alpha = -61.962
+ALL EXACT TESTS PASS
+exit 0

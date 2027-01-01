@@ -54,12 +54,51 @@ def independent(M, v):
     return w,options,pairs
 
 
+def pair_test(n, v, hitcounts, rows):
+    M=3**n
+    units=2*M//3
+    tests=0
+    independent_rows=0
+    for k in range(1,n+2):
+        hist=rows[n,k]
+        assert len(hist)==4*n+1
+        factor=2 if k%3 else 1
+        assert sum(hist)*factor==units and min(hist)>=0
+        if n<=8:
+            a=pow(4,k)
+            b=(a-1)//3
+            cnt=Counter()
+            for z,cost in v.items():
+                target=(a*z+b)%M
+                if target in v:
+                    cnt[max(cost,v[target])]+=1
+            assert hist==[cnt[s] for s in range(4*n+1)]
+            independent_rows+=1
+        joint=0
+        for u,w in enumerate(hist):
+            joint+=w
+            h=hitcounts.get(u,0)
+            assert factor*joint<=h
+            if 2*u>=3*n and 0<h<units:
+                # The equal-budget pair bound with eta = 1/2.
+                assert (factor*joint)**2*units<=h**3, (n,k,u)
+                tests+=1
+    return tests,independent_rows
+
+
 def main():
     data={}
     for line in Path(__file__).with_name('counts.txt').read_text().splitlines()[1:]:
         n,s,cells,branches,both=map(int,line.split())
         data.setdefault(n,[]).append((s,cells,branches,both))
     assert list(data)==list(range(1,17))
+    joint={}
+    for line in Path(__file__).with_name('pairs.txt').read_text().splitlines()[1:]:
+        n,k,*counts=map(int,line.split())
+        assert (n,k) not in joint
+        joint[n,k]=counts
+    assert len(joint)==152
+    pchecks=pind=0
     Amax=F(0); Bmin=F(2)
     achecks=bchecks=matches=0
     old={0:1}
@@ -67,6 +106,7 @@ def main():
     print('depth  unit cells  mean minus barrier  worst loss  least boundary')
     for n,rows in data.items():
         M=3**n
+        hitcounts={}
         hits=pairs=total=0
         low,high=barrier(n)
         assert int(low)==int(high)
@@ -77,6 +117,7 @@ def main():
         assert [x[0] for x in rows]==list(range(n,4*n+1))
         for s,f,g,z in rows:
             hits+=f; pairs+=z;total+=s*f
+            hitcounts[s]=hits
             assert g==sum(max(s-j,0)*amount for j,amount in old.items())
             assert hits<=g
             if n<=8:
@@ -94,11 +135,16 @@ def main():
                 minimum=min(minimum,val)
                 bchecks+=1
         assert hits==2*M//3 and pairs==M
+        ntests,nind=pair_test(n,v,hitcounts,joint)
+        pchecks+=ntests
+        pind+=nind
         old={s:f for s,f,g,z in rows}
         Amax=max(Amax,maximum); Bmin=min(Bmin,minimum)
         print('%5d %11d %19.6f %11.6f %15.6f' %
               (n,hits,F(total,hits)-(low+high)/2,maximum,minimum))
     print('A checks:',achecks,'B checks:',bchecks,'independent histogram rows:',matches)
+    print('P checks:',pchecks,'independent shift histograms:',pind)
+    print('P with exponent 1/2 through depth 16 only')
     assert Amax<7 and Bmin>F(4,5)
     print('A < 7 and B > 4/5 through depth 16 only')
 

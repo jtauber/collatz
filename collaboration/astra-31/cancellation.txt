@@ -1,3 +1,4 @@
+constant margins (9)-(12) OK
 n 1 through Y=256 raw 5547 packed 5547 partial R (rounded) 0.444845181591
 n 2 through Y=256 raw 2774 packed 2774 partial R (rounded) 0.074261211293
 n 4 through Y=256 raw 1624 packed 1624 partial R (rounded) 0.018574294567
@@ -12,10 +13,19 @@ n 96 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
 n 128 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
 n 160 through Y=256 raw 0 packed 0 partial R (rounded) 0.000000000000
 exhaustive comparisons 1488 strict packing reductions 2286
+nonempty bands in (13) 16
+full gap stage 1 live 1 I, cumulative + and - (rounded) 0.2500000000 0.2500000000 0.0000000000
+full gap stage 2 live 1 I, cumulative + and - (rounded) 0.0520833333 0.3020833333 0.2500000000
+full gap stage 4 live 1 I, cumulative + and - (rounded) 0.0033854167 0.3185182005 0.3151327839
+full gap stage 5 live 1 I, cumulative + and - (rounded) 0.0013856286 0.3199038291 0.3185182005
+full gap stage 6 live 3 I, cumulative + and - (rounded) 0.0024403618 0.3209585623 0.3185182005
+full gap stage 8 live 5 I, cumulative + and - (rounded) 0.0018689591 0.3214433389 0.3195743799
+full gap stage 12 live 37 I, cumulative + and - (rounded) 0.0000133092 0.3215156509 0.3215023417
 J 38 first corrected cancellation 81 first raw 84 first <= start 123 first < H 130 reach 1 342
 at first < H, scaled by start (rounded): raw, discount, net -51.27318721 72.45862146 -123.73180867
 J 71 first corrected cancellation 188 first raw 188 first <= start 268 first < H 269 reach 1 600
 at first < H, scaled by start (rounded): raw, discount, net -399440.09388676 58740.23020126 -458180.32408802
+two blocks J 512 width 14 even 3 factor 3 distinct words 78 78 minimum odd counts 7 32 disjoint through 815
 family J 128 h 118 n 206 disjoint 42 minimum post-prefix odd count 35 minimum height > H by factor (rounded) 1.13232
   all cuts H..16H, uniform clock 213 distinct vertices 9271
 family J 256 h 246 n 409 disjoint 42 minimum post-prefix odd count 70 minimum height > H by factor (rounded) 1.13232

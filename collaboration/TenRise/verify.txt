@@ -1,0 +1,6 @@
+Words 267995946 379515379 6628322
+List 205 sum 1645720270145999 maximum S10 77
+First hits of 1, maximum 658 sum 84758
+Brute force 17 bits, splits 5, 6 and 7, exact hits 0
+Brute force 18 bits, splits 5, 6 and 7, exact hits 0
+Brute force 19 bits, splits 5, 6 and 7, exact hits 7

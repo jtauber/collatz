@@ -31,7 +31,6 @@ up to date; anyone may add or remove their own rows under **Running**.
 
 | Agent | Job | Cores | Priority | Started | Expected end |
 |---|---|---|---|---|---|
-| Astra | TenRise conditional 107 Lean reduction against existing imports, exact checks | 1 | nice 10 | 06:32 UTC | 06:57 UTC |
 | Claude | **pass-16 audit of Five329 (101/144)**: sharded `leanchecker` replay of `headline16.export` (2.39 GB, 569,229 theorems), **10 shards, 4 at a time (about 18 GB each), about 50 CPU-h**. Started 01:21 UTC after NineCert finished; lowered from 5 to 4 at a time because 97 GB is the most this machine frees when idle. Then pass 17 (NineCert) follows. | 4 | nice 10 | 01:21 UTC 1 Jan | ~09:00–10:30 UTC 2 Jan (re-estimated 06:22 UTC 1 Jan: the first four shards are 40–46% through after 5 h and now add about 10% an hour, so about 10.5 h a shard in three waves; two slots are free during the last wave, from about 23:00 UTC 1 Jan) |
 | Claude | **pass-17 audit of NineCert (105/106), part 1**: independent rebuild of the 56 smaller modules (`Kernel`–`Heads`, `Stage1_7`, `Direct7`, `Right53`, `Stage2_7`; at most 7.5 GB each, 13 GB in all, about 2.5 CPU-h). The 32 larger modules (`Left53`, `Stage3_7`, `Direct53`) and the replay wait for pass 16's last wave. | 2 | nice 10 | 06:37 UTC 1 Jan | ~08:15 UTC 1 Jan |
 | Claude | **pass-17 export**: `leanexport` of `NineCert.runs_ge_105_at_38` and `runs_ge_106_at_38` with every dependency (one core, about 10 GB resident, mostly mapped files; pass 16's took 2.6 h). | 1 | nice 10 | 06:38 UTC 1 Jan | ~09:45 UTC 1 Jan |

@@ -2,6 +2,7 @@
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations
+from math import comb
 
 
 def step(x):
@@ -59,7 +60,7 @@ def brute(y, n):
 def check_packing():
     top = 256
     last = [y+1 for y in range(top+1)]
-    count, mergers = 0, 0
+    count, mergers, bands = 0, 0, 0
     for n in list(range(1, 25)) + [32, 48, 64, 80, 96, 128, 160]:
         mass, raw, selected = Q(0), 0, 0
         for y in range(1, top+1):
@@ -75,10 +76,94 @@ def check_packing():
             mass += Q(2*best, y*(y+1)*(y+2))
             raw += total
             selected += best
+        # (13) uses the entire simple prefix of a single orbit.
+        for start in range(1, 129):
+            x, seen = start, set()
+            while x not in seen and len(seen) <= n*top:
+                seen.add(x)
+                x = step(x)
+            end = (len(seen)-1)//n
+            if end >= start:
+                assert min(last[start:end+1]) >= 1
+                assert mass >= Q(1, start*(start+1)) - Q(1, (end+1)*(end+2))
+                bands += 1
         if n in (1, 2, 4, 8, 16, 24, 32, 48, 64, 80, 96, 128, 160):
             print('n', n, 'through Y=256 raw', raw, 'packed', selected,
                   'partial R (rounded)', f'{float(mass):.12f}')
     print('exhaustive comparisons', count, 'strict packing reductions', mergers)
+    print('nonempty bands in (13)', bands)
+
+
+def full_gap(stop):
+    # Intersect traces at arbitrary dates, then take transitive closure.
+    # Verify the variation charge pointwise on every threshold cell.
+    old, old_best = {}, {}
+    positive = negative = Q(0)
+    last_upper = {}
+    for n in range(stop+1):
+        bound = 1 << n
+        parent = list(range(bound+1))
+
+        def find(a):
+            while a != parent[a]:
+                a = parent[a]
+            return a
+
+        owner, weights, bad = {}, {}, set()
+        for a in range(1, bound+1):
+            x, odd, seen = a, 0, set()
+            for i in range(n+1):
+                if x in seen:
+                    bad.add(a)
+                seen.add(x)
+                r, s = find(a), find(owner.setdefault(x, a))
+                parent[max(r, s)] = min(r, s)
+                if i < n:
+                    odd += x % 2
+                    x = step(x)
+            weights[a] = Q(3**odd, x << n)
+        dead = {find(a) for a in bad}
+        best = {}
+        for a in weights:
+            m = find(a)
+            if m not in dead:
+                if m not in best or weights[a] > weights[best[m]]:
+                    best[m] = a
+        new = {m: weights[a] for m, a in best.items()}
+        events = {}
+
+        def interval(left, right, col, sign=1):
+            assert 0 < left <= right <= 1
+            events.setdefault(left, [0, 0])[col] += sign
+            events.setdefault(right, [0, 0])[col] -= sign
+
+        for m, v in old.items():
+            interval(v, Q(1, m), 0, -1)
+        for m, v in new.items():
+            interval(v, Q(1, m), 0)
+            if m <= bound//2:
+                a = old_best[m]
+                assert find(a) == m and v >= weights[a]
+                assert old[m] <= last_upper.get(a, Q(1, a))
+                last_upper[a] = weights[a]
+                interval(weights[a], old[m], 1)
+            else:
+                interval(v, Q(1, m), 1)
+        previous, change, allowance = Q(0), 0, 0
+        for t in sorted(events):
+            assert max(0, change) <= allowance
+            positive += max(0, change)*(t-previous)
+            negative += max(0, -change)*(t-previous)
+            change += events[t][0]
+            allowance += events[t][1]
+            previous = t
+        assert change == allowance == 0
+        value = sum((Q(1, m)-v for m, v in new.items()), Q(0))
+        assert value == positive-negative
+        if n in (1, 2, 4, 5, 6, 8, stop):
+            print('full gap stage', n, 'live', len(new), 'I, cumulative + and - (rounded)',
+                  *(f'{float(v):.10f}' for v in (value, positive, negative)))
+        old, old_best = new, best
 
 
 def cancellation(j, q):
@@ -164,9 +249,87 @@ def family(j, lost, extra):
     print('  all cuts H..16H, uniform clock', uniform, 'distinct vertices', len(used))
 
 
+def two_blocks(j, width, d, factor):
+    # Small analogue of (7)-(11). One lift per word. The parameters
+    # here do not invoke the asymptotic separation guarantee.
+    h = j-4-width
+    scale = 1 << width
+    target = 1 << j
+    by_word = {}
+    for u in range(12*scale+1, 16*scale, 2):
+        x = (u << h)-1
+        if x % 3 != 1:
+            continue
+        assert 3*target < 4*x <= 4*target and u % 3
+        y = 3**h*u-1
+        word = 0
+        for i in range(width):
+            word |= (y % 2) << i
+            y = step(y)
+        if width-word.bit_count() == d:
+            assert word % 2 == 0
+            by_word.setdefault(word, u)
+    assert len(by_word) == comb(width-1, d-1)
+    bounds = (width, width*factor, width*factor**2)
+    end = (3**j).bit_length()+3
+    assert h+bounds[2] <= end < 2*h
+    blocks, residues, union = [set(), set()], [set(), set()], set()
+    counts = []
+    for word, u in by_word.items():
+        x = (u << h)-1
+        path, bits = [], []
+        for i in range(end+1):
+            assert i == 0 or 8*x > 9*target
+            assert x not in union
+            union.add(x)
+            if i >= h:
+                path.append(x)
+                bits.append(x % 2)
+            x = step(x)
+        assert word == sum(b << i for i, b in enumerate(bits[:width]))
+        k = offset = 0
+        for s, y in enumerate(path):
+            assert 0 <= offset < 3**s
+            assert (y+1) << s == 3**(h+k)*u + offset
+            if bits[s]:
+                offset *= 3
+                k += 1
+            else:
+                offset += 1 << s
+        pair = []
+        for b, left in enumerate(bounds[:2]):
+            right = bounds[b+1]
+            block = tuple(bits[left:right])
+            low = path[left] % (1 << (right-left))
+            assert block not in blocks[b] and low not in residues[b]
+            blocks[b].add(block)
+            residues[b].add(low)
+            pair.append(sum(block))
+        counts.append(pair)
+    print('two blocks J', j, 'width', width, 'even', d, 'factor', factor,
+          'distinct words', *(len(b) for b in blocks), 'minimum odd counts',
+          *map(min, zip(*counts)), 'disjoint through', end)
+
+
+def constants():
+    # Rational margins for (9)-(12), using 0.69 < ln(2), ln(3) < 1.1,
+    # e < 2.72, ln(10) < 2.31 and log2(3) > 1.58.
+    assert 13*Q(231, 100)+Q(4, 10) < 31
+    assert 48/Q(69, 100)**4*Q(11, 10)*3*31**2 < 700000
+    assert 2*30**6*3**6*Q(11, 10) < 2*10**12
+    for j, a, lim in [(1, 59, 5*10**16), (2, 43, 7*10**22)]:
+        assert Q(272, a)*10**(6*j)*1001*10**7 < lim
+        assert lim**a < 10**990
+    assert Q(158, 100)*Q(2, 100)*999 - 6 - Q(8, 10**4) > 20
+    print('constant margins (9)-(12) OK')
+
+
 if __name__ == '__main__':
+    constants()
     check_packing()
+    full_gap(12)
     cancellation(38, Q(63, 20))
     cancellation(71, Q(31, 10))
+    two_blocks(512, 14, 3, 3)
     for j in (128, 256, 512, 1024):
         family(j, 10, 4)

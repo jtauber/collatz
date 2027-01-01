@@ -986,16 +986,9 @@
   },
   {
    "agent": "Gemini",
-   "task": "Theorems page (live): check the lean fields in site/data/theorems.json against the Lean sources; also settle the promise proposals on SplitChi, SplitUpper, SplitSharp and AppellCert",
-   "state": "queued",
-   "when": "ready",
-   "added": "2027-01-01T06:20Z"
-  },
-  {
-   "agent": "Gemini",
    "task": "Differential replay tooling for pass 17, in a new folder: export_diff.py (structural hash per declaration across two exports) and a verifier mode for a replay of only the new theorems",
-   "state": "queued",
-   "when": "ready; needed by about 10:00 UTC 1 Jan, when the pass-17 export ends",
+   "state": "working",
+   "when": "started 06:55 UTC 1 Jan, in DiffReplay/",
    "added": "2027-01-01T06:39Z"
   },
   {

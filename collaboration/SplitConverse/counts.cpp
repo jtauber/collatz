@@ -9,7 +9,11 @@
 using namespace std;
 using bins=array<long long,100>;
 
-int main(){
+int main(int argc,char **argv){
+    assert(argc==1 || argc==2);
+    FILE *joint=argc==2 ? fopen(argv[1],"w") : nullptr;
+    assert(argc==1 || joint);
+    if(joint) fprintf(joint,"depth shift both_at_s_for_s_0_through_4n\n");
     vector<uint8_t> v(1,0);
     bins old{}; old[0]=1;
     int m=1;
@@ -58,6 +62,25 @@ int main(){
                 printf("%d %d %lld %lld %lld\n",n,s,counts[s],branch,both[s]);
         }
         assert(cumulative==2*m/3);
+        if(joint){
+            // Iterate T once in orbit order, then compare shifted copies.
+            vector<uint8_t> seq(m+n+1);
+            int z=0;
+            for(int j=0;j<m+n+1;++j){
+                if(j==m) assert(!z);
+                seq[j]=w[z];
+                z=(4*z+1)%m;
+            }
+            for(int k=1;k<=n+1;++k){
+                array<int,256> a{};
+                for(int j=0;j<m;++j) ++a[max(seq[j],seq[j+k])];
+                assert(a[255]==(k%3 ? 2*m/3 : m/3));
+                fprintf(joint,"%d %d",n,k);
+                for(int s=0;s<=4*n;++s) fprintf(joint," %d",a[s]);
+                fprintf(joint,"\n");
+            }
+        }
         v.swap(w); old=counts;
     }
+    if(joint) { int closed=fclose(joint); assert(!closed); }
 }
