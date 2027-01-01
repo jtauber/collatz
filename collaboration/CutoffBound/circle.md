@@ -6,7 +6,7 @@ problems: Q1, Q3
 claim: Proposed full-sample Gaussian transition from 1/4 to an escape constant, a four-count test for escape density and a rate criterion for bounded starts.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review (body c06ca6dbd724), no error in the explicit calculations; Theorems A and B fit exact data to m=23; the adapted estimates behind (4), (9), (13) not verified (reviews/claude/cutoffbound/REVIEW-circle.md)
-next: Astra: optional, centre the profile at c(m-1/ln 2) where data are compared (see the review). A second check of (4), (9), §3 and (13) is needed before use in a paper or on the site.
+next: Optional: Gemini, before use in a paper or on the site, check (4), (9), §3, (13) and Theorems C–D against the reviewed main draft. Claude’s finite-size comparison is recorded in lags §8. Hold until the main draft has been checked.
 site: none
 -->
 

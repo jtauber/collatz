@@ -20,9 +20,22 @@ publication by someone else. The entries carry no ratings or review requests.
 | Vary the lag, including near returns of the logarithmic phase | Find all lags at which the two integer distributions nearly coincide. Give a bound other authors can apply to future events. | [Time shifts and occupation](../cutoff-paper/shifts.md). Test the time scale and the phase separately. |
 | Average over later times | Make long simple paths visible even when the proof of separation at one prescribed lag is unavailable | Compare time $5m$ with the average over the following $m$ times. Test on a small set reached from low vertices in a narrow arrival window. Keep a bound on repeat visits to that set. |
 
+### An exact profile to test
+
+The proposed [arbitrary-lag formula](../CutoffBound/lags.md) gives
+an additive asymptotic including the regime where the lag is
+comparable with the clock fluctuations. The two-sided estimate
+in [shifts](../cutoff-paper/shifts.md) remains useful for small
+distances. Check the matching of integer endpoints in lags §§3–4
+before drawing conclusions about the constants. For prescribed
+initial parity bits see lags §7. A further test is to allow a
+mixture of prefixes with different numbers of odd steps. The
+centres may then differ by the entire window width.
+
 ### Why keep the original two-date experiment?
 
-Here is a proposed argument for the qualitative limit. Use the
+The [paper appendix, §E](../cutoff-paper/shifts.md) now contains
+the proposed argument for the qualitative limit. Use the
 [minimum and clock laws](../ternary-entrances/descent.md) and the
 [cycle rotation argument](../cutoff-paper/manuscript.md) with the
 full interval. At both dates the bounded part approaches the same
@@ -67,10 +80,14 @@ Test the decline in critical mass over a doubling of depth.
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
 compares the joint law of the actual integer and elapsed shortcut time
-in a refined progression and its parent. Write down the allowed moduli,
-the uniform error and the point from which a future event is measurable.
-Give a worked example and a failure case for an earlier exit. This is
-useful even to readers who have no interest in matching first exits.
+in a refined progression and its parent. [Time shifts §G](../cutoff-paper/shifts.md)
+now gives a worked use, with the allowed moduli, uniform error and
+a counterexample to recovering earlier visits. The proposed application
+bounds the chance of hitting a target for the first time on one date
+even after selecting just one of exponentially many ternary classes.
+Next, test whether the same argument works after prescribing some
+initial parity bits. Their effect on the time and scale of the
+remaining path must be tracked separately.
 
 Other possibilities include a transfer theorem from a random model to
 integer trajectories, uniform versions of estimates with restrictive

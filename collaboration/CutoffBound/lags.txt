@@ -1,0 +1,21 @@
+Exact endpoint alignment and zero-clock-shift profile: q = 0..128.
+80 scalar integrals, maximum absolute error below 0.0000001.
+Projected index overlap for one fold, conditioned central low-letter total.
+L       b     q  lattice  normal
+  1024  0     1 0.365113 0.373368
+  1024  1    64 0.556119 0.550365
+  1024  9    96 0.623540 0.629763
+  9216  0     1 0.371803 0.374456
+  9216  1   192 0.602654 0.600698
+  9216  9   288 0.636242 0.640715
+ 65536  0     1 0.373816 0.374796
+ 65536  1   512 0.626764 0.626142
+ 65536  9   768 0.627086 0.629219
+409600  0     1 0.374529 0.374918
+409600  1  1280 0.540886 0.540413
+409600  9  1920 0.631053 0.632188
+Prescribed parity prefixes and classes modulo 15: 3810 progressions.
+24-date means: m, observed D, nominal profile, mean-height profile
+12 0.11424 0.12943 0.10632
+15 0.10713 0.12735 0.10658
+17 0.11097 0.12902 0.10942
