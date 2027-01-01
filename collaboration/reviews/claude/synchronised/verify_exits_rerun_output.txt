@@ -1,0 +1,32 @@
+python3 -I -B collaboration/astra-31/verify_exits.py
+  affine coefficients [(8037, 8192), (1507, 1536), (2261, 2304), (53, 54)]
+  affine coefficients [(7957, 8192), (373, 384), (35, 36), (53, 54)]
+  cap 2178917, joint exit and clocks (2270045, 36, 57) (early)
+  compositions 395693 barrier passes 23625 8513
+  grouped residue cases 37908
+  v=4 through 401, rounded 0.03360001759521
+  v=6 through 401, rounded 0.01348275775543
+  b0: n=320, position intervals=199
+  995736411854/1000000000000 <= b0 <= 995736415013/1000000000000
+  b4: n=320, position intervals=317
+  883422856683/1000000000000 <= b4 <= 883422875635/1000000000000
+  b6: n=320, position intervals=314
+  970739673941/1000000000000 <= b6 <= 970739683417/1000000000000
+  short profiles 356 entries 12560
+  lower cap  common cells  cross pairs   biggest cell (a,k,s), counts
+          1            85        43254   (1, 19, 48) 87 30
+          5           110        38689   (5, 16, 41) 73 31
+         11           188        19821   (5, 52, 98) 50 19
+         31           289        11977   (23, 49, 91) 35 14
+        101           492         4453   (61, 28, 56) 17 7
+  cap    population4 population6  exit_only  both_clocks   late_clocks
+    3076           48          12         78            1             0
+    3077           49          12          0            0             0
+   24576          384          96         13            0             0
+   98304         1536         384         56            1             0
+  196608         3072         768        101            2             0
+  393216         6144        1536        660           20             0
+  786432        12288        3072        698           10             0
+ 1572864        24576        6144       1904           40             0
+  caps 675 cells [6859, 366] exiting starts [6971, 370]
+Finite checks passed. No asymptotic or external theorem tested.

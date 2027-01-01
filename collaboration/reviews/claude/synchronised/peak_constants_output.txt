@@ -1,0 +1,39 @@
+$ python3 -I -B peak_constants.py 320 64
+n = 320 odd dates, cap K = 64 levels above each threshold
+  b0: U on [1/250, 1/160], 207 cells, worst cell truncation 2.39e-11
+      mine  [0.995736414990974, 0.995736415012958]  width 2.20e-11
+      note  [0.995736411854000, 0.995736415013000]  width 3.16e-09
+      mine inside note: True;  overlap: True
+  b4: U on [3/32, 3/16], 321 cells, worst cell truncation 4.16e-11
+      mine  [0.883422875595213, 0.883422875634353]  width 3.91e-11
+      note  [0.883422856683000, 0.883422875635000]  width 1.90e-08
+      mine inside note: True;  overlap: True
+  b6: U on [3/128, 3/64], 321 cells, worst cell truncation 3.72e-11
+      mine  [0.970739683382613, 0.970739683416997]  width 3.44e-11
+      note  [0.970739673941000, 0.970739683417000]  width 9.48e-09
+      mine inside note: True;  overlap: True
+  b4*b6 in [0.85757364255, 0.85757364262]; note claims (0.85757361, 0.85757365): True
+  1-b0 in [0.0042635849870, 0.0042635850090]; note (10) interval [0.004263584987, 0.004263588146]
+real 4.62
+user 4.59
+sys 0.01
+
+$ python3 -I -B peak_constants.py 480 64
+n = 480 odd dates, cap K = 64 levels above each threshold
+  b0: U on [1/250, 1/160], 311 cells, worst cell truncation 2.00e-15
+      mine  [0.995736414994697, 0.995736414994699]  width 1.87e-15
+      note  [0.995736411854000, 0.995736415013000]  width 3.16e-09
+      mine inside note: True;  overlap: True
+  b4: U on [3/32, 3/16], 481 cells, worst cell truncation 3.50e-15
+      mine  [0.883422875601871, 0.883422875601875]  width 3.30e-15
+      note  [0.883422856683000, 0.883422875635000]  width 1.90e-08
+      mine inside note: True;  overlap: True
+  b6: U on [3/128, 3/64], 481 cells, worst cell truncation 3.12e-15
+      mine  [0.970739683388460, 0.970739683388462]  width 2.91e-15
+      note  [0.970739673941000, 0.970739683417000]  width 9.48e-09
+      mine inside note: True;  overlap: True
+  b4*b6 in [0.85757364256, 0.85757364256]; note claims (0.85757361, 0.85757365): True
+  1-b0 in [0.0042635850053, 0.0042635850053]; note (10) interval [0.004263584987, 0.004263588146]
+real 11.80
+user 11.67
+sys 0.05

@@ -1,0 +1,29 @@
+# cc -O2 -o early_exits early_exits.c -lm; ./early_exits E N 20270101 for each E
+# limits if every orbit is bounded: 1-b4 = 0.116577124398, 1-b6 = 0.029260316612, 1-b0 = 0.004263585005
+E=20 P4 full        16384 of        16384: exit fraction 0.112427 (se 0.000000) max k  56, k>=4L 0, k>=L/10 1842
+E=20 P6 full         4096 of         4096: exit fraction 0.025391 (se 0.000000) max k  48, k>=4L 0, k>=L/10 104
+E=20 J  full           44 of           44: exit fraction 0.000000 (se 0.000000) max k   0, k>=4L 0, k>=L/10 0, label mismatches 0
+E=24 P4 full       262144 of       262144: exit fraction 0.115467 (se 0.000000) max k  81, k>=4L 0, k>=L/10 30269
+E=24 P6 full        65536 of        65536: exit fraction 0.028000 (se 0.000000) max k  75, k>=4L 0, k>=L/10 1835
+E=24 J  full          699 of          699: exit fraction 0.002861 (se 0.000000) max k  23, k>=4L 0, k>=L/10 2, label mismatches 0
+E=28 P4 full      4194304 of      4194304: exit fraction 0.116295 (se 0.000000) max k 114, k>=4L 2, k>=L/10 487776
+E=28 P6 full      1048576 of      1048576: exit fraction 0.028885 (se 0.000000) max k 100, k>=4L 0, k>=L/10 30288
+E=28 J  full        11184 of        11184: exit fraction 0.004918 (se 0.000000) max k  52, k>=4L 0, k>=L/10 55, label mismatches 0
+E=32 P4 sample   10000000 of     67108864: exit fraction 0.116491 (se 0.000101) max k 168, k>=4L 53, k>=L/10 1164909
+E=32 P6 sample   10000000 of     16777216: exit fraction 0.029112 (se 0.000053) max k 162, k>=4L 35, k>=L/10 291118
+E=32 J  full       178957 of       178957: exit fraction 0.004476 (se 0.000000) max k 141, k>=4L 1, k>=L/10 801, label mismatches 0
+E=36 P4 sample   10000000 of   1073741824: exit fraction 0.116517 (se 0.000101) max k 160, k>=4L 5, k>=L/10 1165174
+E=36 P6 sample   10000000 of    268435456: exit fraction 0.029145 (se 0.000053) max k 174, k>=4L 5, k>=L/10 291453
+E=36 J  full      2863312 of      2863312: exit fraction 0.004228 (se 0.000000) max k 140, k>=4L 0, k>=L/10 12106, label mismatches 0
+E=40 P4 sample   10000000 of  17179869184: exit fraction 0.116497 (se 0.000101) max k 170, k>=4L 4, k>=L/10 1164967
+E=40 P6 sample   10000000 of   4294967296: exit fraction 0.029235 (se 0.000053) max k 184, k>=4L 5, k>=L/10 292352
+E=40 J  sample   10000000 of     45812985: exit fraction 0.004279 (se 0.000021) max k 163, k>=4L 1, k>=L/10 42787, label mismatches 0
+E=44 P4 sample   10000000 of 274877906944: exit fraction 0.116577 (se 0.000101) max k 188, k>=4L 1, k>=L/10 1165768
+E=44 P6 sample   10000000 of  68719476736: exit fraction 0.029236 (se 0.000053) max k 231, k>=4L 2, k>=L/10 292357
+E=44 J  sample   10000000 of    733007752: exit fraction 0.004273 (se 0.000021) max k 180, k>=4L 1, k>=L/10 42733, label mismatches 0
+E=48 P4 sample   10000000 of 4398046511104: exit fraction 0.116573 (se 0.000101) max k 206, k>=4L 2, k>=L/10 1165727
+E=48 P6 sample   10000000 of 1099511627776: exit fraction 0.029263 (se 0.000053) max k 201, k>=4L 1, k>=L/10 292626
+E=48 J  sample   10000000 of  11728124030: exit fraction 0.004270 (se 0.000021) max k 167, k>=4L 0, k>=L/10 42704, label mismatches 0
+E=50 P4 sample   10000000 of 17592186044416: exit fraction 0.116503 (se 0.000101) max k 190, k>=4L 0, k>=L/10 1165032
+E=50 P6 sample   10000000 of 4398046511104: exit fraction 0.029263 (se 0.000053) max k 177, k>=4L 0, k>=L/10 292631
+E=50 J  sample   10000000 of  46912496118: exit fraction 0.004230 (se 0.000021) max k 208, k>=4L 1, k>=L/10 42303, label mismatches 0

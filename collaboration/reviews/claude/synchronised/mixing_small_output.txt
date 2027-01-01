@@ -1,0 +1,25 @@
+(i)-(ii) compatible words versus residues, all odd z < 2*3^t, t <= 5, t <= u <= 3t+3
+  4734 (t,u,z) cases: counts agree; every compatible word gives one odd start with the exact word;
+  z = 3^t 2^-u x + B_t with 0 < B_t <= (3/2)^t - 1 in every case
+
+(iii)-(iv) lift identity and joint oscillation (input 1) at small sizes
+  t=2: omitted tail mass 1.1e-07; Osc_(m,t) for m=1..t: 0.9524 0.0000
+  t=3: omitted tail mass 2.3e-07; Osc_(m,t) for m=1..t: 0.9982 0.7485 0.0000
+  t=4: omitted tail mass 3.8e-07; Osc_(m,t) for m=1..t: 1.0008 0.8237 0.6167 0.0000
+  t=5: omitted tail mass 5.4e-07; Osc_(m,t) for m=1..t: 0.9951 0.8381 0.7051 0.5274 0.0000
+  t=6: omitted tail mass 6.9e-07; Osc_(m,t) for m=1..t: 1.0014 0.8451 0.7288 0.6192 0.4641 0.0000
+  t=7: omitted tail mass 8.2e-07; Osc_(m,t) for m=1..t: 1.0045 0.8523 0.7406 0.6492 0.5565 0.4189 0.0000
+  identity (iii) holds exactly on all tested (u, residue) pairs; Osc decreases in m (small sizes only)
+
+(v) dyadic lemma: sum_{Z<=z<2Z} f(z)/z <= (1 + P/Z) <f> for f >= 0 of period P <= Z
+  300 random cases; worst ratio lhs/<f> = 1.0150 (bound 2)
+
+Partial summation constant: (1/L) sum_{Y^0.8 <= z <= 2Y} 1/z -> 0.2 ln 2 = 0.138629
+  Y=2^20: 0.173287
+  Y=2^30: 0.161734
+  Y=2^40: 0.155958
+
+All assertions passed.
+real 5.70
+user 5.64
+sys 0.03

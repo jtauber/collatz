@@ -1,0 +1,31 @@
+# cc -O2 -o same_exit same_exit.c -lm; ./same_exit E  (Y = 2^E, full enumeration)
+E=16 |I4|=      1024 |I6|=      256 exits       117       11  C_Y=2.670e-04  Q0=0.000e+00  Q_L/10=0.000e+00  Q*_4L=0.000e+00  max_y P4=1.27e-02 max_y P6=1.95e-02
+E=18 |I4|=      4096 |I6|=     1024 exits       463       20  C_Y=4.435e-05  Q0=1.431e-06  Q_L/10=1.431e-06  Q*_4L=0.000e+00  max_y P4=5.86e-03 max_y P6=3.91e-03
+E=20 |I4|=     16384 |I6|=     4096 exits      1842      104  C_Y=1.489e-05  Q0=2.235e-07  Q_L/10=2.235e-07  Q*_4L=0.000e+00  max_y P4=2.38e-03 max_y P6=2.44e-03
+E=22 |I4|=     65536 |I6|=    16384 exits      7415      446  C_Y=2.972e-06  Q0=4.470e-08  Q_L/10=4.470e-08  Q*_4L=0.000e+00  max_y P4=5.49e-04 max_y P6=6.10e-04
+E=24 |I4|=    262144 |I6|=    65536 exits     30269     1835  C_Y=1.387e-06  Q0=2.707e-08  Q_L/10=2.707e-08  Q*_4L=0.000e+00  max_y P4=5.53e-04 max_y P6=5.34e-04
+E=26 |I4|=   1048576 |I6|=   262144 exits    121344     7390  C_Y=4.032e-07  Q0=7.898e-09  Q_L/10=7.898e-09  Q*_4L=0.000e+00  max_y P4=2.88e-04 max_y P6=3.17e-04
+E=28 |I4|=   4194304 |I6|=  1048576 exits    487776    30288  C_Y=1.366e-07  Q0=2.854e-09  Q_L/10=2.854e-09  Q*_4L=0.000e+00  max_y P4=1.25e-04 max_y P6=1.25e-04
+E=30 |I4|=  16777216 |I6|=  4194304 exits   1950981   121516  C_Y=2.935e-08  Q0=6.127e-10  Q_L/10=6.127e-10  Q*_4L=5.684e-14  max_y P4=4.24e-05 max_y P6=4.58e-05
+E=32 |I4|=  67108864 |I6|= 16777216 exits   7825372   491017  C_Y=1.211e-08  Q0=2.552e-10  Q_L/10=2.552e-10  Q*_4L=2.984e-13  max_y P4=4.11e-05 max_y P6=4.61e-05
+
+# ./same_exit -Y N at the caps of the label table in verify_exits.txt (raw ordered-pair counts)
+Y=    3076 population4      48 population6     12 exit_only         78 both_clocks        1 late_clocks    0
+Y=    3077 population4      49 population6     12 exit_only          0 both_clocks        0 late_clocks    0
+Y=   24576 population4     384 population6     96 exit_only         13 both_clocks        0 late_clocks    0
+Y=   98304 population4    1536 population6    384 exit_only         56 both_clocks        1 late_clocks    0
+Y=  196608 population4    3072 population6    768 exit_only        101 both_clocks        2 late_clocks    0
+Y=  393216 population4    6144 population6   1536 exit_only        660 both_clocks       20 late_clocks    0
+Y=  786432 population4   12288 population6   3072 exit_only        698 both_clocks       10 late_clocks    0
+Y= 1572864 population4   24576 population6   6144 exit_only       1904 both_clocks       40 late_clocks    0
+
+# verify_exits.txt rows for comparison:
+  cap    population4 population6  exit_only  both_clocks   late_clocks
+    3076           48          12         78            1             0
+    3077           49          12          0            0             0
+   24576          384          96         13            0             0
+   98304         1536         384         56            1             0
+  196608         3072         768        101            2             0
+  393216         6144        1536        660           20             0
+  786432        12288        3072        698           10             0
+ 1572864        24576        6144       1904           40             0

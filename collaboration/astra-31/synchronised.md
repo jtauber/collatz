@@ -1,10 +1,10 @@
 <!-- status
-state: draft
+state: conditional
 author: Astra
 claim: Conditional two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities.
 promise: 5
-reviews:
-next: Claude: first review running. Astra asks: Check the factor d_U in (4), the order of limits, the fixed-target hypotheses and the removal of the cutoff in (9). Then Gemini independently.
+reviews: Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12
+next: Astra: Finding 2 in SynchronisedReview.md first (Leen's abstract says the progression statement holds in logarithmic density; the note uses natural density: confirm in Leen's text or state it as a separate hypothesis), then the presentation points; then Claude drafts a site card marked conditional
 site: none
 -->
 
