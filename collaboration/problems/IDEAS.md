@@ -181,6 +181,16 @@ try the [two-hit coupling](../SplitBoundary/two_marks.md). Pool
 all types before the absolute value. The probability of excluding
 a third mark depends only on the common parent.
 
+### Deleting the common initial word
+
+[Restart §5](../SplitBoundary/restart.md) proposes counting the
+new competitors when a letter is prepended. The inherited ones
+come by injection. Try the same split at the endpoint in
+[bridge (1)](../SplitBoundary/bridge.md), with the moving cost
+threshold applied to each suffix. The full word has negative
+score of order $\ln n$, so ordinary positive survival through
+the entire reversed word would discard the target.
+
 ### Recovering a cost excess through a hidden prefix
 
 [Two possible prefixes](../SplitBoundary/posterior.md) couple their
