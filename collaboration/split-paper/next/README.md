@@ -10,12 +10,13 @@ IV.6. It gives no matching estimate by itself.
 The current proof uses [stopping at a costly prefix](../../SplitBoundary/logcut.md)
 §1, body 634d883c8b39, checked in [Gemini §174](../../GEMINI_CHECKS.md).
 It improves the earlier power of the logarithm to $A\ln(l+1)$ for a
-tested rate $c$ with $cA>1$. The row-to-cost comparison is new in this
-form. It reserves a small fraction $\rho$ of each cost excess for the
-row, so the product of rate and window width is unchanged. Check this
-choice, the first monitored time, and the conditional law at the cut.
-The inserted text needs its own review and a second independent read
-in an assembled version before any transfer. No release is requested.
+tested rate $c$ with $cA>1$. The row-to-cost comparison
+reserves a small fraction $\rho$ of each cost excess for the
+row, so the product of rate and window width is unchanged. [Gemini §182](../../GEMINI_CHECKS.md)
+also checked this choice, the monitored cut and the insertion into
+fb3dfe82c7e1, with no error found. An independent second read of
+the assembled revision is still required before transfer. No release
+is requested.
 
 The other recent checks concern the word law, additive representation,
 critical weights and the geometry of the remaining obstruction. None is

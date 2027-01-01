@@ -52,10 +52,12 @@ Plasma AI's known-date result. It needs independent checking before use.
 A separate [clock profile and optimal lists](profile.md) extends
 prediction to an explicit ordering of guesses, with a proposed error
 estimate from one guess through the square-root range and beyond.
-The new step uses near equality in the disjoint shift bound. Keep
-the extension out of assembly pending independent review. The
-absolute accuracy for macroscopic lists alone should be credited
-to the existing joint law and a lattice calculation.
+The new step uses near equality in the disjoint shift bound.
+[Gemini §178](../GEMINI_CHECKS.md) found no error in fb89219788de,
+including the zero margin and the uniform estimate for small lists.
+Keep the extension separate for Claude's second check in the
+assembled reading. Credit the absolute accuracy for macroscopic
+lists alone to the existing joint law and a lattice calculation.
 
 How much of a sample can first hit **one chosen set** in a prescribed
 window? The [working proof](../CutoffBound/first_windows.md) proposes

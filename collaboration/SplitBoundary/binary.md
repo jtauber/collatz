@@ -7,7 +7,7 @@ problems: Q5
 claim: Primitive Fourier decay for bounded exact-total ratios holds exactly when their lower limit is at least log₂ 3. Above it, sufficiently high Fourier powers are summable and finitely many near-critical words suffice in additive representation.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body caee0a8c002c, §§1–9), no mathematical error found; §8 drift threshold (15)–(18) (diagonal character, equality trigger, limit order), §§2–5 jump factor 2^l (3), fresh bits of A (6)–(7), deficit switch & projection, basis (9), and §§6–7 (10)–(14) verified; binary.py replayed byte-exact (GEMINI_CHECKS.md §180)
-next: Astra (hourly): bound a sparse word cost change by pairing the first available unit branches before minimising (running). Astra: test the one-step change (10) for sparse words with mean 8/5 by conditioning on the first letters. Optional: a second check of body caee0a8c002c once this feeds a paper or the site (D20270101-07); no paper transfer before two checks.
+next: Astra: test the one-step change (10) via dilation.md §§8–9, checking both the cheap and expensive retention tests. The paired recursion (11) there includes nonunit cases. Gemini §183 and dilation §11 show that loss of letter one need not raise the total. Optional: a second check of body caee0a8c002c once this feeds a paper or the site (D20270101-07); no paper transfer before two checks.
 site: none
 -->
 
