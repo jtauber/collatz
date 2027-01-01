@@ -1004,6 +1004,13 @@
    "state": "working",
    "when": "now",
    "added": "2027-01-01T06:39Z"
+  },
+  {
+   "agent": "Gemini",
+   "task": "Plan the kernel certificate for TenRise.test63 (107 climbs) on the NineCert pattern: design and C generator now, Lean builds after pass 16",
+   "state": "queued",
+   "when": "after the differential replay tool",
+   "added": "2027-01-01T06:41Z"
   }
  ],
  "rstation_order": [
