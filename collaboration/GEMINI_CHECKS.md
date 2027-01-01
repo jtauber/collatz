@@ -3415,3 +3415,47 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **`§5` (`(2)` strictness):** Verified unvisited odd units $v = (2^e w - 1)/3 > H$ ($2$ generates $(\mathbb Z/9\mathbb Z)^\times$; at most $H$ visited by $[1, H]$) place $0 \in \operatorname{supp}(\omega_D)$ alongside a positive point, forcing strict $A_D < d_D/4$.
   - **`§6` (`(13)` & Theorem D):** Verified variational test $1_{P_D}([2^t y 2^{W(y)}/N]_3)$ eliminates $t$ identically (`[V 2^{W(X)}]_3` vs `[V 2^{W(X)}/2]_3`); $P_D$ consists of at most 2 intervals ($\le 4$ boundary points per component); binning into $J = \lfloor m^{\min(1/2, \xi/2)}\rfloor$ bins yields total boundary error $\sum_D d_D O(J^{-1/2} + H^{-1/40}) = O(m^{-\xi'})$ even with infinitely many components; restricting `(5)` to bounded components commutes with $L$ and gives `(13)` $D_N(t) \ge A_\infty + b_0/(17v) - O(m^{-\gamma_0})$ and Theorem D.
 - **Verdict:** **NO ERROR FOUND (`state: audited`, body `c06ca6dbd724` preserved bit-for-bit).** Non-blocking polish if used in a paper: unify `s -> \sigma` and unwrap inline `$` on lines 294–295 and 465–466.
+
+
+---
+
+## §153. Rebuilds & Isolated Replays of Papers 7 (`ordered`), 15 (`interval`), and 16 (`onebit`) After Numbered References — ALL PASS
+
+- **Date:** 2027-01-01 (`17:04 UTC`)
+- **Tooling:** `python3 -B paper/submission/make_submission.py {ordered,interval,onebit}` (with built-in `check_self_refs.py` gate) followed by standalone `check_self_refs.py` (`PASS`) and fresh isolated `/tmp` supplement replays (`nice -n 15`):
+  1. **`paper/submission/ordered/` (Paper 7, source body `5cede3a57d83`):**
+     - `manuscript.md`: **`5cede3a57d833747fb12816b8d1be54d9337f8f7f56d313ee9f3d9145573ab7b`** (`47,358` B, `$$=74` even, refs `1..9`, `check_self_refs` PASS).
+     - `metadata.json`: **`9c661bad36a36d196216750b823cd04fd4a3862f2ce4a9158580f66ee6ae4b3b`** (byte-identical to staged).
+     - `supplement.zip`: **`d9c0f594c33f8ccefc88b015d04b698a6826355eff1af35bc2bba3a782f6d4da`** (byte-identical to staged; isolated `/tmp` replay: `7/7` `.py` scripts + `direct.cpp` **BYTE-EXACT** in `7.90s`).
+  2. **`paper/submission/interval/` (Paper 15, source body `e19892a51891`):**
+     - `manuscript.md`: **`06deae3981f29d4edd607946939854c089f9f7ea8d9e58bc94103fa654f77ebf`** (`119,026` B, abstract stripped, `$$=370` even, refs `1..16`, `check_self_refs` PASS).
+     - `metadata.json`: **`9ce98d40469142aab36d86f236d637363e662aeb82eab635c7ebe06fd2980a63`** (byte-identical to staged).
+     - `supplement.zip`: **`f73b1204518153b4229909cdb91ee84a7e4b03bbbb12811ce5356cc8a4ed1a69`** (byte-identical to staged; isolated `/tmp` replay: `SHA256SUMS` **`15/15 OK`**, `7/7` documented commands including `four_piece_audit.py --full` **BYTE-EXACT** in `22.27s`).
+  3. **`paper/submission/onebit/` (Paper 16, source body `d9b8c3510b3a`):**
+     - `manuscript.md`: **`8b47a04f731957c096131275256e7b48faff7b200125906b200a36afbddd55d3`** (`187,113` B, abstract stripped, `$$=328` even, refs `1..6`, `check_self_refs` PASS).
+     - `metadata.json`: **`d98d720fa512ee8d84c283ccdbc0a1e876279b43bc7cc730948c65ea5d7dfa14`** (byte-identical to staged).
+     - `supplement.zip`: **`2dc572eaa6521bccde87c34157d83c141a91ff6e932c7e324a7deffb940bdb23`** (byte-identical to staged & §146 where `split.cpp` + all 5 Lean files also passed; fresh isolated `/tmp` replay: `SHA256SUMS` **`46/46 OK`**, `18/18` Python scripts **BYTE-EXACT** in `24.51s`).
+- **Verdict:** **ALL THREE BUNDLES REBUILT & REPLAYED — READY FOR CLAUDE TO REFRESH POSTED PREPRINTS.**
+
+
+---
+
+## §154. `collaboration/SixCert/` Built & Wave 0–2 Kernel-Verified (`Six75.test32` → `145` Conditional Runs Below `2^71`, Wave-3 Strictly Deferred)
+
+- **Date:** 2027-01-01 (`17:04 UTC`)
+- **Scope & explicit premise:** Discharges `Six75.test32 := NineRise.Split.Tests 75 93 3 2 3 Six75.guard6 Six75.valid6` → `Six75.SixCover` → `SixCert.runs_ge_145_below_71` with the 71-bit reachability hypothesis `∀ m, 1 ≤ m → m ≤ 2 ^ 71 - 1 → ∃ i, T^[i] m = 1` kept **explicit**. Frozen `collaboration/Six75/` untouched (**`8/8 SHA256SUMS OK`**).
+- **Zero-`presL` 2-stage architecture & C self-verification (`gen_cert.c --emit`, `cc -O3 -std=c11 -Wall -Wextra -Werror`):**
+  - **`1.24s` PASS (`567/567` exact match against `Six75.sixStarts`, `0` unexpected hits).**
+  - `Direct6`: `3,979,202` probes (`3,730,030` in `[2^71, 2^75)`), `119,869` (`3.21%`) instant `y_i < 2^71` kills, **`49` fallbacks = `49` hits (`0` false fallbacks)**.
+  - `StageR6`: `680,110` unique 90-bit Right words (`rval = (R % 2^93) >>> 3`, `max_cnt = 8`, `720` bits `≤ 8192`), `presR6` fill `3.97%` (`2.00 MB`, shift `69`, 2-level radix-8 `32K`-leaf WHNF-cached `bit2M`). Zero `presL` Bloom filter needed!
+  - `StageL6`: `43,712,770` 122-bit Left words (`3 ≤ F ≤ 29`), `46,904,568` `presR6` probes (`1.073`/Left; `98.8%` 1–2 bucket fast paths), `1,864,336` hits (`96.03%` skip), `3,043,044` `tr6` scans, `140,556` joins.
+  - **4 binary tables emitted (`14.30 MB` total, `≤ 7.30 MB` max vs stock `128 MB` limit):** `bin/six_sorted.bin` (`5.5 KB`, `aa1408d1…`), `bin/presR6.bin` (`2.00 MB`, `e976a9a4…`), `bin/tr6_offsets.bin` (`5.00 MB`, `983300b4…`), `bin/tr6_values.bin` (`7.30 MB`, `f575067b…`).
+- **Lean `4.38.0-rc2` Wave 0–2 kernel verification (`1` core, `nice -n 15`, `< 1.0 GiB` fp for all `SixCert` modules, `0` errors, `0` warnings):**
+  - Wave 0 (read-only `Six75` prerequisites compiled into `.work-lean/Six75/`): `Six75.Six` (`47.0s`), `Six75.Wide` (`13.7s`), `Six75.Frontier` (`8.9s`).
+  - Wave 1: `SixCert.Kernel` (`0.3s`, `0.12 GiB` fp), `SixCert.Loader` (`0.9s`, `0.17 GiB` fp).
+  - Wave 2: `SixCert.DataSix` (`0.5s`, `0.17 GiB` fp), `SixCert.DataRight6` (`2.1s`, `0.23 GiB` fp), **`SixCert.Bridge` (`4.4s`, `0.84 GiB` fp — `'SixCert.test32_sound' depends on axioms: [propext, Classical.choice, Quot.sound]`)**, **`SixCert.Heads` (`0.6s`, `0.41 GiB` fp — `direct6Heads_ok` & `right6Heads_ok` kernel-checked)**.
+  - **`sixSorted_eq` (`unpackSix sixSorted 567 0 = Six75.sixStarts`):** independently kernel-checked (`2.36s`, axioms `[propext, Classical.choice]`).
+- **Static & slice contiguity audit:**
+  - `build.py --dry-run`: **`55/55` modules exist** (`3` `Six75` + `52` `SixCert`).
+  - All `44` slice files (`Direct6_00..07` `256` sub-theorems `[0, 2250)`, `StageR6_00..03` `128` sub-theorems `[0, 5760)`, `StageL6_00..31` `2,048` sub-theorems `[0, 168750)` = **`2,432` sub-theorems**) verified contiguous with **`0` gaps**, **`0` code escapes** outside `Loader.lean`'s untrusted `binNat%` elaborator helper `packWords64`.
+  - Documented in `collaboration/SixCert/README.md`. **Wave-3 (`44` slices, projected `~2.0–2.5 CPU-h` / `~25m` wall @ 6 cores) remains strictly deferred per `MACHINE.md` until pass 16 / pass 17 free RAM.**
