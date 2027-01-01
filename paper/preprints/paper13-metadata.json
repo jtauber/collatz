@@ -1,0 +1,27 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Approximating Collatz survivor histories by choosing the terminal height",
+  "abstract": "A multiplicative Collatz history survives while its partial products stay above one. We compare the first $j$ valuations of a history surviving for $r$ steps with the corresponding infinite conditioned walk. For $j\\to\\infty$ and $j=o(r)$ their total variation distance is asymptotic to $3\\sqrt3\\,e^{-3/2}j/(\\sqrt{2\\pi}\\,r)$. Changing the terminal law can cancel the first-order error. For bounded rescaled endpoints the leading correction depends only on their second moment.\n\nA terminal band consists of one height or two adjacent heights. Exactly $1+\\lfloor j(\\log_2 3-1)/2\\rfloor$ bands are necessary and sufficient to reproduce the first $j$ valuations of the infinite law at any horizon $r\\ge j$. Beyond this exact range, the best error with $b$ fixed bands has order $(j/r)^{2b}$. Every mixture achieving that order in the growing sublinear regime converges after rescaling the squared terminal heights to Gaussian quadrature for the chi-square law with three degrees of freedom.\n\nWe determine the leading constants when the observer specifies one prefix length and when the observer can choose a length in a prescribed range after the mixture is fixed. The limiting minimax cost decreases strictly with the ratio of shortest to longest length. We give expansions and uniqueness results at both ends of this range.",
+  "tags": [
+    "collatz dynamics",
+    "random walks",
+    "conditioned walks",
+    "gaussian quadrature",
+    "minimax approximation"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments and wrote the manuscript and verification programs."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Independently reviewed the manuscript across all six parts, including the wide-window expansion and exact quadrature constants, and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ]
+}

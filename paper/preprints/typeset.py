@@ -31,6 +31,11 @@ PAPERS = {
     "paper9": {"number": 9, "running": "Maximum ancestor gain", "status": "Preprint, 1 January 2027"},
     "paper10": {"number": 10, "running": "Large first-exit trees", "status": "Preprint, 1 January 2027"},
     "paper11": {"number": 11, "running": "First exits with two matching clocks", "status": "Preprint, 1 January 2027"},
+    "paper12": {"number": 12, "running": "Prescribed entrances", "status": "Preprint, 1 January 2027",
+                # one display is 100pt too wide on A4: set its second equation on its own line (layout only)
+                "tex": [("\\mathcal M_Y(A)=\\{m\\in[A,3A/2]", "\\begin{gathered}\\mathcal M_Y(A)=\\{m\\in[A,3A/2]"),
+                        ("smaller value}\\},\n \\qquad N_Y(A)=|\\mathcal M_Y(A)|.", "smaller value}\\},\\\\ N_Y(A)=|\\mathcal M_Y(A)|.\\end{gathered}")]},
+    "paper13": {"number": 13, "running": "Terminal heights for survivors", "status": "Preprint, 1 January 2027"},
 }
 
 TEMPLATE = r"""
@@ -105,6 +110,9 @@ def latex(s: str) -> str:
     # Under unicode-math, \mathbf rebinds the bold text font, turning the sans headings italic from
     # that point on; \symbf gives the same bold maths symbol without that. Old {\rm ...} becomes \mathrm.
     out = re.sub(r"\\mathbf\b", r"\\symbf", out)
+    # KaTeX accepts one \tag inside an aligned block; LaTeX wants it after \end{aligned} (Papers 12 and 13).
+    out = re.sub(r"(\\begin\{(aligned|gathered|split)\})((?:(?!\\end\{\2\}).)*?)\s*(\\tag\{[^{}]*\})((?:(?!\\end\{\2\}).)*?)(\\end\{\2\})",
+                 lambda m: m.group(1) + m.group(3) + m.group(5) + m.group(6) + " " + m.group(4), out, flags=re.S)
     return re.sub(r"\{\\rm ([^{}]*)\}", r"\\mathrm{\1}", out)
 
 
@@ -118,6 +126,9 @@ def make(name: str) -> None:
     body, _, refs = content.partition("## References\n")
     refs = re.sub(r"^\{\[\}(\d+)\{\]\} ", r"\\refnum{\1}", latex(refs), flags=re.M)
     body = latex(body)
+    for old, new in cfg.get("tex", []):  # per-paper layout fixes for the reading copy; the maths is unchanged
+        assert body.count(old) == 1, (name, old)
+        body = body.replace(old, new)
     body = body.replace(r"\textbf{Contributions.}", r"\small\textbf{Contributions.}")
     assert body.count(r"\[") == content.count("$$") // 2, "display maths lost"
     abstract = json.loads((HERE / f"{name}-metadata.json").read_text(encoding="utf-8"))["abstract"]
