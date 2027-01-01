@@ -86,6 +86,15 @@ Above it, try to rule out the nearly invariant expensive sets in blocks
 return to [positive coverage by averaged losses](../SplitBoundary/windows.md).
 Test the decline in critical mass over a doubling of depth.
 
+For [two extra trits](../SplitBoundary/ends.md), retain where
+minimum words land modulo nine. Two adjacent marks guarantee score
+17, while two nonadjacent marks give only 15. The target mean lies
+between these numbers. Compare the gain from the next cost layer
+using the translated sets in (13). In a longer block the same
+source gives a bound for an arbitrary set of translated remainders
+via a choice of one digit at a time, charging for the reduction in
+the number of remaining options.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
