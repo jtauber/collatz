@@ -160,6 +160,13 @@ probability on a free bridge instead of bounding all pairs at
 the larger budget. Keep the short-shift alternative in §5 for
 cases with usable overlap bounds.
 
+For the [weighted bridge](../SplitBoundary/bridge.md), test small
+likelihoods using [a convex function that is affine below the
+threshold and zero above twice the threshold](../SplitBoundary/annulus.md).
+It detects a drop using absolute differences on just one range of
+parent values. In (6) subtract the two prefix sums before squaring.
+Try to cancel the common terms in the suffix budgets.
+
 ### Recovering a cost excess through a hidden prefix
 
 [Two possible prefixes](../SplitBoundary/posterior.md) couple their

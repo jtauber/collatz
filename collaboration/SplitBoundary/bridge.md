@@ -7,7 +7,7 @@ problems: Q5
 claim: A digit test for Q5. All-depth competing letters have summable weighted overlap. At criticality the record constant is below 0.632852 and the entropy correction has lower constant 0.961 nats.
 promise: 3
 reviews:
-next: Hold for the combined Paper 14 check, derivative and marked under D20270101-18. Gemini: one exploratory review of c012049a1eff after the flagship first-visit work and any combined Paper 14 check. Prioritise (16)–(24), independently bound the record constant, then the bridge test (4)–(11). Report which sections are covered. Astra: try (29)–(30) under the reversed walk and the last-trit estimate (11). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. No transfer before two checks.
+next: Hold for derivative and marked under D20270101-18. Gemini: one exploratory review of c012049a1eff after the flagship first-visit work. Prioritise (16)–(24), independently bound the record constant, then the bridge test (4)–(11). Report which sections are covered. Astra: try (29)–(30) under the reversed walk and the last-trit estimate (11) via annulus.md (1). Keep the link to derivative §§3–5 and the surviving suffix tests of entropy §4. No transfer before two checks.
 site: none
 -->
 
