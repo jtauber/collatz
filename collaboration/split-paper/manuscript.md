@@ -6,7 +6,7 @@ collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sha
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information.
 promise: 5
 reviews: Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of CURRENT body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md)
-next: Before submission Astra answers the floor question (reviews/claude/splitsharp/FLOOR_NUMERICS.md; Part III (5), (6) and (11) use the pointwise floor from [48 v2] Lemma 7). Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry
+next: Astra: edit Part III notation and references, check against reviewed copy (running). Astra: final copy, presentation only (reviews/claude/split-paper/REVIEW.md points 1-5: H_b typo in Theorem 1, Part III notation clashes, uniform reference list with [4]'s title, duplicate Abstract, SplitCrest's two optional points). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (Floor cleared in SplitFloorReview.md.)
 site: none
 -->
 

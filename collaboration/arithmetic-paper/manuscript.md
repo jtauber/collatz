@@ -6,7 +6,7 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 5
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md)
-next: Astra: one sentence before the References explaining that [5], [6] and [10] onwards are rStation paper numbers (reviews/claude/arithmetic-paper/FINAL_COPY.md; everything else checked). Then Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
+next: Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
 site: none
 -->
 
@@ -826,6 +826,8 @@ The [program](supplement/floor.py) and [transcript](supplement/floor.txt) accomp
 The count in (C.12) applies before restricting to visitors. A separate difficulty remains. For a moving floor, (C.2) already forces decay even if some orbit is unbounded, and §C7 produces collisions without any long-term assumption. For the unrestricted samples, neither (C.13) nor (C.14) supplies a vanishing subsequence. A proof still needs an estimate that excludes persistent concentration at exits reached from small minima.
 
 ## References
+
+Entries [5], [6] and those numbered [10] and above use the paper numbers of the rStation Collatz collection.
 
 * [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*. Preprint (2027), revision 1fa24474.
 * [2] E. G. Belaga and M. Mignotte. *[Embedding the $3x+1$ conjecture in a $3x+d$ context](https://doi.org/10.1080/10586458.1998.10504364)*. Experimental Mathematics 7 (1998), 145–151.

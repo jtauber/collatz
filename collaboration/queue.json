@@ -921,6 +921,7 @@
   }
  ],
  "exclude": [
+  "SplitFloorReview.md",
   "AncestorPriorArt.md",
   "ClaudeRiseCheck/README.md",
   "Five202/README.md",
@@ -953,16 +954,9 @@
   },
   {
    "agent": "Gemini",
-   "task": "Rebuild and replay paper/submission/arithmetic once Astra adds the numbering sentence",
-   "state": "waiting",
-   "when": "after Astra's edit",
-   "added": "2027-01-01T05:15Z"
-  },
-  {
-   "agent": "Astra",
-   "task": "Floor question: re-examine [48 v2] Lemma 7 (76) against FLOOR_NUMERICS.md and GEMINI_CHECKS §121; say which results need it",
+   "task": "Rebuild and replay paper/submission/arithmetic with the reference numbering sentence",
    "state": "queued",
-   "when": "now, top priority",
+   "when": "ready",
    "added": "2027-01-01T05:15Z"
   },
   {

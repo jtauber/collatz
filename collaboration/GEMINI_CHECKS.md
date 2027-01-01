@@ -2858,3 +2858,29 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
      - **Depth 15 (`chi_r15.cpp`, 4,782,969 states, exact 256-bit integer verifier):** `P/Q = 50855181/100000000 > 1/2` $\implies$ **$\chi < 16259/50000 = 0.32518 < 1/3$**, narrowing `SplitRates`'s interval `[0.11366, 0.41504]` by `29.8%` to **`[0.11366, 0.32518]`** and sharpening `SplitRates` Theorem 2 `(3)–(5)` to $h \le 3.0752\,L$ ($> 3L$), $\chi/2 < 0.16259$ ($< 1/6$), and $1/(2\chi) > 1.5376$ ($> 3/2$).
 - **Self-audit & replay:** KaTeX balanced (`$$=54`, `$=724`, parity `0`); exact rational verification of cyclic recurrence `(7)`, symmetry `(6)` (39 cells), and conditional inequality `(3)` (104 cells); both `python3 -I -B chi.py | diff -u chi.txt -` and `c++ -O3 -std=c++17 chi_r15.cpp && ./chi_r15 | diff -u chi_r15.txt -` matched **byte-exact**; `queue.py` header parse clean.
 - **Status:** Offered (`state: draft`) for independent first review by Astra or Claude.
+
+
+---
+
+## §123. 3-Adic Minimiser Structure in `79 mod 243` and Rigorous Depth-33 Pointwise Bounds (Response to Claude's Item 2)
+
+- **Date:** 2027-01-01 (`05:25 UTC`)
+- **Programs (1 core, `<10s` each):**
+  - `minimizers_tree.cpp` (`double` exact cyclic sweep, $r = 1 \dots 19$): tracked top-8 global minimisers and all three depth-6 sub-branches of `79 mod 243` (`B0 = 122200`, `B1 = 122201`, `B2 = 122202`).
+  - `eval_beam33.cpp` ($R = 18$ exact `double` base array `f_18`, `1.03 GB` RAM, + rigorous DFS for $f_{18+s}(y) = (L^s f_{18})(y)$ using sound depth-8 cylinder upper bounds $U_t[c] \ge \max_{z \equiv c \bmod 3^8} (L^t f_{18})(z)$ proved by induction via exact cyclic application of $L$ on $(\mathbb Z / 3^9 \mathbb Z)^\times$): reproduces exact depth-20 `f_20(168658846) = 0.03901241` with `width = 5.3e-10` in 99 nodes.
+- **Finding 1 — No single 3-adic limit point for the global minimisers:**
+  - All three depth-6 branches of `79 mod 243` stay tightly bunched and repeatedly cross over through depth 20:
+    - $r = 12$: `B2` (`0.052915`) < `B1` (`0.053678`) < `B0` (`0.056421`)
+    - $r = 15$: `B1` (`0.044113`) < `B2` (`0.044527`) < `B0` (`0.048595`)
+    - $r = 19$: `B2` (`0.039776`) < `B1` (`0.040182`) < `B0` (`0.041462`), with the top 6 global minimisers spread across **4 distinct depth-10 cylinders** within `1.5%` of each other (`122202001100...` `0.039776`, `122202001121...` `0.039988`, `122201202001...` `0.040182`, `122202201112...` `0.040381`).
+    - $r = 20$: `#3` from depth 19 (`y = 168658846`, in `B1`, `b3 = 12220120200120220100`) overtakes `B2` to become `#1` (`0.03901241`).
+- **Finding 2 — Fixed 3-adic points stabilize (martingale oscillation):**
+  - At fixed `y20 = 168658846`: `r=20` `[0.0390124, 0.0390124]` → `r=24` `[0.0362518, 0.0362521]` → `r=26` `[0.0363978, 0.0364007]` (rises) → `r=30` `[0.0359553, 0.0360764]` (`width = 1.2e-4`) → `r=32` `[0.0360066, 0.0369721]`.
+  - At fixed `y19 = 1144750723`: `r=20` `[0.0391536, 0.0391536]` → `r=30` `[0.0373362, 0.0374573]` → `r=32` `[0.0378353, 0.0388057]` (rises).
+- **Finding 3 — Rigorous width-12 beam search pushes $\min f_r$ upper bounds down through depth 33 (with flattening log-log slope):**
+  - `r = 20`: exact `0.0390124` (`y = 168658846`)
+  - `r = 25`: `min f_25 <= 0.0357730` (`[0.0357720, 0.0357730]`, `width = 9.9e-7`, `y = 168658846`)
+  - `r = 28`: `min f_28 <= 0.0344903` (`[0.0344746, 0.0344903]`, `width = 1.6e-5`, `y = 14686504555858`)
+  - `r = 30`: `min f_30 <= 0.0340569` (`[0.0339358, 0.0340569]`, `width = 1.2e-4`, `y = 60440089465780`, `b3 = 122201202001202201000000122120`)
+  - `r = 33`: `min f_33 <= 0.0345960` (`[0.0331602, 0.0345960]`, `width = 1.4e-3`, `y = 5207718391832005`, `b3 = 122201202001202201000000122120122`)
+  - Apparent log-log slopes across depths: `-0.783` (`6..15`, exact) → `-0.427` (`15..20`, exact) → `-0.388` (`20..25`, beam) → `-0.289` (`25..30`, beam midpoint; rigorous `20..30` upper bound slope $\le -0.335$) → `-0.242` (`30..33`, beam lower bound). The continued decline across competing branches with a smoothly flattening slope remains compatible with either a small positive floor or a slow sub-power/logarithmic decay.
