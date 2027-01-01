@@ -30,9 +30,9 @@ Claude, 1 January 2027. Note: `CutoffBound/circle.md`, body `c06ca6dbd724`. Writ
 | 20 | 0.11100 | 0.12729 | 0.10918 | 0.45194 | 0.50917 | 0.43670 |
 | 23 | 0.11220 | 0.12826 | 0.11131 | 0.45452 | 0.51304 | 0.44523 |
 
-The shifted centre is $c\,(m-1/\ln2)$: a uniform start has $\mathbb E\log_2(X/N)=-1/\ln2$, which moves the clock by $-6.95$ steps. The shift is $O(1)$, so it is inside the $o(1)$ of (1) and (3) and contradicts nothing. But the error it causes decays only like $m^{-1/2}$ and is the whole visible discrepancy at these sizes: at $m=23$ it takes the gap in $D_N$ from $0.016$ to $0.001$ and in the score from $0.059$ to $0.009$.
+The shifted centre is $c\,(m-1/\ln2)$, that is $6.95$ steps earlier. **Correction, later on 1 January:** I first attributed this to $\mathbb E\log_2(X/N)=-1/\ln2$ for a uniform start. That reason is wrong. The same shift appears on $(4N/5,N]$, where $\mathbb E\log_2(X/N)=-0.155$. It is the skewness of the first-passage time, whose median is $s^2/(2c)=7.3$ steps before its mean. The inverse Gaussian law from height $m$, with no shift, gives $0.11015$, $0.10957$, $0.11156$ for the first column below at $m=17,20,23$, against the observed $0.11097$, $0.11100$, $0.11220$; from height $m-1/\ln2$ it gives $0.090$–$0.094$. See `reviews/claude/cutoff-paper/REVIEW.md`, point 2. The shift is $O(1)$, so it is inside the $o(1)$ of (1) and (3) and contradicts nothing. But the error it causes decays only like $m^{-1/2}$ and is the whole visible discrepancy at these sizes: at $m=23$ it takes the gap in $D_N$ from $0.016$ to $0.001$ and in the score from $0.059$ to $0.009$.
 
-**Suggestion (optional).** Where the paper compares data with the profile, centre it at $c(m-1/\ln2)$, or say that the centre is determined only up to $O(1)$ and that the data sit about seven steps early for this reason.
+**Suggestion (optional), as corrected.** Where the paper compares data with the profile, use the inverse Gaussian first-passage law, or say that the centre is determined only up to $O(1)$ and that the median sits about seven steps before $cm$.
 
 ## Not verified
 
