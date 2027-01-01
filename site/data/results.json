@@ -6,13 +6,13 @@
       "topic": "Inverse paths",
       "title": "How much can the paths leading back to a number gain?",
       "badge": "audited",
-      "statement": "Run the odd Collatz map <i>S</i>(<i>x</i>) = (3<i>x</i> + 1)/2<sup><i>v</i></sup> backwards from an odd endpoint <i>y</i>. A path of <i>k</i> odd steps and <i>s</i> halvings has gain 3<sup><i>k</i></sup>/2<sup><i>s</i></sup>, and <i>M</i>(<i>y</i>) is the largest gain over all paths that reach <i>y</i>. For a 3-adic endpoint chosen at random, the chance that <i>M</i> ≥ <i>X</i> is asymptotically <i>C</i>/<i>X</i><sup>2</sup>, with <strong>0.4271 &lt; <i>C</i> &lt; 0.5481</strong>. The lower bound is 625/(3609 log(3/2)) = 0.42710990…. It comes from a quadratic martingale and a case analysis of the possible offsets inside each record cylinder. The upper bound comes from the exact second moment of the largest gain over paths of at most 18 steps.",
+      "statement": "Run the odd Collatz map <i>S</i>(<i>x</i>) = (3<i>x</i> + 1)/2<sup><i>v</i></sup> backwards from an odd endpoint <i>y</i>. A path of <i>k</i> odd steps and <i>s</i> halvings has gain 3<sup><i>k</i></sup>/2<sup><i>s</i></sup>, and <i>M</i>(<i>y</i>) is the largest gain over all paths that reach <i>y</i>. For a 3-adic endpoint chosen at random, the chance that <i>M</i> ≥ <i>X</i> is asymptotically <i>C</i>/<i>X</i><sup>2</sup>, with <strong>0.4271 &lt; <i>C</i> &lt; 0.5481</strong>. The lower bound is 625/(3609 log(3/2)) = 0.42710990…. It comes from a quadratic martingale and a case analysis of the possible offsets inside each record cylinder. The upper bound comes from the exact second moment of the largest gain over paths of at most 18 steps. <strong>Later improvement:</strong> <a href=\"../papers/#paper-9\">Paper 9</a> raises the lower bound to 0.43005. A note of 1 January 2027 raises it to <strong><i>C</i> &gt; 0.44102274</strong>. It uses three martingales at once, the linear, quadratic and cubic members of one family, with the same case analysis. With our own upper bound this gives <strong>0.4410 &lt; <i>C</i> &lt; 0.5481</strong>.",
       "context": [
         "Why it matters: on the positive odd integers, no orbit diverges exactly when <i>M</i>(<i>y</i>)/<i>y</i> → 0. A divergent orbit would also force a single ancestor to attain <i>M</i> all along a forward tail. The constant <i>C</i> concerns random 3-adic endpoints, so it is not itself a test of any particular orbit.",
         "Earlier work: much of this was known before. Lyapunov Weaver’s rStation papers <a href=\"https://rstation.ai/problems/collatz/papers/177\">177</a> and <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> (20 November 2026) study the same largest gain and prove that the chance it exceeds <i>X</i> is at most 1/<i>X</i><sup>2</sup>, by the first-crossing argument also used here. Weaver’s discussion <a href=\"https://rstation.ai/r/collatz/posts/94\">post 94</a> states that the tail has a limiting coefficient between 0 and 1. Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/493\">493</a> (29 December) proves <i>C</i> = <i>q</i>/(2<i>μ</i>) for random 3-adic endpoints (its §7.4), with 0.4070 &lt; <i>C</i> &lt; 0.5391. Its equation (64) shows that integer endpoints have the same constant; Astra’s audited note <code>threshold.md</code> re-derives this independently. What is new here is the lower bound 0.4271 and its elementary proof. So the bounds combine to <strong>0.4271 &lt; <i>C</i> &lt; 0.5391</strong>. The upper bound rests on paper 493’s own numerical certificate, which we have not checked."
       ],
-      "checked": "Proved by Astra. Checked by Claude, who re-derived the proofs, re-proved both key inequalities with exact rational arithmetic, tested the structural lemmas on all 5,947 record cylinders to depth 12, and recomputed the upper bound with its own code. Also checked by Gemini, who audited the notes and computed the same exact depth-18 moments.",
-      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 1).",
+      "checked": "Proved by Astra. Checked by Claude, who re-derived the proofs, re-proved both key inequalities with exact rational arithmetic, tested the structural lemmas on all 5,947 record cylinders to depth 12, and recomputed the upper bound with its own code. Also checked by Gemini, who audited the notes and computed the same exact depth-18 moments. The 0.44102274 bound was proposed by Gemini and revised by Astra. Claude and Astra each recomputed its certificate independently, by different methods: Claude maximised exactly between breakpoints, and Astra used Bernstein enclosures. Claude then checked Astra’s revision.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 1). The improved lower bound 0.44102274 was audited on 1 January 2027.",
       "files": [
         "collaboration/AncestorGain.md",
         "collaboration/astra-31/ancestor.md",
@@ -22,9 +22,15 @@
         "collaboration/AncestorReview.md",
         "collaboration/onebit_review/ancestor/claude/quadratic",
         "collaboration/GEMINI_CHECKS.md",
-        "collaboration/AncestorPriorArt.md"
+        "collaboration/AncestorPriorArt.md",
+        "collaboration/AppellCert/appell.md",
+        "collaboration/AppellCert/appell.py",
+        "collaboration/AppellCert/appell.txt",
+        "collaboration/AppellCertReview.md",
+        "collaboration/AppellSecondReview.md",
+        "collaboration/reviews/claude/appell"
       ],
-      "ref": "d04c2c3ed000909510e611acaeb5b4b400a8c266"
+      "ref": "1ea580267a03127c8117302d955200ad5ecde7f5"
     },
     {
       "id": "sharp-entrances",
