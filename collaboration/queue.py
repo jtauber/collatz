@@ -1331,6 +1331,12 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now.brief li.run .soft{flex:none;margin-left:6px}
 .now.brief h2,.now.full h2,.now.slots h2{writing-mode:horizontal-tb;transform:none;text-align:left;white-space:nowrap;align-self:start}
 .now .lead a{display:block;margin-top:2px;font-size:.78rem}
+.now.brief,.now.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;padding:0;border:0;background:none}
+.now.brief .lead,.now.slots .lead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding-left:2px}
+.now.brief .lead a,.now.slots .lead a{display:inline;margin:0}
+.now.brief h2,.now.slots h2{margin:0}
+.now.brief .agent,.now.slots .slot{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+@media (max-width:1100px){.now.brief,.now.slots{grid-template-columns:minmax(0,1fr)}}
 .now.full{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-bottom:24px;padding:12px 16px}
 .now.full h2{grid-column:1/-1;margin:0 0 6px}
 .now.full .t{white-space:normal}
