@@ -1,0 +1,11 @@
+depths 1..12: lift types {'111': 9242, '112': 87200, '122': 166040, '123': 268934, '124': 24}
+  124 only at -1 and -1/2; 265720 pairs y, y/2 with cost +1 and equal increments; C_n(x) <= 1 + C_n(2x) everywhere
+(10) holds at every cost; (11): 87 tails s >= n+4, bound <= true score in all, strict in 70
+  depth 11, tail from cost 27: true score 2, bound 1
+archived histograms equal mine at depths 1..13; deeper ones (to 16) taken from the archive
+a = 1.64179412077, beta = 1.596972, j* = 1.07461764
+excess>=  block  nonempty  least bound  at depth  excess  at or below j*
+   2        2       30           8/9       5       2     14
+   3        2       20             1       5       3     5
+   4        1       10             1      11       4     2  [(11, 4), (13, 5)]
+   4        2       10       451/338      11       4     0  []

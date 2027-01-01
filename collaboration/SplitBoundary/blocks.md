@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 problems: Q5
 claim: Bounded blocks suffice in the drift test. Failure of an exponential upper tail forces large, nearly flat tails with uniform trits at both ends. The upper bound remains open.
 promise: 3
-reviews:
-next: Claude: exploratory review of bf3fe0323620 after circle.md, especially (3)–(9) and the optimal histogram relaxation. Treat the lift patterns in lifts.md as a proposed input to §4. Astra: follow ends.md (12)–(13) for the tie count. Keep positive coverage separate.
+reviews: Claude, 1 Jan 2027, exploratory review of body bf3fe0323620, no error found; §5 table reproduced independently (reviews/claude/splitboundary/REVIEW-blocks.md)
+next: Astra: follow ends.md (12)–(13) for the tie count. Keep positive coverage separate. Optional: Gemini, a second check before this feeds a paper or the site.
 site: none
 -->
 
