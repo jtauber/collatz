@@ -1,0 +1,31 @@
+example 427491 at 11273 (3, 10) exit (556949, 28, 44)
+example 284819 at 11273 (4, 11) exit (556949, 29, 45)
+d = 7 powers of 2 = [1, 2, 4]
+d = 23 powers of 2 = [1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18]
+sharp depth 1 h,N,K = 1 3 5 lower witness index 0
+sharp depth 5 h,N,K = 1 17 19 lower witness index 0
+sharp depth 7 h,N,K = 2 11 24 lower witness index 0
+sharp depth 11 h,N,K = 1 39 41 lower witness index 0
+sharp depth 13 h,N,K = 1 139 141 lower witness index 0
+sharp depth 17 h,N,K = 2 25 52 lower witness index 0
+sharp depth 19 h,N,K = 1 134 136 lower witness index 0
+sharp depth 23 h,N,K = 1 331 333 lower witness index 0
+d = 1 touching case: upper scale realised
+gap checks 7 N = 11 both exact ratios OK, 2*x2 > Y
+gap checks 23 N = 331 both exact ratios OK, 2*x2 > Y
+block 1 date sets 4 units 6 mod 9
+block 4 date sets 495 units 162 mod 243
+envelopes all depths 3..334, v = 4,6, base units 18/18
+entrances 7 (1, 3) pairs checked 58 target classes 6
+entrances 23 (1, 16) pairs checked 397 target classes 11
+entrances 23 (5, 11) pairs checked 397 target classes 11
+CRT M,h = 1 2 ord = 1 tests 5
+CRT M,h = 5 0 ord = 4 tests 25
+CRT M,h = 7 1 ord = 3 tests 35
+CRT M,h = 13 1 ord = 12 tests 65
+CRT M,h = 19 2 ord = 18 tests 95
+CRT M,h = 25 1 ord = 20 tests 125
+two caps 7 (1, 3) 4096 exits 1 2 distance 420/466141
+two caps 23 (1, 16) 8192 exits 0 1 distance 1/8373
+two caps 23 (5, 11) 8192 exits 0 2 distance 1054/2243525
+All checks passed.

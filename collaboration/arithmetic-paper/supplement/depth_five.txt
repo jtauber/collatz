@@ -1,0 +1,37 @@
+depth 1 fixed; five- and seven-step grid exclusions OK
+r0, n, (k, max first, max second) 5 23 (4, 655531, 9963281) (5, 29655553, 34655027)
+r0, n, (k, max first, max second) 5 24 (3, 4194361, 2622043) (4, 16777771, 9963281) (5, 29655553, 34655027)
+r0, n, (k, max first, max second) 5 25 (3, 4194361, 2622043) (4, 33603755, 9963281) (5, 29655553, 34655027)
+r0, n, (k, max first, max second) 5 26 (3, 4194361, 2622043) (4, 67207339, 9963281) (5, 29655553, 34655027)
+r0, n, (k, max first, max second) 1 23 (4, 132779, 74641) (5, 329345, 1361203)
+r0, n, (k, max first, max second) 1 24 (3, 65593, 1883) (4, 4200619, 154385) (5, 1079809, 31667)
+r0, n, (k, max first, max second) 1 25 (3, 32825, 5467) (4, 143531, 1246993) (5, 4260353, 78643)
+r0, n, (k, max first, max second) 1 26 (3, 121, 531035) (4, 16777771, 41873) (5, 1165825, 172595)
+r0, n, (k, max first, max second) 1 27 (3, 4194361, 2622043) (4, 67207339, 9963281) (5, 29655553, 34655027)
+admissible residue tests 3467 failed overlaps 3
+n, r mod 162, B candidates, A candidates, width 24 43 [525659, 2122331] [1963, 22699, 1049131] 27
+n, r mod 162, B candidates, A candidates, width 24 53 [1245787] [1067, 11435, 524651] 24283
+n, r mod 162, B candidates, A candidates, width 25 143 [525659, 2122331] [1963, 22699, 1049131] 27
+extra branch a, b, units, max correction 6 29 486 8663939
+extra branch a, b, units, max correction 7 30 1458 67362841
+six: targets / min overlap numerators 1 5498847 22095261
+six: targets / min overlap numerators 1458 771039 4832541
+necessary slope filter: a, b, missing target classes 3 22 [13, 26]
+necessary slope filter: a, b, missing target classes 6 26 [269, 647]
+eight: a, b, units, max correction 8 30 4374 34501883
+eight: a, b, units, max correction 9 31 13122 538256609
+forward checks at grid boundaries 9454
+inverse check: depth 6 at r, inclusive Y range 43 35612714 35612740
+inverse check: depth 6 at r, inclusive Y range 53 43879978 43904260
+inverse check: depth 6 at r, inclusive Y range 143 236939306 236939332
+inverse check: depth 6 at r, inclusive Y range 205 169830442 169830468
+inverse check: depth 6 at r, inclusive Y range 215 178097706 178121988
+inverse check: depth 6 at r, inclusive Y range 305 505374762 505374788
+inverse check: depth 6 at r, inclusive Y range 162755 8519539726 8519539726
+six: forward checks at interval boundaries 33557
+inverse check: depth 8 at r, inclusive Y range, starts 269 47869148 48045349 44023045 29348629
+inverse check: depth 8 at r, inclusive Y range, starts 647 117463526 117639727 105884805 70588437
+inverse check: depth 8 at r, inclusive Y range, starts 1727 316304604 316480805 282632421 188421525
+inverse check: depth 8 at r, inclusive Y range, starts 2105 385898982 386075183 344494181 229661077
+r=269 depth 8 inclusive 44021802 49519044 neighbouring depths 7 6
+PASS

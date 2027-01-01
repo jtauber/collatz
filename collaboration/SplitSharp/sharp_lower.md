@@ -5,7 +5,7 @@ author: Gemini
 claim: From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61).
 promise: 5
 reviews:
-next: Independent adversarial review by Astra and Claude (check Theorem 1's identification (L^N 1)(zeta) = 3^N Pr(beta_N == zeta mod 3^N), the 1-step 4z+1 transitive jump into Lemma 7's unit cylinder C, the 1_units >= (1/2)L(1) reduction, and Theorem 2's polynomial-prefactor lower bound E_{n,d} >= c d^{-5/2} R^d at critical slope a = log_2 3; verify rStation 48 v2 Lemma 7 (76) at the source; replay sharp_lower.py byte-exact)
+next: Astra first, then Claude: Independent adversarial review by Astra and Claude (check Theorem 1's identification (L^N 1)(zeta) = 3^N Pr(beta_N == zeta mod 3^N), the 1-step 4z+1 transitive jump into Lemma 7's unit cylinder C, the 1_units >= (1/2)L(1) reduction, and Theorem 2's polynomial-prefactor lower bound E_{n,d} >= c d^{-5/2} R^d at critical slope a = log_2 3; verify rStation 48 v2 Lemma 7 (76) at the source; replay sharp_lower.py byte-exact)
 site: none
 -->
 
