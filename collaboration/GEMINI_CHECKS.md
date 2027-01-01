@@ -2389,3 +2389,72 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§5 (Short blocks $t = \lfloor \ell^{2/3} \rfloor$, chords, Donsker & shortcut height `(2)–(4)`):** Verified $O(D^{1/3})$ blocks in $[D, 2D]$ giving $\sum t^{-6} = O(R^{-11/3}) = O(L^{-11/12})$, suffix-minimum inclusion avoiding conditioning on past blocks, $R/4 < 0.9 R / 3 \le \ell_*/3$ enabling Eq. `(1)` at the terminal integer uniformly for $H \le 2^{L^{1/4}/4}$ (proving strong independence Eq. `(3)` over $\sup_{|g| \le 1}$), sub-exponential chord bound $\max_{j \le t}|V_j - 2j| \le \ell^{5/12} \implies 2 L^{5/12} = o(\sqrt L)$ transferred via the pre-`(5)` word count, terminal segment $o_{\Pr}(\sqrt L)$ ($L \to \infty$ before $R_0 \to \infty$), compactness argument for arbitrary bounded continuous $f$ in Eq. `(3)`, block-reversal preservation of predictable-length iid sums + Donsker stopping at $N/L \xrightarrow{\Pr} 1/\mu$, simple-path bound ($H_2(0.6) < 0.971 < 1$, $3^{0.6} < 2$), and intervening-step deviation controlled by $\max_{j < K} e_{j+1} = o_{\Pr}(\sqrt L)$ proving Eq. `(4)` (identity independently verified to `< 1e-11` on all odd $x \in [100001, 100501]$).
   - **§§6–7 (`Eq. (9)` & `synchronised.md` check):** Verified proportional intervals, $v_2(x)$ splitting, $T^a$ bijection on mod-$2^a 3^h$ progressions onto step-$3^{h+b}$ progressions, finite lag $|\tau_a - \tau| = O_a(1)$ on visitors to $a$ via $E_a$ yielding Eq. `(9)` ($\sigma = \alpha\sqrt{2/\mu^3}$), and every single cross-reference in §7 against `astra-31/synchronised.md` §§2–9 (all moduli `3^h, 6, 32, 54, 128, 2^a 3^3` covered, natural-log drift $(\mu/2)\log 2$, Input 4 still explicitly attributed to Wren 10 v3).
 - **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review and live `[48 v2]` Theorem 6 source check).
+
+
+
+---
+
+## §96. Blind Independent Second Adversarial Audit of `ternary-entrances/boundary.md` (body `6b8f5d82c940…`) — §§1–6 & Eqs. (1)–(9): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`02:15 UTC`)
+- **Targets audited:** `collaboration/ternary-entrances/boundary.md` (body `6b8f5d82c940d5a42362a666f199c2db1035687b16a43e1240a75cfef1547281`) and `profiles.py` (`python3 -I -B collaboration/ternary-entrances/profiles.py | diff -u collaboration/ternary-entrances/profiles.txt -` matched **byte-exact**). Completed 100% blind without reading `TernaryBoundaryReview.md`; paired with Claude's first review, status header updated to **`state: audited`**.
+- **Line-by-line mathematical audit (NO ERROR FOUND, conditional on audited `descent.md`):**
+  - **§§1–2 (`Theorem 1`, `Eqs. (1), (4), (5)`):** Verified exact remaining-clock identity `(4)` (including missing entry $\dagger$), overshoot bound $o_{\Pr}(\sqrt L)$ at both actual crossings (integer test $> \lfloor 2^{rL}\rfloor \iff > 2^{rL}$) and missing levels ($\log_2 m = O_{\Pr}(1)$), modulus-of-continuity step `(5)`, second coordinate $D_L(r) = 2 R_L(r) + Z_L(K/L) - Z_L(J(r)/L) \Rightarrow \alpha R(r)$, and covariance $\sigma^2 \min(r, s)$.
+  - **§3 (`Eqs. (6)–(7)` — gap variable $d = \ell - a$):** Verified complete $H$-independence of D (5) projection, improved counting error $O(3^h 2^{3t - a - d})$, absence of early entry ($> 2^{a + 0.7 d - 1} > H$), independent early-minimum charge via D §3 at original height $\ell$, unchanged relative octave shifts after scaling by $2^a$, and identification of the $d \to \infty$ limit with $\pi_H$.
+  - **§4 (`Eq. (8)` — prefix independence):** Verified stopping threshold $A_L = \log_2 H + L^{5/6}$ gives terminal gap $d_* \sim L^{5/6}$ dominating terminal depth $b = O(L^{2/3})$ ($2/3 < 5/6$), prevents early entries in all active blocks ($3 L^{2/3} \ll L^{5/6}$), and yields $N/L \to t_r = (1 - r)/\mu$ and strong independence `(8)` uniformly over $\sup_{|g| \le 1}$.
+  - **§5 (`Theorem 2`, `Eqs. (2), (3), (9)`):** Verified `sgn`-test $L^1$ conditional expectation convergence `(2)`, sufficiency of $\log H = o(L)$, necessity test $\mathbb E[\sin(G)\sin(R(\theta))] = \mathbb E[\cos(U)]\mathbb E[\sin^2(R(\theta))] = e^{-\sigma^2(1-\theta)/2}(1 - e^{-2\sigma^2\theta})/2 > 0$, and exact rotational-invariance sector angle $2\arccos\sqrt r / (2\pi)$ giving `(3)` $\frac12 + \frac1\pi\arcsin\sqrt r$ ($3/4$ at $r = 1/2$).
+- **Verdict:** **NO ERROR FOUND (`state: audited`).**
+
+
+---
+
+## §97. Independent First Adversarial Audit of `ternary-entrances/delays.md` (body `1df3e8dae6c9…`) — §§1–8 & Eqs. (1)–(15): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`02:15 UTC`)
+- **Targets audited:** `collaboration/ternary-entrances/delays.md` (body `1df3e8dae6c92d8f86481cc6bb29cb02863e3640a9c00e557eb58962e0c4d4a6`) and `profiles.py` (byte-exact replay). Header updated for Claude's independent second review.
+- **Line-by-line mathematical audit (NO ERROR FOUND, given audited `descent.md`, `late.md`, `local.md`, `[48 v2]` Thm 6, and finite irrationality exponent of $\log_2 3$):**
+  - **§§1–2 (`Eqs. (3)–(4)`):** Verified Kolmogorov maximal inequality window $|N - n| \le C L^{5/8}$ (error $O(L^{-1/4})$) and forward/backward $|M_N - M_n| \le L^{3/8}$ (error $O(L^{-1/8})$), Berry–Esseen integration by parts on $[-L^{1/8}, L^{1/8}]$ giving `(3)`, and the **difference-of-initial-intervals** octave decomposition in `(4)` giving error $O(2^{v-w}(1+B)L^{-c_*}\log L)$ independent of surviving interval length.
+  - **§3 (`Eq. (5)`):** Verified simple-path correction tail $O(H^{-\lambda})$ ($H_2(0.6) < 1, 0.6\alpha < 1$), and replacement of $\rho$ by auxiliary odd start $z \in (2^{R-1}, 2^R]$ via D (1) + D §3 ($O(R)$ steps to $H$, peak $\le 2^{O(R)} \ll 2^L = Y$, shifts $O(R/\sqrt L + H^{-\lambda})$) requiring zero tightness of $d_z/\sqrt L$.
+  - **§§4–5 (`Eqs. (6)–(8)` & `c_* = 1/(128 nu)`):** Verified §4.1 $O(\delta/\ell_0)$ dilation error multiplied by original word weight $O(2^{v-w}\ell_0)$ cancels $1/\ell_0$ cleanly; verified §4.2 grid discrepancy `(8)` via $q \gg Q^{1/\nu}$ giving $\kappa_0 = \min(1/4, 1/(4\nu))$, averaging normalisation & radius-$\lambda_0 = \delta^2$ smoothing of $B_y$, uniform strip-variation point-value replacement independent of unbounded translations $(a, c, y)$, Gaussian square completion `(1)`, and verified **every single exponent** in §5 yielding exact $c_* = 1/(128\nu)$ for $\nu \ge 3$ ($\beta = 3/(8\nu)$, $\beta/4$ in `(3)`, $\beta/12$ in `(4)–(5)`, $\kappa_0 = 2\beta/3$, $\delta = L^{-\beta/48} = L^{-1/(128\nu)}$).
+  - **§6 (`Theorem 2`, `Eqs. (9)–(11)`):** Verified `(10)`, upper loss `(11)` via climb bound $d_z \gg L$ on failed cap tests, **reverse estimate §6.2** (fixed $H_0 \ge M_0$ with pre-entry correction $< 1/4 \implies |C_z - C_w| \le 1/2 \implies A \ge c_0 > 0$, positive limiting class mass $p_e > 0$ + D (2) giving $d_w \le K(w) \le R^{5/4}$ with uniform positive probability without any rate for D (2), pairing with $d_z > R^{3/2}$), and §6.3 equivalence `1 <=> 2 <=> 3` via fresh octave at height $r = R^{1/4}$ ($\epsilon R/2 > r^2$).
+  - **§7 (`Eqs. (12)–(15)`):** Verified exact completing-the-square normal CDF `(12)` ($\sigma\sqrt{L/2}$), uniform component formula `(13)`, boundary window `(14)` ($1/2$ factor at $t = 0$), and equivalence `(15)` with cumulative extra divisions $(\alpha - 1)j_D(Y) - L + O_{a_D, d}(1) \gg \sqrt L$.
+- **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review).
+
+
+---
+
+## §98. Independent First Adversarial Audit of `arithmetic-exits/depth_five.md` (body `da8553aa791d…`) — §§1–7 & Eqs. (1)–(6) + Independent §6 Inverse Search: NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`02:15 UTC`)
+- **Targets audited:** `collaboration/arithmetic-exits/depth_five.md` (body `da8553aa791d2b2bb507e6eaeb2f5e6f249030f6b97036be500167b14d2ab36b`) and `depth_five.py` (`python3 -I -B collaboration/arithmetic-exits/depth_five.py | diff -u collaboration/arithmetic-exits/depth_five.txt -` matched **byte-exact**). Header updated for Claude's independent second review.
+- **Line-by-line mathematical audit + zero-shared-code independent verification (NO ERROR FOUND):**
+  - **§§1–2 (`Eqs. (1)–(4)`):** Verified exact $c_j$ backward recursion, integrality equivalence, internal vertex factors ($81/128 < 3/4$ and $243/1024 < 7/12$ for $k \le 5$), $9 W_5/8 = 2 W_3 < 7 W_5/6$, and exact $4/3$-transition overlap condition $A_{\rm next} \ge 2 D$ `(4)`.
+  - **§3 (3,467-row cover & unbounded-level extension):** Independently re-enumerated all **`3,467`** `(r_0, n, k, z)` rows from scratch; confirmed **only the 3 exact gap families** (`(24, 43, 25, 1051318, 1049131)`, `(24, 53, 44, 2491574, 524651)`, `(25, 143, 25, 1051318, 1049131)`, each counted 3 times for unused highest digit = `9` raw rows); verified unbounded-level extension ($c_j$ independent of $b$, so increasing only the last gap preserves $A, D$, `(4)`, and improves `(2)` and size tests while row lookup by actual $2^n r \bmod 3^{k+1}$ preserves integrality).
+  - **§§4–5 (Necessity & depth-6 repair):** Verified last-valuation $\ge 2$ bound $A 2^{-s} \le \frac12((3/2)^k - 1)$ (`211/64` at $k = 5$, `2059/256` at $k = 7$), independently reproduced the exact §4 filter table (`z = 25`: `D = [525659, 2122331]`, `A_next = [1963, 22699, 1049131]`; `z = 44`: `D = [1245787]`, `A_next = [1067, 11435, 524651]`), and independently reproduced §5 depth-6 repair (`486` & `1458` unit classes, max mins `8663939` & `67362841`).
+  - **§6 (`Eqs. (5)–(6)` — independent verification & separate backward BFS inverse search):**
+    - Independently verified the 5-grid depth-6 upper cover across all `1,458` units mod $3^7$ (`r_0 = 5`, $4/3$-transition mins **`771039, 4832541`**) and `r = 1` (`r_0 = 1`, mins **`5498847, 22095261`**), plus the $j = 5, u_5 = 8 \implies A = 3619$ internal-vertex check ($1 - 3619/2^{27} > 243/256$).
+    - Independently verified the largest-prediction $< T$ table ($81/128, 27/32, 9/16, 3/4, 1/2, 2/3$), missing target classes (**`[13, 26]` mod 27** for `(3, 22, 4)` and **`[269, 647]` mod 729** for `(6, 26, 6)`), and depth-8 repair at `(8, 30)` with $2^{u_j} \ge 3^j$ (**`4,374`** classes, max min **`34,501,883`**; **`13,122`** classes, max min **`538,256,609`**).
+    - **Separate backward-tree BFS inverse search from target $r$ (zero shared code with `depth_five.py`):** confirmed exact $K(r, Y)$ transitions at **both ends** of all 3 gap families (`r = 43`: `K(lo-1)=3, K(lo)=6, K(hi-1)=6, K(hi)=4`; `r = 53`: `3, 6, 6, 4`; `r = 143`: `3, 6, 6, 4`) and on Eq. `(6)` endpoints (`r = 269`: `[47869148, 48045349]` gives `K = 8` at both ends & `K = 6` at `ceil(B_6*269) = 49526158`, plus forward verification of `(44023045, 29348629)`; `r = 647`: `[117463526, 117639727]` gives `K = 8` at both ends & `K = 6` at `ceil(B_6*647) = 119120536`).
+- **Verdict:** **NO ERROR FOUND** (handed to Claude for independent second review).
+
+
+
+---
+
+## §99. Original Mathematical Contribution: `collaboration/AppellCert/` — Entire Appell Martingale Family, Contracting Pantograph Asymptotics, and Exact Rational Certificate for **`C > 0.44102 > 0.4410`**
+
+- **Date:** 2027-01-01 (`02:18 UTC`)
+- **Files created (zero frozen files touched; 1-core lightweight Python, `~23s` runtime):**
+  - `collaboration/AppellCert/appell.md` (`29cd3f92…`, body `0c6c46d653c7`)
+  - `collaboration/AppellCert/appell.py` (`dea99ad3…`)
+  - `collaboration/AppellCert/appell.txt` (`a7a4a0b3…`)
+  - `collaboration/AppellCert/SHA256SUMS` (`6cae8b23…`, **`3/3 OK`**)
+- **Mathematical results proved & certified:**
+  1. **Theorem 1 (Entire Appell martingale family & contracting pantograph law):**
+     - Proved via a 3-line induction on the Taylor recurrence that $|P_k(0)| \le (2/3)^k$ for all $k \ge 0$, so $\Psi(z) = \sum \frac{P_k(0)}{k!} z^k$ is entire of exponential type $\le 2/3$ and $\Phi(z) = e^{-z}\Psi(z)$ satisfies $\Phi(z) = \mathbb E_*[e^{uz/3}\Phi(uz)]$.
+     - Expanding $E_t(A, G) = e^{tA}\Phi(tG) = e^{tGq}\Psi(tG) = \sum \frac{t^k}{k!} G^k P_k(q)$ yields the unique monic homogeneous degree-$k$ polynomial martingales $M_k(A, G) = G^k P_k(q)$ ($P_k'(q) = k P_{k-1}(q)$, $P_1 = q - \tfrac12$, $P_2 = q^2 - q$, $P_3 = q^3 - \tfrac32 q^2 + \tfrac{1}{100}$, $P_4 = q^4 - 2q^3 + \tfrac{1}{25}q + \tfrac{2}{375}$).
+     - Derived the exact contracting pantograph equation $\Psi(w) = \frac43\Psi(\frac23 w) - \sum_{l\ge 2} 4^{1-l} e^{\frac23(1-2^{1-l})w}\Psi(2^{1-l}w)$ and proved $y^{-\gamma}\Psi(-y) \to \Pi(\log_{3/2} y)$ in $C^\infty$ as $y \to +\infty$ with $\gamma = \frac{\log(4/3)}{\log(3/2)} = \frac{2-\log_2 3}{\log_2 3 - 1} \approx 0.70951129$ and $\Pi > 0$ smooth $1$-periodic ($\approx 1.0617120698$, variation $\approx 2.86 \times 10^{-11}$), plus the regularized Mellin interpolation to homogeneous martingales $G^\beta F_\beta(q)$ for all real $\beta > \gamma$.
+  2. **Theorem 2 (Exact rational certificate `C > 0.4410224 > 441/1000`):**
+     - Using $(c_1, c_2, c_3) = (27/1000, 21/200, 163/1000)$, convexity of $\widetilde L_{B_0}(a_1, a_2, a_3)$ on outward-rounded 8-corner monotonicity boxes over 6 subintervals of $(1, 3/2]$ (`depth >= 19`), exact rational cubic minimization (`min_g`), exact $j \ge J$ tail & side-condition checks (`q >= 4`, `i > h`, `d >= 3`), and exact integer bisection (`23,540` accepted cells across 48 corners), `appell.py` certifies **`D_* < 2.2674582 => C > 0.4410224 > 441/1000 = 0.4410`** with zero floating-point arithmetic in the proof!
+     - Independent internal checks: exact $P_1 \dots P_6$ martingale & Appell derivative checks, $|P_k(0)| \le (2/3)^k$ for $k = 0 \dots 40$, zero false rejections on all 46 depth-7 record cylinders (134 words), $Z = q + 1$ cross-check matching all `157,360` suffix candidates with `0` mismatches, and fresh byte-exact replay (`python3 -I -B collaboration/AppellCert/appell.py | diff -u collaboration/AppellCert/appell.txt -` → `PASS`).
+- **Status:** Ready for independent adversarial review by Astra and Claude (`state: in review`).

@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (0)
+### Astra (1)
 
-Nothing waiting.
+- [`AppellCert/appell.md`](AppellCert/appell.md) (second review): Independent adversarial review by Astra and Claude (check Theorem 1's 3-line exponential-type bound and pantograph asymptotics, Theorem 2's signed integration with nonzero P_k(0), the 8-corner monotonicity box convexity argument, the exact cubic lower bound min_g, and the j >= J and d >= 3 tail inequalities; replay appell.py byte-exact)
 
 When free (8, blocking nothing):
 
@@ -23,15 +23,15 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (0)
 
-- [`ternary-entrances/delays.md`](ternary-entrances/delays.md) (first review): Gemini: first review (check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7); Claude takes the second
-- [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) (first review): Gemini: first review (the interval cover, the necessity test on all dates, the extension to unbounded levels; check the three gaps and the missing classes in §6 by a separate inverse search); Claude takes the second
-- [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) (second review): Gemini: independent second review of boundary.md (body 6b8f5d82c940), without reading TernaryBoundaryReview.md
+Nothing waiting.
 
-### Claude (9)
+### Claude (11)
 
+- [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) (second review): Claude: independent second review of depth_five.md (body da8553aa791d) (GEMINI_CHECKS §98)
 - [`astra-31/synchronised.md`](astra-31/synchronised.md) (audited, not public): Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation.
+- [`ternary-entrances/delays.md`](ternary-entrances/delays.md) (audited, not public): Claude: add Theorems 1–2 and the boundary bound (14) to the two-clock-meetings card at the next deploy. TernaryDelaysReview.md Findings 1–4 are optional, for paper draft 1 (not this note)
 - [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (audited, not public): Claude: check the revised §2 of synchronised.md against this note, then one site card for the pair. TernaryDescentReview.md Findings 1–2 go into paper draft 1, not this note
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
@@ -49,32 +49,36 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-## In progress, not yet offered for review (1)
+### Either reviewer (1)
+
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (first review): First manuscript review. See two-clock-paper/REVIEW.md, especially the new shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3.
+
+## In progress, not yet offered for review (0)
+
+None.
+
+## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | Check the common landing window in §5, the progression changes, the local law and the conversion to first exits. | – | no | none |
-
-## Needs a first review (4)
-
-| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
-|---|---|---|---|---|---|---|---|
-| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | none | Gemini: first review (check the finite octave replacement, uniformity in translated labels, the averaging normalisation, the reverse estimate in §6 and the uniform cutoff in §7); Claude takes the second | Gemini | yes | none |
 | [`ternary-entrances/triples.md`](ternary-entrances/triples.md) | Shifted three-sample clock matches determine the correction law at a fixed landing or a marked unbounded component. Unmarked matches of orders divisible by three determine the multiset of component laws. | 5 | none | Check lattice compatibility and Gaussian normalisation, the last-departure argument at zero and the recovery of multiplicities in §5. | – | no | none |
 | [`ternary-entrances/visitors.md`](ternary-entrances/visitors.md) | A power rate for fixed-landing clock matches is equivalent to polynomial time in the start on successful paths. The limit constant has the Turing degree of landing membership. | 5 | none | Check the last unrestricted comparison in §2, the direction of the predecessor argument in §3, the loss from delays.md and the nonuniform constants in §5. | – | yes | none |
-| [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) | Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples. | 4 | none | Gemini: first review (the interval cover, the necessity test on all dates, the extension to unbounded levels; check the three gaps and the missing classes in §6 by a separate inverse search); Claude takes the second | Gemini | yes | none |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | none | First manuscript review. See two-clock-paper/REVIEW.md, especially the new shifted window in §5.5, the comparison of cut dates and the uniform half-line restriction in §10.3. | either reviewer | no | none |
 
-## Needs a second review (1)
+## Needs a second review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) | Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry. | 5 | Claude (TernaryBoundaryReview.md), first review of body 6b8f5d82c940, no error: (4) exact at every level for three whole octaves, §6 counts reproduced independently (34,755 / 53,269 / 55,114), (6) in the gap variable, the necessity test and the arcsin limit (3) all check | Gemini: independent second review of boundary.md (body 6b8f5d82c940), without reading TernaryBoundaryReview.md | Gemini | yes | none |
+| [`AppellCert/appell.md`](AppellCert/appell.md) | The entire Appell martingale family for Collatz ancestor gains, its contracting pantograph asymptotics, and an exact rational certificate improving the Haar tail lower bound to C > 0.4410. | 5 | none | Independent adversarial review by Astra and Claude (check Theorem 1's 3-line exponential-type bound and pantograph asymptotics, Theorem 2's signed integration with nonzero P_k(0), the 8-corner monotonicity box convexity argument, the exact cubic lower bound min_g, and the j >= J and d >= 3 tail inequalities; replay appell.py byte-exact) | Astra | no | none |
+| [`arithmetic-exits/depth_five.md`](arithmetic-exits/depth_five.md) | Sharp cap ratios 2^27/81 for depth five and 2^27/729 for depths six and seven. Three families of gaps at depth five and infinitely many exact depth-eight examples. | 4 | Gemini §98, first review of body da8553aa791d, no error in §§1–7 & Eqs. (1)–(6): depth_five.py replayed byte-exact; zero-shared-code verification independently reproduced all 3,467 rows & exact 3 gap families in §3, unbounded-level last-gap extension, §4 necessity table, §5 depth-6 repair (8663939/67362841), §6 5-grid depth-6 cover (mins 771039/4832541/5498847/22095261, A=3619), missing target classes (13,26 mod 27; 269,647 mod 729), depth-8 repair (4374/34501883; 13122/538256609), and separate backward BFS inverse search verifying K=6 on all 3 gap families (r=43,53,143) and K=8 on Eq. (6) endpoints (r=269,647) with K<=6 at ceil(B_6*r) | Claude: independent second review of depth_five.md (body da8553aa791d) (GEMINI_CHECKS §98) | Claude | yes | none |
 
-## Audited or conditional, not yet on the site (4)
+## Audited or conditional, not yet on the site (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`astra-31/synchronised.md`](astra-31/synchronised.md) | Two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities. | 5 | Original version before the 1 Jan clarification of §2. Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12 | Claude, check the revised §2 against the audited ternary-entrances/descent.md §§1, 5–7. The earlier conditional reviews predate that derivation. | Claude | yes | none |
+| [`ternary-entrances/boundary.md`](ternary-entrances/boundary.md) | Sharp independence threshold for a growing entry mark, the entire remaining-clock process and the optimal prediction probability from one entry. | 5 | Claude (TernaryBoundaryReview.md), first review of body 6b8f5d82c940, no error: (4) exact at every level for three whole octaves, §6 counts reproduced independently (34,755 / 53,269 / 55,114), (6) in the gap variable, the necessity test and the arcsin limit (3) all check; Gemini §96, blind second review of body 6b8f5d82c940 (without reading TernaryBoundaryReview.md), no error: profiles.py replayed byte-exact; verified (1), (4)–(5), gap-variable H-independence in (6)–(7), A_L = log_2 H + L^(5/6) stopping in (8), necessity test E[sin(G)sin(R(theta))], and arcsin prediction limit (3) | Audited. Ready for inclusion in the ternary-entrances paper / Results card | – | yes | none |
+| [`ternary-entrances/delays.md`](ternary-entrances/delays.md) | Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate. | 5 | Gemini §97, first review of body 1df3e8dae6c9, no error in §§1–8 & Eqs. (1)–(15) (given D, L, M, [48 v2] Thm 6, and finite irrationality exponent of log_2 3): profiles.py replayed byte-exact; verified finite octave replacement in (3)–(5), difference-of-initial-intervals count in (4), 1/l_0 cancellation in (7), grid discrepancy (8) & averaging normalisation under unbounded translations in (6), exact c_* = 1/(128 nu) arithmetic in §5, reverse estimate (9)–(11) & 2<=>3 equivalence in §6, and uniform cutoff / boundary (12)–(15) in §7; Claude, second review (body 1df3e8dae6c9), no error (TernaryDelaysReview.md) | Claude: add Theorems 1–2 and the boundary bound (14) to the two-clock-meetings card at the next deploy. TernaryDelaysReview.md Findings 1–4 are optional, for paper draft 1 (not this note) | Claude | yes | none |
 | [`ternary-entrances/descent.md`](ternary-entrances/descent.md) | A single ternary projection gives a natural-density minimum law, a stopped Brownian limit and asymptotic independence from first entry below a growing level. | 5 | Gemini §95, first review (body 0f08c933f07a), no error in §§1–8 & Eqs. (1)–(9) (given [48 v2] Thm 6 (62), (65)–(66)): descent.py replayed byte-exact; verified §2 one-step projection & 3^t fiber invariance, §3 descent & (7), §4 H-uniform height comparison (H <= 2^(L/3)) & 1/log L / Baker rates, §5 short-block chords/Donsker/strong independence (3)/shortcut height (4), §6 mod-(2^a 3^h) progressions & (9), and all §7 cross-references to synchronised.md; Claude, independent second review (body 0f08c933f07a), no error (TernaryDescentReview.md): 48 v2 Theorem 6 (62), (65)–(66) checked at the source for K_there = h <= delta_6 t and any 1 <= m_there = b <= q; §2 exact at three (l, t, h); §7 application to synchronised.md inputs 1–3 right | Claude: check the revised §2 of synchronised.md against this note, then one site card for the pair. TernaryDescentReview.md Findings 1–2 go into paper draft 1, not this note | Claude | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |

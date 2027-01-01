@@ -1,0 +1,17 @@
+§3 exit coordinate identity exact and climb inequality on 3000 paths at 2^20
+§7 climb inequality for 3x + d on 8000 random steps
+survival at t = 0: P(sup <= 0 | e1 = 4) = 0.8451, | e1 = 6) = 0.9602 (b_v weights the start uniformly)
+min h_4 = 0.6379 >= (ln 2)(1 - 3/16) = 0.5632; min h_6 = 0.6799 >= (ln 2)(1 - 3/64) = 0.6607 (Doob bound)
+overlap A(c, c'): min over |c - c'| <= 1/2 = 0.4144 >= (1/2)(ln 2)^2 (13/16)(61/64) = 0.1860; max over all shifts = 0.8865
+Gaussian product and half-line identities behind (1) and (12): largest Riemann-sum error 2.84e-06
+D §5 as used in §3: H_2(0.6) = 0.9710 < 1, 0.6 alpha = 0.9510 < 1; lambda can be 0.0290
+gamma = 1/mu + 1/(alpha - 1) = 4.1189; sigma^2 = 2/mu^3 = 27.975
+§5 power bookkeeping exact for nu = 3, 5, 8: True
+(8) grid count at L = 1e+06: largest |count/sqrt L - area| over 300 rectangles = 0.00408 (L^-1/4 = 0.03162)
+(8) grid count at L = 1e+08: largest |count/sqrt L - area| over 300 rectangles = 0.00072 (L^-1/4 = 0.01000)
+(8) grid count at L = 1e+10: largest |count/sqrt L - area| over 300 rectangles = 0.00007 (L^-1/4 = 0.00316)
+Theorem 2 (3), landing at 1: P(d_z > (1/mu + 1) R) at R = 20 is 0.1868; Gaussian tail P(N(0, sigma^2 R) > R) = 0.1989
+Theorem 2 (3), landing at 1: P(d_z > (1/mu + 1) R) at R = 30 is 0.1379; Gaussian tail P(N(0, sigma^2 R) > R) = 0.1502
+Theorem 2 (3), landing at 1: P(d_z > (1/mu + 1) R) at R = 40 is 0.1145; Gaussian tail P(N(0, sigma^2 R) > R) = 0.1159
+Theorem 2 (3), landing at 1: P(d_z > (1/mu + 1) R) at R = 50 is 0.0954; Gaussian tail P(N(0, sigma^2 R) > R) = 0.0906
+PASS
