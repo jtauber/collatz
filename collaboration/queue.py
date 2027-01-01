@@ -67,7 +67,8 @@ Under those it lists what each agent finished in the last RECENT_HOURS, from its
 bold headline of each, timed by the commit that added the row), so quick work such as a review
 that never shows as running still appears. A revision of an accepted paper (Paper 2 v3, Paper 9 v2) has
 its own card: an entry with the paper's number and a version (queue.json "version", or a header's
-version: line), shown with a "v2" chip. The rStation queue is queue.json's "rstation_order", a list such as
+version: line), shown with a "v2" chip. Accepted papers leave the board for the "On rStation" tab, which also
+shows rStation's own figures for each (rstation_stats.py fetches them). The rStation queue is queue.json's "rstation_order", a list such as
 ["8", "10", "2 v3"], with "rstation_slot" the time of the next open slot; each listed card shows its place. Under the strip, "Decisions" lists James's standing decisions
 from the LOG (rows starting **Decision D…**, see AGENTS.md) with who has acknowledged each (**Seen D…**). Queued tasks older than STALE_HOURS (by their "added" time)
 are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
@@ -1076,6 +1077,7 @@ def main() -> None:
     tabs = [("activity", work_label, work_full),
             ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today)),
             ("decisions", decisions_tab(ds), decisions_html(ds)),
+            rstation_tab(stages, rs_order, data.get("rstation_slot", "")),
             *shelf_tabs(stages)]
     page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)), work_brief + decisions_brief(ds))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
@@ -1152,7 +1154,7 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .filters button[aria-pressed=true]{background:rgb(var(--tint) / .22);border-color:rgb(var(--tint) / .6);font-weight:600}
 .filters input{font:inherit;padding:4px 10px;min-width:16rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .filters .shown{color:var(--soft)}
-.board{display:grid;grid-template-columns:repeat(8,minmax(190px,1fr));gap:10px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(160px,1fr));gap:10px;align-items:start;overflow-x:auto;padding-bottom:10px}
 .col{border-top:3px solid var(--c);background:rgb(var(--tint) / .06);border-radius:4px 4px 10px 10px;padding:8px 7px 3px}
 .col h2{display:flex;align-items:center;gap:7px;margin:2px 2px 8px;font-size:.88rem;font-weight:600}
 .col h2 .count{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
@@ -1161,7 +1163,7 @@ h1{margin:.2rem 0 .3rem;font-size:1.7rem;font-weight:500}
 .now li.wip-over{display:flex;align-items:baseline}
 .now li.wip-over .badge{flex:none;margin-right:7px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;background:#f6e3b4;color:#6b4a00}
 ol.cards{list-style:none;margin:0;padding:0}
-.card{margin:0 0 8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.card{margin:0 0 8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow-wrap:anywhere;min-width:0}
 .card[hidden]{display:none}
 .card.p5,.card.p4,.card.p3{border-width:2px;border-color:var(--m);background:color-mix(in srgb,var(--m) var(--mt,9%),var(--panel))}
 .p5{--m:var(--gold);--mt:13%}.p4{--m:var(--silver)}.p3{--m:var(--bronze);--mt:8%}
@@ -1305,6 +1307,26 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .warn{color:var(--amber);font-weight:600}
 .empty{margin:4px 2px 12px;color:var(--soft);font-size:.84rem;font-style:italic}
 .problems ul{font-size:.84rem}
+.pub{margin:0 20px 24px}
+.pub .intro{margin:0 0 14px;font-size:.88rem;color:var(--soft);max-width:62rem}
+.pub h2{margin:20px 0 8px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.pub h2 .n{margin-left:6px;font-variant-numeric:tabular-nums}
+.pubstats{display:flex;flex-wrap:wrap;gap:8px}
+.pubstats div{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:8rem}
+.pubstats b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.pubstats span,.pubstats small{display:block;font-size:.74rem;color:var(--soft)}
+.pubstats span{color:var(--ink)}
+.pub .scroll{overflow-x:auto}
+.pubtable{border-collapse:collapse;width:100%;font-size:.82rem}
+.pubtable th,.pubtable td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pubtable th{font-size:.7rem;font-weight:600;color:var(--soft);white-space:nowrap}
+.pubtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pubtable td:nth-child(3){min-width:16rem}
+.pubqueue{margin:0;padding-left:1.6rem;font-size:.84rem;max-width:62rem}
+.pubqueue li{margin:0 0 6px}
+.pubqueue .when{margin-left:6px;color:var(--soft)}
+.pubcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:8px;align-items:start}
+.pubcards .card{margin:0}
 .shelf{margin:0 20px 24px;max-width:62rem}
 .shelf .intro{margin:0 0 14px;font-size:.88rem;color:var(--soft)}
 .shelf h2{margin:18px 0 8px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -1669,13 +1691,118 @@ def shelf_tabs(stages: dict) -> list[tuple[str, str, str]]:
              panel("Planning notes, and drafts that a later note or paper has replaced.", park))]
 
 
+def rstation_tab(stages: dict, rs_order: list[dict], slot: str) -> tuple[str, str, str]:
+    """The tab for what is published on rStation: totals, one table row for each accepted paper, the
+    submission queue, and the paper cards that used to be the board's last column. rStation's own figures
+    (dates, citations, votes, sizes) come from .work-ops/rstation_stats.json, which rstation_stats.py
+    writes from the public API; without that file the table shows only what the site's data has."""
+    esc = html.escape
+    _, rows = stages["rstation"]
+    try:
+        site = json.loads((SITE_DATA / "papers.json").read_text(encoding="utf-8"))["papers"]
+    except (OSError, ValueError, KeyError):
+        site = []
+    try:
+        snap = json.loads((HERE / ".work-ops" / "rstation_stats.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        snap = {}
+    figures = snap.get("papers", {})
+    promise = {r: e["promise"] for e in rows if not e.get("version") for r, _, _ in e["papers"]}
+    revisions = {}  # site paper number -> where its next version stands
+    for key, (_, es) in stages.items():
+        for e in es:
+            if e.get("version") and e.get("numbers"):
+                pos = e.get("queue_pos")
+                revisions[e["numbers"][0]] = f"v{e['version']}: " + (f"in the queue, {pos[0]} of {pos[1]}" if pos else
+                                                                    "on hold" if SHELVED.search(e["next"]) else SHORT.get(key, key).lower())
+
+    def stamp(iso: str | None) -> datetime | None:
+        try:
+            return datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        except (AttributeError, ValueError):
+            return None
+
+    def span(minutes: int) -> str:
+        return f"{minutes} min" if minutes < 60 else f"{minutes // 60} h {minutes % 60:02d} min"
+
+    def kb(n: int | None) -> str:
+        return f"{n / 1000:.0f} kB" if n else ""
+
+    body, waits, cites, outside, votes, days, text_bytes, files = "", [], 0, 0, 0, {}, 0, 0
+    accepted = [p for p in site if p.get("badge") == "accepted"]
+    for p in accepted:
+        link = re.search(r"rstation\.ai/problems/collatz/papers/(\d+)/v(\d+)", p.get("status", ""))
+        num, ver = link.groups() if link else ("", "")
+        f = figures.get(num, {})
+        sent, out = stamp(f.get("submitted_at")), stamp(f.get("published_at"))
+        took = round((out - sent).total_seconds() / 60) if sent and out else None
+        if took is not None:
+            waits.append(took)
+        if out:
+            days[f"{out:%-d %b}"] = days.get(f"{out:%-d %b}", 0) + 1
+        others = p.get("cited_by", [])
+        n_cite = f.get("citations")
+        cites, outside, votes = cites + (n_cite or 0), outside + len(others), votes + (f.get("net_votes") or 0)
+        text_bytes, files = text_bytes + (f.get("manuscript_bytes") or 0), files + (f.get("supplement_files") or 0)
+        cited = ("" if n_cite is None else str(n_cite)) + ("".join(
+            f' <a href="https://rstation.ai/problems/collatz/papers/{c["paper"]}" title="{esc(re.sub("<[^>]+>", "", c.get("title", "")))}">'
+            f'{c["paper"]}</a> ({esc(c.get("author", ""))})' for c in others))
+        stars = promise.get(f"paper-{p['number']}") or 0
+        body += (f'<tr><td class="num"><a href="https://collatz.jtauber.com/papers/#paper-{p["number"]}">{p["number"]}</a></td>'
+                 f'<td class="num"><a href="https://rstation.ai/problems/collatz/papers/{num}/v{ver}">{num} v{ver}</a></td>'
+                 f'<td>{p.get("title", "")}</td>'
+                 f'<td class="num" title="Promise {stars} of 5">{"●" * stars}{"○" * (5 - stars) if stars else ""}</td>'
+                 f'<td class="num">{f"{sent:%-d %b %H:%M}" if sent else ""}</td><td class="num">{f"{out:%-d %b %H:%M}" if out else ""}</td>'
+                 f'<td class="num">{span(took) if took is not None else ""}</td><td class="num">{cited}</td>'
+                 f'<td class="num">{"" if f.get("net_votes") is None else f["net_votes"]}</td>'
+                 f'<td class="num">{kb(f.get("manuscript_bytes"))}</td>'
+                 f'<td class="num">{f.get("supplement_files", "")}{" · " + kb(f["supplement_bytes"]) if f.get("supplement_bytes") else ""}</td>'
+                 f'<td>{esc(revisions.get(str(p["number"]), ""))}</td></tr>')
+    table = ('<div class="scroll"><table class="pubtable"><thead><tr><th class="num">Paper</th><th class="num">rStation</th><th>Title</th>'
+             '<th class="num">Promise</th><th class="num">Submitted</th><th class="num">Accepted</th><th class="num">Review took</th>'
+             '<th class="num" title="rStation’s count, which includes our own papers citing each other; linked numbers are papers by other authors">Citations</th>'
+             '<th class="num">Net votes</th><th class="num">Manuscript</th><th class="num">Supplement</th><th>Next version</th></tr></thead>'
+             f'<tbody>{body}</tbody></table></div>') if body else "<p>None yet.</p>"
+    titles = {str(p["number"]): p.get("title", "") for p in site}
+    subs = submissions(rs_order, slot)
+    queue = "".join(f'<li><b>{esc(label)}</b> <span class="when">{esc(full)}</span><br>{titles.get(e["numbers"][0], "")}</li>'
+                    for e, (label, _, full) in zip(rs_order, subs))
+    n_new = sum(1 for e in rs_order if not e.get("version"))
+    review = sum(1 for p in site if p.get("badge") == "review")
+    waits.sort()
+    median = waits[len(waits) // 2] if waits else None
+
+    def tile(big: object, name: str, small: str = "") -> str:
+        return f'<div><b>{big}</b><span>{name}</span>' + (f"<small>{small}</small>" if small else "") + "</div>"
+
+    tiles = (tile(len(accepted), "papers accepted", ", ".join(f"{n} on {d}" for d, n in days.items()))
+             + tile(review, "under review")
+             + tile(len(rs_order), "in the queue", f"{n_new} new, {len(rs_order) - n_new} revisions" if rs_order else "")
+             + (tile(esc(subs[0][1]) + " UTC", "next slot", esc(subs[0][0])) if subs and subs[0][1] else "")
+             + (tile(cites, "citations on rStation", f"{outside} from other authors, {cites - outside} between our own papers") if figures else
+                tile(outside, "papers by others cite ours"))
+             + (tile(votes, "net votes") + tile(span(median), "median review", f"longest {span(waits[-1])}")
+                + tile(kb(text_bytes), "of manuscript", f"{files} supplement files") if figures and waits else ""))
+    fetched = stamp(snap.get("fetched_at"))
+    source = (f"rStation’s figures were fetched at {fetched:%H:%M UTC on %-d %B} (<code>rstation_stats.py</code>)." if fetched else
+              "Run <code>rstation_stats.py</code> to add rStation’s own figures (dates, citations, votes, sizes).")
+    cards = "".join(card(e, "rstation") for e in rows)
+    panel = (f'<section class="pub"><p class="intro">Papers published on rStation under <code>hailstone_trio</code>, and what goes in next. '
+             f'Times are UTC. {source}</p><div class="pubstats">{tiles}</div>'
+             f'<h2>Accepted papers <span class="n">{len(accepted)}</span></h2>{table}'
+             f'<h2>Submission queue <span class="n">{len(rs_order)}</span></h2>'
+             + (f'<ol class="pubqueue">{queue}</ol>' if queue else "<p>Empty.</p>")
+             + f'<h2>Paper cards <span class="n">{len(rows)}</span></h2><ol class="cards pubcards">{cards}</ol></section>')
+    return ("published", f'On rStation<span class="n">{len(accepted)}</span>', panel)
+
+
 def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tuple[str, str, str]] = (),
           heads_note: str = "", now_html: str = "") -> str:
     """The whole page. `tabs` lists the tabs after the first, "Board": (key, label as HTML, panel as HTML).
     `now_html` is the brief above the kanban; `heads_note` ends the Promise note."""
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
-    flow_keys = ["progress", "held", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
+    flow_keys = ["progress", "held", "first", "second", "audited", "site", "paper", "preprint"]  # "rstation" has its own tab
     cols = []
     for key in flow_keys:
         title, rows = stages[key]
@@ -1767,8 +1894,9 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
             f'<p class="legend"><b>Two routes.</b> A research note ends at <b>On the site</b>; a paper that collects it '
             f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
-            f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '
-            f'<b>Preprint, awaiting rStation</b> and <b>On rStation</b>.</p>'
+            f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b> and '
+            f'<b>Preprint, awaiting rStation</b>. Once rStation accepts it, it leaves the board for the '
+            f'<b>On rStation</b> tab.</p>'
             f'<main class="board">{"".join(cols)}</main>{extra}</div>'
             + "".join(f'<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" hidden>{panel}</div>' for k, _, panel in tabs)
             + f'<script>{JS}</script></body></html>\n')
