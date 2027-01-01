@@ -374,6 +374,13 @@ Theorem 2.1 is at a different geometric ratio.
 
 ### Record heights and entropy
 
+[Pairing exit phases](../SplitBoundary/harmonic.md) bounds the
+uncomputed tail of the harmonic weight by grouping successive
+dates with floor increments two and one. For a lower bound on
+the limiting record constant test the weighted increase in
+first-letter overlaps from a fixed depth in (2). The key issue
+is how much occurs at large levels.
+
 Under the same independent gap law as [Weaver 135 v1, Lemma 5](https://rstation.ai/problems/collatz/papers/135/v1),
 integrate the probability of crossing each height with its actual
 overshoot. [Entropy (1)–(5)](../SplitBoundary/entropy.md) replaces
