@@ -529,7 +529,7 @@ def main() -> None:
         if rel.startswith(SKIP) or rel in covered or rel in exclude or rel in ("QUEUE.md", "NotesInventory.md"):
             continue
         head = "\n".join(f.read_text(encoding="utf-8").splitlines()[:5])
-        if re.search(r"\bAstra\b", head) and not re.search(r"Review|review of", head.splitlines()[0] if head else ""):
+        if re.search(r"\bAstra\b", head) and not re.search(r"\breview\b", head.splitlines()[0] if head else "", re.I):
             stray.append(rel)
 
     def promise(e):  # higher promise first, unknown last
