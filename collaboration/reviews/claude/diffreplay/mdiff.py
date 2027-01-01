@@ -18,6 +18,17 @@ print(f"theorems of NEW: {sum(1 for k, _ in new.values() if k == 'thm'):,}; reus
       f"({absent:,} not in OLD, {len(fresh) - absent:,} in OLD with a different hash or kind)")
 print(f"non-theorems in both with a different hash or kind: {len(changed_nonthm)}" + (f", e.g. {changed_nonthm[:5]}" if changed_nonthm else ""))
 print(f"non-theorems only in NEW: {dict(new_nonthm)}; declarations only in OLD: {dict(gone)}")
+# Constants the kernel reaches by name without the term mentioning them (literals, quotients): a reused theorem
+# is sound only if these are the same on both sides, so they are checked one by one and not only in the count above.
+SPECIAL = ["Nat", "Nat.zero", "Nat.succ", "Nat.add", "Nat.sub", "Nat.mul", "Nat.div", "Nat.mod", "Nat.gcd", "Nat.beq", "Nat.ble",
+           "Nat.land", "Nat.lor", "Nat.xor", "Nat.shiftLeft", "Nat.shiftRight", "Nat.pow", "Nat.log2", "Bool", "Bool.true", "Bool.false",
+           "String", "String.ofList", "String.mk", "Char", "Char.ofNat", "List", "List.nil", "List.cons", "Array", "Array.mk",
+           "ByteArray", "ByteArray.mk", "UInt8", "UInt8.ofNat", "Quot", "Quot.mk", "Quot.lift", "Quot.ind", "Eq", "Eq.refl"]
+same, neither, bad = [], [], []
+for s in SPECIAL:
+    n = __import__("json").dumps(s.split("."), separators=(",", ":"))
+    (neither if n not in old and n not in new else same if old.get(n) == new.get(n) else bad).append(s)
+print(f"constants the kernel reaches by name: {len(same)} identical in both, {len(neither)} in neither {neither}, {len(bad)} differing or on one side only {bad}")
 if len(sys.argv) > 3:
     with open(sys.argv[3], "w", encoding="utf-8") as g:
         for n in fresh: g.write(n + "\n")

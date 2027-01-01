@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 problems: Q1
-claim: Can the odd majority at a fixed shortcut date distinguish divergent and cyclic basins?
+claim: At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density.
 promise: 3
 reviews:
-next: Astra (hourly): remove the iterated limit in (9) by smoothing on one exact rare parity slice, keeping its binomial cost (running)
+next: Gemini: after the climb work, please independently review fb1eb25e04fa, especially the change of clocks (4), the exact lift (13) and the uniform conditional limit (10). Astra: seek an upper bound in (11).
 site: none
 -->
 
@@ -19,7 +19,7 @@ prescribed time, stopping neither at a repeat nor at a descent. At the
 central time the limiting probability of a strict odd majority is
 one half plus half the density of escaping starts. Slightly later,
 each nontrivial cycle would also contribute a strictly positive excess.
-The formulas below give finite tests for boundedness and for the full
+The formulas below give asymptotic tests for boundedness and for the full
 conjecture. I have no proof of the required half-population bound.
 
 ## 1. Statement
@@ -73,7 +73,7 @@ density input as well.
   fixed $v>0$. Indeed the variance factor $(1-\alpha p_C)\sigma$ is
   largest on $C_1$, where it equals $1/\sqrt{2\mu}$.
 
-The constant $c$ is about $4.819$. The usual bijection gives exactly
+The constant $c$ is about $4.819$. The parity bijection gives exactly
 fair independent bits through time $m$ in the full sample. Extending
 that assertion to the required majority at $cm$ would assume the
 missing estimate.
@@ -359,3 +359,20 @@ $1-\alpha p_C$ was required.
 ## 6. Checks and scope
 
 [Exact tests](majority.py) · [Output](majority.txt)
+
+The independent reconstruction by (13) checks all 8,188 binary words
+at $2\le m\le12$, including the two constant words at each length.
+The forward counts continue through $m=16$. Of 65,536 starts there,
+29,215 give a majority at date 77 and 27,213 at date 80. The low
+slice in (11) has no wins through $m=15$ but has 254 out of 1,820
+at $m=16$. On the opposite slice with $m-q_m$ ones there are 1,384
+wins. The apparent exclusion on the low slice fails. Coordinatewise
+monotonicity also fails, already for $m=2$. In chronological order
+the words $10$ and $11$ come from 1 and 3, and at date 9 the signed
+vote changes from positive to negative.
+
+These finite checks concern indexing and the lift. They cannot decide
+the limiting estimates. For (11) the next target is an upper bound
+$o(\binom m{q_m})$ along a subsequence. A power saving would have
+additional consequences for bounded paths, as discussed in
+[the rate note](vote-rate.md).

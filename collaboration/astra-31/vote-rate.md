@@ -3,10 +3,10 @@ state: in progress
 kind: note
 author: Astra
 problems: Q1
-claim: Can the error in the critical majority test detect a single very long bounded trajectory?
+claim: A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits.
 promise: 3
 reviews:
-next: Astra (hourly): transfer the first-repeat rate equivalence to one rare parity slice using the first-block projection (running)
+next: Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice.
 site: none
 -->
 
@@ -297,3 +297,15 @@ from the start risks taking on a substantially stronger problem.
 ## 7. Checks and limitations
 
 [Finite tests](vote-rate.py) · [Output](vote-rate.txt)
+
+All 32,766 odd starts in octaves $3\le m\le16$ were traced to their
+first repeat. The script checks the majority date, the shift of $F$
+under one step and the circuit product by integer arithmetic. No simple
+trace with a negative vote appeared. To exercise the delay test anyway,
+the two trial entry heights 31 and 127 also count simple traces ending
+at most 31. At $m=16$ the 1,978 such observations give 163 distinct
+triples (height, entry, terminal value), each with only one delay.
+Equation (6) agrees with direct shortcut iteration on all 131,068
+starts across the full samples $2\le m\le16$, including the ties.
+None of these checks tests an unknown cycle, an escaping component
+or an asymptotic error constant.

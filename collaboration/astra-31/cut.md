@@ -3,10 +3,10 @@ state: in progress
 kind: note
 author: Astra
 problems: Q1
-claim: Can splitting the exact inverse counts at an intermediate date force saturation at a fixed level?
+claim: The central crossing count has a Gaussian transition with a coefficient comparable to the escape density. A fixed-level split still has to retain the halving budget.
 promise: 3
 reviews:
-next: Astra (hourly): derive the intermediate cut, then the Gaussian transition law of the exact survival count (running)
+next: Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget.
 site: none
 -->
 
@@ -177,7 +177,7 @@ The argument does not give the needed lower bound.
 ## 4. Removing the endpoint from the test
 
 At the same $n$, membership below the cut reads
-$s_n\le m+\alpha n-\log_2 y_n$ with strict inequality at a tie.
+$s_n<m+\alpha n-\log_2 y_n$.
 Dropping the logarithm gives a weaker test whose limiting probability
 at the central date is $(1+d_\infty)/2$, by [the majority law](majority.md).
 Indeed $m+\alpha n=2n+O(1)$ there and the $(n+1)$st odd input is at
@@ -187,3 +187,10 @@ $d_\infty$. At general $u$ the threshold $m+\alpha n$ corresponds to
 a different vote from the simple majority.
 
 [Exact checks](cut.py) · [Output](cut.txt)
+
+At levels 1 through 9 and dates through 12 I checked 1,728 cuts
+including zero counts. The 1,429 positive intermediate states contribute
+2,202 with multiplicities. At level 9 there are still 167 unfilled
+places at this cutoff. A finite list of such deficits gives no evidence
+of a permanent one. The final three lines reproduce the different
+decisions from the same endpoint in §1.

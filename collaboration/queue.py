@@ -309,13 +309,33 @@ def doing(text: str, default: str) -> str:
     return next((verb for pat, verb in DOING if re.search(pat, text, re.I)), default)
 
 
-def activity(e: dict, files: list[str], changed: set[str], now: float, machine: list[dict] = ()) -> tuple[str, str, bool]:
+STEP = re.compile(r"\b(Astra|Gemini|Claude|James)\b[^.:;]{0,24}:")
+
+
+def own_step(text: str, who: str) -> str:
+    """The part of a next: line addressed to one agent, from "Who:" up to the next agent's "Name:"; the whole
+    line if it does not address that agent. "Astra: draft in v2/. Gemini: first review" is not Astra reviewing."""
+    marks = list(STEP.finditer(text))
+    mine = [text[m.start():(marks[i + 1].start() if i + 1 < len(marks) else len(text))] for i, m in enumerate(marks) if m.group(1) == who]
+    return " ".join(mine) if mine else text
+
+
+def own_verb(e: dict, who: str, text: str, default: str) -> str:
+    """One verb for what `who` is doing on a card. Nobody reviews or audits their own note: an author at work on
+    a note that is past its draft is revising it."""
+    verb = doing(own_step(text, who), default)
+    return "revising" if who == e.get("author", "Astra") and verb in ("reviewing", "auditing") else verb
+
+
+def activity(e: dict, files: list[str], changed: set[str], now: float, machine: list[dict] = (),
+             new: frozenset[str] | set[str] = frozenset()) -> tuple[str, str, bool]:
     """Why the note counts as being worked on right now ("" if it does not), who is at work, and
     whether that agent is only inferred. Also sets e["active_doing"], one verb for the kind of work.
     In order: a MACHINE.md job on one of the note's work: folders; a next: line that says running
     (the agent it names); recent uncommitted edits. Git cannot say who made those edits, so the
     agent is a guess: the one the next: line names (a reviewer, say), or else the note's author,
-    who is then taken to be writing."""
+    who is then taken to be writing. `new` holds the files git does not track yet: a new file that
+    is not a review is the author's, whoever the next: line names."""
     author = e.get("author", "Astra")
     named = NAMED.search(e["next"])
     if e["state"] in ("superseded", "planning"):
@@ -327,8 +347,9 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
             return short(row["job"], 90), row["agent"], False
     if re.search(r"\brunning\b", e["next"], re.I):
         step = re.split(r"\(running\)", e["next"], maxsplit=1, flags=re.I)[0]  # the running step itself
-        e["active_doing"] = doing(step, "working")
-        return "next step running", named.group(1) if named else author, not named
+        who = named.group(1) if named else author
+        e["active_doing"] = own_verb(e, who, step, "working")
+        return "next step running", who, not named
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
         # Who made the edits: a reviewer's own review files name the reviewer; before any review has
@@ -336,13 +357,14 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
         # next: line names, if any. ("Astra or Claude: first review" on a draft is not Astra editing.)
         touched = [f for f in files if f in changed]
         reviewer = next((a for a in AGENTS for f in touched if f"reviews/{a.lower()}/" in f), "")
+        fresh = [f for f in touched if f in new and not re.search(r"(^|/)reviews/|Review", f)]
         if reviewer:
             who, writing = reviewer, False
-        elif e["state"] in ("in progress", "draft"):
+        elif e["state"] in ("in progress", "draft") or fresh:
             who, writing = author, True
         else:
             who, writing = (named.group(1) if named else author), False
-        e["active_doing"] = "writing" if writing else doing(e["next"], "working")
+        e["active_doing"] = "writing" if writing else own_verb(e, who, e["next"], "working")
         e["active_mtime"] = max(recent)
         return f"edited {max(1, round(age))} min ago, not yet committed", who, True
     return "", "", False
@@ -800,7 +822,7 @@ def main() -> None:
         covered.update(fs)
         n_un = sum(f in untracked for f in fs)
         e["committed"] = "yes" if n_un == 0 else ("no" if n_un == len(fs) else f"{len(fs) - n_un} of {len(fs)} files")
-        e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now, machine)
+        e["active"], e["active_who"], e["active_guess"] = activity(e, fs, untracked | edited, now, machine, untracked)
     # An agent works on one thing at a time: of the cards guessed from recent edits, each agent keeps
     # only the most recently edited one (several drafts saved together and then left do not all pulse).
     latest: dict[str, dict] = {}
@@ -1325,7 +1347,7 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
         now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
     for e in entries:
         if e.get("active") and not e.get("active_job"):
-            what = f"{e.get('active_doing', 'working').capitalize()} {'Paper ' + str(e['number']) + ': ' if e.get('number') else ''}{e['claim']}"
+            what = f"{e.get('active_doing', 'working').capitalize()} {'Paper ' + str(e['number']) + (' v' + str(e['version']) if e.get('version') else '') + ': ' if e.get('number') else ''}{e['claim']}"
             now[e["active_who"]].append((what, f"{what} ({e['active']})", e["active_guess"]))
     for a, rows in (loose or {}).items():  # work in progress that belongs to no card (agent_activity)
         now[a] += [(text, tip, True) for text, tip in rows]
