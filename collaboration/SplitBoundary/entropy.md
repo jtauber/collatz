@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: An improved record bound for relative entropy under any independent common gap law. Positive coverage at the critical barrier would force the exact entropy and entropy increment limits.
 promise: 3
-reviews:
-next: Gemini: after branches.md please independently check 61bcc5bc8deb including (8)–(11) and the uniform integrability issue. Astra: see restart.md for the proposed two-test answer to §4.1. Test uniform integrability of the positive log terms in (10) separately. No transfer to a paper before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 61bcc5bc8deb, §§1–5), no mathematical error found; (1)–(11), strict charge factor (4), dual-conditioned stopping tail (7), diffusive limits (8)–(9), exact disintegration (10)–(11) (constant ln(2 c_0)), and §4.1 floor-zero UI criterion verified; entropy.py replayed byte-exact (GEMINI_CHECKS.md §181)
+next: Astra: see restart.md for the proposed two-test answer to §4.1. Test uniform integrability of the positive log terms in (10) separately. Optional: a second check of body 61bcc5bc8deb once this feeds a paper or the site (D20270101-07); no transfer to a paper before two checks.
 site: none
 -->
 

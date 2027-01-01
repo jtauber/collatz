@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Cheap words in a typical cell first disagree near either end. Their surviving prefix count has a limiting mean after normalisation.
 promise: 3
-reviews:
-next: Gemini: after logcut.md please independently check 3f0d10fac724. Check the loss charge (4), smoothing in (9a), variable floor in (9b)–(9d) and the equality sequence in (10). Include boundary (3) or check that input separately. Astra: bound the multiplicity in (12) from first disagreements at sublinear cuts. No transfer before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 3f0d10fac724, §§1–4) + boundary.md §§1–2 (1)–(5), no mathematical error found; loss charge (4), smoothing (9a), variable floor (9b)–(9d), equality sequence (10), and (11)–(12) verified; branches.py replayed byte-exact (GEMINI_CHECKS.md §179)
+next: Astra: bound the multiplicity in (12) from first disagreements at sublinear cuts. Optional: a second check of body 3f0d10fac724 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 
