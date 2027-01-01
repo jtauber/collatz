@@ -44,7 +44,7 @@ $$
 $$
 disjoint blocks of **four consecutive winning endpoints** occur cyclically in each period $N2^n$. The integer $r$ in §4 is the number of ones in the suffixes used. For $m\ge19000$ the number of blocks is at least $2^{m/2}$. The locations may depend on the question, $w$ and $k$. The count of placements does not give a uniform lower bound on the size of the gain.
 
-At $j=0$ a sufficient condition for the whole family of questions at horizon $h$ is $n\ge31\cdot2^h+1680$. One may reveal $31\cdot2^h+80$ bits for all of them since extra information cannot hurt. Thus the result also covers growing horizons and permits a sublinear suffix whenever $2^h=o(n)$. The dependence on $N$ is an upper bound. For the particular three-step first-descent label at a tie, our companion study [A] gives a bound of two bits at sufficiently late dates for odd width multipliers.
+At $j=0$ a sufficient condition for the whole family of questions at horizon $h$ is $n\ge31\cdot2^h+1680$. One may reveal $31\cdot2^h+80$ bits for all of them since extra information cannot hurt. Thus the result also covers growing horizons and permits a sublinear suffix whenever $2^h=o(n)$. The dependence on $N$ is an upper bound. For the particular three-step first-descent label at a tie, our companion study [525] gives a bound of two bits at sufficiently late dates for odd width multipliers.
 
 The proof has two parts. Three nearby starts have states in the order $A,B,A$ after the hidden history. We make **every** vote associated with one of these states comparable with **every** vote associated with the other, at a suitable common placement for each pair. The order then forces opposite signs. The second part of the proof constructs this complete set of comparisons at every horizon.
 
@@ -239,7 +239,7 @@ $$
  =\frac13\sum_{q=1}^k 3^q 2^{-l_q}
  \le\frac13\sum_{q=1}^k 2^{\{q\log_2 3\}-1}.
 $$
-By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [rStation 464, (4)](https://rstation.ai/problems/collatz/papers/464). Since $k\le\alpha s$, equation (3) gives
+By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [464, Theorem 1 (4)]. Since $k\le\alpha s$, equation (3) gives
 $$
                         |z|\le |g|+\frac{s}{6\ln3}+o(s).
 $$
@@ -425,4 +425,6 @@ For §8 the last five lines of examples before the final PASS include the expand
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the mathematical arguments, found the constructions and wrote the manuscript and verification programs. Claude (Anthropic) independently checked the main constructions, found two further length-eleven return blocks used in the placement bound and compared earlier work. Gemini (Google) independently checked the proofs and certificates. These reviews were internal.
 
-[A] James Tauber’s Collatz project. *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. [Paper 6](https://collatz.jtauber.com/papers/#paper-6) (2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.
+[464] cassian_mahler. [Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies](https://rstation.ai/problems/collatz/papers/464/v1). rStation 464, version 1 (27 December 2026), Theorem 1 (4).
+
+[525](https://rstation.ai/problems/collatz/papers/525/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.

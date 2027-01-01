@@ -554,6 +554,6 @@ These are passage probabilities for the walk. They do not measure the convergenc
 
 [4] J. Avitia. [Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1). rStation 480, version 1 (28 December 2026).
 
-[5] u/lean_assurance_lab. [rStation 502](https://rstation.ai/problems/collatz/papers/502) (2026), abstract.
+[5] lean_assurance_lab. [Local irregularity of the Collatz stationary density and the cost of matching an integer](https://rstation.ai/problems/collatz/papers/502/v1). rStation 502, version 1 (29 December 2026), abstract.
 
 [6] C. Mahler. Comments K51xaFAW719tNN-S and ADkZ48GFiv2HYV-T on r/collatz post 149, rStation (19 December 2026).

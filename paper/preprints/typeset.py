@@ -30,6 +30,7 @@ PAPERS = {
     "paper8": {"number": 8, "running": "Visibility of a large density", "status": "Preprint, 31 December 2026"},
     "paper9": {"number": 9, "running": "Maximum ancestor gain", "status": "Preprint, 1 January 2027"},
     "paper10": {"number": 10, "running": "Large first-exit trees", "status": "Preprint, 1 January 2027"},
+    "paper11": {"number": 11, "running": "First exits with two matching clocks", "status": "Preprint, 1 January 2027"},
 }
 
 TEMPLATE = r"""
@@ -120,7 +121,12 @@ def make(name: str) -> None:
     body = body.replace(r"\textbf{Contributions.}", r"\small\textbf{Contributions.}")
     assert body.count(r"\[") == content.count("$$") // 2, "display maths lost"
     abstract = json.loads((HERE / f"{name}-metadata.json").read_text(encoding="utf-8"))["abstract"]
-    tex = (TEMPLATE.replace("@TITLE@", title).replace("@NUMBER@", str(cfg["number"]))
+    # Inline maths in a title (Paper 11's $3x+d$) is set as text: the 21pt title has no cached maths font,
+    # and the PDF metadata needs plain text anyway.
+    plain_title = re.sub(r"\$([^$]*)\$", r"\1", title)
+    title = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"([A-Za-z])", r"\\textit{\1}", m.group(1)), title)
+    tex = (TEMPLATE.replace("pdftitle={@TITLE@}", "pdftitle={" + plain_title + "}")
+           .replace("@TITLE@", title).replace("@NUMBER@", str(cfg["number"]))
            .replace("@RUNNING@", cfg["running"]).replace("@STATUS@", cfg["status"])
            .replace("@KIND@", cfg.get("kind", "PREPRINT")).replace("@FOOT@", cfg.get("foot", "Preprint, not yet reviewed"))
            .replace("@FILE@", source.name).replace("@SHA@", hashlib.sha256(raw).hexdigest()[:16] + r"\ldots")
