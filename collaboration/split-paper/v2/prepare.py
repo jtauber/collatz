@@ -4,6 +4,9 @@ import difflib
 from hashlib import sha256
 from pathlib import Path
 import math
+import subprocess
+import sys
+import tempfile
 import re
 from xml.etree import ElementTree as ET
 
@@ -147,7 +150,14 @@ def main():
     abstract = (PAPER/"abstract.md").read_text()
     original = source.split("-->\n\n",1)[1]
     assert digest(original) == "73b8dcbf5bb2" and digest(abstract) == "2181eb2bb7fa"
-    new = revised(original)
+    with tempfile.TemporaryDirectory() as work:
+        pre, post = Path(work)/"before.md", Path(work)/"after.md"
+        pre.write_text(revised(original))
+        subprocess.run([sys.executable, "-IB", str(PAPER.parents[1]/"paper/submission/fix_ref_list.py"),
+                        str(pre), str(post)], stdout=subprocess.DEVNULL, check=True)
+        subprocess.run([sys.executable, "-IB", str(PAPER.parent/"reviews/claude/ref-format/verify_ref_fix.py"),
+                        str(pre), str(post)], stdout=subprocess.DEVNULL, check=True)
+        new = post.read_text()
     metadata = (r"Each history has independent positive integer letters with geometric law $\Pr(e=j)=2^{-j}$ for $j\ge1$. "
                 +abstract.strip()+"\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.\n")
     assert len(metadata.split()) <= 300

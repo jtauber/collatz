@@ -1,10 +1,11 @@
 # Typesetting and source locators
 
 The [optional release diff](links.patch) responds to the final two
-points from Claude and Gemini (§150). It keeps the independently
-reviewed pair intact in the working files. The resulting body prefixes
-are f2ca2dae0813 for the main text and ed9368eeb266 for the appendix.
-The only change within a formula is the removal of one line break.
+points from Claude and Gemini (§150). Apply to the numbered
+reference revision cf6cd71c5425 and 9c0ed5188ec2. The earlier
+reviewed pair is preserved at the commit below. The resulting body prefixes
+are 560aade0537f for the main text and bed49433376b for the appendix.
+The reference revision already removed the line break in a formula.
 The appendix review status and main credit are current. Relative
 file links become text. Retain the accompanying source list below or
 replace each entry with its stable published locator before release.

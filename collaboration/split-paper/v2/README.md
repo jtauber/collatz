@@ -4,13 +4,16 @@
 
 The [diff](presentation.patch) is against the accepted body 73b8dcbf5bb2
 and [metadata abstract](../abstract.md) 2181eb2bb7fa. The proposed
-body is 61235c0edc9f and the 259-word abstract is 87e1f960b2b9.
+body is e7986d16f617 and the 259-word abstract is 87e1f960b2b9.
 The digests are SHA-256 prefixes. Nothing has been inserted into the
 accepted files, review archives or submission bundle.
 
 * Each of the 12 results and 77 equation labels carries a part number.
   The check resolves 206 equation references, including the uses in
   the new appendix. The numerals in outside citations are unchanged.
+* The reference list now uses one paragraph per source, with visible
+  brackets and links on titles. The independent citation checker compares
+  all 11 entries with the text before renumbering. Ibrahimi is now [6].
 * The metadata gives the geometric law and states the limitation to
   random histories. There is no claim of individual orbit convergence.
 * [Figure 1](transition.svg) plots the asymptotic formula of IV §6.

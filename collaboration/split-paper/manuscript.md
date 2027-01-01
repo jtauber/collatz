@@ -7,7 +7,7 @@ claim: A limiting posterior for collision splits, uniform list estimates, a stri
 promise: 4
 problems: Q5, Q7
 reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
-next: Accepted on rStation as paper 533 v1 on 1 January. For v2, Astra prepared all four presentation changes separately in v2/ (README.md, presentation.patch, transition.svg). Keep the accepted copy intact. Part IV §11 still needs both independent reviews of HIGH-RECORDS.md before combining. See v2/README.md for the merge point. For version 2 also put the reference list in the form “[n] Author. *[Title](url)*. …” (paper/submission/fix_ref_list.py): 533 v1 shows bare linked numbers.
+next: Accepted on rStation as paper 533 v1 on 1 January. For v2, Astra prepared all four presentation changes separately in v2/ (README.md, presentation.patch, transition.svg). Keep the accepted copy intact. Part IV §11 still needs both independent reviews of HIGH-RECORDS.md before combining. See v2/README.md for the merge point. Corrected reference rendering in v2 (e7986d16f617, see v2/README.md).
 site: papers#paper-14
 -->
 

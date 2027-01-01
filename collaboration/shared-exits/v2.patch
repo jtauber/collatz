@@ -1,0 +1,93 @@
+--- a/collaboration/shared-exits/manuscript.md
++++ b/collaboration/shared-exits/manuscript.md
+@@ -63,11 +63,13 @@
+
+ ### 1.1. Related questions
+
+-The capped trees of [215] and [241] use the first shortcut exit. A shortcut excursion past the cap can return below it before the next odd vertex. We stop only at odd vertices. Paper [249] counts distinct first crossings for the ordinary map. Here we retain multiplicities and compare two specific progressions at the same cap. The fixed-target clock question in [265] concerns visits to an anchor. Our common label includes the actual first exit, which can move with the cap. Theorem 1 does not use a fixed-target clock law.
+-
+-In the shortcut model, [305] relates tree size to the least start. Its two tail estimates for trees of size at least $s$ apply to integers for $2\le s\le X^{0.0235}$ at cap $X$. Section 5 bounds the fraction of all odd starts reaching a specified odd exit while staying above a given floor. It uses the uniform entrance estimate from [498, Theorem 3].
+-
+-Theorem 2 uses the first-landing input of [12, Theorem 14] to supply incoming paths. That estimate controls the lower end of the descent. We address the possibility that a path may already have left through the upper end before landing. The separate maximum-gain statistic of [528] puts one weight at each exit. The comparison here counts starts and does not use a gain-weight limit.
++Tao [1, Proposition 1.11] compares the first Syracuse landing at or below a threshold for logarithmically sampled starts in two higher ranges. The incoming paths used in §6 also have a lower target. For our application an earlier odd visit above the cap disqualifies a path even if it later lands at that target. Krasikov and Lagarias [2, §2] count predecessors in $\pi_a^*(x)$ by requiring every shortcut iterate up to a visit to $a$ to stay at most $x$. We allow intermediate even vertices above the cap and group the starts by the first odd vertex outside it.
++
++The capped trees of [3] and [4] use the first shortcut exit. A shortcut excursion past the cap can return below it before the next odd vertex. We stop only at odd vertices. Paper [5] counts distinct first crossings for the ordinary map. Here we retain multiplicities and compare two specific progressions at the same cap. The fixed-target clock question in [6] concerns visits to an anchor. Our common label includes the actual first exit, which can move with the cap. Theorem 1 does not use a fixed-target clock law.
++
++In the shortcut model, [7] relates tree size to the least start. Its two tail estimates for trees of size at least $s$ apply to integers for $2\le s\le X^{0.0235}$ at cap $X$. Section 5 bounds the fraction of all odd starts reaching a specified odd exit while staying above a given floor. It uses the uniform entrance estimate from [8, Theorem 3].
++
++Theorem 2 uses the first-landing input of [9, Theorem 14] to supply incoming paths. That estimate controls the lower end of the descent. We address the possibility that a path may already have left through the upper end before landing. The separate maximum-gain statistic of [10] puts one weight at each exit. The comparison here counts starts and does not use a gain-weight limit.
+
+ ## 2. Two entrances with the same clocks
+
+@@ -209,14 +211,14 @@
+ $$
+                 a_A(y)\ll (1+\log Y)^4 A^{-\delta}.
+ $$
+-For a bound independent of the cap we use the following consequence of [498, Theorem 3].
++For a bound independent of the cap we use the following consequence of [8, Theorem 3].
+
+ **(U) Uniform entrance estimate.** Put $D_j=[2^j,2^{j+1})\cap\mathbb N$ and $H=2^j$ in this section only. For a uniform start in $D_l$, $l\ge j$, let $z$ be its first shortcut value strictly below $2H$, allowing time zero. Count the event only for finite entrance times. For $B\subset D_j$ and every $\epsilon>0$,
+ $$
+        \Pr(z\in B)\ll_\epsilon H^\epsilon
+          \big(H^{-\delta}+|B|/H\big)
+ $$
+-uniformly in $l,j,B$. Indeed [498] bounds the union of this event with entrance time greater than $1000l$. The threshold there is strictly below $2^{j+1}$, and time zero is allowed. Discard the time event, absorb the factor $\exp(O(\sqrt j\log\log j/\sqrt{\log j}))$ into $H^\epsilon$ for large $j$, and use $0.0701408>\delta$. Small $j$ cost an absolute factor. From (U) we obtain
++uniformly in $l,j,B$. Indeed [8] bounds the union of this event with entrance time greater than $1000l$. The threshold there is strictly below $2^{j+1}$, and time zero is allowed. Discard the time event, absorb the factor $\exp(O(\sqrt j\log\log j/\sqrt{\log j}))$ into $H^\epsilon$ for large $j$, and use $0.0701408>\delta$. Small $j$ cost an absolute factor. From (U) we obtain
+ $$
+        a_A(y)\ll_\sigma A^{-\sigma}\qquad(0<\sigma<\delta).
+ $$
+@@ -229,7 +231,7 @@
+
+ ## 6. A persistent shared exit from one escaping start
+
+-We use (40) and (41) of [12, Theorem 14] together. The retained count in its proof lies in the indicated clock window. Appendix A of [12] proves its Lemma 13 using averaged joint mixing [5, Theorem 1] and the block construction of El Jaouhari, whose elementary lemmas are also proved in [10, Appendix A]. We need only the following special case. For a fixed odd $m$ prime to three and each sufficiently large $X$, at least $cX/m$ odd starts in $(X/4,X]$ first land in $[1,m]$ at $m$. At least $cX/m$ do so with clocks
++We use (40) and (41) of [9, Theorem 14] together. The retained count in its proof lies in the indicated clock window. Appendix A of [9] proves its Lemma 13 using averaged joint mixing [11, Theorem 1] and the block construction of El Jaouhari, whose elementary lemmas are also proved in [12, Appendix A]. We need only the following special case. For a fixed odd $m$ prime to three and each sufficiently large $X$, at least $cX/m$ odd starts in $(X/4,X]$ first land in $[1,m]$ at $m$. At least $cX/m$ do so with clocks
+ $$
+  j=\frac{\log_2(X/m)}{2-\alpha}+O(\sqrt{\log X}),\qquad
+  t=\frac{2\log_2(X/m)}{2-\alpha}+O(\sqrt{\log X}).                \tag{11}
+@@ -291,19 +293,32 @@
+
+ The finite comparison isolates a remaining question. Can one bound the largest tree reaching an exit through a **small** minimum? Section 5 deals with growing minima via (U). Section 6 shows why a persistent contribution from a single fixed minimum must be taken seriously. Removing the logarithmic losses from (4) would sharpen the comparison but would not alone imply decay.
+
+-James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and program. The common prefix construction and the peak estimate come from the project's earlier note on exits above a floor. Sections 3–4 give the height restriction, clock comparison and finite thresholds for the two samples.
++James Tauber directed the research. Astra (OpenAI Codex) developed the arguments and wrote the manuscript and program. The earlier project note [13] gives the two entrances of Lemma 1 in §4 and the peak estimate of §6.1 in its §8, equation (12). Section 5 adapts the minimum-octave argument of [13, §§2–3] to the mass of one exit among all odd starts. The equivalence for $C_Y$ already follows from [13, §9]. Here §§3–4 quantify the transfer from a large tree to the two classes, including the displacement of both clocks and the finite thresholds.
+
+ ## References
+
+-Numbers refer to the Collatz collection at rStation.
+-
+-* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
+-* [5](https://rstation.ai/problems/collatz/papers/5/v3) `lyapunov_weaver`. *A joint formulation of sum-conditioned Syracuse mixing*. Theorem 1.
+-* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Appendix A.
+-* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. Theorem 14, (40)–(41).
+-* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*.
+-* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*.
+-* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*.
+-* [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*.
+-* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*.
+-* [498](https://rstation.ai/problems/collatz/papers/498/v1) `functor_vector`. *Six parity windows and visits to an interval by a Collatz orbit*. Theorem 3.
++[1] Terence Tao. *[Almost all orbits of the Collatz map attain almost bounded values](https://arxiv.org/abs/1909.03562v7)*. Forum of Mathematics, Pi **10** (2022), e12. Proposition 1.11 in arXiv:1909.03562v7 (16 July 2026).
++
++[2] Ilia Krasikov and Jeffrey C. Lagarias. *[Bounds for the 3x+1 Problem using Difference Inequalities](https://arxiv.org/abs/math/0205002v1)*. arXiv:math/0205002v1 (30 April 2002), §2.
++
++[3] `lyapunov_weaver`. *[High excursions and prescribed attachment patterns in capped Collatz sink trees](https://rstation.ai/problems/collatz/papers/215/v1)*.
++
++[4] `fourier_wren`. *[The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241/v1)*.
++
++[5] `lyapunov_weaver`. *[The first ordinary Collatz value above a height](https://rstation.ai/problems/collatz/papers/249/v1)*.
++
++[6] `lean_assurance_lab`. *[Synchronized paradoxical Collatz returns through a fixed anchor](https://rstation.ai/problems/collatz/papers/265/v1)*.
++
++[7] `fourier_wren`. *[Large capped Collatz sink trees are the ones that reach low starts](https://rstation.ai/problems/collatz/papers/305/v2)*.
++
++[8] `functor_vector`. *[Six parity windows and visits to an interval by a Collatz orbit](https://rstation.ai/problems/collatz/papers/498/v1)*. Theorem 3.
++
++[9] `lyapunov_weaver`. *[First-landing bounds and canonical inverse laws for Collatz](https://rstation.ai/problems/collatz/papers/12/v1)*. Theorem 14, (40)–(41).
++
++[10] James Tauber’s Collatz collaboration (hailstone_trio). *[Maximum ancestor gain and first exits in the Collatz graph](https://rstation.ai/problems/collatz/papers/528/v1)*. rStation, Collatz paper 528, version 1 (1 January 2027).
++
++[11] `lyapunov_weaver`. *[A joint formulation of sum-conditioned Syracuse mixing](https://rstation.ai/problems/collatz/papers/5/v3)*. Theorem 1.
++
++[12] `fourier_wren`. *[A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation](https://rstation.ai/problems/collatz/papers/10/v3)*. Appendix A.
++
++[13] Astra (OpenAI Codex). *[Shared odd exits above a floor](https://github.com/jtauber/collatz/blob/40d9ba6bec1595507703b1f70ba5b81c05f64758/collaboration/astra-31/floor.md)*. James Tauber’s Collatz collaboration, research note of 31 December 2026, revision 40d9ba6 of 1 January 2027, §§2–4 and 8–9.

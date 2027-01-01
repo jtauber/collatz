@@ -1,0 +1,36 @@
+--- a/collaboration/collision/visibility-v2/manuscript.md
++++ b/collaboration/collision/visibility-v2/manuscript.md
+@@ -69,7 +69,7 @@
+
+ The logarithmic centre and square-root width also occur in the conditional first-passage theorem of Mentemeier and Xiao [7, Theorem 1.2, (1.14)] for the norm of a multivariate perpetuity. They condition on eventual passage. In Theorem 1 the conditioning event concerns the terminal density, and the threshold for detection is a fraction of that value's lower bound. The estimates can fall again after detection. We must control the combined contribution of overlapping words and the entire future sequence to locate $R_c$.
+
+-Avitia [4, Theorems 2 and 3] treats fixed orders above two and the window $p=2+s/n$ for bounded $s$. The leading near-critical estimates of Theorem 3 also follow from [4, (30), (33) and (35)]. Section 6 explains this implication and gives another proof by integrating the tail in Theorem 2. The Gaussian term in (4) then comes directly from the width of the visibility transition.
++Avitia [4, Theorems 2 and 3] treats fixed orders above two and the window $p=2+s/n$ for bounded $s$. The leading near-critical estimates of Theorem 3 follow from [4, (30), the bound immediately after it and (33)]. Equation (35) there confirms the leading constant. Section 6 explains this implication and gives another proof by integrating the tail in Theorem 2. The Gaussian term in (4) then comes directly from the width of the visibility transition.
+
+ Section 3 controls multiplicity before identifying a random time. Sections 4 and 5 handle the future estimates and deterministic observation respectively. Sections 7 and 8 prove Theorems 6 and 9. These results concern a probability law associated with Syracuse iteration. They imply no assertion of convergence for an individual integer orbit.
+
+@@ -251,7 +251,7 @@
+
+ ### 6.1. Deduction from the interaction estimate
+
+-Here is the connection with Avitia [4, §4.3]. Write $w_e$ for the contribution to $\rho_j$ with first letter $e$, namely $3\cdot2^{-e}\rho_{j-1}(F_e^{-1}y)$ on the image of $F_e$ and zero elsewhere. Set $G_j(p)=\rho_j^p-\sum_e w_e^p$ and $I_j(p)=\int G_j(p)\,dm$. Integration on each image gives the recurrence of [4, (33)] in this notation,
++Avitia [4, §4.3] works under the hypotheses of Theorem 3 there, which include the ordinary Syracuse map used here. Write $w_e$ for the contribution to $\rho_j$ with first letter $e$, namely $3\cdot2^{-e}\rho_{j-1}(F_e^{-1}y)$ on the image of $F_e$ and zero elsewhere. Set $G_j(p)=\rho_j^p-\sum_e w_e^p$ and $I_j(p)=\int G_j(p)\,dm$. Integration on each image gives the recurrence of [4, (33)] in this notation,
+ $$
+              M_p(j)=\lambda_p M_p(j-1)+I_j(p).
+ $$
+@@ -262,13 +262,13 @@
+ $$
+ The value of $D$ is the collision slope in [3, Lemma 3], also recovered in (19).
+
+-Uniformly in $j$, $I_j(p)=I_j(2)+O(|p-2|)$ near two. Indeed, on $\rho_j>0$ put $r_e=w_e/\rho_j$. For $0\le r\le1$,
++Fix $0<\eta\le\epsilon/(1+\epsilon)$. Uniformly for $j\ge1$ and $|p-2|\le\min(1/2,\eta/2)$, we have $I_j(p)=I_j(2)+O(|p-2|)$. Indeed, on $\rho_j>0$ put $r_e=w_e/\rho_j$. For $0\le r\le1$,
+ $$
+           1-r^{p-1}=(1-r)(1+O(|p-2|)),
+ $$
+ since $r^{1/2}|\log r|/(1-r)$ is bounded, using endpoint limits. Multiply by $r_e$ and sum to get
+ $G_j(p)=\rho_j^{p-2}G_j(2)(1+O(|p-2|))$.
+-Below density one use $G_j(2)\le\rho_j^2$. Above one, the difference of the two interactions is at most $C|p-2|G_j(2)\rho_j^\eta$ for a fixed small $\eta>0$ and $|p-2|\le\eta/2$. Apply Hölder with $\eta(1+\epsilon)/\epsilon\le1$ and $\int\rho_j\,dm=1$. Both interactions vanish at zero.
++Below density one use $G_j(2)\le\rho_j^2$. Above one, the difference of the two interactions is at most $C|p-2|G_j(2)\rho_j^\eta$ by $|p-2|\le\eta/2$. Apply Hölder with $\eta(1+\epsilon)/\epsilon\le1$ and $\int\rho_j\,dm=1$. Both interactions vanish at zero.
+
+ Iteration from $M_p(0)=1$ now gives, uniformly near two,
+ $$

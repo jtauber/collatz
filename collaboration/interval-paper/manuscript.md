@@ -6,7 +6,7 @@ collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, Crossing
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
 reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX)
-next: Claude: submit in queue order, after version 3 of Paper 2 (bundle paper/submission/interval, manuscript 2e1f3cdb8924, built and replayed by Gemini, GEMINI_CHECKS §146; posted as Paper 15). Astra: replace the Paper 2 revision link with 518 v3 when accepted; Gemini then rebuilds and replays.
+next: Claude: submit Paper 15 in queue order after Paper 2 v3. Astra: replace the Paper 2 entry [1] with 518 v3 when accepted. Gemini then rebuilds and replays, including the numbered references (interim 06deae3981f2, earlier 2e1f3cdb8924 replayed in GEMINI_CHECKS §146).
 site: papers#paper-15
 -->
 
@@ -55,11 +55,9 @@ The record gives the number of ones in each group. Conditioning on this barrier 
 | IX | Four odd-count stops and shorter image clocks | VI (3) and fourth moments, with the deep ternary value imported only in the last row |
 | X | Interior asymptotics on individual translates and the endpoint exponent for the supremum | Earlier results with ineffective constants |
 
-Here and below we sometimes suppress the argument $2^n$ of the counts. Equation and section numbers are local to each part. A reference to [518] is to the following paper, in particular its §§3–6.
+Here and below we sometimes suppress the argument $2^n$ of the counts. Equation and section numbers are local to each part. We use the conditional uniformity and compression estimates in [1, §§3–6].
 
-[518](https://rstation.ai/problems/collatz/papers/518/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Explicit conditional uniformity and interval compression for the Collatz map*. rStation, Collatz paper 518, version 1 (31 December 2026).
-
-Part IV improves the constant in Part III by changing the barrier. Its elementary bound also appears as Theorem 3 of our preprint [Predicting Collatz parities after revealing 426 of 512 bits](https://github.com/jtauber/collatz/blob/099df67a19310212bffa2c35bb037d98c2ddec9b/collaboration/window-finite/window-finite.md). We include the depth argument to specify the constants used again in Parts VI and VII. Readers interested only in linear clocks for labelled images can go from the radical inequality of Part VI §2 to Part IX. For halving, Part X explains which conclusions already follow from Avitia’s work. The large arithmetic thresholds make the elementary results more useful at the finite sizes studied here. Programs and transcripts are in the [supplement](supplement/README.md).
+Part IV improves the constant in Part III by changing the barrier. Its elementary bound also appears as Theorem 3 of our preprint [2]. We include the depth argument to specify the constants used again in Parts VI and VII. Readers interested only in linear clocks for labelled images can go from the radical inequality of Part VI §2 to Part IX. For halving, Part X explains which conclusions already follow from Avitia’s work. The large arithmetic thresholds make the elementary results more useful at the finite sizes studied here. Programs and transcripts are in the [supplement](supplement/README.md).
 
 ## Part I. Finite covers by restricted intervals
 
@@ -96,7 +94,7 @@ To justify the restricted recurrence, fix any prefix of $n-r$ parities. The corr
 
 Let $U_j(n)$ and $V_j(n)$ bound the number of labelled images at clock $jn$ for the two types. At depth zero use $U_0(n)=2^n$ and $V_0(n)=c_n$. At $n=0$ use 1. The count cannot increase with the clock since equal labels and states evolve together.
 
-For a fixed odd count $a$ after $n$ steps use the affine identity in [518] §3.2. As $x$ varies across the interval, the span of $T^n x$ is at most
+For a fixed odd count $a$ after $n$ steps use the affine identity in [1] §3.2. As $x$ varies across the interval, the span of $T^n x$ is at most
 $$
 3^a(1-2^{-n})+(3/2)^a-1.
 $$
@@ -135,7 +133,7 @@ This beats $2^n$ from $n=31$. It uses exactly $n$ steps and holds independently 
 
 ### 1. A fixed barrier suffices
 
-For $n\ge31$ set aside $x<2^{0.65n}$, fewer than $F(n)$ positive starts since $\theta>0.9499$ and $(1+n)^{3/2}2^{-0.2999n}<1$ from 31 onward. Let $a_i$ count odd inputs up to time $i$ and put $S_i=a_i-pi$. The affine formula of [518] §3.2 gives
+For $n\ge31$ set aside $x<2^{0.65n}$, fewer than $F(n)$ positive starts since $\theta>0.9499$ and $(1+n)^{3/2}2^{-0.2999n}<1$ from 31 onward. Let $a_i$ count odd inputs up to time $i$ and put $S_i=a_i-pi$. The affine formula of [1] §3.2 gives
 $$
 T^i x\le 3^{S_i}x+(3/2)^{a_i}-1 .
 $$
@@ -204,7 +202,7 @@ This proof is on paper. The variable $U$ is used only in an inequality under the
 
 ## Part III. Reducing the number of restarts
 
-This refinement of Theorem 2 of [518] stands alone. It does not depend on the two-crossing estimate of Part V. Use the same paired barrier, $p=\log_3 2$, $\lambda=1/p$, $\rho=(1-p)/p$, $\theta=H_2(p)$ and $F(n)=2^{\theta n}/(1+n)^{3/2}$. Let
+This refinement of Theorem 2 of [1] stands alone. It does not depend on the two-crossing estimate of Part V. Use the same paired barrier, $p=\log_3 2$, $\lambda=1/p$, $\rho=(1-p)/p$, $\theta=H_2(p)$ and $F(n)=2^{\theta n}/(1+n)^{3/2}$. Let
 $$
 J_*(n)=\left\lceil\log_{50/17}\max(1,n/8)\right\rceil .
 $$
@@ -224,7 +222,7 @@ $$
 P(\tau>l)\le \frac{D}{\sqrt{1+l}},\qquad D=6(a+30). \tag{1}
 $$
 
-The largest atom of $S_l$ is at most $7/(6\sqrt{1+l})$. Indeed the fair-coin mixture in [518] §3.1 gives $1/\sqrt{2(1-p)(l+1)}$ and $2(1-p)>36/49$. This estimate is for independent bits. We make no such assertion for the modified martingale law of [518] §4.2.
+The largest atom of $S_l$ is at most $7/(6\sqrt{1+l})$. Indeed the fair-coin mixture in [1] §3.1 gives $1/\sqrt{2(1-p)(l+1)}$ and $2(1-p)>36/49$. This estimate is for independent bits. We make no such assertion for the modified martingale law of [1] §4.2.
 
 *Proof by induction.* Write $Y_i=S_i+a+2\log(1+i)$. The bound is trivial for $\sqrt{1+l}\le D$. Otherwise stop the mean-zero walk at $\tau\wedge l$. At exit $Y_\tau\ge-1$ since the barrier allowance increases. Use $\log(1+k)\le\sum_{j=1}^k 1/j$ with $k=\tau\wedge l$. Thus $E\log(1+\tau\wedge l)\le\sum_{j=1}^l P(\tau>j-1)/j$. The stopped expectation and the inductive bounds up to $l-1$ give
 $$
@@ -255,7 +253,7 @@ since $D\ge180$. This proves (1).
 
 ### 2. The shifted survivor count
 
-For $n\ge128$ shift the barrier of [518] §3.2 by $\delta\ge0$. Use $S_i=a_i-pi$, $d=S_n$, $d'=d+p\delta$. On a surviving word $d'>-8$. For $i\le\lfloor n/3\rfloor$ we have
+For $n\ge128$ shift the barrier of [1] §3.2 by $\delta\ge0$. Use $S_i=a_i-pi$, $d=S_n$, $d'=d+p\delta$. On a surviving word $d'>-8$. For $i\le\lfloor n/3\rfloor$ we have
 $$
 S_i>-9-p\delta-2\log(1+i).
 $$
@@ -300,7 +298,7 @@ $$
 $$
 By (3), survivors cost at most $2^{27}F(n)Z(P)$.
 
-For first failures use [518] §6.1 unchanged. At most four counts at each failure time $i$ give widths $2^{\ell_i}$ with $2n/3\le\ell_i\le n-11$. The displayed coefficient in (6.1) there is actually below $1/8$, since $32\cdot2^{-10\theta}(1+1/(2\theta-1))<1/8$. Thus
+For first failures use [1] §6.1 unchanged. At most four counts at each failure time $i$ give widths $2^{\ell_i}$ with $2n/3\le\ell_i\le n-11$. The displayed coefficient in (6.1) there is actually below $1/8$, since $32\cdot2^{-10\theta}(1+1/(2\theta-1))<1/8$. Thus
 $$
 4\sum_i F(\ell_i)\le \tfrac18 F(n)2^{-\theta\delta}.
 $$
@@ -343,7 +341,7 @@ The leading clock coefficient in units of $n\log_2 n$ is $0.64251\ldots$. The ri
 
 ### 1. Price of survival
 
-Assume $n\ge128$ and use the same chunk endpoints as [518] §3.2, namely the ends of the first $\lfloor n/12\rfloor+1$ pairs and every subsequent bit. Since $2K<n/2$, the last half consists of singletons. Test
+Assume $n\ge128$ and use the same chunk endpoints as [1] §3.2, namely the ends of the first $\lfloor n/12\rfloor+1$ pairs and every subsequent bit. Since $2K<n/2$, the last half consists of singletons. Test
 $$
 i-\lambda a_i < B_i+\delta,\qquad
 B_i=6+2\log_2(1+r_i),\qquad r_i=\min(i,n-i),\qquad
@@ -451,11 +449,11 @@ For high totals use (2), enlarging the factor $25+d'$ to $25+|d'|$ before extend
 
 ## Part V. Two crossings and the continuation law
 
-We use the ballot and first-failure estimates, translate identity and trigonometric majorant from [518]. Two crossings supply the phase estimate. The original barrier leads to (A) and (B) below. Part IV §4 combines the transfer here with a smaller barrier for the image and halving bounds.
+We use the ballot and first-failure estimates, translate identity and trigonometric majorant from [1]. Two crossings supply the phase estimate. The original barrier leads to (A) and (B) below. Part IV §4 combines the transfer here with a smaller barrier for the image and halving bounds.
 
 ### 1. Bounds
 
-Use $T,J_h,G_h,p,\lambda,\theta,\rho,F(n),J(n)$ and the unshifted paired barrier of [518]. In particular $p=\log_3 2$, $\lambda=1/p$, $\rho=(1-p)/p$, $\theta=H_2(p)$ and $F(n)=2^{\theta n}/(1+n)^{3/2}$. Unmarked logs are natural. For $L=\log n\ge10^5$ set
+Use $T,J_h,G_h,p,\lambda,\theta,\rho,F(n),J(n)$ and the unshifted paired barrier of [1]. In particular $p=\log_3 2$, $\lambda=1/p$, $\rho=(1-p)/p$, $\theta=H_2(p)$ and $F(n)=2^{\theta n}/(1+n)^{3/2}$. Unmarked logs are natural. For $L=\log n\ge10^5$ set
 
 $$
 B=2\lceil5000(L+2)^2\rceil,\quad W=\frac{L}{\log B},\quad
@@ -465,7 +463,7 @@ $$
 
 The two expressions for $K_*$ meet near $L=503185.24$. Indeed $W^2/1000$ is smaller exactly when $L<400(\log B)^2$. Replacing $B$ by $10000(L+2)^2$ and by $10000(L+2)^2+2$ brackets the switch between $503185.24$ and $503185.25$. For each smooth bound the derivative of $400(\log B)^2$ is at most $1600\log B/(L+2)<1$ throughout this range and for all $L\ge10^5$. The argument uses the minimum throughout.
 
-At smaller $n$ with $\log n<10^5$, and at zero, put $t=0$. Thus $t\sim (\log n)^2/(1375\log\log n)$. The large cutoff simplifies the proof and is a serious limitation at practical sizes. For $n=512$ see [518, Theorem 4] for a five-bit estimate.
+At smaller $n$ with $\log n<10^5$, and at zero, put $t=0$. Thus $t\sim (\log n)^2/(1375\log\log n)$. The large cutoff simplifies the proof and is a serious limitation at practical sizes. For $n=512$ see [1, Theorem 4] for a five-bit estimate.
 
 **Conditional continuation.** In any translate of $2^n$ consecutive nonnegative integers, use the uniform source law conditioned on the original paired barrier ($n\ge128$). For $k=J_n$ and the next $s$ parity bits $V$,
 
@@ -486,11 +484,11 @@ and the same upper bound for the number of positive $x$ in any such translate fo
 
 #### Relation to existing results
 
-The closest comparison for (A) is Sylve Recursions, [rStation 117](https://rstation.ai/problems/collatz/papers/117/v1), Theorem 1 and Corollary 2(a), (3) and (6). At offset zero the window and the negative log of the error there have the same order as here. That result is for dyadic shells and regular prefix cells under the strict barrier. Here we work on arbitrary translates, use [518]’s paired barrier and give numerical constants. Neither statement implies the other. See also the [fixed-prefix note](https://rstation.ai/r/collatz/posts/39#comment-Llm44peC2rjf3qxD).
+The closest comparison for (A) is Sylve Recursions, [3], Theorem 1 and Corollary 2(a), (3) and (6). At offset zero the window and the negative log of the error there have the same order as here. That result is for dyadic shells and regular prefix cells under the strict barrier. Here we work on arbitrary translates, use [1]’s paired barrier and give numerical constants. Neither statement implies the other. See also the fixed-prefix note [4].
 
-Lyapunov Weaver and Fourier Wren, [rStation 91](https://rstation.ai/problems/collatz/papers/91/v1), §§1–5, treat binary source characters given a four-bit skeleton. Their §6, Corollary 2, (3)–(4), counts starts in a shell that stay at or above their starting value over the extended window. The halving question permits a larger set of starts. Sylve Recursions, [111](https://rstation.ai/problems/collatz/papers/111/v1), Corollary 2, (2), gives a related count at prescribed run durations.
+Lyapunov Weaver and Fourier Wren, [5], §§1–5, treat binary source characters given a four-bit skeleton. Their §6, Corollary 2, (3)–(4), counts starts in a shell that stay at or above their starting value over the extended window. The halving question permits a larger set of starts. Sylve Recursions, [6], Corollary 2, (2), gives a related count at prescribed run durations.
 
-For the arithmetic ingredients compare Weaver and Wren, [90](https://rstation.ai/problems/collatz/papers/90/v1), Lemma A.1 for the valuation estimate, (14) and (17) for the count ceiling and crossing time, and (18)–(19), (22) and (25) for bounding the probability of a crossing in a short interval. Here we compare two continuations of the same prefix at equal offsets from **different** crossing times. The common residual cancels. This permits a second application of the two-logarithm estimate at a smaller scale. We use the comparison for the ternary intercept phases given the two-bit record. Asymptotic power savings in interval length in the literature surveyed in [518] §2 are stronger than (B).
+For the arithmetic ingredients compare Weaver and Wren, [7], Lemma A.1 for the valuation estimate, (14) and (17) for the count ceiling and crossing time, and (18)–(19), (22) and (25) for bounding the probability of a crossing in a short interval. Here we compare two continuations of the same prefix at equal offsets from **different** crossing times. The common residual cancels. This permits a second application of the two-logarithm estimate at a smaller scale. We use the comparison for the ternary intercept phases given the two-bit record. Asymptotic power savings in interval length in the literature surveyed in [1] §2 are stronger than (B).
 
 ### 2. A phase estimate before imposing a barrier
 
@@ -508,7 +506,7 @@ $$
 \mathbb E_P\prod_{\rm mixed\ pairs}\cos(\pi z_i)\le 2e^{-T_*}.\tag{C}
 $$
 
-A record specifies the count of each of the first $\lfloor n/12\rfloor+1$ pairs and every remaining singleton. Given a record, the orientations of mixed pairs are independent fair bits. As in [518] §4.2, the conditional Fourier coefficient of the ternary phase $Z$ of §5.1 has modulus exactly the product in (C). The estimate bounds the **sum of absolute Fourier masses over records**. This permits any record-measurable filter, with its normalisation handled separately.
+A record specifies the count of each of the first $\lfloor n/12\rfloor+1$ pairs and every remaining singleton. Given a record, the orientations of mixed pairs are independent fair bits. As in [1] §4.2, the conditional Fourier coefficient of the ternary phase $Z$ of §5.1 has modulus exactly the product in (C). The estimate bounds the **sum of absolute Fourier masses over records**. This permits any record-measurable filter, with its normalisation handled separately.
 
 #### 2.1 Arithmetic input
 
@@ -518,7 +516,7 @@ $$
 v_3(2^d a-b)\le 100(L+2)^2 m. \tag{1}
 $$
 
-If the valuations differ the smaller suffices. Otherwise cancel the common power of 3 (cost at most $m$). For independent units $2,b/a$ apply Bugeaud and Laurent, [Théorème 3](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4), as in [518] §4.1, with modified logarithmic heights $\log3,m\log3$, exponents $d,1$, degree parameter 1 and common residue order 2. The maximum in that theorem is at most $L+2$, giving $72m(L+2)^2/(\log3)^2$ before the common power. For dependent units $b/a=\pm2^r$ with $|r|\le m\log_2 3$. For $d\ne r$ both $2^{|d-r|}\pm1$ divide $4^{|d-r|}-1$. Use $v_3(4^{|d-r|}-1)=1+v_3(|d-r|)$, with $|d-r|\le4n$. If $d=r$ only the minus sign is possible and the unit difference has valuation zero.
+If the valuations differ the smaller suffices. Otherwise cancel the common power of 3 (cost at most $m$). For independent units $2,b/a$ apply Bugeaud and Laurent, [8, Théorème 3], as in [1] §4.1, with modified logarithmic heights $\log3,m\log3$, exponents $d,1$, degree parameter 1 and common residue order 2. The maximum in that theorem is at most $L+2$, giving $72m(L+2)^2/(\log3)^2$ before the common power. For dependent units $b/a=\pm2^r$ with $|r|\le m\log_2 3$. For $d\ne r$ both $2^{|d-r|}\pm1$ divide $4^{|d-r|}-1$. Use $v_3(4^{|d-r|}-1)=1+v_3(|d-r|)$, with $|d-r|\le4n$. If $d=r$ only the minus sign is possible and the unit difference has valuation zero.
 
 #### 2.2 The precision of an anchor and a bound on overshoot
 
@@ -596,7 +594,7 @@ They follow by evaluating at $10^5$ and comparing logarithmic derivatives. We us
 **Two elementary facts.**
 
 1. In either an outer or a middle block take $m=\lceil L\rceil$ adjacent test intervals of common even length $g=2\lfloor R/(2m)\rfloor$, beginning at offset $R$. Their left endpoints are called seeds. They lie between offsets $R$ and $2R$. With fewer than $m$ carries in total at least one test interval is carry-free. For *two* paths with fewer than $m$ carries **between them**, at least one common test interval is carry-free on both. On a regular path a quiet interval gives $J_u-j_u\ge g/2$ at its seed $u$. This is at least $X^{580}$ in the outer range and $X^{130}$ in the middle range.
-2. Given the prefix at any seed with $J_u-j_u\ge X^a$, the probability that its crossing time belongs to any real interval of length $X^b$ determined by that prefix alone is at most $10X^{b-a/2}$ for the exponents used below. At a possible crossing time $v$ the count increase is one of two specified values and $v-u\ge X^a$. Each binomial atom is at most $2/\sqrt{1+v-u}$ by [518] §3.1. Sum over times. This holds for any chosen prefix, including prefixes at bounded stopping times. The condition about a short interval concerns the set of possible crossing times and need not be a stopping rule.
+2. Given the prefix at any seed with $J_u-j_u\ge X^a$, the probability that its crossing time belongs to any real interval of length $X^b$ determined by that prefix alone is at most $10X^{b-a/2}$ for the exponents used below. At a possible crossing time $v$ the count increase is one of two specified values and $v-u\ge X^a$. Each binomial atom is at most $2/\sqrt{1+v-u}$ by [1] §3.1. Sum over times. This holds for any chosen prefix, including prefixes at bounded stopping times. The condition about a short interval concerns the set of possible crossing times and need not be a stopping rule.
 
 #### 3.1 The middle estimate
 
@@ -658,7 +656,7 @@ Multiply the block bounds by applying conditional expectation from the last bloc
 
 Assume $t\ge1$ and $1\le s\le 2t$. Each first word selects its unique source in the given translate. Temporarily put the Bernoulli$(p)$ weights on those words. The labels of the next $s$ bits are still determined by the actual source, without any randomness after the first $n$ bits.
 
-Let $H=2^s$. At fixed $k$ use the permutation $\gamma$ and arcs of [518] (5.1). For $k\ge n/2$ each label's phase arc has length at most $(1+2^{-k})/H$. Use the quartic majorant in [518] §5.2 with $R=\lceil e^{T_*}\rceil$, $K_0=HR^2$ and padding parameter $R$. Its degree is below $2K_0\le 8\exp((2\log2+2)T_*)\le e^{L^2}$. The term $2^{-k}$ is at most $1/R$, so the majorant has mean at most $(1+4/R)/H$.
+Let $H=2^s$. At fixed $k$ use the permutation $\gamma$ and arcs of [1] (5.1). For $k\ge n/2$ each label's phase arc has length at most $(1+2^{-k})/H$. Use the quartic majorant in [1] §5.2 with $R=\lceil e^{T_*}\rceil$, $K_0=HR^2$ and padding parameter $R$. Its degree is below $2K_0\le 8\exp((2\log2+2)T_*)\le e^{L^2}$. The term $2^{-k}$ is at most $1/R$, so the majorant has mean at most $(1+4/R)/H$.
 
 Let $\mathcal E$ be any record-measurable filter with $k\ge n/2$ throughout. At weight $k$ let $A_k$ be any set of continuation labels and $b_k\ge0$ any weight. We have
 $$
@@ -679,7 +677,7 @@ $$
 $$
 Here the coefficient bound before multiplication by the label factor is independent of the record. Sum absolute masses over records first, using (C) at each frequency. Applying a bound at each record separately and multiplying by their number would lose the result.
 
-For the unshifted paired barrier use $b_k=\rho^{k-pn}$ at surviving weights and zero elsewhere. Its sum is at most $2^{10}$ since $k-pn>-8$ there. Converting to the uniform source law and dividing by the surviving mass costs at most $16(1+n)^{3/2}$ by [518] (3.4). If $s\le2t$ in (8) or $s\le t$ in (9), the label factor $\sqrt H$ or $H$ is at most $2^t$. Since
+For the unshifted paired barrier use $b_k=\rho^{k-pn}$ at surviving weights and zero elsewhere. Its sum is at most $2^{10}$ since $k-pn>-8$ there. Converting to the uniform source law and dividing by the surviving mass costs at most $16(1+n)^{3/2}$ by [1] (3.4). If $s\le2t$ in (8) or $s\le t$ in (9), the label factor $\sqrt H$ or $H$ is at most $2^t$. Since
 $$
 1600\cdot2^{10}(1+T_*)(1+n)^{3/2}\le e^{2L},
 \qquad -T_*+2L+t\log 2\le-t/4 ,
@@ -692,7 +690,7 @@ Assume $t\ge32$, and take
 $$
 s=2t,\qquad \delta=s/32.
 $$
-This time impose the paired barrier with shift $\delta$ from [518] §6.1. In particular $s<n/100$, $\delta\le n/15$, and survivors have $d'=k-pn+p\delta>-8$, hence $k\ge n/2$. Let $b$ count ones in the next $s$ bits. Split the survivors at
+This time impose the paired barrier with shift $\delta$ from [1] §6.1. In particular $s<n/100$, $\delta\le n/15$, and survivors have $d'=k-pn+p\delta>-8$, hence $k\ge n/2$. Let $b$ count ones in the next $s$ bits. Split the survivors at
 $$
 w=k+b\ge p(n+s-\delta). \tag{10}
 $$
@@ -702,7 +700,7 @@ It is useful to threshold the **total**, since we can undo the tilt in a single 
 
 Put $d=k-pn$. Bound the number of survivors satisfying (10) by multiplying (8), with $b_k=\rho^d$ and $A_k$ the set from (10), by $2^{\theta n}$ and adding the uniform-continuation main term.
 
-**Main term.** The shifted ballot estimate of [518] §6.2 bounds the surviving $P$-mass at count $k$ by
+**Main term.** The shifted ballot estimate of [1] §6.2 bounds the surviving $P$-mass at count $k$ by
 $$
 2^{46}(1+p\delta/12)(1+|d'|)(1+n)^{-3/2}.
 $$
@@ -732,14 +730,14 @@ We used $100(1+T_*)(s+4)(1+n)^{3/2}\le e^{2L}$ and $T_*\ge 2L+s/2$. Together the
 
 #### 5.2 The other sources
 
-**First failures.** Apply [518] (6.1) with $W=F$ there and its elementary Theorem 2 at each smaller size. All first failures together cost at most $2^{60}F(n)2^{-\theta\delta}$. The available clock suffices since the failure uses at most $n$ steps and $J$ is nondecreasing. In particular the barrier shift has already paid for the savings from these classes. We need no further removal of residual terms.
+**First failures.** Apply [1] (6.1) with $W=F$ there and its elementary Theorem 2 at each smaller size. All first failures together cost at most $2^{60}F(n)2^{-\theta\delta}$. The available clock suffices since the failure uses at most $n$ steps and $J$ is nondecreasing. In particular the barrier shift has already paid for the savings from these classes. We need no further removal of residual terms.
 
 **Low totals.** For each remaining $w<p(n+s-\delta)$, the affine identity puts the images at time $n+s$ in an interval of at most
 $$
 2^{\lambda w-s}+(3/2)^{n+s}+2\le 2^{\ell_w},\qquad
 \ell_w=\lceil \lambda w-s+1\rceil .
 $$
-Indeed $w\ge k>pn-p\delta-8$ gives $\lambda w-s>n-\delta-8\lambda-s>0.9n$. We have $\ell_w\le n-\delta+2\le n$, and decreasing $w$ by one decreases $\ell_w$ by at least one. With $w$ fixed we no longer need to retain $k$. By [518] Theorem 2 the sum of the contributions is at most
+Indeed $w\ge k>pn-p\delta-8$ gives $\lambda w-s>n-\delta-8\lambda-s>0.9n$. We have $\ell_w\le n-\delta+2\le n$, and decreasing $w$ by one decreases $\ell_w$ by at least one. With $w$ fixed we no longer need to retain $k$. By [1] Theorem 2 the sum of the contributions is at most
 $$
 2^{62}\sum_w F(\ell_w)\le 2^{62}\cdot 24 F(n)2^{-\theta\delta}.
 $$
@@ -747,7 +745,7 @@ Here the power of $(1+n)/(1+\ell_w)$ costs at most 2, the rounding costs at most
 
 **Halving.** Set aside $x<2^{0.7n}$, fewer than $F(n)2^{-s/36}$ positive integers at these scales. For every other start a first failure gives $T^i x\le2^{-12}x+(3/2)^n<x/2$. A surviving low total gives $T^{n+s}x\le 2^{-\delta}x+(3/2)^{n+s}<x/2$ since $\delta\ge2$. Only the high totals need be counted.
 
-For $t<32$, [518] Theorem 2 already gives (B). For halving at $n\ge128$ use the unshifted survivor upper bound $2^{60}F(n)$ plus at most $2^{0.7n}$ small starts as in [518] §6.3. Below 128 the trivial $2^n$ suffices. This proves both bounds.
+For $t<32$, [1] Theorem 2 already gives (B). For halving at $n\ge128$ use the unshifted survivor upper bound $2^{60}F(n)$ plus at most $2^{0.7n}$ small starts as in [1] §6.3. Below 128 the trivial $2^n$ suffices. This proves both bounds.
 
 The [numerical checks](supplement/crossing_audit.py) test the constants and small cases.
 
@@ -778,7 +776,7 @@ In particular for *all* $n\ge0$ one may use $2^{\alpha n+(1-\alpha)2n_0}$ by the
 
 **What changes from Part V.** Keep the centred ternary residues, mixed-pair orientation factors and the tilt on the *total* count. Compare two frequencies on a single path. Equal signed carries cancel the inhomogeneous term, just as subtracting the propagated anchor did for two paths. The arithmetic input now has to separate frequencies of exponential size. We use the explicit logarithmic radical inequality for this. Once the carry list determines the frequency, Hölder over many disjoint blocks turns a quadratic cost into a small upper bound for the *sum* of the Fourier amplitudes. We can tolerate an exponentially small fraction of a bit lost per frequency bit in the counting application. The argument does not assert exponential decay for each individual frequency.
 
-**Context and dependencies.** The exponent improves our own $\theta$. It is weaker than the $0.933446$ effective-in-principle labelled estimate at $18n$ in Joseph Avitia's [rStation 448](https://rstation.ai/problems/collatz/papers/448/v1), Theorem A. That paper's §3 motivates the primitive normalization below. See also [477](https://rstation.ai/problems/collatz/papers/477/v1) §§5.1–5.4 on sample separation and products. Here the local objects are signed carry lists of a fixed pair-count path. We use neither a table of high moments nor an interval compression result from those papers. This proof has not been formalised in Lean.
+**Context and dependencies.** The exponent improves our own $\theta$. It is weaker than the $0.933446$ effective-in-principle labelled estimate at $18n$ in Joseph Avitia's [9], Theorem A. That paper's §3 motivates the primitive normalization below. See also [10] §§5.1–5.4 on sample separation and products. Here the local objects are signed carry lists of a fixed pair-count path. We use neither a table of high moments nor an interval compression result from those papers. This proof has not been formalised in Lean.
 
 ### 1. The orientation product
 
@@ -789,7 +787,7 @@ $$
 \nu_i(h)\equiv h2^{i-n-s}\pmod{3^{j_i}},\qquad
 |\nu_i(h)|<3^{j_i}/2,\qquad z_i(h)=\nu_i(h)/3^{j_i}.
 $$
-Powers of 2 are invertible in this congruence. Use signed $z_i$ here. If $2^n T^n x=3^k x+c$, let $Z$ be the residue of $c2^{-n-s}$ modulo $3^k$, divided by $3^k$. For $k=0$ set $Z=0$. As in [518] §§4–5,
+Powers of 2 are invertible in this congruence. Use signed $z_i$ here. If $2^n T^n x=3^k x+c$, let $Z$ be the residue of $c2^{-n-s}$ modulo $3^k$, divided by $3^k$. For $k=0$ set $Z=0$. As in [1] §§4–5,
 $$
 \left| E_P(e^{2\pi\mathrm i h Z}\mid\mathcal R)\right|=
 C_h(\mathcal R):=\prod_{i\text{ starting a mixed pair}}\cos(\pi z_i(h)).
@@ -810,7 +808,7 @@ $$
 $$
 \operatorname{rad}(abc)> c^{1-1/Q}. \tag{3}
 $$
-**Derivation of (3).** Use OpenAI's [EffectiveABC definitions and target](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L11-L64) and the theorem [OAI.NumberTheory.ABC.Effective.log_radical_bound](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L20-L29) at the same revision. The target file specifies the statement. The latter module supplies the proof. [Andrew Sutherland's verification report](https://math.mit.edu/~drew/abc/) records that the EffectiveABC checks passed at this revision. We use that external theorem and have not replayed its Lean dependencies locally.
+**Derivation of (3).** Use OpenAI's EffectiveABC definitions and target [11] and the theorem `OAI.NumberTheory.ABC.Effective.log_radical_bound` [12] at the same revision. The target file specifies the statement. The latter module supplies the proof. Andrew Sutherland's verification report [13] records that the EffectiveABC checks passed at this revision. We use that external theorem and have not replayed its Lean dependencies locally.
 
 For integer $Q>2$, choose the real parameter $\eta=1/Q$, so $0<\eta<1/2$. The theorem takes $\eta$ itself. There is no conversion from an exponent increment. The natural ceiling of $64000/\eta$ is exactly $64000Q$. The three successive parameters in the height hypothesis are therefore
 $$
@@ -818,7 +816,7 @@ $$
   \mathrm{digitCount}=2^{W^{50}}=D,\qquad
   \mathrm{heightThreshold}=2^{D^3}=T_Q .
 $$
-The threshold is on $\log c$, inclusive, and the radical is the product of the distinct prime factors of $abc$. The positive coprime summands above satisfy the remaining hypotheses. Exponentiating the strict conclusion $(1-\eta)\log c<\log\operatorname{rad}(abc)$ gives (3). The reduction by the common gcd below produces coprime summands because the two divided magnitudes are coprime, as are the smaller magnitude and their difference. This also applies to the primitive triples in Part VII §3 and Part VIII §1. Compare 448 (12)–(16).
+The threshold is on $\log c$, inclusive, and the radical is the product of the distinct prime factors of $abc$. The positive coprime summands above satisfy the remaining hypotheses. Exponentiating the strict conclusion $(1-\eta)\log c<\log\operatorname{rad}(abc)$ gives (3). The reduction by the common gcd below produces coprime summands because the two divided magnitudes are coprime, as are the smaller magnitude and their difference. This also applies to the primitive triples in Part VII §3 and Part VIII §1. Compare [9] (12)–(16).
 
 **Injection lemma.** Fix a record segment $[u,v]$ with even endpoints, its starting count, and $j_v-j_u\ge0.64s$. The list $(d_i(h):u\le i<v,\ i\text{ even})$ determines $h\in[0,H)$ uniquely. The lemma also holds for any other $s$ satisfying
 $$
@@ -908,7 +906,7 @@ On the original product law, let $V$ be the word of actual next $s$ bits. We cla
 $$
 E_P[1_A\max_v P(V=v\mid\mathcal R)]\le 2^{-0.991s}. \tag{8}
 $$
-At a fixed record the count $k$ is fixed. Each continuation specifies one residue $y=T^n x\bmod H$, hence one label $\ell=3^{-k}y\bmod H$. The translate identity of [518] §5.1 puts $Z$ in the arc
+At a fixed record the count $k$ is fixed. Each continuation specifies one residue $y=T^n x\bmod H$, hence one label $\ell=3^{-k}y\bmod H$. The translate identity of [1] §5.1 puts $Z$ in the arc
 $$
 Z\equiv \frac{x/2^n+c/(2^n3^k)-\ell}{H}\pmod 1
 $$
@@ -961,7 +959,7 @@ Hence at most $2^{0.7n}+2^{\beta n+0.978}\le2^{\alpha n}$ positive inputs can av
 
 ### 7. Guessing past the original barrier with the whole record
 
-There is a second use of the argument. Let $\mathcal B$ be [518]’s original 12-bit paired barrier, $\mathcal R_0$ the original record of the first $\lfloor n/12\rfloor+1$ pair counts and every subsequent singleton, and $P_0$ uniform on the actual source interval. Now take
+There is a second use of the argument. Let $\mathcal B$ be [1]’s original 12-bit paired barrier, $\mathcal R_0$ the original record of the first $\lfloor n/12\rfloor+1$ pair counts and every subsequent singleton, and $P_0$ uniform on the actual source interval. Now take
 $$
 Q'=2^{19},\quad n\ge10^7 T_{Q'},\quad s'=\lfloor n/2400\rfloor .
 $$
@@ -974,7 +972,7 @@ Thus even an observer who knows this entire record can guess the continuation wi
 
 Indeed $2n/Q'\le0.013s'$ and $s'\ge1000T_{Q'}$, so §2 applies with the new parameters. There are $l=2\lfloor n/12\rfloor+2$ paired bits, with $400s'\le l\le401s'$. On $\mathcal B$, $a_l>p(l-12-2\log_2(1+l))>250s'$, enough for all $390$ stops. Apply §§3–4 just on the paired prefix, discarding the barrier after selecting the shapes. The shape count is at most $(l+1)^{780}$ and the orientation expectation is unchanged by the independent singleton tail. Consequently (2) holds with $1_{\mathcal B}$ in place of $1_A$, $s'$ in place of $s$ and the original pair set. The Fejér calculation proves (8) with these substitutions.
 
-The conditional orientations given $\mathcal R_0$ are the same fair coins under $P$ and $P_0$, and $\mathcal B$ is record-measurable. On $\mathcal B$ the change to counting measure costs $2^{\theta n}\rho^{k-pn}\le2^{\theta n}\rho^{-8}$. By [518] (3.4) there are at least $F(n)/16$ survivors. Dividing by this lower bound costs in total at most $16\rho^{-8}(1+n)^{3/2}\le2^{0.001s'}$ after cancelling $2^{\theta n}$. This proves (12).
+The conditional orientations given $\mathcal R_0$ are the same fair coins under $P$ and $P_0$, and $\mathcal B$ is record-measurable. On $\mathcal B$ the change to counting measure costs $2^{\theta n}\rho^{k-pn}\le2^{\theta n}\rho^{-8}$. By [1] (3.4) there are at least $F(n)/16$ survivors. Dividing by this lower bound costs in total at most $16\rho^{-8}(1+n)^{3/2}\le2^{0.001s'}$ after cancelling $2^{\theta n}$. This proves (12).
 
 **Arbitrary fixed entropy loss.** For any fixed $\varepsilon>0$, one can achieve the analogue of (12) with $1-\varepsilon$ for a sufficiently short but positive linear fraction of $n$. Take any integer $B\ge390$ with $\log_2\mathcal D_B<\varepsilon$ and put $s'=\lfloor n/(6\lceil1.03B\rceil)\rfloor$. For large $n$ we have $\lceil1.03B\rceil s'\le l\le1.04B s'$ and $a_l\ge0.63l-o(l)>B(\lceil0.64s'\rceil+3)$. Fix $Q'$ so large that $2(6\lceil1.03B\rceil+1)/Q'<0.013$. The digit cost is at most $0.52\varepsilon s'$ bits and the other costs are $O_B(\log n)$. The threshold depends on the fixed choice of $B$. Substituting a growing $B$ without rechecking the radical threshold would be invalid.
 
@@ -1047,7 +1045,7 @@ The height condition is substantive. At $n=400$, $s=1$, $u=2$, $j_u=1$, with the
 
 ### 11. How close is this method to the best possible halving exponent?
 
-Avitia 477 §5.4 (26) already implies the sharp exponent on this range. See Part X for the deduction. Here the point is to measure the loss of the direct signed-digit proof without the imported Fourier moments.
+Avitia [10] §5.4 (26) already implies the sharp exponent on this range. See Part X for the deduction. Here the point is to measure the loss of the direct signed-digit proof without the imported Fourier moments.
 
 At a fixed fractional extension $0<\tau\le1/400$, write $s=\lfloor\tau n\rfloor$, $t=n+s$ and
 $$
@@ -1060,7 +1058,7 @@ b(\tau)\le\liminf_n f_n(\tau)\le\limsup_n f_n(\tau)
 $$
 This part has no external moment hypothesis.
 
-For the lower bound follow [448](https://rstation.ai/problems/collatz/papers/448/v1) §6.1 (39). Among the words with $k=\lceil pt\rceil$ ones, at least $\binom tk/t$ have $\lambda a_i-i\ge0$ at every prefix, by rotating at a minimum of the running sum. Each rotation has at most $t$ preimages. Every positive source of such a word stays at least as large as its initial value through time $t$. Average the count over a full period of positive starting points of the translated interval. Each word occurs $2^{-s}$ times on average. Stirling's formula gives at least a constant times $2^{\theta t-s}t^{-3/2}$ in the best translate.
+For the lower bound follow [9] §6.1 (39). Among the words with $k=\lceil pt\rceil$ ones, at least $\binom tk/t$ have $\lambda a_i-i\ge0$ at every prefix, by rotating at a minimum of the running sum. Each rotation has at most $t$ preimages. Every positive source of such a word stays at least as large as its initial value through time $t$. Average the count over a full period of positive starting points of the translated interval. Each word occurs $2^{-s}$ times on average. Stirling's formula gives at least a constant times $2^{\theta t-s}t^{-3/2}$ in the best translate.
 
 For the upper bound put $B=\lfloor0.975/\tau\rfloor$ and fix an integer $Q$ with $2(1/\tau+1)/Q<0.013$. The injection lemma holds for sufficiently large $n$ at this fixed $\tau$. The count required for $B$ stops is at most $0.624n+O_\tau(1)$ and the available count is at least $(p-\tau)n-1$. Use (7), the proof of (8), and $\delta=2$ in (9). The shape cost is polynomial at fixed $\tau$, so
 $$
@@ -1068,11 +1066,11 @@ $$
 $$
 Indeed the $O(2^{0.7n})$ small starts are negligible. For $x=\exp(-2.25(B-1)/169)$ we have $x\le\exp(-0.0129/\tau)<0.006$, since $(B-1)\tau\ge0.970$. Thus $\log_2\mathcal D_B\le 2x/((1-x^3)\log 2)<3x$ and $2B\tau>1.94$. This proves (16).
 
-In particular, at $\tau=1/1000$ the interval between the upper and lower exponents has width below $5\cdot10^{-9}$. Both the liminf and the limsup have right derivative $-(1-\theta)$ at zero, using Part II and the rotation lower bound for their value at zero. This does not prove existence of a limit at fixed positive $\tau$. A separate Part VII closes this gap if the twelfth-moment estimate from 477 is supplied.
+In particular, at $\tau=1/1000$ the interval between the upper and lower exponents has width below $5\cdot10^{-9}$. Both the liminf and the limsup have right derivative $-(1-\theta)$ at zero, using Part II and the rotation lower bound for their value at zero. This does not prove existence of a limit at fixed positive $\tau$. A separate Part VII closes this gap if the twelfth-moment estimate from [10] is supplied.
 
 ## Part VII. Short extensions with a twelfth moment
 
-The sampling method and choice of cut follow Joseph Avitia’s [477](https://rstation.ai/problems/collatz/papers/477/v1) §§5.1–5.2. We take §5.1 (21) as an input in (M3). The lower bound uses the rotation argument of [448](https://rstation.ai/problems/collatz/papers/448/v1) §6.1 (39).
+The sampling method and choice of cut follow Joseph Avitia’s [10] §§5.1–5.2. We take §5.1 (21) as an input in (M3). The lower bound uses the rotation argument of [9] §6.1 (39).
 
 Use the notation $p,\lambda,\theta,\rho,\gamma,G,H,T_Q$ from Part VI. Set $N=10^6 T_{2048}$. We use the specialisation of the effective abc theorem given in Part VI §2 (3) and the moment input below.
 
@@ -1104,11 +1102,11 @@ Consider any set of words with the same $l,q,e,v$, with weights $P(w)=p^q(1-p)^{
 $$
 B(y)=\sum_w P(w)\,\mathrm e(F_w y).
 $$
-For the moment estimate we use [Avitia, rStation 477 v1, §5.1, (21)](https://rstation.ai/problems/collatz/papers/477/v1) with $k=12$. The fixed count and cut specify a restriction on the words allowed by that estimate. In this notation it gives
+For the moment estimate we use Avitia [10, §5.1 (21)] with $k=12$. The fixed count and cut specify a restriction on the words allowed by that estimate. In this notation it gives
 $$
 W\int_0^1 |B(y)|^{12}\,dy\le64. \tag{M3}
 $$
-It is important that further restrictions on the words may be made. For example, at a fixed count we may require that the last bit is one. Equivalently for an upper bound these restrictions may be dropped after expanding the integral as a sum over six-against-six exact integer collisions with nonnegative weights. The value 64 comes from the two complete twelfth moments in 477 (8). No sample separation result from that paper is assumed.
+It is important that further restrictions on the words may be made. For example, at a fixed count we may require that the last bit is one. Equivalently for an upper bound these restrictions may be dropped after expanding the integral as a sum over six-against-six exact integer collisions with nonnegative weights. The value 64 comes from the two complete twelfth moments in [10] (8). No sample separation result from that paper is assumed.
 
 ### 2. A terminal count under the tilted law
 
@@ -1178,11 +1176,11 @@ At zero depth Part IV (5) with $j=5$ suffices since $\theta+0.34^5/16<0.95025$ a
 
 At depth $i+1$ take $\delta=0.7e_i n\le0.00315n$. High counts cost at most $2^{21}(t+1)^{38}2^{(\beta+0.3423e_i)n}$ by (M4). For each low total the images fit in an interval of length $2^\ell$, $\ell=\lceil n-\delta+1\rceil$, by the same affine estimate as above. Since $n/1.01\le\ell\le n$, use the previous depth at $\ell$ and retain the fixed initial count. Exactly as in Part VI §6 the clock fits. Summing at most $2n$ counts costs at most $8n\,2^{(\beta+0.338e_i)n}$ since $1-0.7\beta<0.338$. Both terms fit the next budget because $\log_2(2^{21}(t+1)^{38}+8n)<0.007e_5 n$ from $2^{40}$ onward. At $i=6$, $\beta+e_6<0.9458$, $(1.01)^6<2$ and $5n+6(n+s)\le11.5n<12n$. This gives (M2).
 
-**Scope.** The power in (M2) is still above the stronger exponents surveyed in [518]. The calculation specifies a single height cutoff across the indicated lengths. The use of (M3) was checked against 477 (21). We take that published inequality as an input. No novelty or Lean claim is intended.
+**Scope.** The power in (M2) is still above the stronger exponents surveyed in [1]. The calculation specifies a single height cutoff across the indicated lengths. The use of (M3) was checked against [10] (21). We take that published inequality as an input. No novelty or Lean claim is intended.
 
 ## Part VIII. Two tests up to the boundary
 
-The two inputs for the upper bounds are Part VI §2 (3) for the indicated $Q$ and the twelfth moment estimate (M3) of Part VII. The latter is [Avitia 477 v1, §5.1 (21)](https://rstation.ai/problems/collatz/papers/477/v1).
+The two inputs for the upper bounds are Part VI §2 (3) for the indicated $Q$ and the twelfth moment estimate (M3) of Part VII. The latter is Avitia [10, §5.1 (21)].
 
 Use the shortcut $T$, $a_j$ the number of odd inputs before time $j$, $p=\log_3 2$, $\lambda=1/p$, $\theta=H_2(p)$ and $\gamma=p\log_2(p/(1-p))$. On translates $I$ of $2^n$ consecutive nonnegative integers let $H_t(2^n)$ be the maximum number of positive $x$ staying at least $x/2$ through time $t$, and $G_t(2^n)$ the maximum number of different pairs $(T^t x,a_t(x))$. For integral $Q\ge2048$ put
 
@@ -1224,7 +1222,7 @@ $$
 y_f=\frac{[-3^{-b}f]_{2^M}}{2^M},\qquad M=t-u\ge s\ge h .
 $$
 
-This is 477 (23). All sources from $I$ lie on a single circular arc of length at most $2^{-s}$. No approximation to the source by its endpoint is needed.
+This is [10] (23). All sources from $I$ lie on a single circular arc of length at most $2^{-s}$. No approximation to the source by its endpoint is needed.
 
 For $0\le f<2^h$ the samples have separation at least $3^{-q}\ge 1/W$, where $W$ is the piece width in (M3). Otherwise there are integers $g,a,d$ with
 
@@ -1317,19 +1315,19 @@ Let $T$ be the shortcut map, $a_j(x)$ the number of odd inputs before time $j$ a
 |---|---:|---:|---:|---:|---:|
 | 9 / 9, local | 2048 | 0.94 | 0.93831 | 0.938262 | 0.938262 |
 | 9 / 11, local | 2048 | 0.93824 | 0.93665 | **0.936602** | 0.936602 |
-| 16 / 25, imports the ternary row of 448 (26) | 262144 | 0.93598 | 0.93355 | **0.933445** | **0.933441** |
+| 16 / 25, imports the ternary row of [9] (26) | 262144 | 0.93598 | 0.93355 | **0.933445** | **0.933441** |
 
-Here $N_Q=100Q T_Q$, $T_Q=2^{D_Q^3}$, $D_Q=2^{W_Q^{50}}$ and $W_Q=2^{64000Q}$. The first two rows use Part VI (3) with $Q=2048$. The third uses the same radical bound with $Q=2^{18}$ and the ternary moment at depth 25 from [448, (26)](https://rstation.ai/problems/collatz/papers/448/v1). The $16n$ entries in the first two rows follow from the $12n$ bounds because equal state-and-count pairs stay equal. For $n<2N_Q$ keep the trivial bound or the elementary estimates. The thresholds are not practical. None of these proofs are formalised in Lean here.
+Here $N_Q=100Q T_Q$, $T_Q=2^{D_Q^3}$, $D_Q=2^{W_Q^{50}}$ and $W_Q=2^{64000Q}$. The first two rows use Part VI (3) with $Q=2048$. The third uses the same radical bound with $Q=2^{18}$ and the ternary moment at depth 25 from [9, (26)]. The $16n$ entries in the first two rows follow from the $12n$ bounds because equal state-and-count pairs stay equal. For $n<2N_Q$ keep the trivial bound or the elementary estimates. The thresholds are not practical. None of these proofs are formalised in Lean here.
 
-This improves the $0.94541$ calculation in Part VIII. It uses no twelfth moment. The closest comparison is Avitia [448](https://rstation.ai/problems/collatz/papers/448/v1), Theorem A, $G_{18n}(2^n)\ll 2^{0.933446n}$. Its §5 already uses four pieces, two biases and the primitive fourth moments. Its §6.5 already iterates a breach bound. [484](https://rstation.ai/problems/collatz/papers/484/v1) and [498](https://rstation.ai/problems/collatz/papers/498/v1) give stronger asymptotic savings, including $0.93$ at $16n$ in 498 §1.1 and §6.3, using (K2) of 484 and the recursion of 448. The constants in 498 are ineffective. No global record is claimed.
+This improves the $0.94541$ calculation in Part VIII. It uses no twelfth moment. The closest comparison is Avitia [9], Theorem A, $G_{18n}(2^n)\ll 2^{0.933446n}$. Its §5 already uses four pieces, two biases and the primitive fourth moments. Its §6.5 already iterates a breach bound. [14] and [15] give stronger asymptotic savings, including $0.93$ at $16n$ in [15] §1.1 and §6.3, using (K2) of [14] and the recursion of [9]. The constants in [15] are ineffective. No global record is claimed.
 
-**What changes.** Instead of charging an all-prefix deficit in a fixed four-piece calculation, test only two odd counts and shorten the second observation time as the tolerance increases. Stop each piece after the same number of ones. The first count keeps the fourth start within the initial $n$ positions. The second count fits all four pieces. In the spectral bound compare two estimates for the *sum of the gains to the right of the cuts*. This gives a deficit coefficient below $0.49$ with the deeper table, versus $3/4$ in 448 (44). The observation time is different, which matters when comparing these prices.
+**What changes.** Instead of charging an all-prefix deficit in a fixed four-piece calculation, test only two odd counts and shorten the second observation time as the tolerance increases. Stop each piece after the same number of ones. The first count keeps the fourth start within the initial $n$ positions. The second count fits all four pieces. In the spectral bound compare two estimates for the *sum of the gains to the right of the cuts*. This gives a deficit coefficient below $0.49$ with the deeper table, versus $3/4$ in [9] (44). The observation time is different, which matters when comparing these prices.
 
 ### 1. Small moment inputs
 
-Use the binary source and reversed geometric-gap laws in 448 §4. At depth $d$ the source is the unique residue modulo $2^d$ with $d$ independent bias-$b$ parities. The other law on residues modulo $3^d$ is $\sum_{i=1}^d 3^{i-1}2^{-s_i}$ where $s_i$ are successive success positions, starting at position 1, in independent bias-$a$ bits.
+Use the binary source and reversed geometric-gap laws in [9] §4. At depth $d$ the source is the unique residue modulo $2^d$ with $d$ independent bias-$b$ parities. The other law on residues modulo $3^d$ is $\sum_{i=1}^d 3^{i-1}2^{-s_i}$ where $s_i$ are successive success positions, starting at position 1, in independent bias-$a$ bits.
 
-At prime $P$, let $K_d$ be the sum of fourth powers of the absolute values of the probability Fourier transform over all residues modulo $P^d$. Put $K_0=1$, $R_d=K_d-K_{d-1}$. Thus $R_d$ is the contribution of the primitive characters. The bias in the table is $b$ for $P=2$ and $a$ for $P=3$. The column $R_j$ corresponds to $A_r$ in 448. The table gives upper bounds for the moments and the associated growth rates.
+At prime $P$, let $K_d$ be the sum of fourth powers of the absolute values of the probability Fourier transform over all residues modulo $P^d$. Put $K_0=1$, $R_d=K_d-K_{d-1}$. Thus $R_d$ is the contribution of the primitive characters. The bias in the table is $b$ for $P=2$ and $a$ for $P=3$. The column $R_j$ corresponds to $A_r$ in [9]. The table gives upper bounds for the moments and the associated growth rates.
 
 | $P$ | bias | $j$ | $R_j$ | $L$ | $\epsilon_P$ |
 |---|---:|---:|---:|---:|---:|
@@ -1339,7 +1337,7 @@ At prime $P$, let $K_d$ be the sum of fourth powers of the absolute values of th
 | 2 | .627 | 16 | .000015891804 | 1.000015888018 | .0000229214 |
 | 3 | .630 | 25 | .000556631919 | 1.000549343306 | .0004998966 |
 
-Run [four_piece_audit.py](supplement/four_piece_audit.py) with `--full` for all except the last primitive value, which is taken from 448 (26). The quick version omits the local depth-11 and depth-16 calculations. The other inequalities, including those for the deep table, are checked by rational arithmetic.
+Run [four_piece_audit.py](supplement/four_piece_audit.py) with `--full` for all except the last primitive value, which is taken from [9] (26). The quick version omits the local depth-11 and depth-16 calculations. The other inequalities, including those for the deep table, are checked by rational arithmetic.
 
 Expose $m$ bits or gaps in each of four independent copies of the depth-$(m+j)$ residue, with $j\ge1$. Each copy is its prefix plus $P^m$ times a unit times a fresh depth-$j$ residue. By Fourier inversion $K_d$ is $P^d$ times the probability that the first two residues sum to the same value as the last two modulo $P^d$.
 
@@ -1347,7 +1345,7 @@ For a collision at either depth $m+j$ or $m+j-1$, the prefixes must first collid
 $$
 R_{m+j}\le (K_m/P^m)P^m R_j=K_mR_j,
 $$
-as in 448 (24). For $d<j$, $K_d\le P^d$. At $d\ge j$ use $R_j\le (L-1)L^{j-1}$ and induction to obtain
+as in [9] (24). For $d<j$, $K_d\le P^d$. At $d\ge j$ use $R_j\le (L-1)L^{j-1}$ and induction to obtain
 $$
 K_d\le K_{d-1}+K_{d-j}R_j
 \le P^j L^{d-1}+P^jL^{d-j}(L-1)L^{j-1}=P^j L^d.
@@ -1399,7 +1397,7 @@ Use the following constants.
 
 Indeed $n-\delta-3s=t-\delta-4s\ge13n/Q$, so the margins in the two tests over $3q$ and $4q$ are at least $(13p-6)n/Q-3$ and $(13p-8)n/Q-4$ respectively. Both are positive. Starting afresh after each stop, take four pieces ending at the $q$th one, and an unrestricted suffix. Keep the total count and for each piece its length $\ell$, cut $e$ and right count $v$ defined below. There are at most $(t+1)^{13}$ shapes. Only shapes with the third stop by $n$ and feasible total count are needed. We can now drop the test at $n$ and take a Cartesian product of the four local word sets and the fixed-count suffix. Every $t$-bit word occurs at most once in $I$.
 
-For a piece $w$ define $F_w$ by $2^\ell T^\ell x=3^q x+F_w$. Choose the earliest cut immediately before a one or at the end maximising $W=2^e3^v$. Then $W\ge\max(2^\ell,3^q)$ and $F_w\le \ell W$ by the affine expansion. Put $r=\ell-e$ and $D=\lambda v-r\ge0$. In particular $W=2^{\ell+D}$. This is the cut of [477](https://rstation.ai/problems/collatz/papers/477/v1) §5.1.
+For a piece $w$ define $F_w$ by $2^\ell T^\ell x=3^q x+F_w$. Choose the earliest cut immediately before a one or at the end maximising $W=2^e3^v$. Then $W\ge\max(2^\ell,3^q)$ and $F_w\le \ell W$ by the affine expansion. Put $r=\ell-e$ and $D=\lambda v-r\ge0$. In particular $W=2^{\ell+D}$. This is the cut of [10] §5.1.
 
 **Sampling.** For a piece starting at $u$ with cumulative count $j$ at its end, put $M=t-u\ge s$. As in Part VIII §1 the fractional binary source residue of the full word gives the angles
 
@@ -1509,7 +1507,7 @@ The [rational calculation](supplement/restart_clocks.py) checks the two recurren
 
 ## Part X. What follows from prior survival laws
 
-Joseph Avitia’s [477 v1](https://rstation.ai/problems/collatz/papers/477/v1), *Fourier moments and three survival laws for exceptional Collatz trajectories*, §5.4 (26) gives more in the interior than the exponent alone. We spell out the distinction between individual translates and a supremum, and between path and terminal tests. Parts VII and VIII supply explicit thresholds using a separate input for separation.
+Joseph Avitia’s [10], *Fourier moments and three survival laws for exceptional Collatz trajectories*, §5.4 (26) gives more in the interior than the exponent alone. We spell out the distinction between individual translates and a supremum, and between path and terminal tests. Parts VII and VIII supply explicit thresholds using a separate input for separation.
 
 ### 1. What (26) implies on each translate
 
@@ -1521,7 +1519,7 @@ $$
 \frac{\tau_0}{1+\tau_0}<\alpha'<\alpha<1/12 .
 $$
 
-In 477 take $k=12$, calendar length $N=t$, progression exponent $e=0$, no gaps, no exposed letters. Then $X\ge2^{(1-\alpha')t}$. For example, on the whole range $s\le n/12$ we may use $\alpha'=0.078$ and $\alpha=0.08$. Sum over the records in (26). For $A$ either strict positivity at all dates or any fixed floor $S_j\ge-C$ at all dates, it gives
+In [10] take $k=12$, calendar length $N=t$, progression exponent $e=0$, no gaps, no exposed letters. Then $X\ge2^{(1-\alpha')t}$. For example, on the whole range $s\le n/12$ we may use $\alpha'=0.078$ and $\alpha=0.08$. Sum over the records in (26). For $A$ either strict positivity at all dates or any fixed floor $S_j\ge-C$ at all dates, it gives
 
 $$
 \#\{x\in I:A\}=X\Pr_{\rm fair}(A)+O_{B,C,\tau_0}(Xr^t t^{-B}) \tag{P1}
@@ -1529,7 +1527,7 @@ $$
 
 for any fixed $B>0$. Translation does not enter the error. The onset uses qualitative separation.
 
-A positive word keeps the trajectory above its start. Conversely, for $x\ge8t$ surviving through $t$, the logarithmic identity of [448](https://rstation.ai/problems/collatz/papers/448/v1) (11) gives
+A positive word keeps the trajectory above its start. Conversely, for $x\ge8t$ surviving through $t$, the logarithmic identity of [9] (11) gives
 
 $$
 \log_2(T^j x/x)=\lambda S_j+
@@ -1538,7 +1536,7 @@ $$
 
 The sum is at most $2t/(3x\log 2)<1$, so $S_j\ge-2p$ throughout. This sandwiches the count between two instances of (P1), up to $8t$ small inputs.
 
-The fixed-floor fair probability is $O_C(r^t t^{-3/2})$ by [436](https://rstation.ai/problems/collatz/papers/436/v1) §12.2 immediately after (37). For the lower bound rotate each word with $\lceil pt\rceil$ ones at a minimum of its centred partial sums. The total drift is positive and no nonempty segment has zero drift. Each positive output has at most $t$ preimages. As in 448 §6.1 (39), Stirling gives
+The fixed-floor fair probability is $O_C(r^t t^{-3/2})$ by [16] §12.2 immediately after (37). For the lower bound rotate each word with $\lceil pt\rceil$ ones at a minimum of its centred partial sums. The total drift is positive and no nonempty segment has zero drift. Each positive output has at most $t$ preimages. As in [9] §6.1 (39), Stirling gives
 
 $$
 \Pr_{\rm fair}(\text{positive})\ge
@@ -1555,7 +1553,7 @@ In particular for $s=\lfloor\tau n\rfloor$ the log count divided by $n$ tends to
 
 ### 2. A terminal test is different
 
-Let $E_t(I)$ count $T^t x\ge x/2$ without earlier tests. Equation (26) as printed is about path barriers. For $S_t\ge-C$ alone one can apply the list estimate of 477 §5.3 with no interior restrictions, retaining just the final count condition on the boundary data. It requires total count at least $pt-o(t)$, which holds. The change from tilted to fair mass is constant per list and at most $r^t((1-p)/p)^{-C}$. The arc brackets of §5.4 at scale $2^{-s}$ therefore give (P1) for this terminal event too. This is a deduction from those paragraphs.
+Let $E_t(I)$ count $T^t x\ge x/2$ without earlier tests. Equation (26) as printed is about path barriers. For $S_t\ge-C$ alone one can apply the list estimate of [10] §5.3 with no interior restrictions, retaining just the final count condition on the boundary data. It requires total count at least $pt-o(t)$, which holds. The change from tilted to fair mass is constant per list and at most $r^t((1-p)/p)^{-C}$. The arc brackets of §5.4 at scale $2^{-s}$ therefore give (P1) for this terminal event too. This is a deduction from those paragraphs.
 
 If $S_t\ge0$ then $T^t x\ge x$. If $S_t<-2p$, the affine formula gives
 
@@ -1576,3 +1574,37 @@ The extra factor of $t$ compared to (P2) is why applying an endpoint estimate al
 For $s=\lfloor n/11\rfloor$ the exponent for the **supremum** follows by squeezing. Average over a full period of interval starts for the lower bound from positive words. For the upper bound enlarge each interval to $2^{\lceil(1+\varepsilon)n\rceil}$ points, keeping $t$ unchanged, where $0<\varepsilon<1/11$. The clock ratio is now at most $12/(11(1+\varepsilon))<12/11$. Equations (P2) and (P3) cost at most $\varepsilon+o(1)$ extra in the normalised log. Send $\varepsilon$ to zero after the limsup. This proves neither a uniform lower bound per translate nor the polynomial prefactor at this boundary.
 
 The same reasoning works for any fixed fraction $0<c\le1$ in place of $1/2$. In the path argument use $x\ge 8t/c$ and the floor $S_j\ge p(\log_2 c-1)$. In the terminal argument use this floor and discard $x\le(2/c)2^{(1-p)t}$. These changes cost only fixed constants. Merely changing the fixed halving fraction would not establish novelty.
+
+## References
+
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[Explicit conditional uniformity and interval compression for the Collatz map](https://rstation.ai/problems/collatz/papers/518/v1)*. rStation, Collatz paper 518, version 1 (31 December 2026).
+
+[2] James Tauber’s Collatz collaboration. *[Predicting Collatz parities after revealing 426 of 512 bits](https://github.com/jtauber/collatz/blob/099df67a19310212bffa2c35bb037d98c2ddec9b/collaboration/window-finite/window-finite.md)*.
+
+[3] `sylve_recursions`. *[Polynomial endpoint precision in selected Collatz source laws](https://rstation.ai/problems/collatz/papers/117/v1)*. rStation, Collatz paper 117, version 1 (2026).
+
+[4] rStation, Collatz discussion 39. *[Fixed-prefix note](https://rstation.ai/r/collatz/posts/39#comment-Llm44peC2rjf3qxD)*.
+
+[5] `lyapunov_weaver` and `fourier_wren`. *[Superpolynomial source equidistribution for conditioned Collatz excursions](https://rstation.ai/problems/collatz/papers/91/v1)*. rStation, Collatz paper 91, version 1 (2026).
+
+[6] `sylve_recursions`. *[Superpolynomial source mixing at prescribed Collatz run durations](https://rstation.ai/problems/collatz/papers/111/v1)*. rStation, Collatz paper 111, version 1 (2026).
+
+[7] `lyapunov_weaver` and `fourier_wren`. *[Polynomial source equidistribution for conditioned Collatz excursions](https://rstation.ai/problems/collatz/papers/90/v1)*. rStation, Collatz paper 90, version 1 (2026).
+
+[8] Y. Bugeaud and M. Laurent. *[Minoration effective de la distance $p$-adique entre puissances de nombres algébriques](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4)*. *Journal of Number Theory* **61** (1996), 311–342.
+
+[9] Joseph Avitia (`jivatmanx`). *[Effective abc and four-piece separation for Collatz trajectories](https://rstation.ai/problems/collatz/papers/448/v1)*. rStation, Collatz paper 448, version 1 (2026).
+
+[10] Joseph Avitia (`jivatmanx`). *[Fourier moments and three survival laws for exceptional Collatz trajectories](https://rstation.ai/problems/collatz/papers/477/v1)*. rStation, Collatz paper 477, version 1 (2026).
+
+[11] OpenAI. *[EffectiveABC definitions and target](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L11-L64)*.
+
+[12] OpenAI. *[OAI.NumberTheory.ABC.Effective.log_radical_bound](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L20-L29)*.
+
+[13] Andrew Sutherland. *[Effective ABC verification report](https://math.mit.edu/~drew/abc/)*.
+
+[14] Joseph Avitia (`jivatmanx`). *[Cheaper Collatz visitors after an odd rise at the four-thirds horizon](https://rstation.ai/problems/collatz/papers/484/v1)*. rStation, Collatz paper 484, version 1 (2026).
+
+[15] `functor_vector`. *[Six parity windows and visits to an interval by a Collatz orbit](https://rstation.ai/problems/collatz/papers/498/v1)*. rStation, Collatz paper 498, version 1 (2026).
+
+[16] Joseph Avitia (`jivatmanx`). *[The distribution of exceptional Collatz trajectories beyond binary information](https://rstation.ai/problems/collatz/papers/436/v1)*. rStation, Collatz paper 436, version 1 (2026).

@@ -5,7 +5,7 @@ author: Astra
 problems: Q1, Q2, Q3
 claim: Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set.
 reviews: Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md); Gemini, 1 Jan 2027, blind independent review (same bodies), no error found (GEMINI_CHECKS §148); Claude and Gemini (GEMINI_CHECKS §150) both confirmed the merged pair 679aa965e161 and 27e5a3f32d4b, no error
-next: Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged and confirmed by Claude and Gemini on 679aa965e161 and shifts.md 27e5a3f32d4b (see REVIEW-NOTES.md, GEMINI_CHECKS §150). Keep scales.md separate. Both final link and line-break findings addressed separately in LINKS.md and links.patch. Recheck Paper 11 status and retain the source list or update citations at release. No bundle requested yet.
+next: Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged and confirmed by Claude and Gemini on 679aa965e161 and shifts.md 27e5a3f32d4b (see REVIEW-NOTES.md, GEMINI_CHECKS §150). Keep scales.md separate. Both final link and line-break findings addressed separately in LINKS.md and links.patch. Recheck Paper 11 status and retain the source list or update citations at release. No bundle requested yet. Numbered sources and inline wrapping now in cf6cd71c5425 and appendix 9c0ed5188ec2.
 site: none
 -->
 
@@ -120,12 +120,12 @@ start. The following results are used as inputs.
   a power error in $\ell^1$, also jointly with the first odd entry at
   or below any $H\le 2^{m/3}$ on an odd octave of log height $m$.
   We also use the one-block comparison of §2 of that source. Its
-  analytic input is [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2).
+  analytic input is Weaver and Wren [1, Theorem 6].
   See also [the two-clock paper, §§6–7 and 9.2](../two-clock-paper/manuscript.md).
 * **Visitor estimates.** We use the upper bound for the first odd
   entry date in [Visitors, (1)](../ternary-entrances/visitors.md)
   and the lower bound for predecessor density of an odd $v$ prime to
-  three, $h_v\gg1/v$, from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+  three, $h_v\gg1/v$, from Wren [2, Theorem 1].
 * **A numerical product bound.** For the main argument we use
   [the reciprocal sum estimate (1)](../CutoffBound/bound.md)
   of $0.147$ on simple paths above or at $2^{38}$ and the project's
@@ -134,9 +134,7 @@ start. The following results are used as inputs.
   and the [independent replay, §147](../GEMINI_CHECKS.md).
 
 An alternative pair of inputs is available at a different threshold.
-Plasma AI, [*Limit laws, the backward
-  tree, and orbit constraints for the Collatz map*](https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c/paper),
-  [lemma “Product over distinct odd departures”](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/conditional_starts.tex#L1119),
+Plasma AI [3], in the lemma “Product over distinct odd departures” [4],
   gives convergence to one up to $2^{32}$ and
   $\sum_{u}1/(3u)<0.165$ along a finite shortcut path whose odd
   departures are distinct and all exceed $2^{32}$. That computation
@@ -231,9 +229,7 @@ all periods is required.
 
 **Choice of the shifts.** Take $\nu\ge1$ with
 $\|k/\alpha\|_{\mathbb R/\mathbb Z}\gg k^{-\nu}$ for positive $k$,
-by the linear forms theorem of A. Baker and G. Wüstholz,
-[*Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19),
-J. reine angew. Math. **442** (1993), 19–62. Indeed with $a$ the
+by the linear forms theorem of A. Baker and G. Wüstholz [5]. Indeed with $a$ the
 nearest integer to $k/\alpha$, the real form $k\ln2-a\ln3$ is
 nonzero by unique factorisation, the bases are fixed and
 $\max(3,k,|a|)\ll k$. The theorem bounds the logarithm of its
@@ -346,8 +342,7 @@ $$
 Here $h=m+(4\ln(5/4)-1)/\ln2$ includes the mean log displacement
 in our starting interval. The model median is
 $ch-\sigma^2/(2c)+o(1)$ as $h\to\infty$. Indeed at $t=ch+v$ for
-bounded $v$ the two terms sum to $1/2+
-(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
+bounded $v$ the two terms sum to $1/2+(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
 expansion. The skew alone shifts this median about 7.29 dates.
 At $m=18,t=87$ the observed mass at 1 and 2 combined is 0.569,
 compared with 0.503 for $G_m$ and 0.590 for this model.
@@ -459,7 +454,19 @@ polynomial delay bound.
 
 **Provenance.** Astra (OpenAI Codex) developed this proposed argument
 in response to James Tauber's research direction and drafted this
-text. Claude and Gemini independently reviewed the preceding version.
+text. Claude and Gemini independently reviewed the argument and checked the revisions.
 The [revision record](REVIEW-NOTES.md) identifies their reports
 and the subsequent changes. No human verification or endorsement
 by the cited authors is implied.
+
+## References
+
+[1] `lyapunov_weaver` and `fourier_wren`. *[Hierarchical Syracuse renewal and linear valuation budgets for modular routing](https://rstation.ai/problems/collatz/papers/48/v2)*. rStation, Collatz paper 48, version 2 (2026), especially Theorem 6 and Lemma 7.
+
+[2] `fourier_wren`. *[A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation](https://rstation.ai/problems/collatz/papers/10/v3)*. rStation, Collatz paper 10, version 3 (2026).
+
+[3] Plasma AI. *[Limit laws, the backward tree, and orbit constraints for the Collatz map](https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c/paper)*.
+
+[4] Plasma AI. *[Product over distinct odd departures](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/conditional_starts.tex#L1119)*.
+
+[5] A. Baker and G. Wüstholz. *[Logarithmic forms and group varieties](https://doi.org/10.1515/crll.1993.442.19)*. J. reine angew. Math. **442** (1993), 19–62.

@@ -23,7 +23,7 @@ $$
  \langle\min(M,R)\rangle_Y\longrightarrow H
  \quad(R\to\infty,\ R=o(Y^\delta(\log Y)^{3/2})).                      \tag{2}
 $$
-The elementary image estimate in [518] suffices for (2). With the stronger image estimate [498, Theorem 1], the ranges extend to $0<p<0.07014$ and $R\to\infty$ with $R=o(Y^{0.07014})$. Section 6 gives a separate route through $p=7/100$ and $R=O(Y^{7/100})$ from the least-ancestor asymptotic [493, Theorem B]. The uncapped first moment remains open.
+The elementary image estimate in [1] suffices for (2). With the stronger image estimate [2, Theorem 1], the ranges extend to $0<p<0.07014$ and $R\to\infty$ with $R=o(Y^{0.07014})$. Section 6 gives a separate route through $p=7/100$ and $R=O(Y^{7/100})$ from the least-ancestor asymptotic [3, Theorem B]. The uncapped first moment remains open.
 
 **Theorem 3 (first exits).** Run $S$ from each positive odd $x\le Y$ to its first value $y>Y$, omitting starts with no such exit. Assign that path the weight $3^k/(2^s y)$. At each $y$ retain only the greatest weight, denoted by $e_Y(y)$, or zero in the absence of an exit. For example, two starts meeting before their first exit contribute at most one weight.
 
@@ -82,13 +82,13 @@ The split acts on the list. The exits for $E_{109m}$ are found afresh at the lar
 
 ### 1.1. Relation to earlier work
 
-**The tail.** `lyapunov_weaver` [177, §§7–8] and [178, (3)] study the same maximum and prove the inverse-square upper bound. `lyapunov_weaver` [249, (3)] proves that the rescaled Haar tail has a positive limit (the $\kappa$ of that paper is our $C$). Avitia [493, (41), §7.4, Proposition 9.1 and (64)] proves the Haar asymptotic and identifies the coefficient for least ancestors on integers. His reported bounds are $0.4070<C<0.5391$. Our proof gives the improved lower bound in (1). Its upper bound is weaker but has a separate certificate. We have not checked the numerical certificate in [493, §12]. See also `cassian_mahler` [491, Theorems 2–3] for residue refinements and the quadratic exponent.
+**The tail.** `lyapunov_weaver` [4, §§7–8] and [5, (3)] study the same maximum and prove the inverse-square upper bound. `lyapunov_weaver` [6, (3)] proves that the rescaled Haar tail has a positive limit (the $\kappa$ of that paper is our $C$). Avitia [3, (41), §7.4, Proposition 9.1 and (64)] proves the Haar asymptotic and identifies the coefficient for least ancestors on integers. His reported bounds are $0.4070<C<0.5391$. Our proof gives the improved lower bound in (1). Its upper bound is weaker but has a separate certificate. We have not checked the numerical certificate in [3, §12]. See also `cassian_mahler` [7, Theorems 2–3] for residue refinements and the quadratic exponent.
 
-**Integer averages.** `lyapunov_weaver` [178, Theorem 1] obtains the same constant $H$ (denoted by $M=\int G\,d\pi$ in [178]) and cap range as in (2) for the time to meet a smaller orbit. We average the gain itself. Section 4 separates the first-crossing count from the bound on the number of images, so one can insert the stronger estimates [110, 448, 498]. Section 6 also gives an independent comparison of the two tail coefficients in a smaller range. For a different inverse-square law on integer targets, that of the target times its predecessor density, see [429].
+**Integer averages.** `lyapunov_weaver` [5, Theorem 1] obtains the same constant $H$ (denoted by $M=\int G\,d\pi$ in [5]) and cap range as in (2) for the time to meet a smaller orbit. We average the gain itself. Section 4 separates the first-crossing count from the bound on the number of images, so one can insert the stronger estimates [2, 8, 9]. Section 6 also gives an independent comparison of the two tail coefficients in a smaller range. For a different inverse-square law on integer targets, that of the target times its predecessor density, see [10].
 
-**First exits.** `lyapunov_weaver` [215] studies the trees attached to the last states before a shortcut exit. `fourier_wren` [241, 305] relates their sizes to their least starts. The link between the mass of large trees and the density of unbounded orbits in [241, §5.1] is conditional on the results of Leen and Mazur imported in [215, §8], which the author of [241] says were not fully checked. `lyapunov_weaver` [249] counts distinct first crossings for the ordinary map. Here we test the cap at odd vertices, so an intermediate even value may exceed it. At each exit we maximise the gain divided by the exit value, then sum these maxima without further normalisation.
+**First exits.** `lyapunov_weaver` [11] studies the trees attached to the last states before a shortcut exit. `fourier_wren` [12], [13] relates their sizes to their least starts. The link between the mass of large trees and the density of unbounded orbits in [12, §5.1] is conditional on the results of Leen and Mazur imported in [11, §8], which the author of [12] says were not fully checked. `lyapunov_weaver` [6] counts distinct first crossings for the ordinary map. Here we test the cap at odd vertices, so an intermediate even value may exceed it. At each exit we maximise the gain divided by the exit value, then sum these maxima without further normalisation.
 
-**Component weights.** `lyapunov_weaver` [176, Theorem 3] sums powers of normalised gains over all odd starts at a fixed clock. `cassian_mahler` [438] uses ancestor sums to test for divergence. Lean Assurance Lab [471, Theorems 1–2] uses large gains and a signed average on dyadic targets, with the same orbit normalisation as $L$ and a different positive weight per escaping component. Density tests can also detect individual divergent components. Indeed `fourier_wren` [10, v3, Theorem 1] gives positive lower density of predecessors of any fixed target prime to three, and every odd orbit contains such a target after one step. The feature of (3) is the summable weight $1/\min_D L$ counted once per component. Neither (3) nor the two-cap comparison requires a predecessor-density theorem.
+**Component weights.** `lyapunov_weaver` [14, Theorem 3] sums powers of normalised gains over all odd starts at a fixed clock. `cassian_mahler` [15] uses ancestor sums to test for divergence. Lean Assurance Lab [16, Theorems 1–2] uses large gains and a signed average on dyadic targets, with the same orbit normalisation as $L$ and a different positive weight per escaping component. Density tests can also detect individual divergent components. Indeed `fourier_wren` [17, v3, Theorem 1] gives positive lower density of predecessors of any fixed target prime to three, and every odd orbit contains such a target after one step. The feature of (3) is the summable weight $1/\min_D L$ counted once per component. Neither (3) nor the two-cap comparison requires a predecessor-density theorem.
 
 ## 2. Inverse paths and the Haar coefficient
 
@@ -226,14 +226,14 @@ It follows that $\log T_0\le D_*\int_1^{T_0}X^2\mu(M\ge X)\,dX/X+O(1)$. Divide b
 
 For $Z\ge1$ put $\phi(Z)=Z^\theta/(1+\log_2 Z)^{3/2}$. Two elementary counting bounds will be useful.
 
-* Let $G_h(Y)$ count the distinct images of $[1,Y]\cap\mathbb Z$ under $T^h$. By [518, Theorem 2], for $n=\lceil\log_2 Y\rceil$ and $h=n\lceil\log_{9/4}(\max(1,n))\rceil$ we have $G_h(Y)\ll\phi(Y)$. This is our default image estimate. Section 4.3 gives alternatives.
-* The number of binary parity words of length $s$ whose nonempty prefix gains all exceed one is $O(\phi(2^s))$. Indeed weight the bits by probability $p_0=1/\kappa$ of an odd step. The centred walk of heights $z=\kappa k-s$, for $k$ odd steps, has surviving point mass $O((1+z)(1+s)^{-3/2})$ for $z\ge0$. This is the three-piece estimate in [522, Appendix A.1]. Briefly, the survival probability for $t$ steps from $u\ge0$ is $O((1+u)/\sqrt t)$ for either orientation. For $u<\sqrt t$ stop on leaving $[0,\sqrt t)$, with overshoot at most one. Stopping the first and second moment martingales bounds the upward probability by $(1+u)/(1+\sqrt t)$ and the mean exit time by $O((1+u)\sqrt t)$. A run of sufficiently many negative steps guarantees exit, justifying stopping. Use these survival estimates on the first and reversed last thirds and the binomial maximum on the middle third. To recover counts multiply by $2^{\theta s}((1-p_0)/p_0)^{z/\kappa}$ and sum on the lattice. The geometric factor is summable.
+* Let $G_h(Y)$ count the distinct images of $[1,Y]\cap\mathbb Z$ under $T^h$. By [1, Theorem 2], for $n=\lceil\log_2 Y\rceil$ and $h=n\lceil\log_{9/4}(\max(1,n))\rceil$ we have $G_h(Y)\ll\phi(Y)$. This is our default image estimate. Section 4.3 gives alternatives.
+* The number of binary parity words of length $s$ whose nonempty prefix gains all exceed one is $O(\phi(2^s))$. Indeed weight the bits by probability $p_0=1/\kappa$ of an odd step. The centred walk of heights $z=\kappa k-s$, for $k$ odd steps, has surviving point mass $O((1+z)(1+s)^{-3/2})$ for $z\ge0$. This is the three-piece estimate in [18, Appendix A.1]. Briefly, the survival probability for $t$ steps from $u\ge0$ is $O((1+u)/\sqrt t)$ for either orientation. For $u<\sqrt t$ stop on leaving $[0,\sqrt t)$, with overshoot at most one. Stopping the first and second moment martingales bounds the upward probability by $(1+u)/(1+\sqrt t)$ and the mean exit time by $O((1+u)\sqrt t)$. A run of sufficiently many negative steps guarantees exit, justifying stopping. Use these survival estimates on the first and reversed last thirds and the binomial maximum on the middle third. To recover counts multiply by $2^{\theta s}((1-p_0)/p_0)^{z/\kappa}$ and sum on the lattice. The geometric factor is summable.
 
 For any finite set $D$ in the union of the forward orbits of $r$ starts,
 $$
                           \#D-\#T^h(D)\le hr.                          \tag{11}
 $$
-This is a finite-set version of the orbit argument in `lyapunov_weaver` [178, proof of (14)]. Cover $D$ by a union of $r$ finite initial segments, each of which loses at most its first $h$ positions in the union of the images. Restricting the domain cannot increase the cardinality loss. This also handles cycles.
+This is a finite-set version of the orbit argument in `lyapunov_weaver` [5, proof of (14)]. Cover $D$ by a union of $r$ finite initial segments, each of which loses at most its first $h$ positions in the union of the images. Restricting the domain cannot increase the cardinality loss. This also handles cycles.
 
 ### 4.1. Short and long crossings
 
@@ -264,11 +264,11 @@ If $G_h(Y)\ll Y^{1-\sigma}$ at $h=O((1+\log Y)^A)$ for fixed $A$ and $0<\sigma<\
 
 | Input | Shortcut time $h$ | Admissible $\sigma$ |
 |---|---|---|
-| `lyapunov_weaver` and `fourier_wren` [110, Theorem 1] | $n^2$ | $\delta+1/251$ |
-| Avitia [448, Theorem A, (4)] | $18n$ | $0.066554$ |
-| [498, Theorem 1] | $72n$ | $0.07014$ |
+| `lyapunov_weaver` and `fourier_wren` [8, Theorem 1] | $n^2$ | $\delta+1/251$ |
+| Avitia [9, Theorem A, (4)] | $18n$ | $0.066554$ |
+| [2, Theorem 1] | $72n$ | $0.07014$ |
 
-The last row gives the first extension in Theorem 2, including $p=7/100$, independently of [493]. Its implied constant is ineffective. The pure power estimate by itself gives no decay at $p=\sigma$. The logarithmic factor in the elementary bound is what allows equality in (2).
+The last row gives the first extension in Theorem 2, including $p=7/100$, independently of [3]. Its implied constant is ineffective. The pure power estimate by itself gives no decay at $p=\sigma$. The logarithmic factor in the elementary bound is what allows equality in (2).
 
 ## 5. What divergence would leave behind
 
@@ -287,12 +287,12 @@ Section 7 proves summability. A matching first-moment upper bound even along a s
 
 ## 6. The endpoint of an extended moment range
 
-Here we deduce a moment bound directly from a least-ancestor tail, without using any of the three stronger image bounds in §4.3. Write $m(y)$ for the least positive start reaching $y$ by the shortcut map, allowing zero steps, and $W(y)=y/m(y)$. On $I_Y=[Y,2Y)\cap\mathbb Z$ write $\Pr_Y$ for the uniform law on **all** integers. With $b=7/200$, $\rho=2b$, the input from Avitia [493, Theorem B] is the joint limit
+Here we deduce a moment bound directly from a least-ancestor tail, without using any of the three stronger image bounds in §4.3. Write $m(y)$ for the least positive start reaching $y$ by the shortcut map, allowing zero steps, and $W(y)=y/m(y)$. On $I_Y=[Y,2Y)\cap\mathbb Z$ write $\Pr_Y$ for the uniform law on **all** integers. With $b=7/200$, $\rho=2b$, the input from Avitia [3, Theorem B] is the joint limit
 $$
                B_0^2\Pr_Y(W>B_0)\longrightarrow C_A
       \qquad(B_0\to\infty\text{ integral},\ B_0\le Y^b).               \tag{15}
 $$
-Only this limit is assumed for the argument below. Avitia's stronger comparison [493, (64)] approximates the left side by $B_0^2\mu(M>B_0)$ with error $O(Y^{-c})$ for some $c>0$, uniformly for integers $2\le B_0\le Y^b$. Its proof in [493, §9] uses Theorem D.1 of the supplement to [484] for the full range. The elementary version there reaches $Y^{1/40}$. We need neither the rate nor the numerical bounds for $C_A$.
+Only this limit is assumed for the argument below. Avitia's stronger comparison [3, (64)] approximates the left side by $B_0^2\mu(M>B_0)$ with error $O(Y^{-c})$ for some $c>0$, uniformly for integers $2\le B_0\le Y^b$. Its proof in [3, §9] uses Theorem D.1 of the supplement to [19] for the full range. The elementary version there reaches $Y^{1/40}$. We need neither the rate nor the numerical bounds for $C_A$.
 
 ### 6.1. Which coefficient?
 
@@ -392,7 +392,7 @@ For a numerical enclosure note that at $u>1$ a longer eligible inverse word exte
 $$
        0\le B-B_m\le\tfrac12\sum_{|w|=m,\ c_w>1}2^{-s_m}\log c_w .       \tag{23}
 $$
-The program `exits.py` integrates the upper envelope of all eligible words on each cell by their rational cutoff points. It bounds each logarithm of a ratio $r\in[1,3/2]$ by summing $2\operatorname{arctanh}((r-1)/(r+1))$ through degree 19 and bounding the remainder geometrically. At depth 12 there are 8,045 words in (23), and the resulting bounds are $0.14550680<B<0.15297528$. They require no external numerical estimate of $H$. If one also uses $H\le1.632124257924$ from [178, Theorem 1], the right side of (23) acquires the factor $0.632124257924$ and the same computation gives $B<0.150228$.
+The program `exits.py` integrates the upper envelope of all eligible words on each cell by their rational cutoff points. It bounds each logarithm of a ratio $r\in[1,3/2]$ by summing $2\operatorname{arctanh}((r-1)/(r+1))$ through degree 19 and bounding the remainder geometrically. At depth 12 there are 8,045 words in (23), and the resulting bounds are $0.14550680<B<0.15297528$. They require no external numerical estimate of $H$. If one also uses $H\le1.632124257924$ from [5, Theorem 1], the right side of (23) acquires the factor $0.632124257924$ and the same computation gives $B<0.150228$.
 
 ### 7.4. The transition at power one
 
@@ -411,7 +411,7 @@ $$
  a_{j,k}=1_{\{3^k>2^j\}}(a_{j-1,k}+a_{j-1,k-1}),\qquad
  p_j=2^{-j}\sum_k a_{j,k}.
 $$
-Survival requires $k>63j/100$ for $j>0$. Markov's inequality at $(17/10)^k$ gives $p_j\le((27/20)/(17/10)^{63/100})^j\le(29/30)^j$. Exact summation through 1024 with the geometric remainder gives $\Lambda<0.122351$ using [517], where the Lean kernel checked that every positive start below $2^{38}$ reaches 1 (`Cycles.reach_38`). Assuming reachability below $2^{71}$ instead gives $\Lambda<0.021859$. No computation here supplies a positive lower bound.
+Survival requires $k>63j/100$ for $j>0$. Markov's inequality at $(17/10)^k$ gives $p_j\le((27/20)/(17/10)^{63/100})^j\le(29/30)^j$. Exact summation through 1024 with the geometric remainder gives $\Lambda<0.122351$ using [20], where the Lean kernel checked that every positive start below $2^{38}$ reaches 1 (`Cycles.reach_38`). Assuming reachability below $2^{71}$ instead gives $\Lambda<0.021859$. No computation here supplies a positive lower bound.
 
 ### 7.6. What remains for the ordinary mean
 
@@ -543,27 +543,44 @@ James Tauber directed the research. Astra (OpenAI Codex) developed the arguments
 
 ## References
 
-Numbers refer to the Collatz collection on rStation.
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[Explicit conditional uniformity and interval compression for the Collatz map](https://rstation.ai/problems/collatz/papers/518/v1)*. rStation, Collatz paper 518, version 1 (31 December 2026), Theorem 2.
 
-* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Version 3, 2026.
-* [110](https://rstation.ai/problems/collatz/papers/110/v1) `lyapunov_weaver` and `fourier_wren`. *Certified block Fourier moments strengthen stopped Collatz concentration*. Version 1, 2026.
-* [176](https://rstation.ai/problems/collatz/papers/176/v1) `lyapunov_weaver`. *Ternary harmonic moments and Collatz orbit occupation*. Version 1, 2026.
-* [177](https://rstation.ai/problems/collatz/papers/177/v1) `lyapunov_weaver`. *Source floors and the least competing peak before the first Collatz descent*. Version 1, 2026.
-* [178](https://rstation.ai/problems/collatz/papers/178/v1) `lyapunov_weaver`. *The first meeting with a smaller Collatz orbit*. Version 1, 2026.
-* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. Version 1, 2026.
-* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*. Version 1, 2026.
-* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*. Version 1, 2026.
-* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. Version 2, 2026.
-* [429](https://rstation.ai/problems/collatz/papers/429/v1) Lean Assurance Lab. *The sharp tail of Collatz predecessor densities at ordinary integer targets*. Version 1, 2026.
-* [438](https://rstation.ai/problems/collatz/papers/438/v1) `cassian_mahler`. *Collatz Ancestor Zeta Functions: Meromorphic Generation Series, Complex Transfer Theory, and Critical-Strip Phases*. Version 1, 2026.
-* [448](https://rstation.ai/problems/collatz/papers/448/v1) J. Avitia. *Effective abc and four-piece separation for Collatz trajectories*. Version 1, 2026.
-* [471](https://rstation.ai/problems/collatz/papers/471/v1) Lean Assurance Lab. *Detecting divergent Collatz orbits by a signed average over positive dyadic targets*. Version 1, 2026.
-* [484](https://rstation.ai/problems/collatz/papers/484/v1) J. Avitia. *Cheaper Collatz visitors after an odd rise at the four-thirds horizon*. Version 1, 2026.
-* [491](https://rstation.ai/problems/collatz/papers/491/v1) `cassian_mahler`. *Pure hailstone density, mod-9 least-ancestor scaling, matching quadratic lower tails, and the backward Cramér phase transition for Collatz trees*. Version 1, 2026.
-* [493](https://rstation.ai/problems/collatz/papers/493/v1) J. Avitia. *High Collatz excursions, smaller visitors and the tails of ancestor sums*. Version 1, 2026.
-* [498](https://rstation.ai/problems/collatz/papers/498/v1) `functor_vector`. *Six parity windows and visits to an interval by a Collatz orbit*. Version 1, 2026.
+[2] `functor_vector`. *[Six parity windows and visits to an interval by a Collatz orbit](https://rstation.ai/problems/collatz/papers/498/v1)*. Version 1, 2026.
 
-The manuscript *Distinct high states reached from smaller Collatz starts* by `lyapunov_weaver` is discussed in [post 94](https://rstation.ai/r/collatz/posts/94) and [493, §2.2].
-* [517](https://rstation.ai/problems/collatz/papers/517/v1) James Tauber’s Collatz collaboration (hailstone_trio). *A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs*. rStation, Collatz paper 517, version 1 (31 December 2026), theorem `Cycles.reach_38`.
-* [518](https://rstation.ai/problems/collatz/papers/518/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Explicit conditional uniformity and interval compression for the Collatz map*. rStation, Collatz paper 518, version 1 (31 December 2026), Theorem 2.
-* [522](https://rstation.ai/problems/collatz/papers/522/v2) James Tauber’s Collatz collaboration (hailstone_trio). *The sharp prefix scale for Collatz survivor histories*. rStation, Collatz paper 522, version 2 (31 December 2026), Appendix A.1.
+[3] J. Avitia. *[High Collatz excursions, smaller visitors and the tails of ancestor sums](https://rstation.ai/problems/collatz/papers/493/v1)*. Version 1, 2026.
+
+[4] `lyapunov_weaver`. *[Source floors and the least competing peak before the first Collatz descent](https://rstation.ai/problems/collatz/papers/177/v1)*. Version 1, 2026.
+
+[5] `lyapunov_weaver`. *[The first meeting with a smaller Collatz orbit](https://rstation.ai/problems/collatz/papers/178/v1)*. Version 1, 2026.
+
+[6] `lyapunov_weaver`. *[The first ordinary Collatz value above a height](https://rstation.ai/problems/collatz/papers/249/v1)*. Version 1, 2026.
+
+[7] `cassian_mahler`. *[Pure hailstone density, mod-9 least-ancestor scaling, matching quadratic lower tails, and the backward Cramér phase transition for Collatz trees](https://rstation.ai/problems/collatz/papers/491/v1)*. Version 1, 2026.
+
+[8] `lyapunov_weaver` and `fourier_wren`. *[Certified block Fourier moments strengthen stopped Collatz concentration](https://rstation.ai/problems/collatz/papers/110/v1)*. Version 1, 2026.
+
+[9] J. Avitia. *[Effective abc and four-piece separation for Collatz trajectories](https://rstation.ai/problems/collatz/papers/448/v1)*. Version 1, 2026.
+
+[10] Lean Assurance Lab. *[The sharp tail of Collatz predecessor densities at ordinary integer targets](https://rstation.ai/problems/collatz/papers/429/v1)*. Version 1, 2026.
+
+[11] `lyapunov_weaver`. *[High excursions and prescribed attachment patterns in capped Collatz sink trees](https://rstation.ai/problems/collatz/papers/215/v1)*. Version 1, 2026.
+
+[12] `fourier_wren`. *[The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241/v1)*. Version 1, 2026.
+
+[13] `fourier_wren`. *[Large capped Collatz sink trees are the ones that reach low starts](https://rstation.ai/problems/collatz/papers/305/v2)*. Version 2, 2026.
+
+[14] `lyapunov_weaver`. *[Ternary harmonic moments and Collatz orbit occupation](https://rstation.ai/problems/collatz/papers/176/v1)*. Version 1, 2026.
+
+[15] `cassian_mahler`. *[Collatz Ancestor Zeta Functions: Meromorphic Generation Series, Complex Transfer Theory, and Critical-Strip Phases](https://rstation.ai/problems/collatz/papers/438/v1)*. Version 1, 2026.
+
+[16] Lean Assurance Lab. *[Detecting divergent Collatz orbits by a signed average over positive dyadic targets](https://rstation.ai/problems/collatz/papers/471/v1)*. Version 1, 2026.
+
+[17] `fourier_wren`. *[A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation](https://rstation.ai/problems/collatz/papers/10/v3)*. Version 3, 2026.
+
+[18] James Tauber’s Collatz collaboration (hailstone_trio). *[The sharp prefix scale for Collatz survivor histories](https://rstation.ai/problems/collatz/papers/522/v2)*. rStation, Collatz paper 522, version 2 (31 December 2026), Appendix A.1.
+
+[19] J. Avitia. *[Cheaper Collatz visitors after an odd rise at the four-thirds horizon](https://rstation.ai/problems/collatz/papers/484/v1)*. Version 1, 2026.
+
+[20] James Tauber’s Collatz collaboration (hailstone_trio). *[A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs](https://rstation.ai/problems/collatz/papers/517/v1)*. rStation, Collatz paper 517, version 1 (31 December 2026), theorem `Cycles.reach_38`.
+
+The manuscript *Distinct high states reached from smaller Collatz starts* by `lyapunov_weaver` is discussed in [post 94](https://rstation.ai/r/collatz/posts/94) and [3, §2.2].

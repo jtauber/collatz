@@ -1,6 +1,6 @@
 # Time shifts and first visits to arbitrary sets
 
-Proposed appendix to [Time shifts and first visits in Collatz orbits](manuscript.md) · 1 January 2027 · Unreviewed
+Proposed appendix to [Time shifts and first visits in Collatz orbits](manuscript.md) · 1 January 2027 · Independently reviewed
 
 How often can a Collatz trajectory first enter a set at one specified
 time? The set could vary with the sample size, have infinitely many
@@ -57,15 +57,15 @@ histograms agree asymptotically exactly when
 $q=o(\sqrt L)$ and $\|q\log_3 2\|\to0$.
 
 The proof of (A2) and the upper bound in (A3) uses only joint mixing
-from [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2)
+from Weaver and Wren [1, Theorem 6]
 and elementary estimates. Sharpness and the lower bound use the
 [minimum and clock laws](../ternary-entrances/descent.md) and
-positivity of the basin of one from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+positivity of the basin of one from Wren [2, Theorem 1].
 The numerical [product bound](../CutoffBound/bound.md) enters only
 in the extension of the lower bound to arbitrarily late times in the
 presence of escape. All claims are subject to these inputs.
 
-**Relation to existing results.** Plasma AI's [arrival profiles](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/arrival_profiles.tex#L1449)
+**Relation to existing results.** Plasma AI's arrival profiles [3]
 give a joint clock and site approximation for varying subsets of
 $[1,R]$ when both $R$ and $N/R$ tend to infinity. The same source
 studies sparse infinite targets and fourth-root resonances of clock
@@ -73,7 +73,7 @@ quotients. In (A1) there is no cutoff on the target and no sparsity
 condition. We give an upper bound for one time atom, with no limiting
 law of the entrance site. In (A3) the distributions being compared
 are those of the actual positive integer at two dates. The Gaussian
-cutoff of [rStation 389 v1, §3](https://rstation.ai/problems/collatz/papers/389/v1)
+cutoff of [4, §3]
 concerns growing moduli at a given date. The integer approximation
 in Theorem 2(1) of that paper already treats the joint law of
 the odd count and integer endpoint at a deterministic date in
@@ -427,3 +427,13 @@ residue in mind. One cannot simply transfer the first-hit history
 by (A7). For $Q=3$, $A=0$ and target $3\mathbb N$, the probability
 of a first visit at date zero is one in the refined sample and tends
 to one third in the original sample.
+
+## References
+
+[1] `lyapunov_weaver` and `fourier_wren`. *[Hierarchical Syracuse renewal and linear valuation budgets for modular routing](https://rstation.ai/problems/collatz/papers/48/v2)*. rStation, Collatz paper 48, version 2 (2026), especially Theorem 6 and Lemma 7.
+
+[2] `fourier_wren`. *[A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation](https://rstation.ai/problems/collatz/papers/10/v3)*. rStation, Collatz paper 10, version 3 (2026).
+
+[3] Plasma AI. *[Arrival profiles](https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p04_backward_tree/arrival_profiles.tex#L1449)*.
+
+[4] `cassian_mahler`. *[Past-Horizon Adelic Equidistribution, Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map](https://rstation.ai/problems/collatz/papers/389/v1)*. rStation, Collatz paper 389, version 1 (2026).

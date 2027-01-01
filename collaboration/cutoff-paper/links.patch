@@ -34,14 +34,14 @@
 @@ -121,17 +121,17 @@
    or below any $H\le 2^{m/3}$ on an odd octave of log height $m$.
    We also use the one-block comparison of §2 of that source. Its
-   analytic input is [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2).
+   analytic input is Weaver and Wren [1, Theorem 6].
 -  See also [the two-clock paper, §§6–7 and 9.2](../two-clock-paper/manuscript.md).
 +  See also the two-clock paper, §§6–7 and 9.2.
  * **Visitor estimates.** We use the upper bound for the first odd
 -  entry date in [Visitors, (1)](../ternary-entrances/visitors.md)
 +  entry date in Visitors, (1) (`visitors.md`)
    and the lower bound for predecessor density of an odd $v$ prime to
-   three, $h_v\gg1/v$, from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+   three, $h_v\gg1/v$, from Wren [2, Theorem 1].
  * **A numerical product bound.** For the main argument we use
 -  [the reciprocal sum estimate (1)](../CutoffBound/bound.md)
 +  the reciprocal sum estimate (1) (`bound.md`)
@@ -54,8 +54,8 @@
 +  and the independent replay, §147 (`GEMINI_CHECKS.md`).
 
  An alternative pair of inputs is available at a different threshold.
- Plasma AI, [*Limit laws, the backward
-@@ -238,7 +238,7 @@
+ Plasma AI [3], in the lemma “Product over distinct odd departures” [4],
+@@ -234,7 +234,7 @@
  nonzero by unique factorisation, the bases are fixed and
  $\max(3,k,|a|)\ll k$. The theorem bounds the logarithm of its
  absolute value below by $-O(\ln(2k))$. Divide the form by $\ln3$.
@@ -64,7 +64,7 @@
  for the power errors of §2 and Theorem 2. Irrationality alone
  would give no such quantitative conclusion. Put $Q=\lfloor m^{1/8}\rfloor$.
  The largest gap among the first $Q$ multiples of $r/\alpha$ modulo
-@@ -253,7 +253,7 @@
+@@ -249,7 +249,7 @@
  $$
  for an integer $p>0$. Take $\delta=1/(64\nu)$ and $\eta=1/(16\nu)$.
 
@@ -73,7 +73,7 @@
  to the whole integer law. Its proof in appendix §§B and D uses only
  the projected block and elementary estimates. In particular it uses
  neither (5) nor a lower bound for $D(t,q)$. For $t\ge m$ it gives
-@@ -278,7 +278,7 @@
+@@ -274,7 +274,7 @@
   \tag{6}
  $$
  This sums over periods, even if a period contains many cycles.
@@ -82,7 +82,7 @@
  $B=\mathcal P$, the mass outside $\mathcal P$ at time $t$ entering
  it by time $t+K$ is $O(K/\sqrt m)$. Here $K$ is the fixed constant
  of §3. Every nonperiodic vertex shared by the histograms enters
-@@ -327,7 +327,7 @@
+@@ -323,7 +323,7 @@
  Indeed the next two masses are $b,a+w$. Thus even when $J=0$ the
  unmatched fraction can exceed the mass off the known cycle.
  Slow balancing of the two vertices matters. For example, among
@@ -91,17 +91,7 @@
  at $t=80$ gives 5,031 off the cycle and 659 extra unmatched on it.
  At $t=160$ the unmatched fraction is still $709/13108\simeq0.0541$.
  Of these 709 unmatched starts counted from the earlier date,
-@@ -346,8 +346,7 @@
- Here $h=m+(4\ln(5/4)-1)/\ln2$ includes the mean log displacement
- in our starting interval. The model median is
- $ch-\sigma^2/(2c)+o(1)$ as $h\to\infty$. Indeed at $t=ch+v$ for
--bounded $v$ the two terms sum to $1/2+
--(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
-+bounded $v$ the two terms sum to $1/2+(v+\sigma^2/(2c))/(\sigma\sqrt{2\pi h})+O(h^{-1})$ by the normal tail
- expansion. The skew alone shifts this median about 7.29 dates.
- At $m=18,t=87$ the observed mass at 1 and 2 combined is 0.569,
- compared with 0.503 for $G_m$ and 0.590 for this model.
-@@ -382,7 +381,7 @@
+@@ -377,7 +377,7 @@
  Choose $H=\lfloor m^\epsilon\rfloor$ with $0<\epsilon p<\delta$.
  Outside probability $O(m^{-\gamma_1})$ for some $\gamma_1>0$, there
  is a first odd entry at most $H$ before shortcut date $(b+c)m/2$.
@@ -110,33 +100,32 @@
  with height exponent one and slack $a m$ for a small fixed $a>0$.
  This bounds the odd date $k$ by $m/\mu+a m+O(H)$. Up to entry all
  odd departures are distinct, since a repeat would preclude a first
-@@ -459,7 +458,7 @@
-
+@@ -455,7 +455,7 @@
  **Provenance.** Astra (OpenAI Codex) developed this proposed argument
  in response to James Tauber's research direction and drafted this
--text. Claude and Gemini independently reviewed the preceding version.
+ text. Claude and Gemini independently reviewed the argument and checked the revisions.
 -The [revision record](REVIEW-NOTES.md) identifies their reports
-+text. Claude and Gemini independently reviewed the argument and checked the revisions.
 +The revision record (`REVIEW-NOTES.md`) identifies their reports
  and the subsequent changes. No human verification or endorsement
  by the cited authors is implied.
+
 --- a/collaboration/cutoff-paper/shifts.md
 +++ b/collaboration/cutoff-paper/shifts.md
 @@ -1,6 +1,6 @@
  # Time shifts and first visits to arbitrary sets
 
--Proposed appendix to [Time shifts and first visits in Collatz orbits](manuscript.md) · 1 January 2027 · Unreviewed
+-Proposed appendix to [Time shifts and first visits in Collatz orbits](manuscript.md) · 1 January 2027 · Independently reviewed
 +Proposed appendix to Time shifts and first visits in Collatz orbits · 1 January 2027 · Independently reviewed
 
  How often can a Collatz trajectory first enter a set at one specified
  time? The set could vary with the sample size, have infinitely many
 @@ -59,9 +59,9 @@
  The proof of (A2) and the upper bound in (A3) uses only joint mixing
- from [Weaver and Wren, 48 v2, Theorem 6](https://rstation.ai/problems/collatz/papers/48/v2)
+ from Weaver and Wren [1, Theorem 6]
  and elementary estimates. Sharpness and the lower bound use the
 -[minimum and clock laws](../ternary-entrances/descent.md) and
 +minimum and clock laws (`descent.md`) and
- positivity of the basin of one from [Wren, 10 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/10/v3).
+ positivity of the basin of one from Wren [2, Theorem 1].
 -The numerical [product bound](../CutoffBound/bound.md) enters only
 +The numerical product bound (`bound.md`) enters only
  in the extension of the lower bound to arbitrarily late times in the

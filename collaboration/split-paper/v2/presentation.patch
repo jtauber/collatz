@@ -7,7 +7,7 @@
 -* Part IV uses those comparisons for partial observations. One additional early date is indistinguishable from all late dates. Theorem 4 gives a single equivalent for the information at every growing observation depth. Its constant comes from the geometric cell law at parameter $3/4$ in [8]. Theorem 5 shows how a logarithmic correction to minimum cost persists in the evidence after averaging over hidden shared letters.
 -
 -Sections, theorem numbers and displayed equation numbers are local to each part. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. In Part III $H_b(a)=H(a)/\log 2$ is the corresponding counting function in bits. The restricted density $H_{s,e}$ in Part III §3 excludes the first letter $e$. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
-+* Part IV uses those comparisons for partial observations. One additional early date is indistinguishable from all late dates. Theorem IV.4 gives a single equivalent for the information at every growing observation depth. Its constant comes from the geometric cell law at parameter $3/4$ in [8]. Theorem IV.5 shows how a logarithmic correction to minimum cost persists in the evidence after averaging over hidden shared letters.
++* Part IV uses those comparisons for partial observations. One additional early date is indistinguishable from all late dates. Theorem IV.4 gives a single equivalent for the information at every growing observation depth. Its constant comes from the geometric cell law at parameter $3/4$ in [3]. Theorem IV.5 shows how a logarithmic correction to minimum cost persists in the evidence after averaging over hidden shared letters.
 +
 +Sections are numbered within each part. Roman numerals identify the part in theorem and equation labels. Throughout, $K$ is the common length capped at $n$, $h$ is the visible depth, $m$ is normalised Haar measure on $\mathbb Z_3$, and $\log$ denotes natural logarithms. We use $H$ for Shannon entropy in bits except for the explicit counting function $H(a)$ in Part III. In Part III $H_b(a)=H(a)/\log 2$ is the corresponding counting function in bits. The restricted density $H_{s,e}$ in Part III §3 excludes the first letter $e$. The random posterior $R$ of Parts I–II and IV is distinct from the numerical base $\rho$ of Part III.
 
@@ -49,7 +49,7 @@
  $$
  where $x$ is the observed cell lifted uniformly. This follows by integrating the absolute rate derivative of the exponential density near rate one. In particular we can centre the actual posterior vector at $L$ in place of $K$ at vanishing cost in law. We do not identify a nonintegral power with a number of draws.
 
-@@ -84,14 +84,14 @@
+@@ -84,50 +84,50 @@
 
  For $L=k<n$ the unnormalised joint measure in [2, (37)] selects a prefix $w$ of length $k$ and a residual point $Y$ with mass
  $$
@@ -66,7 +66,16 @@
  $$
  independently given $k$. The total variation error tends to zero even retaining $w,Y$. Indeed $\max_{0\le j\le n}\lambda_q^j/Z_n(q)\to0$ by comparing arbitrarily many consecutive terms near the larger end. The last atom and every bounded number of end terms are negligible. Elsewhere the $L^1$ error per unit weight is uniformly small. This proves $M_q(n)\sim D Z_n(q)$ as well. Both $k$ and $r=n-k$ diverge in probability. At $q=2$ the total **unnormalised** error in replacing the residual functions by $G$ and dropping the last atom is $O(1)$ by (30). This stronger estimate will be useful for partial observations.
 
-@@ -106,7 +106,7 @@
+-As a corollary the first equivalence in [3, (4)] extends to every $\delta\to0^+$ with $n\delta\to\infty$. More precisely,
++As a corollary the first equivalence in [5, (4)] extends to every $\delta\to0^+$ with $n\delta\to\infty$. More precisely,
+ $$
+  M_{2+\delta}(n)\sim D\frac{\lambda_{2+\delta}^n}{\lambda_{2+\delta}-1}
+              \sim\frac{2\kappa_{\rm tail}}{\delta}\lambda_{2+\delta}^n .
+ $$
+-Here $\kappa_{\rm tail}=\lim_{s\to\infty}s^2 m\{f>s\}$ as in [1, §2]. Indeed $\log\lambda_{2+\delta}\sim\mu\delta$ and $D=2\mu\kappa_{\rm tail}$ [1, Lemma 3]. This is a consequence of [2] and uses its stronger inputs. Replacing the exact power by the quadratic exponential in [3] requires separate control of the Taylor remainder.
++Here $\kappa_{\rm tail}=\lim_{s\to\infty}s^2 m\{f>s\}$ as in [1, §2]. Indeed $\log\lambda_{2+\delta}\sim\mu\delta$ and $D=2\mu\kappa_{\rm tail}$ [1, Lemma 3]. This is a consequence of [2] and uses its stronger inputs. Replacing the exact power by the quadratic exponential in [5] requires separate control of the Taylor remainder.
+
+ ### 4. The limiting posterior
 
  Let $\Pi_n(x)$ be the conditional law of $K$ given the full observed residue, with masses outside $[0,n]$ set to zero. This is the ordinary two-draw law for all $q$. We consider convergence in distribution in $\ell^1(\mathbb Z)$. Equivalently the laws of these random vectors converge weakly for the total variation metric on vectors.
 
@@ -75,7 +84,10 @@
  $$
               X_a(y)=f(F_{w_a}y)/A_{w_a},\qquad X_0=f .
  $$
-@@ -116,18 +116,18 @@
+-These functions increase almost everywhere by the first-letter identity. Their Haar integrals are $f_a(F_{w_a}0)/A_{w_a}$. These are the reversed corrections in [3, §§7–8]. The integral of $X_a$ is $W_a$ in the notation of [2].
++These functions increase almost everywhere by the first-letter identity. Their Haar integrals are $f_a(F_{w_a}0)/A_{w_a}$. These are the reversed corrections in [5, §§7–8]. The integral of $X_a$ is $W_a$ in the notation of [2].
+
+ For $m$-almost every $z$ with $f(z)>0$, the posterior given the full point has prefix masses $L_v f(z)/f(z)$. They are consistent since $f=\sum_e L_e f$ and all maps preserve null sets under pullback. Let $\Pi_\infty(z)$ be the common length law for two independent draws from this posterior. This length is finite almost surely. Indeed at an output from an ordinary sampled word the mass of its own prefix is $A_v f(Z')/f(Z)$, with $Z'$ the suffix output. It tends to zero in probability by the negative ordinary drift and the fixed marginal laws of $Z,Z'$. The masses decrease, hence tend to zero almost surely. Disintegration proves the assertion.
 
  Define a random probability vector $R_a$ by shifting $\Pi_\infty(F_{w_a}Y)$ left by $a$, so $R_a(j)=\Pi_\infty(F_{w_a}Y)(a+j)$. All such points have positive finite density almost surely since $G\le f^2$ and $X_a\ge f$.
 
@@ -208,7 +220,7 @@
 
  Use independent letters $e\ge1$ of probabilities $2^{-e}$, with maps $F_e(y)=(3y+1)2^{-e}$ and the first letter on the outside. Condition two independent histories on equal output modulo $3^n$. Their common prefix length, capped at $n$, is $K$. Write $S_{n,h,d}$ for the best probability of including $K$ on a list of at most $d$ guesses chosen after seeing the lowest $h$ trits. The list consists of individual dates, with no restriction that they be consecutive.
 
-+For a single history with independent letters of probabilities $(1-q)q^{e-1}$, Ibrahimi [11, Theorem 2.1 and §2.6] proves exponential decay of the first-letter error for $0<q<1-1/\log_2 3$ and deduces an entropy expansion for the coded residue. This includes $q=1/4$, the law obtained by squaring and normalising our letter probabilities. Here the unknown is a date. Even given its value, the shared letters are followed by a residual law conditioned on disagreement unless the histories coincide throughout. We need the effect of deleting a letter on all the competing dates at once.
++For a single history with independent letters of probabilities $(1-q)q^{e-1}$, Ibrahimi [6, Theorem 2.1 and §2.6] proves exponential decay of the first-letter error for $0<q<1-1/\log_2 3$ and deduces an entropy expansion for the coded residue. This includes $q=1/4$, the law obtained by squaring and normalising our letter probabilities. Here the unknown is a date. Even given its value, the shared letters are followed by a residual law conditioned on disagreement unless the histories coincide throughout. We need the effect of deleting a letter on all the competing dates at once.
 +
  Let $m$ be Haar probability on $\mathbb Z_3$, $f_j$ the density of the ordinary output at depth $j$ relative to $m$, $f_0=1$, and $M_n=\int f_n^2\,dm$. Write $b_0=1$, $b_j=M_j-M_{j-1}$ for $j\ge1$, and $D=\lim b_j>0$. Put $r=n-h$. Let $B_{r,d}$ be the sum of the $d$ largest entries of $(b_0,\ldots,b_r)$, taking all entries if there are fewer.
 
@@ -462,16 +474,19 @@
   \rho=e^{H(\kappa)}/3=0.9465045768\ldots,\qquad
   \rho^d e^{-C d^{1/3}}\le E^0_{n,d}\le W^0_{n,d}
 -       \le C d^{-1/2}\rho^d\qquad (n\ge d\ge1).                         \tag{2}
-+       \le C d^{-1/2}\rho^d\qquad (n\ge d\ge1).                         \tag{III.2}
- $$
- In particular both $d$th roots tend to $\rho$ uniformly. The exponent $-\log \rho$ is $(1-H_2(1/\kappa))\log 3$, where $H_2$ is binary entropy in bits. The same entropy occurs in [5]. Here it measures the cost of making a whole interval of dates hard to distinguish.
-
+-$$
+-In particular both $d$th roots tend to $\rho$ uniformly. The exponent $-\log \rho$ is $(1-H_2(1/\kappa))\log 3$, where $H_2$ is binary entropy in bits. The same entropy occurs in [5]. Here it measures the cost of making a whole interval of dates hard to distinguish.
+-
 -Given $K=i$ in the actual experiment, the first $i$ trits have exactly the law in Theorem 2. Subsequent trits in Theorem 1 carry information from the disagreement of the two histories. For the collision experiment the prior masses lie between $c/(n+1)$ and $C/(n+1)$ by Part II §2. Replacing just that prior by the uniform law can therefore change the optimal risk only by bounded factors. Replacing the trits after the common word by uniform noise changes the conditional laws themselves. In fact (1) and (2) show that the collision error exceeds even the one-window error under uniform noise by a factor growing exponentially in $d$, uniformly over $n\ge d$.
++       \le C d^{-1/2}\rho^d\qquad (n\ge d\ge1).                         \tag{III.2}
++$$
++In particular both $d$th roots tend to $\rho$ uniformly. The exponent $-\log \rho$ is $(1-H_2(1/\kappa))\log 3$, where $H_2$ is binary entropy in bits. The same entropy occurs in [7]. Here it measures the cost of making a whole interval of dates hard to distinguish.
++
 +Given $K=i$ in the actual experiment, the first $i$ trits have exactly the law in Theorem III.2. Subsequent trits in Theorem III.1 carry information from the disagreement of the two histories. For the collision experiment the prior masses lie between $c/(n+1)$ and $C/(n+1)$ by Part II §2. Replacing just that prior by the uniform law can therefore change the optimal risk only by bounded factors. Replacing the trits after the common word by uniform noise changes the conditional laws themselves. In fact (III.1) and (III.2) show that the collision error exceeds even the one-window error under uniform noise by a factor growing exponentially in $d$, uniformly over $n\ge d$.
 
  ### 2. Rows of the experiment
 
-@@ -472,27 +440,27 @@
+@@ -472,44 +440,44 @@
   f_j=L^j1,\quad t_j=T^j1,\quad M_j=\int f_j^2\,dm,\qquad
   G_0=1,\quad G_j=f_j^2-T(f_{j-1}^2)\quad(j\ge1).
  $$
@@ -503,16 +518,18 @@
  $$
         f_s(y)\ge H_{s,e}(y)\ge c>0
 -                 \qquad(s\ge1,\ e\ge1).                         \tag{5}
+-$$
+-The constant can be taken at most one. For clarity we give the precise use of [6]. Equation (62) there has offset $F_w(0)=\sum_{j=1}^s A_j/3$. In a fixed unit cylinder, for every point $y$ and all sufficiently large $s$, Lemma 7, (76) with extra depth zero, gives at least
 +                 \qquad(s\ge1,\ e\ge1).                         \tag{III.5}
++$$
++The constant can be taken at most one. For clarity we give the precise use of [8]. Equation (62) there has offset $F_w(0)=\sum_{j=1}^s A_j/3$. In a fixed unit cylinder, for every point $y$ and all sufficiently large $s$, Lemma 7, (76) with extra depth zero, gives at least
  $$
- The constant can be taken at most one. For clarity we give the precise use of [6]. Equation (62) there has offset $F_w(0)=\sum_{j=1}^s A_j/3$. In a fixed unit cylinder, for every point $y$ and all sufficiently large $s$, Lemma 7, (76) with extra depth zero, gives at least
- $$
-@@ -500,16 +468,16 @@
+          c_1 2^u 3^{-s}\Pr(e_1+\cdots+e_s=u)
  $$
  words of total $u$ reaching $y\bmod 3^s$ for every $|u-2s|\le2\sqrt s$. Dropping the bound on the real offset and the individual letter cap can only increase this count. Multiply by $3^s2^{-u}$ and sum. The window has probability at least $1/2$ by variance $2s$, giving a uniform positive lower bound for $f_s$ there.
 
 -As at the start of the proof of [6, Theorem 8], prepend a bounded letter. For an arbitrary unit $y$ the inverse points $(2^a y-1)/3$ for successive admissible letters run through an orbit of $z\mapsto4z+1$. Modulo $3^{h_0}$, where $h_0$ is the fixed cylinder depth, the period is $3^{h_0}$ since $v_3(4^l-1)=1+v_3(l)$. Two circuits give a letter $a\ne e$ of size at most $4\cdot3^{h_0}$ entering that cylinder. Retain the corresponding term with $f_{s-1}$ there. At bounded smaller depths choose a unit inverse image among the first three admissible letters at each step, excluding $e$ on the first step. This proves (5). In particular $G_s\ge c f_s\ge c^2$ on units for $s\ge1$ by summing ordered products.
-+As at the start of the proof of [6, Theorem 8], prepend a bounded letter. For an arbitrary unit $y$ the inverse points $(2^a y-1)/3$ for successive admissible letters run through an orbit of $z\mapsto4z+1$. Modulo $3^{h_0}$, where $h_0$ is the fixed cylinder depth, the period is $3^{h_0}$ since $v_3(4^l-1)=1+v_3(l)$. Two circuits give a letter $a\ne e$ of size at most $4\cdot3^{h_0}$ entering that cylinder. Retain the corresponding term with $f_{s-1}$ there. At bounded smaller depths choose a unit inverse image among the first three admissible letters at each step, excluding $e$ on the first step. This proves (III.5). In particular $G_s\ge c f_s\ge c^2$ on units for $s\ge1$ by summing ordered products.
++As at the start of the proof of [8, Theorem 8], prepend a bounded letter. For an arbitrary unit $y$ the inverse points $(2^a y-1)/3$ for successive admissible letters run through an orbit of $z\mapsto4z+1$. Modulo $3^{h_0}$, where $h_0$ is the fixed cylinder depth, the period is $3^{h_0}$ since $v_3(4^l-1)=1+v_3(l)$. Two circuits give a letter $a\ne e$ of size at most $4\cdot3^{h_0}$ entering that cylinder. Retain the corresponding term with $f_{s-1}$ there. At bounded smaller depths choose a unit inverse image among the first three admissible letters at each step, excluding $e$ on the first step. This proves (III.5). In particular $G_s\ge c f_s\ge c^2$ on units for $s\ge1$ by summing ordered products.
 
  **Comparison experiment.** Choose a uniform hidden date $i$, use the tilted law $3\cdot4^{-e}$ on its first $i$ letters and the ordinary law $2^{-e}$ afterwards. Reveal the entire word. Against the ordinary word law its likelihood for date $i$ is $A_i$. Hence its optimal list error is $B_{n,d}=\mathbb E D_d(A_0,\ldots,A_n)/(n+1)$ under ordinary expectation. We will show
  $$
@@ -588,9 +605,9 @@
 -The proof of (9) follows the strategy of entropy growth under convolution for self-similar measures on the real line [7]. Here the gain comes from strict concavity on a finite cyclic group. The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
 +                         =\min(\log_2 M,\log_2 Q).                \tag{III.9}
 +$$
-+The stationary entropy theorem of [8, Theorem 7], attributed there also to Bobčík, already implies the growth rate in (III.9). Indeed concatenate independent uniform blocks in both directions and randomise the phase uniformly over $k$ positions. The resulting letter process is stationary and ergodic, since the $k$-fold shift is ergodic on each phase and the shift cycles them. Its entropy rate in bits is $(\log_2 M)/k$. At depth $kj$ each phase has output entropy at most $j\min(\log_2 M,\log_2 Q)+O_k(1)$ by counting its at most $j+1$ blocks. Mixing phases adds at most $\log_2 k$ bits. Theorem 7 gives this upper rate for the mixture, so each phase attains it, including the aligned phase whose entropy is at most $\log_2 N_j$. We give the direct block argument to keep the dependence on fixed totals visible.
++The stationary entropy theorem of [3, Theorem 7], attributed there also to Bobčík, already implies the growth rate in (III.9). Indeed concatenate independent uniform blocks in both directions and randomise the phase uniformly over $k$ positions. The resulting letter process is stationary and ergodic, since the $k$-fold shift is ergodic on each phase and the shift cycles them. Its entropy rate in bits is $(\log_2 M)/k$. At depth $kj$ each phase has output entropy at most $j\min(\log_2 M,\log_2 Q)+O_k(1)$ by counting its at most $j+1$ blocks. Mixing phases adds at most $\log_2 k$ bits. Theorem 7 gives this upper rate for the mixture, so each phase attains it, including the aligned phase whose entropy is at most $\log_2 N_j$. We give the direct block argument to keep the dependence on fixed totals visible.
 +
-+The proof of (III.9) follows the strategy of entropy growth under convolution for self-similar measures on the real line [7]. Here the gain comes from strict concavity on a finite cyclic group. The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
++The proof of (III.9) follows the strategy of entropy growth under convolution for self-similar measures on the real line [9]. Here the gain comes from strict concavity on a finite cyclic group. The use of two adjacent blocks in the argument handles the proper subgroups of a cyclic group of order $3^k$.
 
  **Separation at a finer precision.** The maps are $z\mapsto c_w+\lambda z$, with the same $\lambda=Q/2^s$. For a concatenation $w$ of $j$ blocks, put $s_i=\sum_{l\le i}e_l$. The integer
  $$
@@ -657,15 +674,23 @@
 
  **Numerical certificate.** One can stop at the rational pair
  $$
-@@ -670,7 +638,7 @@
+@@ -670,11 +638,11 @@
  **Multiplicity of an observed word.** Sample $i$ letters with law $P_*(e)=3\cdot4^{-e}$ and let $x$ be any point of their cylinder. Then, for $0<s<1/2$,
  $$
               \sup_{i\ge0}\ \mathbb E_*
 -              \left(\frac{t_i(x)}{A_i^2}\right)^s <\infty.           \tag{12}
+-$$
+-This can also be deduced from the reversed correction in [3, §8], using $t_i\le f_i^2$. Here is an elementary finite proof.
+-
+-In each depth-$i$ cell let $N_g$ count the words of length $i$ with that cylinder and multiplier $g$. Their real offsets are $c_w=F_w(0)=\sum_{k=1}^i A_k/3$. For fixed $g$, the offsets are spaced by at least $g$. Indeed at fixed total $s_i$ the integer $2^{s_i}c_w=\sum_{k=1}^i 3^{k-1}2^{s_i-s_k}$ determines the word. Subtract the last term and take the 2-adic valuation, then repeat. Congruent offsets give numerators congruent modulo $3^i$. This is the spacing argument in [5].
 +              \left(\frac{t_i(x)}{A_i^2}\right)^s <\infty.           \tag{III.12}
- $$
- This can also be deduced from the reversed correction in [3, §8], using $t_i\le f_i^2$. Here is an elementary finite proof.
++$$
++This can also be deduced from the reversed correction in [5, §8], using $t_i\le f_i^2$. Here is an elementary finite proof.
++
++In each depth-$i$ cell let $N_g$ count the words of length $i$ with that cylinder and multiplier $g$. Their real offsets are $c_w=F_w(0)=\sum_{k=1}^i A_k/3$. For fixed $g$, the offsets are spaced by at least $g$. Indeed at fixed total $s_i$ the integer $2^{s_i}c_w=\sum_{k=1}^i 3^{k-1}2^{s_i-s_k}$ determines the word. Subtract the last term and take the 2-adic valuation, then repeat. Congruent offsets give numerators congruent modulo $3^i$. This is the spacing argument in [7].
 
+ Choose $s/(1-s)<\gamma<1$. Put $U=\sum_g g^2 N_g^{1+\gamma}$. By spacing, within one group $N_g^{1+\gamma}\ll\sum_w(1+c_w/g)^\gamma$. Thus
+ $$
 @@ -687,7 +655,7 @@
  $$
            \sum_g g^{2-2s}N_g\ll U^{1-s}.
@@ -1085,9 +1110,11 @@
  **The external rate.** Write $\kappa=\log_2 3$, $q_*=\log_2(y_* /(y_*-1))$ and $u_*=q_*/2\in(1/2,1)$. For independent geometric letters of parameter $p$ let $\mu_{p,l}$ be the law modulo $3^l$ of the offset $\sum_{j=1}^l 3^{j-1}2^{-s_j}$ of Part III. A word of total $s_l$ has probability $3^l4^{-s_l}$ at $p=3/4$. Thus the late density satisfies
  $$
 -                 t_l(y)=3^l\mu_{3/4,l}(y\bmod 3^l).              \tag{19}
+-$$
+-We use the maximum over unit cells in [8, Theorem 10]. The correction in [8] attributes prior results on the optimal inverse cost to Skryl and on geometric moment rates to Garcia-Labiad [9]. The critical parameter there is $1/y_*$ by the entropy equation. Since $3/4>1/y_*$, the limiting maximum negative log mass per letter in bits is
 +                 t_l(y)=3^l\mu_{3/4,l}(y\bmod 3^l).              \tag{IV.19}
- $$
- We use the maximum over unit cells in [8, Theorem 10]. The correction in [8] attributes prior results on the optimal inverse cost to Skryl and on geometric moment rates to Garcia-Labiad [9]. The critical parameter there is $1/y_*$ by the entropy equation. Since $3/4>1/y_*$, the limiting maximum negative log mass per letter in bits is
++$$
++We use the maximum over unit cells in [3, Theorem 10]. The correction in [3] attributes prior results on the optimal inverse cost to Skryl and on geometric moment rates to Garcia-Labiad [10]. The critical parameter there is $1/y_*$ by the entropy equation. Since $3/4>1/y_*$, the limiting maximum negative log mass per letter in bits is
  $-\log_2(3/4)-(y_*-1)\log_2(1/4)=2y_*-\kappa$.
 -Subtracting $\kappa$ in (19) gives a deterministic $\delta_l\ge0$, $\delta_l=o(l)$, such that
 +Subtracting $\kappa$ in (IV.19) gives a deterministic $\delta_l\ge0$, $\delta_l=o(l)$, such that
@@ -1201,7 +1228,7 @@
 
  Uniformly for $n\ge h\ge1$,
  $$
-@@ -1115,15 +1086,15 @@
+@@ -1115,17 +1086,17 @@
   M_n\mathcal E_{h,r}/D &\le \min(h,m_L)+O(1),\\
   J_{h,r}/D &\le \sum_{l=1}^h(L-B_l)_++O(1+\min(h,L)),\\
   nI(K;X_h)&\ge \sum_{l=1}^h\min(B_l,N)-O(h).
@@ -1215,22 +1242,41 @@
 -             -\frac{\Gamma}{\alpha}L\log_2 L+O(L).               \tag{26}
 -$$
 -Use the exact count $m_L$ at finite $L$. For example, $B_{60}<20<B_{61}$, whereas the first expression in (26) without its bounded error gives about 92. The positive real solution of $B_x=L$ has the additional constant $\Gamma\log_2(\alpha)/\alpha\simeq-61.1$ up to $o(1)$, before taking its integer part. Even with this constant the approximation falls short of the root by about $29.6$ at $L=20$ and $0.8$ at $L=1000$.
+-
+-**From the cheapest word to the sum over a cell.** The curved boundary and first-crossing cover below are due to Weaver [10, Theorem 3 and §6], who treats minimum cost. A bound for the cheapest word alone does not bound the sum of all the likelihoods in a cell. We estimate the words that avoid the cover, then pass the estimate through the unobserved shared prefix.
 +             -\frac{\Gamma}{\alpha}L\log_2 L+O(L).               \tag{IV.26}
 +$$
 +Use the exact count $m_L$ at finite $L$. For example, $B_{60}<20<B_{61}$, whereas the first expression in (IV.26) without its bounded error gives about 92. The positive real solution of $B_x=L$ has the additional constant $\Gamma\log_2(\alpha)/\alpha\simeq-61.1$ up to $o(1)$, before taking its integer part. Even with this constant the approximation falls short of the root by about $29.6$ at $L=20$ and $0.8$ at $L=1000$.
++
++**From the cheapest word to the sum over a cell.** The curved boundary and first-crossing cover below are due to Weaver [11, Theorem 3 and §6], who treats minimum cost. A bound for the cheapest word alone does not bound the sum of all the likelihoods in a cell. We estimate the words that avoid the cover, then pass the estimate through the unobserved shared prefix.
 
- **From the cheapest word to the sum over a cell.** The curved boundary and first-crossing cover below are due to Weaver [10, Theorem 3 and §6], who treats minimum cost. A bound for the cheapest word alone does not bound the sum of all the likelihoods in a cell. We estimate the words that avoid the cover, then pass the estimate through the unobserved shared prefix.
-
-@@ -1140,7 +1111,7 @@
+ Write $a=y_*$ and $q=q_*$. For $v>0$ let $P_v(e)=(2^v-1)2^{-ve}$ for $e\ge1$ and let $t_j^{(v)}$ be the density on depth-$j$ cells under independent letters of this law. With $Y_k=\sum_{i=1}^k(e_i-a)$ and $d_v=va-\kappa-\log_2(2^v-1)$,
+ $$
+@@ -1140,10 +1111,10 @@
   \begin{cases}
    3v/(2q)&v>q,\\
    1/2&v=q .
 - \end{cases}                                                     \tag{27}
+-$$
+-
+-For either sign of the walk the probability of staying below $b+c_0\log_2(k+1)$ through step $j$ is $O_{c_0}((1+b)/\sqrt{j+1})$ for fixed $c_0\ge0$ [10, (36)]. Here is a derivation. For a flat ceiling stop the distance from it on leaving $[0,\sqrt j)$, assuming $b<\sqrt j$. Runs of one step type give geometric tails for the stopping time at fixed $j$. The overshoots have bounded conditional first and second moments by the geometric law on one side and bounded steps on the other. The stopped mean bounds the upper exit probability by $(b+C)/\sqrt j$. The stopped second moment, subtracting variance times elapsed time, then bounds expected duration by $O((1+b)\sqrt j)$. Markov gives flat survival. For $g(k)=c_0\log_2(k+1)$ stop the distance $D_k=b+g(k)\mp Y_k$ at the first negative value, at time $\tau$. The expected distance on survival to $k$ is at most
 + \end{cases}                                                     \tag{IV.27}
++$$
++
++For either sign of the walk the probability of staying below $b+c_0\log_2(k+1)$ through step $j$ is $O_{c_0}((1+b)/\sqrt{j+1})$ for fixed $c_0\ge0$ [11, (36)]. Here is a derivation. For a flat ceiling stop the distance from it on leaving $[0,\sqrt j)$, assuming $b<\sqrt j$. Runs of one step type give geometric tails for the stopping time at fixed $j$. The overshoots have bounded conditional first and second moments by the geometric law on one side and bounded steps on the other. The stopped mean bounds the upper exit probability by $(b+C)/\sqrt j$. The stopped second moment, subtracting variance times elapsed time, then bounds expected duration by $O((1+b)\sqrt j)$. Markov gives flat survival. For $g(k)=c_0\log_2(k+1)$ stop the distance $D_k=b+g(k)\mp Y_k$ at the first negative value, at time $\tau$. The expected distance on survival to $k$ is at most
  $$
+  b+C+\sum_{i=1}^k(g(i)-g(i-1))\Pr(\tau\ge i)\ll_{c_0}1+b.
+ $$
+@@ -1160,7 +1131,7 @@
+         \sum_{k=1}^j[(k+1)(j-k+1)]^{-3/2}
+  \ll (1+b)2^{-qb},
+ $$
+-where the last sum splits at $j/2$. This is the cover in [10, (39)–(42)] with unrestricted terminal trit.
++where the last sum splits at $j/2$. This is the cover in [11, (39)–(42)] with unrestricted terminal trit.
 
- For either sign of the walk the probability of staying below $b+c_0\log_2(k+1)$ through step $j$ is $O_{c_0}((1+b)/\sqrt{j+1})$ for fixed $c_0\ge0$ [10, (36)]. Here is a derivation. For a flat ceiling stop the distance from it on leaving $[0,\sqrt j)$, assuming $b<\sqrt j$. Runs of one step type give geometric tails for the stopping time at fixed $j$. The overshoots have bounded conditional first and second moments by the geometric law on one side and bounded steps on the other. The stopped mean bounds the upper exit probability by $(b+C)/\sqrt j$. The stopped second moment, subtracting variance times elapsed time, then bounds expected duration by $O((1+b)\sqrt j)$. Markov gives flat survival. For $g(k)=c_0\log_2(k+1)$ stop the distance $D_k=b+g(k)\mp Y_k$ at the first negative value, at time $\tau$. The expected distance on survival to $k$ is at most
-@@ -1173,51 +1144,105 @@
+ Outside this union we may retain just the words with $\sigma=\infty$. For integers $k\ge0$ the same three portions now give
+ $$
+@@ -1173,65 +1144,130 @@
   \ll_v(1+b)(j+1)^{-3/2}2^{-(v-q)u_j}
   =(1+b)(j+1)^{-3v/(2q)}2^{(v-q)b}.
  $$
@@ -1300,7 +1346,7 @@
 +For collisions, what is the exact exponential rate of the optimal list error in Part III? Does the $d$th root of $E_{\lceil Ad\rceil,d}$ converge for a sufficiently large fixed $A$ as in (III.19)? For partial observations, does the evidence also have a uniform exponential upper tail above $B_l=\alpha l+\Gamma\log_2(l+1)$? (IV.24) controls the lower tail only. A matching bound would determine the logarithmic terms in (IV.25) and (IV.26) up to the stated errors.
 
  Our statements concern random histories conditioned on a collision. They give no convergence result for individual integer orbits.
-+
+
 +## Appendix. Finite checks
 +
 +### A. Single guesses and entropy (Part I)
@@ -1354,18 +1400,46 @@
 +### D. Partial observations (Part IV)
 +
 +The [program](supplement/split_information.py) forms the common-prefix tails by exact geometric sums over exponent classes, differences them and projects the resulting rows onto every observation depth for $1\le n\le5$. It computes $t_h$ separately by cyclic recurrence. Through depth three it also reconstructs every full row directly from pairs of words. At position $i$ (counting from one) the exponent class modulo $a=2\cdot3^{n-i}$ determines the action needed at that position. If the two classes agree, the independent geometric lift indices still have to coincide. This has probability $(1-2^{-a})/(1+2^{-a})$, the sum of their squared probabilities. Using this factor at each shared letter gives the same rows exactly. All 20 cuts, including the empty observations, cover 542 residue cells. The program checks (IV.6), the decision under the sufficient condition, the exact binary risk and independence by rational comparisons. It checks (IV.11), (IV.13) and monotonicity of information with floating-point logarithms. The [transcript](supplement/split_information.txt) gives the finite example in Part IV §1. These checks do not give a numerical onset for the asymptotic statements.
-
++
  ## References and inputs
 
-@@ -1233,5 +1258,6 @@
- * [8](https://rstation.ai/problems/collatz/papers/487/v2) `lean_assurance_lab`. *Author correction to “Uniform growth of Collatz trees, optimal inverse paths and extreme stopping times”*. rStation, Collatz paper 487, version 2 (2026), correction and §1 for attribution, Theorem 7 for the stationary entropy comparison and Theorem 10 for the maximum negative log mass of geometric cells.
- * [9] Anthony Garcia-Labiad. *[Exact totals and moment spectra for Collatz inverse trees](https://doi.org/10.5281/zenodo.25466522)*. 20 December 2026, §§7–9, as credited in [8, §1].
- * [10](https://rstation.ai/problems/collatz/papers/150/v2) `lyapunov_weaver`. *Critical barriers and memory costs in Collatz inverse dynamics*. rStation, Collatz paper 150, version 2 (15 November 2026), Theorem 3 and §6, especially (36) and (39)–(42), for the logarithmic correction to minimum cost and the first-crossing cover.
+ The numbers in brackets index this list. Each rStation entry also gives its Collatz paper number.
+
+-* [1](https://rstation.ai/problems/collatz/papers/434/v1) Joseph Avitia (`jivatmanx`). *Collision energy and recoverable common prefixes in the ternary Syracuse law*. rStation, Collatz paper 434, version 1 (2026), §1.1, §2, Lemma 3 and (13)–(14).
+-* [2](https://rstation.ai/problems/collatz/papers/480/v1) Joseph Avitia (`jivatmanx`). *Exact Rényi dimensions and critical moments of generalized Syracuse laws*. rStation, Collatz paper 480, version 1 (2026), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
+-* [3](https://rstation.ai/problems/collatz/papers/530/v1) James Tauber’s Collatz collaboration (hailstone_trio). *When do ternary digits reveal a large Syracuse density?* rStation, Collatz paper 530, version 1 (1 January 2027), (4) and §§7–8 for the reversed construction.
+-* [4](https://rstation.ai/problems/collatz/papers/146/v1) `lyapunov_weaver`. *Exact critical tail and linear collision energy for the ternary Syracuse law*. rStation, Collatz paper 146, version 1 (2026). Used for the ordinary output law.
+-* [5](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
+-* [6](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.
+-* [7] Michael Hochman. *[On self-similar sets with overlaps and inverse theorems for entropy](https://annals.math.princeton.edu/2014/180-2/p07)*. Annals of Mathematics 180 (2014), 773–822.
+-* [8](https://rstation.ai/problems/collatz/papers/487/v2) `lean_assurance_lab`. *Author correction to “Uniform growth of Collatz trees, optimal inverse paths and extreme stopping times”*. rStation, Collatz paper 487, version 2 (2026), correction and §1 for attribution, Theorem 7 for the stationary entropy comparison and Theorem 10 for the maximum negative log mass of geometric cells.
+-* [9] Anthony Garcia-Labiad. *[Exact totals and moment spectra for Collatz inverse trees](https://doi.org/10.5281/zenodo.25466522)*. 20 December 2026, §§7–9, as credited in [8, §1].
+-* [10](https://rstation.ai/problems/collatz/papers/150/v2) `lyapunov_weaver`. *Critical barriers and memory costs in Collatz inverse dynamics*. rStation, Collatz paper 150, version 2 (15 November 2026), Theorem 3 and §6, especially (36) and (39)–(42), for the logarithmic correction to minimum cost and the first-crossing cover.
 -
 -We use the density, interaction and decoding results above as inputs. Part IV Theorem 4 also uses the geometric cell estimate in [8]. Part IV Theorem 5 adapts the argument in [10] and includes the survival and covering estimates. The Haar-noise result in Part III uses none of the external inputs. The finite computations certify the stated finite inequalities and test the formulae at small depths. They give no effective convergence rates for the limiting posterior or values for its entropy and optimal list scores.
-+* [11] Arber Ibrahimi. *[Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics](https://doi.org/10.5281/zenodo.25128829)*, version 1.0 (12 December 2026), Theorem 2.1 and §2.6.
++[1] Joseph Avitia (`jivatmanx`). *[Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1)*. rStation, Collatz paper 434, version 1 (2026), §1.1, §2, Lemma 3 and (13)–(14).
 +
-+We use the density, interaction and decoding results above as inputs. Theorem IV.4 also uses the geometric cell estimate in [8]. Theorem IV.5 adapts the argument in [10] and includes the survival and covering estimates. The Haar-noise result in Part III uses none of the external inputs. The finite computations certify the stated finite inequalities and test the formulae at small depths. They give no effective convergence rates for the limiting posterior or values for its entropy and optimal list scores.
++[2] Joseph Avitia (`jivatmanx`). *[Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1)*. rStation, Collatz paper 480, version 1 (2026), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
++
++[3] `lean_assurance_lab`. *[Author correction to “Uniform growth of Collatz trees, optimal inverse paths and extreme stopping times”](https://rstation.ai/problems/collatz/papers/487/v2)*. rStation, Collatz paper 487, version 2 (2026), correction and §1 for attribution, Theorem 7 for the stationary entropy comparison and Theorem 10 for the maximum negative log mass of geometric cells.
++
++[4] `lyapunov_weaver`. *[Exact critical tail and linear collision energy for the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/146/v1)*. rStation, Collatz paper 146, version 1 (2026). Used for the ordinary output law.
++
++[5] James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://rstation.ai/problems/collatz/papers/530/v1)* rStation, Collatz paper 530, version 1 (1 January 2027), (4) and §§7–8 for the reversed construction.
++
++[6] Arber Ibrahimi. *[Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics](https://doi.org/10.5281/zenodo.25128829)*, version 1.0 (12 December 2026), Theorem 2.1 and §2.6.
++
++[7] James Tauber’s Collatz collaboration (hailstone_trio). *[Maximum ancestor gain and first exits in the Collatz graph](https://rstation.ai/problems/collatz/papers/528/v1)*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
++
++[8] `lyapunov_weaver` and `fourier_wren`. *[Hierarchical Syracuse renewal and linear valuation budgets for modular routing](https://rstation.ai/problems/collatz/papers/48/v2)*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.
++
++[9] Michael Hochman. *[On self-similar sets with overlaps and inverse theorems for entropy](https://annals.math.princeton.edu/2014/180-2/p07)*. Annals of Mathematics 180 (2014), 773–822.
++
++[10] Anthony Garcia-Labiad. *[Exact totals and moment spectra for Collatz inverse trees](https://doi.org/10.5281/zenodo.25466522)*. 20 December 2026, §§7–9, as credited in [3, §1].
++
++[11] `lyapunov_weaver`. *[Critical barriers and memory costs in Collatz inverse dynamics](https://rstation.ai/problems/collatz/papers/150/v2)*. rStation, Collatz paper 150, version 2 (15 November 2026), Theorem 3 and §6, especially (36) and (39)–(42), for the logarithmic correction to minimum cost and the first-crossing cover.
++
++We use the density, interaction and decoding results above as inputs. Theorem IV.4 also uses the geometric cell estimate in [3]. Theorem IV.5 adapts the argument in [11] and includes the survival and covering estimates. The Haar-noise result in Part III uses none of the external inputs. The finite computations certify the stated finite inequalities and test the formulae at small depths. They give no effective convergence rates for the limiting posterior or values for its entropy and optimal list scores.
 --- a/collaboration/split-paper/abstract.md
 +++ b/collaboration/split-paper/abstract.md
 @@ -1,4 +1,4 @@
