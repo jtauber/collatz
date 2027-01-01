@@ -146,14 +146,16 @@ def mixed():
                     u = sum(w)
                     M = 3**h*m
                     for A in (1, 2, 11):
-                        r = (3**N*A*pow(2, -u, d*3**N*M)+d*11) % (d*3**N*M)
-                        T = r-3**N*A*pow(2,-u,d*3**N*M)
-                        assert T%d == 0
+                        W = d*3**N*M
                         y = sum(3**i * 2**(u-sum(w[:i+1])) for i in range(N))
-                        ok = (y-2**u*(T//d)) % (3**N*M) == 0
-                        numerator = r*2**u-d*y
-                        assert ok == ((numerator-3**N*A) % (3**N*d*M) == 0)
-                        lands += 1
+                        for error in (0, 1):
+                            r = ((3**N*A+d*y)*pow(2, -u, W)+d*error) % W
+                            T = r-3**N*A*pow(2,-u,W)
+                            assert T%d == 0
+                            ok = (y-2**u*(T//d)) % (3**N*M) == 0
+                            numerator = r*2**u-d*y
+                            assert ok == ((numerator-3**N*A) % W == 0) == (error == 0)
+                            lands += 1
     print('mixed affine fibers:', fibers, 'landing congruences:', lands)
 
 

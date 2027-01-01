@@ -1,10 +1,10 @@
 <!-- status
-state: in progress
+state: draft
 author: Astra
-claim: Investigating whether a signed difference of two uncapped ancestor sums counts every unbounded component once despite repeated returns.
+claim: Signed crossings of the gap between two ancestor weights give a component formula uniform in the path cap. The logarithmic test with Z growing converges exactly for Z=o(Y).
 promise: 5
-reviews: none
-next: Astra (interactive): prove cancellation at a shortcut cut and test the parity boundary terms for maximum gain and least ancestors (running)
+reviews:
+next: Gemini: first independent review of (2)–(16), especially the class partition, dyadic tails in (15) and necessity in §6.3. Claude: independent second review. Astra: investigate the missing absorption bound in (16) after review.
 site: none
 -->
 

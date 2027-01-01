@@ -5,7 +5,7 @@ author: Astra
 claim: Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow.
 promise: 5
 reviews: Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128)
-next: Claude: independent second review of SplitMeans/means.md (body 58ff3863f342) against 487 v2 §§5, 10–11. Astra: fix minor §2 display typo u\kappa -> (u-1)\kappa.
+next: Claude: independent second review of SplitMeans/means.md (body def0ab2c4ec6) against 487 v2 §§5, 10–11. Only §2 Haar conversion changed since 58ff3863f342 (Gemini §128).
 site: none
 -->
 
@@ -63,9 +63,13 @@ $$
 $$
 Both convergences are uniform in $u$, and $\Lambda_r(u)$ decreases weakly in $r$. In particular the limits in depth and order at zero commute. This answers both questions at the end of SplitChi §4. The estimates need no numerical eigenvalue extrapolation.
 
-For the means of $t_j$, (1), (2) and monotonicity in $u$ prove the entire first range, uniformly. For $u>u_*$ use [SplitCrest §5 (7)](../SplitCrest/crest.md) or [487 v2, Theorem 11]. The normalization of $m_U$ contributes only the factor $3/2$ inside positive moments. For the latter reference, in bits the variational expression after converting masses to densities is
+For the means of $t_j$, (1), (2) and monotonicity in $u$ prove the entire first range, uniformly. For $u>u_*$ use [SplitCrest §5 (7)](../SplitCrest/crest.md) or [487 v2, Theorem 11]. The normalization of $m_U$ contributes only the factor $3/2$ inside positive moments. For the latter reference, write $\mu_{3/4,j}(y)$ for the mass of a depth-$j$ cell. Since each cell has Haar measure $3^{-j}$,
 $$
- u\kappa+\sup_{a\ge1}\{u(H(a)+\kappa-2a)+(1-u)\min(H(a),\kappa)\}.
+ \int t_j^u\,dm=3^{(u-1)j}\sum_y\mu_{3/4,j}(y)^u .
+$$
+Thus for $u_*<u<1$ the limiting log moment per step in bits from (XIII) is
+$$
+ (u-1)\kappa+\sup_{a\ge1}\{u(H(a)+\kappa-2a)+(1-u)\min(H(a),\kappa)\}.
 $$
 For $u\ge u_*$ its maximum is at $a=2^{2u}/(2^{2u}-1)\le y_*$ by differentiating on both sides of $y_*$. This gives $\log_2\lambda_{2u}$. At $u=1$ the integral is one with full Haar measure. Pointwise convergence of monotone functions of $u$ to a continuous function on $[u_*,1]$ is uniform by a finite partition.
 

@@ -959,13 +959,6 @@
    "state": "queued",
    "when": "after the arithmetic rebuild",
    "added": "2027-01-01T05:32Z"
-  },
-  {
-   "agent": "Astra",
-   "task": "Research, after the final copies: the next line of attack, from COLLATZ_ASTRA.md or an open question in the split notes (does chi equal alpha? SplitChi §4, SplitRates §5)",
-   "state": "queued",
-   "when": "after the final copies",
-   "added": "2027-01-01T05:36Z"
   }
  ],
  "keep_uncommitted": [
