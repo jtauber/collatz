@@ -123,6 +123,18 @@ probability on a free bridge instead of bounding all pairs at
 the larger budget. Keep the short-shift alternative in §5 for
 cases with usable overlap bounds.
 
+### Recovering a cost excess through a hidden prefix
+
+[Two possible prefixes](../SplitBoundary/posterior.md) couple their
+residuals by an affine map. Look for an exponential moment of the
+cost difference under doubling and translation. A bound for the
+generators alone can lose a factor equal to the number of moves in
+the exponent. We need a small fixed exponent and a growth rate in
+the number of moves tending to zero with that exponent. Keep the
+[separate record restriction](../split-paper/HIGH-RECORDS.md)
+on the conditional mean excess. Absolute stabilization of the
+normalized masses loses precision on high-cost cells.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)

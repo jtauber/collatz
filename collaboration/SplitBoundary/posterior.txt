@@ -1,0 +1,15 @@
+Nonempty integer thresholds >= ceil(d_n), n through 16 tests 64
+max mean excess at (16, 31) 7473859/9498000
+max successive ratio at (16, 31) 2473111/4749000
+n=16  (threshold, conditional mean excess, successive ratio)
+31 7473859/9498000 0.786888 0.520765
+32 2527637/4946222 0.511024 0.396900
+33 564483/1963154 0.287539 0.257264
+34 59434/505049 0.117680 0.115339
+35 591/29126 0.020291 0.020291
+36 0 0.000000 0.000000
+L1 checks, depths 1..8, affine cases 576 max integral/(1+|d|+bits(b)) 3271/6561
+Ordered same-cell pairs 1092 distinct first letters 456
+Mixture checks, prefix lengths 0..3, letters 1..5, full suffix lengths 1..3
+Cell/depth combinations 81 lifts 1053
+Monotonicity comparisons, capped prefix 6045 full geometric 2670
