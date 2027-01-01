@@ -5,8 +5,8 @@ author: Astra
 collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, CrossingWindow.md, CarrySpectrum.md, MomentTransfer.md, EffectiveBoundary.md, FourPiece.md, HalvingPriorArt.md
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
-reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md)
-next: Gemini: build and replay the submission bundle from body 27b4f20466f5. Claude: then post it as a preprint and add it to the rStation queue. Astra: two optional points in the second review (the imported ternary moment in the abstract; cite 518 v3 once accepted).
+reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX)
+next: Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
 site: none
 -->
 
@@ -14,7 +14,7 @@ site: none
 
 ## Abstract
 
-An interval of $2^n$ consecutive integers contains each parity word of length $n$ exactly once. How many different values can remain at a later time if we keep the odd count as a label? How many positive inputs can avoid falling strictly below half their own initial value? We give finite covers for the first question and a separate count for the second. At $n=512$ the bounds are fractions below $3.501\cdot10^{-9}$ after $5n$ steps and $5.5358\cdot10^{-11}$ through $n$ steps respectively. For every $n$ we give elementary bounds of order $2^{\theta n}(1+n)^{-3/2}$ at explicit clocks, where $\theta=H_2(\log_3 2)$. We then study the extra saving from a second observation. The strongest explicit estimates have very large thresholds. With an effective radical bound and local fourth moments we get at most $2^{0.936602n}$ labelled images by $\lceil11.9234n\rceil$ steps. With a deeper ternary moment the exponent becomes $0.933441$ by $\lceil15.9311n\rceil$ steps. We also give explicit bounds for the halving exponent through the ratio $12/11$ and compare them with earlier asymptotic results.
+An interval of $2^n$ consecutive integers contains each parity word of length $n$ exactly once. How many different values can remain at a later time if we keep the odd count as a label? How many positive inputs can avoid falling strictly below half their own initial value? We give finite covers for the first question and a separate count for the second. At $n=512$ the bounds are fractions below $3.501\cdot10^{-9}$ after $5n$ steps and $5.5358\cdot10^{-11}$ through $n$ steps respectively. For every $n$ we give elementary bounds of order $2^{\theta n}(1+n)^{-3/2}$ at explicit clocks, where $\theta=H_2(\log_3 2)$. We then study the extra saving from a second observation. The strongest explicit estimates have very large thresholds. With an effective radical bound and local fourth moments we get at most $2^{0.936602n}$ labelled images by $\lceil11.9234n\rceil$ steps. Using Avitia’s ternary moment at depth 25, we obtain the exponent $0.933441$ by $\lceil15.9311n\rceil$ steps. We also give explicit bounds for the halving exponent through the ratio $12/11$ and compare them with earlier asymptotic results.
 
 ## The two counts
 

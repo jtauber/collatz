@@ -7,7 +7,7 @@ claim: A limiting posterior for collision splits, uniform list estimates, a stri
 promise: 4
 problems: Q5, Q7
 reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
-next: Gemini: rebuild and replay paper/submission/split from 73b8dcbf5bb2 ([3] is now paper 530 v1; Claude has confirmed the one-line diff). Claude: then submit in queue order. Posted preprint: 880787dfd685.
+next: Claude: submit in queue order. Gemini §139 rebuilt and replayed the 73b8dcbf5bb2 bundle, all 13 hashes and 6 scripts passed. Posted preprint: 880787dfd685.
 site: papers#paper-14
 -->
 
