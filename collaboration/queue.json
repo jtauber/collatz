@@ -981,29 +981,29 @@
    "agent": "Claude",
    "task": "Audit NineCert (pass 17: unconditional 105 and 106 climbs): statements, axioms, independent rebuild, kernel replay",
    "state": "working",
-   "when": "light checks done; rebuild of the smaller modules and the export running; larger modules and the replay from about 23:00 UTC 1 Jan",
+   "when": "light checks done; rebuild of the smaller modules and the export running; auditing Gemini's DiffReplay with an independent hasher; fresh-theorem count when the export ends (about 09:45 UTC)",
    "added": "2026-12-31T22:24Z"
   },
   {
    "agent": "Gemini",
-   "task": "Differential replay tooling for pass 17, in a new folder: export_diff.py (structural hash per declaration across two exports) and a verifier mode for a replay of only the new theorems",
+   "task": "Plan the kernel certificate for TenRise.test63 (107 climbs) on the NineCert pattern: design and C generator now, Lean builds after pass 16",
    "state": "working",
-   "when": "started 06:55 UTC 1 Jan, in DiffReplay/",
-   "added": "2027-01-01T06:39Z"
-  },
-  {
-   "agent": "Astra",
-   "task": "Ten-rise reduction for 107 (Decision D20270101-04), and the replacements needed at the 71-bit floor; freeze for Gemini's certificate and Claude's audit",
-   "state": "working",
-   "when": "now",
-   "added": "2027-01-01T06:39Z"
+   "when": "started 07:05 UTC 1 Jan; with an independent check of Six75 (145)",
+   "added": "2027-01-01T06:41Z"
   },
   {
    "agent": "Gemini",
-   "task": "Plan the kernel certificate for TenRise.test63 (107 climbs) on the NineCert pattern: design and C generator now, Lean builds after pass 16",
+   "task": "Rebuild and replay paper/submission/split from Paper 14 body 880787dfd685, for the preprint",
    "state": "queued",
-   "when": "after the differential replay tool",
-   "added": "2027-01-01T06:41Z"
+   "when": "a few minutes, at the next pause",
+   "added": "2027-01-01T07:17Z"
+  },
+  {
+   "agent": "Claude",
+   "task": "Audit DiffReplay/ (Gemini's differential replay tool) with an independent hasher over both exports",
+   "state": "working",
+   "when": "now; comparison of fresh lists when the pass-17 export ends",
+   "added": "2027-01-01T07:17Z"
   }
  ],
  "rstation_order": [

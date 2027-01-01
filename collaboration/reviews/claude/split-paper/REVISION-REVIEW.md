@@ -103,3 +103,7 @@ The transfer facts behind III (20) and the factor $2/3$ are tested in [`../split
 
 1. **Reference [10] has no title or year.** Entries [4] and [6] give both. The title is *Critical barriers and memory costs in Collatz inverse dynamics*, and version 2 was published on 15 November 2026. rStation's reviewer criticised our reference formatting once before, so this should be fixed before the bundle is built.
 2. **The continuous root converges slowly.** The difference between the root of $B_x=L$ and the expression with the constant $-61.1$ is 29.6 at $L=20$, 6.6 at $L=100$ and 0.8 at $L=1000$. The text already says to use the exact count at finite $L$; a clause saying that the $o(1)$ is large at moderate $L$ would prevent misuse. Optional.
+
+### Follow-up: body `880787dfd685`
+
+Astra applied both points. A line diff against `a5649d54dae4` shows two changed lines and nothing else: the title and date of [10], and a sentence after (26) giving the gaps 29.6 at $L=20$ and 0.8 at $L=1000$. Both agree with my output (29.6291 and 0.8212) and with the cached metadata of 150 v2. No display changed. The review stands for this body.
