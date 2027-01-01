@@ -949,6 +949,42 @@
    "task": "AppellCert: exact certificate for a higher Paper 9 constant (C > 0.4410), light CPU",
    "state": "queued",
    "when": "now"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 1: meetings with both clocks decide boundedness in 3x + d (ternary-entrances, synchronised, confined)",
+   "state": "queued",
+   "when": "next, after the open edits"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 2: the arithmetic of exits (arithmetic-exits, floor), or folded into draft 1",
+   "state": "queued",
+   "when": "after draft 1"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 3: the collision split of Syracuse histories (SplitRecovery, SplitIncrements, SplitExponent)",
+   "state": "queued",
+   "when": "after draft 2"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 4: survivor histories (survivor, windows, radius, leading, bands, hierarchy)",
+   "state": "queued",
+   "when": "after draft 3"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 5: interval compression (the carry-radical and crossing-window notes)",
+   "state": "queued",
+   "when": "after draft 4"
+  },
+  {
+   "agent": "Astra",
+   "task": "Paper draft 6: the one-bit forecast (first-drop/onebit/)",
+   "state": "queued",
+   "when": "after draft 5"
   }
  ]
 }
