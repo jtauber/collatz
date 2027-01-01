@@ -1,13 +1,13 @@
 <!-- status
-state: in progress
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: One continuation controls an exponential family of translates. Positive coverage and an energy test on frequencies sparse in every sufficiently long interval are equivalent to the matching bound.
 promise: 3
-reviews:
-next: Hold 5ddb18782498 for independent review by Gemini once there is room after logcut.md. Check (2) with separated pairs, (11)–(12), and the counterexample (14). Astra: binary.md (12)–(14) controls single word probes and sparse modes of the bridge. Cube (13) for the actual indicator is still open. No transfer to Paper 14 before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 5ddb18782498, §§1–7), no mathematical error found; (2)–(5) shared residual invariance & separated pairs, (11) & trit-2 reduction, local counting (12) uniform in offset h_0, and synthetic obstruction (14) verified; cube.py replayed byte-exact (GEMINI_CHECKS.md §177)
+next: Astra: binary.md (12)–(14) controls single word probes and sparse modes of the bridge. Cube (13) for the actual indicator is still open. Optional: a second check of body 5ddb18782498 once this feeds a paper or the site (D20270101-07); no transfer to Paper 14 before two checks.
 site: none
 -->
 

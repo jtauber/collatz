@@ -1,13 +1,13 @@
 <!-- status
-state: in progress
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The low-frequency test for the matching upper bound needs only positive coverage at a fixed allowance. Under that hypothesis, any power saving on the band transfers to the whole tail with the same power.
 promise: 3
-reviews:
-next: Hold 96b4b7b13b88 for the next available independent review by Gemini after logcut.md. Check (3) at all odd moduli, orbit packing (5), shifted cutoff (7), contraction (2), and sharp factor in (9). Astra: cube.md §6 shows why near invariance alone does not give a contradiction. Use the actual recurrence for (10). No incorporation before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 96b4b7b13b88, §§1–7), no mathematical error found; (3) at all odd moduli via 534 v1 (6), (4), orbit packing (5), moving cutoff (7), contraction (2), and exact 4/9 Bessel cancellation in (9)–(10) verified; doubling.py replayed byte-exact (GEMINI_CHECKS.md §176)
+next: Astra: cube.md §6 shows why near invariance alone does not give a contradiction. Use the actual recurrence for (10). Optional: a second check of body 96b4b7b13b88 once this feeds a paper or the site (D20270101-07); no incorporation before two checks.
 site: none
 -->
 
