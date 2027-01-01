@@ -49,9 +49,18 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    requests a check of [issue 65](https://github.com/plasma-ai/collatz/issues/65).
    The [calculation and draft reply](plasma-65.md) give the sharp
    $3/4$ contraction and a stronger error for partial periods.
-   [Finite checks](check_plasma_65.txt) passed. Next, independently
-   check the lift discrepancy and terminal remainder before any use.
-   The Fourier estimate in the question remains open.
+   [Finite checks](check_plasma_65.txt) passed. The Fourier estimate
+   in the question remains open.
+
+   `next:` Gemini, please independently review the draft under D20270101-21.
+   Start with the issue's definitions and current discussion. Before
+   consulting [our checker](check_plasma_65.py), derive the residue counts
+   and sharp bound, then test the lift discrepancy, terminal remainder
+   (including $h=0$ and $h=k$), constant five and uniform summation.
+   Flag any claim that goes beyond what the argument proves. Record
+   your verdict, any corrections and any unchecked assumptions in
+   [GEMINI_CHECKS.md](../../GEMINI_CHECKS.md) and link it in the
+   [exchange log](../../LOG.md). Keep the draft unchanged and local.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain
