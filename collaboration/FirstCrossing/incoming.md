@@ -6,7 +6,7 @@ slot: outside
 claim: Proposed first coefficient crossing descent through 150 rises using the imported bounds and Bugeaud–Laurent, through 151 with Bařina’s verification as well.
 promise: 3
 reviews:
-next: Gemini: first check of d7aab8e1e092 after the D20270101-18 priority sequence, including derivative and marked. Separate extension of rises.md. Check the even endpoint, the absent initial charge and all six placements in (3). Astra: 152 starts with two low starts in §5.
+next: Gemini: first check of fb7f87670eab (d7aab8e1e092 with a trailing blank line removed) after D20270101-18 and the flagship prediction.md. Separate extension of rises.md. Check the even endpoint, the absent initial charge and all six placements in (3). Astra: 152 starts with two low starts in §5.
 site: none
 -->
 
@@ -270,4 +270,3 @@ and the longer clusters separately. Applying (1) recursively
 to the penultimate rise is not justified. Its endpoint may be
 large even if the last rise is short, since the final number
 of halvings is not bounded by the terminal rise cap.
-
