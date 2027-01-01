@@ -218,6 +218,12 @@ could predict.
 
 ## Results others could use
 
+[Outside papers through rStation 533](reading/rstation-2027-01-01.md).
+The most concrete follow-up is [first returns after Cheng 532](reading/returns-532.md).
+Using more ternary digits narrows the proposed uniform exponent range
+to 0.263–0.273. Test whether the average exponent also works uniformly
+by controlling the normalised inverse sums in §4. No review requested.
+
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
 compares the joint law of the actual integer and elapsed shortcut time
 in a refined progression and its parent. [Time shifts §G](../cutoff-paper/shifts.md)
