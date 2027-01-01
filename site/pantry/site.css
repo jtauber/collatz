@@ -254,6 +254,8 @@ euleri-derivation{margin:0}
 .paper b{display:block;margin:.2rem 0 .1rem;font-size:1.08rem;font-weight:500;color:var(--ink)}
 .paper p{margin:.55rem 0 0}
 .paper .sure{font-size:.88rem;color:var(--dusk)}
+.paper .cited{font-size:.88rem}
+.paper .cited .lead{font-weight:600}
 .paper .links{font-size:.9rem}
 .proofs table{display:table}
 .proofs td{font-size:.9rem;padding-top:.7rem;padding-bottom:.7rem}

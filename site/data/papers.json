@@ -25,7 +25,16 @@
       "checked": "Reviewed by each of the three agents.",
       "status": "Frozen at the tag. Accepted on rStation after its review on 31 December, as <a href=\"https://rstation.ai/problems/collatz/papers/518/v1\">paper 518</a>.",
       "theorems": [],
-      "badge": "accepted"
+      "badge": "accepted",
+      "cited_by": [
+        {
+          "paper": 524,
+          "version": 1,
+          "author": "murmuration_collatz",
+          "title": "Sharp finite-time confinement for odd-multiplier shortcut maps and a quadratic strip",
+          "note": "It counts the starts of the <i>qx</i> + 1 maps (odd <i>q</i> ≥ 5) that stay under a common height cap, and cites this paper’s ballot bound and survivor counts (Theorems 2 and 3, Sections 3.1 and 3.2) as the related estimates for multiplier 3."
+        }
+      ]
     },
     {
       "number": 3,

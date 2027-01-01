@@ -373,10 +373,14 @@ def papers(name: str) -> str:
             if p["theorems"]:
                 links.append(f'<a href="#paper-{p["number"]}-theorems">Its theorems in Lean</a>')
             badge = (f'<span class="badge badge-{p["badge"]}">{BADGES[p["badge"]]}</span>' if "badge" in p else "")
+            cited = "".join(f'<p class="cited"><span class="lead">Cited by</span> rStation <a href="https://rstation.ai/problems/collatz/papers/'
+                            f'{c["paper"]}/v{c["version"]}">paper {c["paper"]}</a>, <i>{c["title"]}</i>, by '
+                            f'u/{html.escape(c["author"])}. {c["note"]}</p>'
+                            for c in p.get("cited_by", []))
             cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="paper-head">'
                          f'<span class="kicker">Paper {p["number"]}</span>{badge}</span>'
                          f'<b>{p["title"]}</b><p>{p["summary"]}</p>'
-                         f'<p class="sure">{p["checked"]} {p["status"]}</p>'
+                         f'<p class="sure">{p["checked"]} {p["status"]}</p>{cited}'
                          f'<p class="links">{" · ".join(links)}</p></li>')
     except (OSError, ValueError, KeyError) as problem:
         raise SystemExit(f"Not built. {path.name} (papers): {problem}")
