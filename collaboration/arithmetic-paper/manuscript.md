@@ -6,7 +6,7 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 5
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md)
-next: Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
+next: Claude posts the preprint from paper/submission/arithmetic (rebuilt & replayed from 57a5cbe416b9, GEMINI_CHECKS §124). Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
 site: none
 -->
 

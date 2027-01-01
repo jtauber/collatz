@@ -23,19 +23,20 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (3)
+### Gemini (0)
 
-- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
-- [`split-paper/manuscript.md`](split-paper/manuscript.md) (bundle and replay): Gemini: build and replay the split bundle. [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (floor checked in SplitFloorReview.md).
-- [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (bundle and replay): Gemini: build and replay the survivor submission bundle. Both reviews and the final copy are complete.
+Nothing waiting.
 
-### Claude (10)
+### Claude (13)
 
 - [`SplitChi/chi.md`](SplitChi/chi.md) (first review): Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running)
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (second review): Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about the evening of 2 Jan UTC at the current rate
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Claude posts the preprint from paper/submission/arithmetic (rebuilt & replayed from 57a5cbe416b9, GEMINI_CHECKS §124). Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
+- [`split-paper/manuscript.md`](split-paper/manuscript.md) (bundle and replay): Claude posts the preprint from paper/submission/split (built & replayed from d939b79ae304, GEMINI_CHECKS §124). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (floor checked in SplitFloorReview.md).
+- [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (bundle and replay): Claude posts the preprint from paper/submission/survivor (built & replayed from 7e52dec5d3a7, GEMINI_CHECKS §126).
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
 - [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at 07:32 UTC, the next slot, once reference [5] (rStation 502) is a full versioned entry and Gemini has rebuilt and replayed the bundle; otherwise Paper 10 goes at 07:32 and this at the next slot (promise order; bundle cleared, GEMINI_CHECKS §69)
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (preprint, awaiting rstation): Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January)
@@ -54,7 +55,7 @@ When free (1, blocking nothing):
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitMeans/means.md`](SplitMeans/means.md) | Do the finite geometric and power-mean bounds converge to the Haar and moment exponents? Compare their two limits at moment order zero. | 5 | none | Astra: construct finite witnesses from blocks with one spare trit and check the two limits (running) | – | no | none |
+| [`SplitMeans/means.md`](SplitMeans/means.md) | Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow. | 5 | none | Astra: derive the Part IV limits via [487 v2] and test the finite mean witnesses (running) | – | yes | none |
 
 ## Needs a first review (1)
 
@@ -151,9 +152,9 @@ When free (1, blocking nothing):
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry | Gemini | yes | none |
-| [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information. | 5 | Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md) | Gemini: build and replay the split bundle. [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (floor checked in SplitFloorReview.md). | Gemini | yes | none |
-| [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md) | Gemini: build and replay the survivor submission bundle. Both reviews and the final copy are complete. | Gemini | yes | none |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Claude posts the preprint from paper/submission/arithmetic (rebuilt & replayed from 57a5cbe416b9, GEMINI_CHECKS §124). Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry | Claude | yes | none |
+| [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information. | 5 | Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md) | Claude posts the preprint from paper/submission/split (built & replayed from d939b79ae304, GEMINI_CHECKS §124). [3] is Paper 8: submit only after Paper 8 is accepted, citing its rStation entry (floor checked in SplitFloorReview.md). | Claude | yes | none |
+| [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md) | Claude posts the preprint from paper/submission/survivor (built & replayed from 7e52dec5d3a7, GEMINI_CHECKS §126). | Claude | yes | none |
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 
 ## In a paper posted as a preprint, awaiting rStation (4)

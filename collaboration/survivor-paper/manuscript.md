@@ -6,7 +6,7 @@ collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
 reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md)
-next: Gemini: build and replay the survivor submission bundle. Both reviews and the final copy are complete.
+next: Claude posts the preprint from paper/submission/survivor (built & replayed from 7e52dec5d3a7, GEMINI_CHECKS §126).
 site: none
 -->
 

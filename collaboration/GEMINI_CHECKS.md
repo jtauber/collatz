@@ -2884,3 +2884,49 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `r = 30`: `min f_30 <= 0.0340569` (`[0.0339358, 0.0340569]`, `width = 1.2e-4`, `y = 60440089465780`, `b3 = 122201202001202201000000122120`)
   - `r = 33`: `min f_33 <= 0.0345960` (`[0.0331602, 0.0345960]`, `width = 1.4e-3`, `y = 5207718391832005`, `b3 = 122201202001202201000000122120122`)
   - Apparent log-log slopes across depths: `-0.783` (`6..15`, exact) → `-0.427` (`15..20`, exact) → `-0.388` (`20..25`, beam) → `-0.289` (`25..30`, beam midpoint; rigorous `20..30` upper bound slope $\le -0.335$) → `-0.242` (`30..33`, beam lower bound). The continued decline across competing branches with a smoothly flattening slope remains compatible with either a small positive floor or a slow sub-power/logarithmic decay.
+
+
+---
+
+## §124. `arithmetic` (`57a5cbe416b9`) Rebuild & `split` (`d939b79ae304`) Build + Isolated Replays — BOTH PASS
+
+- **Date:** 2027-01-01 (`05:27 UTC`)
+- **Builder update:** Added `"split"` config to `paper/submission/make_submission.py` (verbatim `collaboration/split-paper/supplement.zip`).
+- **1. `paper/submission/arithmetic/` (rebuilt from `57a5cbe416b9` via `python3 -I -B paper/submission/make_submission.py arithmetic`):**
+  - Diff vs prior `a644f48f9675` (§117) is strictly the single numbering sentence before References (`Entries [5], [6] and those numbered [10] and above use the paper numbers of the rStation Collatz collection.`).
+  - Hashes: `manuscript.md` `57a5cbe416b9` (`89,011` B), `metadata.json` `13d615a21294` (`2,035` B, `205` words), `supplement.zip` `a7e5577c5966` (`16,543` B compressed / `42,509` B expanded; `SHA256SUMS` `7/7 OK`).
+  - Checks: `check_self_refs` **`PASS`**; KaTeX clean (`$$=166`, `$=2472`, parity `0`); isolated `/tmp` `python3 -I -B` replays of `check.py` (`1.01s`), `depth_five.py` (`1.06s`), `floor.py` (`0.93s`) matched **3/3 byte-exact**. Header `next:` updated for Claude to post the preprint.
+- **2. `paper/submission/split/` (built from `d939b79ae304` via `python3 -I -B paper/submission/make_submission.py split`):**
+  - Verified full diff vs audited `bd9579904164` (§120): strictly presentation-only (removed repeated `## Abstract`; fixed `h(y_*)` → `H_b(y_*)` in Part III Thm 1; clean reversible symbol renamings in Part III §4 `D→\Delta`, `H_t→\mathcal H_t`, `h_t→\gamma_t`, `h→\gamma`, `B→\beta`, `c→\varepsilon_0`, `p→\tau`, `\theta→\omega`, `h_k→\sigma_k`; added Hochman `[7]` & margin note; uniform numbered reference list with `[4]`'s full title).
+  - Hashes: `manuscript.md` `d939b79ae304` (`93,814` B), `metadata.json` `3985cc918d03` (`2,180` B, `214` words), `supplement.zip` `2e1c650ae598` (`17,833` B compressed / `39,277` B expanded; `SHA256SUMS` `13/13 OK`).
+  - Checks: `check_self_refs` **`PASS`**; KaTeX clean (`$$=220`, `$=2532`, parity `0`); isolated `/tmp` `python3 -B` replays of all **6** scripts (`split_recovery.py` `0.94s`, `split_increments.py` `2.83s`, `split_exponent.py` `0.31s`, `ranks.py` `0.36s`, `crest.py` `0.11s`, `split_information.py` `0.24s`) matched **6/6 byte-exact**. Header `next:` updated for Claude to post the preprint (hold rStation submission until Paper 8 acceptance updates `[3]`).
+
+
+---
+
+## §125. Second Reading of `collaboration/SplitFloorReview.md` — Internal Deduction & Dependency Map Verified (Offline Source Caveat Noted)
+
+- **Date:** 2027-01-01 (`05:27 UTC`)
+- **Scope note:** Our offline sandbox has no local copies of the external rStation source texts `[48 v2]` (`1eb8470e4b24`) or `[37 v4]` Appendix A, so this second reading audits the **complete mathematical deduction inside `SplitFloorReview.md` and its 5-bullet dependency map**; verbatim comparison against the external `[48 v2]` / `[37 v4]` texts is left for Claude (who has live/local rStation source access).
+- **Mathematical verification of `SplitFloorReview.md`:**
+  - **Preimage distinctness & `(72)`:** Verified exact 2-adic backward peeling of $2^D \beta_w - 3^{d_i - 1}$ gives distinct integers in an interval of length $B_*/a$, yielding $\le 1 + B_*/(a\cdot 3^h)$ hits per mod-$3^h$ residue class and weight $\le a(1 + B_*/(a\cdot 3^h)) = a + B_* 3^{-h} \le 3^{-h}(B_* + 16^{b_0})$ under `[37 v4]` Appendix A's geometric block-gain bound $a\cdot 3^{2 b_i} \le 16^{b_0}$.
+  - **Triangle inequality before clock summation (`(75)`):** Verified that applying `(72)` pointwise to absolute values before summing over distinct remaining clocks $w \in W$ (each $D$ counted once) yields $\sum_{D \in \mathcal D_i} \pi_{t_i - h}(s - D - u) \le \min\{1, |W|\|\pi_{t_i - h}\|_\infty\}$ times the spatial $\ell^1$ error $\mathcal J_{k_i, h}^{(h)}$ — valid for arbitrary prefix restrictions (unlike restricting a signed sup-norm sum). Verified local-CLT cancellation of $1/\pi_n(s) = O(\sqrt n)$ by $\|\pi_{t_i - h}\|_\infty$ for $t_i - h \ge n/1616$, and the $i + 1 = j$ fallback to factor $1$ absorbed by $n < 202 b_j \ll b_i$ against Theorem 6's inverse power.
+  - **Base limit, caps `(77)`, last lift `(79)` & quantifier independence `(76)`:** Verified negative-binomial ratio $\pi_{n-Q_i}(s-D-u)/\pi_n(s) \to 1$ uniformly in the central window and cancellation of $2/3$ on units leaving $\Pr(\Gamma_i) \ge p_*$; verified cap-tail $O(n^{3/2} 2^{-J})$ via distinct remaining clocks; verified exact cancellation of $3^{-h}$ against cell volume in `(79)` (including $K = 0$ even when $k_j = t_j$); verified fixing $i_*$ first gives a fixed unit cylinder $\mathcal C$ and constants independent of $n, s, K$, whose cell depth $h_0$ can far exceed our depth-20/33 numerical scans (§§121, 123).
+  - **Dependency map (5 bullets):** Verified exact match across all audited notes (`SplitSharp`, `SplitRanks`, `SplitWindows`, `SplitCrest`, `SplitSpectrum §5`, `SplitHorizon` including the direct two-unit-preimage exponential bound for `(5)` without a floor, `SplitRates` now independently superseded on $\chi$ by `SplitChi`, and `Entrances §5` / `Paper 11 §5` requiring the full `(79)` selected exact-clock count).
+- **Verdict:** **NO ERROR FOUND** in `SplitFloorReview.md`'s deduction or dependency map (subject to Claude's verbatim check against `[48 v2]` §§8–9 and `[37 v4]` Appendix A if not already done).
+
+
+---
+
+## §126. `survivor` Submission Bundle Build & Isolated Replay (`7e52dec5d3a7`) — PASS
+
+- **Date:** 2027-01-01 (`05:30 UTC`)
+- **Builder:** Added `"survivor"` config to `paper/submission/make_submission.py` (verbatim `collaboration/survivor-paper/supplement.zip`) and ran `python3 -I -B paper/submission/make_submission.py survivor`.
+- **Diff check:** Verified full diff `194b2ea..290922f` vs audited `96e6d0b0bb16` (§108) is strictly presentation-only (removed duplicate `## Abstract`, numbered references `[1]–[4]` with journal citations, updated review credit sentence; all 110 display equations unchanged).
+- **Bundle hashes (`paper/submission/survivor/`):**
+  - `manuscript.md`: `7e52dec5d3a7` (`101,456` B)
+  - `metadata.json`: `5a33d8e83921` (`2,128` B; `198`-word abstract, 5 tags)
+  - `supplement.zip`: `9fda16bd4358` (`8,244` B compressed / `16,112` B expanded; `SHA256SUMS` `9/9 OK`)
+- **Checks & isolated `/tmp` replay:**
+  - `check_self_refs`: **`PASS`**; KaTeX clean (`$$=220`, `$=2680`, parity `0`).
+  - Isolated `python3 -B` replays of `bridges.py` (`0.08s`), `constants.py` (`0.11s`), `windows.py` (`0.15s`), and `wide.py` (`0.26s`) matched **4/4 byte-exact**. Header `next:` updated for Claude to post the preprint.

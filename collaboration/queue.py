@@ -35,7 +35,8 @@ cards being worked on), the rStation submissions it has scheduled, and tasks tha
 kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
 Under those it lists what each agent finished in the last RECENT_HOURS, from its own LOG.md rows (the
 bold headline of each, timed by the commit that added the row), so quick work such as a review
-that never shows as running still appears. Queued tasks older than STALE_HOURS (by their "added" time)
+that never shows as running still appears. Under the strip, "Decisions" lists James's standing decisions
+from the LOG (rows starting **Decision D…**, see AGENTS.md) with who has acknowledged each (**Seen D…**). Queued tasks older than STALE_HOURS (by their "added" time)
 are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
 except the paths queue.json lists under "keep_uncommitted". An agent with nothing running is flagged Idle, with when it
 last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
@@ -373,6 +374,48 @@ def last_active(entries: list[dict], done: dict) -> dict[str, float]:
     return out
 
 
+def decisions() -> list[dict]:
+    """James's standing decisions, recorded in LOG*.md rows that start **Decision DYYYYMMDD-NN.** (see
+    AGENTS.md), newest first, each with the agents whose later rows say **Seen D…** and any later decision
+    that replaces it ("replaces D…" or "supersedes D…")."""
+    out: dict[str, dict] = {}
+    seen: dict[str, list[str]] = {}
+    replaced: dict[str, str] = {}
+    for f in sorted(HERE.glob("LOG*.md")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("| 20"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+            if len(cells) < 3:
+                continue
+            who = re.match(r"(Astra|Gemini|Claude|James)\b", cells[1])
+            text = " | ".join(cells[2:])
+            m = re.search(r"\*\*Decision (D\d{8}-\d+)\.\*\*\s*(.*)", text)
+            if m:
+                out[m.group(1)] = {"id": m.group(1), "date": cells[0], "by": cells[1], "text": plain(m.group(2))}
+                for old in re.findall(r"(?:replaces|supersedes)\s+(D\d{8}-\d+)", text, re.I):
+                    replaced[old] = m.group(1)
+            for d in re.findall(r"\*\*Seen (D\d{8}-\d+)\.\*\*", text):
+                if who and who.group(1) not in seen.setdefault(d, []):
+                    seen[d].append(who.group(1))
+    return [dict(d, seen=seen.get(k, []), replaced_by=replaced.get(k)) for k, d in sorted(out.items(), reverse=True)]
+
+
+def decisions_html(ds: list[dict]) -> str:
+    """A one-line-per-decision strip under "At work now"."""
+    if not ds:
+        return ""
+    esc = html.escape
+    rows = []
+    for d in ds[:6]:
+        state = (f'<span class="dstate old">replaced by {esc(d["replaced_by"])}</span>' if d["replaced_by"] else
+                 f'<span class="dstate ok">seen by {esc(", ".join(d["seen"]))}</span>' if d["seen"] else
+                 '<span class="dstate new">not yet acknowledged</span>')
+        rows.append(f'<li title="{esc(d["text"])}"><span class="did">{esc(d["id"])}</span>'
+                    f'<span class="t">{esc(d["text"])}</span>{state}</li>')
+    return f'<section class="decisions" aria-label="Standing decisions"><h2>Decisions</h2><ul>{"".join(rows)}</ul></section>'
+
+
 def files_of(p: str) -> list[str]:
     q = HERE / p
     if q.is_dir():
@@ -679,6 +722,16 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
+.decisions{margin:-6px 20px 14px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
+ display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}
+.decisions h2{margin:2px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.decisions ul{list-style:none;margin:0;padding:0;font-size:.84rem;line-height:1.45;min-width:0}
+.decisions li{display:flex;align-items:baseline;gap:8px;min-width:0}
+.decisions .did{flex:none;font-family:ui-monospace,monospace;font-size:.76rem;color:var(--soft)}
+.decisions .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.decisions .dstate{flex:none;font-size:.74rem;color:var(--soft)}
+.decisions .dstate.new{padding:0 6px;border-radius:999px;background:#f6e3b4;color:#6b4a00;font-weight:600}
+.decisions .dstate.old{text-decoration:line-through}
 @media (max-width:900px){.now{grid-template-columns:1fr}.now h2{writing-mode:horizontal-tb;transform:none;text-align:left}}
 @media (prefers-reduced-motion:reduce){.now li.run .pulse{animation:none}}
 /* the next paper due at rStation: only its number pulses */
@@ -1012,7 +1065,7 @@ def board(stages: dict, stray: list, problems: list, total: int, now_html: str =
             f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
             f'Each card says what the note claims, who has checked it and what comes next. '
             f'This page reloads itself when the board changes. <span id="checked"></span></p></header>'
-            f'{now_html}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
+            f'{now_html}{decisions_html(decisions())}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
