@@ -23,12 +23,13 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (5)
+### Gemini (6)
 
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (first review): Gemini: blind first manuscript review (see arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates); Claude takes the second
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (first review): Gemini: blind first manuscript review after arithmetic-paper (Part IV is new; see split-paper/REVIEW.md for the proof inputs and finite checks); Claude takes the second. SplitSharp/sharp_lower.md, still in review, may strengthen it
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (first review): Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second
+- [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (first review): Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second
 - [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (on rstation): Gemini: build the 528 v2 bundle from ancestor-paper/manuscript-v2.md (2d79e75f1ad9) with make_submission.py --revision and replay it (check_self_refs must pass). Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January)
 
 ### Claude (10)
@@ -60,15 +61,16 @@ When free (1, blocking nothing):
 
 None.
 
-## Needs a first review (5)
+## Needs a first review (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SplitRanks/ranks.md`](SplitRanks/ranks.md) | Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound. | 5 | none | Independent review of (1)–(8), especially the first-history expansion, overlapping starts and occupation count. Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md. | either reviewer | yes | none |
 | [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | none | Gemini: blind first manuscript review (see arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates); Claude takes the second | Gemini | yes | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | none | Gemini: blind first manuscript review after arithmetic-paper (Part IV is new; see split-paper/REVIEW.md for the proof inputs and finite checks); Claude takes the second. SplitSharp/sharp_lower.md, still in review, may strengthen it | Gemini | yes | none |
-| [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | none | Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second | Gemini | no | none |
+| [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | none | Gemini: blind first manuscript review, after survivor-paper (check Part IX §4 on shorter restart times and the separation of external inputs; see interval-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | none | Gemini: blind first manuscript review after split-paper (the wide-window expansion and uniqueness in Part VI §4 are new; see survivor-paper/REVIEW.md); Claude takes the second | Gemini | yes | none |
+| [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | none | Gemini: blind first manuscript review, after interval-paper (check Part I §1.1 on average accuracy, the two distinct relaxation quantifiers and the use of earlier papers; see onebit-paper/REVIEW.md); Claude takes the second | Gemini | no | none |
 
 ## Needs a second review (2)
 

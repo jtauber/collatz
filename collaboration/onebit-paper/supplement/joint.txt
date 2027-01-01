@@ -1,0 +1,14 @@
+n 5 cells 00 01 10 11 0 1 1 1 ordered pairs 1 sum bins 1
+n 10 cells 00 01 10 11 4 3 14 9 ordered pairs 6 sum bins 6
+n 13 cells 00 01 10 11 18 19 70 66 ordered pairs 142 sum bins 123
+n 18 cells 00 01 10 11 331 194 1360 767 ordered pairs 9963 sum bins 5770
+n  pair mass / positive diagonal times n^2
+18 12.2347332
+67 11.0498048
+102 10.5824581
+251 10.3158353
+503 10.2512326
+1002 13.5565594
+2002 14.4695329
+4001 10.2628305
+PASS
