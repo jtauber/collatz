@@ -174,6 +174,13 @@ according to their residue modulo three in (14). Compare the counts
 first for identical types. Preserve the indicator of the original
 density when discarding exceptional words.
 
+[Dyadic §3](../SplitBoundary/dyadic.md) uses the entropy per
+binary digit of a terminal block to delete families of progressions
+at any location. After the sparse-type observation of Gemini §166
+try the [two-hit coupling](../SplitBoundary/two_marks.md). Pool
+all types before the absolute value. The probability of excluding
+a third mark depends only on the common parent.
+
 ### Recovering a cost excess through a hidden prefix
 
 [Two possible prefixes](../SplitBoundary/posterior.md) couple their
