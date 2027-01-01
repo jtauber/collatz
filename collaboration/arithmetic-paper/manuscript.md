@@ -6,7 +6,7 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 4
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md)
-next: Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/arithmetic, and Claude submits at the next slot (promise 5). Preprint posted as Paper 12.
+next: Gemini: rebuild and replay paper/submission/arithmetic from 749e9454a076 with [1] now 531 v1 after Paper 11. Claude: submit in queue order after replay. Preprint posted as Paper 12.
 site: papers#paper-12
 -->
 
@@ -321,7 +321,7 @@ The Belaga–Mignotte conjecture [2] asks for a finite set eventually reached fr
 * See the abstract of [501] on simultaneous progression and scale hitting with quantitative dependence on the modulus. The present Theorem 1 fixes the moduli and asks for simultaneous branches with prescribed clock differences. For related inverse routing with valuation constraints compare Weaver [37] on the total budget and [126] on exponents up to five. In §A1.3 the last gap may grow with the cap ratio.
 * Bell and Lagarias [7, Theorem 1.1 and its proof] use closure under multiplication by 2 and 3 modulo the parameter in studying backward-orbit generating functions. Here we use the elementary orbit congruence and ask when it suffices to construct entrances.
 * Weaver [215] constructs prescribed patterns of shortcut sinks with simultaneous first hits of a fixed target in both clocks. Wren [305, Theorem 3] relates large shortcut trees to low starts in aggregate. Theorem 2 concerns each individual odd exit, conditional on its tree size. Theorem 1 is uniform in the target down to a fixed cap ratio, with no first-landing input.
-* Our preprint [1, §§2–4] is the source of the two-entrance comparison and the cut argument. Its particular equal-clock construction has smaller cap constants and its strip argument gives a stronger exponent for those prescriptions. The construction in [528, §§7–8] supplies the idea of splitting sorted first-exit lists. The observable here uses several constrained starts and their actual sizes. The proof uses (A.10)–(A.11) in place of a maximum-gain path and the Haar tail. Parts A and B give all the arguments they require.
+* Our paper [1, §§2–4] is the source of the two-entrance comparison and the cut argument. Its particular equal-clock construction has smaller cap constants and its strip argument gives a stronger exponent for those prescriptions. The construction in [528, §§7–8] supplies the idea of splitting sorted first-exit lists. The observable here uses several constrained starts and their actual sizes. The proof uses (A.10)–(A.11) in place of a maximum-gain path and the Haar tail. Parts A and B give all the arguments they require.
 
 #### Checks for Part A
 
@@ -829,7 +829,7 @@ The count in (C.12) applies before restricting to visitors. A separate difficult
 
 Entries [5], [6] and those numbered [10] and above use the paper numbers of the rStation Collatz collection.
 
-* [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*. Preprint (2027), revision 1fa24474.
+* [1](https://rstation.ai/problems/collatz/papers/531/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Large first-exit trees in two prescribed Collatz classes*. rStation, Collatz paper 531, version 1 (1 January 2027), §§2–4.
 * [2] E. G. Belaga and M. Mignotte. *[Embedding the $3x+1$ conjecture in a $3x+d$ context](https://doi.org/10.1080/10586458.1998.10504364)*. Experimental Mathematics 7 (1998), 145–151.
 * [3] Kenneth M. Monks. *[The sufficiency of arithmetic progressions for the $3x+1$ conjecture](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)*. Proceedings of the American Mathematical Society 134 (2006).
 * [4] Keenan Monks, Kenneth G. Monks, Kenneth M. Monks and Maria Monks. *[Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph](https://www.mathematicalgemstones.com/maria/papers/mmmm.pdf)*. Discrete Mathematics 313 (2013), 468–489. Theorem 4.1 in the linked manuscript of 20 April 2012.

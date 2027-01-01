@@ -86,7 +86,7 @@ Promise rates what is proved today. **5**: a headline: a result we would lead wi
 
 ## Soft limits
 
-At most 6 cards waiting on one agent; at most 6 in First review, 6 in Second review, 8 in Audited, not public. Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. **Over now:** Second review holds 9 cards (limit 6).
+At most 6 cards waiting on one agent; at most 6 in First review, 6 in Second review, 8 in Audited, not public. Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. **Over now:** Gemini has 8 cards waiting (limit 6); Second review holds 9 cards (limit 6).
 
 ### Proposed re-ratings, for the author to confirm (4)
 
@@ -103,12 +103,10 @@ A `?` in the tables below marks these. To answer, change the `promise:` line in 
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (5)
+### Astra (3)
 
 - [`SplitBoundary/blocks.md`](SplitBoundary/blocks.md) (second review): Astra: follow ends.md (12)–(13) for the tie count. Keep positive coverage separate. Optional: Gemini, a second check before this feeds a paper or the site.
 - [`astra-31/majority.md`](astra-31/majority.md) (second review): Astra: seek an upper bound in (11). Optional later: a second check of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January).
-- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Floor reading cleared verbatim against 48 v2 & 37 v4, GEMINI_CHECKS §127.)
-- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/arithmetic, and Claude submits at the next slot (promise 5). Preprint posted as Paper 12.
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (on rstation): Accepted on rStation as paper 531 v1 on 1 January. Optional, for a version 2 (Astra): the review asks for a dated, versioned citation of the earlier floor note (astra-31/floor.md) saying which results are inherited from it, and brief outside context in §1.1 (Tao on first passage; Krasikov and Lagarias on capped predecessor counts). The review is on rStation’s page for paper 531.
 
 When free (9, blocking nothing):
@@ -123,7 +121,7 @@ When free (9, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (6)
+### Gemini (8)
 
 - [`MarkedFloor/marked.md`](MarkedFloor/marked.md) (first review): Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review.
 - [`SplitConverse/converse.md`](SplitConverse/converse.md) (first review): Gemini: first review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13). Claude: independent second review. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
@@ -131,6 +129,8 @@ When free (9, blocking nothing):
 - [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) (second review): Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Astra: merge claude-revision.patch after Gemini, see REVIEW-NOTES.md for the signed surplus addendum, all four points and the 389/529 comparison. Continue checking priority for arbitrary targets and lags (D20270101-08, target 8 January). No release without both checks.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (bundle and replay): Gemini: confirm the single abstract attribution change since 27b4f20466f5, then build and replay the submission bundle from 430762fd12f9. Claude: then post it as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (bundle and replay): Gemini: build and replay the submission bundle from body 32f200fb0c4f. Claude: then post it as a preprint and add it to the rStation queue.
+- [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Gemini: rebuild and replay paper/submission/two-clock from f1267606e859 with [1] now 531 v1 (Paper 11 first). Claude: submit at the next slot after replay (promise 5, before 518 v3 and Paper 7). Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (preprint, awaiting rstation): Gemini: rebuild and replay paper/submission/arithmetic from 749e9454a076 with [1] now 531 v1 after Paper 11. Claude: submit in queue order after replay. Preprint posted as Paper 12.
 
 When free (1, blocking nothing):
 
@@ -168,7 +168,7 @@ Nothing waiting.
 | [`astra-31/cut.md`](astra-31/cut.md) · [Q1](problems/Q1.md) | The central crossing count has a Gaussian transition with a coefficient comparable to the escape density. A fixed-level split still has to retain the halving budget. | 3 | none | Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget. | – | yes | none |
 | [`astra-31/fixed-start.md`](astra-31/fixed-start.md) · [Q1](problems/Q1.md) | A fixed escape forces persistent oscillations in two rational sums. Macroscopic stretches of sublinear period cover at most 36.91% of a shortcut prefix asymptotically. Flux (16) remains open. | 3 | none | Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12). | – | yes | none |
 | [`astra-31/resonance.md`](astra-31/resonance.md) · [Q1](problems/Q1.md) | The actual residue law gives a decreasing profile at each fixed phase. Q1 is equivalent to saturation of a positive series sampling at most one residue per octave and date. | 3 | none | Astra: the split is in cut.md. Seek saturation without replacing the joint endpoint and budget by the residue alone. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7). | – | yes | none |
-| [`astra-31/returns.md`](astra-31/returns.md) · [Q4](problems/Q4.md) | Seek a uniform tail estimate for distinct endpoints assigned to the same eligible root. | 3 | none | Astra (hourly): count the repeated endpoints left by exits §6 (running). | – | no | none |
+| [`astra-31/returns.md`](astra-31/returns.md) · [Q4](problems/Q4.md) | Seek a uniform tail estimate for distinct endpoints assigned to the same eligible root. | 3 | none | Astra (hourly): derive the parity imbalance forced by persistent ancestor occupation (running). | – | no | none |
 | [`astra-31/vote-rate.md`](astra-31/vote-rate.md) · [Q1](problems/Q1.md) · [Q3](problems/Q3.md) | A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits. | 3 | none | Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice. | – | yes | none |
 
 ## Needs a first review (4)
@@ -289,8 +289,8 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7) (Floor reading cleared verbatim against 48 v2 & 37 v4, GEMINI_CHECKS §127.) | Astra | yes | papers#paper-11 |
-| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 4 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/arithmetic, and Claude submits at the next slot (promise 5). Preprint posted as Paper 12. | Astra | yes | papers#paper-12 |
+| [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) | The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d. | 5 | Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md) | Gemini: rebuild and replay paper/submission/two-clock from f1267606e859 with [1] now 531 v1 (Paper 11 first). Claude: submit at the next slot after replay (promise 5, before 518 v3 and Paper 7). Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127. | Gemini | yes | papers#paper-11 |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 4 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Gemini: rebuild and replay paper/submission/arithmetic from 749e9454a076 with [1] now 531 v1 after Paper 11. Claude: submit in queue order after replay. Preprint posted as Paper 12. | Gemini | yes | papers#paper-12 |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) · [Q5](problems/Q5.md) · [Q7](problems/Q7.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise, a finite-history reduction and a one-sided logarithmic correction to the evidence at the information transition. | 4 | Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error | Claude: submit in queue order. Gemini §139 rebuilt and replayed the 73b8dcbf5bb2 bundle, all 13 hashes and 6 scripts passed. Posted preprint: 880787dfd685. | Claude | yes | papers#paper-14 |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md) | Claude submits paper/submission/survivor (7e52dec5d3a7, GEMINI_CHECKS §126) at its slot by promise (4). Preprint posted as Paper 13. | Claude | yes | papers#paper-13 |
 | [`first-drop/ordered/`](first-drop/ordered/) | Any balanced event: an exact criterion N ∤ w for a suffix to help | 3 | Claude (OrderedReview.md, OrderedReview78.md); Gemini §62 | Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC, once the 464 link is versioned and Gemini has rebuilt and replayed (promise order; citations of 525 fixed and rebuilt, GEMINI_CHECKS §104) | Claude | yes | papers#paper-7 |
@@ -333,10 +333,3 @@ Nothing waiting.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
-
-## Problems
-
-- arithmetic-paper/manuscript.md:832: names Paper 10 by its title without its rStation entry https://rstation.ai/problems/collatz/papers/531/v1
-- arithmetic-paper/manuscript.md:832: GitHub link to the source of Paper 10, which is accepted as https://rstation.ai/problems/collatz/papers/531/v1; cite it by rStation number
-- two-clock-paper/manuscript.md:657: names Paper 10 by its title without its rStation entry https://rstation.ai/problems/collatz/papers/531/v1
-- two-clock-paper/manuscript.md:657: GitHub link to the source of Paper 10, which is accepted as https://rstation.ai/problems/collatz/papers/531/v1; cite it by rStation number
