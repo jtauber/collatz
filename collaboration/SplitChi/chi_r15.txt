@@ -1,0 +1,19 @@
+r= 1 (states=      1): heuristic lambda* = 1.28130127
+r= 2 (states=      3): heuristic lambda* = 0.89687619
+r= 3 (states=      9): heuristic lambda* = 0.69172491
+r= 4 (states=     27): heuristic lambda* = 0.58322295
+r= 5 (states=     81): heuristic lambda* = 0.51917842
+r= 6 (states=    243): heuristic lambda* = 0.47784424
+r= 7 (states=    729): heuristic lambda* = 0.44753087
+r= 8 (states=   2187): heuristic lambda* = 0.42322611
+r= 9 (states=   6561): heuristic lambda* = 0.40324469
+  EXACT 256-BIT INT CERT r= 9: P/Q = 43234820/100000000  (64*P>27*Q: YES, 2*P>Q: NO)  => PASS
+r=10 (states=  19683): heuristic lambda* = 0.38596331
+r=11 (states=  59049): heuristic lambda* = 0.37091558
+r=12 (states= 177147): heuristic lambda* = 0.35753583
+  EXACT 256-BIT INT CERT r=12: P/Q = 47545878/100000000  (64*P>27*Q: YES, 2*P>Q: NO)  => PASS
+r=13 (states= 531441): heuristic lambda* = 0.34560097
+r=14 (states=1594323): heuristic lambda* = 0.33487473
+  EXACT 256-BIT INT CERT r=14: P/Q = 49839983/100000000  (64*P>27*Q: YES, 2*P>Q: NO)  => PASS
+r=15 (states=4782969): heuristic lambda* = 0.32517768
+  EXACT 256-BIT INT CERT r=15: P/Q = 50855181/100000000  (64*P>27*Q: YES, 2*P>Q: YES)  => PASS

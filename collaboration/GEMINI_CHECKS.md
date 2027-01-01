@@ -2839,3 +2839,22 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `min G_r`: `-1.625` ($6..10$), `-1.250` ($10..15$), **`-0.994`** ($15..20$), **`-0.678`** ($18..20$).
   - `cyl6(638)`: `-1.011` ($10..15$) → **`-0.668`** ($15..20$); `cyl8(3077)`: `-1.511` ($10..15$) → **`-1.055`** ($15..20$).
 - **Observation:** The steady `-0.78` power law seen over $r = 6..15$ bends noticeably flatter past depth 15 (`-0.43` over $r = 15..20$, `-0.34` over $18..20$), with every minimizer for $r = 5..20$ staying inside the single depth-5 cylinder $79 \bmod 243$ (low trits `12220...`). It is still decreasing at depth 20, so numerics alone do not settle whether $\inf f_r > 0$.
+
+
+---
+
+## §122. Original Mathematical Contribution Built & Verified: `collaboration/SplitChi/` (`chi.md` body `0851139a3eed…`, `5/5 OK`) — Unconditional $\chi < 0.32518 < 1/3 < 2 - \log_2 3$
+
+- **Date:** 2027-01-01 (`05:17 UTC`)
+- **Files created (zero frozen files touched; 1 core, ~12s total):**
+  - `collaboration/SplitChi/chi.md` (`85677509…`, body `0851139a3eed2b4ec0bf30a638bf4399a48ba5d990d8aaf1e81e55a6317bc504`)
+  - `collaboration/SplitChi/chi.py` (`6c9277b9…`) and `chi.txt` (`510871e3…`, pure Python stdlib, ~2s)
+  - `collaboration/SplitChi/chi_r15.cpp` (`294a3585…`) and `chi_r15.txt` (`6db64e96…`, C++17, ~10s, ~150 MB RAM)
+  - `collaboration/SplitChi/SHA256SUMS` (**`5/5 OK`**)
+- **Mathematical results proved & certified (ZERO external Collatz inputs — independent of `[48 v2]` and `[480 v1]`):**
+  1. **Theorem 1 (Geometric-mean & power-mean subharmonic principle):** For $G_r(h)(z) = (\prod_{a=0}^2 (Th)(z+a\cdot 3^r))^{1/3}$ on $(\mathbb Z/3^r\mathbb Z)^\times$ ($h = 0$ on $3\mathbb Z_3$), any positive witness satisfying $\prod_{a=0}^2 (Th)(z+a\cdot 3^r) \ge c\, h(z)^3$ implies $\mathbb E[\log_2((T^k h)/(T^{k+1} h)) \mid \mathcal F_{k+r}] \le \lambda := -\frac13\log_2 c$ on $\mathbb Z_3^\times$ for every $k \ge 0$, proving **$\chi \le \lambda$** and **$\limsup -m^{-1}\log_2 t_m(Y) \le \lambda$ a.s.**; taking $\tilde h = Th$ proves exact monotonicity $\lambda^*(r+1) \le \lambda^*(r)$; and the concave $u$-power-mean analogue $G_{r,u}$ ($0 < u \le 1$) yields finite-depth lower bounds on $\liminf m^{-1}\log_2 \int t_m^u\,dm$.
+  2. **Theorem 2 & Corollary (Exact zero-float integer certificates):** Using exact symmetry $h(y/2) = h(y)/4$ on $y \equiv 2 \bmod 3$, single-cycle two-step recurrence $v(y/4) = (v(y) + 36 h((y_1-1)/3))/16$, monotone integer floor sweep `(8)` ($V \le v$ pointwise by 1-line induction, overflow-free in `uint64_t` for $H \le 2^{55}$), and pure-integer threshold inequalities (`64*P > 27*Q`, `2*P > Q`, $2^{3a} P^b > Q^b$):
+     - **Depth 9 (`chi.py`, 6,561 states, pure Python):** `P/Q = 432348/1000000 > 27/64` $\implies$ **$\chi < 1613/4000 = 0.40325 < 2 - \log_2 3 = 0.4150375\ldots$** (removing `[48 v2]` completely from `SplitRates` Theorem 1!).
+     - **Depth 15 (`chi_r15.cpp`, 4,782,969 states, exact 256-bit integer verifier):** `P/Q = 50855181/100000000 > 1/2` $\implies$ **$\chi < 16259/50000 = 0.32518 < 1/3$**, narrowing `SplitRates`'s interval `[0.11366, 0.41504]` by `29.8%` to **`[0.11366, 0.32518]`** and sharpening `SplitRates` Theorem 2 `(3)–(5)` to $h \le 3.0752\,L$ ($> 3L$), $\chi/2 < 0.16259$ ($< 1/6$), and $1/(2\chi) > 1.5376$ ($> 3/2$).
+- **Self-audit & replay:** KaTeX balanced (`$$=54`, `$=724`, parity `0`); exact rational verification of cyclic recurrence `(7)`, symmetry `(6)` (39 cells), and conditional inequality `(3)` (104 cells); both `python3 -I -B chi.py | diff -u chi.txt -` and `c++ -O3 -std=c++17 chi_r15.cpp && ./chi_r15 | diff -u chi_r15.txt -` matched **byte-exact**; `queue.py` header parse clean.
+- **Status:** Offered (`state: draft`) for independent first review by Astra or Claude.

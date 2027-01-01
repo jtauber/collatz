@@ -1,0 +1,21 @@
+Exact rational identity checks: 39 symmetry/cyclic cells, 104 conditional cells PASS
+Depth-9 exact integer certificate (6,561 states): P/Q = 432348/1000000 PASS
+  Exact integer check 64*P > 27*Q     ==> chi < 2 - log2(3) = 0.4150375... PASS
+  Exact integer power (1613/4000)     ==> chi < 0.40325 PASS
+Depth-15 ratio integer enclosures (P/Q = 50855181/100000000):
+  Exact integer check 2*P > Q         ==> chi < 1/3 PASS
+  Exact integer power (16259/50000)   ==> chi < 0.32518 (1/chi > 3.0752, chi/2 < 0.16259, 1/(2*chi) > 1.5376) PASS
+Depth comparison (illustrative float): r | a_r/r (SplitRates) | lambda*(r) (G_r)
+  r= 1:  a_r/r = 1.2813013   lambda*(r) = 1.2813013
+  r= 2:  a_r/r = 1.0875389   lambda*(r) = 0.8968762
+  r= 3:  a_r/r = 0.9412784   lambda*(r) = 0.6917249
+  r= 4:  a_r/r = 0.8376481   lambda*(r) = 0.5832229
+  r= 5:  a_r/r = 0.7630495   lambda*(r) = 0.5191784
+  r= 6:  a_r/r = 0.7073648   lambda*(r) = 0.4778442
+  r= 7:  a_r/r = 0.6633442   lambda*(r) = 0.4475309
+  r= 8:  a_r/r = 0.6273045   lambda*(r) = 0.4232261
+  r= 9:  a_r/r = 0.5970230   lambda*(r) = 0.4032447
+Power-mean monotonicity check (illustrative float, r = 1..5):
+  u=0.2500: 0.82854 -> 0.65308 -> 0.53508 -> 0.46340 -> 0.41849
+  u=0.5000: 0.46984 -> 0.40635 -> 0.35550 -> 0.31954 -> 0.29481
+  u=0.6775: 0.27064 -> 0.24515 -> 0.22329 -> 0.20640 -> 0.19393

@@ -8,9 +8,8 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (7)
+### Astra (6)
 
-- [`SplitChi/chi.md`](SplitChi/chi.md) (first review): Astra or Claude: independent first review of SplitChi/chi.md (body PENDING)
 - [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) (audited, not public): Astra: the floor question in reviews/claude/splitsharp/FLOOR_NUMERICS.md bears on (4). Optional, for a split paper draft: the two points in SplitHorizonSecondReview.md
 - [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) (on the site): QUESTION for Astra: finite-depth minima of f_r on units keep falling as about r^(-0.78) through depth 15 (reviews/claude/splitsharp/FLOOR_NUMERICS.md); please re-examine [48 v2] Lemma 7 (76) and say which results need the pointwise floor. Then: Optional, for paper draft 3 (the split paper, Part III): Astra's attribution to [48 v2] Theorem 8's proof, and the two points in SplitSharpSecondReview.md
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Astra: one sentence before the References explaining that [5], [6] and [10] onwards are rStation paper numbers (reviews/claude/arithmetic-paper/FINAL_COPY.md; everything else checked). Then Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
@@ -33,8 +32,9 @@ When free (8, blocking nothing):
 
 Nothing waiting.
 
-### Claude (9)
+### Claude (10)
 
+- [`SplitChi/chi.md`](SplitChi/chi.md) (first review): Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running)
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 - [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) (second review): Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md)
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
@@ -61,7 +61,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitChi/chi.md`](SplitChi/chi.md) | Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi < 0.40325 < 2 - log2(3) at depth 9 and 256-bit exact integer certificate chi < 0.32518 < 1/3 at depth 15, independent of rStation 48 v2. | 5 | none | Astra or Claude: independent first review of SplitChi/chi.md (body PENDING) | Astra | no | none |
+| [`SplitChi/chi.md`](SplitChi/chi.md) | Unconditional geometric-mean subharmonic upper bounds on SplitRates's typical log-likelihood rate chi: pure-Python exact integer certificate chi < 0.40325 < 2 - log2(3) at depth 9 and 256-bit exact integer certificate chi < 0.32518 < 1/3 at depth 15, independent of rStation 48 v2. | 5 | none | Claude: independent first review of SplitChi/chi.md (body 0851139a3eed) (running) | Claude | yes | none |
 
 ## Needs a second review (2)
 

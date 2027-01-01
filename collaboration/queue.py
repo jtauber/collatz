@@ -276,11 +276,50 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
         return "next step running", named.group(1) if named else author, not named
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
-        writing = e["state"] in ("in progress", "draft") and (not named or named.group(1) == author)
+        # Who made the edits: a reviewer's own review files name the reviewer; before any review has
+        # started (in progress, draft) the note's files are the author's; otherwise the agent the
+        # next: line names, if any. ("Astra or Claude: first review" on a draft is not Astra editing.)
+        touched = [f for f in files if f in changed]
+        reviewer = next((a for a in AGENTS for f in touched if f"reviews/{a.lower()}/" in f), "")
+        if reviewer:
+            who, writing = reviewer, False
+        elif e["state"] in ("in progress", "draft"):
+            who, writing = author, True
+        else:
+            who, writing = (named.group(1) if named else author), False
         e["active_doing"] = "writing" if writing else doing(e["next"], "working")
         e["active_mtime"] = max(recent)
-        return f"edited {max(1, round(age))} min ago, not yet committed", named.group(1) if named else author, True
+        return f"edited {max(1, round(age))} min ago, not yet committed", who, True
     return "", "", False
+
+
+OWN_DIRS = {"Gemini": ("FastBuild/", "ShardedReplay/", "replay_harness/", "SiteCheck/", "Five202/", "Five329/",
+                        "NineCert/", "FourFast/"),
+            "Claude": ("reviews/claude/",)}
+CHECKS = {"Gemini": "GEMINI_CHECKS.md", "Claude": "CLAUDE_CHECKS.md"}
+
+
+def agent_activity(changed: set[str], now: float) -> dict[str, list[tuple[str, str]]]:
+    """Work in progress that belongs to no card: a new, uncommitted section of an agent's checks file
+    (GEMINI_CHECKS.md, CLAUDE_CHECKS.md), and uncommitted files edited in the last ACTIVE_MINUTES in
+    an agent's own folders (OWN_DIRS). Returns agent -> [(text, tooltip)]."""
+    out: dict[str, list[tuple[str, str]]] = {}
+    prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    for a, name in CHECKS.items():
+        f = HERE / name
+        if name not in changed or not f.exists() or (age := (now - f.stat().st_mtime) / 60) >= ACTIVE_MINUTES:
+            continue
+        old = subprocess.run(["git", "show", f"HEAD:{prefix}{name}"], cwd=HERE, capture_output=True, text=True).stdout
+        heads = [h for h in re.findall(r"^## (§\d+\..*)$", f.read_text(encoding="utf-8"), re.M) if h not in old]
+        what = f"Writing {name.removesuffix('.md')} {plain(heads[-1])}" if heads else f"Editing {name}"
+        out.setdefault(a, []).append((short(what, 100), f"{what} (edited {max(1, round(age))} min ago, not yet committed)"))
+    for a, dirs in OWN_DIRS.items():
+        for d in dirs:
+            hits = [(HERE / f).stat().st_mtime for f in changed if f.startswith(d) and (HERE / f).exists()]
+            if hits and (age := (now - max(hits)) / 60) < ACTIVE_MINUTES:
+                out.setdefault(a, []).append((f"Working in {d}", f"Working in {d}: {len(hits)} uncommitted files, "
+                                              f"last edited {max(1, round(age))} min ago"))
+    return out
 
 
 def files_of(p: str) -> list[str]:
@@ -465,7 +504,8 @@ def main() -> None:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     idle: dict[str, str] = {}
-    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle))
+    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
+                                                           agent_activity(untracked | edited, time.time())))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
@@ -779,7 +819,8 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
 
 
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
-            waits: dict | None = None, spares: dict | None = None, idle: dict | None = None) -> str:
+            waits: dict | None = None, spares: dict | None = None, idle: dict | None = None,
+            loose: dict | None = None) -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
@@ -796,6 +837,8 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
         if e.get("active") and not e.get("active_job"):
             what = f"{e.get('active_doing', 'working').capitalize()} {'Paper ' + str(e['number']) + ': ' if e.get('number') else ''}{e['claim']}"
             now[e["active_who"]].append((what, f"{what} ({e['active']})", e["active_guess"]))
+    for a, rows in (loose or {}).items():  # work in progress that belongs to no card (agent_activity)
+        now[a] += [(text, tip, True) for text, tip in rows]
     subs = submissions(entries)
     if subs:
         line = " · ".join(re.search(r"Paper (\d+)", what).group(1) + (" v3" if "version 3" in what else "") + f" at {when[:5]}"
