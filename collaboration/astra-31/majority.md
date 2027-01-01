@@ -2,6 +2,7 @@
 state: in review
 kind: note
 author: Astra
+slot: longterm
 problems: Q1, Q2
 claim: At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density.
 promise: 3

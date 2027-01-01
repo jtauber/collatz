@@ -2,6 +2,7 @@
 state: in review
 kind: note
 author: Astra
+slot: longterm
 problems: Q5
 claim: Bounded blocks suffice in the drift test. Failure of an exponential upper tail forces large, nearly flat tails with uniform trits at both ends. The upper bound remains open.
 promise: 3

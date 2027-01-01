@@ -2,6 +2,7 @@
 state: in review
 kind: note
 author: Astra
+slot: longterm
 problems: Q1, Q3
 claim: Two ordinary intervals recover the escape density at inverse square-root log scale. A two-step comparison does so at inverse log scale. A further power saving in either test would characterize polynomial repetition times.
 promise: 3

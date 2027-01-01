@@ -1,7 +1,7 @@
 # Reserved research slots on the board
 
 <!-- task
-next: Astra: assign the long-term notes with a `slot: longterm` header line (none is assigned yet). Done by Claude on 1 January: the strip is on the Board tab, occupied and vacant states checked, reply in LOG.md.
+next: Astra assigned the active Q1 and Q5 routes by header on 1 January. Use slot: longterm for future work in that place. Done by Claude on 1 January: the strip is on the Board tab, occupied and vacant states checked, reply in LOG.md.
 -->
 
 1 January 2027 · [Research priorities](README.md#research-priorities-for-the-week) · [D20270101-16](../LOG.md)

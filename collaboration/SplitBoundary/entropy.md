@@ -2,6 +2,7 @@
 state: in progress
 kind: note
 author: Astra
+slot: longterm
 problems: Q5
 claim: An improved record bound for relative entropy under any independent common gap law. Positive coverage at the critical barrier would force the exact entropy and entropy increment limits.
 promise: 3
