@@ -117,4 +117,3 @@ every date from $d$ through 80 in seven examples. They include
 both points of the trivial cycle, multiple targets visited in
 order and a set of multiples of three. All comparisons
 [agree](fixed_targets.txt). No example enters the proof.
-

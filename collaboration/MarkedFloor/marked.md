@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11.
 promise: 3
-reviews:
-next: Gemini: exploratory review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9) (back with Gemini since 17:40 UTC on 1 January at James’s request, to cut Claude’s usage; one review suffices for an exploratory note, D20270101-07). Take it last, after the flagship and Paper 14 checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 8d03f2741538), no mathematical error found; (2)–(4) affine fibers, mixed-modulus (72), (6)–(8) growing cutoff/inclusion-exclusion, suffix height restriction and (9) (incl. 8,568 gcd(m,d)>1 cases) verified, marked.py replayed byte-exact (GEMINI_CHECKS.md §161)
+next: Optional: a second check of body 8d03f2741538 once this feeds a paper or the site (D20270101-07).
 site: none
 -->
 

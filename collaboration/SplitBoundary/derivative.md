@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Critical overlap with Haar has upper constant 0.413770… in the limsup. Even subsequential positive coverage at the Q5 barrier would force equality, an entropy identity and a nonzero derivative martingale.
 promise: 3
-reviews:
-next: Gemini: one exploratory Q5 review of 07f327c9e5a1 in place of joint.md after the first-visit checks, before marked (moved from Claude at 17:40 UTC on 1 January at James’s request). Converse is on hold. Check (4), the restriction identity and entropy before the minimum in §7, and (14)–(16) against Weaver 135 v1. Astra: test uniform integrability at floor zero. No paper transfer before two checks.
+reviews: Gemini, 1 Jan 2027, exploratory independent review (body 07f327c9e5a1), no mathematical error found; (4), §7 restriction identity & pre-minimum entropy (11)–(13), (14)–(16), constants and §9 recurrence verified, derivative.py replayed byte-exact (live Weaver 135 v1 parameter naming taken as stated; GEMINI_CHECKS.md §160)
+next: Astra: test uniform integrability at floor zero. Optional: a second check of body 07f327c9e5a1 once this feeds a paper or the site (D20270101-07); no paper transfer before two checks. Converse is on hold.
 site: none
 -->
 
