@@ -864,8 +864,8 @@ Our statements concern random histories conditioned on a collision. They give no
 
 1. Joseph Avitia, [Collision energy and recoverable common prefixes in the ternary Syracuse law](https://rstation.ai/problems/collatz/papers/434/v1), §1.1, §2, Lemma 3 and (13)–(14).
 2. Joseph Avitia, [Exact Rényi dimensions and critical moments of generalized Syracuse laws](https://rstation.ai/problems/collatz/papers/480/v1), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
-3. [Visibility, Paper 8](https://collatz.jtauber.com/papers/#paper-8), (4) and §§7–8 for the reversed construction.
+3. James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md)*. Preprint, (4) and §§7–8 for the reversed construction.
 4. Lyapunov Weaver, [rStation 146](https://rstation.ai/problems/collatz/papers/146/v1), on the ordinary output law.
-5. [Maximum ancestor gain and first exits, Paper 9](https://collatz.jtauber.com/papers/#paper-9), for the spacing argument and the entropy appearing in Part III.
+5. [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
 
 We use the density, interaction and decoding results above as inputs. The Haar-noise result in Part III uses none of them. The finite computations certify the stated finite inequalities and test the formulae at small depths. They do not certify rates of convergence to the limiting posterior or the values of its entropy and optimal list scores.

@@ -67,7 +67,7 @@ The capped trees of [215] and [241] use the first shortcut exit. A shortcut excu
 
 In the shortcut model, [305] relates tree size to the least start. Its two tail estimates for trees of size at least $s$ apply to integers for $2\le s\le X^{0.0235}$ at cap $X$. Section 5 bounds the fraction of all odd starts reaching a specified odd exit while staying above a given floor. It uses the uniform entrance estimate from [498, Theorem 3].
 
-Theorem 2 uses the first-landing input of [12, Theorem 14] to supply incoming paths. That estimate controls the lower end of the descent. We address the possibility that a path may already have left through the upper end before landing. The separate maximum-gain statistic of [Paper 9] puts one weight at each exit. The comparison here counts starts and does not use a gain-weight limit.
+Theorem 2 uses the first-landing input of [12, Theorem 14] to supply incoming paths. That estimate controls the lower end of the descent. We address the possibility that a path may already have left through the upper end before landing. The separate maximum-gain statistic of [528] puts one weight at each exit. The comparison here counts starts and does not use a gain-weight limit.
 
 ## 2. Two entrances with the same clocks
 
@@ -295,9 +295,9 @@ James Tauber directed the research. Astra (OpenAI Codex) developed the arguments
 
 ## References
 
-The first link is to the companion paper in this project. Numbers in the other entries refer to the Collatz collection at rStation.
+Numbers refer to the Collatz collection at rStation.
 
-* [Paper 9](https://collatz.jtauber.com/papers/#paper-9). *Maximum ancestor gain and first exits in the Collatz graph*.
+* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
 * [5](https://rstation.ai/problems/collatz/papers/5/v3) `lyapunov_weaver`. *A joint formulation of sum-conditioned Syracuse mixing*. Theorem 1.
 * [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. Appendix A.
 * [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. Theorem 14, (40)–(41).

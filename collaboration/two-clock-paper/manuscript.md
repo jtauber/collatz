@@ -42,7 +42,7 @@ For a fixed odd target prime to 3 in $C$, one can instead ask that two paths fir
 
 ### Relation to earlier results
 
-[Paper 9](https://collatz.jtauber.com/papers/#paper-9) studies first-exit weights and their change under doubling. [Paper 10](https://collatz.jtauber.com/papers/#paper-10) compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
+[528] studies first-exit weights and their change under doubling. Our preprint *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)* compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
 
 For first landings and inverse counts compare [12] and [10]. For capped trees, exits and fixed-anchor synchronisation see [215], [241], [249], [265] and [305]. The minimum and clock laws are related to [Leen] and their uses in [215, §8] and [265]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [48 v2], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
 
@@ -486,7 +486,7 @@ Early exits have exponentially small mass **per endpoint**, even counting all th
 
 ### 8.1. Keeping the largest incoming weight
 
-For ordinary Collatz there is a direct connection to [Paper 9]. Use all odd starts up to $Y$ to define $e_Y(y)$ as the maximum of $3^k2^{-s}/y$ over first arrivals at the exit $y$, with zero for an empty tree. On each unbounded component $D$ put
+For ordinary Collatz there is a direct connection to [528]. Use all odd starts up to $Y$ to define $e_Y(y)$ as the maximum of $3^k2^{-s}/y$ over first arrivals at the exit $y$, with zero for an empty tree. On each unbounded component $D$ put
 $$
     L_*(x)=\lim_{j\to\infty}\frac{S^j x}{3^j2^{-V_j(x)}},
             \qquad \lambda_D=1/\min_{x\in D,\ x\ {\rm odd}}L_*(x).
@@ -650,7 +650,9 @@ The descent script checks the joint word counts, projections at fixed totals and
 
 ## References
 
-The companion papers are linked in the introduction. Numbers below refer to the Collatz collection at rStation.
+Numbers below refer to the Collatz collection at rStation.
+
+* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
 
 * [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*.
 * [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*.
