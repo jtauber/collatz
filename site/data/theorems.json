@@ -1,12 +1,13 @@
 {
-  "about": "The original theorems this project believes it has proved. Statements follow the audited papers' own summaries. Astra confirms the wording and what is new before the page goes live. lean.kind is yes, part or no; lean.rows are ids in the Lean table of papers.json.",
+  "about": "The original theorems this project believes it has proved. Astra checked each statement, what is new and what it rests on against the manuscripts on 1 January 2027. lean.kind is yes, part or no; lean.rows are ids in the Lean table of papers.json.",
   "groups": [
     {
       "title": "Cycles",
       "theorems": [
         {
           "id": "climbs-98",
-          "statement": "Every nontrivial Collatz cycle has at least 98 climbs. If every <i>n</i> below 2⁷¹ reaches 1, as Barina checked, it has at least 141.",
+          "statement": "Every nontrivial Collatz cycle has at least 98 climbs. Assuming every positive integer below 2⁷¹ reaches 1, the bound rises to 141.",
+          "new": "Kernel-checked bounds with the finite check below 2³⁸ included in the unconditional proof.",
           "rests": "Five four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>. From our own certificates alone the bounds are 94 and 137.",
           "paper": 1,
           "lean": {
@@ -19,8 +20,8 @@
         },
         {
           "id": "climbs-100",
-          "statement": "Every nontrivial Collatz cycle has at least 100 climbs, and at least 143 if every <i>n</i> below 2⁷¹ reaches 1.",
-          "new": "As far as we know these are the highest bounds on climbs that a machine has checked. The next best in Lean that we know of are 90 and 130, from <code>duyvt6663/collatz</code>. Proofs that no machine has checked claim more.",
+          "statement": "Every nontrivial Collatz cycle has at least 100 climbs, or at least 143 assuming every positive integer below 2⁷¹ reaches 1.",
+          "new": "The five-climb certificates raise our two checked bounds from 98 and 141 to 100 and 143.",
           "rests": "Two five-climb results proved by Gemini and four four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>.",
           "page": [
             "frontier",
@@ -41,8 +42,9 @@
       "theorems": [
         {
           "id": "window",
-          "statement": "For every <i>n</i> and every interval of 2<sup><i>n</i></sup> consecutive starts, with explicit constants: among the starts that have not yet dropped, the next few parity bits are close to fair coin flips, and after about <i>n</i> log₂ <i>n</i> steps the 2<sup><i>n</i></sup> starts reach at most a constant times 2<sup>0.95<i>n</i></sup> distinct states. At <i>n</i> = 512 an exact integer computation certifies the five-bit case.",
-          "new": "The rates are weaker than known asymptotic results. What is new is explicit constants at every scale, any interval, and the certified case.",
+          "statement": "Start uniformly in any interval of 2<sup><i>n</i></sup> consecutive nonnegative integers. Keep starts that pass the paper’s paired logarithmic barrier on the odd-step count. At <i>n</i> = 512, even given the count, the best guess of the next five parities succeeds with probability at most 0.031265262, compared with 1/32 for fair bits. Separately, after about <i>n</i> log₂ <i>n</i> shortcut steps the entire interval reaches at most a constant times 2<sup>0.95<i>n</i></sup> distinct states.",
+          "new": "Explicit bounds uniform in the interval, including an exact integer certificate at 512.",
+          "rests": "Parity coding and the periodic Selberg majorant in Vaaler’s Theorem 19 for the five-bit bound. The elementary compression estimate is proved directly.",
           "paper": 2,
           "lean": {
             "kind": "no",
@@ -51,7 +53,9 @@
         },
         {
           "id": "one-more-parity",
-          "statement": "Take starts uniform on any interval of 2<sup>512</sup> consecutive integers, and keep those that have not fallen below their start in 512 steps. Given how many of those steps were odd, the order of the last 178 parities gives exactly no improvement in the best possible forecast of a fall by step 528, wherever the interval is placed. One more parity can help, but only through a single history, 333 odd steps then 179 even ones, and only for one placement in 65,536.",
+          "statement": "Choose a start uniformly from any 2<sup>512</sup> consecutive integers above 1. Its shortcut orbit has never fallen below its start in 512 steps. Given the interval and odd-step count, seeing the last 178 parities in order cannot improve the best prediction of a drop by step 528. With 179 parities, the only history that can change the decision is 333 odd steps followed by 179 even ones. Over a full period, exactly one placement in 65,536 gains one extra correct forecast among the survivors.",
+          "new": "The exact change in optimal accuracy at 179 and the count of winning placements.",
+          "rests": "Parity coding and periodic Selberg bounds as in Vaaler and Cochrane. The finite Fourier estimates are certified in the supplement.",
           "paper": 3,
           "lean": {
             "kind": "no",
@@ -60,7 +64,9 @@
         },
         {
           "id": "history-needed",
-          "statement": "A shortcut Collatz orbit has stayed above its start for <i>n</i> steps, and an observer knows the interval of 2<sup><i>n</i></sup> possible starts and how many of the steps were odd. For a fixed horizon <i>h</i> with a strict fair majority at each count, and a final barrier increase at least two steps ahead, the number of last parities, read in order, that are needed before they can improve the best forecast of a fall within the next <i>h</i> steps grows like (1 − log<sub>3</sub> 2)<i>n</i>. Yet along one unbounded sequence of dates, the answers for two and five steps grow like (1 − log<sub>3</sub> 2)<i>n</i> while three parities already help for three steps, on at least one sixteenth of placements.",
+          "statement": "A shortcut orbit has survived <i>n</i> steps without falling below its start. The observer knows the interval of 2<sup><i>n</i></sup> possible starts and the odd-step count. Minimise over interval placements above the paper’s cutoff. Along one unbounded sequence of dates, the shortest parity suffix that improves the forecast of a drop within two or five steps has length asymptotic to (1 − log<sub>3</sub> 2)<i>n</i> for either horizon. For three steps, three parities suffice on at least one sixteenth of placements in each period along the same sequence.",
+          "new": "The sharp asymptotic length in the strict-majority regime and the reversal in the ordering of the three horizons.",
+          "rests": "Weaver and Wren’s parity switch, Avitia’s source congruence and the two-dimensional <i>S</i>-adic Subspace Theorem.",
           "paper": 5,
           "lean": {
             "kind": "no",
@@ -69,7 +75,9 @@
         },
         {
           "id": "two-parities",
-          "statement": "Call a date <i>n</i> tied when fair coin flips would give a fall within the next three steps exactly half the time at the smallest surviving number of odd steps. At every tied date from <i>n</i> = 110,000 on, and for an interval of <i>w</i>2<sup><i>n</i></sup> starts with <i>w</i> odd, the last two parities, read in order, strictly improve the best forecast for exponentially many placements of the interval, and the same placements work for four steps. Tied dates have density 2 log<sub>3</sub> 2 − 1. At dates that are not tied, even the whole history cannot help when <i>w</i> ≥ 7 for three steps or <i>w</i> ≥ 11 for four, and both thresholds are sharp.",
+          "statement": "Call a date tied if fair continuation at the smallest surviving odd-step count gives probability ½ of a drop in the next three steps. At every tied date <i>n</i> ≥ 110,000 and every positive odd <i>w</i>, the last two ordered parities improve on the count alone for exponentially many placements per period of an interval of <i>w</i>2<sup><i>n</i></sup> starts above the cutoff. The same blocks of placements work for three and four steps. Tied dates have density 2 log<sub>3</sub> 2 − 1. At untied dates <i>n</i> ≥ 2 even the full history cannot help when <i>w</i> is odd and at least 7 for three steps or 11 for four.",
+          "new": "A construction at every sufficiently late tie, and sharp width thresholds for the converse.",
+          "rests": "Terras’s parity and coefficient stopping framework and Weaver and Wren’s first-failure estimate. The proof includes its own finite certificates.",
           "paper": 6,
           "lean": {
             "kind": "no",
@@ -78,7 +86,9 @@
         },
         {
           "id": "balanced-events",
-          "statement": "Ask any yes-or-no question about the next <i>h</i> parities of a surviving orbit that is true for exactly half of the possible futures and depends only on the first <i>d</i> of those parities, and write <i>N</i> = 2<sup><i>d</i></sup>. For an interval of <i>w</i>2<sup><i>n</i></sup> starts, at the smallest surviving number of odd steps and once <i>n</i> ≥ 31<i>N</i> + 1680, the history improves the best forecast for some placement of the interval exactly when <i>N</i> does not divide <i>w</i>. In that case the last 31<i>N</i> + 80 parities already suffice.",
+          "statement": "Consider a question true for exactly half of all <i>h</i>-bit parity futures. Let <i>N</i> be the <b>least</b> period of its answer as a function of the current integer state. Start uniformly in an interval of <i>w</i>2<sup><i>n</i></sup> integers above the cutoff and condition on survival at the smallest surviving odd-step count. For <i>n</i> ≥ 31<i>N</i> + 1680, some placement admits a better prediction from the parity history than from the count alone exactly when <i>N</i> does not divide <i>w</i>. In that case the last 31<i>N</i> + 80 parities suffice.",
+          "new": "The divisibility criterion and a single explicit history bound for every balanced question of that period.",
+          "rests": "The parity coding of the shortcut map. The synchronisation argument builds on the two-letter construction attributed to David Leen in Weaver’s rStation paper 81 v2.",
           "paper": 7,
           "lean": {
             "kind": "no",
@@ -92,8 +102,9 @@
       "theorems": [
         {
           "id": "sharma",
-          "statement": "Sharma’s Hypothesis 6.2 holds: in his model of the halving counts of Collatz survivors as a random walk kept above a wall, the law of any fixed initial string settles down as the horizon grows. The first <i>j</i> of <i>r</i> halving counts lie within a constant multiple of <i>j</i>/<i>r</i> of the limit, and no closer, uniformly down to <i>j</i> = 2.",
-          "new": "The direct proof with a rate, and the exact scale <i>j</i>/<i>r</i>. The qualitative statement also follows from a 2025 local limit theorem of Grama and Xiao, which version 2 credits.",
+          "statement": "In Sharma’s multiplicative survivor model, the law of each fixed initial string of halving counts converges along the full sequence of horizons. For 2 ≤ <i>j</i> ≤ <i>r</i>, the total variation distance between the first <i>j</i> counts of an <i>r</i>-step survivor and the limiting conditioned walk is bounded above and below by constant multiples of <i>j</i>/<i>r</i>. At <i>j</i> = 1 the laws agree.",
+          "new": "A direct rate for Sharma’s Hypothesis 6.2 and matching upper and lower bounds as the prefix grows.",
+          "rests": "Sharma’s model. Grama and Xiao’s local limit theorem also implies the qualitative limit. The rate uses a separate two-walk argument.",
           "paper": 4,
           "lean": {
             "kind": "part",
@@ -105,7 +116,8 @@
         },
         {
           "id": "terminal-bands",
-          "statement": "The total variation distance between the first <i>j</i> steps of a history surviving <i>r</i> steps and those of a walk that survives for ever is asymptotic to 3√3 e<sup>−3/2</sup> <i>j</i>/(√(2π) <i>r</i>). Mixing over 1 + ⌊<i>j</i>(log<sub>2</sub> 3 − 1)/2⌋ bands of final heights, each one height or two adjacent heights, reproduces the first <i>j</i> steps exactly at any horizon <i>r</i> ≥ <i>j</i>, and fewer bands cannot. With <i>b</i> bands the best error has order (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup>.",
+          "statement": "In Sharma’s model, as <i>j</i> → ∞ with <i>j</i>/<i>r</i> → 0, the prefix distance of Paper 4 is asymptotic to 3√3 e<sup>−3/2</sup> <i>j</i>/(√(2π) <i>r</i>). At any horizon <i>r</i> ≥ <i>j</i>, exactly 1 + ⌊<i>j</i>(log₂ 3 − 1)/2⌋ terminal bands suffice and are necessary to reproduce the first <i>j</i> counts of the infinite conditioned walk. Each band contains one height or two adjacent heights. With a fixed smaller number <i>b</i> of bands the best error has order (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup>.",
+          "new": "The leading constant, exact band count and optimal approximation rate.",
           "rests": "Paper 4. Its root check uses Baker’s theorem and published irreducibility results of Schur and of Laishram and Shorey.",
           "paper": 13,
           "lean": {
@@ -120,9 +132,9 @@
       "theorems": [
         {
           "id": "visibility",
-          "statement": "Condition on the Syracuse density at a 3-adic point exceeding a large threshold <i>T</i>. The first depth at which the running estimate from its ternary digits exceeds a fixed fraction of <i>T</i> is asymptotically Gaussian after centring and scaling. The extra number of digits needed before every later estimate is accurate on the scale <i>T</i> has a limiting law. The Gaussian fluctuation is independent of that delay and of the estimates after first detection, and the final density divided by <i>T</i> has a Pareto limit of index two.",
-          "new": "A prior-art search found the main theorems nowhere else.",
-          "rests": "Inputs from Weaver’s rStation paper 146, checked against the source.",
+          "statement": "Choose a Haar point where the Syracuse density exceeds <i>T</i>. For fixed 0 &lt; <i>b</i> &lt; 1, the first number of ternary digits at which the density estimate exceeds <i>bT</i> has a Gaussian limit after centring and scaling as <i>T</i> → ∞. For 0 &lt; <i>c</i> &lt; 1 − <i>b</i>, the delay until all estimates stay within <i>cT</i> of the final density has a limiting law. The Gaussian fluctuation is independent in the limit of the delay and the sequence of estimates after detection, scaled by <i>T</i>.",
+          "new": "The joint limit for detection, delay and the entire sequence after detection at a point of large density.",
+          "rests": "Weaver’s exact tail and third moment estimate for the capped law in rStation paper 146. The Pareto limit for the final density divided by <i>T</i> follows from that tail.",
           "paper": 8,
           "lean": {
             "kind": "no",
@@ -131,8 +143,9 @@
         },
         {
           "id": "split",
-          "statement": "Condition two independent Syracuse histories on producing the same residue modulo 3<sup><i>n</i></sup>, and ask how many initial steps they share. Seeing the lowest <i>h</i> trits of the common residue, the best single guess succeeds with probability asymptotic to <i>s</i><sub>*</sub><i>h</i>/<i>n</i> for a constant 0 &lt; <i>s</i><sub>*</sub> &lt; 1, and even seeing all of it leaves a positive entropy. With <i>d</i> guesses and full observation, the chance of missing the split decays exponentially, with lower base above 0.95264249 for every <i>n</i> ≥ <i>d</i>.",
-          "rests": "Accepted rStation papers 434, 480, 146 and 48 (version 2), and Hochman’s inverse theorem.",
+          "statement": "Condition two independent Syracuse histories on producing the same residue modulo 3<sup><i>n</i></sup>. Guess the length of their common initial word from the lowest <i>h</i> ternary digits. As <i>h</i> → ∞ with <i>n</i> ≥ <i>h</i>, the best single guess succeeds with probability asymptotic to <i>s</i><sub>*</sub><i>h</i>/<i>n</i> for a constant strictly between zero and one. Full observation leaves a positive finite limiting entropy. With full observation and <i>d</i> guesses, the optimal miss probability decays exponentially. The lower limit of its <i>d</i>th root, taking the infimum over <i>n</i> ≥ <i>d</i> first, exceeds 0.95264249.",
+          "new": "The limiting posterior around the true split, uniform list estimates and a strict separation from the experiment with uniform noise after the split.",
+          "rests": "Avitia’s rStation papers 434 and 480, Weaver’s paper 146, Weaver and Wren’s paper 48 v2, Hochman’s entropy theorem and the spacing argument of Paper 9. Paper 8 gives another route to a multiplicity estimate.",
           "paper": 14,
           "lean": {
             "kind": "no",
@@ -147,7 +160,9 @@
       "theorems": [
         {
           "id": "ancestor-gain",
-          "statement": "Follow every odd start up to <i>Y</i> until it first exceeds <i>Y</i>, and at each exit keep the largest gain divided by the exit value. The total tends to a 3-adic constant between 0.1455 and 0.1530 plus one term for each family of divergent orbits. Comparing the lists at two scales isolates those families: for a doubled scale the difference tends to zero along some sequence of bounds exactly when every orbit is bounded.",
+          "statement": "Follow each positive odd start up to <i>Y</i> to its first odd value <i>y</i> above <i>Y</i>, omitting starts with no exit. At each exit keep the largest value of 3<sup><i>k</i></sup>/(2<sup><i>s</i></sup><i>y</i>), where <i>k</i> counts odd steps and <i>s</i> counts halvings. The sum tends to a constant between 0.1455 and 0.1530 plus one positive weight per unbounded component. Split each weight at cap <i>Y</i> into two equal parts and sort. The sum of absolute differences from the sorted list at cap 2<i>Y</i>, padded with zeros, tends to zero along some sequence of growing caps exactly when every positive orbit is bounded.",
+          "new": "The first-exit formula counts each unbounded component once. The comparison at two caps removes the common contribution from short paths.",
+          "rests": "The binary parity correspondence and a positive-path count proved in §4. The numerical interval uses the rational computation in §7.3. Stronger external image bounds used for moments are unnecessary for this test.",
           "paper": 9,
           "lean": {
             "kind": "no",
@@ -156,7 +171,8 @@
         },
         {
           "id": "shared-exits",
-          "statement": "Follow every odd start up to a cap <i>Y</i> to the first odd value above <i>Y</i>; the starts with the same exit form its tree. A tree holding a share <i>a</i> of all odd starts, with <i>a</i> well above <i>Y</i><sup>−0.055</sup>, holds a share of order at least <i>a</i>/(1 + log(1/<i>a</i>))² of each of two thin classes in the upper half, 5 mod 32 and 21 mod 128. Every positive orbit is bounded if and only if the largest exit the two classes share shrinks to zero along some sequence of caps.",
+          "statement": "Group the positive odd starts up to <i>Y</i> by their first odd exit above <i>Y</i>. For each finite exit let <i>a</i> be its share of all starts and <i>d</i> the smaller of its shares in two samples from (<i>Y</i>/2, <i>Y</i>], one 5 modulo 32 and one 21 modulo 128. Then <i>a</i> is at most a constant times <i>d</i>(1 + log(1/<i>d</i>))² + <i>Y</i><sup>−0.055</sup>, taking the first term as zero at <i>d</i> = 0. Every positive orbit is bounded exactly when the maximum of <i>d</i> over exits tends to zero along some sequence of growing caps.",
+          "new": "A quantitative comparison of each first-exit tree with two fixed samples, and the boundedness test using their overlap.",
           "rests": "The second statement uses Weaver’s first-landing estimate (rStation paper 12, Theorem 14) and the uniform entrance estimate of rStation paper 498 (Theorem 3).",
           "paper": 10,
           "lean": {
@@ -166,8 +182,9 @@
         },
         {
           "id": "two-clocks",
-          "statement": "Choose two odd numbers at random in (<i>Y</i>/2, <i>Y</i>], one in 5 mod 32 and the other in 21 mod 128, and follow each to its first odd value above <i>Y</i>. Ask that the two exits agree, that the two trajectories took the same number of odd steps and the same number of halvings, and that there were at least 4 log<sub>2</sub> <i>Y</i> odd steps. The probability of this, multiplied by √(log<sub>2</sub> <i>Y</i>), has a limit. The limit is a sum over the unbounded components of the Collatz graph, each term comparable to the square of that component’s density, so it is zero exactly when every positive orbit is bounded. The same holds for the 3<i>x</i>+<i>d</i> maps, with <i>d</i> positive and prime to 6, separately in each coset of the subgroup generated by 2 and 3 modulo <i>d</i>.",
-          "rests": "Theorem 6 and Lemma 7 of Weaver and Wren’s accepted rStation paper 48 (version 2).",
+          "statement": "Choose two independent uniform starts in (<i>Y</i>/2, <i>Y</i>], one 5 modulo 32 and one 21 modulo 128. Require the same finite first odd exit above <i>Y</i>, the same numbers of odd steps and halvings, and at least 4 log₂ <i>Y</i> odd steps. The probability times √(log₂ <i>Y</i>) tends to a sum over unbounded components, with each term comparable to the square of the component’s density. The limit is zero exactly when every positive orbit is bounded.",
+          "new": "The limit with both clocks matched. For 3<i>x</i> + <i>d</i> with <i>d</i> positive and coprime to 6, this tests boundedness in each coset of the subgroup generated by 2 and 3 among the units modulo <i>d</i>. Choose both starts in the same fixed residue of that coset and require respectively four and six halvings on the first step.",
+          "rests": "Weaver and Wren’s rStation paper 48 v2, including Theorem 6 and the stopped renewal and local estimates in Lemmas 5 and 7.",
           "paper": 11,
           "lean": {
             "kind": "no",
@@ -176,8 +193,9 @@
         },
         {
           "id": "prescribed-entrances",
-          "statement": "Take two odd starts in the upper half of a cap, one in 5 mod 32 and the other in 21 mod 128, that reach the same odd target while staying between it and the cap, the second taking one more odd step and one more halving. The sharp uniform first depths at which this is possible are 5, 24 and 333 for 3<i>x</i>+1, 3<i>x</i>+7 and 3<i>x</i>+23. For ordinary Collatz the least cap-to-target ratio that guarantees depth at most five is 2<sup>27</sup>/81; a sixth step divides it by nine and a seventh leaves it unchanged.",
-          "rests": "First-passage statements from rStation papers 12 (Theorem 14) and 498 (Theorems 2–3).",
+          "statement": "For 3<i>x</i> + <i>d</i>, require two starts in the upper half of a cap with four and six halvings on the first step. They reach the same positive odd target coprime to 3<i>d</i>, all earlier odd values lying above the target and within the cap. The second takes one extra odd step and one extra halving. With the compatible residue classes prescribed in §A3 and the cap sufficiently large relative to the target, the sharp uniform bounds on the first path’s odd steps are 5, 24 and 333 for <i>d</i> = 1, 7 and 23 respectively.",
+          "new": "For ordinary Collatz the least sufficient cap-to-target ratio is 2<sup>27</sup>/81 at depth five and 2<sup>27</sup>/729 at both six and seven. The paper also gives general compatibility tests.",
+          "rests": "The depth and ratio results use the paper’s congruence and interval arguments with finite checks. The separate first-exit applications use rStation papers 12 and 498.",
           "paper": 12,
           "lean": {
             "kind": "no",
@@ -210,8 +228,8 @@
           "id": "one-bit",
           "result": "one-bit",
           "lean": {
-            "kind": "no",
-            "note": "Computer-assisted. Lean checks parts of the supporting argument; see the card’s sources."
+            "kind": "part",
+            "note": "Lean checks the erasure certificate at date 70 (<code>Erase70.lean</code>). The finite theorem itself is computer-assisted."
           }
         }
       ]
