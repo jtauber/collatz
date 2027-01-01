@@ -1,0 +1,60 @@
+--- a/collaboration/split-paper/manuscript.md
++++ b/collaboration/split-paper/manuscript.md
+@@ -1221,6 +1221,57 @@
+
+ Appendix D checks the decision rule and mutual information at all cuts through depth five.
+
++### 11. What failure of the matching estimate would require
++
++Let $U$ denote Haar probability conditioned on the units. Keep $a,q$ from §9 and put
++$$
++ C_l(x)=\min_{|w|=l,\ x\in I_w} S(w),\qquad
++ s_l^*=al+\frac{3}{2q}\log_2(l+1),\qquad X_l=C_l-s_l^* ,
++$$
++where $S(w)$ is the sum of the letters. There is no restriction on the terminal point. Since $\alpha=2a-2\kappa$ and $\Gamma=3/q$, we have $B_l=2s_l^*-2\kappa l$.
++
++**Proposition IV.6.** The uniform exponential upper tail for $R_{i,l}-B_l$ under the rows of (IV.24) is equivalent to a uniform exponential upper tail for $X_l$ under $U$. It suffices to test the row with $i=r=0$ at every $l$.
++
++In the notation of §7, retaining the sampled prefix and then a cheapest suffix gives
++$$
++ R_{i,l}(X)-B_l\le \log_2 H_i(X)+\log_2 Z_i+2X_l(Y).
++$$
++The first two terms have exponential upper tails by §7. A cost bound under $U$ transfers to $Y$ by Hölder. Conversely, for $i=r=0$ the end of the opening paragraph of “Extending rows” in Part III gives $G_l\ge b\,1_{\mathbb Z_3^\times}$ for some $b>0$. Since the row masses $b_l$ are bounded, the density $Q_0=G_l/b_l$ is bounded below on units. Hence an upper tail bound on this row gives one under $U$ for $-\log_2 t_l-B_l$. Put
++$$
++ U_l(v,x)=\sum_{|w|=l,\ x\in I_w}2^{-v(S(w)-s_l^*)}.
++$$
++For $q<v<2$ we have $2^{B_l}t_l=U_l(2)\le 2^{-(2-v)X_l} U_l(v)$. The upper tail of $\log_2 U_l(v)$ is exponentially small by (IV.27). This proves the equivalence.
++
++**High thresholds with little change in probability.** Couple all costs by using successive trits of one Haar unit. We have $1\le C_{l+1}-C_l\le4$. Truncation gives the lower bound. If a cheapest word ends at a nonunit $y$, raising its last letter by two leaves the unit $4y+1$. From a unit we can append a letter of cost at most two. This also proves finiteness by induction. Consequently $|X_{l+1}-X_l|\le3$.
++
++Write $P_l(z)=U(X_l\ge z)$ and $S_l(z)=\mathbb E_U(X_l-z)_+$. If the matching bound fails, then for every small $u>0$ there are arbitrarily large $n,z$ with
++$$
++ e^{uz}S_n(z)=\max_{1\le l\le n,\ v\ge0}e^{uv} S_l(v)>0,
++ \qquad p=P_n(z)=u S_n(z)=U(X_n>z).
++$$
++Indeed the running maximum over depths through $n$ is unbounded since $S_l(v)\ge P_l(v+1)$. Choose the arbitrarily large dates $n$ when it sets a strict new record. The maximising depth must then be $n$. At an interior maximum the one-sided derivatives give $P_n(z)\le uS_n(z)\le U(X_n>z)$. Even at zero the right derivative gives $S_n(0)\le1/u$ if maximal. Thus bounded thresholds give bounded maxima.
++
++At such a maximum the conditional mean excess is exactly $1/u$. Also, for $0<2h\le z$,
++$$
++ P_n(z-h)-P_n(z+h)
++ \le p\,\frac{e^{2uh}+e^{-2uh}-2}{uh}.
++$$
++Indeed the integral of $P_n$ from $z-2h$ to $z$ is at least $h(P_n(z-h)+p)$ and at most $(e^{2uh}-1)S_n(z)$. The integral from $z$ to $z+2h$ is at most $h(p+P_n(z+h))$ and at least $(1-e^{-2uh})S_n(z)$.
++
++For each depth-$l$ cell let $J_l$ be six minus the sum of its three cost increases on extending the cell by one trit. For $1\le k\le\min(n-1,z/16)$ with $uk$ sufficiently small,
++$$
++ \frac{\sum_{l=n-k}^{n-1}\mathbb E_U[J_l 1_{\{X_l\ge z\}}]}
++      {\sum_{l=n-k}^{n-1} P_l(z)}
++ \le 6-3a-\frac{9}{2qk}\log_2\frac{n+1}{n-k+1}+O(uk).
++$$
++In fact the preceding estimate at $h=8k$ and the bounded increments give $P_l(z)=p+O(ukp)$ and $U(|X_l-z|\le3)=O(ukp)$ on the block. The change in $S_l(z)$ equals $\mathbb E_U[(X_{l+1}-X_l)1_{\{X_l\ge z\}}]$ up to $O(ukp)$, since the positive part is linear away from a crossing. Sum these changes, use $S_n(z)\ge S_{n-k}(z)$ and condition on the first $l$ trits. The conditional mean cost increase is $2-J_l/3$. Replacing the probability weights on the bounded threshold increments by equal weights costs $O(uk)$ after normalization, giving the displayed sign and coefficient.
++
++Here is a sufficient test. Fix $K\ge1$, $0<\delta<1$, $\epsilon>0$ and $A<\infty$. At all sufficiently large $n,z$ with $P_n(z)>0$, suppose that
++$$
++ S_n(z)>A P_n(z),\qquad P_n(z-8K)-P_n(z+8K)\le\delta P_n(z)
++$$
++together imply that for some $1\le k\le K$ the block average exceeds the displayed main term by at least $\epsilon$. Then the matching bound holds. The second hypothesis makes each block average well defined. It gives $P_n(z+8K)\ge(1-\delta)P_n(z)>0$. Since $|X_l-X_n|\le3K$ for $n-K\le l\le n$, all the block denominators are positive. To prove the test, observe that a maximum with $u$ sufficiently small would meet both hypotheses and violate the conclusion for every such $k$. The test still includes the case where the tail probability is close to one. We have no proof of the required margin.
++
+ ## Open questions
+
+ For collisions, what is the exact exponential rate of the optimal list error in Part III? Does the $d$th root of $E_{\lceil Ad\rceil,d}$ converge for a sufficiently large fixed $A$ as in (III.19)? For partial observations, does the evidence also have a uniform exponential upper tail above $B_l=\alpha l+\Gamma\log_2(l+1)$? (IV.24) controls the lower tail only. A matching bound would determine the logarithmic terms in (IV.25) and (IV.26) up to the stated errors.

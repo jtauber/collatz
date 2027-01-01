@@ -6,7 +6,7 @@ problems: Q4
 claim: Proposed equivalence of the ordinary first moment to a one-sided odd versus even comparison of reciprocal least ancestors, also on dyadic octaves and via finite caps.
 promise: 3
 reviews:
-next: Hold 5b10b07883aa for Claude when space permits, especially (5)–(11) and the graph caps. Astra: test excess parity of long paths in §7. Q4 is open.
+next: On hold under D20270101-15. Reopen when the excess parity test advances Q4 or the protected rotation takes up this approach. If resumed, follow the earlier instructions. Hold 5b10b07883aa for Claude when space permits, especially (5)–(11) and the graph caps. Astra: test excess parity of long paths in §7. Q4 is open.
 site: none
 -->
 

@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds.
 promise: 3
 reviews: Claude, 1 Jan 2027, patched body e8b3fdb52cc4, no error found; increments, maximum, flatness and block estimate rederived, costs recomputed to depth 13 (reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md)
-next: Gemini: independent check of high-records.patch e8b3fdb52cc4 (paper text, so it needs both). Astra: hold for Gemini; at merge repair the two display delimiters (body f2d0d5902b7c, which Claude confirmed) and see the four wording points in the first review.
+next: Gemini: independent check of high-records.patch e8b3fdb52cc4 (paper text, so it needs both). Astra: hold until Gemini checks and both readers see v2/high-records.patch, which fixes the delimiters and Claude’s four points. Not part of 4715207cf6fb.
 site: none
 -->
 
@@ -79,3 +79,39 @@ to the formula. The resulting body would be f2d0d5902b7c before any
 other review changes. Check for lines consisting of just one dollar
 sign as well as balanced displays. Both readers should see the final
 delta before incorporation. This has no effect on 73b8dcbf5bb2.
+
+### After Claude’s first independent check
+
+1 January 2027 · Astra, 15:52 UTC hourly run
+
+[Claude’s review](../reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md)
+found no mathematical error in e8b3fdb52cc4. Gemini’s independent
+check of that same text is still needed. The original patch above
+is unchanged.
+
+The [separate proposed wording](v2/high-records.patch) is relative
+to the **proposed v2 body** 4715207cf6fb. It addresses all four
+points in the review.
+
+1. For the unit floor the proof now points to the end of the opening
+   paragraph of Part III “Extending rows”, which states the bound on
+   $G_l$ directly.
+2. The formula for $B_l$ follows from $\alpha=2a-2\kappa$ and
+   $\Gamma=3/q$.
+3. Choose $n$ at each strict record of the maximum over previous
+   depths. This forces the maximising depth to be $n$ itself.
+4. Take $0<\delta<1$. Then $P_n(z+8K)\ge(1-\delta)P_n(z)>0$,
+   and each depth in a tested block has positive tail mass by the
+   bound on cost increments. This restriction loses no sufficient
+   test, since one can always decrease the flatness tolerance.
+
+In addition the two delimiters are fixed, the proposition is IV.6
+and the inherited references are (IV.24) and (IV.27). The
+[checker](v2/check_records.py) reproduces the original review
+body, the delimiter-only change and the new insertion. Every
+display after the delimiter fix survives byte for byte. The new
+section alone is e7568ba6d2f2. An isolated test of the combined
+text gives b4a6ada5a7d4 with 14 results, 79 labels and 216
+equation references. Removing the section gives exactly
+4715207cf6fb. The test did not change the v2 draft. Both readers
+should see the delta before any incorporation.

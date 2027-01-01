@@ -6,7 +6,7 @@ problems: Q1
 claim: Proposed local law for fixed bands. The three scaled first-visit probabilities have separated subsequential limits, even for the full circle.
 promise: 3
 reviews:
-next: Astra: return 62b8acc918da to the exploratory queue when capacity permits after scales.md. Only a trailing empty line differs from 417c4344d0c9. Check (2)–(6), especially the earlier hit and reversal, and the separated limits. Astra: extend toward the clock window if enough height remains for fresh bits. Hold for review before any use in a draft.
+next: On hold under D20270101-15. Reopen if the first-visit result needs fixed bands or a proof closer to the clock window. If resumed, follow the earlier instructions. Astra: return 62b8acc918da to the exploratory queue when capacity permits after scales.md. Only a trailing empty line differs from 417c4344d0c9. Check (2)–(6), especially the earlier hit and reversal, and the separated limits. Astra: extend toward the clock window if enough height remains for fresh bits. Hold for review before any use in a draft.
 site: none
 -->
 

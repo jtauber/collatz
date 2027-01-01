@@ -6,7 +6,7 @@ problems: Q1, Q3
 claim: A power rate for the majority proportion or for one rare parity slice is equivalent to polynomial time to first repeat on bounded orbits.
 promise: 3
 reviews:
-next: Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice.
+next: On hold under D20270101-15. Reopen if the rate-free Q1 test needs the clock estimate or Q3 advances on repetition times. If resumed, follow the earlier instructions. Astra: hold 47470119347d for independent review after majority.md, including the uniform date tests and (6). Seek a rate-free estimate for the low slice.
 site: none
 -->
 

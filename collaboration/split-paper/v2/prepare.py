@@ -1,5 +1,7 @@
-"""Reproduce the 533 v1 presentation diff without touching the working text."""
+"""Reproduce the Paper 14 revision or print a preview without editing 533 v1."""
 import argparse
+from collections import Counter
+import runpy
 import difflib
 from hashlib import sha256
 from pathlib import Path
@@ -86,7 +88,7 @@ def revised(original):
     assert len(labels) == len(set(labels)) == 12 and set(cites) == set(labels)
     assert sorted(re.findall(r"\]\(([^)]+)\)", original)) == sorted(
         p for p in re.findall(r"\]\(([^)]+)\)", out) if p not in ("v2/transition.svg","https://doi.org/10.5281/zenodo.25128829"))
-    print(f"{len(tags)} tags, {len(refs)} equation references, {len(labels)} results")
+    print(f"{len(tags)} tags, {len(refs)} equation references, {len(labels)} results", file=sys.stderr)
     return out
 
 
@@ -156,13 +158,36 @@ def integrated(base):
     refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", out)
     assert len(set(labels)) == len(labels) == 79 and set(refs) <= set(labels)
     assert out.count("$$") % 2 == 0 and all(l.count("$") % 2 == 0 for l in out.splitlines())
-    print(f"with comparison {digest(out)}, {len(labels)} tags, {len(refs)} equation references")
+    print(f"with comparison {digest(out)}, {len(labels)} tags, {len(refs)} equation references", file=sys.stderr)
     return out
+
+
+def check_inheritance(original, full):
+    """Check the final text, including the two new equations, after renumbering."""
+    def formulas(text):
+        parts = re.findall(r"\$\$.*?\$\$|(?<!\\)\$.*?(?<!\\)\$", text, re.S)
+        return Counter(re.sub(r"\\tag\{[IV]+\.", r"\\tag{", v) for v in parts)
+    missing = formulas(original) - formulas(full)
+    assert not missing, list(missing)[:3]
+    links = lambda text: Counter(re.findall(r"\]\(([^)]+)\)", text))
+    assert not links(original) - links(full)
+    result = r"(?:Theorem|Proposition) [IV]+\.\d+[a-z]?"
+    labels = re.findall(r"\*\*(" + result + ")", full)
+    assert len(labels) == len(set(labels)) == 13 and "Proposition III.2a" in labels
+    assert set(re.findall(result, full)) == set(labels)
+    assert not re.search(r"^\s*\$\s*$", full, re.M)
+    check = runpy.run_path(str(PAPER.parents[1]/"paper/submission/check_self_refs.py"))
+    issues = check["findings"](full, check["accepted"]())
+    assert not issues, issues
+    print(f"all inherited formulas and links retained, {len(labels)} results, self-citations clear", file=sys.stderr)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="replace only the v2 patch and plot")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--show", choices=("manuscript", "abstract"),
+                       help="send only this exact text to standard output after verification")
+    modes.add_argument("--write", action="store_true", help="replace only the v2 patch and plot")
     args = parser.parse_args()
     source = (PAPER/"manuscript.md").read_text()
     abstract = (PAPER/"abstract.md").read_text()
@@ -180,12 +205,15 @@ def main():
                 +abstract.strip()+"\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.\n")
     assert len(metadata.split()) <= 300
     full = integrated(new)
+    check_inheritance(original, full)
     changes = patch("manuscript.md",source,source[:-len(original)]+full) + patch("abstract.md",abstract,metadata)
     for name, content in [("draft.patch", changes), ("transition.svg",plot())]:
         if args.write:
             (HERE/name).write_text(content)
         assert (HERE/name).read_text() == content
-    print(f"before comparison {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}")
+    print(f"before comparison {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}", file=sys.stderr)
+    if args.show:
+        sys.stdout.write(full if args.show == "manuscript" else metadata)
 
 
 if __name__ == "__main__":

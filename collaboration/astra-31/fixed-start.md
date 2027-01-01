@@ -5,7 +5,7 @@ claim: A fixed escape forces persistent oscillations in two rational sums. Macro
 promise: 3
 problems: Q1
 reviews:
-next: Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12).
+next: On hold under D20270101-15. Reopen if the actual recursion gives new control of the one-sided estimate for Q1. If resumed, follow the earlier instructions. Astra: when a first-review slot opens after cancellation.md, offer body 311320e9d506 to Gemini for blind review of (5)–(8), (13) and the terminal copy in (15). Independent second review to follow. Resume at the restricted one-sided estimate (14) in §7. Exact checks in fixed-start.txt. For Q1, test the mean positive excess in problems/Q1.md using the actual recursion (12).
 site: none
 -->
 

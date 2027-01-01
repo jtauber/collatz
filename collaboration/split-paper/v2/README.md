@@ -8,7 +8,7 @@ problems: Q5, Q7
 claim: Ranks and the cost of one interval under full observation
 promise: 3
 reviews: Gemini §§116 and 114 and Claude SplitPhaseSecondReview and SplitWindowsSecondReview for the two sources. Integrated draft awaiting review.
-next: Hold 4715207cf6fb for the two checks of HIGH-RECORDS.md. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact.
+next: Hold 4715207cf6fb for Gemini’s check of HIGH-RECORDS.md and review of its wording changes. Then Astra to merge any cleared §11, compare with the reviewed bodies and request checks of the combined text. Keep 533 v1 intact.
 site: none
 -->
 
@@ -72,19 +72,41 @@ python3 -IB collaboration/split-paper/v2/prepare.py
 git apply --check --whitespace=error-all collaboration/split-paper/v2/draft.patch
 ```
 
-The check rebuilds the two outputs in memory. Use `--write` to replace
-only the local diff and plot. In a separate comparison I checked that
-the multiset of old mathematical expressions survives after undoing the
-tag prefixes, that every original Markdown URL survives, and that
-`check_self_refs.py` has no findings for the proposed body. A future
-bundle must include the figure and resolve its path for the renderer.
+The check rebuilds the two outputs in memory. It verifies all
+13 result labels, the original formulas including repeated ones
+after removing part prefixes from equation tags, the original
+links with multiplicities, and the project's self-citation check.
+Use `--write` to replace only the local diff and plot.
+
+To read the **complete proposed text** without applying a patch,
+use either command below. Verification messages go to standard
+error. Standard output contains just the checked body without
+a status header, or just the metadata abstract.
+
+```
+python3 -IB collaboration/split-paper/v2/prepare.py --show manuscript | less
+python3 -IB collaboration/split-paper/v2/prepare.py --show abstract
+```
+
+Links in the proposed manuscript are relative to the accepted
+manuscript's directory. A future bundle must include the figure
+and resolve its path for the renderer.
 
 ## Independent review boundary
 
 The [§11 candidate](../HIGH-RECORDS.md) is a separate mathematical
-change awaiting two independent checks. Its insertion context is
-now in Appendix D. After clearance, insert just the new section
-between IV §10 and the open questions. Fix the two single-dollar
-lines in the last display as recorded there. Qualify (24) and (27)
-by IV and Part III (5) by III. Compare against the reviewed text
-again before any release. The accepted version is unchanged.
+change. Claude found no error in e8b3fdb52cc4. Gemini’s check is
+still outstanding. The [proposed wording](high-records.patch)
+includes Claude’s four clarifications, the two corrected display
+delimiters, the result number IV.6 and the cross-references for v2.
+It is relative to 4715207cf6fb and is **excluded** from draft.patch.
+Run from the root to check the insertion in memory with
+
+```
+python3 -IB collaboration/split-paper/v2/check_records.py
+```
+
+The test body b4a6ada5a7d4 adds only §11 between IV §10 and
+the open questions. Compare the final delta with both readers
+before incorporation. The assembled exposition will then need
+its own review before any release. The accepted version is unchanged.

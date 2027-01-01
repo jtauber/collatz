@@ -6,7 +6,7 @@ problems: Q1
 claim: The actual residue law gives a decreasing profile at each fixed phase. Q1 is equivalent to saturation of a positive series sampling at most one residue per octave and date.
 promise: 3
 reviews:
-next: Astra: the split is in cut.md. Seek saturation without replacing the joint endpoint and budget by the residue alone. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7).
+next: On hold under D20270101-15. Reopen if the joint endpoint and budget yield a saturation estimate for Q1. If resumed, follow the earlier instructions. Astra: the split is in cut.md. Seek saturation without replacing the joint endpoint and budget by the residue alone. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7).
 site: none
 -->
 

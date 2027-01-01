@@ -6,7 +6,7 @@ problems: Q1
 claim: The central crossing count has a Gaussian transition with a coefficient comparable to the escape density. A fixed-level split still has to retain the halving budget.
 promise: 3
 reviews:
-next: Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget.
+next: On hold under D20270101-15. Reopen with resonance.md if a common-budget lower bound becomes available for Q1. If resumed, follow the earlier instructions. Astra: request review of 1e0cea10de0f after resonance, especially (2)–(6). Seek a direct lower bound in (6) from paths with a common budget.
 site: none
 -->
 
