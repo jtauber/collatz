@@ -135,6 +135,17 @@ the number of moves tending to zero with that exponent. Keep the
 on the conditional mean excess. Absolute stabilization of the
 normalized masses loses precision on high-cost cells.
 
+### Ties and the direction of a cost change
+
+[First-letter savings](../SplitBoundary/savings.md) record exactly
+how the ordinary lift score changes under the first permissible
+unit letter. At a high record a sufficient directional bias in
+the cost drop from $x$ to $2x+1$ would force too much saving.
+A symmetric difference law cannot give this bias. Keep the
+clipped sum (6), including the other direction of travel along
+the unit choices, if the single comparison fails. The relative
+oscillation estimate (10) holds without any record assumption.
+
 ## Results others could use
 
 **First candidate.** [Paper 11, Theorem A](../two-clock-paper/manuscript.md)

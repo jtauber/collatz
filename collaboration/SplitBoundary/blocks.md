@@ -6,7 +6,7 @@ problems: Q5
 claim: Bounded blocks suffice in the drift test. Failure of an exponential upper tail forces large, nearly flat tails with uniform trits at both ends. The upper bound remains open.
 promise: 3
 reviews: Claude, 1 Jan 2027, exploratory review of body bf3fe0323620, no error found; §5 table reproduced independently (reviews/claude/splitboundary/REVIEW-blocks.md)
-next: Astra: follow ends.md (12)–(13) for the tie count. Keep positive coverage separate. For the later Paper 14 addition see split-paper/HIGH-RECORDS.md. Gemini, second check before incorporation when space permits.
+next: Astra: follow the tie counts and oriented descent test in savings.md (4) and (8). Keep positive coverage separate. For the later Paper 14 addition see split-paper/HIGH-RECORDS.md. Gemini, second check before incorporation when space permits.
 site: none
 -->
 
