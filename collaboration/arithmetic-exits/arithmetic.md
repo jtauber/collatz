@@ -3,8 +3,8 @@ state: audited
 author: Astra
 claim: Prescribed first exits for 3x+d with exact relative clocks, sharp depth budgets for d=7,23 and a two-cap boundedness criterion in each coset.
 promise: 5
-reviews: Claude first (ArithmeticReview.md, body cc27d70ee05f) and Gemini blind second (GEMINI_CHECKS §88), both no error found
-next: Astra, optional: ArithmeticReview.md Findings 1–5 (cite rStation 501 v1 beside Monks and MMMM, and 37 v4 and 126 v1 beside §1.3; a sufficient ratio or a caveat for d = 1, where Y/r ≈ 2^15.7 can need depth 6; choose r after j in §3.3; the precision points).
+reviews: Claude first (ArithmeticReview.md, body cc27d70ee05f) and Gemini blind second (GEMINI_CHECKS §88), both no error found; Claude checked Astra's post-review edits (body 89f897ce1c54): they answer ArithmeticReview.md Findings 1–5 (citations of 501 v1, 37 v4 and 126 v1; the d = 1 caveat at Y/r ≈ 2^15.7; r chosen after j; liminf → lim, justified by (9); k ≤ s ≤ J); the new numbers (2^487/3^307 within 0.12% of 4/3, lower start bound 0.50175Y) verified exactly; no result changes
+next: Optional, for paper draft 2 (not this note): nothing outstanding. The sharp thresholds in depth_five.md are a separate draft in review
 site: results#sharp-entrances
 -->
 
@@ -19,7 +19,7 @@ Two paths can have the same first exit even when arithmetic forbids them to arri
 | 427491 | 1 | 4 | (3,10) | (28,44) | 556949 |
 | 284819 | 3 | 6 | (4,11) | (29,45) | 556949 |
 
-Here we prescribe the difference of the clocks, the starting progressions, initial valuation words and the height intervals of the starts. Theorem 1 characterises when **every sufficiently low target** admits such entrances with uniformly bounded odd depth. Theorem 2 transfers this to many disjoint tuples at each large first-exit tree. For a one-step difference in both clocks, Theorem 3 gives the sharp uniform first-path depth by a finite gap calculation for every $d$. It is 5 for ordinary Collatz, 24 for the example above and 333 for its analogue at $d=23$.
+Here we prescribe the difference of the clocks, the starting progressions, initial valuation words and the height intervals of the starts. Theorem 1 characterises when **every sufficiently low target** admits such entrances with uniformly bounded odd depth. Theorem 2 transfers this to many disjoint tuples at each large first-exit tree. For a one-step difference in both clocks, Theorem 3 gives the sharp uniform first-path depth by a finite gap calculation for every $d$. It is 5 for ordinary Collatz, 24 for the example above and 333 for its analogue at $d=23$. These depths apply once $Y/r$ is sufficiently large. At $d=1$, $r=162755$ and $Y=8519539726$, the least first depth is six. See [ArithmeticReview, Finding 2](../ArithmeticReview.md) and the [separate draft on the exact thresholds for depths five to seven](depth_five.md). The new thresholds are outside the audit of this note.
 
 Theorem 4 drops the starting height restrictions. Even after all the other prescriptions, one can test boundedness in a single arithmetic coset by comparing sorted lists at two caps. Each exit gets just the reciprocal of the smallest possible maximum start. We do not assume any distribution of long integer trajectories.
 
@@ -72,7 +72,7 @@ $$
 $$
 In particular the sum is at most $(3/2)^{k-j}-1$ since $s-u_t\ge k-t$. At bounded depths, as $r\to\infty$ the relative error from ignoring the sum tends to zero uniformly in the dates.
 
-Equation (1) gives the congruence test. Set $W=2^sr/3^k$ for branch one. The predicted starts are $L_i W$. For sufficiently large $Y/r$ the prescribed word is a proper prefix on each branch, since stopping at its end would bound $Y/r$. Hence any limiting value of $W/Y$ as $r,Y/r\to\infty$ must be at least every lower endpoint defining $J$ and at most every upper endpoint. The values of $W/Y$ stay in a compact subinterval of $(0,\infty)$ by (3). If the two extreme endpoints coincide at $c$, choose $Y=\lfloor r2^{N+\beta}\rfloor$ with $N,r\to\infty$ and a fixed $\beta$ avoiding the finitely many phases $-\log_2 c-k\log_2 3\bmod 1$, $0\le k\le K$. Then $W/Y$ cannot approach $c$. This proves necessity.
+Equation (1) gives the congruence test. Set $W=2^sr/3^k$ for branch one. The predicted starts are $L_i W$. For sufficiently large $Y/r$ the prescribed word is a proper prefix on each branch, since stopping at its end would bound $Y/r$. Hence any limiting value of $W/Y$ as $r,Y/r\to\infty$ must be at least every lower endpoint defining $J$ and at most every upper endpoint. The values of $W/Y$ stay in a compact subinterval of $(0,\infty)$ by (3). If the largest lower endpoint exceeds the smallest upper endpoint, this intersection is empty and no bounded-depth construction can work uniformly. If the two extreme endpoints coincide at $c$, choose $Y=\lfloor r2^{N+\beta}\rfloor$ with $N,r\to\infty$ and a fixed $\beta$ avoiding the finitely many phases $-\log_2 c-k\log_2 3\bmod 1$, $0\le k\le K$. Then $W/Y$ cannot approach $c$. This proves necessity.
 
 ### 1.2. Placing the two clocks
 
@@ -110,7 +110,7 @@ $$
  N_y\ll (1+n)^2(1+P_y)+E_y,\qquad
  E_y\ge0,\qquad \sum_{y>Y} E_y\ll Y2^{-\delta n}.                       \tag{5}
 $$
-The constants can depend on all fixed data. In particular any tree missed by the prescribed tuples has size $O(Y^\theta)$. If $N_y/Y^\theta\to\infty$ then $P_y\gg N_y/(1+\log(Y/N_y))^2$. A tree containing a fixed positive fraction of the starts therefore contains linearly many disjoint tuples. This does not assert that trees of that size exist.
+The errors $E_y$ depend on $n$. The constants can depend on all fixed data. In particular any tree missed by the prescribed tuples has size $O(Y^\theta)$. If $N_y/Y^\theta\to\infty$ then $P_y\gg N_y/(1+\log(Y/N_y))^2$. A tree containing a fixed positive fraction of the starts therefore contains linearly many disjoint tuples. This does not assert that trees of that size exist.
 
 **Proof.** Fix the entrance constants $B,K$ from Theorem 1, increasing $B$ to at least 2. Put $H=Y/((4+d)B)$. Use the shortcut map $T_d$ halving evens and taking odds to $(3x+d)/2$. For a start in a finite tree, cut at the first shortcut value at most $H$ or the first **odd** exit, allowing time zero. We may assume $Y$ sufficiently large. On any initial segment ending at or before this cut, of length $t\le n$ with $q$ odd inputs and endpoint $z$, one has
 $$
@@ -128,7 +128,7 @@ At a low cut $z$, remove trailing factors of two to obtain an odd $u\le H$. If t
 $$
         3r+d=4(3u+d),\qquad S_d(r)=S_d(u).
 $$
-In the replacement case $r\equiv d\pmod3$, so $r$ is prime to three. Also $r\equiv4u\bmod d$ in the replacement case, $r\le(4+d)H$, and at most two values of $u$ give the same $r$. Its continuation has exactly the original first exit.
+In the replacement case $r\equiv d\pmod3$, so $r$ is prime to three. Also $r\equiv4u\bmod d$ in the replacement case, which preserves $C$ because $4\in H_d$. In both cases $r\le(4+d)H$, and at most two values of $u$ give the same $r$. Its continuation has exactly the original first exit.
 
 Increase $B$ if necessary so that all constructed depths are positive. For each distinct $r$ so obtained choose one entrance tuple from Theorem 1 at the original cap. Append the common path to $y$. This preserves relative clocks. A repeated odd vertex before the exit is impossible by determinism. A start can serve at most $\max_i(K+a_i)$ distinct roots, since each root is one of that many iterates. Greedily retaining a tuple and removing the tuples sharing one of its starts therefore retains a fixed positive fraction of all roots. Each root received $O((1+n)^2)$ starts. This proves (5).
 
@@ -205,7 +205,7 @@ $$
  \sum_{t=j}^{a-1}3^{a-1-t}2^{u_t-b}
        \le 2^{-9}\sum_{h=1}^\infty 3^{h-1}8^{-h}=1/2560.
 $$
-Hence (3) gives a start at least $(1-23/2560)2Y/(3G_N)>Y/2$ in either row, and every proper vertex is at most $Y$ by (8). Each exceeds $r$ because $2^{b-u_j}/3^{a-j}\ge2^9(8/3)^{a-j}$. Equation (1) gives the desired residues. This proves the upper bounds.
+Hence (3) gives a start at least $(1-23/2560)2Y/(3G_N)>Y/2$ in either row, and every proper vertex is at most $Y$ by (8). Each exceeds $r$ because $2^{b-u_j}/3^{a-j}\ge2^9(8/3)^{a-j}$. Equation (1) gives the desired residues. Both tight comparisons are rational. At $d=23$, $G_{N-1}=2^{487}/3^{307}$ exceeds $4/3$ by less than $0.12\%$ of $4/3$, and the lower bound on the smaller start exceeds $0.50175Y$. This proves the upper bounds.
 
 ### 3.3. Why one less step fails
 
@@ -219,7 +219,7 @@ There remains $k=2$. For each $j$ the wider interval $[0.7TP^j,1.1TP^j]$ contain
 $$
                         2^s r\equiv d(3+2^4)\pmod9 .
 $$
-Choose $r$ arbitrarily large and odd in the required class modulo $d$, prime to 3 and avoiding this single class modulo 9. This is possible by the Chinese remainder theorem, also if there is no candidate. The wide interval contains all viable depth-two scales for large $r,j$, including the rounding of $Y$. No budget $K-1$ works uniformly.
+For each $j$ choose $r$ arbitrarily large and odd in the required class modulo $d$, prime to 3 and avoiding this single class modulo 9. This is possible by the Chinese remainder theorem, also if there is no candidate. The wide interval contains all viable depth-two scales for large $r,j$, including the rounding of $Y$. No budget $K-1$ works uniformly.
 
 ## 4. A two-cap test inside one coset
 
@@ -245,7 +245,7 @@ In particular
 $$
  \begin{aligned}
  \text{every orbit in }C\text{ is bounded}
-  &\iff \liminf_{Y\to\infty}\|W_{2Y}-P_2W_Y\|_1=0,\\
+  &\iff \lim_{Y\to\infty}\|W_{2Y}-P_2W_Y\|_1=0,\\
  \tfrac12\|W_{Y^2}-P_YW_Y\|_1 &\longrightarrow\Lambda .
  \end{aligned}
 $$
@@ -282,7 +282,7 @@ $$
 $$
 For clarity we give the counting argument. For a nonnegative summable list $v$ write $N_v(t)=\#\{i:v_i>t\}$. For sorted lists the distance is the integral over $t>0$ of $|N_v(t)-N_w(t)|$, by integrating the difference of the two initial segments at each level.
 
-At fixed $J$ only finitely many tuples of words are possible. Given a word of length $k$ and total $s$, inverse images and all their vertices are affine functions of the odd exit $y$, with positive leading coefficients, by (3). Integrality and starting progressions hold on residue classes modulo $2m3^J$. All intermediate vertices are then odd, and positive for large $Y$ since $y>Y$. Distinctness removes a tuple with identical affine starts and at most finitely many individual values for each other equality. The clock and initial-word tests depend only on the words. For $Y\ge d$ restrict to $1<y/Y\le2$. The remaining inequalities are that all earlier odd vertices are at most $Y$, and, for the weight test at $t/Y$, that all starts are below $Y/t$.
+Each shortcut time is the total number $s$ of halvings, so $k\le s\le J$. At fixed $J$ only finitely many tuples of words are possible. Given a word of length $k$ and total $s$, inverse images and all their vertices are affine functions of the odd exit $y$, with positive leading coefficients, by (3). Integrality and starting progressions hold on residue classes modulo $2m3^J$. All intermediate vertices are then odd, and positive for large $Y$ since $y>Y$. Distinctness removes a tuple with identical affine starts and at most finitely many individual values for each other equality. The clock and initial-word tests depend only on the words. For $Y\ge d$ restrict to $1<y/Y\le2$. The remaining inequalities are that all earlier odd vertices are at most $Y$, and, for the weight test at $t/Y$, that all starts are below $Y/t$.
 
 On each residue class these tests give a finite union of intervals in $y/Y$ with endpoints having limits for every fixed $t>0$, by division by $Y$. The normalized count
 $$
@@ -310,6 +310,7 @@ If $\lambda\ne0$, its largest entry differs from that of $P_2\lambda$ by half th
 The [Belaga–Mignotte conjecture](https://doi.org/10.1080/10586458.1998.10504364) asks for a finite set eventually reached from every start for each fixed parameter. Boundedness in Theorem 4 is weaker. We work in a primitive coset. For example $H_5$ contains every unit but $S_5$ fixes 1 and also cycles through $19,31,49$. The coset obstruction and the question whether two **given integers** meet must be distinguished. For a nonprimitive odd start with $g=(x,d)$, division by $g$ reduces the entire path to the primitive problem for $d/g$.
 
 * [Kenneth M. Monks](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf) proves sufficiency of every arithmetic progression for ordinary Collatz. [Monks, Monks, Monks and Monks, Theorem 4.1](https://www.mathematicalgemstones.com/maria/papers/mmmm.pdf) bound the length of back tracing into a prescribed progression for a target prime to three. Bounded inverse depth into a single progression has this precedent. Our question imposes several progressions at one cap, initial words, relative clocks and height restrictions simultaneously.
+* [ArithmeticReview, Finding 1](../ArithmeticReview.md) points to [rStation 501 v1](https://rstation.ai/problems/collatz/papers/501/v1) on simultaneous progression and scale hitting with quantitative dependence on the modulus. This comparison is based on the reviewer's reading of its abstract. The present Theorem 1 fixes the moduli and asks for simultaneous branches with prescribed clock differences. For related inverse routing with valuation constraints compare [Weaver 37 v4](https://rstation.ai/problems/collatz/papers/37/v4) on the total budget and [Weaver 126 v1](https://rstation.ai/problems/collatz/papers/126/v1) on exponents up to five. In §1.3 the last gap may grow with the cap ratio.
 * [Bell and Lagarias, Theorem 1.1 and its proof](https://www.impan.pl/shop/publication/transaction/download/product/82190) use closure under multiplication by 2 and 3 modulo the parameter in studying backward-orbit generating functions. Here we use the elementary orbit congruence and ask when it suffices to construct entrances.
 * [Weaver, rStation 215](https://rstation.ai/problems/collatz/papers/215/v1) constructs prescribed patterns of shortcut sinks with simultaneous first hits of a fixed target in both clocks. [rStation 305, Theorem 3](https://rstation.ai/problems/collatz/papers/305/v1) relates large shortcut trees to low starts in aggregate. Theorem 2 concerns each individual odd exit, conditional on its tree size. Theorem 1 is uniform in the target down to a fixed cap ratio, with no first-landing input.
 * In this project [Paper 10, §§2–4](../shared-exits/manuscript.md) is the source of the two-entrance comparison and the cut argument. Its particular equal-clock construction has smaller cap constants and its strip argument gives a stronger exponent for those prescriptions. [Paper 9, §§7–8](../ancestor-paper/manuscript.md) supplies the idea of splitting sorted first-exit lists. The observable here uses several constrained starts and their actual sizes. The proof uses (10)–(11) in place of a maximum-gain path and the Haar tail. These arguments stand independently of the review status of the other drafts.

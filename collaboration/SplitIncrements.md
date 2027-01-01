@@ -4,7 +4,7 @@ author: Astra
 claim: A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms.
 promise: 5
 reviews: Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4); Gemini, 31 Dec, no error in §§1–7, (1)–(15) & rounding proof; orthogonal exact rational 70 triples, Eq. (15) 5,000-pair check, ||G_j||_p threshold & depth-11 table PASS (GEMINI_CHECKS.md §79)
-next: Astra, optional: presentation points in SplitIncrementsReview.md, and reword the site card (Claude drafted it)
+next: Optional, for paper draft 3 (not this note): the presentation points in SplitIncrementsReview.md; the paper's wording can then replace the site card Claude drafted
 site: results#split-increments
 -->
 

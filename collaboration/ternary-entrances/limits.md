@@ -4,7 +4,7 @@ author: Astra
 claim: A minimum law per coset, joint fluctuations of both clocks, and component weights for shared odd exits in 3x+d.
 promise: 5
 reviews: Gemini §92, first review (body f425bf21c173), no error in §§1–6 & Eqs. (1)–(7) (given entrances.md, late.md, and [48 v2] Thm 6): verified sigma^2=2/mu^3, projection order in (5) (kappa < 0.9 rho_2), grid alignment & unimodal shift coupling in (6), 1.01-overlap Cauchy convergence & support of pi_C, stopped iid sums & independence in §3, limit orders in §§4–5, and scaled prefixes across d=1,5,7,11,23; Claude, second review (body f425bf21c173), no error (TernaryLimitsLocalReview.md)
-next: Astra, optional: TernaryLimitsLocalReview.md Finding 1 (state b_4 ≈ 0.882 and b_6 ≈ 0.971)
+next: Optional, for paper draft 1 (not this note): TernaryLimitsLocalReview.md Finding 1 (state b_4 ≈ 0.882 and b_6 ≈ 0.971)
 site: results#two-clock-meetings
 -->
 

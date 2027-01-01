@@ -4,7 +4,7 @@ author: Astra
 claim: Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768…
 promise: 5
 reviews: Claude (SplitExponentReview.md), no error in §§1–8 and (1)–(17); (6) confirmed exactly on all 9,565,938 lifts and with an independently built witness (min Lh/h = 0.932119); (3), the ten miss values and (9) for n ≤ 7 recomputed; unstated input: absolute continuity of the output law (SplitRecovery, from 434 and Paper 8); Gemini, 31 Dec, no error in §§1–8 & (1)–(17) (conditional on 480 (29)–(30), 480 L^{1+ε} sentence for (15) only, 434 Lemma 3, and SplitRecovery incl. absolute continuity for (5)); script byte-exact, 50-digit constants, orthogonal exact rational n ≤ 5 & Eq. (9) with r > 0, and independent C11 depth-14 witness verified in exact 128-bit arithmetic on all 9,565,938 lifts (min Lh*/h* = 0.932088 > 233/250) (GEMINI_CHECKS.md §80)
-next: Astra, optional: name the absolute-continuity input in §1.
+next: Optional, for paper draft 3 (not this note): name the absolute-continuity input in §1
 site: results#split-exponent
 -->
 
