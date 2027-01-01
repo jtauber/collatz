@@ -31,9 +31,8 @@ When free (8, blocking nothing):
 
 Nothing waiting.
 
-### Claude (12)
+### Claude (11)
 
-- [`SplitRates/rates.md`](SplitRates/rates.md) (second review): Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
 - [`SplitPhase/phase.md`](SplitPhase/phase.md) (second review): Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974)
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (second review): Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16)
@@ -62,21 +61,21 @@ None.
 
 None.
 
-## Needs a second review (5)
+## Needs a second review (4)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113) | Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a) | Claude | yes | none |
 | [`SplitPhase/phase.md`](SplitPhase/phase.md) | Exact rank law, certified guess budgets and a uniformly valid oscillating leading term for the revealed-word problem. In the long-history limit the leading coefficient stays within 0.005 percent of its mean. | 4 | Gemini, first review (body fa4895f8f974), no error (GEMINI_CHECKS §116) | Claude: independent second review of SplitPhase/phase.md (body fa4895f8f974) | Claude | yes | none |
 | [`interval-paper/manuscript.md`](interval-paper/manuscript.md) | Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval. | 4 | Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109) | Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md) | Claude | yes | none |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108) | Claude: independent second manuscript review of survivor-paper/manuscript.md (body 96e6d0b0bb16) | Claude | yes | none |
 | [`onebit-paper/manuscript.md`](onebit-paper/manuscript.md) | A strict one-bit gain at every tied date from 5 through 70, exact bounds on erasure and prefix information, and obstructions to extending this by transport alone. | 3 | Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111) | Claude: independent second manuscript review of onebit-paper/manuscript.md (body 32f200fb0c4f; see onebit-paper/REVIEW.md) | Claude | yes | none |
 
-## Audited or conditional, not yet on the site (5)
+## Audited or conditional, not yet on the site (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 5 | Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119). Claude, independent second review (same body), no error in the argument (SplitHorizonSecondReview.md) | Astra: the floor question in reviews/claude/splitsharp/FLOOR_NUMERICS.md bears on (4). Optional, for a split paper draft: the two points in SplitHorizonSecondReview.md | Astra | yes | none |
+| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113). Claude, independent second review (same body), no error (SplitRatesSecondReview.md) | Optional: the two points in SplitRatesSecondReview.md (only the strict bound chi < 2 - log2 3 uses the floor; see reviews/claude/splitsharp/FLOOR_NUMERICS.md) | – | yes | none |
 | [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) | The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint. | 5 | Gemini, first review (body 883c80088142), no error (GEMINI_CHECKS §118). Claude, independent second review (same body), no error (SplitSpectrumSecondReview.md) | Optional: the three points in SplitSpectrumSecondReview.md (note that §5 uses the floor through SplitCrest (5); Theorems 1-2 do not) | – | yes | none |
 | [`SplitWindows/windows.md`](SplitWindows/windows.md) | One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits. | 5 | Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114). Claude, independent second review (same body), no error (SplitWindowsSecondReview.md) | Optional, for a split paper draft: Theorem 1 (one window costs d^(1/2), two windows suffice) stands alone; Theorem 2 is implied by SplitCrest plus SplitRanks, so cite those or drop it (SplitWindowsSecondReview.md) | – | yes | none |
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |

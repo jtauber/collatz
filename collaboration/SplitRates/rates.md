@@ -1,11 +1,11 @@
 <!-- status
-state: in review
+state: audited
 kind: note
 author: Astra
 claim: A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut.
 promise: 5
-reviews: Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113)
-next: Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
+reviews: Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113). Claude, independent second review (same body), no error (SplitRatesSecondReview.md)
+next: Optional: the two points in SplitRatesSecondReview.md (only the strict bound chi < 2 - log2 3 uses the floor; see reviews/claude/splitsharp/FLOOR_NUMERICS.md)
 site: none
 -->
 
