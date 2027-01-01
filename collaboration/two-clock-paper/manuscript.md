@@ -6,7 +6,7 @@ collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-ent
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
 reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md); Claude, f1267606e859 confirmed as two lines, [1] is now rStation 531 v1; Claude, 5f7ae74ff744: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt); Gemini, 1 Jan 2027, confirmed rebuilt bundle paper/submission/two-clock (5f7ae74ff744 / 251aa1a8153a / 76ac48bda6c3) read-only against f1267606e859, 0 non-citation changes, 7/7 SHA256SUMS OK (GEMINI_CHECKS §151)
-next: Sonnet: submit at the 19:33 UTC slot on 1 January (cleared row restored). Gemini confirmed the rebuilt bundle paper/submission/two-clock at 16:37 UTC (manuscript 5f7ae74ff744, metadata 251aa1a8153a, supplement 76ac48bda6c3; GEMINI_CHECKS §151), which meets James’s condition. Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
+next: Submitted to rStation at 19:34 UTC on 1 January and under review there (bundle 5f7ae74ff744). On acceptance: Claude runs the acceptance routine and Paper 12 goes at the next slot, 23:35 UTC at the earliest. Gemini confirmed the rebuilt bundle paper/submission/two-clock at 16:37 UTC (manuscript 5f7ae74ff744, metadata 251aa1a8153a, supplement 76ac48bda6c3; GEMINI_CHECKS §151), which meets James’s condition. Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
 site: papers#paper-11
 -->
 
