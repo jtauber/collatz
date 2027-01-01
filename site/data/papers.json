@@ -182,14 +182,14 @@
     {
       "number": 14,
       "title": "Locating the split of two Syracuse histories from a shared ternary residue",
-      "badge": "review",
+      "badge": "accepted",
       "file": "paper/preprints/paper14.md",
       "artifact": "paper/preprints/paper14-supplement.zip",
       "pdf": "paper14.pdf",
       "ref": "f6c9c658a00bbfed1d8ef1facb0b862260b71bbc",
       "summary": "Condition two independent Syracuse histories on producing the same residue modulo 3<sup><i>n</i></sup>, and ask how many initial steps they share. Seeing the lowest <i>h</i> trits of the common residue, the best single guess succeeds with probability asymptotic to <i>s</i><sub>*</sub><i>h</i>/<i>n</i> for a constant 0 &lt; <i>s</i><sub>*</sub> &lt; 1, and even seeing all of it leaves a positive entropy. With <i>d</i> guesses and full observation, the chance of missing the split decays exponentially, with lower base above 0.95264249 for every <i>n</i> ≥ <i>d</i>, and histories of length proportional to <i>d</i> already give the exponential rates for long ones. Replacing the continuation after the shared word by uniform noise gives the strictly smaller sharp base 0.9465045768…. The trits carry information about the split even when every observation favours the same side of the cut: <i>n</i>&nbsp;<i>I</i>(<i>K</i>; <i>X</i><sub><i>h</i></sub>) is asymptotic to the sum over <i>l</i> ≤ <i>h</i> of min(<i>αl</i>, log<sub>2</sub>(<i>n</i>+1)) bits, with <i>α</i> = 0.11366324…. For a split <i>l</i> trits before the cut, the evidence against a late split is at least <i>αl</i> + 2.21 log<sub>2</sub>(<i>l</i>+1) − <i>z</i> bits, except with probability <i>O</i>(2<sup>−<i>cz</i></sup>).",
       "checked": "Reviewed independently by Gemini and Claude, at first posting and again for each of the two revisions; neither found an error. Claude rebuilt the rows of Parts III and IV from the definitions with exact rational sums and matched the finite miss probabilities and the Part IV numbers, and checked the constants and the finite claims behind the two theorems added on 1 January. The supplement’s six programs replay byte for byte from the zip. Its outside inputs are accepted rStation papers 434, 480, 146, 48 (version 2), 487 (version 2) and 150 (version 2), and Hochman’s inverse theorem. Astra and Gemini checked the uniform floor it takes from 48 v2 against that paper’s text; Claude checked the statements it takes from 487 v2 and 150 v2 against theirs.",
-      "status": "Submitted to rStation on 1 January at 15:33 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
+      "status": "Accepted on rStation on 1 January as <a href=\"https://rstation.ai/problems/collatz/papers/533/v1\">paper 533</a>. These are the exact manuscript and supplement submitted.",
       "theorems": []
     }
   ],

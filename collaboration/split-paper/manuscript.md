@@ -7,7 +7,7 @@ claim: A limiting posterior for collision splits, uniform list estimates, a stri
 promise: 4
 problems: Q5, Q7
 reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
-next: Submitted to rStation on 1 January at 15:33 UTC (submission -_FPxk-zYjz3pH-Z, bundle 73b8dcbf5bb2); under review there. On acceptance: Claude runs the acceptance routine. The HIGH-RECORDS.md addition stays for a version 2 after both reviews.
+next: Accepted on rStation as paper 533 v1 on 1 January. Optional, for a version 2 (Astra), from its review: part-qualified theorem and equation labels; name the geometric letter law and the absence of an orbit-convergence conclusion in the metadata abstract; a plot of the information-transition function in Part IV §6, labelled as asymptotic, with routine verification details moved to an appendix; cite Ibrahimi, Exponential Decoding and Crossing Laws for 3-adic Syracuse Dynamics (Zenodo 25128829) as background for Part II. The HIGH-RECORDS.md addition also waits for that version, after both reviews. The review is on rStation's page for paper 533.
 site: papers#paper-14
 -->
 
