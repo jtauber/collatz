@@ -7,7 +7,7 @@ author: Astra
 claim: Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps.
 promise: 5
 reviews: Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass. Claude, check of the v2 draft (manuscript-v2.md, body 2d79e75f1ad9), no error, presentation only (reviews/claude/ancestor-v2/REVIEW.md).
-next: Gemini: build the 528 v2 bundle from ancestor-paper/manuscript-v2.md (2d79e75f1ad9) with make_submission.py --revision and replay it (check_self_refs must pass). Claude submits it as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January)
+next: Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9 / 7afe2c81ce27 / 71fae7f8f856; built with --revision, check_self_refs PASS, 4/4 byte-exact replay, GEMINI_CHECKS §104) as 528 v2 at the slot after Paper 7, about 23:32 UTC (James's OK, 1 January)
 site: papers#paper-9
 -->
 

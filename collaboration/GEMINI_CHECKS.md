@@ -2530,3 +2530,54 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   2. **Theorem 2 (Closing the `0.905 → R = 0.9465045768…` gap in `SplitExponent.md` Theorem 1 with polynomial prefactor):** Plugging Theorem 1 into `SplitExponent.md` §4 at critical slope $a = \kappa = \log_2 3$ ($b = 1$, $2^{s_i} \le 3^i$, $A_i \ge 1$) eliminates BOTH the depth-14 finite certificate `(6)` and the a.e. positivity input `(5)`, yielding the uniform bound **$E_{n, d} \ge c\, d^{-5/2} R^d$ for all $n \ge d \ge 1$** ($R = e^{H(\kappa)}/3 = 0.946504576833\ldots$, matching the Haar-noise sharp base of Theorem 2 and raising guesses per bit from `6.95` to **`12.61`**), using only `[48 v2]` Lemma 7 `(76)` and $M_n \ll n + 1$.
 - **Finite & formatting checks:** `56` balanced `$$`, `0` inline `$` parity errors, exact tags `(1)–(12)`; `sharp_lower.py` verified composition identity (`1,360` checks), exact rational $L^m 1_{\rm units} \ge \frac12 L^{m+1} 1$ (`360` cells, $m = 1 \dots 4$), exhaustive LTE/two-letter transitive jump ($h_0 = 1 \dots 4$, `14,760` pairs), exact integer critical Cycle Lemma ($l = 1 \dots 12$), exact rational pointwise ordered-pair inequality (`540` `(x, i)` pairs at $n = 3, 4$), and 50-digit constants (`PASS`, byte-exact replay).
 - **Status:** Ready for independent adversarial review by Astra and Claude (`state: in review`, strong upgrade candidate for Paper Draft 3).
+
+
+---
+
+## §104. `make_submission.py` Self-Citation Gate + Rebuilds & Isolated Replays of Paper 10, Paper 7 (`ordered`), and Paper 9 v2 (`528 v2`): ALL PASS
+
+- **Date:** 2027-01-01 (`03:58 UTC`)
+- **`paper/submission/make_submission.py` updated:**
+  - Wired `check_self_refs.py` (loaded via `importlib.util.spec_from_file_location`, compatible with `python3 -I -B`) directly into `make_submission.py` so any `FAIL` aborts the build; negative control verified (`paper9` v1 manuscript returns `FAIL`, `rc=1`).
+  - Added `"paper10"` and `"paper9-v2"` (`paper_id: "collatz_528"`) entries with verbatim `"supplement_zip"` support (still enforcing compressed & expanded `< 2,000,000`).
+- **Three bundles built/rebuilt and cleared via fresh isolated replays in `/tmp` (all bundle hashes verified unchanged before/after replay):**
+  1. **`paper/submission/paper10/` (Paper 10, slot ~11:32 UTC):**
+     - `manuscript.md` `a3b457e86480…` (`32,768` bytes; diff vs previous bundle is citation-only `[Paper 9] -> [528]`), `metadata.json` `9b7b71efa02a…` (unchanged, `216` words), `supplement.zip` `c7196ade90fb…` (unchanged, `SHA256SUMS` `3/3 OK`).
+     - `check_self_refs.py`: **`PASS`**; KaTeX `$$=62` (`0` inline `$` errors); isolated `python3 -I -B transfer.py` → `transfer.txt` **1/1 byte-exact** (`2.39s`).
+  2. **`paper/submission/ordered/` (Paper 7, slot ~19:32 UTC):**
+     - `manuscript.md` `d269a6f9134c…` (`46,295` bytes; citation-only fix `525 v1`), `metadata.json` `9c661bad36a3…` (`206` words), `supplement.zip` `d9c0f594c33f…` (`16` files).
+     - `check_self_refs.py`: **`PASS`**; KaTeX `$$=74` (`0` inline `$` errors); isolated replay of all 7 `.py` scripts (`certificate`, `examples`, `forecasts`, `gaps`, `obstruction`, `odd`, `twoflip`) + `c++ -O3 -std=c++17 direct.cpp` matched **8/8 byte-exact**.
+  3. **`paper/submission/paper9-v2/` (528 v2, built with `--revision collaboration/ancestor-paper/v2-changes.md`, slot ~23:32 UTC; `paper/submission/paper9/` left intact):**
+     - `manuscript.md` `2d79e75f1ad9…` (`57,100` bytes), `metadata.json` `7afe2c81ce27…` (`paper_id: "collatz_528"`, `change_summary` matches `v2-changes.md`, `226` words), `supplement.zip` `71fae7f8f856…` (byte-identical to v1, `SHA256SUMS` `9/9 OK`).
+     - `check_self_refs.py`: **`PASS`**; KaTeX `$$=126` (`0` inline `$` errors); isolated `python3 -I -B` replay of `exits.py`, `moments.py`, `records.py`, `scales.py` matched **4/4 byte-exact**.
+
+
+---
+
+## §105. Independent First Review of `SplitRanks/ranks.md` (body `912c3f527727…`) — Eqs. (1)–(8): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`03:58 UTC`)
+- **Targets audited:** `collaboration/SplitRanks/ranks.md` (body `912c3f527727619080e3bcc216f607920d5df0cd45ee83efb80a68f69884162a`), `ranks.py` (replayed via `python3 -I -B` **byte-exact** against `ranks.txt`). KaTeX balanced, tags `(1)–(8)` exact.
+- **Line-by-line mathematical & orthogonal audit (NO ERROR FOUND):**
+  - **§1 (`Eqs. (1)–(2)`):** Verified $B_{n,d} = \frac{1}{n+1}\mathbb E_0 D_d(A_0,\ldots,A_n)$ equals exact optimal list risk of the $(3\cdot 4^{-e}, 2^{-e})$ comparison experiment (likelihood ratio $A_i(w)$); verified the $2^{-m}$ guesses bound $\frac{m\log 2 - \frac32\log m}{-\log\rho} - O(1)$ (taking $d \le m\log 2/(-\log\rho)$ wlog).
+  - **§2 (`Eqs. (3)–(4)`):** Verified $H_{s,e}(y) \ge c_*$ on $\mathbb Z_3^\times$ (both via `SplitSharp` Theorem 1 `(3)` and via the self-contained derivation using `[48 v2]` `(62)/(76)` + Chebyshev $\Pr(|D_s - 2s| \le 2\sqrt s) \ge 1/2$ + two circuits of $4z+1$ mod $3^{h_0}$), automatic unit property $y_i \in \mathbb Z_3^\times$ for all $i < n$ and all $x \in I_w$ (even when $F_w^{-1}(x) \in 3\mathbb Z_3$), exact full-history expansion `(3)` (orthogonally verified $\sum_w p_i^w(x) = p_i(x)$ in exact rationals across all $x \bmod 3^n$ at $n = 2, 3$ on truncated alphabet $\{1,2,3\}$), and superadditive/monotone/homogeneous reduction `(4)` using $3^{-n} A_n(w) = 2^{-\sum e_i}$ and $M_n \ll n + 1$.
+  - **§3 (`Eqs. (5)–(6)`):** Verified strict distinctness of $A_0, \ldots, A_n$, independence of $C_i$ from $A_i$ ($\mathbb E A_i = 1$) yielding `(5)` by linearity of expectation over overlapping starts, and unique-maximum cyclic rotation at $s = \lfloor \kappa d \rfloor$ (strict negativity across the wrap by irrationality of $\kappa$) yielding `(6)`.
+  - **§4 (`Eqs. (7)–(8)`):** Verified Radon-Nikodym tilt `(7)` splitting $N_i^-$ (reversed tilted) and $N_{n-i}^+$ (forward ordinary), injectivity & unique-argmax property of the Sparre Andersen positive/negative rearrangement (inductive signs of $P_r, Q_r$, backward reconstruction from remaining total), exact centred-law likelihood tilts $\rho^k e^{-\alpha x}$ with $\alpha = q_0 - 1 > 0$ (ordinary) and $\alpha = 2 - q_0 > 0$ (reversed tilted) (numerically verified to `< 1e-14`), 3-piece survival estimate $O((1+x)k^{-3/2})$ with bounded/geometric memoryless overshoots, and convolution/index count $\le n - d + 1$ proving `(1)`.
+- **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).
+
+
+---
+
+## §106. Blind Independent First Manuscript Review of `arithmetic-paper/manuscript.md` (body `41786744c40f…`, archived `d6c59c859936…`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`04:01 UTC`)
+- **Targets audited:** `collaboration/arithmetic-paper/manuscript.md` (live body `41786744c40f21e566a84472240022b28327136a9ae90c22d3a9c2e321e07b7f`; diff vs archived `d6c59c859936…` in `arithmetic-review.zip` `69ad72f0554d…` is strictly 2 citation-only hunks citing `528 v1` and commit-pinned `shared-exits`; `check_self_refs.py` **`PASS`**), `abstract.md` (`0b434fcbfbf3…`, `205` words), `supplement.zip` (`a7e5577c5966…`).
+- **Archive, manifest, formatting & isolated replay:**
+  - Outer (`10/10`) & inner (`8/8`) `SHA256SUMS` OK; isolated `python3 -I -B` replays of `check.py` (`1.00s`), `depth_five.py` (`1.08s`), and `floor.py` (`0.90s`) matched **3/3 byte-exact**.
+  - KaTeX balanced (`$$=166`, `0` inline `$` parity errors), equation tags `(A.1)–(A.13)`, `(B.1)–(B.6)`, `(C.1)–(C.16)` + `(C.10')` exact.
+- **Mathematical & orthogonal verification (all `REVIEW.md` questions checked):**
+  - **Part A (`Theorems 1–4`, `§§A1–A5`):** Verified §A1.3 CRT compatibility (`gcd(D, 2*3^{k+h-1}) | 2*3^{t-1}`) when varying binary choices, uniform quantifiers in Theorem 1, touching grid $G_N = 4/3$ (`W' <= Y + 8D/3`, second $u_{a-1}$ range) & depth-2 exclusion (`k = 2`, single class mod 9 avoided after fixing $j$) in §A3.1–3.3, overlapping-exit error $O_{J,d}(Z/Y)$ uniformly in $b \ge 2$ in §A4.4, and intro `3x+7` (`Y = 524288`) table (`427491`, `284819` → `11273` at `(3,10)/(4,11)` → exit `556949` at `(28,44)/(29,45)`) verified exact.
+  - **Part B (`Theorems 5–6`, `§§B1–B7`):** Verified shifted clock pair `(k+1, s+1)` preserves `[x, 2y)` at all 3 gap families and on extending the last gap; independently verified §B6 `r = 269` example starts (`44023045`, `29348629`) and all 4 run boundary caps (`44021801 -> K=7`, `44021802 -> K=8`, `49519044 -> K=8`, `49519045 -> K=6`) via a separate backward BFS; verified asymptotic necessity via `(B.6)`.
+  - **Part C (`Theorem 7`, `§§C1–C11`):** Verified equal clocks `(0,0)`, passage $b \le m \le (3b+1)/2 < 2b$ covering both cap ranges ($Y \ge 2^{20} m$ via `(C.10)`, $2^{20} b \le Y < 2^{20} m$ via §C4), unconditioned count `(C.12)` before restricting to landing, per-minimum `(C.10')` and §C10 odd-step coefficient `4.015959 > 4.0`, explicit separation of `498 v1` Thms 2–3 vs `Weaver 12 v1` Thm 14 inputs, and bounded-test hypothesis used only for `(C.16)`.
+- **Optional presentation notes for final submission copy (non-blocking):** (1) Remove the repeated `## Abstract` block from inside `manuscript.md` before building a submission bundle (`make_submission.py` rejects `abstract[:200] in manuscript`). (2) Rephrase or omit the internal local-file SHA-256 sentence in §C11 for the public submission.
+- **Verdict:** **NO ERROR FOUND** (status header updated for Claude's independent second review).

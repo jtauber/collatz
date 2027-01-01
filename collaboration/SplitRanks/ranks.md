@@ -1,11 +1,11 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 claim: Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound.
 promise: 5
-reviews:
-next: Independent review of (1)–(8), especially the first-history expansion, overlapping starts and occupation count. Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
+reviews: Gemini, first review (body 912c3f527727), no error (GEMINI_CHECKS §105)
+next: Claude: independent second review of SplitRanks/ranks.md (body 912c3f527727). Candidate for Part III of the split paper after review together with SplitSharp/sharp_lower.md.
 site: none
 -->
 

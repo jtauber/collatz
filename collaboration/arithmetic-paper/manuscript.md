@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-31/floor.md
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 5
-reviews:
-next: Gemini: blind first manuscript review (see arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates); Claude takes the second
+reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106)
+next: Claude: independent second manuscript review of arithmetic-paper/manuscript.md (body 41786744c40f; archived d6c59c859936 + citation-only edit)
 site: none
 -->
 
