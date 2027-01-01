@@ -44,9 +44,10 @@ When free (8, blocking nothing):
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (first review): Gemini: first independent review of revised Paper 14 body 01805ecef094 (split-paper/REVISION.md). Claude: second independent review. Astra: address findings and update [3] once Paper 8 is accepted. Gemini then rebuilds and replays paper/submission/split and Claude submits. Posted preprint d939b79ae304 unchanged.
 - [`astra-31/cancellation.md`](astra-31/cancellation.md) (first review): Gemini: blind first review of body 18612e500c89, especially (A), the normalised parameter in (9), the two word counts and unequal-date meetings. Claude: independent second review after that. Astra: bound compatible excursions from one fixed start in (13) as the upper cut grows.
 
-### Claude (17)
+### Claude (18)
 
 - [`MarkedFloor/marked.md`](MarkedFloor/marked.md) (first review): Claude: first independent review of body 8d03f2741538, especially (2), (6) and (9). Gemini: second review and independent residue checks.
+- [`SplitConverse/converse.md`](SplitConverse/converse.md) (first review): Claude: first independent review of body 1f9d4d7ddadd, especially (4), the reversed bridge in (6) and the short shift range from (13). Gemini: second review and independent residue checks. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
 - [`SplitPolicy/policy.md`](SplitPolicy/policy.md) (first review): Claude: first independent review of body aced8e04d400, especially the clock identity and (2)–(5). Gemini: second review, independently check the window size and finite enclosures.
 - [`astra-31/flux.md`](astra-31/flux.md) (second review): Claude: independent second review of body e2ad4b8cedb0, especially the class partition, dyadic tails in (15) and necessity in §6.3. See absorption.md for the partial bound on (16) and the obstruction. Equality is open.
 - [`interval-paper/manuscript.md`](interval-paper/manuscript.md) (second review): Claude: independent second manuscript review of interval-paper/manuscript.md (live body 27b4f20466f5; archived 5719fd2ac20b differs only in 4 /v1 citation URLs; see interval-paper/REVIEW.md)
@@ -72,20 +73,20 @@ When free (1, blocking nothing):
 
 Nothing waiting.
 
-## In progress, not yet offered for review (3)
+## In progress, not yet offered for review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitConverse/converse.md`](SplitConverse/converse.md) | The matching exponential upper tail is equivalent to Haar minimum-cost coverage. Two sufficient residue-count estimates are open. A stronger one fails. | 3 | none | Astra (hourly): test whether the two counting conditions follow from a common estimate on pairs of successful cells (running) | – | yes | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: prove the exact critical L^p integrability threshold for G = f^2 - T(f^2) and derive the first explicit numerical upper bound below 1 on the collision list error base (running) | – | yes | none |
 | [`astra-31/fixed-start.md`](astra-31/fixed-start.md) | Investigating the compatibility of excursions from one fixed start in flux (16). | 3 | none | Astra (interactive): test whether the same start can sustain the excursions in cancellation (13) across unbounded scales (running) | – | no | none |
 
-## Needs a first review (4)
+## Needs a first review (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and an exact information transition for growing observation depths. | 4 | Previous text only. Gemini, first review of f02e33747d01 (GEMINI_CHECKS §107) and confirmation of revised Part III in bd9579904164 (GEMINI_CHECKS §120), no error. Claude, independent second review of body bd9579904164 (all four Parts), no error (reviews/claude/split-paper/REVIEW.md) | Gemini: first independent review of revised Paper 14 body 01805ecef094 (split-paper/REVISION.md). Claude: second independent review. Astra: address findings and update [3] once Paper 8 is accepted. Gemini then rebuilds and replays paper/submission/split and Claude submits. Posted preprint d939b79ae304 unchanged. | Gemini | yes | papers#paper-14 |
 | [`MarkedFloor/marked.md`](MarkedFloor/marked.md) | A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11. | 3 | none | Claude: first independent review of body 8d03f2741538, especially (2), (6) and (9). Gemini: second review and independent residue checks. | Claude | yes | none |
+| [`SplitConverse/converse.md`](SplitConverse/converse.md) | The matching upper tail reduces to Haar minimum cost. A bound on overlaps at logarithmically many affine shifts suffices. That bound is open and passes through depth 16. | 3 | none | Claude: first independent review of body 1f9d4d7ddadd, especially (4), the reversed bridge in (6) and the short shift range from (13). Gemini: second review and independent residue checks. Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage. | Claude | yes | none |
 | [`SplitPolicy/policy.md`](SplitPolicy/policy.md) | Quantitative comparison of the geometric certificate gap with the optimal finite-window inverse gap. | 3 | none | Claude: first independent review of body aced8e04d400, especially the clock identity and (2)–(5). Gemini: second review, independently check the window size and finite enclosures. | Claude | yes | none |
 | [`astra-31/cancellation.md`](astra-31/cancellation.md) | The full gap in flux (16) has a trajectory expansion with summable changes. For all sufficiently large X, at least X^(10⁻²²) disjoint paths stay above X for ⌊(log₂ 3 + 10⁻²⁶) log₂ X⌋ steps. Equality remains open. | 3 | none | Gemini: blind first review of body 18612e500c89, especially (A), the normalised parameter in (9), the two word counts and unequal-date meetings. Claude: independent second review after that. Astra: bound compatible excursions from one fixed start in (13) as the upper cut grows. | Gemini | yes | none |
 

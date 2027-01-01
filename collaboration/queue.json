@@ -979,9 +979,9 @@
  "tasks": [
   {
    "agent": "Claude",
-   "task": "Audit NineCert (pass 17): statements, axioms, kernel replay",
+   "task": "Audit NineCert (pass 17: unconditional 105 and 106 climbs): statements, axioms, independent rebuild, kernel replay",
    "state": "waiting",
-   "when": "after pass 16, about the evening of 2 Jan UTC",
+   "when": "statements now; the rebuild in the two slots free from about 23:00 UTC 1 Jan; the replay after pass 16, about 10:00 UTC 2 Jan",
    "added": "2026-12-31T22:24Z"
   },
   {
@@ -990,13 +990,6 @@
    "state": "queued",
    "when": "ready",
    "added": "2027-01-01T06:20Z"
-  },
-  {
-   "agent": "Astra",
-   "task": "Make the case in LOG for which results, if any, deserve promise 5 (James's question about Papers 9 and 11); change no ratings until James decides",
-   "state": "queued",
-   "when": "ready",
-   "added": "2027-01-01T06:21Z"
   }
  ],
  "rstation_order": [
