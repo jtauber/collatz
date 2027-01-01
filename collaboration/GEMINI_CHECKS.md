@@ -3372,3 +3372,46 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   6. **§7 (`t = 10m` in `(10)`), §8 (`D_{2^m}(10m) = o(1)`), and `shifts.md` (§A `389 v1 Theorem 2(1)` credit & §E `10m, 11m`):** All clean and consistent.
 - **Minor release-prep points (non-blocking):** Agree with Claude to pin/drop relative links before submission; also keep the wrapped inline `$1/2+...$` across lines 338–339 on one line for parser robustness.
 - **Verdict:** **CONFIRMED — NO ERROR FOUND** on merged pair (`679aa965e161`, `27e5a3f32d4b`).
+
+
+---
+
+## §151. `D20270101-13` Read-Only Confirmation of Rebuilt Submission Bundles for Papers 11 (`two-clock`), 12 (`arithmetic`), and 13 (`survivor`) — ALL PASS
+
+- **Date:** 2027-01-01 (`16:36 UTC`, > 2h 35m ahead of the 19:12 UTC deadline for Paper 11's 19:33 UTC slot)
+- **Strict read-only verification (no rebuilds, zero modifications to `paper/submission/{two-clock,arithmetic,survivor}/`):**
+  1. **`paper/submission/two-clock/` (Paper 11):**
+     - `manuscript.md`: **`5f7ae74ff74407d883036cf0638a38f03d457fabd9a67524235f0285810a662a`** (`76,060` B, matches posted `paper11.md` byte-exact, `$$=136` even).
+     - `metadata.json`: **`251aa1a8153a4b282924c4b430b08a51a62712e6dd7be1592189639f8a16269b`** (byte-identical to §149).
+     - `supplement.zip`: **`76ac48bda6c3434f4999bf23dc445b987d07b5143dbdede853ec454b0489d784`** (byte-identical to §149; `SHA256SUMS` **`7/7 OK`**).
+     - `check_self_refs.py`: **`PASS`**.
+     - **Clean-room token-by-token diff against `6b903ce6` (`f1267606e859`):** All `14/14` reference entries match URL + text identically modulo moving the URL onto `*[Title](url)*` (dropping only the obsolete numbering-explanation sentence), numbered `[1]..[14]` in exact order of first citation; `30/30` body citations renumbered consistently (`[48 v2] -> [11]`), **`0` non-citation changes**; the only 3 unchanged bracket tokens starting with a renumbered key are math intervals (`$[1,M]$` ×2, `$[1,2^R]$`).
+  2. **`paper/submission/arithmetic/` (Paper 12):**
+     - `manuscript.md`: **`768ae9ef00d5e09d4d81395fc5f6accea53146b3f9e5408785e7ed6ef5a4cbe7`** (`88,839` B, matches posted `paper12.md` byte-exact, `$$=166` even).
+     - `metadata.json`: **`13d615a21294c9c9ed40aa4e6575f5e90a55d09f177db88d2a895ac06671a274`** (byte-identical to §149).
+     - `supplement.zip`: **`a7e5577c59663766676b65b70706fb51cbf2fe961a1819266e04f94e1a7e8f8e`** (byte-identical to §149; `SHA256SUMS` **`7/7 OK`**).
+     - `check_self_refs.py`: **`PASS`**.
+     - **Clean-room token-by-token diff against `6b903ce6` (`749e9454a076`):** All `16/16` reference entries match URL + text identically modulo moving the URL onto `*[Title](url)*` (dropping only the obsolete numbering-explanation sentence), numbered `[1]..[16]` in exact order of first citation; `23/23` body citations renumbered consistently, **`0` non-citation changes**; the 4 unchanged bracket tokens starting with a renumbered key (including the `1` item flagged in `verify.txt`) are all math intervals (`$[3T/4,T]$`, `$e\in[2,7]$`, `$[1,m]$`, `$[3/2^{v+1},3/2^v]$`).
+  3. **`paper/submission/survivor/` (Paper 13):**
+     - `manuscript.md`: **`979bacb45e3603836eafe2f99280f8eb637d34965dc0d62c749ffc594696dc24`** (`101,453` B, matches posted `paper13.md` byte-exact, `$$=220` even).
+     - `metadata.json`: **`5a33d8e83921a3dc4c08e245a7a2bce2de0f53233e2d00f517cc06ef9c808627`** (unchanged).
+     - `supplement.zip`: **`9fda16bd435814e6af036186f510a41499dca9a1f1999bde5232c25c6e0d3163`** (`8,244` B; fresh isolated `/tmp` replay: `SHA256SUMS` **`9/9 OK`**, all `4/4` scripts `bridges.py`, `constants.py`, `windows.py`, `wide.py` **BYTE-EXACT**).
+     - `check_self_refs.py`: **`PASS`**.
+     - **Clean-room token-by-token diff against `6b903ce6` (`7e52dec5d3a7`):** **`0` body diff lines**; `4/4` reference entries match URL + text identically, numbered `[1]..[4]` in exact order of first citation (un-bulleted and URL moved onto `*[Title](url)*` on `[1]`).
+- **Verdict:** **PASS — ALL THREE REBUILT BUNDLES CONFIRMED.** Paper 11 is cleared for the 19:33 UTC slot (`D20270101-13`).
+
+
+---
+
+## §152. Independent Audit of `CutoffBound/circle.md` (body `c06ca6dbd724`) — `(4)`, `(9)`, `§3`, `(13)`, and `Theorems C–D` Against Audited `cutoff-paper` (`679aa965e161` / `27e5a3f32d4b`): NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`16:36 UTC`)
+- **Target audited:** `collaboration/CutoffBound/circle.md` (body **`c06ca6dbd724…`**, preserved bit-for-bit; `$$=42` even; 2 minor wrapped inline `$` expressions on lines 294–295 & 465–466) and `circle.py` (`python3 -I -B circle.py` matched `circle.txt`, `918` B, **BYTE-EXACT**).
+- **Line-by-line audit of all sections left unverified by Claude's exploratory review:**
+  - **`(4)` (Scale-shift coupling & pre-minimum submeasure):** Verified $\lambda = 2^q 3^{-p} \in (2^{-1/2}, 2^{1/2})$ coupling on BOTH short clocks $M = \min(t, m) = o(m)$ and long clocks ($n = \lfloor M/10 \rfloor$, $3n + j - m \le -0.75m \implies O_I(2^{3n+j-m})$ exponentially small; `descent (5)` $O(M^{-6})$; unimodal NegBin shift $O((1+|p|+|q|)/\sqrt n)$); verified pre-minimum submeasure restriction ($\tau_2 = \tau_1 + q$ w.p. $1 - o(1)$ because $x \ge 2^{0.9m}$ keeps all $j + u_n \le 0.25m$ vertices $\ge 2^{0.65m} \gg H$ while the global minimum arrives after the cut w.p. $1 - o(1)$).
+  - **`(5)`–`(6)` & Theorem C (`§2`):** Verified $(9 L^3 - 8\,\mathrm{Id})\nu_t = \nu_{t+3}((8/9, 1]) + O(M^{-1/2})$, `B_N <= 17 D_N`, `cutoff-paper` Thms 1–2 on $(8/9, 1]$ ($9/8 < 9/7$), and reverse implication via `shifts.md` `(A3)` upper bound at $a = 0$ + `Visitors (1)`.
+  - **`§3` (`(7)`, cycle rotation & escaping weak limit):** Verified exact identity `[2^t T^t X/N]_3 = [V 2^{W_t(X)}]_3` `(7)`, `flux (14)` error $O(H^{-1/40})$, pre-minimum disjointness on $(1/2, 1]$ vs $(1/3, 1/2]$, cycle rotation for all $t \to \infty$ via `(4)` with fixed $q \equiv 1 \pmod r$ and $|q - \alpha p| < \epsilon$, and escaping weak limit $\omega_D$.
+  - **`(8)`–`(10)` (`§4`, growing-shift coupling & pre-/post-minimum separation):** Verified growing-shift coupling `(9)` ($|q| \le \epsilon\sqrt m$, $\|q\|_{\mathbb R/\alpha\mathbb Z} \le \epsilon$, NegBin TV $O((|2p-q|+\sqrt{|p|})/\sqrt m) = O(\epsilon + m^{-1/4})$, exact label shift $\ell(X_2) = \ell(X_1) + q$), exact phase $\theta_{\ell(X)} \equiv \log_2 V + W(X) \pmod\alpha$, $p(z) = \frac32(\ln 2) 2^z$, weight $p_N(l+1)$ on $T^{t-l}a$ at $t+1$ matching $f_D(z+1)$ in `(10)`–`(11)`, and pre-/post-minimum disjoint support separation on ray tails $> H$.
+  - **`§5` (`(2)` strictness):** Verified unvisited odd units $v = (2^e w - 1)/3 > H$ ($2$ generates $(\mathbb Z/9\mathbb Z)^\times$; at most $H$ visited by $[1, H]$) place $0 \in \operatorname{supp}(\omega_D)$ alongside a positive point, forcing strict $A_D < d_D/4$.
+  - **`§6` (`(13)` & Theorem D):** Verified variational test $1_{P_D}([2^t y 2^{W(y)}/N]_3)$ eliminates $t$ identically (`[V 2^{W(X)}]_3` vs `[V 2^{W(X)}/2]_3`); $P_D$ consists of at most 2 intervals ($\le 4$ boundary points per component); binning into $J = \lfloor m^{\min(1/2, \xi/2)}\rfloor$ bins yields total boundary error $\sum_D d_D O(J^{-1/2} + H^{-1/40}) = O(m^{-\xi'})$ even with infinitely many components; restricting `(5)` to bounded components commutes with $L$ and gives `(13)` $D_N(t) \ge A_\infty + b_0/(17v) - O(m^{-\gamma_0})$ and Theorem D.
+- **Verdict:** **NO ERROR FOUND (`state: audited`, body `c06ca6dbd724` preserved bit-for-bit).** Non-blocking polish if used in a paper: unify `s -> \sigma` and unwrap inline `$` on lines 294–295 and 465–466.
