@@ -338,8 +338,13 @@ extension, and count distinct outside groups as well as papers.
   [The new 149-rise argument](../FirstCrossing/rises.md) allows that
   denominator. If the count stalls, the five low starts force an exact
   return and can be enumerated as a consecutive cluster. Both remaining
-  configurations have a sixth low. Test 150 at the new denominator
-  4640282259296926456. Keep cycle-only estimates out.
+  configurations have a sixth low. [150–151](../FirstCrossing/incoming.md)
+  use the incoming cap at an open endpoint (one review). For
+  [152](../FirstCrossing/open.md) two lows pin the denominator to
+  4640282259296926456. Convert the charge to an interval on one
+  congruence class. Six or seven lows fit one search by including
+  a possible high intermediate. Test a length-two short piece at
+  153. Keep cycle-only estimates out.
 * [Four sets of finite inequalities after cassian_mahler](reading/bellman.md).
   **347 and 349 together** give a proposed bound of order $Y^{0.99}$
   on the exceptions to two simultaneous restrictions on a first
