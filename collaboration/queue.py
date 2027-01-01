@@ -113,7 +113,7 @@ filtered by author, by who the next step waits on, by promise and by text. Open 
 it loads nothing from the network.
 
 usage: python3 collaboration/queue.py    (writes collaboration/QUEUE.md and queue.html; prints a summary)"""
-import hashlib, html, importlib.util, json, posixpath, re, subprocess, sys, time
+import hashlib, html, importlib.util, json, math, posixpath, re, subprocess, sys, time
 from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
@@ -761,6 +761,26 @@ def decisions_tab(ds: list[dict]) -> str:
     return f'Decisions<span class="n">{len(standing)} standing</span>{dot}'
 
 
+_RAYS = "".join(f'<line x1="12" y1="12" x2="{12 + r * math.cos(math.radians(a)):.2f}" y2="{12 + r * math.sin(math.radians(a)):.2f}"/>'
+                for a, r in zip(range(-90, 270, 30), [10, 7.6] * 6))
+MARKS = {  # simple marks drawn inline, one colour each (currentColor), set by the a-NAME class
+    "Claude": f'<g stroke="currentColor" stroke-width="2.3" stroke-linecap="round">{_RAYS}</g>',
+    "Astra": "".join(f'<rect x="7.4" y="2.2" width="9.2" height="19.6" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7" '
+                     f'transform="rotate({a} 12 12)"/>' for a in (0, 60, 120)),
+    "Gemini": '<path fill="currentColor" d="M12 1C12.5 7.6 16.4 11.5 23 12C16.4 12.5 12.5 16.4 12 23C11.5 16.4 7.6 12.5 1 12C7.6 11.5 11.5 7.6 12 1Z"/>',
+}
+SLOT_ICONS = {"flagship": "⚑", "outside": "↗", "longterm": "∞"}
+
+
+def logo(agent: str, small: bool = False, off: bool = False) -> str:
+    """The agent's mark in a tinted tile, with the name as its label; an agent without a mark keeps its name."""
+    esc = html.escape
+    if agent not in MARKS:
+        return f'<span class="who{" off" if off else ""}">{esc(agent)}</span>'
+    return (f'<span class="logo a-{esc(agent.lower())}{" sm" if small else ""}{" off" if off else ""}" role="img" aria-label="{esc(agent)}" '
+            f'title="{esc(agent)}"><svg viewBox="0 0 24 24" aria-hidden="true">{MARKS[agent]}</svg></span>')
+
+
 def slots_brief(stages: dict, slots: list[dict]) -> str:
     """The three reserved research slots (D20270101-16), one strip near the top of the Board tab. A slot is
     queue.json "slots": a key, a name, the project's links and the notes assigned to it; a note's own
@@ -784,11 +804,12 @@ def slots_brief(stages: dict, slots: list[dict]) -> str:
         links = " · ".join(f'<a href="{esc(a)}">{esc(b)}</a>' for a, b in s.get("links", []))
         busy = [e for e in mine if e["active"] or stage_of.get(id(e)) == "progress"]
         busy.sort(key=lambda e: not e["active"])
-        lines = []
+        lines, owner = [], ""
         for e in busy[:2]:
             who = e["active_who"] or e.get("author", "Astra")
             how = ("probably working" if e["active_guess"] else "working") if e["active"] else "writing, no recent edits"
-            lines.append(f'<li class="on" title="{esc(e["next"])}"><span class="who">{esc(who)}</span>'
+            owner = owner or who
+            lines.append(f'<li class="on" title="{esc(e["next"])}">{logo(who, small=True)}'
                          f'<span class="t"><a href="{esc(note_url(e, e["paths"][0]))}">{esc(e["paths"][0])}</a> · {how}: '
                          f'{esc(lead(e["next"]) or e["claim"])}</span></li>')
         if not busy:
@@ -802,7 +823,8 @@ def slots_brief(stages: dict, slots: list[dict]) -> str:
             why = ("; ".join(said[:2])
                    or "no note is assigned (a note’s <code>slot: " + esc(s["key"]) + "</code> header line assigns it)")
             lines.append(f'<li class="off"><span class="who off">Vacant</span><span class="t">{why}</span></li>')
-        cells.append(f'<div class="slot" data-slot="{esc(s["key"])}"><p class="name">{esc(s["name"])}'
+        cells.append(f'<div class="slot {"a-" + esc(owner.lower()) if owner else "vacant"}" data-slot="{esc(s["key"])}"><p class="name">'
+                     f'<span class="sicon" aria-hidden="true">{SLOT_ICONS.get(s["key"], "•")}</span>{esc(s["name"])}'
                      + (f' <span class="proj">{links}</span>' if links else "") + f'</p><ul>{"".join(lines)}</ul></div>')
     return (f'<section class="now slots" aria-label="Reserved research slots"><div class="lead"><h2>Research slots</h2>'
             f'<a href="problems/README.md#research-priorities-for-the-week" title="The three priorities James approved on 1 January '
@@ -1335,7 +1357,29 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now.brief .lead,.now.slots .lead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding-left:2px}
 .now.brief .lead a,.now.slots .lead a{display:inline;margin:0}
 .now.brief h2,.now.slots h2{margin:0}
-.now.brief .agent,.now.slots .slot{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.now.brief,.now.slots{align-items:stretch;gap:6px 12px}
+.now.brief .agent,.now.slots .slot{padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ac,var(--line));border-radius:10px;
+ background:var(--panel);box-shadow:0 1px 2px rgb(0 0 0 / .05)}
+.now.brief .agent{gap:12px;align-items:center}
+.now.brief ul,.now.slots ul{font-size:.94rem;line-height:1.4}
+.now.brief li.run .t,.slots li.on .t{font-weight:500}
+.now.brief li .t,.slots li .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.now.brief li.meta{margin-top:3px}
+.now.brief li.meta .t{font-size:.82rem;-webkit-line-clamp:1}
+.now.brief li.run .pulse{margin-top:.42rem;align-self:flex-start}
+.a-claude{--ac:#d97757}.a-astra{--ac:var(--ink)}.a-gemini{--ac:#4b7bec}
+.logo{flex:none;display:inline-grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:10px;color:var(--ac,var(--soft));
+ background:color-mix(in srgb,var(--ac,var(--soft)) 12%,transparent)}
+.logo svg{width:1.5rem;height:1.5rem}
+.logo.sm{width:1.5rem;height:1.5rem;border-radius:7px;margin-top:1px}.logo.sm svg{width:1rem;height:1rem}
+.logo.off{filter:grayscale(1);opacity:.45}
+.slots .name{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0 0 6px;font-size:.94rem;font-weight:650}
+.slots .proj{margin-left:0;font-size:.82rem;font-weight:400}
+.slots .sicon{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;font-size:.86rem;font-weight:400;
+ color:var(--ac,var(--soft));background:color-mix(in srgb,var(--ac,var(--soft)) 14%,transparent)}
+.slots li{align-items:flex-start;gap:8px}
+.slots .slot.vacant{border-style:dashed;border-left-style:solid;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.slots .who.off{margin-top:1px;padding:1px 9px;font-size:.78rem}
 @media (max-width:1100px){.now.brief,.now.slots{grid-template-columns:minmax(0,1fr)}}
 .now.full{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-bottom:24px;padding:12px 16px}
 .now.full h2{grid-column:1/-1;margin:0 0 6px}
@@ -1709,7 +1753,7 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
         if done.get(a):
             bits.append(f"last logged {esc(done[a][0][2])}")
         meta = f'<li class="meta"><span class="t">{" · ".join(bits)}</span></li>' if bits else ""
-        bcols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{first}{meta}</ul></div>')
+        bcols.append(f'<div class="agent a-{a.lower()}">{logo(a, off=not now[a])}<ul>{first}{meta}</ul></div>')
     n_run = sum(len(v) for v in now.values())
     dot = f'<span class="dot" title="{esc("; ".join(stalled))}"></span>' if stalled else ""
     label = f'Activity<span class="n">{n_run} running</span>{dot}'
