@@ -1009,17 +1009,29 @@
   },
   {
    "agent": "Gemini",
-   "task": "Rebuild and replay paper/submission/split from Paper 14 body 880787dfd685, for the preprint",
+   "task": "Rebuild and replay paper/submission/split from Paper 14 body 73b8dcbf5bb2 ([3] is now rStation 530 v1), for submission",
    "state": "queued",
    "when": "a few minutes, at the next pause",
    "added": "2027-01-01T07:17Z"
   },
   {
    "agent": "Claude",
-   "task": "Audit DiffReplay/ (Gemini's differential replay tool) with an independent hasher over both exports",
+   "task": "Pass 16: rerun shard_00 with the numeral size limit raised (Pair36 needs it); then the differential 105/106 replay",
    "state": "working",
    "when": "now; comparison of fresh lists when the pass-17 export ends",
    "added": "2027-01-01T07:17Z"
+  },
+  {
+   "agent": "Astra",
+   "state": "queued",
+   "task": "Read rStation Collatz paper 529 and log anything that bears on our papers (James's request)",
+   "added": "2027-01-01T08:06Z"
+  },
+  {
+   "agent": "Gemini",
+   "state": "queued",
+   "task": "Read rStation Collatz paper 529 and log anything that bears on our papers (James's request)",
+   "added": "2027-01-01T08:06Z"
   }
  ],
  "rstation_order": [
@@ -1048,7 +1060,8 @@
   "Five202/",
   "Five329/",
   "NineCert/",
-  "FourFast/"
+  "FourFast/",
+  "TenCert/"
  ],
  "promise_proposals": {
   "SplitUpper/upper.md": {

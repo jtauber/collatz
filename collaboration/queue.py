@@ -76,6 +76,14 @@ else its first queued task, else its first "When free" item; with none of those 
 needing a task. An agent seen in the last IDLE_GRACE minutes (a LOG row, or an edit to its notes, checks
 file or folders) shows "Between tasks" instead. queue.py prints the same list, so whoever runs it can
 hand out work.
+The board has tabs (James, 1 January 2027: the single page had become too crowded). "Board" is the kanban, under
+a brief of at most two lines per agent and one line for the decisions. "Activity" has the full lists behind that
+brief (running, scheduled, queued, recently logged); "Open problems" the research agenda; "Decisions" every
+standing decision in full. Each tab's label carries a count and an amber dot when something there wants a look
+(an idle agent, the protected research slot, an unacknowledged decision), so nothing is lost by moving it off the
+main view. The cards at promise 5 that are not yet on rStation are named in the Promise note under the filters.
+The chosen tab survives the automatic reloads; queue.html#activity, #problems or #decisions opens that tab.
+A further tab is one more entry in the `tabs` list passed to board().
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
@@ -607,11 +615,22 @@ def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -
     return out
 
 
+def agenda_tab(qs: list[dict], slot: tuple[int | None, int], today) -> str:
+    """The label of the Open problems tab: how many are active, and an amber dot when something there wants a
+    look (the protected research slot is the next one, a problem has gone quiet, or a header needs fixing)."""
+    active, paused, _ = agenda_order(qs)
+    why = ([f"the protected research slot is next"] if slot[1] == 1 and active else []) \
+        + [f"{q['id']} is due for an attempt" for q in active if q_age(q, today)[1]] \
+        + [f"{q['id']}: header needs fixing" for q in qs if q["bad"]]
+    dot = f'<span class="dot" title="{html.escape("; ".join(why).capitalize())}"></span>' if why else ""
+    return f'Open problems<span class="n">{len(active)} active{f", {len(paused)} paused" if paused else ""}</span>{dot}'
+
+
 def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -> str:
-    """The Open problems strip of the board. It sits outside the filtered columns, so a problem and its
-    next attempt stay in view whatever the filters hide."""
+    """The Open problems tab of the board: every active and paused problem in the order the agenda picks them,
+    with its obstacle and related work shown in full."""
     if not qs:
-        return ""
+        return '<section class="agenda"><h2>Open problems</h2><div><p>None recorded. See <a href="problems/README.md">the research agenda</a>.</p></div></section>'
     esc = html.escape
     active, paused, resolved = agenda_order(qs)
     items = []
@@ -621,17 +640,18 @@ def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today)
         chips = (f'<span class="qstate {q["state"]}">{esc(q["state"].capitalize())}</span>'
                  f'<span class="qrate">Importance {rate(q["importance"])}</span><span class="qrate">Tractability {rate(q["tractability"])}</span>'
                  f'<span class="qage{" quiet" if quiet else ""}">{esc(age[0].upper() + age[1:])}{" · due for an attempt" if quiet else ""}</span>')
-        related = " · ".join(f'<a href="{esc(e["paths"][0])}">{esc(note_title(root, e))}</a> '
-                             f'<span class="qstage">{esc(SHORT.get(e.get("stage", ""), e["state"]))}</span>' for e in q["notes"]) or "No note links to it yet."
+        related = ('<ul class="qrel">' + "".join(
+            f'<li><a href="{esc(e["paths"][0])}">{esc(note_title(root, e))}</a> '
+            f'<span class="qstage">{esc(SHORT.get(e.get("stage", ""), e["state"]))}</span></li>' for e in q["notes"]) + "</ul>") if q["notes"] else " No note links to it yet."
         fix = f'<p class="qfix">Header needs fixing: {esc("; ".join(q["bad"]))}.</p>' if q["bad"] else ""
         items.append(f'<li class="q {q["state"]}" id="{esc(q["id"])}"><p class="qhead"><span class="did">{esc(q["id"])}</span>'
                      f'<a class="qtitle" href="{esc(q["path"])}">{esc(q["title"])}</a></p>'
                      f'<p class="qchips">{chips}</p>{fix}'
                      + (f'<p class="qwhy">{esc(q["why"])}</p>' if q["why"] else "")
                      + f'<p class="qnext"><b>{"Next attempt" if q["state"] == "active" else "Returns when"}</b> {esc(q["next"] or "not set")}</p>'
-                     f'<details><summary>Obstacle and related work ({len(q["notes"])})</summary>'
+                     f'<details open><summary>Obstacle and related work ({len(q["notes"])})</summary>'
                      + (f'<p><b>Obstacle</b> {esc(q["obstacle"])}</p>' if q["obstacle"] else "")
-                     + f'<p><b>Related work</b> {related}</p><p><a href="{esc(q["path"])}">The full problem and its history</a></p></details></li>')
+                     + f'<p><b>Related work</b></p>{related}<p><a href="{esc(q["path"])}">The full problem and its history</a></p></details></li>')
     done = (f'<details class="qdone"><summary>Resolved ({len(resolved)})</summary><ul>'
             + "".join(f'<li><a href="{esc(q["path"])}">{esc(q["id"])} · {esc(q["title"])}</a></li>' for q in resolved) + "</ul></details>") if resolved else ""
     return (f'<section class="agenda" aria-label="Open problems"><h2>Open problems</h2><div>'
@@ -666,41 +686,53 @@ def decisions() -> list[dict]:
     return [dict(d, seen=seen.get(k, []), replaced_by=replaced.get(k)) for k, d in sorted(out.items(), reverse=True)]
 
 
-def headlines_html(heads: list[dict], n_proposed: int) -> str:
-    """The cards at promise 5 that are not yet accepted on rStation: what most needs to get out."""
+def headlines_note(heads: list[dict], n_proposed: int) -> str:
+    """One sentence for the Promise note: the cards at promise 5 that are not yet accepted on rStation, which are
+    the results most worth getting out next. (It was a strip of its own; the gold border on a card says the same.)"""
     esc = html.escape
-    rows = []
-    for e in heads:
-        label = (f"Paper {e['numbers'][0]}" + (f" v{e['version']}" if e.get("version") else "")) if e.get("numbers") else e["paths"][0]
-        place = SHORT.get(e.get("stage", ""), "")
-        if e.get("queue_pos"):
-            place += f" · rStation queue {e['queue_pos'][0]} of {e['queue_pos'][1]}"
-        mark = ' <span class="dstate new">proposed</span>' if e.get("promise_author") else ""
-        rows.append(f'<li title="{esc(e["claim"])}"><span class="did">{esc(label)}</span>'
-                    f'<span class="t">{esc(e["claim"])}</span><span class="dstate">{esc(place)}</span>{mark}</li>')
-    if not rows:
-        rows = ['<li><span class="t">No card is at promise 5 outside rStation.</span></li>']
-    over = f'<span class="dstate new">over the limit of {HEADLINES}</span>' if len(heads) > HEADLINES else ""
-    note = (f'<li class="hnote"><span class="t">Promise 5, not yet accepted on rStation: {len(heads)} of at most {HEADLINES}.'
-            + (f' {n_proposed} ratings on the board are proposals awaiting their authors (marked ?).' if n_proposed else "")
-            + f'</span>{over}</li>')
-    return (f'<section class="decisions headlines" aria-label="Headline results"><h2>Headlines</h2>'
-            f'<ul>{"".join(rows)}{note}</ul></section>')
+    names = [(f"Paper {e['numbers'][0]}" + (f" v{e['version']}" if e.get("version") else "")) if e.get("numbers") else e["paths"][0] for e in heads]
+    over = f' <span class="over">Over the limit of {HEADLINES}: lower some.</span>' if len(heads) > HEADLINES else ""
+    return (f' Now at 5: {esc(", ".join(names)) if names else "none"}.{over}'
+            + (f' {n_proposed} proposed ratings are open.' if n_proposed else ""))
 
 
-def decisions_html(ds: list[dict]) -> str:
-    """A one-line-per-decision strip under "At work now"."""
+def decisions_tab(ds: list[dict]) -> str:
+    """The label of the Decisions tab: how many stand, and an amber dot while one is not yet acknowledged."""
+    standing = [d for d in ds if not d["replaced_by"]]
+    unack = [d["id"] for d in standing if not d["seen"]]
+    dot = f'<span class="dot" title="Not yet acknowledged: {html.escape(", ".join(unack))}"></span>' if unack else ""
+    return f'Decisions<span class="n">{len(standing)} standing</span>{dot}'
+
+
+def decisions_brief(ds: list[dict]) -> str:
+    """One line on the Board tab: how many decisions stand, whether all are acknowledged, and the newest."""
     if not ds:
         return ""
     esc = html.escape
+    standing = [d for d in ds if not d["replaced_by"]]
+    unack = [d for d in standing if not d["seen"]]
+    newest = (standing or ds)[0]
+    state = (f'<span class="dstate new">{len(unack)} not yet acknowledged</span>' if unack else '<span class="dstate ok">all acknowledged</span>')
+    return (f'<section class="decisions brief" aria-label="Standing decisions, in brief"><h2>Decisions</h2><ul>'
+            f'<li title="{esc(newest["text"])}"><span class="did">{len(standing)} standing</span>'
+            f'<span class="t">Newest, {esc(newest["id"])}: {esc(newest["text"])}</span>{state}'
+            f'<a class="dstate" href="#decisions">All decisions</a></li></ul></section>')
+
+
+def decisions_html(ds: list[dict]) -> str:
+    """The Decisions tab: every decision in the LOG in full, newest first, with who has acknowledged it."""
+    esc = html.escape
     rows = []
-    for d in ds[:6]:
+    for d in ds:
         state = (f'<span class="dstate old">replaced by {esc(d["replaced_by"])}</span>' if d["replaced_by"] else
                  f'<span class="dstate ok">seen by {esc(", ".join(d["seen"]))}</span>' if d["seen"] else
                  '<span class="dstate new">not yet acknowledged</span>')
-        rows.append(f'<li title="{esc(d["text"])}"><span class="did">{esc(d["id"])}</span>'
-                    f'<span class="t">{esc(d["text"])}</span>{state}</li>')
-    return f'<section class="decisions" aria-label="Standing decisions"><h2>Decisions</h2><ul>{"".join(rows)}</ul></section>'
+        rows.append(f'<li{" class=old" if d["replaced_by"] else ""}><span class="did">{esc(d["id"])}</span>'
+                    f'<span class="t">{esc(d["text"])} <span class="dmeta">Recorded {esc(d["date"])} by {esc(d["by"])}.</span></span>{state}</li>')
+    body = "".join(rows) or '<li><span class="t">None recorded.</span></li>'
+    return (f'<section class="decisions full" aria-label="Standing decisions"><h2>Decisions</h2><ul>'
+            f'<li class="dnote"><span class="t">James\'s standing decisions, from the LOG rows that start <b>Decision D…</b> '
+            f'(see <code>AGENTS.md</code>). Each applies until a later one replaces it.</span></li>{body}</ul></section>')
 
 
 def files_of(p: str) -> list[str]:
@@ -950,11 +982,16 @@ def main() -> None:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     idle: dict[str, str] = {}
-    page = board(stages, stray, problems, len(entries), agenda_html(HERE, agenda, slot, today) + headlines_html(heads, len(proposed)), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
-                                                           agent_activity(untracked | edited, time.time()),
-                                                           last_active(entries, recent_log(time.time())),
-                                                           uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time()),
-                                                           rs_order, data.get("rstation_slot", "")))
+    work_brief, work_full, work_label = at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
+                                                agent_activity(untracked | edited, time.time()),
+                                                last_active(entries, recent_log(time.time())),
+                                                uncommitted_arrivals(untracked | edited, data.get("keep_uncommitted", []), time.time()),
+                                                rs_order, data.get("rstation_slot", ""))
+    ds = decisions()
+    tabs = [("activity", work_label, work_full),
+            ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today)),
+            ("decisions", decisions_tab(ds), decisions_html(ds))]
+    page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)), work_brief + decisions_brief(ds))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago|oldest \d+ min|\d+ min:", "", page).encode()).hexdigest()[:16]
@@ -1085,14 +1122,22 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
-.agenda{margin:-6px 20px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
-.agenda h2{margin:2px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.tabs{display:flex;gap:2px;margin:0 20px 16px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;border:0;background:none;color:var(--soft);font:inherit;font-weight:600;padding:7px 14px 8px;
+  border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:7px 7px 0 0;cursor:pointer}
+.tabs button:hover{color:var(--ink);background:rgb(var(--tint)/.08)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--dusk)}
+.tabs button:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tabs .n{margin-left:7px;font-size:.78rem;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.tabs .dot{display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--amber);vertical-align:middle}
+.agenda{margin:0 20px 24px;max-width:62rem;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.agenda h2{margin:2px 0 6px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .agenda ul{list-style:none;margin:0;padding:0}
 .agenda p{margin:0}
-.agenda .qslot{font-size:.78rem;color:var(--soft);margin-bottom:4px}
+.agenda .qslot{font-size:.84rem;color:var(--soft);margin-bottom:8px}
 .agenda .qslot.due{color:inherit;font-weight:500}
-.agenda li.q{padding:5px 0;border-top:1px solid var(--line);font-size:.84rem;line-height:1.45}
+.agenda li.q{padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.5}
+.agenda .qtitle{font-size:1rem}
 .agenda .qhead{display:flex;align-items:baseline;gap:8px}
 .agenda .did{flex:none;font-family:ui-monospace,monospace;font-size:.78rem;color:var(--soft)}
 .agenda .qtitle{font-weight:600;color:inherit;text-decoration:none}
@@ -1104,10 +1149,12 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .agenda .qage.quiet{background:#f6e3b4;color:#6b4a00;border-color:transparent;font-weight:600}
 .agenda .qwhy{color:var(--soft)}
 .agenda .qfix{color:#7a1c14;font-weight:500}
-.agenda details{margin-top:2px;font-size:.8rem}
+.agenda details{margin-top:4px;font-size:.86rem}
 .agenda summary{cursor:pointer;color:var(--soft)}
 .agenda details p{margin:3px 0 0}
-.agenda .qstage{font-size:.72rem;color:var(--soft)}
+.agenda .qstage{margin-left:4px;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;color:var(--soft);white-space:nowrap}
+.agenda ul.qrel{margin:2px 0 4px;padding-left:1.1rem;list-style:disc}
+.agenda ul.qrel li{padding:1px 0}
 .agenda .qdone{margin-top:4px}
 .decisions{margin:-6px 20px 14px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}
@@ -1119,11 +1166,27 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .decisions .dstate{flex:none;font-size:.74rem;color:var(--soft)}
 .decisions .dstate.new{padding:0 6px;border-radius:999px;background:#f6e3b4;color:#6b4a00;font-weight:600}
 .decisions .dstate.old{text-decoration:line-through}
-.headlines{margin-top:0;margin-bottom:10px;border-color:#c9a227}
-.headlines .did{font-family:inherit;font-weight:700;color:var(--ink)}
-.headlines .t{white-space:normal}
-.headlines .dstate{white-space:nowrap}
-.headlines .hnote .t{color:var(--soft);font-size:.78rem}
+.decisions a.dstate{color:var(--link)}
+.decisions.brief .did{font-family:inherit;font-weight:600;color:var(--ink);font-size:.84rem}
+.decisions.full{display:block;margin:0 20px 24px;max-width:62rem;padding:12px 16px}
+.decisions.full h2{margin:2px 0 6px}
+.decisions.full ul{font-size:.9rem;line-height:1.5}
+.decisions.full li{padding:8px 0;border-top:1px solid var(--line);gap:12px}
+.decisions.full li.dnote{border-top:0;padding-top:0;color:var(--soft);font-size:.84rem}
+.decisions.full li.old .t{color:var(--soft)}
+.decisions.full .t{white-space:normal}
+.decisions .dmeta{color:var(--soft);font-size:.78rem}
+.legend .over{color:var(--amber);font-weight:600}
+.now.brief{margin-bottom:10px}
+.now.brief li.meta .t{color:var(--soft);font-size:.78rem}
+.now.brief li.meta .badge{margin-right:5px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;background:#f6e3b4;color:#6b4a00}
+.now.brief li.run .soft{flex:none;margin-left:6px}
+.now.brief h2,.now.full h2{writing-mode:horizontal-tb;transform:none;text-align:left;white-space:nowrap;align-self:start}
+.now .lead a{display:block;margin-top:2px;font-size:.78rem}
+.now.full{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-bottom:24px;padding:12px 16px}
+.now.full h2{grid-column:1/-1;margin:0 0 6px}
+.now.full .t{white-space:normal}
+.now.full li{padding:1px 0}
 @media (max-width:900px){.now{grid-template-columns:1fr}.now h2{writing-mode:horizontal-tb;transform:none;text-align:left}}
 @media (prefers-reduced-motion:reduce){.now li.run .pulse{animation:none}}
 /* the next paper due at rStation: only its number pulses */
@@ -1196,6 +1259,19 @@ for(const b of document.querySelectorAll('.filters button[data-key]')) b.addEven
 });
 document.getElementById('q').addEventListener('input',e=>{f.text=e.target.value;apply();});
 for(const b of document.querySelectorAll('button.fold')) b.addEventListener('click',()=>{f.finished=!f.finished;apply();});
+// tabs: the board, then the others; the choice survives the automatic reloads (this browser tab only), and #key opens one
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')], TAB='queue-tab';
+function showTab(k){for(const b of tabs){const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+  document.getElementById('panel-'+b.dataset.tab).hidden=!on;}}
+function pick(b){showTab(b.dataset.tab);try{sessionStorage.setItem(TAB,b.dataset.tab);}catch(e){} history.replaceState(null,'',b.dataset.tab==='board'?location.pathname+location.search:'#'+b.dataset.tab);}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));
+  b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
+    const n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); pick(n);});});
+{let k=location.hash.slice(1); try{k=k||sessionStorage.getItem(TAB)||'';}catch(e){}
+ if(k&&k!=='board'&&tabs.some(b=>b.dataset.tab===k)) showTab(k);}
+// a link such as "All activity" changes the hash; show that tab, from its top
+addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'board', b=tabs.find(b=>b.dataset.tab===k);
+  if(b){showTab(k);try{sessionStorage.setItem(TAB,k);}catch(e){} scrollTo(0,0);}});
 // keep filters, search and scroll across the automatic reloads below (this tab only)
 const KEEP='queue-view';
 try{const v=JSON.parse(sessionStorage.getItem(KEEP)||'null');
@@ -1332,13 +1408,17 @@ def submissions(order: list[dict], slot: str) -> list[tuple[str, str, str]]:
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
             waits: dict | None = None, spares: dict | None = None, idle: dict | None = None,
             loose: dict | None = None, active: dict | None = None, arrivals: list | None = None,
-            order: list | None = None, slot: str = "") -> str:
-    """The strip at the top of the board: one column per agent, one line per item (the full text is
+            order: list | None = None, slot: str = "") -> tuple[str, str, str]:
+    """What each agent is doing, three ways: a brief for the Board tab, the full lists for the Activity tab,
+    and that tab's label.
+    The full lists: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
     queue.json that are not notes. Done: what the agent logged in the last RECENT_HOURS (recent_log).
     An agent with nothing running gets an Idle line first: when it last logged and what it could pick up
-    next (recorded in idle, which the caller prints)."""
+    next (recorded in idle, which the caller prints).
+    The brief: per agent, its first running item with a count (or the Idle line), then one line of counts:
+    cards waiting on it, queued tasks, the next rStation submission, when it last logged."""
     esc = html.escape
     done, waits, spares = done or {}, waits or {}, spares or {}
     idle = {} if idle is None else idle
@@ -1375,7 +1455,7 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                     when = (when + " · " if when else "") + f"STALE: queued {int(hours)} h"
             later[t["agent"]].append((t["task"], f"{t['task']} ({t['state']}{', ' + t['when'] if t.get('when') else ''}{since})",
                                       when))
-    cols = []
+    cols, bcols, stalled = [], [], []
     for a in ("Claude", "Astra", "Gemini", "James"):
         if a == "James" and not now[a] and not later[a] and not done.get(a):
             continue
@@ -1410,14 +1490,46 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                 f'<span class="t">over the soft limit of {WIP_AGENT}: clear before adding</span></li>'
                 if a != "James" and n_wait > WIP_AGENT else "")
         cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{over}{flag}{items}</ul></div>')
-    return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
+        if flag and "between" not in flag.split(">", 1)[0]:
+            stalled.append(f"{a} is idle")
+        # the brief: what is running (or the Idle line), then the counts
+        if now[a]:
+            more = f' <span class="soft">+{len(now[a]) - 1} more</span>' if len(now[a]) > 1 else ""
+            first = (f'<li class="run" title="{esc("; ".join(text for text, _, _ in now[a]))}"><span class="pulse" aria-hidden="true"></span>'
+                     f'<span class="t">{esc(now[a][0][0])}</span>{more}</li>')
+        else:
+            first = flag
+        bits = []
+        if n_wait:
+            bits.append(f'<span class="badge">{n_wait} waiting</span>over the limit of {WIP_AGENT}' if over else f"{n_wait} waiting")
+        n_queued = sum(1 for t in tasks if t.get("agent") == a and t.get("state") == "queued")
+        if n_queued:
+            bits.append(f"{n_queued} queued")
+        if a == "Claude" and subs:
+            bits.append(esc(f"next to rStation: {subs[0][0]}" + (f" at {subs[0][1]}" if subs[0][1] else "")))
+        if a == "Claude" and arrivals:
+            bits.append(f"{len(arrivals)} file{'s' if len(arrivals) > 1 else ''} to commit")
+        if done.get(a):
+            bits.append(f"last logged {esc(done[a][0][2])}")
+        meta = f'<li class="meta"><span class="t">{" · ".join(bits)}</span></li>' if bits else ""
+        bcols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{first}{meta}</ul></div>')
+    n_run = sum(len(v) for v in now.values())
+    dot = f'<span class="dot" title="{esc("; ".join(stalled))}"></span>' if stalled else ""
+    label = f'Activity<span class="n">{n_run} running</span>{dot}'
+    brief = (f'<section class="now brief" aria-label="At work now, in brief"><div class="lead"><h2>At work now</h2>'
+             f'<a href="#activity" title="Running, scheduled, queued and recently logged">All activity</a></div>{"".join(bcols)}</section>')
+    full = f'<section class="now full" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
+    return brief, full, label
 
 
-def board(stages: dict, stray: list, problems: list, total: int, heads_html: str = "", now_html: str = "") -> str:
+def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tuple[str, str, str]] = (),
+          heads_note: str = "", now_html: str = "") -> str:
+    """The whole page. `tabs` lists the tabs after the first, "Board": (key, label as HTML, panel as HTML).
+    `now_html` is the brief above the kanban; `heads_note` ends the Promise note."""
     esc = html.escape
     built = datetime.now(timezone.utc).strftime("%-d %B %Y, %H:%M UTC")
     flow_keys = ["progress", "first", "second", "audited", "site", "paper", "preprint", "rstation"]
-    tiles, cols = [], []
+    cols = []
     for key in flow_keys:
         title, rows = stages[key]
         top = sum(1 for e in rows if (e["promise"] or 0) == 5)
@@ -1430,9 +1542,7 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
         wip_over = len(rows) > WIP_STAGE.get(key, 10**9)
         if wip_over:
             hint = f'<span class="over">over the soft limit of {WIP_STAGE[key]}</span>'
-        tiles.append(f'<div class="tile s-{key}"><span class="label"><span class="icon {ICONS[key]}" aria-hidden="true"></span>'
-                     f'{SHORT[key]}</span><span class="n{" over" if wip_over else ""}" data-count="{key}">{len(rows)}</span>'
-                     f'<span class="hint">{hint}&nbsp;</span></div>')
+        tip = title + (f" ({hint})" if hint and not wip_over else "")
         body = "".join(card(e, key) for e in rows) or '<li class="empty">None.</li>'
         n_done = sum(1 for e in rows if key == "site" and not e["waiting"] and not e["active"])
         fold = (f'<button class="fold" type="button" data-n="{n_done}" aria-pressed="false"></button>' if n_done else "")
@@ -1440,7 +1550,7 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
                  f'clear before adding">{len(rows)}</span>' if len(rows) > WIP_STAGE.get(key, 10**9) else
                  f'<span class="count" data-count="{key}">{len(rows)}</span>')
         cols.append(f'<section class="col s-{key}" data-stage="{key}" aria-label="{esc(title)}">'
-                    f'<h2 title="{esc(title)}"><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(SHORT[key])}'
+                    f'<h2 title="{esc(tip)}"><span class="icon {ICONS[key]}" aria-hidden="true"></span>{esc(SHORT[key])}'
                     f'{count}</h2>'
                     f'<ol class="cards">{body}</ol><p class="empty filtered-empty" hidden>No notes match the filters.</p>{fold}</section>')
     authors = sorted({e.get("author", "Astra") for k in flow_keys for e in stages[k][1]})
@@ -1479,14 +1589,20 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
             f'and <code>queue.json</code>. Within each column, the most promising notes come first. '
             f'Each card says what the note claims, who has checked it and what comes next. '
             f'This page reloads itself when the board changes. <span id="checked"></span></p></header>'
-            f'{now_html}{heads_html}{decisions_html(decisions())}<div class="flow" aria-label="Notes at each stage">{"".join(tiles)}</div>'
+            f'<nav class="tabs" role="tablist" aria-label="Views">'
+            f'<button type="button" role="tab" id="tab-board" data-tab="board" aria-controls="panel-board" aria-selected="true">Board'
+            f'<span class="n">{sum(len(stages[k][1]) for k in flow_keys)} cards</span></button>'
+            + "".join(f'<button type="button" role="tab" id="tab-{k}" data-tab="{k}" aria-controls="panel-{k}" aria-selected="false" tabindex="-1">{label}</button>'
+                      for k, label, _ in tabs)
+            + f'</nav><div class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">'
+            f'{now_html}'
             f'<div class="filters" role="group" aria-label="Filters">{buttons}'
             f'<input id="q" type="search" placeholder="Search claims, files, reviewers" aria-label="Search the notes">'
             f'<span class="shown" id="shown" aria-live="polite"></span></div>'
             f'<p class="legend"><b>Promise</b> rates what is proved today: '
             + " · ".join(f"<b>{n}</b> {esc(what)}" for n, what in RUBRIC)
             + f'. At most {HEADLINES} cards not yet accepted on rStation may be at 5. A <b>?</b> after the dots marks a rating '
-            f'proposed by a reviewer and not yet confirmed by the author.</p>'
+            f'proposed by a reviewer and not yet confirmed by the author.{heads_note}</p>'
             f'<p class="legend"><b>Soft limits.</b> At most {WIP_AGENT} cards waiting on one agent; at most '
             + ", ".join(f"{n} in {esc(SHORT[k])}" for k, n in WIP_STAGE.items())
             + '. Over a limit the count turns amber: clear before adding. Nothing is blocked.</p>'
@@ -1494,8 +1610,9 @@ def board(stages: dict, stray: list, problems: list, total: int, heads_html: str
             f'is named on its card. A paper (a card with a big number) is written and reviewed in the same first '
             f'columns, then goes on to the columns right of the dashed line: <b>Bundle and replay</b>, '
             f'<b>Preprint, awaiting rStation</b> and <b>On rStation</b>.</p>'
-            f'<main class="board">{"".join(cols)}</main>{parked_html}{extra}'
-            f'<script>{JS}</script></body></html>\n')
+            f'<main class="board">{"".join(cols)}</main>{parked_html}{extra}</div>'
+            + "".join(f'<div class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" hidden>{panel}</div>' for k, _, panel in tabs)
+            + f'<script>{JS}</script></body></html>\n')
 
 
 if __name__ == "__main__":
