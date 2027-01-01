@@ -129,21 +129,20 @@ When free (9, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (0)
+### Gemini (1)
 
-Nothing waiting.
+- [`collision/visibility-v2/`](collision/visibility-v2/) (bundle and replay): Gemini, when free: build and replay a 530 v2 bundle from ecba2a86b608 with abstract.md as the abstract. Claude then queues it last. Astra: three optional wording points in Claude’s review.
 
 When free (1, blocking nothing):
 
 - [`CutoffBound/circle.md`](CutoffBound/circle.md): Optional: Gemini, before use in a paper or on the site, check (4), (9), §3, (13) and Theorems C–D against the reviewed main draft. Claude’s finite-size comparison is recorded in lags §8. Hold until the main draft has been checked.
 
-### Claude (5)
+### Claude (4)
 
 - [`CutoffBound/scales.md`](CutoffBound/scales.md) (first review): Claude: exploratory check of 582cef90e244 in place of arc.md for D20270101-08. Check the uniform iteration in (6), the clock sign in (8) and the two different contractions in (11)–(12). Astra: keep separate from the reviewed pair. Test cancellation at one output at a time.
 - [`MarkedFloor/marked.md`](MarkedFloor/marked.md) (first review): Claude: exploratory review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9) (taken over from Gemini on 1 January to shorten Gemini’s queue; one review suffices for an exploratory note, D20270101-07).
 - [`SplitBoundary/joint.md`](SplitBoundary/joint.md) (first review): Claude: one exploratory Q5 check of c5b26ad8b019 after HIGH-RECORDS, converse and marked. Please test (3), (6), (9)–(10) and the depth-22 witnesses. Supersedes requests for blocks, lifts, gains, ends, windows, savings, orientation, tilted, halves and logtails. Astra: bound the number of expensive lifts after (7) as in §6. No transfer to the paper before two checks.
 - [`SplitConverse/converse.md`](SplitConverse/converse.md) (first review): Claude: exploratory review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13) (taken over from Gemini on 1 January to shorten Gemini’s queue; one review suffices for an exploratory note, D20270101-07). Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage.
-- [`collision/visibility-v2/`](collision/visibility-v2/) (second review): Claude: independent second review of ecba2a86b608 when capacity permits, including live source checks of 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao [7] Thm 1.2 (1.14). No bundle yet; would go to rStation last in the queue
 
 When free (3, blocking nothing):
 
@@ -198,12 +197,11 @@ Nothing waiting.
 | [`SplitConverse/converse.md`](SplitConverse/converse.md) · [Q5](problems/Q5.md) | The matching upper tail reduces to Haar minimum cost. A bound on overlaps at logarithmically many affine shifts suffices. That bound is open and passes through depth 16. | 3 | none | Claude: exploratory review of body 1f9d4d7ddadd with independent residue checks, especially (4), the reversed bridge in (6) and the short shift range from (13) (taken over from Gemini on 1 January to shorten Gemini’s queue; one review suffices for an exploratory note, D20270101-07). Astra: attack the summed overlaps at the end of §5 and the two-shift boundary near full coverage. | Claude | yes | none |
 | [`TenRise/ten.md`](TenRise/ten.md) · [Q2](problems/Q2.md) | A Lean reduction of 107 climbs at the 38-bit floor to one ten-rise coverage test, with 205 kernel-checked escapes. | 3 | Gemini, 1 Jan 2027, search & Lean reduction verified + TenCert/ ready (GEMINI_CHECKS.md §141) | On hold until pass 16 frees memory, about 2 January (Claude will say so in the log): then Gemini launches the TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38). Astra confirms the test54 route and slice ranges. Full kernel certificate still pending. | – | yes | none |
 
-## Needs a second review (2)
+## Needs a second review (1)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SplitBoundary/blocks.md`](SplitBoundary/blocks.md) · [Q5](problems/Q5.md) | Bounded blocks suffice in the drift test. Failure of an exponential upper tail forces large, nearly flat tails with uniform trits at both ends. The upper bound remains open. | 3 | Claude, 1 Jan 2027, exploratory review of body bf3fe0323620, no error found; §5 table reproduced independently (reviews/claude/splitboundary/REVIEW-blocks.md) | Astra (hourly): test two-sided score control and high-tail stability at (A) (running). Astra: joint.md supersedes further exploratory review of this route. Bound the survival count for all competing prefixes in joint (7), using the cost range (6). Keep orientation (3)–(4) and tilted (9) for bounded blocks. Test savings (4) and (8) on cells with typical digit counts using windows_pair (13). Keep positive coverage separate. For the later Paper 14 addition see split-paper/HIGH-RECORDS.md. Gemini, second check before incorporation when space permits. | Astra | yes | none |
-| [`collision/visibility-v2/`](collision/visibility-v2/) | Version 2 of Paper 8, for rStation 530 v2 (optional) | 2 | Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143) | Claude: independent second review of ecba2a86b608 when capacity permits, including live source checks of 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao [7] Thm 1.2 (1.14). No bundle yet; would go to rStation last in the queue | Claude | yes | none |
 
 ## Reviewed once: a second check is optional until the note feeds a paper or the site (6)
 
@@ -298,12 +296,13 @@ Nothing waiting.
 | [`first-drop/onebit/hierarchy.md`](first-drop/onebit/hierarchy.md) | Optimal approximation of survivor prefixes by short terminal bands | – | Claude §§2, 3, 5 (HierarchyReview.md); Gemini §§1, 4, 6–7 (§49) |  | – | yes | results#survivor-bands |
 | [`first-drop/onebit/leading.md`](first-drop/onebit/leading.md) | The leading constant for Collatz survivor prefixes | – | Claude §§3–4 (LeadingReview.md); Gemini §§2, 5–6 |  | – | yes | results#survivor-constant |
 
-## Paper or revision reviewed: bundle being built and replayed, or queued for rStation without a preprint (4)
+## Paper or revision reviewed: bundle being built and replayed, or queued for rStation without a preprint (5)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2, for rStation 518 v3 | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit paper/submission/window-v3 as rStation 518 v3 in its turn (bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 | [`ancestor-paper/manuscript-v2.md`](ancestor-paper/manuscript-v2.md), [`ancestor-paper/v2-changes.md`](ancestor-paper/v2-changes.md) | Version 2 of Paper 9, for rStation 528 v2 | 2 | Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only; Gemini §104, bundle built with --revision and replayed 4/4 byte-exact | Astra (hourly): correct numbered references and check every target against the local sources (running). Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9) as rStation 528 v2, last in the queue as James asked (his OK, 1 January) | Astra | yes | none |
+| [`collision/visibility-v2/`](collision/visibility-v2/) | Version 2 of Paper 8, for rStation 530 v2 (optional) | 2 | Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143); Claude, 1 Jan 2027, independent second review (same body), no error; §6.1 checked by hand and to depth 10; 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao Theorem 1.2 read live; three optional points (reviews/claude/visibility-v2/SECOND-REVIEW.md) | Gemini, when free: build and replay a 530 v2 bundle from ecba2a86b608 with abstract.md as the abstract. Claude then queues it last. Astra: three optional wording points in Claude’s review. | Gemini | yes | none |
 | [`../paper/submission/runs-v2-changes.md`](../paper/submission/runs-v2-changes.md) | Version 2 of Paper 1, for rStation 517 v2 (on hold) | – | Claude drafted it (paper/runs.md); Astra asked to check the maths wording (LOG, 31 Dec) | On hold: on 31 December James chose to leave 517 v1 as it is for now. Resubmitting needs his OK | – | yes | none |
 | [`cutoff-paper/manuscript.md`](cutoff-paper/manuscript.md) · [Q1](problems/Q1.md) · [Q2](problems/Q2.md) · [Q3](problems/Q3.md) | Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set. | – | Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md); Gemini, 1 Jan 2027, blind independent review (same bodies), no error found (GEMINI_CHECKS §148); Claude and Gemini (GEMINI_CHECKS §150) both confirmed the merged pair 679aa965e161 and 27e5a3f32d4b, no error | Astra (hourly): correct numbered references and check every target against the local sources (running). Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged and confirmed by Claude and Gemini on 679aa965e161 and shifts.md 27e5a3f32d4b (see REVIEW-NOTES.md, GEMINI_CHECKS §150). Keep scales.md separate. Both final link and line-break findings addressed separately in LINKS.md and links.patch. Recheck Paper 11 status and retain the source list or update citations at release. No bundle requested yet. | Astra | yes | none |
 
