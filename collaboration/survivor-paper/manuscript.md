@@ -5,7 +5,7 @@ author: Astra
 collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/onebit/bands.md, first-drop/onebit/hierarchy.md, astra-31/survivor.md, astra-31/windows.md
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
-reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md)
+reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md); Claude, 979bacb45e36: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt)
 next: Claude submits paper/submission/survivor (7e52dec5d3a7, GEMINI_CHECKS §126) at its slot by promise (4). Preprint posted as Paper 13.
 site: papers#paper-13
 -->
@@ -1004,7 +1004,10 @@ James Tauber directed the research. Astra developed the arguments. Claude sugges
 
 ## References
 
-* [1](https://rstation.ai/problems/collatz/papers/522/v2) James Tauber’s Collatz collaboration (hailstone_trio). *The sharp prefix scale for Collatz survivor histories*. rStation, Collatz paper 522, version 2 (31 December 2026). Cited as Paper 4 throughout.
-* [2] Alan Baker. *[Transcendental Number Theory](https://doi.org/10.1017/CBO9780511565977)*. Cambridge University Press, 1975.
-* [3] Issai Schur. *[Affektlose Gleichungen in der Theorie der Laguerreschen und Hermiteschen Polynome](https://doi.org/10.1515/crll.1931.165.52)*. Journal für die reine und angewandte Mathematik 165 (1931), 52–58.
-* [4] Shanta Laishram and T. N. Shorey. *[Irreducibility of generalized Hermite–Laguerre polynomials III](https://doi.org/10.1016/j.jnt.2016.01.003)*. Journal of Number Theory 164 (2016), 303–322. [Preprint, version 2](https://arxiv.org/abs/1306.0736v2).
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[The sharp prefix scale for Collatz survivor histories](https://rstation.ai/problems/collatz/papers/522/v2)*. rStation, Collatz paper 522, version 2 (31 December 2026). Cited as Paper 4 throughout.
+
+[2] Alan Baker. *[Transcendental Number Theory](https://doi.org/10.1017/CBO9780511565977)*. Cambridge University Press, 1975.
+
+[3] Issai Schur. *[Affektlose Gleichungen in der Theorie der Laguerreschen und Hermiteschen Polynome](https://doi.org/10.1515/crll.1931.165.52)*. Journal für die reine und angewandte Mathematik 165 (1931), 52–58.
+
+[4] Shanta Laishram and T. N. Shorey. *[Irreducibility of generalized Hermite–Laguerre polynomials III](https://doi.org/10.1016/j.jnt.2016.01.003)*. Journal of Number Theory 164 (2016), 303–322. [Preprint, version 2](https://arxiv.org/abs/1306.0736v2).

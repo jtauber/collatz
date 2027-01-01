@@ -65,8 +65,47 @@ def sources():
 SOURCES = None
 
 
+def ref_format(text):
+    """The form of the reference list (James, 1 January 2027, after 533 v1 went out with bare linked numbers).
+    rStation's guide: "Use numbered citations [1], [2], and matching references with ordinary paper URLs."
+    Entries sit under a '## References' heading, each its own paragraph starting '[n] ', numbered 1..N.
+    A bullet, or a number used as link text ('[3](url)', which renders as a bare 3), fails; so does a list
+    keyed by rStation paper numbers, and a citation of a number that has no entry.
+    paper/submission/fix_ref_list.py makes the change mechanically."""
+    lines = text.splitlines()
+    heads = [i for i, l in enumerate(lines) if re.match(r"## References\b", l)]
+    if not heads:
+        return [("FAIL", len(lines), "no '## References' section; rStation asks for numbered citations [1], [2] and matching references")]
+    h = heads[-1]
+    out, nums, prev = [], [], None
+    for i in range(h + 1, len(lines)):
+        line = lines[i]
+        if re.match(r"\s*[*+-] \[\d+\]", line) or re.match(r"\[\d+\]\(", line):
+            out.append(("FAIL", i + 1, "reference entry is a bullet or uses its number as a link, so it renders without square brackets; "
+                                       "write '[n] Author. *[Title](url)*. …' (fix_ref_list.py)"))
+            return out[:1]
+        m = re.match(r"\[(\d+)\] ", line)
+        if m:
+            if prev == i - 1:
+                out.append(("FAIL", i + 1, "reference entries need a blank line between them, or they run together when rendered"))
+                return out
+            nums.append(int(m.group(1)))
+            prev = i
+    if not nums:
+        return [("FAIL", h + 1, "no entries of the form '[n] …' under the References heading")]
+    if nums != list(range(1, len(nums) + 1)):
+        return [("FAIL", h + 1, f"reference entries are not numbered 1..{len(nums)} in order (fix_ref_list.py renumbers by first citation)")]
+    body = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`", " ", "\n".join(lines[:h]), flags=re.S)
+    cited = {int(x) for x in re.findall(r"\[(\d+)(?:,[^\]\[]*)?\](?!\()", body)}
+    if cited - set(nums):
+        out.append(("FAIL", h + 1, f"the text cites {sorted(cited - set(nums))[:6]}, which the reference list does not have"))
+    if set(nums) - cited:
+        out.append(("warn", h + 1, f"never cited in the text: {sorted(set(nums) - cited)}"))
+    return out
+
+
 def findings(text, acc):
-    """(level, line number, message) for each self-citation problem in a manuscript's text."""
+    """(level, line number, message) for each self-citation or reference-list problem in a manuscript's text."""
     global SOURCES
     if SOURCES is None:
         SOURCES = sources()
@@ -94,7 +133,7 @@ def findings(text, acc):
             n = SOURCES.get(src)
             if n and n in acc:
                 out.append(("FAIL", ln, f"GitHub link to the source of Paper {n}, which is accepted as {acc[n]}; cite it by rStation number"))
-    return out
+    return out + ref_format(text)
 
 
 def main(files):

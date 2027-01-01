@@ -5,7 +5,7 @@ author: Astra
 collects: ternary-entrances/entrances.md, ternary-entrances/late.md, ternary-entrances/limits.md, ternary-entrances/local.md, ternary-entrances/descent.md, astra-31/confined.md, astra-31/synchronised.md
 claim: The limiting probability of matching a first odd exit and two clocks detects boundedness in each arithmetic coset for 3x+d.
 promise: 5
-reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md); Claude, f1267606e859 confirmed as two lines, [1] is now rStation 531 v1
+reviews: Gemini, first review (body 06705a0d4a08), no error (GEMINI_CHECKS §102). Claude, independent second review (same body), no error (reviews/claude/two-clock-paper/REVIEW.md); Claude, f1267606e859 confirmed as two lines, [1] is now rStation 531 v1; Claude, 5f7ae74ff744: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt)
 next: Claude: submit at the 19:33 UTC slot on 1 January (cleared; the ops agent is timed). Sonnet rebuilt and replayed paper/submission/two-clock from f1267606e859 (7/7 hashes, 3/3 scripts; James approved this while Gemini is away) and the supplement is byte-identical to the one Gemini replayed. The posted preprint is this text. Floor reading cleared verbatim against 48 v2 and 37 v4, GEMINI_CHECKS §127.
 site: papers#paper-11
 -->
@@ -42,11 +42,11 @@ For a fixed odd target prime to 3 in $C$, one can instead ask that two paths fir
 
 ### Relation to earlier results
 
-[528] studies first-exit weights and their change under doubling. Our paper [1] compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
+[1] studies first-exit weights and their change under doubling. Our paper [2] compares large trees with the two prescribed classes and gives a lower bound in the event of divergence using a confined landing estimate. Here we give a two-barrier construction, determine the limiting coefficient and prove the converse in each coset. The same proof permits starting progressions that change with the cap.
 
-For first landings and inverse counts compare [12] and [10]. For capped trees, exits and fixed-anchor synchronisation see [215], [241], [249], [265] and [305]. The minimum and clock laws are related to [2] and their uses in [215, §8] and [265]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [48 v2], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
+For first landings and inverse counts compare [3] and [4]. For capped trees, exits and fixed-anchor synchronisation see [5], [6], [7], [8] and [9]. The minimum and clock laws are related to [10] and their uses in [5, §8] and [8]. We derive the natural sampling statements needed here, including the fixed progressions and the growing refinements, from joint mixing. Our external Collatz input is [11], in particular Theorem 6 and the construction of Lemma 7. We use its stopped renewal argument as well for an additional modulus prime to 6. The case $q_v=3^{h_v}$, including $q_v=1$, skips §§3–4.
 
-Several deterministic meeting problems also distinguish elapsed time from the number of odd steps. For a prescribed displacement, [287] studies when two translates meet at a common time with equal odd counts for the shortcut $3x+q$ maps, $(q,6)=1$. For ternary repunits, Cheng [463] requires equality of states at a common time and equality of the initial index plus the odd count, and proves that each synchronisation class is finite. Cheng [527] also studies exact meeting times of adjacent repunits and the least possible maximum of two arrival times when only odd states are recorded. Our sampling problem asks how often two independently chosen starts in prescribed classes reach the same exit with specified differences in both clocks.
+Several deterministic meeting problems also distinguish elapsed time from the number of odd steps. For a prescribed displacement, [12] studies when two translates meet at a common time with equal odd counts for the shortcut $3x+q$ maps, $(q,6)=1$. For ternary repunits, Cheng [13] requires equality of states at a common time and equality of the initial index plus the odd count, and proves that each synchronisation class is finite. Cheng [14] also studies exact meeting times of adjacent repunits and the least possible maximum of two arrival times when only odd states are recorded. Our sampling problem asks how often two independently chosen starts in prescribed classes reach the same exit with specified differences in both clocks.
 
 There are three separate issues. First we need enough visitors with the same clocks in different initial classes. Next we compare distributions in octaves that have different heights and different low residues. Finally we move the observation date by the proposed difference of odd clocks. This last step gives control of individual lattice translations that a central limit theorem alone cannot supply.
 
@@ -70,7 +70,7 @@ odd starts $x\equiv A\bmod q$ in $(Y/2,Y]$ whose first odd visit to $[1,M]$ is $
 
 In particular for $a=M$ fixed this answers the growing power-of-three question with $3^h\le Y^\varepsilon$ for some absolute $\varepsilon>0$. Taking $M=a$ also works for a moving odd target with $X\to\infty$. The proof gives no useful numerical exponent or onset. Section 5 gives the precise extension to $d$, shifts of the two clocks and long prescribed initial words.
 
-The one-barrier result of Weaver [12] motivates this formulation. Here both initial classes must work on one list of clock pairs under an upper and a lower barrier. The last valuation can grow with $M/a$. The other valuations after any prescribed prefix can be kept logarithmic. Section 5 also allows the central window for the odd date to move by any fixed multiple of its standard deviation.
+The one-barrier result of Weaver [3] motivates this formulation. Here both initial classes must work on one list of clock pairs under an upper and a lower barrier. The last valuation can grow with $M/a$. The other valuations after any prescribed prefix can be kept logarithmic. Section 5 also allows the central window for the odd date to move by any fixed multiple of its standard deviation.
 
 ## 2. What a progression can reveal about a future orbit
 
@@ -103,7 +103,7 @@ $$
 $$
 Dyadic rationals are reduced using inverse powers of two. Indeed the congruence gives an integral inverse in the required class. Integrality of the composite forces each backward division by three, by reducing its numerator first modulo three and then repeating after substitution. Each predecessor is odd, and the positive start then forces all intermediate vertices positive. Thus the valuations are exact. These observations apply to any fixed length, also to words with a terminal multiple of three on the starting side.
 
-We use [48, Theorem 6, (65)–(66)]. Give each $e_i$ the independent law $\Pr(e_i=j)=2^{-j}$ for $j\ge1$. Write $p_s$ for the joint masses of $\beta_t\bmod3^{t+h}$ and $D_t=s$, and $\bar p_s$ for their averages over the fibres modulo $3^t$. For $h\le\delta_B t$,
+We use [11, Theorem 6, (65)–(66)]. Give each $e_i$ the independent law $\Pr(e_i=j)=2^{-j}$ for $j\ge1$. Write $p_s$ for the joint masses of $\beta_t\bmod3^{t+h}$ and $D_t=s$, and $\bar p_s$ for their averages over the fibres modulo $3^t$. For $h\le\delta_B t$,
 $$
                        \sum_s\|p_s-\bar p_s\|_1\ll_B t^{-B}.         \tag{5}
 $$
@@ -193,7 +193,7 @@ The guessing factor avoids conditioning the earlier pairs on their sum or choosi
 
 ## 4. Mixing the two coordinates jointly
 
-The strategy is to average the high ternary digits while **retaining** the full residue modulo $m$. Only after projecting away those digits can a free suffix mix the second coordinate by §3. We detail the change needed in the Fourier estimate of [48]. This is the main additional analytic step for $m>1$.
+The strategy is to average the high ternary digits while **retaining** the full residue modulo $m$. Only after projecting away those digits can a free suffix mix the second coordinate by §3. We detail the change needed in the Fourier estimate of [11]. This is the main additional analytic step for $m>1$.
 
 ### 4.1. An enlarged strip for a mixed denominator
 
@@ -205,14 +205,14 @@ $$
 $$
 Here $e(z)=\exp(2\pi i z)$, and dyadic rationals inside characters mean modular reduction. The bound also holds when $N>Q$ by conditioning on the last $N-Q$ letters. For fixed suffix the extra phase and clock weight are bounded functions of $D_Q$, since $\beta_N=\beta_Q+3^Q2^{-D_Q}\beta'_{N-Q}$.
 
-We use the stopped renewal estimate of [48, §8, Lemma 5, (58)–(64)] with its geometric hypotheses verified below. Here are the details of the extension, since applying (63) as written to the mixed denominator would be invalid.
+We use the stopped renewal estimate of [11, §8, Lemma 5, (58)–(64)] with its geometric hypotheses verified below. Here are the details of the extension, since applying (63) as written to the mixed denominator would be invalid.
 
 Let $\epsilon>0$ be the small fixed constant of that proof. At lattice column $1\le j\le J_0=\lfloor Q/2\rfloor$ and height $l\in\mathbb Z$ take the centred phase
 $$
        \theta(j,l)=\left\{\frac{\xi 2^{1-l}}{3^{Q-2j+2}m}\right\},
        \qquad  -1/2<\{\cdot\}\le1/2.
 $$
-Here the braces refer to the representative after modular inversion. A point is black for $|\theta|\le\epsilon$. The numerator $r$ in this displayed denominator is nonzero and prime to 3. Pairing adjacent geometric letters, the two choices at a pair of sum three have precisely this phase difference when its cumulative total is $l$. Thus (8) of [48] applies with their same holding law and white discount $\epsilon^3$, stopped at column $\lfloor N/2\rfloor$. Indeed all other pairs may be bounded by one and the clock is fixed by the revealed pair totals and any last singleton.
+Here the braces refer to the representative after modular inversion. A point is black for $|\theta|\le\epsilon$. The numerator $r$ in this displayed denominator is nonzero and prime to 3. Pairing adjacent geometric letters, the two choices at a pair of sum three have precisely this phase difference when its cumulative total is $l$. Thus (8) of [11] applies with their same holding law and white discount $\epsilon^3$, stopped at column $\lfloor N/2\rfloor$. Indeed all other pairs may be bounded by one and the clock is fixed by the revealed pair totals and any last singleton.
 
 We complete the black set to full triangles in a strip of width
 $$
@@ -228,7 +228,7 @@ there. This follows by using the signed numerator $2^{b-l}r_0$. Continue each su
 
 For separation, two original black points a lattice distance at most $c_0\log(1/\epsilon)$ apart have the **same** $(r_0,b)$, decreasing $c_0$ if necessary. To see it, move each phase to the larger column and the lower height by multiplication by powers of 9 and 2. Both products have magnitude below $1/2$ by the distance bound and are congruent modulo one, so they agree as reals. In the common denominator their signed numerators agree. Taking odd parts and valuations proves the assertion. For added points, project the column back to $J_0$ whenever it exceeds $J_0$. This stays in the corresponding triangle, weakly reduces distances, and gives original black points. Hence different completed triangles are disjoint and separated by the same margin.
 
-For clarity, the renewal implication used from [48] is the following. Their (6)–(7) require separated triangles of this shape and right margin. Lemma 2 uses the rows of these triangles, and the window, intersection and white exit estimates in §§4–5 use that geometry and the holding law (9). The induction (45)–(55) and its stopped form (58)–(61) then use these estimates, the white discount and the holding law. No congruence for a point **after** the stopping column is used. By (12) the completed set agrees with the original black set through every observed column, since the observation date in the case $N\le Q$ is at most $J_0$. The pair discount up to stopping is unchanged. Thus the same proof of (60) applies to (12) in the enlarged strip, taking the complement there as white. The strip parameter in (60) can be taken as $q'=Q+\lceil\log_3 m\rceil$ with width $J_1$, observation $H=\lfloor N/2\rfloor$ and deficit $R=J_1-H$. In particular the majorant for the paired expectation is at most
+For clarity, the renewal implication used from [11] is the following. Their (6)–(7) require separated triangles of this shape and right margin. Lemma 2 uses the rows of these triangles, and the window, intersection and white exit estimates in §§4–5 use that geometry and the holding law (9). The induction (45)–(55) and its stopped form (58)–(61) then use these estimates, the white discount and the holding law. No congruence for a point **after** the stopping column is used. By (12) the completed set agrees with the original black set through every observed column, since the observation date in the case $N\le Q$ is at most $J_0$. The pair discount up to stopping is unchanged. Thus the same proof of (60) applies to (12) in the enlarged strip, taking the complement there as white. The strip parameter in (60) can be taken as $q'=Q+\lceil\log_3 m\rceil$ with width $J_1$, observation $H=\lfloor N/2\rfloor$ and deficit $R=J_1-H$. In particular the majorant for the paired expectation is at most
 $$
  \left(\frac{C\max\{\exp(D(A+1)),20(R+1)\}}{q'}\right)^A
                   +C\exp(-c q') .
@@ -237,7 +237,7 @@ Choose $A=\lfloor c'\log q'\rfloor$ with $c'$ small, and then $\eta_P$ sufficien
 
 ### 4.2. Paying for the number of frequencies
 
-We give the reduction in the style of [48, (67)–(69)]. With $W=3^{t+h}m$, retain $r=\lfloor0.85t\rfloor$ initial inverse letters at totals $\lceil\log_2 W\rceil\le u\le3t$. The lost probability is exponentially small for (6) with $c_B$ sufficiently small since $2r/t\to1.7>\alpha$. Write $f_u(z)$ for these joint masses of $D_r=u$ and $\beta_r=z\bmod W$. Then
+We give the reduction in the style of [11, (67)–(69)]. With $W=3^{t+h}m$, retain $r=\lfloor0.85t\rfloor$ initial inverse letters at totals $\lceil\log_2 W\rceil\le u\le3t$. The lost probability is exponentially small for (6) with $c_B$ sufficiently small since $2r/t\to1.7>\alpha$. Write $f_u(z)$ for these joint masses of $D_r=u$ and $\beta_r=z\bmod W$. Then
 $$
                      W\sum_{u,z} f_u(z)^2\ll t.                  \tag{13}
 $$
@@ -288,14 +288,14 @@ The residue restriction follows necessarily by reducing the orbit modulo $d$. No
 
 ### 5.1. The input at the target end
 
-Use [48, Lemma 7, (76)] at extra depth zero. For a fixed unit cylinder $\mathcal C=y_0\bmod3^{h_0}$, $N$ large, $|U-2N|\le2\sqrt N$ and every $\zeta\bmod3^N$ above that cylinder, the number of inverse words with
+Use [11, Lemma 7, (76)] at extra depth zero. For a fixed unit cylinder $\mathcal C=y_0\bmod3^{h_0}$, $N$ large, $|U-2N|\le2\sqrt N$ and every $\zeta\bmod3^N$ above that cylinder, the number of inverse words with
 $$
  D_N=U,\quad \beta_N\equiv\zeta\pmod{3^N},\quad
  \beta_N\le F,\quad \max e_i\le\tfrac32\log_2(N+1)+O(1)
 $$
-is $\gg 2^U3^{-N}/\sqrt N$. Here $F>0$ is fixed. Here and throughout the paper [48] means version 2. This uses the central negative-binomial bound $\pi_N(U)=2^{-U}\binom{U-1}{N-1}\gg N^{-1/2}$ by Stirling.
+is $\gg 2^U3^{-N}/\sqrt N$. Here $F>0$ is fixed. Here and throughout the paper [11] means version 2. This uses the central negative-binomial bound $\pi_N(U)=2^{-U}\binom{U-1}{N-1}\gg N^{-1/2}$ by Stirling.
 
-We need one property of the **construction** of this count. In (70), (78) and (79) of [48], before the last free tail the inverse word consists of blocks of lengths $b_l$, with $b_{l+1}=b_l+\lfloor b_l/100\rfloor$ and totals within $\lceil b_l^{3/5}\rceil$ of $2b_l$. The floor is proved for this restricted family in (79), including the final cap subtraction. With $b_J$ the next block length, $b_J\le b_0+N/100$ and the free tail has length $<2b_J$. Consequently
+We need one property of the **construction** of this count. In (70), (78) and (79) of [11], before the last free tail the inverse word consists of blocks of lengths $b_l$, with $b_{l+1}=b_l+\lfloor b_l/100\rfloor$ and totals within $\lceil b_l^{3/5}\rceil$ of $2b_l$. The floor is proved for this restricted family in (79), including the final cap subtraction. With $b_J$ the next block length, $b_J\le b_0+N/100$ and the free tail has length $<2b_J$. Consequently
 $$
            D_i\le2i+N/100+o(N)\qquad(0\le i\le0.9N).               \tag{16}
 $$
@@ -361,7 +361,7 @@ $$
 $$
 starts. Different extensions give disjoint starts, and different depths give different first landing times. Summation proves (15).
 
-For $m=1$ every part of this proof uses only (5), the stated retained floor of [48], and elementary estimates. The extension in §4 is needed only for the additional coprime factor.
+For $m=1$ every part of this proof uses only (5), the stated retained floor of [11], and elementary estimates. The extension in §4 is needed only for the additional coprime factor.
 
 ### 5.5. Moving the window without changing the target estimate
 
@@ -391,9 +391,9 @@ $$
 $$
 Give an empty sample any placeholder.
 
-Indeed (3) removes the extra starting digits. The proof there applies uniformly over the indicated dates, since the total and the fine residue are compared at that date and the factor $2^{3t-\ell}$ is exponentially small. In the parent class use (4) and remove the real shift. Each word with total $u\le3t$ has $2^{\ell-2-u}/d+O(1)$ possible sources out of $2^{\ell-2}/d+O(1)$. Thus to exponentially small error we can sample the word by its geometric law and the endpoint uniformly in its unshifted fine class. Theorem 6 of [48] at depth $t$ with projection depth $h'$ changes the joint masses by $O((h')^{-6})$ on replacing the higher digits by a uniform lift. The lifts give exactly the fine classes above (20). Their point counts differ by at most one, so weighting by counts instead costs $O_d(2^{3t-\ell})$. This proves the transition. The new class can be biased and correlated with $u$.
+Indeed (3) removes the extra starting digits. The proof there applies uniformly over the indicated dates, since the total and the fine residue are compared at that date and the factor $2^{3t-\ell}$ is exponentially small. In the parent class use (4) and remove the real shift. Each word with total $u\le3t$ has $2^{\ell-2-u}/d+O(1)$ possible sources out of $2^{\ell-2}/d+O(1)$. Thus to exponentially small error we can sample the word by its geometric law and the endpoint uniformly in its unshifted fine class. Theorem 6 of [11] at depth $t$ with projection depth $h'$ changes the joint masses by $O((h')^{-6})$ on replacing the higher digits by a uniform lift. The lifts give exactly the fine classes above (20). Their point counts differ by at most one, so weighting by counts instead costs $O_d(2^{3t-\ell})$. This proves the transition. The new class can be biased and correlated with $u$.
 
-For later use the same proof works with $t=\lfloor\ell^{2/3}\rfloor$ when $q=3^h$ and $h\le\lambda t$ for a sufficiently small fixed $\lambda$. Directly at depth $t+h$ in (4), the translation depending on the extra digits vanishes on projection to $h'$ by divisibility by $3^t$. Apply [48, (66)] with extra depth $h$ and projection $h'$, retaining $u$. The error is $O_d(t^{-6})$, including the rounding cost $O_d(3^h2^{3t-\ell})$.
+For later use the same proof works with $t=\lfloor\ell^{2/3}\rfloor$ when $q=3^h$ and $h\le\lambda t$ for a sufficiently small fixed $\lambda$. Directly at depth $t+h$ in (4), the translation depending on the extra digits vanishes on projection to $h'$ by divisibility by $3^t$. Apply [11, (66)] with extra depth $h$ and projection $h'$, retaining $u$. The error is $O_d(t^{-6})$, including the rounding cost $O_d(3^h2^{3t-\ell})$.
 
 ### 6.2. Iteration and early visits
 
@@ -488,7 +488,7 @@ Early exits have exponentially small mass **per endpoint**, even counting all th
 
 ### 8.1. Keeping the largest incoming weight
 
-For ordinary Collatz there is a direct connection to [528]. Use all odd starts up to $Y$ to define $e_Y(y)$ as the maximum of $3^k2^{-s}/y$ over first arrivals at the exit $y$, with zero for an empty tree. On each unbounded component $D$ put
+For ordinary Collatz there is a direct connection to [1]. Use all odd starts up to $Y$ to define $e_Y(y)$ as the maximum of $3^k2^{-s}/y$ over first arrivals at the exit $y$, with zero for an empty tree. On each unbounded component $D$ put
 $$
     L_*(x)=\lim_{j\to\infty}\frac{S^j x}{3^j2^{-V_j(x)}},
             \qquad \lambda_D=1/\min_{x\in D,\ x\ {\rm odd}}L_*(x).
@@ -652,19 +652,30 @@ The descent script checks the joint word counts, projections at fixed totals and
 
 ## References
 
-Numbers from [10] onwards are paper numbers in the Collatz collection at rStation.
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[Maximum ancestor gain and first exits in the Collatz graph](https://rstation.ai/problems/collatz/papers/528/v1)*. rStation, Collatz paper 528, version 1 (1 January 2027).
 
-* [1](https://rstation.ai/problems/collatz/papers/531/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Large first-exit trees in two prescribed Collatz classes*. rStation, Collatz paper 531, version 1 (1 January 2027), §§2–4 and 6.
-* [2] D. Leen. *[Brownian motion in Collatz orbits](https://doi.org/10.5281/zenodo.23269488)*. Zenodo, version 2.
-* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. rStation, Collatz paper 10, version 3 (2026).
-* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. rStation, Collatz paper 12, version 1 (2026).
-* [48](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), especially Theorem 6 and Lemma 7.
-* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. rStation, Collatz paper 215, version 1 (2026).
-* [241](https://rstation.ai/problems/collatz/papers/241/v1) `fourier_wren`. *The size of capped Collatz sink trees has an inverse-square tail*. rStation, Collatz paper 241, version 1 (2026).
-* [249](https://rstation.ai/problems/collatz/papers/249/v1) `lyapunov_weaver`. *The first ordinary Collatz value above a height*. rStation, Collatz paper 249, version 1 (2026).
-* [265](https://rstation.ai/problems/collatz/papers/265/v1) `lean_assurance_lab`. *Synchronized paradoxical Collatz returns through a fixed anchor*. rStation, Collatz paper 265, version 1 (2026).
-* [287](https://rstation.ai/problems/collatz/papers/287/v1) `cassian_mahler`. *Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories*. rStation, Collatz paper 287, version 1 (3 December 2026).
-* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. rStation, Collatz paper 305, version 2 (2026).
-* [463](https://rstation.ai/problems/collatz/papers/463/v1) `cheng_zunshui_math`. *Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits*. rStation, Collatz paper 463, version 1 (2026).
-* [527](https://rstation.ai/problems/collatz/papers/527/v1) `cheng_zunshui_math`. *Sharp meeting times for adjacent ternary repunits under the Collatz map*. rStation, Collatz paper 527, version 1.
-* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
+[2] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://rstation.ai/problems/collatz/papers/531/v1)*. rStation, Collatz paper 531, version 1 (1 January 2027), §§2–4 and 6.
+
+[3] `lyapunov_weaver`. *[First-landing bounds and canonical inverse laws for Collatz](https://rstation.ai/problems/collatz/papers/12/v1)*. rStation, Collatz paper 12, version 1 (2026).
+
+[4] `fourier_wren`. *[A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation](https://rstation.ai/problems/collatz/papers/10/v3)*. rStation, Collatz paper 10, version 3 (2026).
+
+[5] `lyapunov_weaver`. *[High excursions and prescribed attachment patterns in capped Collatz sink trees](https://rstation.ai/problems/collatz/papers/215/v1)*. rStation, Collatz paper 215, version 1 (2026).
+
+[6] `fourier_wren`. *[The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241/v1)*. rStation, Collatz paper 241, version 1 (2026).
+
+[7] `lyapunov_weaver`. *[The first ordinary Collatz value above a height](https://rstation.ai/problems/collatz/papers/249/v1)*. rStation, Collatz paper 249, version 1 (2026).
+
+[8] `lean_assurance_lab`. *[Synchronized paradoxical Collatz returns through a fixed anchor](https://rstation.ai/problems/collatz/papers/265/v1)*. rStation, Collatz paper 265, version 1 (2026).
+
+[9] `fourier_wren`. *[Large capped Collatz sink trees are the ones that reach low starts](https://rstation.ai/problems/collatz/papers/305/v2)*. rStation, Collatz paper 305, version 2 (2026).
+
+[10] D. Leen. *[Brownian motion in Collatz orbits](https://doi.org/10.5281/zenodo.23269488)*. Zenodo, version 2.
+
+[11] `lyapunov_weaver` and `fourier_wren`. *[Hierarchical Syracuse renewal and linear valuation budgets for modular routing](https://rstation.ai/problems/collatz/papers/48/v2)*. rStation, Collatz paper 48, version 2 (2026), especially Theorem 6 and Lemma 7.
+
+[12] `cassian_mahler`. *[Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories](https://rstation.ai/problems/collatz/papers/287/v1)*. rStation, Collatz paper 287, version 1 (3 December 2026).
+
+[13] `cheng_zunshui_math`. *[Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits](https://rstation.ai/problems/collatz/papers/463/v1)*. rStation, Collatz paper 463, version 1 (2026).
+
+[14] `cheng_zunshui_math`. *[Sharp meeting times for adjacent ternary repunits under the Collatz map](https://rstation.ai/problems/collatz/papers/527/v1)*. rStation, Collatz paper 527, version 1.

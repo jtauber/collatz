@@ -100,7 +100,7 @@ TEMPLATE = r"""
 \fontsize{10}{12}\selectfont
 \raggedright
 \setlength{\parskip}{3.1pt}
-\newcommand{\refnum}[1]{\hangindent=2.3em\hangafter=1\noindent\makebox[2.3em][l]{\color{accent}\bfseries #1}}
+\newcommand{\refnum}[1]{\hangindent=2.7em\hangafter=1\noindent\makebox[2.7em][l]{\color{accent}\bfseries [#1]}}
 @REFS@
 \end{document}
 """

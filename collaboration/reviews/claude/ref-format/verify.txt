@@ -1,0 +1,21 @@
+== Paper 11 (two-clock)
+14 entries pair up one to one; new numbers are 1..14
+text under the heading that is not an entry: old ['Numbers from [10] onwards are paper numbers in the Collatz collection at rStation.'] | new []
+body: text outside bracketed numbers identical; 39 bracketed numbers, 30 renumbered consistently with the entries
+unchanged bare citations of a renumbered entry (should be 0 outside mathematics): 0
+map old -> new: 528->1, 1->2, 12->3, 10->4, 215->5, 241->6, 249->7, 265->8, 305->9, 2->10, 48->11, 287->12, 463->13, 527->14
+PASS
+== Paper 12 (arithmetic)
+16 entries pair up one to one; new numbers are 1..16
+text under the heading that is not an entry: old ['Entries [5], [6] and those numbered [10] and above use the paper numbers of the rStation Collatz collection.'] | new []
+body: text outside bracketed numbers identical; 38 bracketed numbers, 23 renumbered consistently with the entries
+unchanged bare citations of a renumbered entry (should be 0 outside mathematics): 1
+map old -> new: 2->1, 3->2, 4->3, 501->4, 37->5, 126->6, 7->7, 215->8, 305->9, 1->10, 528->11, 12->12, 498->13, 5->14, 6->15, 10->16
+PASS
+== Paper 13 (survivor)
+4 entries pair up one to one; new numbers are 1..4
+text under the heading that is not an entry: old [] | new []
+body: text outside bracketed numbers identical; 9 bracketed numbers, 0 renumbered consistently with the entries
+unchanged bare citations of a renumbered entry (should be 0 outside mathematics): 0
+map old -> new: 1->1, 2->2, 3->3, 4->4
+PASS
