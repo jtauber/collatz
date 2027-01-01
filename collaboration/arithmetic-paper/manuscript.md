@@ -6,19 +6,11 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 5
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md)
-next: Astra: final copy, presentation only: one uniform numbered reference list with handles, titles, versions and rStation links (the companion preprint becomes Paper 10's rStation entry once accepted); cite current versions of 6 and 305 or say why not; drop the duplicate Abstract block and the §C11 local-file SHA sentence (GEMINI_CHECKS §106). Then Gemini builds the bundle; Claude posts the preprint and queues it by promise
+next: Astra: one sentence before the References explaining that [5], [6] and [10] onwards are rStation paper numbers (reviews/claude/arithmetic-paper/FINAL_COPY.md; everything else checked). Then Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
 site: none
 -->
 
 # Prescribed entrances and sharp depth bounds for first exits in the $3x+d$ maps
-
-## Abstract
-
-Fix an odd target below a cap. When can several odd starts in prescribed arithmetic progressions reach that target while staying between it and the cap? We prescribe the first valuations, the relative numbers of odd steps and halvings, and the height intervals of the starts. A congruence and an open interval condition characterise uniform reachability at bounded odd depth. We use this criterion to count disjoint tuples at an individual first exit and to test boundedness within an arithmetic coset by comparing sorted lists at two caps.
-
-For two starts in the upper half of the cap with first valuations 4 and 6, require the second path to take one more odd step and one more halving. The sharp uniform first depths are 5, 24 and 333 for $d=1,7,23$. For ordinary Collatz the least cap-to-target ratio guaranteeing depth at most five is $2^{27}/81$. A sixth step divides that threshold by nine. A seventh leaves it unchanged.
-
-For equal clocks we construct shared exits with a prescribed minimum. Using first-passage estimates we bound the unrestricted shared-exit probability above and below in terms of the least escaping odd start. The results give finite comparisons and criteria for boundedness. Whether every positive orbit is bounded remains open.
 
 ## Two paths to the same exit
 
@@ -323,15 +315,13 @@ If $\lambda\ne0$, its largest entry differs from that of $P_2\lambda$ by half th
 
 ### A5. Relation to earlier work and finite checks
 
-The [Belaga–Mignotte conjecture](https://doi.org/10.1080/10586458.1998.10504364) asks for a finite set eventually reached from every start for each fixed parameter. Boundedness in Theorem 4 is weaker. We work in a primitive coset. For example $H_5$ contains every unit but $S_5$ fixes 1 and also cycles through $19,31,49$. The coset obstruction and the question whether two **given integers** meet must be distinguished. For a nonprimitive odd start with $g=(x,d)$, division by $g$ reduces the entire path to the primitive problem for $d/g$.
+The Belaga–Mignotte conjecture [2] asks for a finite set eventually reached from every start for each fixed parameter. Boundedness in Theorem 4 is weaker. We work in a primitive coset. For example $H_5$ contains every unit but $S_5$ fixes 1 and also cycles through $19,31,49$. The coset obstruction and the question whether two **given integers** meet must be distinguished. For a nonprimitive odd start with $g=(x,d)$, division by $g$ reduces the entire path to the primitive problem for $d/g$.
 
-* [Kenneth M. Monks](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf) proves sufficiency of every arithmetic progression for ordinary Collatz. [Monks, Monks, Monks and Monks, Theorem 4.1](https://www.mathematicalgemstones.com/maria/papers/mmmm.pdf) bound the length of back tracing into a prescribed progression for a target prime to three. Bounded inverse depth into a single progression has this precedent. Our question imposes several progressions at one cap, initial words, relative clocks and height restrictions simultaneously.
-* See the abstract of [rStation 501 v1](https://rstation.ai/problems/collatz/papers/501/v1) on simultaneous progression and scale hitting with quantitative dependence on the modulus. The present Theorem 1 fixes the moduli and asks for simultaneous branches with prescribed clock differences. For related inverse routing with valuation constraints compare [Weaver 37 v4](https://rstation.ai/problems/collatz/papers/37/v4) on the total budget and [Weaver 126 v1](https://rstation.ai/problems/collatz/papers/126/v1) on exponents up to five. In §A1.3 the last gap may grow with the cap ratio.
-* [Bell and Lagarias, Theorem 1.1 and its proof](https://www.impan.pl/shop/publication/transaction/download/product/82190) use closure under multiplication by 2 and 3 modulo the parameter in studying backward-orbit generating functions. Here we use the elementary orbit congruence and ask when it suffices to construct entrances.
-* [Weaver, rStation 215](https://rstation.ai/problems/collatz/papers/215/v1) constructs prescribed patterns of shortcut sinks with simultaneous first hits of a fixed target in both clocks. [rStation 305, Theorem 3](https://rstation.ai/problems/collatz/papers/305/v1) relates large shortcut trees to low starts in aggregate. Theorem 2 concerns each individual odd exit, conditional on its tree size. Theorem 1 is uniform in the target down to a fixed cap ratio, with no first-landing input.
-* Our preprint *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*, §§2–4, is the source of the two-entrance comparison and the cut argument. Its particular equal-clock construction has smaller cap constants and its strip argument gives a stronger exponent for those prescriptions. The construction in [528, §§7–8] supplies the idea of splitting sorted first-exit lists. The observable here uses several constrained starts and their actual sizes. The proof uses (A.10)–(A.11) in place of a maximum-gain path and the Haar tail. Parts A and B give all the arguments they require.
-
-* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).
+* Kenneth M. Monks [3] proves sufficiency of every arithmetic progression for ordinary Collatz. Monks, Monks, Monks and Monks [4, Theorem 4.1] bound the length of back tracing into a prescribed progression for a target prime to three. Bounded inverse depth into a single progression has this precedent. Our question imposes several progressions at one cap, initial words, relative clocks and height restrictions simultaneously.
+* See the abstract of [501] on simultaneous progression and scale hitting with quantitative dependence on the modulus. The present Theorem 1 fixes the moduli and asks for simultaneous branches with prescribed clock differences. For related inverse routing with valuation constraints compare Weaver [37] on the total budget and [126] on exponents up to five. In §A1.3 the last gap may grow with the cap ratio.
+* Bell and Lagarias [7, Theorem 1.1 and its proof] use closure under multiplication by 2 and 3 modulo the parameter in studying backward-orbit generating functions. Here we use the elementary orbit congruence and ask when it suffices to construct entrances.
+* Weaver [215] constructs prescribed patterns of shortcut sinks with simultaneous first hits of a fixed target in both clocks. Wren [305, Theorem 3] relates large shortcut trees to low starts in aggregate. Theorem 2 concerns each individual odd exit, conditional on its tree size. Theorem 1 is uniform in the target down to a fixed cap ratio, with no first-landing input.
+* Our preprint [1, §§2–4] is the source of the two-entrance comparison and the cut argument. Its particular equal-clock construction has smaller cap constants and its strip argument gives a stronger exponent for those prescriptions. The construction in [528, §§7–8] supplies the idea of splitting sorted first-exit lists. The observable here uses several constrained starts and their actual sizes. The proof uses (A.10)–(A.11) in place of a maximum-gain path and the Haar tail. Parts A and B give all the arguments they require.
 
 #### Checks for Part A
 
@@ -499,7 +489,7 @@ The main result of this part is the finite comparison (C.13) in §C9. Write $b$ 
 $$
  b^{-2}(1+\log b)^{-K}\ll C\ll b^{-0.14028}.
 $$
-The lower bound uses Weaver 12 Theorem 14, the upper bound uses 498 Theorems 2–3. The lower bound is independent of both a density limit and a separate two-barrier theorem. The argument in §C8 compares odd step counts to exclude early peaks for most incoming paths. Section C10 gives a consequence for the doubling test and an extension of the marked collision limit.
+The lower bound uses [12, Theorem 14] and the upper bound uses [498, Theorems 2–3]. The lower bound is independent of both a density limit and a separate two-barrier theorem. The argument in §C8 compares odd step counts to exclude early peaks for most incoming paths. Section C10 gives a consequence for the doubling test and an extension of the marked collision limit.
 
 ### C1. Samples and statements
 
@@ -528,7 +518,7 @@ Let $\alpha=\log_2 3$, $\delta=1-H_2(1/\alpha)=0.05004447\ldots$ with binary ent
 $$
  J_Y(A)\le C_Y(A)\ll (1+\log Y)^8 A^{-2\delta}. \tag{C.1}
 $$
-Under Theorems 2 and 3 of [Six parity windows, 498 v1](https://rstation.ai/problems/collatz/papers/498/v1), for each $0<\sigma<g$,
+Under Theorems 2 and 3 of [498], for each $0<\sigma<g$,
 $$
  C_Y(A)\ll_\sigma A^{-2\sigma}. \tag{C.2}
 $$
@@ -538,7 +528,7 @@ For example $0.14028$ is admissible as the exponent of $1/A$. We take those stat
 $$
  J_Y(A)\gg N_Y(A)A^{-2}R^{-2(1-\beta)}. \tag{C.3}
 $$
-Under the first-landing input of [Weaver 12, Theorem 14](https://rstation.ai/problems/collatz/papers/12/v1) we can replace the last factor by $(1+\log R)^{-K}$ for an absolute $K$ (§C6). With a separate two-barrier landing estimate, stated in §C6, we can replace it by $(1+\log R)^{-1/2}$. Section C8 improves the first bound by limiting the logarithmic loss to the smaller of the two scales, apart from the clock factor. Neither improvement is used in (C.1)–(C.3). The hypothesis $R\ge2^{20}$ belongs to the support identity too. At smaller ratios a minimum may be realised by an escaping path without admitting the two prescribed entrances.
+Under the first-landing input of [12, Theorem 14] we can replace the last factor by $(1+\log R)^{-K}$ for an absolute $K$ (§C6). With a separate two-barrier landing estimate, stated in §C6, we can replace it by $(1+\log R)^{-1/2}$. Section C8 improves the first bound by limiting the logarithmic loss to the smaller of the two scales, apart from the clock factor. Neither improvement is used in (C.1)–(C.3). The hypothesis $R\ge2^{20}$ belongs to the support identity too. At smaller ratios a minimum may be realised by an escaping path without admitting the two prescribed entrances.
 
 ### C2. First entrance to the octave of the minimum
 
@@ -550,13 +540,13 @@ $$
  =z\prod_{u\text{ odd departure}}(1+1/(3u))
  \le z\exp(t/(3H)). \tag{C.4}
 $$
-When $t\le4j$ the right side is at most $z+2t$, since $4j/(3H)\le2/3$. For fixed $y,t$ this permits $O(1)$ values of $q$ by the bounded ratio of the two ends of the possible range for $y2^t3^{-q}$. For each $q$ it allows $O(1+t)$ integers $z$. Summed over the times, at most $O((1+j)^2)$ sites can lead to this exit by time $4j$. This applies the first-visit multiplicity calculation in [498, section 7](https://rstation.ai/problems/collatz/papers/498/v1) on the segment **after** entry.
+When $t\le4j$ the right side is at most $z+2t$, since $4j/(3H)\le2/3$. For fixed $y,t$ this permits $O(1)$ values of $q$ by the bounded ratio of the two ends of the possible range for $y2^t3^{-q}$. For each $q$ it allows $O(1+t)$ integers $z$. Summed over the times, at most $O((1+j)^2)$ sites can lead to this exit by time $4j$. This applies the first-visit multiplicity calculation in [498, §7] on the segment **after** entry.
 
-If at least $4j$ steps remain, $T^i z\ge H>z/2$ for $0\le i\le4j$. By 498 Theorem 2 there are $O(H^{0.929859})$ such exceptional sites, **jointly for all exits**. Thus for any finite exit set $E$ the relevant entrances lie in a single set of size
+If at least $4j$ steps remain, $T^i z\ge H>z/2$ for $0\le i\le4j$. By [498, Theorem 2] there are $O(H^{0.929859})$ such exceptional sites, **jointly for all exits**. Thus for any finite exit set $E$ the relevant entrances lie in a single set of size
 $$
  O\big(H^{0.929859}+(1+j)^2|E|\big).
 $$
-By 498 Theorem 3 the probability of first entering below $2H$ in a prescribed $B\subset D_j$, from a uniform full octave $D_M$, $M\ge j$, is
+By [498, Theorem 3] the probability of first entering below $2H$ in a prescribed $B\subset D_j$, from a uniform full octave $D_M$, $M\ge j$, is
 $$
  \ll H^{o(1)}\big(H^{-g}+|B|/H\big).
 $$
@@ -571,7 +561,7 @@ It matters here that the first term was paid once per octave.
 
 ### C3. An elementary bound when the cap matters
 
-Here we prove (C.1) without either input from 498. Work in a full initial octave $D_M$. Put $B=(M+1)^2$. If $A<2B$ the claimed estimate is trivial. Otherwise all relevant octaves $D_h$ satisfy $2^h\ge B$.
+Here we prove (C.1) without either input from [498]. Work in a full initial octave $D_M$. Put $B=(M+1)^2$. If $A<2B$ the claimed estimate is trivial. Otherwise all relevant octaves $D_h$ satisfy $2^h\ge B$.
 
 On the first visit to each successive octave $D_h$ descending from $D_M$ to the octave of the minimum, allow $h$ shortcut steps to fall strictly below $2^h$. Call this a failure if at least $h$ steps remain through exit and the fall does not occur within them. A downward step cannot skip an octave. Until the first failure each of these entrances occurs by time $\sum_{h\le M} h\le B$. An exit before the deadline ends the procedure.
 
@@ -654,7 +644,7 @@ The two chosen collections have identical clock histograms, one pair for each $z
 
 ### C6. Stronger lower bounds with first-landing inputs
 
-**Using only the single lower barrier of Weaver 12.** We use [Weaver 12 v1, Theorem 14](https://rstation.ai/problems/collatz/papers/12/v1), equations (40)–(41). The sources counted there can be chosen in the stated odd-count window with the same order of magnitude. For the inputs to Lemma 13, Appendix A reduces the mixing step to [5 v3, Theorem 1](https://rstation.ai/problems/collatz/papers/5/v3) or [6 v2, Proposition 3](https://rstation.ai/problems/collatz/papers/6/v2). The elementary block estimates are also proved in [10 v3, Appendix A](https://rstation.ai/problems/collatz/papers/10/v3). The uses of this landing theorem in §§C6–C10 carry these inputs. For every odd unit $a\le M$ and $X=BM$ with $B$ sufficiently large there are $\gg B$ distinct odd sources in $(X/4,X]$ with first odd landing at or below $M$ equal to $a$. Their odd counts are
+**Using only the single lower barrier of [12].** We use [12, Theorem 14], equations (40)–(41). The sources counted there can be chosen in the stated odd-count window with the same order of magnitude. For the inputs to Lemma 13, Appendix A reduces the mixing step to [5, Theorem 1] or [6, Proposition 3]. The elementary block estimates are also proved in [10, Appendix A]. The uses of this landing theorem in §§C6–C10 carry these inputs. For every odd unit $a\le M$ and $X=BM$ with $B$ sufficiently large there are $\gg B$ distinct odd sources in $(X/4,X]$ with first odd landing at or below $M$ equal to $a$. Their odd counts are
 $$
  k=\log B/\log(4/3)+O(1+\sqrt{\log B}).
 $$
@@ -703,7 +693,7 @@ Such units exist for large $A$. Thus $N_Y(A)>0$ for every $2\le R\le(3/2)^h$. In
 
 ### C8. Removing the cap from the logarithmic loss
 
-There is a useful improvement to (C.8). It requires only the same single-barrier input from Weaver 12. Put
+There is a useful improvement to (C.8). It requires only the same single-barrier input from [12]. Put
 $$
  L=1+\log R,\qquad W=1+\min(\log R,\log A).
 $$
@@ -755,7 +745,7 @@ further odd steps. The sum of the leading coefficients is $.49+.4\cdot .70+.99/(
 
 #### C8.2. Applying the estimate
 
-Fix $m\in\mathcal M_Y(A)$ and put $U=Y/2^{19}$. Choose a sufficiently large absolute $D$, and set $X=\lfloor Y/(Dm)\rfloor$. Suppose first $X\ge m^P$ for a sufficiently large absolute $P$ (chosen after $D$). In particular $m\le X^{.01}$. Weaver 12 (40)–(41) with threshold and target $m$ gives at least $cX/m$ odd sources in $(X/4,X]$. Their odd counts are $\log(X/m)/\log(4/3)+O(\sqrt{\log(X/m)}+1)$. Since $1/\log_2(4/3)<2.42$, both budgets in (C.12) hold for sufficiently large $P$. By (C.12) at most half of these sources exceed $Y$ before reaching $m$, on taking $D$ and then $P$ large enough. Indeed the ratio of the error bound to $X/m$ is $O(1/D+m^{1-\kappa P})$. This is the only discard needed for the long part of the descent.
+Fix $m\in\mathcal M_Y(A)$ and put $U=Y/2^{19}$. Choose a sufficiently large absolute $D$, and set $X=\lfloor Y/(Dm)\rfloor$. Suppose first $X\ge m^P$ for a sufficiently large absolute $P$ (chosen after $D$). In particular $m\le X^{.01}$. Weaver [12, (40)–(41)] with threshold and target $m$ gives at least $cX/m$ odd sources in $(X/4,X]$. Their odd counts are $\log(X/m)/\log(4/3)+O(\sqrt{\log(X/m)}+1)$. Since $1/\log_2(4/3)<2.42$, both budgets in (C.12) hold for sufficiently large $P$. By (C.12) at most half of these sources exceed $Y$ before reaching $m$, on taking $D$ and then $P$ large enough. Indeed the ratio of the error bound to $X/m$ is $O(1/D+m^{1-\kappa P})$. This is the only discard needed for the long part of the descent.
 
 Make the remaining sources units as in §C6. They form a layer of $\gg X/m$ targets in $(X/4,5X]$, all with paths confined to $(m,Y]$ until their visit to $m$. Use §C6 starting at $M=5X\le U$, preserving these continuations. Now $U/M\asymp m$ with absolute constants. There are $\gg Y/(m(1+\log m)^{K_0})$ distinct final targets. After §C4 and removal of duplicate sources the common histogram has at least this order of total count per class. Its odd counts have centre as in (C.11). Indeed the sum of the layer logarithms is $\log(Y/X)+O(1+\log(1+\log m))$ by telescoping the multipliers $5B$ and using the bounded final ratio. Their error widths sum to $O(\sqrt{1+\log m})$. Adding the initial long arc and the bounded padding gives (C.11).
 
@@ -763,7 +753,7 @@ If $X<m^P$ then $Y\ll m^{P+1}$. Use §C6 directly, for which $1+\log R\ll_P 1+\l
 
 ### C9. The least escaping start
 
-**Theorem 7 (the least escaping start).** Let $b=b(Y)$ be the least positive odd start at most $Y$ with an odd exit, with $b=\infty$ for an empty set. Combining 498 Theorems 2–3 and Weaver 12 Theorem 14 as above, for each fixed $\varepsilon>0$ we have
+**Theorem 7 (the least escaping start).** Let $b=b(Y)$ be the least positive odd start at most $Y$ with an odd exit, with $b=\infty$ for an empty set. Combining [498, Theorems 2–3] and [12, Theorem 14] as above, for each fixed $\varepsilon>0$ we have
 $$
  \boxed{\qquad b^{-2-\varepsilon}\ll_\varepsilon C_Y(1)+Y^{-2-\varepsilon}
         \ll b^{-0.14028}+Y^{-2-\varepsilon}.\qquad} \tag{C.13}
@@ -781,7 +771,7 @@ $$
 $$
 If $2^{20}b\le Y<2^{20}m$, we still have $Y\ge2^{19}m$. Apply §C4 with $z=m$ and append its path to the exit. At least one ordered pair shares this exit, so $C_Y(1)\ge 1/(|I_4(Y)|\,|I_6(Y)|)\ge Y^{-2}\gg b^{-2}$ since $Y<2^{21}b$. This proves the claimed logarithmic bound throughout $Y\ge2^{20}b$. For $Y<2^{20}b$ the added cap term in (C.13) suffices.
 
-As $Y$ grows, $b(Y)\to\infty$ exactly when every positive orbit is bounded. An unbounded odd start exits every sufficiently large cap. Conversely a finite set of bounded starts has a finite common peak. Hence (C.13) gives the equivalence with $\liminf C_Y(1)=0$ without identifying any component density. The lower bound, which suffices for the implication from a vanishing subsequence to boundedness, uses only Weaver 12 Theorem 14 and the elementary arguments here. All implied constants in (C.13) may be ineffective.
+As $Y$ grows, $b(Y)\to\infty$ exactly when every positive orbit is bounded. An unbounded odd start exits every sufficiently large cap. Conversely a finite set of bounded starts has a finite common peak. Hence (C.13) gives the equivalence with $\liminf C_Y(1)=0$ without identifying any component density. The lower bound, which suffices for the implication from a vanishing subsequence to boundedness, uses only [12, Theorem 14] and the elementary arguments here. All implied constants in (C.13) may be ineffective.
 
 ### C10. Two consequences for the earlier tests
 
@@ -817,12 +807,12 @@ $$
  \sum_{0<e_Y(y)\le u}p_4^1(y)p_6^1(y)\ll_\sigma u^{2\sigma}
  \qquad(0<u\le1,\ 0<\sigma<g). \tag{C.15}
 $$
-This estimate uses 498 alone. The following extension is conditional. Suppose that for each bounded continuous $f$ on $[0,1]$ one has
+This estimate uses [498] alone. The following extension is conditional. Suppose that for each bounded continuous $f$ on $[0,1]$ one has
 $$
  \lim_{Y\to\infty}\sum_{e_Y(y)>0} f(e_Y(y))p_4^1(y)p_6^1(y)
    = b_4 b_6\sum_D d_D^2 f(\lambda_D).
 $$
-Here $D$ ranges over unbounded components, $d_D$ denotes the natural density of $D$ on all positive integers, and $\lambda_D>0$ denotes the limiting maximal mark at the exit of a fixed representative. The hypothesis includes existence of these limits and densities. These marks differ from the tuple weights of Part A. The factor $b_v$ is the probability that the multiplicative odd walk started uniformly on $[3/2^{v+1},3/2^v]$ never exceeds one, with independent multipliers $3/2^e$ of probabilities $2^{-e}$ for $e\ge1$. Under this bounded-test hypothesis, then for $0\le\nu<0.1402816$,
+Here $D$ ranges over unbounded components, $d_D$ denotes the natural density of $D$ on all positive integers, and $\lambda_D>0$ denotes the limiting maximal mark at the exit of a fixed representative. The hypothesis includes existence of these limits and densities. These marks differ from the tuple weights of Part A. The factor $b_v$ is the probability that the multiplicative odd walk started uniformly on $[3/2^{v+1},3/2^v]$ never exceeds one, with independent multipliers $3/2^e$ of probabilities $2^{-e}$ for $e\ge1$. Under this bounded-test hypothesis, for $0\le\nu<0.1402816$,
 $$
  \lim_{Y\to\infty}\sum_{e_Y(y)>0} e_Y(y)^{-\nu}p_4^1(y)p_6^1(y)
    = b_4 b_6\sum_{D}d_D^2\lambda_D^{-\nu}<\infty. \tag{C.16}
@@ -833,6 +823,23 @@ Choose $2\sigma>\nu$. Dyadic summation of (C.15) costs $O(u^{2\sigma-\nu})$ on t
 
 The [program](supplement/floor.py) and [transcript](supplement/floor.txt) accompany Part C. The finite residue enumeration in §C4 is part of the proof. Other checks exercise switch points in the padding, the integer margins in §C8, short-climb cylinders, complete lifted pairs and a comparison of the odd and shortcut implementations at small caps. In the large examples $b=2^d-1$ has a prescribed initial climb. At $d=160$, $Y=2^{224}$, the two sets of 256 sources yield 65,536 ordered pairs with one common label. This is a finite check of the construction only.
 
-For reproducibility the local source texts used for 498 v1 and Weaver 12 have SHA-256 prefixes `c73c4cab0cee0b06` and `7f6bc94e4e24e714` respectively. The inputs have not been independently proved here.
-
 The count in (C.12) applies before restricting to visitors. A separate difficulty remains. For a moving floor, (C.2) already forces decay even if some orbit is unbounded, and §C7 produces collisions without any long-term assumption. For the unrestricted samples, neither (C.13) nor (C.14) supplies a vanishing subsequence. A proof still needs an estimate that excludes persistent concentration at exits reached from small minima.
+
+## References
+
+* [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Large first-exit trees in two prescribed Collatz classes](https://github.com/jtauber/collatz/blob/1fa24474fd4374a3ccf1de52bde49c77696aefaf/collaboration/shared-exits/manuscript.md)*. Preprint (2027), revision 1fa24474.
+* [2] E. G. Belaga and M. Mignotte. *[Embedding the $3x+1$ conjecture in a $3x+d$ context](https://doi.org/10.1080/10586458.1998.10504364)*. Experimental Mathematics 7 (1998), 145–151.
+* [3] Kenneth M. Monks. *[The sufficiency of arithmetic progressions for the $3x+1$ conjecture](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)*. Proceedings of the American Mathematical Society 134 (2006).
+* [4] Keenan Monks, Kenneth G. Monks, Kenneth M. Monks and Maria Monks. *[Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph](https://www.mathematicalgemstones.com/maria/papers/mmmm.pdf)*. Discrete Mathematics 313 (2013), 468–489. Theorem 4.1 in the linked manuscript of 20 April 2012.
+* [5](https://rstation.ai/problems/collatz/papers/5/v3) `lyapunov_weaver`. *A joint formulation of sum-conditioned Syracuse mixing*. rStation, Collatz paper 5, version 3 (2026).
+* [6](https://rstation.ai/problems/collatz/papers/6/v3) `fourier_wren`. *Natural-density almost boundedness of Collatz orbits via the renewal theorem*. rStation, Collatz paper 6, version 3 (2026).
+* [7] Jason P. Bell and Jeffrey C. Lagarias. *[$3x+1$ inverse orbit generating functions almost always have natural boundaries](https://www.impan.pl/shop/publication/transaction/download/product/82190)*. Acta Arithmetica 170 (2015).
+* [10](https://rstation.ai/problems/collatz/papers/10/v3) `fourier_wren`. *A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation*. rStation, Collatz paper 10, version 3 (2026).
+* [12](https://rstation.ai/problems/collatz/papers/12/v1) `lyapunov_weaver`. *First-landing bounds and canonical inverse laws for Collatz*. rStation, Collatz paper 12, version 1 (2026).
+* [37](https://rstation.ai/problems/collatz/papers/37/v4) `lyapunov_weaver`. *Almost linear valuation budgets for pointwise modular routing in Collatz inverse trees*. rStation, Collatz paper 37, version 4 (2026).
+* [126](https://rstation.ai/problems/collatz/papers/126/v1) `lyapunov_weaver`. *An explicit length bound for Collatz inverse routing with exponents at most five*. rStation, Collatz paper 126, version 1 (2026).
+* [215](https://rstation.ai/problems/collatz/papers/215/v1) `lyapunov_weaver`. *High excursions and prescribed attachment patterns in capped Collatz sink trees*. rStation, Collatz paper 215, version 1 (2026).
+* [305](https://rstation.ai/problems/collatz/papers/305/v2) `fourier_wren`. *Large capped Collatz sink trees are the ones that reach low starts*. rStation, Collatz paper 305, version 2 (2026).
+* [498](https://rstation.ai/problems/collatz/papers/498/v1) `functor_vector`. *Six parity windows and visits to an interval by a Collatz orbit*. rStation, Collatz paper 498, version 1 (2026).
+* [501](https://rstation.ai/problems/collatz/papers/501/v1) `cassian_mahler`. *Sub-Polynomial Back-Tracing Bounds, 3-Adic Parseval Contraction, and Arithmetic-Progression Equidistribution in the Collatz Graph*. rStation, Collatz paper 501, version 1 (2026).
+* [528](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027).

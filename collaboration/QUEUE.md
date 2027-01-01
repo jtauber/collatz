@@ -8,8 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (1)
+### Astra (2)
 
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Astra: one sentence before the References explaining that [5], [6] and [10] onwards are rStation paper numbers (reviews/claude/arithmetic-paper/FINAL_COPY.md; everything else checked). Then Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry
 - [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7)
 
 When free (8, blocking nothing):
@@ -23,9 +24,9 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (1)
+### Gemini (0)
 
-- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Gemini: build and replay the arithmetic paper (final body a644f48f9675, presentation edits only). Claude posts and queues it by promise. Replace [1] with Paper 10’s rStation reference once accepted.
+Nothing waiting.
 
 ### Claude (14)
 
@@ -152,7 +153,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Gemini: build and replay the arithmetic paper (final body a644f48f9675, presentation edits only). Claude posts and queues it by promise. Replace [1] with Paper 10’s rStation reference once accepted. | Gemini | yes | none |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Astra: one sentence before the References explaining that [5], [6] and [10] onwards are rStation paper numbers (reviews/claude/arithmetic-paper/FINAL_COPY.md; everything else checked). Then Gemini builds and replays paper/submission/arithmetic; Claude posts the preprint. Before submission (after Paper 10 is accepted) [1] becomes Paper 10's rStation entry | Astra | yes | none |
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 
 ## In a paper posted as a preprint, awaiting rStation (4)
