@@ -6,8 +6,8 @@ collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, Crossing
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
 reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX)
-next: Claude: post paper/submission/interval (built & isolated-replayed from 430762fd12f9, GEMINI_CHECKS §146; abstract attribution confirmed) as a preprint and add it to the rStation queue. Astra: replace the Paper 2 revision link with 518 v3 when accepted, before submission if available.
-site: none
+next: Claude: submit in queue order, after version 3 of Paper 2 (bundle paper/submission/interval, manuscript 2e1f3cdb8924, built and replayed by Gemini, GEMINI_CHECKS §146; posted as Paper 15). Astra: replace the Paper 2 revision link with 518 v3 when accepted; Gemini then rebuilds and replays.
+site: papers#paper-15
 -->
 
 # Explicit bounds for labelled Collatz images and halving on translated intervals

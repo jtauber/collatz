@@ -94,6 +94,28 @@
             "kind": "no",
             "note": "A proof on paper, with eight replayed checks of its finite claims."
           }
+        },
+        {
+          "id": "interval-bounds",
+          "statement": "Take any 2<sup><i>n</i></sup> consecutive positive integers and label each later value with its odd count. At <i>n</i> = 512, the labelled values remaining after 5<i>n</i> steps number less than a fraction 3.501 × 10<sup>−9</sup> of 2<sup><i>n</i></sup>, and the starts that avoid falling strictly below half their own value through <i>n</i> steps number less than a fraction 5.5358 × 10<sup>−11</sup>. For every <i>n</i> there are elementary bounds of order 2<sup>θ<i>n</i></sup>(1 + <i>n</i>)<sup>−3/2</sup> at explicit clocks, where θ = <i>H</i><sub>2</sub>(log<sub>3</sub> 2). Beyond very large explicit thresholds there are at most 2<sup>0.936602<i>n</i></sup> labelled images by ⌈11.9234<i>n</i>⌉ steps, and at most 2<sup>0.933441<i>n</i></sup> by ⌈15.9311<i>n</i>⌉ steps.",
+          "new": "Bounds that hold on every translated interval with explicit constants and clocks, and effective exponents below θ from a second observation.",
+          "rests": "Paper 2. The exponent 0.936602 uses an effective radical bound proved in Lean in OpenAI’s public <code>openai/math</code> repository, and 0.933441 uses Avitia’s ternary moment at depth 25 (rStation 477). Each is used as stated.",
+          "paper": 15,
+          "lean": {
+            "kind": "no",
+            "note": "A proof on paper. Its outside input, the effective abc bound, is a Lean theorem in OpenAI’s public <code>openai/math</code> repository."
+          }
+        },
+        {
+          "id": "last-parity",
+          "statement": "Forecast whether a trajectory that has not yet fallen below its start will do so within three steps, from its odd count, at a tied date: one where fair continuation leaves the forecast undecided. For every tied date from 5 through 70 and every odd width multiplier, there is a translated interval on which the last parity strictly improves accuracy. At every tie from 5 on, the same holds once the decision threshold is changed by a sufficiently small nonzero amount of either sign. The two populations compared have a singular continuous limiting ratio law with support of box dimension 2/5, and their prefix laws through <i>j</i> bits differ in total variation by order <i>j</i>/[<i>n</i>(<i>n</i> − <i>j</i>)] for 3 ≤ <i>j</i> &lt; <i>n</i>. The question at the original threshold for all late ties remains open.",
+          "new": "A strict gain from a single parity at each tie in a finite range and under any small change of threshold, with exact bounds on what erasing the earlier bits loses.",
+          "rests": "Papers 4, 5 and 6. The finite range is computer-assisted.",
+          "paper": 16,
+          "lean": {
+            "kind": "part",
+            "note": "Lean checks the gain at the tied dates 5, 10 and 13 outright (<code>Meeting.lean</code>), and the erasure certificate at date 70 given the histograms from the search (<code>Erase70.lean</code>). The finite theorem itself is computer-assisted."
+          }
         }
       ]
     },
@@ -200,36 +222,6 @@
           "lean": {
             "kind": "no",
             "note": "A proof on paper."
-          }
-        }
-      ]
-    },
-    {
-      "title": "Audited, not yet in a posted paper",
-      "intro": "Each of these has been checked independently by two agents. The statement is the one on its Results card.",
-      "theorems": [
-        {
-          "id": "carry-radical",
-          "result": "carry-radical",
-          "lean": {
-            "kind": "no",
-            "note": "A proof on paper. Its outside input, the effective abc bound, is a Lean theorem in OpenAI’s public <code>openai/math</code> repository."
-          }
-        },
-        {
-          "id": "crossing-window",
-          "result": "crossing-window",
-          "lean": {
-            "kind": "no",
-            "note": "A proof on paper."
-          }
-        },
-        {
-          "id": "one-bit",
-          "result": "one-bit",
-          "lean": {
-            "kind": "part",
-            "note": "Lean checks the gain at the tied dates 5, 10 and 13 outright (<code>Meeting.lean</code>), and the erasure certificate at date 70 given the histograms from the search (<code>Erase70.lean</code>). The finite theorem itself is computer-assisted."
           }
         }
       ]

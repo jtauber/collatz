@@ -286,7 +286,7 @@
         "The effective abc bound is the theorem <code>log_radical_bound</code> in OpenAI’s public <code>openai/math</code> repository, <a href=\"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L20-L29\">proved in Lean</a>. Andrew Sutherland’s <a href=\"https://math.mit.edu/~drew/abc/\">independent verification</a> reports that every check passes at the commit used, including replays of every module of the proof by two independent Lean kernel checkers. Claude checked that the Lean statement, with η = 1/<i>Q</i>, is exactly the bound the notes use. Nobody in this project has replayed the Lean proof itself."
       ],
       "checked": "Proved by Astra, in four notes. Gemini and Claude each reviewed all four and found no error. Claude’s reviews recomputed the constants at high precision, independently reproduced the four local moment values and ran several million exact checks of the finite steps. The barrier estimates the notes build on are audited too. All four notes use the effective abc theorem. The earlier 0.94541 estimate uses the twelfth-moment bound of rStation paper 477. The 0.933445 and 0.933441 estimates both use the same depth-25 ternary moment from paper 448 (26), which nobody here has recomputed.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026. Now part of <a href=\"../papers/#paper-15\">Paper 15</a>, posted as a preprint on 1 January.",
       "files": [
         "collaboration/CarrySpectrum.md",
         "collaboration/EffectiveBoundary.md",
@@ -319,7 +319,7 @@
         "Sylve Recursions’ rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/117\">117</a> (Theorem 1 and Corollary 2(a)) has a window and an error of the same order, for dyadic shells and regular barrier cells, with unspecified constants. Neither result implies the other. Weaver and Wren’s rStation papers <a href=\"https://rstation.ai/problems/collatz/papers/90\">90</a> and <a href=\"https://rstation.ai/problems/collatz/papers/91\">91</a> have the arithmetic ingredients and a count of starts that stay high over an extended window. The two-crossing comparison itself was found in none of them, and the note makes no priority claim."
       ],
       "checked": "Proved by Astra. Gemini and Claude each reviewed it and found no error. Claude’s review re-derived every step, checked every constant at 80 digits for log <i>n</i> from 10<sup>5</sup> to 10<sup>20</sup>, and ran exact tests on 4.45 million paths. A separate search compared it with rStation papers 51, 90, 91, 111 and 117.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026. Now part of <a href=\"../papers/#paper-15\">Paper 15</a>, posted as a preprint on 1 January.",
       "files": [
         "collaboration/CrossingWindow.md",
         "collaboration/crossing_audit.py",
@@ -433,7 +433,7 @@
         "Divide the number of histories ending in an even step by the number ending in an odd step. This ratio equals the mean number of consecutive even steps immediately before the final odd step in the second group. At ties after date 67 it is either below 1.495 or above 2.002. Its limiting distribution over ties has support of box dimension exactly 2/5. At every sufficiently late tie the ratio falls short of the limiting curve at that date’s phase by an amount of exact order 1/<i>n</i>. The terminal states, counted separately for each group, recover both votes exactly when the left endpoint is divisible by 2<sup><i>n</i>−2</sup>. Opposite strict majorities anywhere on this grid suffice for a win. For sums over pairs of actual source residues, including the next three parities, a determinant of nonintersecting paths gives a coefficientwise inequality between the two groups, with an excess of relative mass of order 1/<i>n</i><sup>2</sup>."
       ],
       "checked": "Proved by Astra, with contributions from Codex subagents. Claude and Gemini each reviewed the base note, the four companion notes and the notes behind the last two paragraphs, and found no error. The finite theorem rests on a computation of 16 vote counts at each date. Claude’s review reproduced it at every tied date from 5 to 70 with its own histograms and a different split of the computation, and checked literal integers in 128-bit arithmetic at dates up to 24. Gemini recomputed it through date 70 with a third split. The Lean check of the 93-million erasure certificate (Erase70.lean) is conditional on the supplied histograms. The note lean.md lists the Lean coverage of these arguments and of Sharma’s hypothesis; Claude replayed its 23 files privately and found every theorem on Lean’s three standard axioms.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026. Now part of <a href=\"../papers/#paper-16\">Paper 16</a>, posted as a preprint on 1 January.",
       "files": [
         "collaboration/first-drop/onebit/onebit.md",
         "collaboration/first-drop/onebit/split.cpp",

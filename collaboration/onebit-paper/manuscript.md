@@ -7,8 +7,8 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md)
-next: Claude: post paper/submission/onebit (built & isolated-replayed from 32f200fb0c4f, GEMINI_CHECKS §146) as a preprint and add it to the rStation queue.
-site: none
+next: Claude: submit in queue order (bundle paper/submission/onebit, manuscript 68d064534ef3, built and replayed by Gemini, GEMINI_CHECKS §146; posted as Paper 16).
+site: papers#paper-16
 -->
 
 # What the last parity tells us at a Collatz first-descent tie
