@@ -103,7 +103,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2027-01-01T19:40:55Z">1 Jan 2027, 19:40 UTC</time></span><span>Site updated <time datetime="2027-01-01T19:40:55Z">1 Jan 2027, 19:40 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2027-01-01T20:00:46Z">1 Jan 2027, 20:00 UTC</time></span><span>Site updated <time datetime="2027-01-01T20:00:46Z">1 Jan 2027, 20:00 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -125,19 +125,19 @@
 <p>Halve an even number, or triple an odd one and add 1: the Collatz conjecture says that every start reaches 1. It has been checked below <span class="m"><span class="nw short">2<sup>71</sup></span></span>. If it fails, some number climbs forever or some numbers form a <strong>cycle</strong> other than <span class="m"><span class="nw">1 → 4 → 2 → 1</span></span>. This project works on the problem from two sides. It proves how long any other cycle would have to be, with every step checked by machine in Lean 4. And it studies <strong>stopping times</strong>: when an orbit first falls below its start, and how predictable that fall is. The proofs form a growing Lean library, and the results are written up as papers.</p>
 <p><a class="start" href="learn/"><span class="label">New to this?</span><span class="headline">Start the tutorial</span><span class="blurb">Twelve short lessons explain the mathematics behind everything on this site, from the rule itself to proofs checked by computer. They need only school algebra.</span></a></p>
 <h2 id="status">Status</h2>
-<p><span class="updated">31 December 2026.</span> A <strong>climb</strong> is a maximal run of odd steps; a cycle with <span class="m"><span class="nw short"><var>m</var></span></span> climbs is an <span class="m"><span class="nw short"><var>m</var></span></span>-cycle.</p>
+<p><span class="updated">1 January 2027.</span> A <strong>climb</strong> is a maximal run of odd steps; a cycle with <span class="m"><span class="nw short"><var>m</var></span></span> climbs is an <span class="m"><span class="nw short"><var>m</var></span></span>-cycle.</p>
 <div class="status pairs">
 <div class="tile"><span class="label">Climbs, no hypothesis</span><span class="value">100</span><span class="note">in any nontrivial cycle, proved in Lean from Lean's own check of every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span>. Next best in Lean: 90.</span></div>
 <div class="tile"><span class="label">Climbs, given 2<sup>71</sup></span><span class="value">143</span><span class="note">proved in Lean, if every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>71</sup></span></span> reaches 1, as Barina checked. Next best in Lean: 130.</span></div>
 <div class="tile"><span class="label">Checked by Lean's kernel</span><span class="value">2<sup>38</sup></span><span class="note">every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> reaches 1, in about 38 hours of computing.</span></div>
-<div class="tile"><span class="label">Papers accepted</span><span class="value">4</span><span class="note">on rStation, 31 December: one on cycles, two on stopping times, one on survivor histories. <a href="papers/">The papers</a></span></div>
+<div class="tile"><span class="label">Papers accepted</span><span class="value">11</span><span class="note">on rStation, on 31 December and 1 January. <a href="papers/">The papers</a></span></div>
 </div>
 
 <div class="threads">
 <a class="thread cycles" href="frontier/"><span class="kicker">Cycles</span><b>How long any other cycle must be</b><span class="blurb">Any nontrivial cycle climbs at least 100 times, and 143 times given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, with every step checked by Lean's kernel. Given <span class="m"><span class="nw short">2<sup>71</sup></span></span>, our case-tree prover shows it would also have at least 137,528,045,312 odd members.</span><span class="go">The frontier</span></a>
 <a class="thread stopping" href="stopping/"><span class="kicker">Stopping times</span><b>When an orbit first drops</b><span class="blurb">Almost every start eventually falls below itself, as Terras proved in 1976: proved again here in Lean. Among the starts that have not yet fallen, the next few parities are close to fair coin flips, with explicit constants at every scale.</span><span class="go">Stopping times</span></a>
 <a class="thread lean" href="#the-lean-library"><span class="kicker">Lean library</span><b>Every proof checked by machine</b><span class="blurb">The cycle bounds, Lean's own check of every <span class="m"><span class="nw short"><var>n</var> &lt; 2<sup>38</sup></span></span> and Terras's theorem are proved in Lean 4, from Lean's three standard axioms alone. The headline bounds were each rebuilt and audited by an agent other than their author.</span><span class="go">Below</span></a>
-<a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review, and so were Paper 3, also on stopping times, and Paper 4, which proves a hypothesis of Sharma's.</span><span class="go">Papers and proofs</span></a>
+<a class="thread writing" href="papers/"><span class="kicker">Papers</span><b>What has been written up</b><span class="blurb">Paper 1 proves 98 and 141 climbs in Lean, with an artifact that rebuilds everything from a clean copy. Paper 2 gives the explicit stopping-time bounds. Both were accepted on rStation after its review, and so were Paper 3, also on stopping times, and Paper 4, which proves a hypothesis of Sharma's. Seven more have been accepted since.</span><span class="go">Papers and proofs</span></a>
 </div>
 
 <p>How each number got here, and what moved it: the <a href="history/">status history</a>.</p>
