@@ -1,0 +1,34 @@
+python3 -I -B collaboration/reviews/claude/two-scale/ts_landing.py
+Y=16384: |I4|=256 |I6|=64; L1 checked for 36 (start, target) pairs over all exiting targets; L2 uses targets a <= 2048: 9 with an exit, 5 distinct exits
+     a        y_a  shared cells  cell pairs  exit pairs  k_a
+    703     22841            0           0           0   12
+   1279     21869            0           0           0    7
+   1307     18863            0           0           0   10
+   1639     18953            0           0           0   18
+   1819     23327            0           0           0    8
+  sum over exits: cell pairs 0 <= exit pairs 0 <= all label pairs 0; pairs with k >= 4 log2 Y: 0
+Y=65536: |I4|=1024 |I6|=256; L1 checked for 217 (start, target) pairs over all exiting targets; L2 uses targets a <= 4096: 28 with an exit, 7 distinct exits
+     a        y_a  shared cells  cell pairs  exit pairs  k_a
+    703     83501            0           0           0   34
+   1819     78731            0           0           0   11
+   2215     76787            0           0           0   19
+   3055     74357            0           0           0   13
+   3583     91853            0           0           0    8
+   3839     65609            0           0           0    7
+  sum over exits: cell pairs 0 <= exit pairs 0 <= all label pairs 0; pairs with k >= 4 log2 Y: 0
+Y=262144: |I4|=4096 |I6|=1024; L1 checked for 794 (start, target) pairs over all exiting targets; L2 uses targets a <= 8192: 30 with an exit, 6 distinct exits
+     a        y_a  shared cells  cell pairs  exit pairs  k_a
+   1819    283763            2           2           6   21
+   3839    299285            0           0           0   21
+   4255    314927            0           0           0   26
+   4591    282791            0           0           0   17
+   6943    325133            0           0           0   30
+   7279    298889            0           0           0   16
+  sum over exits: cell pairs 2 <= exit pairs 6 <= all label pairs 6; pairs with k >= 4 log2 Y: 0
+Y=1048576: |I4|=16384 |I6|=4096; L1 checked for 3186 (start, target) pairs over all exiting targets; L2 uses targets a <= 16384: 22 with an exit, 3 distinct exits
+     a        y_a  shared cells  cell pairs  exit pairs  k_a
+   4591   1207943            1           1           7   24
+   4255   1062881            0           0           7   29
+  14495   1057961            0           0           0   14
+  sum over exits: cell pairs 1 <= exit pairs 14 <= all label pairs 15; pairs with k >= 4 log2 Y: 0
+L1-L3 hold.
