@@ -1607,7 +1607,20 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             hint = "Site papers " + ", ".join(sorted({r.removeprefix("paper-") for e in rows for r, _, _ in e["papers"]}, key=int))
         wip_over = wip_count(key, rows) > WIP_STAGE.get(key, 10**9)
         if key == "second" and rows and wip_count(key, rows) < len(rows):
-            hint = f"{wip_count(key, rows)} required, {len(rows) - wip_count(key, rows)} optional"
+            # who each card is really waiting on: a reviewer, its author, or nobody (second check optional)
+            need = [e for e in rows if e.get("kind", "note") == "paper" or not OPTIONAL_SECOND.search(e["next"])]
+            rev = {}
+            for e in need:
+                w = e.get("waiting") or ""
+                if w in ("Gemini", "Claude", "either reviewer"):
+                    rev[w] = rev.get(w, 0) + 1
+            n_rev = sum(rev.values())
+            parts = [f"{n_rev} need a reviewer" + (f" ({', '.join(f'{a} {n}' for a, n in sorted(rev.items()))})" if rev else "")]
+            if len(need) - n_rev:
+                parts.append(f"{len(need) - n_rev} with the author")
+            if len(rows) - len(need):
+                parts.append(f"{len(rows) - len(need)} optional")
+            hint = " · ".join(parts)
         if wip_over:
             hint = f'<span class="over">over the soft limit of {WIP_STAGE[key]}</span>'
         tip = title + (f" ({hint})" if hint and not wip_over else "")
