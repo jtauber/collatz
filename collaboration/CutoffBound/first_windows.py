@@ -2,7 +2,7 @@
 
 from collections import Counter, deque
 
-from math import sqrt
+from math import ceil, floor, log2, sqrt
 from random import Random
 
 if not __debug__:
@@ -166,6 +166,86 @@ def brute():
     print("Small Collatz checks against all subsets of the two endpoint sets:", count)
 
 
+def advance(x, k, f=step):
+    for _ in range(k):
+        x = f(x)
+    return x
+
+
+def check_delays():
+    # Finite check of (R) on a different map with genuinely infinite paths.
+    # Seeds 1 and 4 reach a three-cycle. Seeds 2, 3 and 5 merge with
+    # the increasing ray at different indices. Seed 6 lies on a two-cycle.
+    edges = {1: 11, 11: 12, 12: 1, 4: 16, 16: 17, 17: 11, 6: 7, 7: 6,
+             2: 15, 15: 30, 3: 34, 5: 18, 18: 19, 19: 20, 20: 30}
+    def f(x):
+        return x + 1 if x >= 30 else edges[x]
+
+    checks = 0
+    for k in range(10, 101):
+        targets = {advance(e, k, f) for e in range(1, 7)}
+        # T^k(5) = k+26 is first on the common ray. The offsets for
+        # starts 2, 3 and 5 follow separately from their entry dates.
+        for start, r in [(2, k-2), (3, k-7), (5, k)]:
+            path = [start]
+            for _ in range(k):
+                path.append(f(path[-1]))
+            assert next(j for j, x in enumerate(path) if x in targets) == r
+            checks += 1
+        for start in (1, 4, 6, 7, 11, 12, 16, 17):
+            path = [start]
+            for _ in range(10):
+                path.append(f(path[-1]))
+            tau = path.index(min(path))
+            r = next(j for j, x in enumerate(path) if x in targets)
+            assert abs(r - tau) <= 3
+            checks += 1
+    print("Toy map, cycle and merging-ray delay checks:", checks)
+
+
+def windows():
+    c = 2 / (2 - log2(3))
+    print("m t h k H construction best_singleton exact")
+    for m in (9, 12):
+        X = range(1, 2**m + 1)
+        h = floor(sqrt(c*m))
+        for t in (floor(c*m), floor(c*m) + h, 5*m, 10*m):
+            u = t - h / 2
+            w = [0] * (t + 1 - h) + [1] * h
+            if u <= c*m:
+                # The earlier construction is a single threshold.
+                k = 0
+                H = floor(2**(m - u/c + u**0.25))
+                hit = score(X, w, set(range(1, H+1)))[0]
+            else:
+                k = floor(u - c*m) + ceil((c*m)**0.25)
+                targets = set()
+                hit, H = -1, 0
+                for e in range(1, m + 1):
+                    targets.add(advance(e, k))
+                    a = score(X, w, targets)[0]
+                    if a > hit:
+                        hit, H = a, e
+            opt, B, _ = exact(X, w)
+            assert hit <= opt == score(X, w, B)[0]
+            # Direct singleton optimum. Each new value in the window
+            # contributes one start, and a repeat precludes new values.
+            counts = Counter()
+            for start in X:
+                x = start
+                seen = set()
+                for j in range(t + 1):
+                    if x in seen:
+                        break
+                    seen.add(x)
+                    if w[j]:
+                        counts[x] += 1
+                    x = step(x)
+            y = max(counts, key=counts.get, default=1)
+            assert counts[y] == score(X, w, {y})[0] <= opt
+            print(m, t, h, k, H, hit, counts[y], opt)
+
+
 if __name__ == "__main__":
     brute()
     print(
@@ -192,3 +272,5 @@ if __name__ == "__main__":
             f"{solo * sqrt(t) / len(X):.7f}",
             flush=True,
         )
+    check_delays()
+    windows()

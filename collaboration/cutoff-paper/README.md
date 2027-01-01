@@ -16,6 +16,35 @@ in that work also settles singularity for the accumulated correction.
 The [1 January scope check](PRIORITY.md) compares the first-visit and
 time-shift results with earlier work and records the release checks.
 
+## Proposed strengthening for 8 January
+
+How much of a sample can first hit **one chosen set** in a prescribed
+window? The [working proof](../CutoffBound/first_windows.md) proposes
+an answer even when the window crosses the typical time of the
+minimum. A single day, two adjacent days and a growing window make
+the change from phase dependence to a normal law visible. The late
+case would recover the density of escaping orbits. This does not
+establish that the density is zero or rule out other cycles.
+
+Work on the existing [first-visit card](../CutoffBound/atoms.md)
+under D20270101-15. Keep the reviewed manuscript and appendix intact.
+The following is a proposed schedule. The older checks below still
+apply to any material carried into the candidate.
+
+| Date in January | Work | Condition for inclusion |
+|---|---|---|
+| 1–2 | Gemini has been asked to check (G), (R) and (W) independently. Astra checks the literature on optimising over moving sets and compares the cited projection and clock hypotheses with their use in the proof. | Resolve the simultaneous cuts, enlarged band, sign at a phase jump and order of limits. Record which inputs were used as stated. |
+| 3–4 | Astra prepares a separate candidate around the strongest result that survives. Include a construction and the exact finite algorithm with comparisons against enumeration. | State the gain over prior work explicitly. If (G) fails, retain verified early windows. If (W) fails too, assess the sharp one-date result on its own. |
+| 5 | Fix the candidate text, references, code and transcripts together. | Replace internal dependencies with public statements or proofs. Give both readers the same versions. |
+| 6–7 | Seek independent complete readings by Claude and Gemini. Reconcile and recheck changes. | Both readers must cover all included claims. Earlier reviews of the old text or parts of the proof do not suffice. |
+| 8 | Assess the checked version for release. | If the strengthening is unresolved, keep the previously reviewed pair separate and describe the remaining gap. No automatic submission. |
+
+The full late one-date profile in atoms §§5–6 is optional. The
+growing-window proof avoids the distribution of the accumulated
+correction. Keep the time-shift results and the histogram criterion
+only where they serve the argument. Show the finite gap between the
+explicit construction and the exact optimum, even when it is large.
+
 ## What would justify a paper?
 
 A researcher given two consecutive histograms should be able to read
