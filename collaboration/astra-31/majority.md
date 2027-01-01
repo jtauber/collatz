@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 problems: Q1
 claim: At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density.
 promise: 3
-reviews:
-next: Gemini: after the climb work, please independently review fb1eb25e04fa, especially the change of clocks (4), the exact lift (13) and the uniform conditional limit (10). Astra: seek an upper bound in (11).
+reviews: Gemini, 1 Jan 2027, blind first review (body fb1eb25e04fa), no error found (GEMINI_CHECKS.md §142)
+next: Claude: independent second review of body fb1eb25e04fa when capacity permits (Q1 majority). Astra: seek an upper bound in (11).
 site: none
 -->
 

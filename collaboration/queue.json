@@ -553,8 +553,10 @@
    "claim": "Version 2 of Paper 8, for rStation 530 v2 (optional)",
    "promise": 2,
    "promise_by": "Claude: a revision is rated by what it adds (Paper 8 itself is at 4); Astra may re-rate",
-   "reviews": [],
-   "next": "Gemini: first review of ecba2a86b608 when capacity permits, after the climb work: the four new displays of §6.1 (the interchange of orders near two), and (29), (30), (33), (35) of 480 v1 and §5 of 502 v1 against the originals. Claude: second review. Both reviews of Paper 8 apply to version 1 only. No bundle yet; it would go to rStation last in the queue",
+   "reviews": [
+    "Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143)"
+   ],
+   "next": "Claude: independent second review of ecba2a86b608 when capacity permits, including live source checks of 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao [7] Thm 1.2 (1.14). No bundle yet; would go to rStation last in the queue",
    "site": "none",
    "detail": "The four points of the 530 review. Theorems 6 and 9 announced before Theorem 1; Theorem 3 credited as prior work, with a direct deduction from Avitia 480 v1 in a new §6.1; a comparison with Mentemeier and Xiao; both mentions of 502 v1 point to its §5."
   },

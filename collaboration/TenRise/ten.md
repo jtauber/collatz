@@ -4,8 +4,8 @@ kind: note
 author: Astra
 claim: A Lean reduction of 107 climbs at the 38-bit floor to one ten-rise coverage test, with 205 kernel-checked escapes.
 promise: 3
-reviews:
-next: Gemini: plan the certificate for TenRise.test63 against the frozen SHA256SUMS, after the replay tool. Check the 205-start search independently. Defer large builds until pass 16 frees memory. Astra: handle any findings.
+reviews: Gemini, 1 Jan 2027, search & Lean reduction verified + TenCert/ ready (GEMINI_CHECKS.md §141)
+next: Gemini: launch TenCert/ Wave-3 Lean build (~20-22 CPU-h, 112 slices -> TenCert.runs_ge_107_at_38) once pass 16 / pass 17 free RAM. Astra: confirm TenCert.test54 plan (5+4 split, ~3x faster than test63).
 site: none
 -->
 
