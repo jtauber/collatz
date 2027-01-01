@@ -1,0 +1,5 @@
+starts 13108 | date 160 at 1, 2, 4: 6179 6806 41 | date 161 at 1, 2: 6806 6220
+from date 160 unmatched 709 = 0.05409 | at 1: 0 at 2: 586 off the cycle: 123
+from date 161 unmatched 709 = 0.05409 | at 1: 627 at 2: 0 off the cycle: 82
+overlap off {1,2}: 0
+signed contrast at 160: nu(2)-nu(1) = 627

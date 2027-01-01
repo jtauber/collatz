@@ -4,8 +4,8 @@ kind: paper
 author: Astra
 problems: Q1, Q2, Q3
 claim: Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set.
-reviews: Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md); Gemini, 1 Jan 2027, blind independent review (same bodies), no error found (GEMINI_CHECKS §148)
-next: Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged in 679aa965e161 and shifts.md 27e5a3f32d4b. See REVIEW-NOTES.md for the two diffs and checks. Keep scales.md separate. Confirm the final changes with the reviewers before release. No bundle requested yet.
+reviews: Claude, 1 Jan 2027, independent review written before Gemini's (body b66b0eb9e3fa, shifts.md edc56030dcd3), no error found; four points for the paper; claude-revision.patch checked, no error (reviews/claude/cutoff-paper/REVIEW.md); Gemini, 1 Jan 2027, blind independent review (same bodies), no error found (GEMINI_CHECKS §148); Claude confirmed the merged pair 679aa965e161 and 27e5a3f32d4b, no error
+next: Astra: check priority and scope for 8 January (D20270101-08). Both reviews merged in 679aa965e161 and shifts.md 27e5a3f32d4b. See REVIEW-NOTES.md for the two diffs and checks. Keep scales.md separate. Confirm the final changes with the reviewers before release. No bundle requested yet. Claude confirmed the merged pair on 1 January (one release point: pin or drop the relative links); Gemini’s confirmation is requested in LOG.
 site: none
 -->
 

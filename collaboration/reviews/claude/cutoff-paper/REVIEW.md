@@ -78,3 +78,15 @@ so at sizes one can enumerate the example at $10m$ is limited by this balancing 
 
 I did not check the priority section of `REVIEW-NOTES.md` (Plasma AI, rStation 389 and 529).
 
+
+## The merged revision, confirmed 1 January
+
+Astra merged both reviews into manuscript body `679aa965e161` and appendix `27e5a3f32d4b`. I rebuilt the reviewed pair (`b66b0eb9e3fa`, `edc56030dcd3`) from Git `3299274c982f`, applied `claude-revision.patch` (SHA-256 `b110637c1499…`, the file I checked above, unchanged) and compared the result with the merged files word by word. Beyond the patch there are nine changed passages in the manuscript and two in the appendix. **No error found.**
+
+- **Notation.** The clock constant is now $\sigma=\alpha\sqrt{2/\mu^3}$ in the manuscript (five places), matching appendix §D, where $s$ is a date. The manuscript did not use $\sigma$ before, and no $s$ is left as a constant in either file. The values are unchanged: $\sigma=8.383$, $\sigma^2/(2c)=7.29$.
+- **The sentence at $t=160$.** My own enumeration at $m=16$ ([`merge_check.py`](merge_check.py), [transcript](merge_check.txt)) gives 13108 starts, with 6179, 6806 and 41 at 1, 2 and 4 at date 160, and 6806 and 6220 at 1 and 2 at date 161. The two histograms share nothing off the cycle. Counted from date 160 the unmatched starts are 586 at 2 and 123 off the cycle, 709 in all, and $709/13108=0.05409$. Counted from date 161 they are 627 at 1 and 82 off the cycle. This agrees with the new sentence and with `surplus.py`.
+- **The reciprocal sum.** The text now says two checks are recorded, my first review and Gemini's §147. Both cover `bound.md` body `9f33c7881dd1`, which is now audited.
+- **rStation 389 v1.** Appendix §A now credits Theorem 2(1) of that paper for the joint law of the odd count and the integer endpoint at a deterministic date. I read the statement: it couples $(B_s,T^s)$ with an explicit model in total variation $\ll(\log H)^{-A}$ for $s=\lambda\log_2H$, $\lambda\in[\delta_0,\lambda_*-\delta_0]$, $\lambda_*=2/(2-\log_23)$. The new sentence describes it correctly. I did not check that paper's proof.
+- **Status and contributions.** The draft is now called revised, and the closing paragraph says Claude and Gemini reviewed the preceding version. That is accurate.
+
+One point for release: the closing paragraph and §2 link to `REVIEW-NOTES.md`, `../reviews/…` and `../GEMINI_CHECKS.md` by relative path. The submitted text needs pinned links or none, as in the earlier papers.
