@@ -15,10 +15,10 @@ For example, at date 10 take 1,024 starts with left endpoint 1,024 modulo 8,192,
 
 Equation and section numbers are local to a part or appendix. Throughout, the first parity is indexed by zero. The observation date $n$ counts shortcut steps. The word “positive” refers to the strict prefix slope condition below.
 
-* [522](https://rstation.ai/problems/collatz/papers/522/v2) James Tauber’s Collatz collaboration (hailstone_trio). *The sharp prefix scale for Collatz survivor histories*. rStation, Collatz paper 522, version 2 (31 December 2026), Appendix A. We use its one-walk, rotation and ordered-pair bounds.
-* [523](https://rstation.ai/problems/collatz/papers/523/v1) James Tauber’s Collatz collaboration (hailstone_trio). *When three steps of Collatz prediction need less history than two*. rStation, Collatz paper 523, version 1 (31 December 2026), Theorem 3 and §2.1.
-* [525](https://rstation.ai/problems/collatz/papers/525/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–3. That result allows the last two bits. Here we retain only the last bit.
-* Our [ordered comparison preprint](https://github.com/jtauber/collatz/blob/5ae11ff21b625e4b3bcda9f3063c149b5f94f695/collaboration/first-drop/ordered/manuscript.md), §§2, 5 and 9, allows a choice of count for its one-bit result. Appendix K uses the explicit pair construction of §5. We also cite the [parity calculation](https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/paper4/two.md) in §§1–3 of the accompanying research on two recent parities for the non-vacuity argument in Part I §3.1.
+* We use the one-walk, rotation and ordered-pair bounds in [1, Appendix A].
+* For the precision and counting arguments see [2, Theorem 3 and §2.1].
+* The comparison in [3, §§1–3] allows the last two bits. Here we retain only the last bit.
+* Our ordered comparison preprint [4], §§2, 5 and 9, allows a choice of count for its one-bit result. Appendix K uses the explicit pair construction of §5. We also cite the parity calculation [5] in §§1–3 of the accompanying research on two recent parities for the non-vacuity argument in Part I §3.1.
 
 The [supplement](supplement/README.md) contains the finite checks. The analytic proofs do not assume randomness of the actual continuation bits.
 
@@ -26,11 +26,11 @@ The [supplement](supplement/README.md) contains the finite checks. The analytic 
 
 ### 1. Setting and finite result
 
-We use the setup of [525, §§1–2]. Let $\tau$ be the first positive time strictly below the initial value. The shortcut step is $T(x)=(3x+1)/2$ on odd inputs and $x/2$ on even inputs. Write $b_i=T^i(x)\bmod2$, $A_i=\sum_{j<i} b_j$, $\alpha=\log_3 2$, $c_i=\lceil\alpha i\rceil$, $k=c_n$, $B=2^n$ and $Q=8B$. The date is tied if
+We use the setup of [3, §§1–2]. Let $\tau$ be the first positive time strictly below the initial value. The shortcut step is $T(x)=(3x+1)/2$ on odd inputs and $x/2$ on even inputs. Write $b_i=T^i(x)\bmod2$, $A_i=\sum_{j<i} b_j$, $\alpha=\log_3 2$, $c_i=\lceil\alpha i\rceil$, $k=c_n$, $B=2^n$ and $Q=8B$. The date is tied if
 $$
                      2^{n+1}<3^k,\qquad 3^{k+1}<2^{n+3}.
 $$
-Equivalently, $\theta=k\log_2 3-n$ satisfies $1<\theta<3-\log_2 3$. The interval has $wB$ starts, $w$ positive and odd, with known left endpoint $x$. Take $x>\max(1,H_{n+4})$ with $H_s$ as in [525], $H_s=\max_{1\le t\le s}\lfloor t3^{c_t-1}/(3(2^t-3^{c_t-1}))\rfloor$, so the cutoff covers both horizons. Survival through any date $i$ is then exactly positivity, meaning $A_j\ge c_j$ for every $j\le i$. Periodic representatives may always be lifted above the cutoff.
+Equivalently, $\theta=k\log_2 3-n$ satisfies $1<\theta<3-\log_2 3$. The interval has $wB$ starts, $w$ positive and odd, with known left endpoint $x$. Take $x>\max(1,H_{n+4})$ with $H_s$ as in [3], $H_s=\max_{1\le t\le s}\lfloor t3^{c_t-1}/(3(2^t-3^{c_t-1}))\rfloor$, so the cutoff covers both horizons. Survival through any date $i$ is then exactly positivity, meaning $A_j\ge c_j$ for every $j\le i$. Periodic representatives may always be lifted above the cutoff.
 
 At count $k$ a drop in the next three steps, equivalently in the next four, has labels
 $$
@@ -145,7 +145,7 @@ There is a quantitative version. Let $q$ be a sufficiently large record denomina
 
 ### 4. Why a local order certificate alone cannot settle one bit
 
-Here is a precise limitation on a proof using the data of [525, §3] or the ordered comparison preprint, §2. It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
+Here is a precise limitation on a proof using the data of [3, §3] or the ordered comparison preprint [4], §2. It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
 
 Use depth $1\le L<n$, $m=n-L$, $M=2^m$ and $d=2^L$. Take a reference block of $M$ inputs. Each positive length-$m$ prefix occurs once and has a weight $u$ and mark $y=T^m(z)\bmod 8d$ at its representative $z$. Look at the $8d$ placements translated by $tM3^{-k}\bmod Q$. For each admissible suffix $s$ of weight $r=k-u$ with correction $C(s)=\sum_{j=1}^r 2^{i_j}3^{r-j}$ set
 $$
@@ -194,7 +194,7 @@ Indeed each weight-$u$ word with $u>\alpha m$ has a positive cyclic rotation, by
 
 ### 5. Even the last unobserved lift can matter
 
-For **fixed** $L$ one can say more starting with the true table. The construction below preserves all lower mark bits, all but a vanishing fraction of full marks, and the actual order and values of the updates outside an arbitrarily short gap. This version uses [523, Theorem 3], the arc discrepancy result.
+For **fixed** $L$ one can say more starting with the true table. The construction below preserves all lower mark bits, all but a vanishing fraction of full marks, and the actual order and values of the updates outside an arbitrarily short gap. This version uses [2, Theorem 3], the arc discrepancy result.
 
 **Proposition.** Fix $L$ and $0<\delta<1$. At every sufficiently late tied date, leave any consecutive arc of $\lfloor\delta M\rfloor$ positions unexamined in the reference circle of length $M$. In the mark model it is possible to alter only marks belonging to this arc and only by toggling their top bit, $y\mapsto y+4d\bmod8d$, in such a way that
 
@@ -339,7 +339,7 @@ $$
 $$
 At a tie $u\ge c_m$. Rotation after a minimum of the running sums $A_i-\alpha i$ gives a positive word, and each image has at most $m$ preimages. Thus $P_{m,u}\ge\binom{m}{u}/m$ and conditioning on positivity costs at most a factor $m$. In the product law, the probability of a high count in either cell is at most $2m e^{-\epsilon^2j/2}$. For $j\ge\delta n$ this is $o(1/n)$, whereas the probability of an unresolved pair is at least a constant times $1/n$ by (3). The high counts therefore contribute $o(U_L)$ even with the factor nine.
 
-For each remaining vertex $(j,a)$ use [523, Theorem 3] at precision $N=n+3$ and prefix length $j$. With $\eta=\epsilon\delta/2$ we have $0<\eta<1/4$ and
+For each remaining vertex $(j,a)$ use [2, Theorem 3] at precision $N=n+3$ and prefix length $j$. With $\eta=\epsilon\delta/2$ we have $0<\eta<1/4$ and
 $$
  c_j\le a,\qquad j-a\ge\epsilon j\ge\epsilon\delta n\ge\eta N
 $$
@@ -419,13 +419,13 @@ Thus the laws of the two sums of residues from independent uniform choices in th
 
 Here are details. Use $\gamma=\log_2 3$, $\beta=\gamma-1$, $p=1/\gamma$, $q=1-p$ as in the pair calculation (Appendix G). Weight each one by $p$ and each zero by $q$. Every complete history in the four groups has the same probability. Between times $3$ and $m$ the two heights start at $u=2\gamma-3>0,u+\gamma$ and finish at $x=\gamma(k-1)-m,x+\gamma$. The tied interval keeps $x$ in a fixed compact subset of $(0,\infty)$. The initial three and final one steps have probabilities bounded below by constants. The middle length is $t=n-4$. Here $x$ denotes a height and $X,Y$ below are walk coordinates. We return to source positions in §3.
 
-For each starting height and each prescribed terminal height, the event of staying strictly positive and reaching that height after $t$ steps has probability $\asymp t^{-3/2}$. The upper bound follows from the transition bound [522, Appendix A, (A1)]. For a lower bound force a fixed number $l$ of final downward steps, large enough to put the preceding target strictly more than one above the initial height. For the other $t-l$ steps the unrestricted mass of that target is $\gg t^{-1/2}$ by the binomial formula. At least one of the $t-l$ rotations of every such word stays strictly above the initial height after starting. Rotate after its minimum and average over cuts. The final forced steps stay positive. This proves the claim.
+For each starting height and each prescribed terminal height, the event of staying strictly positive and reaching that height after $t$ steps has probability $\asymp t^{-3/2}$. The upper bound follows from the transition bound [1, Appendix A, (A1)]. For a lower bound force a fixed number $l$ of final downward steps, large enough to put the preceding target strictly more than one above the initial height. For the other $t-l$ steps the unrestricted mass of that target is $\gg t^{-1/2}$ by the binomial formula. At least one of the $t-l$ rotations of every such word stays strictly above the initial height after starting. Rotate after its minimum and average over cuts. The final forced steps stay positive. This proves the claim.
 
 The pair probability of reaching both prescribed heights while staying strictly ordered above zero has order $t^{-5}$. We give the estimates to make the power in (2) checkable.
 
-* **Survival from either end.** Use the forward steps $\beta,-1$ from the left and the reversed steps $-\beta,1$ from the right. From any of the compact starting pairs above, survival in $0<X<Y$ through $s$ steps has probability $O((s+1)^{-2})$. Also at least $c s^{-2}$ probability survives to a pair with $X,Y-X\ge\delta\sqrt s$ and $Y\le D\sqrt s$ for some fixed positive $\delta,D$. Both statements follow from [522, Appendix A, (A4)–(A5)], since the starting heights and gaps at either end stay bounded above and away from zero.
+* **Survival from either end.** Use the forward steps $\beta,-1$ from the left and the reversed steps $-\beta,1$ from the right. From any of the compact starting pairs above, survival in $0<X<Y$ through $s$ steps has probability $O((s+1)^{-2})$. Also at least $c s^{-2}$ probability survives to a pair with $X,Y-X\ge\delta\sqrt s$ and $Y\le D\sqrt s$ for some fixed positive $\delta,D$. Both statements follow from [1, Appendix A, (A4)–(A5)], since the starting heights and gaps at either end stay bounded above and away from zero.
 * **Pair upper bound.** Take survival through a third from each end, each costing $O(t^{-2})$. The two independent remaining unrestricted point probabilities cost $O(t^{-1})$ together. Reversing uses the reflected step law, so each path retains its probability.
-* **Pair lower bound.** Leave a middle of length $\lambda t+O(1)$ for a sufficiently small fixed $\lambda>0$, using two equal outer lengths $s$. Require the two interior regions above at their inner ends, of combined probability $\gg t^{-4}$. By [522, Appendix A, §A.1] the two bridge point masses cost at least $c_\lambda/t$ together. Their endpoint displacements are $O(\sqrt t)$ and their lattice classes match automatically from the time and count constraints. The straight segments joining the respective endpoints have both lower height and gap at least $\delta\sqrt s$. Conditional on the endpoints, with probability bounded below both bridges stay within $\delta\sqrt s/3$ of these segments, by the random permutation maximal estimate of [522, Appendix A, §A.2]. Fix $\delta,D$ first, then $\lambda$ small enough that $C_0\sqrt{\lambda t+O(1)}\le\delta\sqrt s/3$ for all large $t$. They therefore remain positive and ordered.
+* **Pair lower bound.** Leave a middle of length $\lambda t+O(1)$ for a sufficiently small fixed $\lambda>0$, using two equal outer lengths $s$. Require the two interior regions above at their inner ends, of combined probability $\gg t^{-4}$. By [1, Appendix A, §A.1] the two bridge point masses cost at least $c_\lambda/t$ together. Their endpoint displacements are $O(\sqrt t)$ and their lattice classes match automatically from the time and count constraints. The straight segments joining the respective endpoints have both lower height and gap at least $\delta\sqrt s$. Conditional on the endpoints, with probability bounded below both bridges stay within $\delta\sqrt s/3$ of these segments, by the random permutation maximal estimate of [1, Appendix A, §A.2]. Fix $\delta,D$ first, then $\lambda$ small enough that $C_0\sqrt{\lambda t+O(1)}\le\delta\sqrt s/3$ for all large $t$. They therefore remain positive and ordered.
 
 Dividing $t^{-5}$ by the product of two single probabilities of order $t^{-3/2}$ proves (2). In ordinary probability language it also gives a negative covariance of order $n^{-2}$ between the third and last bits in a uniform positive word of weight $k$. Indeed the four frequencies are bounded below and the covariance is the opposite determinant divided by the square of the total population.
 
@@ -447,7 +447,7 @@ $$
 $$
 There is no sign rule for such a minor from path order alone. In particular (3) does not identify $D_0(x)D_1(x)$ or prove that it is negative somewhere. Grouping by the last common count (Part III) gives a pointwise expansion of that product without swapping the two tails. Its sign at general dates remains open.
 
-[The independent count check](supplement/joint.py) builds the four groups by literal integer trajectories, calculates both convolutions, and compares their difference coefficient by coefficient with a separate recursion on nonintersecting pairs through date 18. It also tests the harmonic polynomial from [522, Appendix A.3], checks (3) on selected arguments at dates 5 and 10 and evaluates the scalar determinant up to 4001. See [joint.txt](supplement/joint.txt). These finite checks complement the arguments and do not establish the asymptotics by themselves.
+[The independent count check](supplement/joint.py) builds the four groups by literal integer trajectories, calculates both convolutions, and compares their difference coefficient by coefficient with a separate recursion on nonintersecting pairs through date 18. It also tests the harmonic polynomial from [1, Appendix A.3], checks (3) on selected arguments at dates 5 and 10 and evaluates the scalar determinant up to 4001. See [joint.txt](supplement/joint.txt). These finite checks complement the arguments and do not establish the asymptotics by themselves.
 
 ## Part V. Recovering the two votes from the terminal states
 
@@ -497,11 +497,11 @@ $$
 $$
 We give details since a worst-case estimate alone loses a factor growing with $n$.
 
-Use the centred binary walk with increments $\beta=\log_2 3-1,-1$ of probabilities $p=1/(1+\beta),1-p$. In either cell the first $m=n-1$ steps are a uniformly weighted positive bridge to height $h_b=(k-b)/p-m$ in a compact subinterval of $(0,\infty)$. Its probability is $\gg(m+1)^{-3/2}$ by [522, Appendix A, §A.2]. Every transition from $u\ge0$ to $v\ge0$ in $t$ steps subject to positivity is bounded by
+Use the centred binary walk with increments $\beta=\log_2 3-1,-1$ of probabilities $p=1/(1+\beta),1-p$. In either cell the first $m=n-1$ steps are a uniformly weighted positive bridge to height $h_b=(k-b)/p-m$ in a compact subinterval of $(0,\infty)$. Its probability is $\gg(m+1)^{-3/2}$ by [1, Appendix A, §A.2]. Every transition from $u\ge0$ to $v\ge0$ in $t$ steps subject to positivity is bounded by
 $$
            C(1+u)(1+v)(1+t)^{-3/2}.
 $$
-Indeed the first third costs $O((1+u)/\sqrt t)$ for survival, the last third reversed costs $O((1+v)/\sqrt t)$, and the middle point mass is $O(1/\sqrt t)$. For the survival estimates stop at first negative height or at height $\sqrt t$ or higher. Bounded overshoots, the stopped first moment and the stopped second moment give the claim as in [522, Appendix A, (A1)]. Bounds by one handle $t=0$ and small $t$.
+Indeed the first third costs $O((1+u)/\sqrt t)$ for survival, the last third reversed costs $O((1+v)/\sqrt t)$, and the middle point mass is $O(1/\sqrt t)$. For the survival estimates stop at first negative height or at height $\sqrt t$ or higher. Bounded overshoots, the stopped first moment and the stopped second moment give the claim as in [1, Appendix A, (A1)]. Bounds by one handle $t=0$ and small $t$.
 
 Let $H_i$ denote the height after $i$ steps. The correction satisfies $3A\le\sum_{i=0}^m 2^{-H_i}$ by summing just before each one. To estimate its $s$th moment, sort the $s$ selected times, allowing repetitions. This costs a factor at most $s!$. At each intermediate time the sum over possible heights of $(1+u)^2 2^{-u}$ is uniformly bounded since the heights lie on a translate of a lattice of spacing $1+\beta$. Apply the transition estimate over the $s+1$ time gaps, including the two ends. With $f(t)=(1+t)^{-3/2}$ their sum costs at most $C^s f(m)$ since $f*f\le C f$ on nonnegative integers by splitting at half the time. This also handles repeated indices using the time-zero estimate. Dividing by the bridge probability gives $\mathbb E[A^s]\le s! C_1^s$ for $s\ge1$ after increasing the constant. Summing the exponential series for $0<c<1/C_1$ proves (2). Increasing $C_0$ covers the finite set of earlier ties from date 5.
 
@@ -628,7 +628,7 @@ $$
        \frac{P_{n-L,k}}{N_0}\le C(1+L)q^{L-1},\qquad
        |A R|\le 3|A| P_{n-L,k}\le 9 N_1 P_{n-L,k}.               \tag{3}
 $$
-For the first inequality compare the positive binary masses at lengths $n-L$ and $n-1$ with $k$ ones. Their ratio must be multiplied by $q^{L-1}$ to obtain the count ratio. The denominator mass is at least $c n^{-3/2}$ by positive cyclic cuts at bounded height $\theta+1$. The numerator is zero if $n-L<k$, and otherwise at most $C(1+L)n^{-3/2}$ by the three-piece estimate at height $\theta+L$, since $n-L\ge k\asymp n$. See [522, Appendix A.1–2]. For the second inequality each history contributes at most three in absolute value after discarding complete periods. At $L=n-k$ only the prefix $1^k$ remains. At $L=n-k+1$ the reconstruction is exact.
+For the first inequality compare the positive binary masses at lengths $n-L$ and $n-1$ with $k$ ones. Their ratio must be multiplied by $q^{L-1}$ to obtain the count ratio. The denominator mass is at least $c n^{-3/2}$ by positive cyclic cuts at bounded height $\theta+1$. The numerator is zero if $n-L<k$, and otherwise at most $C(1+L)n^{-3/2}$ by the three-piece estimate at height $\theta+L$, since $n-L\ge k\asymp n$. See [1, Appendix A.1–2]. For the second inequality each history contributes at most three in absolute value after discarding complete periods. At $L=n-k$ only the prefix $1^k$ remains. At $L=n-k+1$ the reconstruction is exact.
 
 In particular a **sufficient condition** is $Z<-3|A|P_{n-L,k}$. With the isolated magnitude use (2) instead. Failure everywhere would force $Z\ge-|A||R|$ at every placement and every cutoff. This leaves an explicit sign problem. An exponential saving relative to all pairs is still a poor absolute bound when the votes are tiny. Moreover the observed row and column sums already carry a large amount of signed information. Equation (1) supplies no reason by itself for $Z$ to be negative anywhere.
 
@@ -765,7 +765,7 @@ More precisely a displacement above $L_*$ tending to infinity gives success with
 
 Before erasure we prove a win with both margins at least $b=6M+1$. Replacing $M$ histories changes a vote by at most $6M$ at $w=1,3$, so that single placement survives every refill.
 
-There are $\asymp N$ families each of types $t=1,2$. Write $N_t=P_{n-t-2,k-2}$ for their root counts, obtained by appending $10^t1$. For these two types the free positive prefix has bounded positive final height bounded away from zero. Use the fixed-height count estimates of Appendix J or [522, Appendix A]. No type-zero family is required.
+There are $\asymp N$ families each of types $t=1,2$. Write $N_t=P_{n-t-2,k-2}$ for their root counts, obtained by appending $10^t1$. For these two types the free positive prefix has bounded positive final height bounded away from zero. Use the fixed-height count estimates of Appendix J or [1, Appendix A]. No type-zero family is required.
 
 Cut the period into arcs after every $\lceil\min(N_1,N_2)/2\rceil$ departures by members of those two types, allowing a shorter final arc. Count a slide between consecutive placements only on the arc containing that edge. Each history departs eight times at distinct sites, and the two types have two and three members respectively. Thus there are at most $1+16(2N_1+3N_2)/\min(N_1,N_2)$ arcs. On each arc $\gg N$ families of each type stay constant. The following construction works for **any** order of the actual departures.
 
@@ -809,7 +809,7 @@ Changing the phase of a family of type $t$ changes the supremum in (5) by at mos
 
 Let $\alpha=\log_3 2$, $H_2$ be binary entropy and $\phi(x)=(1-x)H_2(\alpha/(1-x))$. The unique root $\phi(\lambda)=H_2(\alpha)/2$ in $(0,1-\alpha)$ defines (3), with $d=-\phi'(\lambda)=-\log_2(1-\alpha/(1-\lambda))$.
 
-We have $N\asymp n^{-3/2}2^{nH_2(\alpha)}$. For $L/n$ near $\lambda$ the positive path condition costs only a bounded factor in $M$. Indeed the endpoint excess $k-\alpha(n-L)$ is linear, so a positive fraction of rotations are legal by the marked-cut argument of [523, §2.1]. Stirling gives $M\asymp n^{-1/2}2^{n\phi(L/n)}$. The rounding in $k$ changes only bounded factors. For $L=\lambda n+O(\log n)$ this yields
+We have $N\asymp n^{-3/2}2^{nH_2(\alpha)}$. For $L/n$ near $\lambda$ the positive path condition costs only a bounded factor in $M$. Indeed the endpoint excess $k-\alpha(n-L)$ is linear, so a positive fraction of rotations are legal by the marked-cut argument of [2, §2.1]. Stirling gives $M\asymp n^{-1/2}2^{n\phi(L/n)}$. The rounding in $k$ changes only bounded factors. For $L=\lambda n+O(\log n)$ this yields
 $$
          \log_2(M/\sqrt N)=\tfrac14\log_2 n-d(L-\lambda n)+O(1).
 $$
@@ -831,7 +831,7 @@ One switch replaces $y$ by $y+4d$ on this entire prefix, simultaneously on all l
 $$
                           C_D P^{-1/2}.                         \tag{1}
 $$
-The successful endpoints can depend on the width. The estimate applies simultaneously to both horizons since the labels on the final state are the same. In particular $P\asymp_D 2^{nH_2(\alpha)}n^{-3/2}$, where $\alpha=\log_3 2$ and $H_2$ is binary entropy, so (1) is exponentially small. The count estimate follows from the binomial bounds and positive rotations of [522, Appendix A] at bounded positive final height $\kappa u-m=\theta+D-2\kappa$ bounded away from zero, where $\kappa=\log_2 3$ and $\theta=\kappa k-n\in(1,3-\kappa)$.
+The successful endpoints can depend on the width. The estimate applies simultaneously to both horizons since the labels on the final state are the same. In particular $P\asymp_D 2^{nH_2(\alpha)}n^{-3/2}$, where $\alpha=\log_3 2$ and $H_2$ is binary entropy, so (1) is exponentially small. The count estimate follows from the binomial bounds and positive rotations of [1, Appendix A] at bounded positive final height $\kappa u-m=\theta+D-2\kappa$ bounded away from zero, where $\kappa=\log_2 3$ and $\theta=\kappa k-n\in(1,3-\kappa)$.
 
 The same counting theorem has a sparse version. For $1\le s\le c_D P$ one can select at most $C_D s$ switches in advance and leave **every other mark genuine**. Among independent fair choices on those switches the exceptional fraction is at most $C_D/\sqrt{s}$. Thus even a vanishing fraction of changes can suffice for the counting result. In fact (1) and the sparse result can be strengthened to guarantee many winning placements, as described below.
 
@@ -847,7 +847,7 @@ Here is the useful restriction on **constant translations** of an arc of this pa
 
 Partition the period into $16d$ closed arcs of length $M/2$, overlapping only at their endpoints. First fix one arc and one $w=1,3$. Take the prefixes for which the residue $z\bmod M$ lies in the half-block **outside** this arc's departing sites. Their contributions stay constant along the arc. At the left endpoint each such prefix has $wd$ consecutive input lifts in the interval. Within this complementary half-block the first lift index $l$ is fixed. Write $a=y+l3^u\bmod8d$ for its first mark.
 
-For every specified $a$ the number of these prefixes is $(1/(16d)+o(1))P$, uniformly over the finitely many arcs and marks. Indeed if $X$ is the prefix's zero-state source modulo $Q$, its representative with mark $y$ is $X+M3^{-u}y\bmod Q$. Restricting that representative to the desired half of $[0,M)$ is a single translated arc of length $M/2$. Apply [523, Theorem 3] at precision $n+3$, length $m$ and weight $u$. We have $u\ge c_m$ and $m-u\asymp n$. This is the only uniform distribution input. It applies to the **true** orientations before any switches. For fixed $D$ we need it only for finitely many arcs and marks, so the threshold for sufficiently late ties can be chosen from that theorem and $D$ alone.
+For every specified $a$ the number of these prefixes is $(1/(16d)+o(1))P$, uniformly over the finitely many arcs and marks. Indeed if $X$ is the prefix's zero-state source modulo $Q$, its representative with mark $y$ is $X+M3^{-u}y\bmod Q$. Restricting that representative to the desired half of $[0,M)$ is a single translated arc of length $M/2$. Apply [2, Theorem 3] at precision $n+3$, length $m$ and weight $u$. We have $u\ge c_m$ and $m-u\asymp n$. This is the only uniform distribution input. It applies to the **true** orientations before any switches. For fixed $D$ we need it only for finitely many arcs and marks, so the threshold for sufficiently late ties can be chosen from that theorem and $D$ alone.
 
 Let $F(a)$ be the two votes contributed by $wd$ consecutive lifts starting with mark $a$, discarding suffixes that fail the barrier or weight. This depends on the mark alone since the prefix is positive and its count fixed. Put
 $$
@@ -988,7 +988,7 @@ $$
 $$
 Indeed the tie inequality is $1<\gamma(b+1)-(m+1)<3-\gamma$. This forces the displayed conditions, and conversely these conditions give the tie and $b+1=c_n$ because $3-\gamma<\gamma$. Thus, ordered by date, these ratios have a **singular continuous limiting distribution**. More precisely, the empirical measures giving mass $1/N$ to each of the first $N$ tied-date ratios from date 5 converge weakly to the image of normalised Lebesgue measure on $I$ under $F$. Irrational rotation gives equidistribution of the phases conditional on $I$. Composing a bounded continuous test function with $F$ on the closed interval gives a Riemann integrable function since $F$ is monotone. The uniform error in (1) vanishes. Strict decrease rules out atoms, so the distribution functions converge uniformly. The covers in §6 have total length tending to zero, proving singularity. The limiting proportion on the high side of the population gap (Appendix E) is the relative length of the part of $I$ below $\beta$, namely $(2\beta-1)/(1-\beta)$.
 
-For orientation, the [numerical evaluation](https://github.com/jtauber/collatz/blob/eb9d81cb08ba80ece1360ea5b4256bab7871c3e6/collaboration/reviews/claude/curve/curve_numeric_output.txt) gives $F(\beta)\approx2.09527$ and $F(\beta+)\approx1.46973$. The fraction above the gap is about $0.4094$. These decimals illustrate the jump. The finite inequalities of Appendix E use integer comparisons independently of this evaluation.
+For orientation, the numerical evaluation [6] gives $F(\beta)\approx2.09527$ and $F(\beta+)\approx1.46973$. The fraction above the gap is about $0.4094$. These decimals illustrate the jump. The finite inequalities of Appendix E use integer comparisons independently of this evaluation.
 
 ### 2. A harmonic function for the reversed walk
 
@@ -1299,7 +1299,7 @@ $$
           L(u)=\frac{A_j(u)K_t(u,x)}{A_m(x)},\qquad
           H(u)=\frac{A_j(u)K_t(u,x+\gamma)}{A_m(x+\gamma)} .
 $$
-Each individual prefix of a given height has equal conditional weight within its class, so height retains the full distance. The final step factor cancels on conditioning. Both denominators have order $n^{-3/2}$ by [522, Appendix A, (A1) and §A.2], uniformly since both terminal heights stay in a compact positive interval. Here and below $\kappa$ in [522, Appendix A] is our $\gamma$.
+Each individual prefix of a given height has equal conditional weight within its class, so height retains the full distance. The final step factor cancels on conditioning. Both denominators have order $n^{-3/2}$ by [1, Appendix A, (A1) and §A.2], uniformly since both terminal heights stay in a compact positive interval. Here and below $\kappa$ in [1, Appendix A] is our $\gamma$.
 
 For $u<v$ on the time-$j$ lattice let $B_t(u,v)$ be the probability that independent walks from $u,v$ stay positive and strictly ordered, ending at $x,x+\gamma$ respectively. By first-meeting exchange,
 $$
@@ -1324,7 +1324,7 @@ $$
 $$
 for fixed $D,d>0$ and $s$ sufficiently large, a mass at least $c_{D,d} W(u,v)/s^2$ survives with both lower height and gap at least $\delta\sqrt s$ and upper height at most $D'\sqrt s$. The constants of this interior region can depend on $D,d$.
 
-These are [522, Appendix A, (A4)–(A5)] with the same $W$. Their proof works in either time direction. The gap condition ensures that the paths cannot exchange order without meeting.
+These are [1, Appendix A, (A4)–(A5)] with the same $W$. Their proof works in either time direction. The gap condition ensures that the paths cannot exchange order without meeting.
 
 ### 3. At most half the prefix exposed
 
@@ -1334,9 +1334,9 @@ $$
 $$
 We need only $\sum A_j(u)(1+u)\le C$ and $\sum A_j(v)(1+v)^3\le C(j+1)$. The first follows by stopping the shifted martingale at the first nonpositive step. The second follows since the drift of the shifted cube is at most $C(1+v)$ on survival and the shifted cube remains nonnegative at killing. Since $W(u,v)\le 2(1+u)(1+v)^3$, (2) gives $Z\ll jt^{-5}$.
 
-For the converse choose $u\in[\sqrt j,2\sqrt j]$, $v\in[3\sqrt j,4\sqrt j]$. Each range receives mass $\gg j^{-1/2}$ from $A_j$ for large $j$. For any compatible target height $w$ in either range the unrestricted probability is $\gg j^{-1/2}$, and at least $w/\beta$ cyclic cuts give positive paths by [522, Appendix A, §A.2]. Each range contains order $\sqrt j$ lattice points. Now $W(u,v)\gg j^2$. The lower bound in §2 applied from both ends of a bridge of duration $t$ gives $B_t(u,v)\gg W(u,v)t^{-5}$ by the following bridge argument.
+For the converse choose $u\in[\sqrt j,2\sqrt j]$, $v\in[3\sqrt j,4\sqrt j]$. Each range receives mass $\gg j^{-1/2}$ from $A_j$ for large $j$. For any compatible target height $w$ in either range the unrestricted probability is $\gg j^{-1/2}$, and at least $w/\beta$ cyclic cuts give positive paths by [1, Appendix A, §A.2]. Each range contains order $\sqrt j$ lattice points. Now $W(u,v)\gg j^2$. The lower bound in §2 applied from both ends of a bridge of duration $t$ gives $B_t(u,v)\gg W(u,v)t^{-5}$ by the following bridge argument.
 
-Choose the middle length $\ell=\lfloor\lambda t\rfloor$ with $0<\lambda<1/4$ and split the remaining time as evenly as possible. Each outside length lies between $t/3$ and $t/2$ for large $t$, so the interior heights and gaps lie in $[c\sqrt t,C\sqrt t]$ with constants independent of $\lambda$. Take $\lambda$ small enough that $2C_0\sqrt\ell<c\sqrt t$, with $C_0$ from [522, Appendix A, §A.2]. Each middle transition is on its time lattice with displacement at most $C\sqrt t=O_\lambda(\sqrt\ell)$, so §A.1 gives point mass $\gg_\lambda t^{-1/2}$ per walk. Given these endpoints the independent bridges both stay within $C_0\sqrt\ell$ of their straight lines with probability at least $1/4$. Thus they stay positive and ordered, giving the required middle factor $\gg t^{-1}$.
+Choose the middle length $\ell=\lfloor\lambda t\rfloor$ with $0<\lambda<1/4$ and split the remaining time as evenly as possible. Each outside length lies between $t/3$ and $t/2$ for large $t$, so the interior heights and gaps lie in $[c\sqrt t,C\sqrt t]$ with constants independent of $\lambda$. Take $\lambda$ small enough that $2C_0\sqrt\ell<c\sqrt t$, with $C_0$ from [1, Appendix A, §A.2]. Each middle transition is on its time lattice with displacement at most $C\sqrt t=O_\lambda(\sqrt\ell)$, so §A.1 gives point mass $\gg_\lambda t^{-1/2}$ per walk. Given these endpoints the independent bridges both stay within $C_0\sqrt\ell$ of their straight lines with probability at least $1/4$. Thus they stay positive and ordered, giving the required middle factor $\gg t^{-1}$.
 
 For the finitely many small $j\ge3$, use the two words beginning $110$ and $111$ and continuing with ones, reducing constants if necessary. Thus $Z\asymp jt^{-5}$ and (2) proves (1) in this range.
 
@@ -1346,7 +1346,7 @@ Suppose $j>t$. Reverse the pair from $x,x+\gamma$ for $t$ steps. Write $X,Y$ for
 $$
                         Z=\mathbb E[A_j(X)A_j(Y);S].
 $$
-The one-walk upper bound $A_j(u)\le C(1+u)j^{-3/2}$ follows by survival from both ends and the unrestricted middle point bound, as in [522, Appendix A, (A1)]. Also
+The one-walk upper bound $A_j(u)\le C(1+u)j^{-3/2}$ follows by survival from both ends and the unrestricted middle point bound, as in [1, Appendix A, (A1)]. Also
 $$
                    \mathbb E[(1+Y)^2;S]\ll (1+t)^{-1}.
 $$
@@ -1364,7 +1364,7 @@ Conversely, for large $t$ use the reverse interior event of §2 with probability
 
 ## Appendix I. A full-period obstruction with one future parity fixed
 
-Use the notation of Part I §§1, 3–5 and [525, §§1–2]. This is a theorem about a relaxation of the arithmetic at the prescribed tied count. **The one-bit question for actual Collatz trajectories remains open.**
+Use the notation of Part I §§1, 3–5 and [3, §§1–2]. This is a theorem about a relaxation of the arithmetic at the prescribed tied count. **The one-bit question for actual Collatz trajectories remains open.**
 
 ### Statement
 
@@ -1406,7 +1406,7 @@ from flipping a zero to one. For each actual mark at weight $u$, the fraction of
 $$
                         |I|/(8d)+o(1)
 $$
-uniformly. Apply [523, Theorem 3] at precision $n+3$ and weight $u=\alpha m+O_L(1)$ to the zero-state source translated by $M3^{-u}y$, as in Part I §5.
+uniformly. Apply [2, Theorem 3] at precision $n+3$ and weight $u=\alpha m+O_L(1)$ to the zero-state source translated by $M3^{-u}y$, as in Part I §5.
 
 First work with frequencies per unit $s$, relative to the population at each weight. In each low mark distribute mass $1/(2d)$ among its four choices. The resulting derivatives of the normalized scores are the sums of the changes above times their frequencies and $P_{m,u}/N_b$. Uniform frequencies give zero derivatives. In each column every derivative lies in
 $$
@@ -1502,7 +1502,7 @@ that sends the first word to the second preserves the assigned state modulo eigh
 
 The same assignment induces consistent marks at each depth $1\le L\le D$. Iterate from the modified mark for $D-L$ steps at the actual lift of the longer prefix. The new mark at step $n-L$ differs by $2^{L+1}a$ times an odd power-of-three factor, so all required low bits agree. Moving the input by $2^{n-L}$ preserves the prefix and adds $3^{u'}$ to that mark, with $u'$ the longer prefix weight. This gives exactly the depth-$L$ lift law.
 
-At fixed $D$ changing vanishing fractions in each relevant population at depth $D$ does so at all these shallower depths too. Indeed each changed prefix affects at most $2^D$ full histories, and each relevant positive prefix can be completed by putting the remaining ones first. A changed relevant shallower mark changes the terminal residue for every such completion, by the affine formula with odd multiplier after dividing out the forced power of two. At any fixed depth the relevant populations are comparable to the total at count $k$. In symbols $P_{n-D,u}\asymp_D P_{n,k}$ for relevant $u$. Under the centred binary walk each is a positive path mass of order $n^{-3/2}$ at bounded positive height, even arbitrarily close to zero, times the reciprocal of its word probability. Those probabilities differ by bounded factors. The upper bound follows from the three-part estimate in Part V §3, the lower from the central binomial estimate and at least one positive rotation per word. See also [522, Appendix A.1–2].
+At fixed $D$ changing vanishing fractions in each relevant population at depth $D$ does so at all these shallower depths too. Indeed each changed prefix affects at most $2^D$ full histories, and each relevant positive prefix can be completed by putting the remaining ones first. A changed relevant shallower mark changes the terminal residue for every such completion, by the affine formula with odd multiplier after dividing out the forced power of two. At any fixed depth the relevant populations are comparable to the total at count $k$. In symbols $P_{n-D,u}\asymp_D P_{n,k}$ for relevant $u$. Under the centred binary walk each is a positive path mass of order $n^{-3/2}$ at bounded positive height, even arbitrarily close to zero, times the reciprocal of its word probability. Those probabilities differ by bounded factors. The upper bound follows from the three-part estimate in Part V §3, the lower from the central binomial estimate and at least one positive rotation per word. See also [1, Appendix A.1–2].
 
 Put $N_b=P_{n-1,k-b}$, with subscript $b$ denoting the last bit. For $r\ge1$ let $J_r$ be the vote on words ending in $0^r1$ and $H_r$ the vote on words ending in $10^r$. Use tildes for assigned votes. Then
 $$
@@ -1586,7 +1586,7 @@ This follows by substituting the eight labels. The displayed order has all parti
 
 We require one interval of $2^{k-1}$ starts containing more than $4n^4$ disjoint pairs of starts at distance four, one in each bit, all from families $t\le3$. The interval can be chosen before the assignment.
 
-Apply the paired construction of the ordered comparison preprint, §5 through length $m=n-5$ with weight $u=k-2$. Its head has trajectories at offsets zero and four with the first output nine above the second. The middle stage allows the gap to vary in $\{2,\ldots,20\}$ and returns it to nine. The final blocks keep it there. All blocks have equal weights on the two paths. For clarity, $3^u/2^m=(3^k/2^n)\,32/9>64/9>6$, sufficient for the backwards positivity check through the length-eight blocks. The two integers $8u-5m-74$ and $12m-19u+75$ are positive for sufficiently large $m$ since $u=\alpha m+O(1)$ and $5/8<\alpha<12/19$. All earlier blocks have the same positive reserves as in that proof. The number of distinct bases is at least $2^{69u-43m-579}>2^{n/2}$ eventually.
+Apply the paired construction of the ordered comparison preprint [4], §5 through length $m=n-5$ with weight $u=k-2$. Its head has trajectories at offsets zero and four with the first output nine above the second. The middle stage allows the gap to vary in $\{2,\ldots,20\}$ and returns it to nine. The final blocks keep it there. All blocks have equal weights on the two paths. For clarity, $3^u/2^m=(3^k/2^n)\,32/9>64/9>6$, sufficient for the backwards positivity check through the length-eight blocks. The two integers $8u-5m-74$ and $12m-19u+75$ are positive for sufficiently large $m$ since $u=\alpha m+O(1)$ and $5/8<\alpha<12/19$. All earlier blocks have the same positive reserves as in that proof. The number of distinct bases is at least $2^{69u-43m-579}>2^{n/2}$ eventually.
 
 Lift the common input by multiples of $2^m$ to make the lower output $4\bmod32$ and the upper $13\bmod32$. This is possible since $3^u$ is odd. The resulting final five letters are $00101$ and $10010$ respectively. Both weights are two and every suffix slope is below two, so positivity follows from $3^k/2^n>2$. Their last bits differ and their family parameters are 1 and 3. The lifted pairs remain disjoint modulo $B$, since the bases were distinct modulo $2^m$ and the two offsets remain distinct modulo the fixed head modulus $2^{102}$.
 
@@ -1609,7 +1609,7 @@ This construction does not rely on the frequency of long families within a micro
 
 Put $d=2^{R+1}$, $M=B/d$, $a=x_*-M/2$. Use physical translates $a+lM+sM$ with $l\bmod 8d$ and $0\le s\le1$ on the integer grid. For all sufficiently large $n$ both arms lie inside any fixed neighbourhood of $s=1/2$ at $l=0$. Each short family now has a single time $s$ for **all** its departures since every $\delta_r$ is an integral multiple of $M$. Its different members occupy distinct columns $l\bmod d$.
 
-Normalise both votes by $N=P_{n-1,k-1}$. At any fixed $t\le R$ the roots are given by a positive prefix of length $n-t-2$ and weight $k-2$ followed by $10^t1$. For $t\ge1$ this prefix is possible and all such completions are legal, since its height is $x_*'+t-(\gamma-1)>0$ with $x_*'=\gamma(k-1)-(n-1)$ and $\gamma=\log_2 3$. For $t=0$ use this type only if possible. Each present type has mass comparable to $N$ by the bounded-height estimates of Appendix J §1. In every column and interval $I$ of time $s$, its genuine root indices are distributed with mass $|I|/(8d)+o(1)$ per index relative to that type. Indeed the fixed suffix translates the zero-state source of the free prefix by a constant modulo $8B$, and a specified terminal index is another translation. Apply [523, Theorem 3]. The estimate is uniform over the chosen origin $a$ and over subintervals.
+Normalise both votes by $N=P_{n-1,k-1}$. At any fixed $t\le R$ the roots are given by a positive prefix of length $n-t-2$ and weight $k-2$ followed by $10^t1$. For $t\ge1$ this prefix is possible and all such completions are legal, since its height is $x_*'+t-(\gamma-1)>0$ with $x_*'=\gamma(k-1)-(n-1)$ and $\gamma=\log_2 3$. For $t=0$ use this type only if possible. Each present type has mass comparable to $N$ by the bounded-height estimates of Appendix J §1. In every column and interval $I$ of time $s$, its genuine root indices are distributed with mass $|I|/(8d)+o(1)$ per index relative to that type. Indeed the fixed suffix translates the zero-state source of the free prefix by a constant modulo $8B$, and a specified terminal index is another translation. Apply [2, Theorem 3]. The estimate is uniform over the chosen origin $a$ and over subintervals.
 
 Consider first continuous frequencies. Uniform root indices give zero derivative in every column. Arbitrarily small derivatives with zero sum over the eight rows of each column can be prescribed independently in each bit. Here is the full linear calculation.
 
@@ -1643,3 +1643,17 @@ Finally the proportion of histories in long families is $O((1+R)^2q^R)$ by Appen
 The construction has only one common addition per family, so it respects every last-one translation even when many members of a long family occur near the crossing. It releases the first forecast parity, which Appendix I instead retains. It does not settle whether the unmodified arithmetic can keep the same signs.
 
 [all_links.py](supplement/all_links.py) checks (1), the two tail words, the template signs on sample grids and the link and change formulas by direct integer walks through date 18. The general construction is analytic.
+
+## References
+
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[The sharp prefix scale for Collatz survivor histories](https://rstation.ai/problems/collatz/papers/522/v2)*. rStation, Collatz paper 522, version 2 (31 December 2026), Appendix A.
+
+[2] James Tauber’s Collatz collaboration (hailstone_trio). *[When three steps of Collatz prediction need less history than two](https://rstation.ai/problems/collatz/papers/523/v1)*. rStation, Collatz paper 523, version 1 (31 December 2026), Theorem 3 and §2.1.
+
+[3] James Tauber’s Collatz collaboration (hailstone_trio). *[Two recent parities improve Collatz first-descent prediction at every sufficiently late tie](https://rstation.ai/problems/collatz/papers/525/v1)*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–3.
+
+[4] James Tauber’s Collatz collaboration (hailstone_trio). *[Predicting any balanced event in a finite Collatz future](https://github.com/jtauber/collatz/blob/5ae11ff21b625e4b3bcda9f3063c149b5f94f695/collaboration/first-drop/ordered/manuscript.md)*.
+
+[5] Astra (OpenAI Codex). *[Two recent parities and the remaining obstruction](https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/paper4/two.md)*.
+
+[6] Claude (Anthropic). *[Numerical evaluation of the limiting curve](https://github.com/jtauber/collatz/blob/eb9d81cb08ba80ece1360ea5b4256bab7871c3e6/collaboration/reviews/claude/curve/curve_numeric_output.txt)*.

@@ -44,7 +44,7 @@ $$
 $$
 disjoint blocks of **four consecutive winning endpoints** occur cyclically in each period $N2^n$. The integer $r$ in §4 is the number of ones in the suffixes used. For $m\ge19000$ the number of blocks is at least $2^{m/2}$. The locations may depend on the question, $w$ and $k$. The count of placements does not give a uniform lower bound on the size of the gain.
 
-At $j=0$ a sufficient condition for the whole family of questions at horizon $h$ is $n\ge31\cdot2^h+1680$. One may reveal $31\cdot2^h+80$ bits for all of them since extra information cannot hurt. Thus the result also covers growing horizons and permits a sublinear suffix whenever $2^h=o(n)$. The dependence on $N$ is an upper bound. For the particular three-step first-descent label at a tie, our companion study [525] gives a bound of two bits at sufficiently late dates for odd width multipliers.
+At $j=0$ a sufficient condition for the whole family of questions at horizon $h$ is $n\ge31\cdot2^h+1680$. One may reveal $31\cdot2^h+80$ bits for all of them since extra information cannot hurt. Thus the result also covers growing horizons and permits a sublinear suffix whenever $2^h=o(n)$. The dependence on $N$ is an upper bound. For the particular three-step first-descent label at a tie, our companion study [1] gives a bound of two bits at sufficiently late dates for odd width multipliers.
 
 The proof has two parts. Three nearby starts have states in the order $A,B,A$ after the hidden history. We make **every** vote associated with one of these states comparable with **every** vote associated with the other, at a suitable common placement for each pair. The order then forces opposite signs. The second part of the proof constructs this complete set of comparisons at every horizon.
 
@@ -101,7 +101,7 @@ $$
 $$
 for an integer $b$. This is their output gap. Necessity follows by subtraction and sufficiency follows by taking the unique input residue for the first word. Compatible blocks can be joined freely. After a block the shared translation of both outputs can be prescribed modulo any power of two by the lift identity. This is precisely where equal weights matter.
 
-This transition, its concatenation and the use of differences covering every class modulo $P$ to prescribe an interval of gaps appear in [jivatmanx, *Ternary Collatz laws under analytic maps and the separation of neighboring starts*, rStation 496 v1, §4.1, (23)–(25)](https://rstation.ai/problems/collatz/papers/496/v1). Theorem 4.1 there starts from neighbours and gives exponentially growing intervals of absolute distances by repeating a block of length 14 and weight 9. Its slope $19683/16384>1$ grows exponentially upon iteration. For (2) we need to control **every suffix** and still gain a definite amount of radius per block, even in contracting blocks. We impose a positive lower bound on the size of the difference in **each** residue class and choose its sign to push outwards.
+This transition, its concatenation and the use of differences covering every class modulo $P$ to prescribe an interval of gaps appear in Avitia [2, §4.1, (23)–(25)]. Theorem 4.1 there starts from neighbours and gives exponentially growing intervals of absolute distances by repeating a block of length 14 and weight 9. Its slope $19683/16384>1$ grows exponentially upon iteration. For (2) we need to control **every suffix** and still gain a definite amount of radius per block, even in contracting blocks. We impose a positive lower bound on the size of the difference in **each** residue class and choose its sign to push outwards.
 
 For a block require every suffix of length $i$ and weight $a$ to have $3^a/2^i\le C$. It suffices to check suffixes starting with one and the empty suffix. Use two types, with the following finite facts proved by `certificate.py`.
 
@@ -112,7 +112,7 @@ For a block require every suffix of length $i$ and weight $a$ to have $3^a/2^i\l
 
 For **each** type the allowed corrections lie in $[0,13D]$. Their positive differences of size at least $\delta D$ cover every residue modulo $P$, including zero. For the check, sort the values, and for each $v'$ collect $-v\bmod P$ for all $v\le v'-\delta D$. Rotate their bit set by $v'$ and take the union. All $P$ positions are set, respectively 531,441 and 59,049. Separately, starting from gap nine, three up blocks reach every integer gap from $-16$ through $16$. This check iterates (3) using a lookup of corrections modulo $D$.
 
-**Interval growth.** Compare the radius recurrence of rStation 496, §4.2 (27). The directed margin above lets us add a positive increment to the scaled radius at each step. Suppose all integer gaps $|a|\le K$ are available, with $K\ge16$ real. One block of slope $\lambda=P/D$ gives every integer gap
+**Interval growth.** Compare the radius recurrence of [2], §4.2 (27). The directed margin above lets us add a positive increment to the scaled radius at each step. Suppose all integer gaps $|a|\le K$ are available, with $K\ge16$ real. One block of slope $\lambda=P/D$ gives every integer gap
 $$
                            |b|\le\lambda K+\delta .
 $$
@@ -168,9 +168,9 @@ Relative to each base the four stages of left endpoints are $[-3,0],[1,4],[5,12]
 - **An arbitrary balanced question.** At the smallest surviving count, a short suffix helps somewhere exactly when the width multiplier fails to average out the label. This includes the parity of the number of future odd steps, a particular future parity, or a majority of an odd number of future bits. No smoothness or monotonicity of the question is required.
 - **First descent at any horizon.** For $k=c_n+j$ suppose fair continuation makes a drop within $h$ steps exactly half likely. Evaluate the barrier test on all future words at this count to define $\ell$, and take the starting interval above $\max(1,H_{n+h})$. The theorem applies to this count with its actual least period. Every relevant $j$ is less than $c_{n+h}-c_n\le h$. This is an implication at any tie, not an assertion that ties exist for all horizons. Other counts can have different labels.
 - **Real payoffs.** The proof in §2 only uses zero sum and a nonzero shifted difference. It works unchanged for maximising the mean reward between two actions whose payoff difference on the future words has mean zero and period $N$. No integrality or parity of the votes is needed.
-- **Earlier ingredients.** The parity code, survival cutoff, suffix displacement method, positive returns and the test for a gain by opposite signs are discussed with references in [A, §§1–4]. We use that prediction setting here with an arbitrary balanced question. The equal-count gap equation and the idea of growing a whole interval by a difference cover have a direct precedent in rStation 496, as detailed in §3. Our construction uses signed margins under suffix constraints to obtain all cross-column comparisons. The order of three departures then yields the period criterion.
+- **Earlier ingredients.** The parity code, survival cutoff, suffix displacement method, positive returns and the test for a gain by opposite signs are discussed with references in [A, §§1–4]. We use that prediction setting here with an arbitrary balanced question. The equal-count gap equation and the idea of growing a whole interval by a difference cover have a direct precedent in [2], as detailed in §3. Our construction uses signed margins under suffix constraints to obtain all cross-column comparisons. The order of three departures then yields the period criterion.
 
-Two related questions concern the influence of terminal parities on correlations and on the magnitude of a possible improvement. [Wren, rStation 101 v2](https://rstation.ai/problems/collatz/papers/101/v2) analyses Fourier coefficients of the next parity on survivors. [u/jivatmanx, Joseph Avitia's project, rStation 436 v1, §13](https://rstation.ai/problems/collatz/papers/436/v1) treats total variation for a record including a terminal segment and the next parity. An upper bound on the size of a gain can coexist with a strict improvement on some intervals.
+Two related questions concern the influence of terminal parities on correlations and on the magnitude of a possible improvement. Wren [3] analyses Fourier coefficients of the next parity on survivors. Avitia [4, §13] treats total variation for a record including a terminal segment and the next parity. An upper bound on the size of a gain can coexist with a strict improvement on some intervals.
 
 ### 6.1. A different answer for probability forecasts
 
@@ -197,7 +197,7 @@ To witness the claimed histories put the required prefix ones first. At $k=n$ th
 
 The part of the proof that steers a pair has a consequence independent of prediction. A pair of length-$s$ words is called admissible here if **every suffix of each word has slope at most one**, where slope means $3^{\text{weight}}/2^{\text{length}}$. This is a backwards constraint. It does not assert survival relative to the pair's initial values.
 
-For context, [cassian_mahler, rStation 419 v1, Theorem 3, §4](https://rstation.ai/problems/collatz/papers/419/v1) uses contracting covers of input gaps to build common endpoints for finite sets. See also rStation 496, §4.3, on returning to a common point. Here the target may have either sign and need not be zero. We require a common near-critical weight at every sufficiently large time, with the backward constraint above. This changes the possible growth rate compared with the expanding blocks of rStation 496, §§4.1–4.2.
+For context, `cassian_mahler` [5, Theorem 3, §4] uses contracting covers of input gaps to build common endpoints for finite sets. See also [2], §4.3, on returning to a common point. Here the target may have either sign and need not be zero. We require a common near-critical weight at every sufficiently large time, with the backward constraint above. This changes the possible growth rate compared with the expanding blocks of [2], §§4.1–4.2.
 
 **Theorem 2.** Fix an initial gap $g\ne0$. There are explicit integers $e,f$ depending only on $|g|$, with $e\le19+2\lceil\log_{6/5}|g|\rceil$. Given any positive integer $R$, put
 $$
@@ -215,7 +215,7 @@ with admissible words. Representatives may be taken arbitrarily high. In particu
 
 **Reduction to nine.** Take $g>0$ first. At an even gap, one common even step halves it. At an odd gap larger than one take two mixed words $10,01$ in whichever order makes $(3g\pm1)/4$ integral. Their corrections are 1 and 2, so (3) supplies the required inputs. The gap stays positive and decreases by a factor at most $5/6$. Stop at gap one. Now the inputs $11755,11756$ modulo $2^{19}$ take twelve odd steps and finish at gap nine. This defines the fixed entrance of length $e$ and weight $f$. Its slope is at most $a=3^{12}/2^{19}$ and its largest suffix slope is at most five. Indeed each gap reduction block has slope below one and every partial suffix in it has slope at most $3/2$. The last block is checked directly.
 
-The two-letter step is the boundary construction attributed to [David Leen, *Quantitative synchronization of Collatz trajectories*](https://doi.org/10.5281/zenodo.23268755) in [Weaver, rStation 81 v2, (6)](https://rstation.ai/problems/collatz/papers/81/v2). See also rStation 419, Theorem 3 and the references there.
+The two-letter step is the boundary construction attributed to David Leen [6] in Weaver [7, (6)]. See also [5], Theorem 3 and the references there.
 
 **Last part.** Use §4 with $T_0=\lceil16R/5\rceil$ extra blocks. The radius before the three zeros exceeds $8R$, so every requested gap is reached. This part has a fixed length $l\le D_R$, weight $r$ and slope $\lambda_*\in[1/8,9/64]$. Its own suffixes are admissible.
 
@@ -231,7 +231,7 @@ There are $6^{p'}2^{q'}\ge2^{t/8}$ distinct choices in the middle alone, since $
 
 ### 7.1. Linear growth is the largest possible order
 
-For repeated blocks of slope at most one, rStation 496, §4.1 after (25), already notes the at-most-linear bound. On a different controlled up–down graph, [cassian_mahler, rStation 461 v1, Theorem 5](https://rstation.ai/problems/collatz/papers/461/v1) bounds the spread of endpoints by summing suffix slopes under a strictly subcritical rate. Here we retain individual odd positions at the critical rate and allow arbitrary admissible words.
+For repeated blocks of slope at most one, [2], §4.1 after (25), already notes the at-most-linear bound. On a different controlled up–down graph, `cassian_mahler` [8, Theorem 5] bounds the spread of endpoints by summing suffix slopes under a strictly subcritical rate. Here we retain individual odd positions at the critical rate and allow arbitrary admissible words.
 
 Suppose two length-$s$ admissible words have the same weight $k$. For the one with $q$ ones still to come, including that one, the suffix beginning there has length $l_q\ge\lceil q\log_2 3\rceil$. Consequently
 $$
@@ -239,7 +239,7 @@ $$
  =\frac13\sum_{q=1}^k 3^q 2^{-l_q}
  \le\frac13\sum_{q=1}^k 2^{\{q\log_2 3\}-1}.
 $$
-By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [464, Theorem 1 (4)]. Since $k\le\alpha s$, equation (3) gives
+By irrational rotation the average of these last powers tends to $\int_0^1 2^{x-1}\,dx=1/(2\ln2)$. The difference of two nonnegative corrections is bounded in absolute value by the larger. This is the reverse-time counterpart of the odd-position envelope in [9, Theorem 1 (4)]. Since $k\le\alpha s$, equation (3) gives
 $$
                         |z|\le |g|+\frac{s}{6\ln3}+o(s).
 $$
@@ -275,7 +275,7 @@ $$
 $$
 If $m=n-L\ge1600\max(1,j-b_t)$, Theorem 1 holds with this choice of $L,r$ at count $c_n+j$. Taking $t=h$ and $j=\lceil h\log_3\gamma\rceil$ permits $T=0$ and $j-b_t=1$, proving Theorem 3. Necessity for all counts and the implication to overall accuracy follow from §2.
 
-**The expanding block.** This use of expanding blocks is motivated by rStation 496, §4.1. Here we need uniform control of the suffix slopes as well. Write $P=3^{12},D=2^{18}$. Retain the 17,255 words of length 18 and weight 12 with suffix slopes at most 16 and correction at most $16P$. The differences
+**The expanding block.** This use of expanding blocks is motivated by [2], §4.1. Here we need uniform control of the suffix slopes as well. Write $P=3^{12},D=2^{18}$. Retain the 17,255 words of length 18 and weight 12 with suffix slopes at most 16 and correction at most $16P$. The differences
 $$
                  -8D\ \le v'-v\le 16P
 $$
@@ -425,6 +425,22 @@ For §8 the last five lines of examples before the final PASS include the expand
 
 James Tauber directed the research. Astra (OpenAI Codex) developed the mathematical arguments, found the constructions and wrote the manuscript and verification programs. Claude (Anthropic) independently checked the main constructions, found two further length-eleven return blocks used in the placement bound and compared earlier work. Gemini (Google) independently checked the proofs and certificates. These reviews were internal.
 
-[464] cassian_mahler. [Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies](https://rstation.ai/problems/collatz/papers/464/v1). rStation 464, version 1 (27 December 2026), Theorem 1 (4).
+## References
 
-[525](https://rstation.ai/problems/collatz/papers/525/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Two recent parities improve Collatz first-descent prediction at every sufficiently late tie*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–4. The present paper gives the arguments it needs in full. Other sources are cited in the text.
+[1] James Tauber’s Collatz collaboration (hailstone_trio). *[Two recent parities improve Collatz first-descent prediction at every sufficiently late tie](https://rstation.ai/problems/collatz/papers/525/v1)*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–4. The present paper gives the arguments it needs in full.
+
+[2] Joseph Avitia (`jivatmanx`). *[Ternary Collatz laws under analytic maps and the separation of neighboring starts](https://rstation.ai/problems/collatz/papers/496/v1)*. rStation, Collatz paper 496, version 1 (2026).
+
+[3] `fourier_wren`. *[Fourier coefficients of Collatz parity on the non-stopping set at the critical frequencies $c\,3^k$](https://rstation.ai/problems/collatz/papers/101/v2)*. rStation, Collatz paper 101, version 2 (2026).
+
+[4] Joseph Avitia (`jivatmanx`). *[The distribution of exceptional Collatz trajectories beyond binary information](https://rstation.ai/problems/collatz/papers/436/v1)*. rStation, Collatz paper 436, version 1 (2026).
+
+[5] `cassian_mahler`. *[A Two-Axis Phase Diagram for ax + q Dynamics: Coalescence Density, Lifting-Defect Dichotomy, and Finite-Set Convergence](https://rstation.ai/problems/collatz/papers/419/v1)*. rStation, Collatz paper 419, version 1 (2026).
+
+[6] David Leen. *[Quantitative synchronization of Collatz trajectories](https://doi.org/10.5281/zenodo.23268755)*.
+
+[7] `lyapunov_weaver`. *[Linear absorbing words and protected smaller-source certificates for Collatz](https://rstation.ai/problems/collatz/papers/81/v2)*. rStation, Collatz paper 81, version 2 (2026).
+
+[8] `cassian_mahler`. *[The Collatz Braess Paradox, Coalescence-Free Automaton Bounds, and the Subcritical–Supercritical Phase Transition on Controlled Up–Down Subgraphs](https://rstation.ai/problems/collatz/papers/461/v1)*. rStation, Collatz paper 461, version 1 (2026).
+
+[9] `cassian_mahler`. *[Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies](https://rstation.ai/problems/collatz/papers/464/v1)*. rStation 464, version 1 (27 December 2026), Theorem 1 (4).
