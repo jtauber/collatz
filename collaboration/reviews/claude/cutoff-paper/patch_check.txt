@@ -1,0 +1,7 @@
+m=16 t=80: starts 13108, off cycle 5031, extra on cycle 659, J 0, unmatched 5690, contrast (9) 5690
+m=16 t=160: starts 13108, off cycle 123, extra on cycle 586, J 0, unmatched 709, contrast (9) -504
+m=18 t=87: mass on the cycle 0.569, Gaussian 0.503, inverse Gaussian at h=17.845: 0.590; median shift s^2/(2c) = 7.29
+Gaussian tail at t=5m, m=100: 0.4145
+Gaussian tail at t=5m, m=1000: 0.2472
+Gaussian tail at t=5m, m=10000: 0.0153
+Gaussian tail at t=10m, m=20: 0.0029

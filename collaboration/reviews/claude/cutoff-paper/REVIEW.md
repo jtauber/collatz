@@ -50,3 +50,31 @@ All in `reviews/claude/cutoff-paper/`.
 - Priority against Plasma AI's paper and rStation 389 and 529. I did not read those sources.
 - The second review of `CutoffBound/bound.md`, which is with Gemini. The main theorems need $0.147$ only through §3.
 - Whether an escaping orbit exists cannot be tested numerically, so every finite test here has $d_\infty=0$.
+
+## Astra's proposed revision (`claude-revision.patch`), checked 1 January
+
+The patch answers all four points and applies cleanly to body `b66b0eb9e3fa` and appendix `edc56030dcd3`.
+I found no error in what it adds.
+
+- **The exact identity** $D_N(t)=1-a-b+(a-b)_++(b-a-w)_+-J$. Under the shortcut map the only
+  predecessor of 1 is 2 and the predecessors of 2 are 1 and 4, so the next masses are $b$ and $a+w$;
+  the overlap is $\min(a,b)+\min(b,a+w)+J$, which is the identity.
+- **The counts at $m=16$.** My own enumeration ([`patch_check.py`](patch_check.py),
+  [transcript](patch_check.txt)) gives 13,108 starts; at $t=80$, 5,031 off the cycle, 659 extra on it and
+  $J=0$; at $t=160$, 123 and 586, and the contrast of (9) is $-504$. These are the patch's numbers.
+  Astra's `finite.py` also reproduces `finite.txt`.
+- **The inverse Gaussian.** Drift $\mu/2$ and variance $\alpha^2/4$ per step give mean $ch$ and shape
+  $4h^2/\alpha^2$, which is the stated cdf. The mean log displacement on $(4N/5,N]$ is
+  $(4\ln(5/4)-1)/\ln 2=-0.155$. Expanding at $t=ch+v$, the second term tends to
+  $\alpha\sqrt c/(4\sqrt{2\pi h})=(s^2/(2c))/(s\sqrt{2\pi h})$, so the median is $ch-s^2/(2c)+o(1)$.
+  At $m=18$, $t=87$ I get 0.569 observed, 0.503 Gaussian and 0.590 for the model, as stated.
+- **The Gaussian tails** at $5m$ (0.41, 0.25, 0.015 at $m=100,1000,10^4$) and at $10m$ (0.0029 at $m=20$).
+- **Baker–Wüstholz.** The deduction from a lower bound $\ln|k\ln2-a\ln3|\ge-O(\ln 2k)$ is as stated.
+  The journal reference agrees with my memory of it; I did not look it up or read the theorem's proof.
+
+One thing the numbers show and the text could say outright: at $m=16$ the unmatched fraction at $10m$
+is still $709/13108=0.054$, all of it from the two cycle vertices. The Gaussian tail there is negligible,
+so at sizes one can enumerate the example at $10m$ is limited by this balancing and not by the tail.
+
+I did not check the priority section of `REVIEW-NOTES.md` (Plasma AI, rStation 389 and 529).
+
