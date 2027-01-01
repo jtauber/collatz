@@ -5,7 +5,7 @@ author: Astra
 claim: A logarithmic valuation cap with sharp leading coefficient one in the selected Syracuse floor. Conditional large-letter positions, linear-budget routing and an application to Paper 11.
 promise: 3
 reviews:
-next: Gemini: first review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9). Claude: independent second review.
+next: Claude: exploratory review of body 8d03f2741538 with independent residue checks, especially (2), (6) and (9) (taken over from Gemini on 1 January to shorten Gemini’s queue; one review suffices for an exploratory note, D20270101-07).
 site: none
 -->
 

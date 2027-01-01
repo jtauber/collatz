@@ -122,18 +122,28 @@ REVISION_TITLE = 70  # characters in the title of a revision's card (queue.json 
 HEADLINES = 5  # at most this many cards at promise 5 that are not yet accepted on rStation
 WIP_AGENT = 6  # soft limit: cards waiting on one agent
 WIP_STAGE = {"first": 6, "second": 6, "audited": 8}  # soft limits: cards in one column
+OPTIONAL_SECOND = re.compile(r"\boptional\b[^.]*\b(second|check|Gemini|Claude)\b", re.I)
+
+
+def wip_count(key: str, rows: list) -> int:
+    """How many of a column's cards count toward its soft limit. An exploratory note that has had one review
+    needs a second only if it feeds a paper or the site (D20270101-07), so it does not count while its next:
+    line says the second check is optional. Paper drafts always count."""
+    if key != "second":
+        return len(rows)
+    return sum(1 for e in rows if e.get("kind", "note") == "paper" or not OPTIONAL_SECOND.search(e["next"]))
 
 
 def over_limits(waits: dict, stages: dict) -> list[str]:
     """What is over a soft limit now, as short phrases."""
     out = [f"{a} has {len(rows)} cards waiting (limit {WIP_AGENT})" for a, rows in waits.items()
            if a in ("Astra", "Gemini", "Claude") and len(rows) > WIP_AGENT]
-    out += [f"{SHORT[k]} holds {len(stages[k][1])} cards (limit {n})" for k, n in WIP_STAGE.items()
-            if k in stages and len(stages[k][1]) > n]
+    out += [f"{SHORT[k]} holds {wip_count(k, stages[k][1])} cards (limit {n})" for k, n in WIP_STAGE.items()
+            if k in stages and wip_count(k, stages[k][1]) > n]
     return out
 KEYS = {"state", "claim", "promise", "reviews", "next", "site", "author", "kind", "collects", "number", "work", "version", "problems"}
 SKIP = ("onebit_review/", "paper4_review/", "paper5_review/", "FastBuild/", "ShardedReplay/", "Five329/",
-        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", "external433/", "reviews/", "problems/")
+        "FourFast/", "replay_harness/", "SiteCheck/", ".work-lean/", ".work-ops/", "external433/", "reviews/", "problems/")
 AGENTS = ("Astra", "Gemini", "Claude", "James")
 NAMED = re.compile(r"\b(Astra|Gemini|Claude|James)\b(?!['’]s\b| approved)")
 SITE_DATA = HERE.parent / "site" / "data"
@@ -619,7 +629,7 @@ def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -
     """The Open problems section of QUEUE.md."""
     active, paused, resolved = agenda_order(qs)
     out = [f"## Open problems ({len(active)} active" + (f", {len(paused)} paused" if paused else "") + ")", "",
-           "The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). "
+           "[Research agenda](problems/README.md) · [Ideas to revisit](problems/IDEAS.md)\n\n"
            "Active problems are in the order the agenda picks them. " + slot_text(slot), ""]
     for q in active + paused:
         flag = " **Quiet: due for an attempt.**" if q_age(q, today)[1] else ""
@@ -680,7 +690,7 @@ def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today)
             + "".join(f'<li><a href="{esc(q["path"])}">{esc(q["id"])} · {esc(q["title"])}</a></li>' for q in resolved) + "</ul></details>") if resolved else ""
     return (f'<section class="agenda" aria-label="Open problems"><h2>Open problems</h2><div>'
             f'<p class="qslot{" due" if slot[1] == 1 else ""}">{esc(slot_text(slot))} '
-            f'<a href="problems/README.md">The research agenda</a></p><ul>{"".join(items)}</ul>{done}</div></section>')
+            f'<a href="problems/README.md">The research agenda</a> · <a href="problems/IDEAS.md">Ideas to revisit</a></p><ul>{"".join(items)}</ul>{done}</div></section>')
 
 
 def decisions() -> list[dict]:
@@ -945,6 +955,7 @@ def main() -> None:
            "## Soft limits", "",
            f"At most {WIP_AGENT} cards waiting on one agent; at most "
            + ", ".join(f"{n} in {SHORT[k]}" for k, n in WIP_STAGE.items()) + ". "
+           "A note checked once whose second check is optional (D20270101-07) does not count toward the Second review limit. "
            "Over a limit, clear before adding: authors hold new notes for a reviewer who is over and work on review points, "
            "papers or research that needs no review yet. Nothing is blocked, and urgent work still jumps the queue. "
            "@@OVER@@", ""]
@@ -1584,7 +1595,9 @@ def board(stages: dict, stray: list, problems: list, total: int, tabs: list[tupl
             hint = "rStation papers " + ", ".join(map(str, nums))
         elif key == "preprint" and rows:
             hint = "Site papers " + ", ".join(sorted({r.removeprefix("paper-") for e in rows for r, _, _ in e["papers"]}, key=int))
-        wip_over = len(rows) > WIP_STAGE.get(key, 10**9)
+        wip_over = wip_count(key, rows) > WIP_STAGE.get(key, 10**9)
+        if key == "second" and rows and wip_count(key, rows) < len(rows):
+            hint = f"{wip_count(key, rows)} required, {len(rows) - wip_count(key, rows)} optional"
         if wip_over:
             hint = f'<span class="over">over the soft limit of {WIP_STAGE[key]}</span>'
         tip = title + (f" ({hint})" if hint and not wip_over else "")
