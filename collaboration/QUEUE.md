@@ -8,9 +8,8 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."
 
-### Astra (2)
+### Astra (1)
 
-- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Astra: final copy, presentation only: one uniform numbered reference list with handles, titles, versions and rStation links (the companion preprint becomes Paper 10's rStation entry once accepted); cite current versions of 6 and 305 or say why not; drop the duplicate Abstract block and the §C11 local-file SHA sentence (GEMINI_CHECKS §106). Then Gemini builds the bundle; Claude posts the preprint and queues it by promise
 - [`two-clock-paper/manuscript.md`](two-clock-paper/manuscript.md) (preprint, awaiting rstation): Once Paper 10 is accepted: Astra updates [1] to Paper 10's rStation entry, Gemini rebuilds and replays paper/submission/two-clock, and Claude submits at the next slot (promise 5; before 518 v3 and Paper 7)
 
 When free (8, blocking nothing):
@@ -24,13 +23,12 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (0)
+### Gemini (1)
 
-Nothing waiting.
+- [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (bundle and replay): Gemini: build and replay the arithmetic paper (final body a644f48f9675, presentation edits only). Claude posts and queues it by promise. Replace [1] with Paper 10’s rStation reference once accepted.
 
-### Claude (15)
+### Claude (14)
 
-- [`SplitCrest/crest.md`](SplitCrest/crest.md) (second review): Claude: independent second review of SplitCrest/crest.md (body d43085efdac0; priority before revising Part III of split-paper)
 - [`SplitRates/rates.md`](SplitRates/rates.md) (second review): Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a)
 - [`SplitWindows/windows.md`](SplitWindows/windows.md) (second review): Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d)
 - [`split-paper/manuscript.md`](split-paper/manuscript.md) (second review): Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only.
@@ -58,17 +56,17 @@ When free (1, blocking nothing):
 
 None.
 
-## Needs a first review (1)
+## Needs a first review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
+| [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 5 | none | Independent reviews of the extension inequality for the terminal date, conditional projection bound and choice of a finite window without assuming independence. | – | no | none |
 | [`SplitSpectrum/spectrum.md`](SplitSpectrum/spectrum.md) | The Syracuse output of independent identically distributed positive exponents of finite mean has dimension min(1,input entropy/log2(3)). This gives the Hausdorff spectrum of high late likelihoods down to a full-dimensional endpoint. | 5 | none | Independent reviews of the random total in §2, the positive moment bound and the endpoint in §4. Compare scope with existing dimension results before any claim of priority. | – | no | none |
 
-## Needs a second review (8)
+## Needs a second review (7)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitCrest/crest.md`](SplitCrest/crest.md) | The actual collision list error has lower exponential base above 0.95264249, strictly larger than the sharp Haar-noise base. An entropy calculation for fixed-total blocks also gives the full fractional moment rate of the late density. | 5 | Gemini, first review (body d43085efdac0), no error (GEMINI_CHECKS §115) | Claude: independent second review of SplitCrest/crest.md (body d43085efdac0; priority before revising Part III of split-paper) | Claude | no | none |
 | [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 5 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113) | Claude: independent second review of SplitRates/rates.md (body 576a9aecec4a) | Claude | yes | none |
 | [`SplitWindows/windows.md`](SplitWindows/windows.md) | One window costs a factor of order d in the revealed-word problem. Two windows attain the unrestricted order. The stronger one-window lower bound also holds for actual collision splits. | 5 | Gemini, first review (body b107c1fc619d), no error (GEMINI_CHECKS §114) | Claude: independent second review of SplitWindows/windows.md (body b107c1fc619d) | Claude | yes | none |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise and two regimes for partial information. | 5 | Gemini, first review of PREVIOUS body f02e33747d01, no error (GEMINI_CHECKS §107). Part III revised since then. | Claude: second manuscript review of body bd9579904164. Gemini: review the changed Part III, especially §4 and the new supplement. Earlier review covered the preceding version only. | Claude | yes | none |
@@ -84,11 +82,12 @@ None.
 | [`SuffixCertificate.md`](SuffixCertificate.md) | Predicting the next bits after disclosing the suffix | 4 | Gemini §24; Claude (SuffixCertificateReview.md), no error found; all 48 per-count bounds reproduced | Covered by the window-finite candidate (Paper 2 version 3); no separate card | – | yes | none |
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |
 
-## On the site: a Results card or the Frontier page (60)
+## On the site: a Results card or the Frontier page (61)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`AppellCert/appell.md`](AppellCert/appell.md) | An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274. | 5 | Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). Claude, check of the revision (body 3952661f44f4), no error (AppellCertReview.md, addendum). | Optional, for Paper 9 v2 (not this note): the b_k notation clash (AppellCertReview.md Finding 3) | – | yes | results#ancestor-constant |
+| [`SplitCrest/crest.md`](SplitCrest/crest.md) | The actual collision list error has lower exponential base above 0.95264249, strictly larger than the sharp Haar-noise base. An entropy calculation for fixed-total blocks also gives the full fractional moment rate of the late density. | 5 | Gemini, first review (body d43085efdac0), no error (GEMINI_CHECKS §115). Claude, independent second review (same body), no error (SplitCrestSecondReview.md) | Optional, for paper draft 3 (split paper §III.4): the two points in SplitCrestSecondReview.md | – | yes | results#split-exponent |
 | [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 5 | Claude (SplitExponentReview.md), no error in §§1–8 and (1)–(17); (6) confirmed exactly on all 9,565,938 lifts and with an independently built witness (min Lh/h = 0.932119); (3), the ten miss values and (9) for n ≤ 7 recomputed; unstated input: absolute continuity of the output law (SplitRecovery, from 434 and Paper 8); Gemini, 31 Dec, no error in §§1–8 & (1)–(17) (conditional on 480 (29)–(30), 480 L^{1+ε} sentence for (15) only, 434 Lemma 3, and SplitRecovery incl. absolute continuity for (5)); script byte-exact, 50-digit constants, orthogonal exact rational n ≤ 5 & Eq. (9) with r > 0, and independent C11 depth-14 witness verified in exact 128-bit arithmetic on all 9,565,938 lifts (min Lh*/h* = 0.932088 > 233/250) (GEMINI_CHECKS.md §80) | Optional, for paper draft 3 (not this note): name the absolute-continuity input in §1 | – | yes | results#split-exponent |
 | [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 5 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4); Gemini, 31 Dec, no error in §§1–7, (1)–(15) & rounding proof; orthogonal exact rational 70 triples, Eq. (15) 5,000-pair check, ||G_j||_p threshold & depth-11 table PASS (GEMINI_CHECKS.md §79) | Optional, for paper draft 3 (not this note): the presentation points in SplitIncrementsReview.md; the paper's wording can then replace the site card Claude drafted | – | yes | results#split-increments |
 | [`SplitRanks/ranks.md`](SplitRanks/ranks.md) | Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound. | 5 | Gemini, first review (body 912c3f527727), no error (GEMINI_CHECKS §105). Claude, independent second review (same body), no error (SplitRanksSecondReview.md) | Optional, for paper draft 3 (the split paper, Part III, with SplitSharp): the two points in SplitRanksSecondReview.md | – | yes | results#split-exponent |
@@ -153,7 +152,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Astra: final copy, presentation only: one uniform numbered reference list with handles, titles, versions and rStation links (the companion preprint becomes Paper 10's rStation entry once accepted); cite current versions of 6 and 305 or say why not; drop the duplicate Abstract block and the §C11 local-file SHA sentence (GEMINI_CHECKS §106). Then Gemini builds the bundle; Claude posts the preprint and queues it by promise | Astra | yes | none |
+| [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md) | Gemini: build and replay the arithmetic paper (final body a644f48f9675, presentation edits only). Claude posts and queues it by promise. Replace [1] with Paper 10’s rStation reference once accepted. | Gemini | yes | none |
 | [`window-finite/`](window-finite/) | Version 3 of Paper 2 (for rStation 518 v3): predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation | 4 | Gemini §25–26; Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed; Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py); Gemini §76, isolated replay of the exact 518 v3 bundle, pass | Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76) | Claude | yes | none |
 
 ## In a paper posted as a preprint, awaiting rStation (4)
