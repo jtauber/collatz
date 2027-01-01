@@ -38,7 +38,9 @@ bold headline of each, timed by the commit that added the row), so quick work su
 that never shows as running still appears. An agent with nothing running is flagged Idle, with when it
 last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
 else its first queued task, else its first "When free" item; with none of those it is flagged as
-needing a task. queue.py prints the same idle list, so whoever runs it can hand out work.
+needing a task. An agent seen in the last IDLE_GRACE minutes (a LOG row, or an edit to its notes, checks
+file or folders) shows "Between tasks" instead. queue.py prints the same list, so whoever runs it can
+hand out work.
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
@@ -206,8 +208,8 @@ RECENT_HOURS = 12  # how far back the strip's "done" lines reach
 RECENT_PER_AGENT = 5
 
 
-def recent_log(now: float) -> dict[str, list[tuple[str, str, str]]]:
-    """Each agent's LOG.md rows from the last RECENT_HOURS, newest first: (headline, full row, time).
+def recent_log(now: float) -> dict[str, list[tuple[str, str, str, int]]]:
+    """Each agent's LOG.md rows from the last RECENT_HOURS, newest first: (headline, full row, HH:MM, epoch).
     A row's time is when the commit that added it was made (git blame); a row not yet committed is
     taken to be new. The agent is the one the row's second cell starts with ("Gemini → Claude")."""
     path = HERE / "LOG.md"
@@ -238,7 +240,7 @@ def recent_log(now: float) -> dict[str, list[tuple[str, str, str]]]:
         head = plain(bold.group(1) if bold else text)
         if len(head) < 30:  # a bare label such as "Split paper:" says too little; take the sentence on
             head = short(plain(text), 140)
-        out.setdefault(who.group(1), []).append((head, plain(text), datetime.fromtimestamp(at, timezone.utc).strftime("%H:%M")))
+        out.setdefault(who.group(1), []).append((head, plain(text), datetime.fromtimestamp(at, timezone.utc).strftime("%H:%M"), at))
     return {a: rows[::-1][:RECENT_PER_AGENT] for a, rows in out.items()}
 
 
@@ -246,7 +248,7 @@ def short(text: str, n: int = 110) -> str:
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
-DOING = [(r"\breview", "reviewing"), (r"\baudit", "auditing"), (r"\breplay", "replaying"), (r"\bsubmit", "submitting"),
+DOING = [(r"\brecheck|\bre-?examin", "checking"), (r"\breview", "reviewing"), (r"\baudit", "auditing"), (r"\breplay", "replaying"), (r"\bsubmit", "submitting"),
          (r"\blean proofs?\b|\bbuild", "building"), (r"\bwrit|\bdraft|\bcombin|\brevis", "writing"), (r"\bcheck", "checking")]
 
 
@@ -272,7 +274,8 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
             e["active_doing"] = doing(row["title"], "running")
             return short(row["job"], 90), row["agent"], False
     if re.search(r"\brunning\b", e["next"], re.I):
-        e["active_doing"] = doing(e["next"], "working")
+        step = re.split(r"\(running\)", e["next"], maxsplit=1, flags=re.I)[0]  # the running step itself
+        e["active_doing"] = doing(step, "working")
         return "next step running", named.group(1) if named else author, not named
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
@@ -319,6 +322,34 @@ def agent_activity(changed: set[str], now: float) -> dict[str, list[tuple[str, s
             if hits and (age := (now - max(hits)) / 60) < ACTIVE_MINUTES:
                 out.setdefault(a, []).append((f"Working in {d}", f"Working in {d}: {len(hits)} uncommitted files, "
                                               f"last edited {max(1, round(age))} min ago"))
+    return out
+
+
+IDLE_GRACE = 20  # minutes: an agent active this recently is "between tasks", not idle
+
+
+def last_active(entries: list[dict], done: dict) -> dict[str, float]:
+    """When each agent last did something visible: its newest LOG row, or the newest edit (committed or
+    not) to a note it wrote, to its checks file, or to its own folders' top-level files."""
+    out: dict[str, float] = {a: float(r[0][3]) for a, r in done.items() if r}
+    def bump(a: str, f: Path) -> None:
+        if f.is_file():
+            out[a] = max(out.get(a, 0.0), f.stat().st_mtime)
+    for e in entries:
+        if e.get("author") in AGENTS and e["state"] not in ("superseded",):
+            for path in e["paths"]:
+                q = HERE / path
+                for f in ([q] if q.is_file() else (list(q.glob("*")) if q.is_dir() else [])):
+                    bump(e["author"], f)
+                if q.is_file():  # the note's folder-mates (programs, transcripts) count too
+                    for f in q.parent.glob("*") if q.parent != HERE else []:
+                        bump(e["author"], f)
+    for a, name in CHECKS.items():
+        bump(a, HERE / name)
+    for a, dirs in OWN_DIRS.items():
+        for d in dirs:
+            for f in (HERE / d).glob("*"):
+                bump(a, f)
     return out
 
 
@@ -505,7 +536,8 @@ def main() -> None:
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     idle: dict[str, str] = {}
     page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle,
-                                                           agent_activity(untracked | edited, time.time())))
+                                                           agent_activity(untracked | edited, time.time()),
+                                                           last_active(entries, recent_log(time.time()))))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
@@ -518,7 +550,7 @@ def main() -> None:
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     for a, what in idle.items():
-        print(f"  idle: {a} (next up: {short(what, 120)})")
+        print(f"  {'between tasks' if what.startswith('between tasks') else 'idle'}: {a} (next up: {short(what.removeprefix('between tasks; '), 120)})")
     for p in problems:
         print("  problem:", p)
 
@@ -620,6 +652,8 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now li.idle-flag .badge{flex:none;margin-right:7px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;
   letter-spacing:.04em;text-transform:uppercase;background:#f6e3b4;color:#6b4a00}
 .now li.idle-flag.stall .badge{background:#f4c7c3;color:#7a1c14}
+.now li.idle-flag.between .badge{background:var(--line);color:var(--soft)}
+.now li.idle-flag.between .t{font-weight:400}
 .now li.idle-flag .t{font-weight:500}
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
@@ -820,7 +854,7 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
 
 def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
             waits: dict | None = None, spares: dict | None = None, idle: dict | None = None,
-            loose: dict | None = None) -> str:
+            loose: dict | None = None, active: dict | None = None) -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
@@ -862,22 +896,23 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                          for text, tip, when in later[a])
         items += "".join(f'<li class="done" title="{esc(tip)} (logged {esc(when)} UTC)"><span class="tick" aria-hidden="true">✓</span>'
                          f'<span class="when">{esc(when)}</span><span class="t">{esc(text)}</span></li>'
-                         for text, tip, when in done.get(a, []))
+                         for text, tip, when, _ in done.get(a, []))
         flag = ""
         if not now[a] and a != "James":  # James is not an agent to keep busy
             first = ([f"{e['paths'][0]}: {e.get('todo') or e['next']}" for e in waits.get(a, [])]
                      + [t["task"] for t in tasks if t.get("agent") == a and t.get("state") == "queued"]
                      + [f"{e['paths'][0]}: {e['next']}" for e in spares.get(a, [])])
-            logged = done.get(a, [])
-            last = f"last logged {logged[0][2]} UTC · " if logged else f"nothing logged in {RECENT_HOURS} h · "
-            if first:
-                idle[a] = first[0]
-                flag = (f'<li class="idle-flag" title="{esc(first[0])}"><span class="badge">Idle</span>'
-                        f'<span class="t">{esc(last)}next up: {esc(first[0])}</span></li>')
-            else:
-                idle[a] = "nothing queued: give it a task"
-                flag = (f'<li class="idle-flag stall"><span class="badge">Idle</span>'
-                        f'<span class="t">{esc(last)}nothing queued: give it a task</span></li>')
+            seen = (active or {}).get(a)
+            ago = (time.time() - seen) / 60 if seen else None
+            last = (f"active {max(1, round(ago))} min ago · " if ago is not None and ago < 90 else
+                    f"last active {datetime.fromtimestamp(seen, timezone.utc).strftime('%H:%M')} UTC · " if seen else
+                    f"nothing seen in {RECENT_HOURS} h · ")
+            between = ago is not None and ago < IDLE_GRACE
+            badge, cls = ("Between tasks", " between") if between else ("Idle", "")
+            what = first[0] if first else "nothing queued: give it a task"
+            idle[a] = ("between tasks; " if between else "") + what
+            flag = (f'<li class="idle-flag{cls}{"" if first else " stall"}" title="{esc(what)}"><span class="badge">{badge}</span>'
+                    f'<span class="t">{esc(last)}next up: {esc(what)}</span></li>')
         cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{flag}{items}</ul></div>')
     return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
 
