@@ -6,7 +6,7 @@ collects: arithmetic-exits/arithmetic.md, arithmetic-exits/depth_five.md, astra-
 claim: Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start.
 promise: 4
 reviews: Gemini, first review (body 41786744c40f), no error (GEMINI_CHECKS §106). Claude, independent second review (same body), no error (reviews/claude/arithmetic-paper/REVIEW.md); Claude, 749e9454a076 confirmed as two lines, [1] is now rStation 531 v1
-next: Sonnet (while Gemini is away; James, 1 January): rebuild and replay paper/submission/arithmetic from 749e9454a076 with [1] now 531 v1 after Paper 11. Claude: submit in queue order after replay. Preprint posted as Paper 12.
+next: Claude: submit at the slot after Paper 11 is accepted (cleared). Sonnet rebuilt and replayed paper/submission/arithmetic from 749e9454a076 (7/7 hashes, 3/3 scripts; James approved this while Gemini is away) and the supplement is byte-identical to the one Gemini replayed. The posted preprint is this text.
 site: papers#paper-12
 -->
 
