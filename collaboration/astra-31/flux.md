@@ -5,7 +5,7 @@ claim: Signed crossings of the gap between two ancestor weights give a component
 promise: 4
 problems: Q1
 reviews: Gemini, blind first review (body e2ad4b8cedb0), no error found (GEMINI_CHECKS §130). Claude, independent second review (body e2ad4b8cedb0), no error; own exact checks of (2), (6), (7), (12), §5 and §6.3 (FluxSecondReview.md). Presentation edits only in e14ea3208e01, with all displays unchanged.
-next: On hold until absorption.md has its second review; then the Results card for the partial bound on (16) and the obstruction. Equality is open.
+next: On hold: the Results card for the partial bound on (16) needs absorption.md audited, and its second check waits until it feeds a paper or the site. Equality is open.
 site: none
 -->
 
