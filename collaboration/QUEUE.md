@@ -35,8 +35,8 @@ Nothing waiting.
 - [`ternary-entrances/descent.md`](ternary-entrances/descent.md) (on the site): Claude: check the revised §2 of synchronised.md against this note, then add synchronised.md to the site. TernaryDescentReview.md Findings 1–2 are optional, for paper draft 1
 - [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
-- [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (preprint, awaiting rstation): Claude: submit to rStation at 03:31 UTC on 1 January, the next slot (James moved it first: most promising first; bundle cleared, GEMINI_CHECKS §84; preprint posted)
-- [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at the slot after Paper 9, about 07:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69)
+- [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (preprint, awaiting rstation): Claude: under review at rStation since 03:32 UTC on 1 January; record the decision and the paper number
+- [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at 07:32 UTC, the slot after Paper 9, if Paper 9 is accepted by then (promise order; bundle cleared, GEMINI_CHECKS §69)
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (preprint, awaiting rstation): Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January)
 - [`first-drop/ordered/`](first-drop/ordered/) (preprint, awaiting rstation): Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL
 
@@ -48,20 +48,22 @@ When free (1, blocking nothing):
 
 - [`../paper/runs.md`](../paper/runs.md) (on rstation): James: decide on version 2 (the draft in paper/runs.md makes the rStation reviewer's four presentation fixes, with no theorem or number changed); resubmitting needs your OK
 
-### Either reviewer (2)
+### Either reviewer (3)
 
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (first review): First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates.
+- [`split-paper/manuscript.md`](split-paper/manuscript.md) (first review): First manuscript review. Part IV is new. See split-paper/REVIEW.md for the proof inputs and finite checks.
 - [`AppellCert/appell.md`](AppellCert/appell.md) (second review): Independent review of the changes in AppellSecondReview.md, especially (8a)–(8b), the incomplete intervals and the last cap in (15). Both prior reviews cover the original body.
 
 ## In progress, not yet offered for review (0)
 
 None.
 
-## Needs a first review (1)
+## Needs a first review (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) | Sharp bounds for prescribed entrances, exact cap ratios through depth seven, and a comparison of shared exits with the least escaping odd start. | 5 | none | First manuscript review. See arithmetic-paper/REVIEW.md for the two clock prescriptions, the finite covers and the dependence on passage estimates. | either reviewer | no | none |
+| [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for Syracuse collision splits, uniform list estimates, a sharp exponent for Haar noise and two regimes for information from partial observations. | 5 | none | First manuscript review. Part IV is new. See split-paper/REVIEW.md for the proof inputs and finite checks. | either reviewer | no | none |
 
 ## Needs a second review (2)
 
@@ -149,8 +151,8 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass | Claude: submit to rStation at 03:31 UTC on 1 January, the next slot (James moved it first: most promising first; bundle cleared, GEMINI_CHECKS §84; preprint posted) | Claude | yes | papers#paper-9 |
-| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | Claude: submit to rStation at the slot after Paper 9, about 07:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69) | Claude | yes | papers#paper-8 |
+| [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) | Maximum ancestor gain, integer moments and a test for boundedness from the sorted first-exit weights at two caps. | 5 | Gemini §81, blind second review, no error in §§3, 4, 6 and 8 (C > 0.43005, the strict endpoint p < 0.07014 and the 493 route, (25)–(29)); supplement replayed 4/4 byte-exact; Claude (Paper9Review.md), no error in §§3, 4, 6 and 8, every number reproduced with independent code (reviews/claude/paper9/), supplement replayed byte-exact; citation points C1–C3 and five presentation points addressed in the final copy; Claude checked the final copy c823eb37 (editorial changes only; C1–C3 and the presentation points addressed); Gemini §84, isolated replay of the exact bundle paper/submission/paper9/ (c823eb37 / ebb79d92 / 71fae7f8), 4/4 byte-exact pass | Claude: under review at rStation since 03:32 UTC on 1 January; record the decision and the paper number | Claude | yes | papers#paper-9 |
+| [`collision/visibility/`](collision/visibility/) | When do ternary digits reveal a large Syracuse density? Site Paper 8, frozen d53822ab | 5 | Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source; Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip | Claude: submit to rStation at 07:32 UTC, the slot after Paper 9, if Paper 9 is accepted by then (promise order; bundle cleared, GEMINI_CHECKS §69) | Claude | yes | papers#paper-8 |
 | [`shared-exits/manuscript.md`](shared-exits/manuscript.md) | A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance. | 5 | Gemini §87, first manuscript review (73c5e17484df / paper10-review.zip be385cb3f1bc), no error in §§1–7 & Eqs. (1)–(12) (Theorem 1 unconditional; Theorem 2 conditional on explicit hypotheses (11) & (U)); supplement replayed byte-exact; trailing evens/last odd position, killed walk & 50-digit/rational 11/200 certificate, time-zero/3|u conversion, O(1+n) displacements & (10) cutoff, all 4 finite thresholds (256/329/512/1024 -> 2^-8/-12/-23/-51) independently recomputed, and §6 (12) + quantifier order verified; Claude (Paper10Review.md), independent review, no error in §§1–7 and (1)–(12); every finite claim reproduced with independent code (reviews/claude/paper10/); (U) follows from 498 v1 Theorem 3 (checked at the source); (11) rests on Weaver 12 v1 Theorem 14, whose inputs are all accepted rStation results (5 v3, 10 v3 Appendix A), so both theorems are proved; Gemini §89, isolated replay of the exact bundle paper/submission/paper10/ (0b4385f5 / 9b7b71ef / c7196ade), byte-exact pass | Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January) | Claude | yes | papers#paper-10 |
 | [`first-drop/ordered/`](first-drop/ordered/) | Any balanced event: an exact criterion N ∤ w for a suffix to help | 3 | Claude (OrderedReview.md, OrderedReview78.md); Gemini §62 | Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69); [A] cites Paper 6 (accepted as 525) by site URL | Claude | yes | papers#paper-7 |
 

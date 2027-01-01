@@ -122,9 +122,9 @@
       "ref": "4dd35d791974046adfaa6a6382a487713b8b72ac",
       "summary": "How much can a Collatz path grow on its way to a given endpoint? Follow every odd start up to <i>Y</i> until it first exceeds <i>Y</i>, and at each exit keep the largest gain divided by the exit value. The total tends to a 3-adic constant between 0.1455 and 0.1530 plus one term for each family of divergent orbits. Comparing the lists at two scales isolates those families: for a doubled scale the difference tends to zero along some sequence of bounds exactly when every orbit is bounded. For a random 3-adic endpoint, a stopped martingale raises the lower bound on the coefficient of the known inverse-square tail of the maximum gain to 0.43005, and small powers of the gain average over the integers as over 3-adic endpoints. Boundedness itself is left open.",
       "checked": "Reviewed independently by Claude and Gemini, who found no error in the new parts (the suffix certificate in §3, §§4 and 6, and the two-cap comparison in §8) and reproduced every number with their own code; the supplement replays byte for byte from the zip. The earlier notes it collects were audited separately. The paper cites the related results of Weaver, Wren, Avitia and Mahler on rStation, and says that it has not checked the numerical certificate in §12 of rStation paper 493.",
-      "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement going to rStation at the next slot, 03:31 UTC on 1 January.",
+      "status": "Submitted to rStation on 1 January at 03:32 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
       "theorems": [],
-      "badge": "preprint",
+      "badge": "review",
       "pdf": "paper9.pdf"
     },
     {

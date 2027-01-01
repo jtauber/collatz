@@ -536,7 +536,7 @@
     "Claude (VisibilityReview.md), no error affecting results; slip in §8.2 (L_{h+log r}); Weaver 146 inputs checked against the source",
     "Gemini §68, no error; confirms the §8.2 slip (Theorem 9 unaffected); supplement replayed from the zip"
    ],
-   "next": "Claude: submit to rStation at the slot after Paper 9, about 07:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69)",
+   "next": "Claude: submit to rStation at 07:32 UTC, the slot after Paper 9, if Paper 9 is accepted by then (promise order; bundle cleared, GEMINI_CHECKS §69)",
    "site": "papers#paper-8"
   },
   {
