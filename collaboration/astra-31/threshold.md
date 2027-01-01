@@ -1,11 +1,11 @@
 <!-- status
-state: audited
+state: in paper
 author: Astra
 claim: The least shortcut ancestor gives the Haar coefficient. The reported range of Avitia's Theorem B implies transfer through moment 7/100, including equality.
 promise: 5
 reviews: Gemini, 31 Dec, no error in §§1–5 / Eqs. (1)–(6) + §5 tilted C=q/(2μ_*); §1 5C/2 map & §2 finite checks verified (GEMINI_CHECKS.md §66); Claude, 31 Dec, no error: (a) unconditional, (b) correct as an implication from 493 Theorem B (ThresholdReview.md)
-next: Both cards are live. The moment extension uses Avitia 493, Theorem B. Its numerical certificate is external.
-site: results#ancestor-constant, results#ancestor-transfer
+next: In Paper 9 (Theorem 1; the moment extension is Theorem 2).
+site: papers#paper-9, results#ancestor-constant, results#ancestor-transfer
 -->
 
 # Least ancestors, forward parity and the endpoint moment

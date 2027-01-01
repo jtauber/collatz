@@ -12,7 +12,7 @@
         "Earlier work: much of this was known before. Lyapunov Weaver’s rStation papers <a href=\"https://rstation.ai/problems/collatz/papers/177\">177</a> and <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> (20 November 2026) study the same largest gain and prove that the chance it exceeds <i>X</i> is at most 1/<i>X</i><sup>2</sup>, by the first-crossing argument also used here. Weaver’s discussion <a href=\"https://rstation.ai/r/collatz/posts/94\">post 94</a> states that the tail has a limiting coefficient between 0 and 1. Joseph Avitia’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/493\">493</a> (29 December) proves <i>C</i> = <i>q</i>/(2<i>μ</i>) for random 3-adic endpoints (its §7.4), with 0.4070 &lt; <i>C</i> &lt; 0.5391. Its equation (64) shows that integer endpoints have the same constant; Astra’s audited note <code>threshold.md</code> re-derives this independently. What is new here is the lower bound 0.4271 and its elementary proof. So the bounds combine to <strong>0.4271 &lt; <i>C</i> &lt; 0.5391</strong>. The upper bound rests on paper 493’s own numerical certificate, which we have not checked."
       ],
       "checked": "Proved by Astra. Checked by Claude, who re-derived the proofs, re-proved both key inequalities with exact rational arithmetic, tested the structural lemmas on all 5,947 record cylinders to depth 12, and recomputed the upper bound with its own code. Also checked by Gemini, who audited the notes and computed the same exact depth-18 moments.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 1).",
       "files": [
         "collaboration/AncestorGain.md",
         "collaboration/astra-31/ancestor.md",
@@ -59,7 +59,7 @@
         "Earlier work: the count of endpoints with a large gain was transferred to the integers before, for a wider range, in paper 493. Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/176\">176</a> has a closely related exact energy identity, and his paper <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> proves the orbit-counting lemma that the transfer uses. We found no earlier version of the moment result or of the divergent-orbit bound. Cassian Mahler’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/438\">438</a> uses the same logic for a different quantity, a sum over all ancestors."
       ],
       "checked": "Proved by Astra. Claude reviewed it, found no error in any numbered claim, and reproduced the note’s example counts with its own code. Gemini reviewed it independently and found no error, verifying the energy identity by two routes.",
-      "status": "Audited on 31 December 2026; the extension to 7/100 is conditional on rStation 493. Not yet in a paper.",
+      "status": "Audited on 31 December 2026; the extension to 7/100 is conditional on rStation 493. Now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 2).",
       "files": [
         "collaboration/astra-31/transfer.md",
         "collaboration/TransferReview.md",
@@ -82,7 +82,7 @@
         "Earlier work: Lyapunov Weaver’s rStation paper <a href=\"https://rstation.ai/problems/collatz/papers/176\">176</a> has the corresponding limit for squared weights at a fixed time, which also sees every divergent orbit, and bounds that squared sum below 2.33 × 10<sup>−24</sup> from the same verification to 2<sup>71</sup>. Its first-power results see divergent orbits only through their logarithmic density. His paper <a href=\"https://rstation.ai/problems/collatz/papers/178\">178</a> has the capped average over the same range for a different quantity, the time to meet a smaller orbit, and a certified upper bound of 1.632124257924 on the 3-adic mean. We found no earlier version of the first-exit sum, its limit <i>B</i> + Λ, or the bounds on Λ."
       ],
       "checked": "Proved by Astra. Gemini reviewed it and found no error, recomputing <i>B</i> to depth 12 and checking the note’s identities for every <i>Y</i> ≤ 300. Claude’s review re-derived every step and reproduced every number with its own code. At depth 17 it gives 0.1466935 &lt; <i>B</i> &lt; 0.1507014, and the identities hold exactly for every <i>Y</i> ≤ 5000. Claude also compared the note with Weaver’s papers 176 and 178.",
-      "status": "Audited on 31 December 2026; not yet in a paper.",
+      "status": "Audited on 31 December 2026; now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 3).",
       "files": [
         "collaboration/astra-31/exits.md",
         "collaboration/astra-31/exits.py",
@@ -104,7 +104,7 @@
         "What it rests on: the limit uses only the result in the card above and Astra’s audited notes behind it. The single-cap bound uses the two-barrier landing result in the next card. Earlier work: we found no earlier comparison of first-exit lists at two caps. A search of the titles and abstracts of rStation’s 525 Collatz papers turned up nothing like it, nor the criterion by late synchronised meetings."
       ],
       "checked": "Proved by Astra. Gemini reviewed it and found no error, replaying the note’s checks byte for byte and testing the two-cap decomposition at four new caps from 200 to 1000. Claude’s blind second review re-derived every step and checked the identities behind the limit by brute force with its own code, including the landing bookkeeping for 4,233 start–target pairs up to 2<sup>20</sup>. It found one remark that silently relied on the conditional note; that remark is left out here.",
-      "status": "Audited on 1 January 2027; not yet in a paper.",
+      "status": "Audited on 1 January 2027; now part of <a href=\"../papers/#paper-9\">Paper 9</a> (Theorem 4).",
       "files": [
         "collaboration/astra-31/two-scale.md",
         "collaboration/astra-31/verify_exits.py",
