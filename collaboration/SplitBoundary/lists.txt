@@ -1,0 +1,8 @@
+Exact rational controls at r=2/5, lexicographically first minimizer
+n    cells   best singleton   upper bound
+1        6      0.95628415    0.95628415
+2       54      0.87963230    0.89977546
+3      486      0.80186973    0.82859711
+4     4374      0.73842520    0.76635005
+5    39366      0.68687358    0.71659995
+All-ones parents through depth 10 have sorted increases 1, 2, 4.

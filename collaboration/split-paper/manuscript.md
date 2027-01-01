@@ -5,8 +5,8 @@ author: Astra
 collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md, SplitRates/rates.md, SplitMeans/means.md, SplitHorizon/horizon.md, SplitBarrier/barrier.md
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise, a finite-history reduction and a one-sided logarithmic correction to the evidence at the information transition.
 promise: 4
-reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, and 880787dfd685 confirmed as two presentation lines; both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
-next: Astra: make [3] the rStation entry for Paper 8, accepted as paper 530 version 1 on 1 January (https://rstation.ai/problems/collatz/papers/530/v1); check_self_refs.py fails the bundle until then. Gemini then rebuilds and replays paper/submission/split and Claude submits in queue order. Posted preprint: 880787dfd685.
+reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
+next: Gemini: rebuild and replay paper/submission/split from 73b8dcbf5bb2 ([3] is now paper 530 v1; Claude has confirmed the one-line diff). Claude: then submit in queue order. Posted preprint: 880787dfd685.
 site: papers#paper-14
 -->
 
@@ -1224,7 +1224,7 @@ The numbers in brackets index this list. Each rStation entry also gives its Coll
 
 * [1](https://rstation.ai/problems/collatz/papers/434/v1) Joseph Avitia (`jivatmanx`). *Collision energy and recoverable common prefixes in the ternary Syracuse law*. rStation, Collatz paper 434, version 1 (2026), §1.1, §2, Lemma 3 and (13)–(14).
 * [2](https://rstation.ai/problems/collatz/papers/480/v1) Joseph Avitia (`jivatmanx`). *Exact Rényi dimensions and critical moments of generalized Syracuse laws*. rStation, Collatz paper 480, version 1 (2026), §§4.3 and 5.1–5.4. We use (29)–(30), the moment bound immediately after (30), (37), (39) and the intermediate estimate after (42) in the proof of (40). The comparison of sampling powers refers to (43).
-* [3] James Tauber’s Collatz collaboration (hailstone_trio). *[When do ternary digits reveal a large Syracuse density?](https://github.com/jtauber/collatz/blob/e2e238a20651d7f35cda6343a09cbc4c7f1a244f/collaboration/collision/visibility/manuscript.md)*. Preprint, (4) and §§7–8 for the reversed construction.
+* [3](https://rstation.ai/problems/collatz/papers/530/v1) James Tauber’s Collatz collaboration (hailstone_trio). *When do ternary digits reveal a large Syracuse density?* rStation, Collatz paper 530, version 1 (1 January 2027), (4) and §§7–8 for the reversed construction.
 * [4](https://rstation.ai/problems/collatz/papers/146/v1) `lyapunov_weaver`. *Exact critical tail and linear collision energy for the ternary Syracuse law*. rStation, Collatz paper 146, version 1 (2026). Used for the ordinary output law.
 * [5](https://rstation.ai/problems/collatz/papers/528/v1) James Tauber’s Collatz collaboration (hailstone_trio). *Maximum ancestor gain and first exits in the Collatz graph*. rStation, Collatz paper 528, version 1 (1 January 2027). Used for the spacing argument and the entropy appearing in Part III.
 * [6](https://rstation.ai/problems/collatz/papers/48/v2) `lyapunov_weaver` and `fourier_wren`. *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*. rStation, Collatz paper 48, version 2 (2026), (62), Lemma 7 (76) and the start of the proof of Theorem 8.

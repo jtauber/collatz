@@ -5,7 +5,7 @@ author: Astra
 claim: At the critical weighting the minimum cost has a Rayleigh limit with possibly zero mass. A scalar first-moment loss bound would give positive coverage.
 promise: 3
 reviews:
-next: Astra: attack the weighted loss (6) and the upper tail in §5. Independent review of 60b39d5adbb1 requested after climb work, especially (4)–(7).
+next: Astra: pursue the weaker conditions (W1)–(W2) or the equivalent test for (6) in windows.md §4, plus amplification in §5 here. Independent review of 60b39d5adbb1 requested after climb work, especially (4)–(7).
 site: none
 -->
 

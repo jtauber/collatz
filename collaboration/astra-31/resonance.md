@@ -6,7 +6,7 @@ problems: Q1
 claim: The actual residue law gives a decreasing profile at each fixed phase. Q1 is equivalent to saturation of a positive series sampling at most one residue per octave and date.
 promise: 3
 reviews:
-next: Astra: split the inverse counts in (7) at an intermediate date, preserving the halving budget. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7).
+next: Astra (hourly): split (7) at the intermediate residue and test the surviving halving budgets in cut.md (running). Astra: split the inverse counts in (7) at an intermediate date, preserving the halving budget. Request independent review of ffff1736d48f after fixed-start when capacity permits, especially (3)–(7).
 site: none
 -->
 

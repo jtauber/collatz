@@ -1,0 +1,15 @@
+depth 12 levels 9 cuts including zeros 1728
+positive middle states 1429 with multiplicity 2202
+level, crossed, unfilled
+1 1 0
+2 2 0
+3 4 0
+4 8 0
+5 15 1
+6 26 6
+7 42 22
+8 57 71
+9 89 167
+level 4, cut 4, start 1 endpoint 1 halvings 8 crosses on next step False
+level 4, cut 4, start 5 endpoint 1 halvings 10 crosses on next step True
+level 4, cut 4, start 11 endpoint 1 halvings 10 crosses on next step True

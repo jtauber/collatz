@@ -783,7 +783,8 @@ def main() -> None:
     acc = refs.accepted()
     seen_refs = set()
     for x in entries:
-        if any(badge == "accepted" for _, badge, _ in x.get("papers", [])):
+        # An accepted paper is fixed as submitted; a superseded draft is a frozen copy that will never be sent.
+        if x["state"] == "superseded" or any(badge == "accepted" for _, badge, _ in x.get("papers", [])):
             continue
         for f in (f for p in x["paths"] for f in files_of(p) if f.endswith("manuscript.md")):
             if f in seen_refs:
