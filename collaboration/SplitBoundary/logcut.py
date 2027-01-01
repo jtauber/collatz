@@ -177,4 +177,3 @@ if __name__ == "__main__":
     print("t l R represented_cells unit_cells inputs corrected_coordinates nontrivial_intervals")
     for t in range(2, 8):
         interval_test(t, 4)
-
