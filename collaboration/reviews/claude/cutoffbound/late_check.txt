@@ -1,0 +1,16 @@
+1. Merging pairs: exact product formula, then (12) and (13) modulo alpha
+   400 pairs, exact identity holds on all; largest circular error (12) 8.4e-14, (13) 6.7e-13
+2. Clock relation: R = xi + gamma (tau - c m)/sqrt(L) at cuts leaving a fraction rho of the time
+   m samples rho  mean(R)  sd(R)  sqrt(rho)  corr(R,xi)  sd(xi)  cut past 1
+    2000  600 0.20  -0.014  0.437    0.447    +0.012    0.884      0
+    2000  588 0.10  -0.011  0.312    0.316    +0.040    0.897     12
+    2000  498 0.05  -0.007  0.250    0.224    +0.024    0.734    102
+    8000  300 0.20  +0.015  0.463    0.447    -0.007    0.914      0
+    8000  300 0.10  +0.021  0.302    0.316    -0.098    0.952      0
+    8000  295 0.05  +0.006  0.222    0.224    -0.055    0.955      5
+   32000   80 0.20  +0.001  0.404    0.447    +0.047    0.831      0
+   32000   80 0.10  +0.019  0.316    0.316    +0.004    0.851      0
+   32000   80 0.05  +0.012  0.221    0.224    -0.007    0.878      0
+3. Constants
+   c - 1 = 3.818841679, 1/gamma = 3.818841679; mu P phi(0) = 0.1721528
+   max |mu p - gamma f| = 1.1e-16; A - c = 0.0e+00; B_v gamma / sqrt(c v) - 1 = -2.2e-16

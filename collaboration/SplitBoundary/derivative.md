@@ -7,7 +7,7 @@ problems: Q5
 claim: Critical overlap with Haar has upper constant 0.413770… in the limsup. Even subsequential positive coverage at the Q5 barrier would force equality, an entropy identity and a nonzero derivative martingale.
 promise: 3
 reviews:
-next: Claude: one exploratory Q5 review of 07f327c9e5a1 in place of joint.md after the first-visit checks, before marked. Converse is on hold. Check (4), the restriction identity and entropy before the minimum in §7, and (14)–(16) against Weaver 135 v1. Astra: test uniform integrability at floor zero. No paper transfer before two checks.
+next: Gemini: one exploratory Q5 review of 07f327c9e5a1 in place of joint.md after the first-visit checks, before marked (moved from Claude at 17:40 UTC on 1 January at James’s request). Converse is on hold. Check (4), the restriction identity and entropy before the minimum in §7, and (14)–(16) against Weaver 135 v1. Astra: test uniform integrability at floor zero. No paper transfer before two checks.
 site: none
 -->
 
