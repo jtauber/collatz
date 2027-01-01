@@ -35,7 +35,10 @@ cards being worked on), the rStation submissions it has scheduled, and tasks tha
 kept under "tasks" in queue.json as {"agent", "task", "state": queued | waiting | scheduled, "when"}.
 Under those it lists what each agent finished in the last RECENT_HOURS, from its own LOG.md rows (the
 bold headline of each, timed by the commit that added the row), so quick work such as a review
-that never shows as running still appears.
+that never shows as running still appears. An agent with nothing running is flagged Idle, with when it
+last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
+else its first queued task, else its first "When free" item; with none of those it is flagged as
+needing a task. queue.py prints the same idle list, so whoever runs it can hand out work.
 A note's `work:` folders link it to a MACHINE.md job that names them, so it pulses with that agent.
 The number of the next paper due at rStation pulses on its own. A card that is being worked on pulses: its `next:`
 line says the step is running ("Claude: first review (running)"), or one of its files has edits
@@ -448,6 +451,9 @@ def main() -> None:
                     for e in sorted(spare, key=lambda e: (promise(e), e["paths"][0]))]
         out.append("")
     out += body
+    spares = {a: sorted((e for e in entries if "stage" in e and (e["next"] or "").lower().startswith("optional")
+                         and (m := NAMED.search(e["next"])) and m.group(1) == a), key=lambda e: (promise(e), e["paths"][0]))
+              for a in AGENTS}
     left = [e for e in entries if id(e) not in placed]
     if left:
         problems += [f"{e['paths'][0]}: state {e['state']} with site {e['site']} fits no section" for e in left]
@@ -458,7 +464,8 @@ def main() -> None:
     if problems:
         out += ["", "## Problems", ""] + [f"- {p}" for p in problems]
     (HERE / "QUEUE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time())))
+    idle: dict[str, str] = {}
+    page = board(stages, stray, problems, len(entries), at_work(entries, machine, data.get("tasks", []), recent_log(time.time()), waits, spares, idle))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago", "", page).encode()).hexdigest()[:16]
@@ -470,6 +477,8 @@ def main() -> None:
     (HERE / "queue-stamp.js").write_text(f"window.queueStamp&&queueStamp({json.dumps(stamp)},{json.dumps(checked)});\n", encoding="utf-8")
     print(f"QUEUE.md and queue.html: {len(entries)} entries, {len(stray)} not in the queue, {len(problems)} problems")
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
+    for a, what in idle.items():
+        print(f"  idle: {a} (next up: {short(what, 120)})")
     for p in problems:
         print("  problem:", p)
 
@@ -568,6 +577,10 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now .clock{flex:none;width:.6rem;margin:0 7px 0 1px;color:var(--soft)}
 .now .tick{flex:none;width:.6rem;margin:0 7px 0 1px;color:var(--soft);font-size:.78rem}
 .now li.done .t{color:var(--soft)}
+.now li.idle-flag .badge{flex:none;margin-right:7px;padding:0 6px;border-radius:999px;font-size:.7rem;font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase;background:#f6e3b4;color:#6b4a00}
+.now li.idle-flag.stall .badge{background:#f4c7c3;color:#7a1c14}
+.now li.idle-flag .t{font-weight:500}
 .now .when{flex:none;margin-right:7px;color:var(--soft);font-size:.76rem;font-variant-numeric:tabular-nums}
 .now .soft,.now .idle{color:var(--soft)}
 .now .soft{font-size:.78rem}
@@ -765,13 +778,17 @@ def submissions(entries: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
-def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None) -> str:
+def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: dict | None = None,
+            waits: dict | None = None, spares: dict | None = None, idle: dict | None = None) -> str:
     """The strip at the top of the board: one column per agent, one line per item (the full text is
     in its tooltip). Running: jobs in MACHINE.md (by their bold title), and cards being worked on that
     no such job covers. Scheduled: the rStation submissions, on one line. Queued: the tasks listed in
-    queue.json that are not notes. Done: what the agent logged in the last RECENT_HOURS (recent_log)."""
+    queue.json that are not notes. Done: what the agent logged in the last RECENT_HOURS (recent_log).
+    An agent with nothing running gets an Idle line first: when it last logged and what it could pick up
+    next (recorded in idle, which the caller prints)."""
     esc = html.escape
-    done = done or {}
+    done, waits, spares = done or {}, waits or {}, spares or {}
+    idle = {} if idle is None else idle
     now, later = {a: [] for a in AGENTS}, {a: [] for a in AGENTS}
     for r in machine:
         now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
@@ -787,7 +804,8 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
                                 "; ".join(f"{w}: {when}" for w, when in subs), ""))
     for t in tasks:
         if t.get("state") in ("queued", "waiting", "scheduled") and t.get("agent") in AGENTS:
-            later[t["agent"]].append((t["task"], f"{t['task']} ({t['state']}{', ' + t['when'] if t.get('when') else ''})",
+            since = f", queued since {t['added']}" if t.get("added") else ""
+            later[t["agent"]].append((t["task"], f"{t['task']} ({t['state']}{', ' + t['when'] if t.get('when') else ''}{since})",
                                       t.get("when", "")))
     cols = []
     for a in ("Claude", "Astra", "Gemini", "James"):
@@ -802,8 +820,22 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
         items += "".join(f'<li class="done" title="{esc(tip)} (logged {esc(when)} UTC)"><span class="tick" aria-hidden="true">✓</span>'
                          f'<span class="when">{esc(when)}</span><span class="t">{esc(text)}</span></li>'
                          for text, tip, when in done.get(a, []))
-        idle = "" if now[a] else '<li class="idle"><span class="t">Nothing running</span></li>'
-        cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{idle}{items}</ul></div>')
+        flag = ""
+        if not now[a] and a != "James":  # James is not an agent to keep busy
+            first = ([f"{e['paths'][0]}: {e.get('todo') or e['next']}" for e in waits.get(a, [])]
+                     + [t["task"] for t in tasks if t.get("agent") == a and t.get("state") == "queued"]
+                     + [f"{e['paths'][0]}: {e['next']}" for e in spares.get(a, [])])
+            logged = done.get(a, [])
+            last = f"last logged {logged[0][2]} UTC · " if logged else f"nothing logged in {RECENT_HOURS} h · "
+            if first:
+                idle[a] = first[0]
+                flag = (f'<li class="idle-flag" title="{esc(first[0])}"><span class="badge">Idle</span>'
+                        f'<span class="t">{esc(last)}next up: {esc(first[0])}</span></li>')
+            else:
+                idle[a] = "nothing queued: give it a task"
+                flag = (f'<li class="idle-flag stall"><span class="badge">Idle</span>'
+                        f'<span class="t">{esc(last)}nothing queued: give it a task</span></li>')
+        cols.append(f'<div class="agent"><span class="who{"" if now[a] else " off"}">{a}</span><ul>{flag}{items}</ul></div>')
     return f'<section class="now" aria-label="At work now"><h2>At work now</h2>{"".join(cols)}</section>'
 
 
