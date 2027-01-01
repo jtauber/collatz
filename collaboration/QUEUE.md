@@ -31,13 +31,14 @@ When free (8, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (1)
+### Gemini (0)
 
-- [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Gemini: Lean proofs of test7 and test53 in NineCert/ (→ 105 and 106); then Claude audits them after pass 16
+Nothing waiting.
 
-### Claude (6)
+### Claude (7)
 
 - [`NextRise.md`](NextRise.md) (audited, not public): Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert)
+- [`astra-31/cycles.md`](astra-31/cycles.md) (on the site): Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC
 - [`window-finite/`](window-finite/) (bundle and replay): Claude: submit as rStation 518 v3 at the slot after Paper 10, about 15:31 UTC (promise order: Paper 10 has promise 5; bundle cleared, GEMINI_CHECKS §76)
 - [`ancestor-paper/manuscript.md`](ancestor-paper/manuscript.md) (preprint, awaiting rstation): Claude: submit to rStation at 03:31 UTC on 1 January, the next slot (James moved it first: most promising first; bundle cleared, GEMINI_CHECKS §84; preprint posted)
 - [`collision/visibility/`](collision/visibility/) (preprint, awaiting rstation): Claude: submit to rStation at the slot after Paper 9, about 07:31 UTC (promise order; bundle cleared, GEMINI_CHECKS §69)
@@ -126,7 +127,7 @@ None.
 | [`first-drop/onebit/tilt.md`](first-drop/onebit/tilt.md) | With weights proportional to t^i on the exact interval, at every tied n ≥ 5 and every width, at least 8 winning endpoints per period for every positive rational t ≠ 1 (indeed every positive t that is not an algebraic unit); the same for a hidden geometric shift with ratio 0 < z < 1/3. Open: t = 1, the size of the gain, z ≥ 1/3 | 2 | Gemini §73, no error; Claude (TiltReview.md), no error |  | – | yes | results#one-bit |
 | [`AncestorGain.md`](AncestorGain.md), [`astra-31/ancestor.md`](astra-31/ancestor.md), [`astra-31/quadratic.md`](astra-31/quadratic.md), [`astra-31/quadratic.py`](astra-31/quadratic.py) and 1 more | 0.4271 < C < 0.5481 for μ{M ≥ X} ~ C X^-2 (maximum ancestor gain); with rStation 493 (same constant, threshold.md) 0.4271 < C < 0.5391; no divergent orbit ⇔ M(y) = o(y) | – | Claude (AncestorReview.md, three passes); Gemini §55–57, §60 |  | – | yes | results#ancestor-constant |
 | [`FiveRiseMITM.md`](FiveRiseMITM.md) | Balanced 2-adic meet in the middle for rise caps (the method behind Five202 and Five329) | – | Claude (pass 15 audit of Five202) |  | – | yes | frontier |
-| [`astra-31/cycles.md`](astra-31/cycles.md), [`astra-31/shorter.md`](astra-31/shorter.md), [`astra-31/eight.md`](astra-31/eight.md), [`astra-31/nine.md`](astra-31/nine.md) and 8 more | 105 climbs, given two finite searches (proved in Lean in NineRise/) | – | Claude (ClaudeRiseCheck/Audit105.lean); Gemini §56, §60 | Gemini: Lean proofs of test7 and test53 in NineCert/ (→ 105 and 106); then Claude audits them after pass 16 | Gemini | yes | frontier#toward-105 |
+| [`astra-31/cycles.md`](astra-31/cycles.md), [`astra-31/shorter.md`](astra-31/shorter.md), [`astra-31/eight.md`](astra-31/eight.md), [`astra-31/nine.md`](astra-31/nine.md) and 8 more | 105 climbs, given two finite searches (proved in Lean in NineRise/) | – | Claude (ClaudeRiseCheck/Audit105.lean); Gemini §56, §60 | Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC | Claude | yes | frontier#toward-105 |
 | [`first-drop/onebit/chain.md`](first-drop/onebit/chain.md), [`first-drop/onebit/trace.md`](first-drop/onebit/trace.md) | How exceptional failure of the one-bit test is | – | Claude (ChainReview.md); Gemini §40 |  | – | yes | results#one-bit |
 | [`first-drop/onebit/closure.md`](first-drop/onebit/closure.md) | Recovering the missing products at one placement | – | Claude (ClosureReview.md); Gemini §38 |  | – | yes | results#one-bit |
 | [`first-drop/onebit/erasure.md`](first-drop/onebit/erasure.md) | How many trailing zeros can be ignored | – | Claude §3 (ErasureReview.md); Gemini §§1–3 (§41) |  | – | yes | results#one-bit |

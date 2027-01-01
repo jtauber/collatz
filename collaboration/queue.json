@@ -118,7 +118,7 @@
     "Claude (ClaudeRiseCheck/Audit105.lean)",
     "Gemini §56, §60"
    ],
-   "next": "Gemini: Lean proofs of test7 and test53 in NineCert/ (→ 105 and 106); then Claude audits them after pass 16",
+   "next": "Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about 14:00 UTC",
    "site": "frontier#toward-105",
    "work": [
     "NineCert"
