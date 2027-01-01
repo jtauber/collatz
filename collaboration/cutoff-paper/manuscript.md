@@ -1,15 +1,15 @@
 <!-- status
-state: in progress
+state: draft
 kind: paper
 author: Astra
 problems: Q1, Q2, Q3
-claim: Proposed Gaussian transition for the distance between consecutive Collatz histograms. Its late limit measures escape and its rate tests polynomial time to repeat.
+claim: Proposed Gaussian transition for consecutive Collatz histograms, sharp bounds for arbitrary lags and a uniform bound on first visits to any set.
 reviews:
-next: Astra (D20270101-08, target 8 January): audit (5) uniformly in the period and test its use outside this proof. Compare with Plasma AI and recent rStation papers. Follow the active CutoffBound check. Two independent reviews are needed before release. See README.md.
+next: Gemini: first review of body b66b0eb9e3fa and shifts.md edc56030dcd3, especially (A1)–(A7) and (5)–(8). Claude: second independent review after Gemini. Astra: check priority for arbitrary targets and lags, and track the CutoffBound review (D20270101-08, target 8 January). No release without both checks.
 site: none
 -->
 
-# Consecutive distributions of Collatz iterates
+# Time shifts and first visits in Collatz orbits
 
 **Internal working draft · 1 January 2027 · unreviewed.** This argument uses the estimates identified in §2. Neither priority nor verification of all inputs is claimed.
 
@@ -79,6 +79,29 @@ two limits vanish precisely when all orbits are bounded and when there
 is no nontrivial positive cycle, respectively. Neither vanishing is
 proved here.
 
+**Two results beyond consecutive dates.** For the full interval
+$[1,N]$ as well as our shorter interval, let $L=\min(t,\log_2N)$.
+The [appendix, Theorems A and B](shifts.md) gives the following
+proposed estimates as $L\to\infty$.
+
+* The probability of a **first** visit at date $t$ is $O(L^{-1/2})$
+  uniformly over every target set of positive integers, even one
+  chosen for this sample size and date. The order is sharp for the
+  single target 4 along suitable dates.
+* For every fixed $b$, at dates $t\le cm+b\sqrt m$ the distance
+  between histograms at $t$ and $t+q$ is comparable to
+  $\min(1,q/\sqrt L+\|q\log_3 2\|_{\mathbb R/\mathbb Z})$
+  simultaneously for all positive integers $q$. On some scales the
+  best possible return has distance of order $L^{-1/4}$.
+
+The first estimate and the two-sided comparison in this range
+use neither the numerical bound on simple paths nor a hypothesis
+about the eventual fate of every positive integer. With the additional
+progression estimate of [Paper 11, Theorem A](../two-clock-paper/manuscript.md),
+both extend to **any single residue class** modulo
+$3^{\lfloor\rho L\rfloor}$ for a sufficiently small fixed $\rho>0$.
+See [appendix §G](shifts.md) for the full range of odd moduli.
+
 ## 2. Inputs and the distinction from prior work
 
 An odd step of the induced map $S$ takes an odd integer to its next odd
@@ -102,7 +125,8 @@ start. The following results are used as inputs.
   [the proposed reciprocal sum estimate (1)](../CutoffBound/bound.md)
   of $0.147$ on simple paths above or at $2^{38}$ and the project's
   [Lean theorem on reachability below that threshold](../../terras/Cycles/Reach38.lean).
-  The calculation has been replayed. Its proof still needs review.
+  The calculation has been replayed. A [first review](../reviews/claude/cutoffbound/REVIEW-bound.md)
+  found no error. A second review is pending.
 
 An alternative pair of inputs is available at a different threshold.
 Plasma AI, [*Limit laws, the backward
@@ -216,48 +240,17 @@ $$
 $$
 for an integer $p>0$. Take $\delta=1/(64\nu)$ and $\eta=1/(16\nu)$.
 
-**Matching states.** We give the details because weak convergence
-of a rescaled time alone need not randomise its residue. First use an
-odd octave of log height $\ell=m-O(\log m)$ and allow observation
-times $t'\ge m-O(\log m)$. Observe the two samples after
-$n=\lfloor 3\ell/40\rfloor$ and $n+p$ odd steps respectively. Both
-block lengths are between $\ell/20$ and $\ell/10$ for large $m$.
-By [descent §2](../ternary-entrances/descent.md) we may replace each
-joint law of shortcut total and endpoint to within $O(m^{-6})$ by
-the following experiment, using the same projection depth
-$h=\lfloor\kappa n\rfloor$ for sufficiently small fixed $\kappa$.
-The projection estimate (5) there applies at this common depth
-since $h$ is proportional to both lengths.
-
-For a length $l$ draw independent letters $e_i$ with mass $2^{-a}$
-at $a\ge1$. Write $u_i=\sum_{k\le i}e_k$ and $u=u_l$. Choose the
-endpoint uniformly in the odd integers of
-$3^l2^{-u}(2^{\ell-1},2^\ell]$ congruent to
-$\sum_{i\le h}3^{i-1}2^{-u_i}$ modulo $3^h$. Negative powers of two
-use the modular inverse. An empty set can use any dummy value on
-exceptional totals.
-
-Couple the first $h$ letters identically. Couple the remaining sums
-so that the longer total equals the shorter total plus $q$. Failure
-has probability
+**Matching states.** The [upper estimate of (A3)](shifts.md) applies
+to the whole integer law. Its proof in appendix §§B and D uses only
+the projected block and elementary estimates. In particular it uses
+neither (5) nor a lower bound for $D(t,q)$. For $t\ge m$ it gives
 $$
- O\big((|2p-q|+\sqrt p)/\sqrt m\big).
+ \|\nu_{t+q}-\nu_t\|_1
+ \ll q/\sqrt m+\|q/\alpha\|_{\mathbb R/\mathbb Z}
+ \ll m^{-1/4}+m^{-1/(8\nu)+\delta}\ll m^{-\eta}.
 $$
-Indeed the shorter remaining sum has a unimodal negative binomial
-law with maximum $O(m^{-1/2})$. Translating it by an integer $a$
-costs at most $2|a|$ times this maximum in $\ell^1$. Average this
-bound with $a$ the sum of $p$ independent extra letters minus $q$.
-
-On matched totals the progressions agree and the endpoint intervals
-differ by a dilation $2^{\alpha p-q}$. Outside exponentially unlikely
-totals larger than three times the respective block lengths, the
-progressions have exponentially many points in the intervals.
-By interval subtraction the endpoints can be matched with failure
-$O(|\alpha p-q|)+O(e^{-c_0m})$ for some $c_0>0$. Both cuts have
-occurred by the respective dates $t',t'+q$. The numbers of remaining
-steps are identical and so are the final integers on a match.
-This proves (5) on the octave. Section 2's decomposition with
-$t'=t-j'$ for $j'$ initial halvings proves it on the required interval.
+The constants are independent of $j,r$ since
+$q\le m^{1/8}+r(1+Q)\ll m^{1/4}$. This proves (5).
 
 **Rotation and entry.** Let $R_r$ be the set of vertices of least
 period $r$, let $\lambda_r=\nu_t|_{R_r}$ and write $U\lambda_r$
@@ -272,15 +265,17 @@ $$
  \tag{6}
 $$
 This sums over periods, even if a period contains many cycles.
-Also, by (5) at $r=1$, the mass outside $\mathcal P$ at time $t$
-entering it by time $t+K$ is $O(m^{-\eta})$, as $q\ge K$ eventually.
-Section 3 therefore bounds the entire nonperiodic overlap by that
-error. The overlap on $R_r$ is at least
+Also, by [the first-visit bound (A1)](shifts.md) applied to
+$B=\mathcal P$, the mass outside $\mathcal P$ at time $t$ entering
+it by time $t+K$ is $O(K/\sqrt m)$. Here $K$ is the fixed constant
+of §3. Every nonperiodic vertex shared by the histograms enters
+$\mathcal P$ within this many steps. Thus the entire nonperiodic
+overlap is $O_K(m^{-1/2})$. The overlap on $R_r$ is at least
 $\lambda_r(R_r)-\|\lambda_r-U\lambda_r\|_1$, since the next
 restriction dominates $T_*\lambda_r$ and rotation preserves its
 uniform average. We have proved, uniformly for $t\ge m$,
 $$
- 1-\nu_t(\mathcal P)-O(m^{-\eta})\le D_N(t)
+ 1-\nu_t(\mathcal P)-O_K(m^{-1/2})\le D_N(t)
  \le 1-\sum_{r\le m^\delta}\nu_t(R_r)+O(m^{\delta-\eta}).
  \tag{7}
 $$

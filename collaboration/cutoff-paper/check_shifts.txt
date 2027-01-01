@@ -1,0 +1,10 @@
+ratio steps 26802 minimum centre ratio rounded down to 1e-6 591466
+path, set and window triples 98304
+scaled comparisons at the cut 564 long durations 1104
+m lower_fifths starts unmatched_5m_6m max_count_at_4_through_6m
+8 0 256 38 13
+8 4 52 10 7
+12 0 4096 651 109
+12 4 820 327 62
+16 0 65536 10419 1262
+16 4 13108 3293 796

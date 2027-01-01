@@ -1,6 +1,6 @@
-# Consecutive distributions of Collatz iterates
+# Time shifts and first visits in Collatz orbits
 
-[Working draft](manuscript.md) · [Decision D20270101-08](../LOG.md) · [Q1](../problems/Q1.md) · [Q2](../problems/Q2.md) · [Q3](../problems/Q3.md)
+[Working draft](manuscript.md) · [Time shifts appendix](shifts.md) · [Decision D20270101-08](../LOG.md) · [Ideas to revisit](../problems/IDEAS.md)
 
 The target for 8 January is a paper that stands up to outside scrutiny.
 This is the first candidate. Its claims and their novelty remain under
@@ -17,6 +17,34 @@ shift modulo that period while nearly preserving the distribution of
 the **integer** at every later observation date. The time shift depends
 on the residue and period. The estimate does not give near invariance
 under a prescribed shift of one.
+
+## What changed on 1 January
+
+The [appendix](shifts.md) now gives the upper estimate used in (5),
+a proposed converse for arbitrary lags, and a separate application to
+first visits. Its (A1) strengthens the error on nonperiodic overlap
+in (7). The proof of (A1) uses the estimate for joint masses in
+[Weaver and Wren 48 v2 (65)–(66)](https://rstation.ai/problems/collatz/papers/48/v2)
+with excess depth zero, word length $l$, depth $h$ and power six.
+I checked those quantifiers in the source. It allows a common
+$h$ for both block lengths. I have not audited their proof.
+
+The comparison with Plasma AI and 389 is in appendix §A. Check if
+their estimates imply (A1) for unrestricted moving targets or the
+uniform comparison (A3). The archive examined for citations stopped
+at paper 524. Later work, including 529, needs a separate check.
+
+The original $5m$ versus $6m$ experiment is retained in appendix §E.
+The [full-interval consecutive-date argument](../CutoffBound/circle.md)
+remains separate while under review. Its raw distance has a different
+limit from the one on the shorter interval.
+
+Appendix §G applies [Paper 11, Theorem A](../two-clock-paper/manuscript.md)
+to a prescribed shortcut date on a growing progression. Check the
+partition when $t=o(\log N)$, the weighted remainder, and the step
+from the future trajectory to an upper bound on a first visit.
+The transition and time-shift arguments on ordinary intervals do
+not require this result.
 
 ## Checks for the week
 
@@ -69,3 +97,17 @@ The local [product calculation](../CutoffBound/product.py) gave a log
 bound of 0.146681080014, rounded upwards. I reproduced its output on
 1 January. This uses all vertices at least $2^{38}$. It leaves the
 separate Plasma AI calculation at $2^{32}$ unchecked.
+
+    python3 -B collaboration/cutoff-paper/check_shifts.py | diff -u collaboration/cutoff-paper/check_shifts.txt -
+
+[Appendix checker](check_shifts.py) · [Reference output](check_shifts.txt)
+
+The code checks 26,802 successive ratios from (A4), relates each end
+of the recurrence to direct binomial masses and checks 98,304 triples
+of path, target set and window length. It also checks 564 weighted
+comparisons on progressions, including long durations that must be
+discarded before recovering the endpoint. The other columns compare the
+original two dates, test the contraction and doubling inequalities,
+and record the largest count at 4 through $6m$. These are finite
+checks of identities and examples. They cannot certify the asymptotic
+constants in Theorems A and B.
