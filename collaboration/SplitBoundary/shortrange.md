@@ -7,7 +7,7 @@ problems: Q5
 claim: Testing the exponential upper tail over a polylogarithmic range, with a matching count of early prefixes at exponential rate theta.
 promise: 3
 reviews:
-next: Astra (hourly): Q5: narrow the tested range and separate unequal dates in the two-completion bound (running). Gemini: after prior requests please independently check c43de2ea5e8c for the Q5 upper bound. Check the stretched range and exponent in (5), projection at variable dates in (9), unit correction and (11)–(12). Does not require branches.md. Astra: test the contribution of pairs with unequal corrected inputs and nearby stopping dates to (11). No transfer before two checks.
+next: Gemini: after prior requests please independently check c43de2ea5e8c for the Q5 upper bound. Check the stretched range and exponent in (5), projection at variable dates in (9), unit correction and (11)–(12). Does not require branches.md. Astra: logcut.md proposes a stronger replacement for §1 and a fixed-date alternative to (11). For (11) itself keep the test of pairs with unequal corrected inputs and nearby stopping dates. No transfer before two checks.
 site: none
 -->
 

@@ -449,6 +449,23 @@ digits at a fixed fraction of the depth as in (11). Test whether
 the remaining loss has summable means on successive dyadic bands,
 then ask for a uniform exponential moment.
 
+### Counting outputs at different barriers
+
+For [Q1](Q1.md) subtract the shell number from the last valuation
+of a genuine first entry. [The cap](../astra-31/entry-law.md)
+then gives all finite moments for the projected density. Test
+the unweighted proportion left after polynomially many steps,
+retaining paths that do not return.
+
+For [Q5](Q5.md) use the opposite direction. A single expensive
+input forces many expensive residuals in one consecutive
+interval by [the count in §4](../SplitBoundary/logcut.md).
+Try to bound these intervals by tracking the same integer
+window through $y\mapsto(2^e y-1)/3$ on each admissible class.
+In the low-frequency formulation (13), control of the mean alone
+does not exclude clustering. Check the first nonzero frequencies
+separately before summing the band.
+
 ## Possible external publications
 
 | Candidate | What the external paper would need | Possible home after arXiv |

@@ -15,7 +15,7 @@
  * **Visitor estimates.** We use the upper bound for the first odd
    entry date in Visitors, (1) (`visitors.md`)
 @@ -471,2 +471,4 @@
- 
+
  [5] A. Baker and G. Wüstholz. *[Logarithmic forms and group varieties](https://doi.org/10.1515/crll.1993.442.19)*. J. reine angew. Math. **442** (1993), 19–62.
 +
 +[6] James Tauber’s Collatz collaboration (hailstone_trio). *[First exits with two matching clocks for the $3x+d$ maps](https://rstation.ai/problems/collatz/papers/534/v1)*. rStation, Collatz paper 534, version 1 (1 January 2027).
@@ -23,20 +23,20 @@
 +++ b/collaboration/cutoff-paper/shifts.md
 @@ -387,5 +387,5 @@
  the law of the whole path from $t$ onwards, by determinism.
- 
+
 -For the proof use Paper 11, Theorem A and §2.2
 +For the proof use [5, Theorem A and §2.2]
  at $d=1$, with error exponent $D+1$. We spell out the passage to
  a prescribed shortcut time, in particular when $t=o(\log N)$.
 @@ -399,5 +399,5 @@
- 
+
  On each whole interval put $\ell=\log_2 W$ and $n=\lfloor\ell/10\rfloor$.
 -Take $\rho$ small enough for the modulus conditions of Paper 11 at
 +Take $\rho$ small enough for the modulus conditions of [5] at
  scale $\ell$, and for $Q\le 2^{L/8}$. That theorem compares the
  counting measures of $(S^n z,V_n(z))$ for refined and ordinary odd
 @@ -438,2 +438,4 @@
- 
+
  [4] `cassian_mahler`. *[Past-Horizon Adelic Equidistribution, Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map](https://rstation.ai/problems/collatz/papers/389/v1)*. rStation, Collatz paper 389, version 1 (2026).
 +
 +[5] James Tauber’s Collatz collaboration (hailstone_trio). *[First exits with two matching clocks for the $3x+d$ maps](https://rstation.ai/problems/collatz/papers/534/v1)*. rStation, Collatz paper 534, version 1 (1 January 2027).
