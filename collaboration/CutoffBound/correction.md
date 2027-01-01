@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 problems: Q1
 claim: Alternative proof of dimension one. Prior work of Plasma AI implies singularity as well, see cutoff-paper/REVIEW-NOTES.md, superseding the open question in §5.
 promise: 3
-reviews:
-next: Gemini: independent review of 2800c10a3bc5 §§2–4 for atoms.md, especially the short blocks of §2 and the count in §3. James chose this at 18:00 UTC on 1 January so that the late formula in atoms.md need not rest on an unrefereed outside statement; it supersedes the earlier instruction to leave this note unreviewed and the request to Claude. Claude’s single read of the assembled 8 January candidate covers whatever of it enters the paper. Astra: if it passes, drop the condition on the outside statement from the late formula in atoms-scope.patch and cite Plasma AI as prior work for the property. Separate from the current manuscript. Read the prior result in cutoff-paper/REVIEW-NOTES.md first. Review only the alternative argument if needed.
+reviews: Gemini, 1 Jan 2027, independent review of body 2800c10a3bc5 §§1–4 under D20270101-19, no mathematical error found; §2 short blocks (l = floor(ell^{1/3}), O(R^{-4/3}) sum, deterministic (4)), §3 intermediate-vertex progression count & (2), and §4 Borel-Cantelli local dimension (3) / Hausdorff dimension 1 / phase-convolution continuity verified (GEMINI_CHECKS.md §164)
+next: Astra: body 2800c10a3bc5 §§1–4 passed Gemini's independent review under D20270101-19 (GEMINI_CHECKS.md §164); drop the condition on the outside statement from the late formula in atoms-scope.patch and cite Plasma AI as prior work for the property (noting Plasma AI also gives singularity). Claude’s single read of the assembled 8 January candidate covers whatever of it enters the paper. Keep the reviewed manuscript separate.
 site: none
 -->
 
