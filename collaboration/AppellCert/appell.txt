@@ -1,0 +1,17 @@
+theorem1_exact_polys_verified k=1..6 p0_bound_verified k=0..40
+P1 = ['-1/2', '1']
+P2 = ['0', '-1', '1']
+P3 = ['1/100', '0', '-3/2', '1']
+P4 = ['2/375', '1/25', '0', '-2', '1']
+depth7_sanity_check record_cylinders=46 words_tested=134 false_rejections=0
+certificate_weights c1=27/1000 c2=21/200 c3=163/1000 depth_threshold=19
+I1 (1, 6/5]          b= 2 J= 7 res= 1 cells=  204 max_est=1.771971 < 1.8500 d3_ub=-0.6773 C_lb=0.452950
+I2 [6/5, 7/5]        b= 4 J= 8 res= 3 cells=  471 max_est=1.635496 < 1.6400 d3_ub=-1.6213 C_lb=0.443805
+I3 [7/5, 36/25]      b= 8 J= 8 res=13 cells= 1827 max_est=1.599496 < 1.6000 d3_ub=-2.7041 C_lb=0.443710
+I4 [36/25, 37/25]    b=10 J= 9 res=38 cells= 5488 max_est=1.567991 < 1.5680 d3_ub=-2.9386 C_lb=0.442039
+I5 [37/25, 599/400]  b=10 J= 9 res=38 cells= 7234 max_est=1.554998 < 1.5550 d3_ub=-3.1796 C_lb=0.441206
+I6 [599/400, 3/2]    b=10 J=10 res=38 cells= 8316 max_est=1.553399 < 1.5534 d3_ub=-3.2870 C_lb=0.441022
+z_crosscheck_candidates=157360 mismatches=0
+certified_exact_bound D_star < 2.2674581962  =>  C > 0.4410224637 > 441/1000 = 0.4410
+diagnostic_pantograph max_diff=4.44e-16 gamma=0.7095112914 Pi(1000)=1.0617120698 Pi(1500)=1.0617120698
+PASS
