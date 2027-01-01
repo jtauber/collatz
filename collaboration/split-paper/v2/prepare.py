@@ -182,10 +182,29 @@ def check_inheritance(original, full, expected_results=13):
     print(f"all inherited formulas and links retained, {len(labels)} results, self-citations clear", file=sys.stderr)
 
 
+def with_records(base):
+    """Apply the exact section confirmed in Gemini §155 to the pinned base."""
+    assert digest(base) == "4715207cf6fb"
+    diff = (HERE/"high-records.patch").read_text().splitlines(True)
+    assert not any(line.startswith("-") and not line.startswith("--- ") for line in diff)
+    addition = "".join(line[1:] for line in diff if line.startswith("+") and not line.startswith("+++ "))
+    assert digest(addition) == "e7568ba6d2f2"
+    anchor = "## Open questions\n"
+    assert base.count(anchor) == 1
+    full = base.replace(anchor, addition+anchor)
+    assert digest(full) == "b4a6ada5a7d4" and full.replace(addition, "") == base
+    labels = re.findall(r"\\tag\{([^}]+)\}", full)
+    refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", full)
+    assert len(set(labels)) == len(labels) == 79 and len(refs) == 216 and set(refs) <= set(labels)
+    assert full.count("$$") % 2 == 0 and all(l.count("$") % 2 == 0 for l in full.splitlines())
+    print(f"with IV §11 {digest(full)}, {len(labels)} tags, {len(refs)} equation references", file=sys.stderr)
+    return full
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--show", choices=("manuscript", "abstract"),
+    modes.add_argument("--show", choices=("manuscript", "abstract", "before-records"),
                        help="send only this exact text to standard output after verification")
     modes.add_argument("--write", action="store_true", help="replace only the v2 patch and plot")
     args = parser.parse_args()
@@ -204,8 +223,12 @@ def main():
     metadata = (r"Each history has independent positive integer letters with geometric law $\Pr(e=j)=2^{-j}$ for $j\ge1$. "
                 +abstract.strip()+"\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.\n")
     assert len(metadata.split()) <= 300
-    full = integrated(new)
-    check_inheritance(original, full)
+    baseline = integrated(new)
+    check_inheritance(original, baseline)
+    old_patch = patch("manuscript.md",source,source[:-len(original)]+baseline) + patch("abstract.md",abstract,metadata)
+    assert digest(old_patch) == "e86dd3b6a1dc"
+    full = with_records(baseline)
+    check_inheritance(original, full, expected_results=14)
     changes = patch("manuscript.md",source,source[:-len(original)]+full) + patch("abstract.md",abstract,metadata)
     for name, content in [("draft.patch", changes), ("transition.svg",plot())]:
         if args.write:
@@ -213,7 +236,7 @@ def main():
         assert (HERE/name).read_text() == content
     print(f"before comparison {digest(new)}, abstract {digest(metadata)} ({len(metadata.split())} words), patch {digest(changes)}", file=sys.stderr)
     if args.show:
-        sys.stdout.write(full if args.show == "manuscript" else metadata)
+        sys.stdout.write({"manuscript": full, "abstract": metadata, "before-records": baseline}[args.show])
 
 
 if __name__ == "__main__":

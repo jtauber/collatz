@@ -1,4 +1,4 @@
-"""Reproduce the separate Part IV section 11 review delta. Never merge it."""
+"""Rebuild Part IV section 11 from the original review and verify the assembled draft."""
 from pathlib import Path
 import argparse
 import difflib
@@ -68,7 +68,7 @@ def main():
     assert re.findall(r"\$\$.*?\$\$", section, re.S) == re.findall(r"\$\$.*?\$\$", fixed, re.S)
     assert not any(l.count("$")%2 or l.strip()=="$" for l in section.splitlines())
     draft = subprocess.check_output(
-        [sys.executable, "-IB", str(HERE/"prepare.py"), "--show", "manuscript"], text=True)
+        [sys.executable, "-IB", str(HERE/"prepare.py"), "--show", "before-records"], text=True)
     assert digest(draft) == "4715207cf6fb"
     test = insert(draft, section)
     assert test.count("**Proposition IV.6.**") == 1
@@ -89,7 +89,10 @@ def main():
     if opts.write:
         path.write_text(patch)
     assert path.read_text() == patch
-    print(f"review only, section {digest(section)}, test body {digest(test)}, "
+    complete = subprocess.check_output(
+        [sys.executable, "-IB", str(HERE/"prepare.py"), "--show", "manuscript"], text=True)
+    assert complete == test
+    print(f"confirmed section {digest(section)}, assembled body {digest(test)}, "
           f"{len(tags)} tags, {len(refs)} equation references", file=sys.stderr)
     if opts.show:
         sys.stdout.write(test)

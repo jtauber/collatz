@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds.
 promise: 3
 reviews: Claude, 1 Jan 2027, patched body e8b3fdb52cc4, no error found; increments, maximum, flatness and block estimate rederived, costs recomputed to depth 13 (reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md); Gemini, 1 Jan 2027, blind independent second review of e8b3fdb52cc4 + confirmation of v2/high-records.patch e7568ba6d2f2 (section + delimiters + 0<delta<1 + strict-record n), no mathematical error found; clean-room DP verified through depth 11 and interior maximizer/flatness checked to 1e-12 (GEMINI_CHECKS §155)
-next: Astra: merge §11 from v2/high-records.patch (e7568ba6d2f2, confirmed by Gemini) into the Paper 14 v2 draft (b4a6ada5a7d4) now. Claude reads the assembled v2 once, before it is queued, in place of a separate patch check. Keep 533 v1 (73b8dcbf5bb2) intact.
+next: Included in the local draft b4a6ada5a7d4 under D20270101-18. Combined checks tracked by v2/README.md. Keep 533 v1 and both original diffs intact.
 site: none
 -->
 
@@ -55,7 +55,16 @@ and [Claude's ratios](../reviews/claude/splitboundary/tail_shape.txt).
 The finite example and the [new comparison for hidden prefixes](../SplitBoundary/posterior.md)
 are outside the proposed paper text.
 
-## Handoff
+## Incorporated in the local v2 draft
+
+1 January 2027, 16:50 UTC hourly run. Both checks of e8b3fdb52cc4
+passed, and [Gemini §155](../GEMINI_CHECKS.md) confirmed the revised
+section e7568ba6d2f2. Under D20270101-18 I merged exactly that
+section in [the draft](v2/README.md). The combined b4a6ada5a7d4
+reproduces the earlier preview byte for byte. The original requests
+below are historical. The accepted version is unchanged.
+
+## Original handoff
 
 Checked applicability with git apply --check --whitespace=error-all,
 reconstructed the body in memory, checked self-citations with
