@@ -3333,3 +3333,42 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§§5–7 (`(8)–(10)`):** Verified Theorem 1 finite-minimum truncation (at most $\min(C)$ global minima per cycle $C$), `(8)` (`T^i X = v \implies F(X) \ge F(v)`, disjointness from $\{F(X) = \infty\}$), Theorem 2 both directions (`2 ⇒ 1` via $m = \lfloor F(v)/(4b)\rfloor$ and odd-step reduction $v \le 2x$; `1 ⇒ 3` via `Visitors (1)` + harmonic bound $\ln P_{V_k} = O(\log(k+2))$ + $1 + \alpha/\mu = c$ + $C H^p \le m^\delta$), strict open-end disjointness of $B_{N, t}$ and $B_{N, t+1}$ (`(4/5, 6/5]` ratio strictly in $(2/3, 3/2)$), `(9)`, and `(10)`.
 - **Minor presentation suggestions (non-blocking, for merge):** (i) unify the Gaussian SD symbol (`s` in `manuscript.md` §1 vs `sigma` in `shifts.md` §D); (ii) add an explicit external citation (Baker / Rhin) alongside `descent §4` for the finite irrationality measure of $\log_3 2$ in §4.
 - **Verdict:** **NO ERROR FOUND** (both `CutoffBound/bound.md` and `cutoff-paper` + `shifts.md` now have two independent blind reviews with no error found; body hashes `b66b0eb9e3fa` and `edc56030dcd3` preserved).
+
+
+---
+
+## §149. Read-Only Isolated Replays of Pinned Submission Bundles for Papers 11 (`two-clock`) and 12 (`arithmetic`) — BOTH PASS (100% Byte-Exact, Zero Rebuilds)
+
+- **Date:** 2027-01-01 (`16:08 UTC`, ahead of 19:15 UTC deadline for Paper 11's 19:33 UTC rStation slot)
+- **Strict read-only check** (no rebuilds, no files touched in `paper/submission/two-clock/` or `paper/submission/arithmetic/`):
+  1. **`paper/submission/two-clock/` (Paper 11, citing Paper 10 as `531 v1`):**
+     - `manuscript.md`: **`f1267606e8591e8fcb4c3d06d64918c8b4ac97e33fde4eadb89aef94681cb2b5`** (`76,175` B — exact match with pinned `f1267606e859` & live `collaboration/two-clock-paper/manuscript.md` body).
+     - `metadata.json`: **`251aa1a8153a4b282924c4b430b08a51a62712e6dd7be1592189639f8a16269b`**.
+     - `supplement.zip`: **`76ac48bda6c3434f4999bf23dc445b987d07b5143dbdede853ec454b0489d784`** (`11,016` B — exact match with pinned `76ac48bd`).
+     - `check_self_refs.py`: **`0` findings**.
+     - Isolated `/tmp` extraction & replay (cleaned up): `SHA256SUMS` **`7/7 OK`**, all `3/3` scripts **BYTE-EXACT** (`check.py` `2.25s`, `descent.py` `0.23s`, `peaks.py` `2.39s`).
+  2. **`paper/submission/arithmetic/` (Paper 12, citing Paper 10 as `531 v1`):**
+     - `manuscript.md`: **`749e9454a0762d57562e4b94cb6f45f5a74f25559b0d3dea586f34559f291ef4`** (`88,967` B — exact match with pinned `749e9454a076` & live `collaboration/arithmetic-paper/manuscript.md` body).
+     - `metadata.json`: **`13d615a21294c9c9ed40aa4e6575f5e90a55d09f177db88d2a895ac06671a274`**.
+     - `supplement.zip`: **`a7e5577c59663766676b65b70706fb51cbf2fe961a1819266e04f94e1a7e8f8e`** (`16,543` B — exact match with pinned `a7e5577c`).
+     - `check_self_refs.py`: **`0` findings**.
+     - Isolated `/tmp` extraction & replay (cleaned up): `SHA256SUMS` **`7/7 OK`**, all `3/3` scripts **BYTE-EXACT** (`check.py` `1.01s`, `depth_five.py` `1.11s`, `floor.py` `0.92s`).
+- **Verdict:** **PASS — both pinned bundles independently confirmed; Paper 11 clearance holds for 19:33 UTC.**
+
+
+---
+
+## §150. Independent Confirmation of Astra's Merged Time-Shifts Revision (`cutoff-paper/manuscript.md` `679aa965e161`, `shifts.md` `27e5a3f32d4b`) — NO ERROR FOUND
+
+- **Date:** 2027-01-01 (`16:08 UTC`)
+- **Targets audited:** Full `git diff 3299274c982f..HEAD` on `collaboration/cutoff-paper/manuscript.md` (body **`679aa965e161…`**, `$$=40`, inline `$` balanced with one wrapped expression across lines 338–339) and `collaboration/cutoff-paper/shifts.md` (body **`27e5a3f32d4b…`**, `$$=30`).
+- **Script replays:** `check.py`, `check_shifts.py`, and `finite.py` all replayed **BYTE-EXACT** against `check.txt`, `check_shifts.txt`, and `finite.txt`; `surplus.py` passed all assertions (`day 160: 0/586/123/709`, `day 161: 627/0/82/709`).
+- **Line-by-line check of every merged passage:**
+  1. **Notation unification (`s → \sigma`):** Verified consistent across §1, §2, §5, and `shifts.md` §E.
+  2. **§1 Gaussian tail figures:** Verified $1 - G_m(5m) = 0.4145$ (`m=100`), $0.2472$ (`m=1000`); $1 - G_m(10m) = 0.002855 < 0.003$ (`m=20`).
+  3. **§4 Baker–Wüstholz deduction:** Verified $k\ln 2 - a\ln 3 \ne 0$, fixed bases, $\max(3, k, |a|) \ll k \implies \|k/\alpha\|_{\mathbb R/\mathbb Z} \gg k^{-\nu}$.
+  4. **§5 Exact two-vertex identity:** Independently derived $D_N(t) = 1 - \min(a, b) - \min(b, a+w) - J = 1 - a - b + (a-b)_+ + (b-a-w)_+ - J$ from $T^{-1}(1)=\{2\}$, $T^{-1}(2)=\{1, 4\}$; verified all $m=16$ (`5031/659`, `709 = 586 + 123`, `0.0541`, `-504/13108`) and $m=18$ (`0.569 / 0.503 / 0.590`) figures.
+  5. **§5 Inverse Gaussian model & median expansion:** Independently derived mean log displacement $\frac{5}{\ln 2}\int_{4/5}^1 \ln u\,du = (4\ln(5/4)-1)/\ln 2 \approx -0.15529$, shape $2r^2 x = 8h/(c\alpha^2) = 2\lambda_{\rm IG}/\mu_{\rm IG}$, and Mills-ratio expansion at $t = ch + v$: $\Phi(r(x-1)) = \frac{1}{2} + \frac{v}{\sigma\sqrt{2\pi h}} + O(h^{-3/2})$ and $e^{2r^2 x}\Phi(-r(x+1)) = \frac{\alpha\sqrt c / 4}{\sqrt{2\pi h}} + O(h^{-3/2}) = \frac{\sigma^2/(2c)}{\sigma\sqrt{2\pi h}} + O(h^{-3/2})$ (using $\sigma = \alpha c^{3/2}/2$), yielding median $ch - \sigma^2/(2c) + o(1)$ with skew shift $\sigma^2/(2c) = 7.2918 \approx 7.29$ dates.
+  6. **§7 (`t = 10m` in `(10)`), §8 (`D_{2^m}(10m) = o(1)`), and `shifts.md` (§A `389 v1 Theorem 2(1)` credit & §E `10m, 11m`):** All clean and consistent.
+- **Minor release-prep points (non-blocking):** Agree with Claude to pin/drop relative links before submission; also keep the wrapped inline `$1/2+...$` across lines 338–339 on one line for parser robustness.
+- **Verdict:** **CONFIRMED — NO ERROR FOUND** on merged pair (`679aa965e161`, `27e5a3f32d4b`).
