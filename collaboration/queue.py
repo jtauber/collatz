@@ -72,7 +72,7 @@ shows rStation's own figures for each (rstation_stats.py fetches them). The rSta
 ["8", "10", "2 v3"], with "rstation_slot" the time of the next open slot; each listed card shows its place. Under the strip, "Decisions" lists James's standing decisions
 from the LOG (rows starting **Decision D…**, see AGENTS.md) with who has acknowledged each (**Seen D…**). Queued tasks older than STALE_HOURS (by their "added" time)
 are marked stale. Claude's column also lists other agents' changes left uncommitted for ARRIVAL_MINUTES,
-except the paths queue.json lists under "keep_uncommitted". An agent listed under "away" in queue.json (out of quota, say) is flagged Away with the reason. An agent with nothing running is flagged Idle, with when it
+except the paths queue.json lists under "keep_uncommitted". An agent listed under "away" in queue.json (out of quota, say) is flagged Away with the reason. An agent says what it is doing in now/<agent>.md (one line when it starts, `idle` when it stops); while that line is under four hours old the board shows it in place of its own guess, and a next: line that says running is believed only while the note’s files are under four hours old. An agent with nothing running is flagged Idle, with when it
 last logged and the first thing it could pick up: the top of its list under "Waiting on each agent",
 else its first queued task, else its first "When free" item; with none of those it is flagged as
 needing a task. An agent seen in the last IDLE_GRACE minutes (a LOG row, or an edit to its notes, checks
@@ -248,6 +248,8 @@ def waiting_on(e: dict) -> str:
 
 
 ACTIVE_MINUTES = 30  # uncommitted edits this recent mean someone is working on the note now
+RUNNING_HOURS = 4  # a next: line that says (running) counts only while some file of the note is this fresh
+STATED_HOURS = 4  # what an agent wrote in now/<agent>.md counts as current for this long
 
 
 def git_changes() -> tuple[set[str], set[str]]:
@@ -390,8 +392,12 @@ def activity(e: dict, files: list[str], changed: set[str], now: float, machine: 
     if re.search(r"\brunning\b", e["next"], re.I):
         step = re.split(r"\(running\)", e["next"], maxsplit=1, flags=re.I)[0]  # the running step itself
         who = named.group(1) if named else author
-        e["active_doing"] = own_verb(e, who, step, "working")
-        return "next step running", who, not named
+        seen = [(HERE / f).stat().st_mtime for f in files if (HERE / f).exists()]
+        hours = (now - max(seen)) / 3600 if seen else 0
+        if hours < RUNNING_HOURS:
+            e["active_doing"] = own_verb(e, who, step, "working")
+            return "next step running", who, not named
+        e["stale_running"], e["stale_who"] = round(hours), who  # a claim nobody cleared is not work in progress
     recent = [(HERE / f).stat().st_mtime for f in files if f in changed]
     if recent and (age := (now - max(recent)) / 60) < ACTIVE_MINUTES:
         # Who made the edits: a reviewer's own review files name the reviewer; before any review has
@@ -438,6 +444,30 @@ def agent_activity(changed: set[str], now: float) -> dict[str, list[tuple[str, s
             if hits and (age := (now - max(hits)) / 60) < ACTIVE_MINUTES:
                 out.setdefault(a, []).append((f"Working in {d}", f"Working in {d}: {len(hits)} uncommitted files, "
                                               f"last edited {max(1, round(age))} min ago"))
+    return out
+
+
+def stated(now: float) -> dict[str, tuple[str, float, bool]]:
+    """What each agent says it is doing: the last line of now/<agent>.md, which the agent writes when it
+    starts something (`2027-01-01T19:52Z | what, for whom`) and when it stops (`2027-01-01T20:31Z | idle`).
+    Returns agent -> (what, minutes since, whether it says it has stopped). A line with no readable
+    time, or a time in the future, takes the file's own time."""
+    out: dict[str, tuple[str, float, bool]] = {}
+    for a in AGENTS:
+        f = HERE / "now" / f"{a.lower()}.md"
+        lines = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
+        if not lines:
+            continue
+        m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d)(?::\d\d)?Z?\s*\|\s*(.*)$", lines[-1])
+        what, t = (m.group(2).strip() if m else lines[-1]), None
+        if m:
+            try:
+                t = datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc).timestamp()
+            except ValueError:
+                t = None
+        if t is None or t > now + 120:
+            t = f.stat().st_mtime
+        out[a] = (what or "idle", (now - t) / 60, not what or bool(re.match(r"(idle|done|stopped|nothing)\b", what, re.I)))
     return out
 
 
@@ -1660,12 +1690,31 @@ def at_work(entries: list[dict], machine: list[dict], tasks: list[dict], done: d
     now, later = {a: [] for a in AGENTS}, {a: [] for a in AGENTS}
     for r in machine:
         now[r["agent"]].append((r["title"], f"{r['job']} · {r['cores']} cores · expected end {r['end']}", False))
+    jobs = {a: list(now[a]) for a in AGENTS}  # machine jobs are facts, whatever an agent says it is doing
     for e in entries:
         if e.get("active") and not e.get("active_job"):
             what = f"{e.get('active_doing', 'working').capitalize()} {'Paper ' + str(e['number']) + (' v' + str(e['version']) if e.get('version') else '') + ': ' if e.get('number') else ''}{e['claim']}"
             now[e["active_who"]].append((what, f"{what} ({e['active']})", e["active_guess"]))
     for a, rows in (loose or {}).items():  # work in progress that belongs to no card (agent_activity)
         now[a] += [(text, tip, True) for text, tip in rows]
+    for e in entries:  # a card whose next: line still says (running) long after anything of it changed
+        if e.get("stale_running") and e.get("stale_who") in later:
+            later[e["stale_who"]].append((f"Out of date: “{short(e['claim'], 60)}” still says running",
+                                          f"{e['paths'][0]}: its next: line says (running), but none of its files has changed "
+                                          f"for {e['stale_running']} h. Clear the claim or say what is running.",
+                                          f"untouched {e['stale_running']} h"))
+    for a, (what, age, stopped) in stated(time.time()).items():  # what the agent itself says comes before any guess
+        if a in AWAY:
+            continue
+        since = datetime.fromtimestamp(time.time() - age * 60, timezone.utc).strftime("%H:%M")
+        where = f"now/{a.lower()}.md"
+        if age >= STATED_HOURS * 60:  # too old to trust: keep the guesses and show it, marked
+            if not stopped:
+                now[a].append((f"{what} · stated {age / 60:.0f} h ago", f"{a} wrote this in {where} at {since} UTC and has not updated it", True))
+        elif stopped:  # it says it has stopped, so guesses from cards and edits are out of date
+            now[a] = jobs[a]
+        else:
+            now[a] = [(f"{what} · since {since}", f"{what} (stated by {a} at {since} UTC in {where})", False)] + jobs[a]
     subs = submissions(order or [], slot)
     if subs:
         line = " · ".join(what.removeprefix("Paper ") + (f" at {short_when}" if short_when else "") for what, short_when, _ in subs)
