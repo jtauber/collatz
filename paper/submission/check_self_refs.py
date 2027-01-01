@@ -9,7 +9,10 @@ and a warning otherwise (cite the preprint at a commit-pinned URL instead). A co
 source of a paper that is now accepted also fails (the paper's source is its papers.json file or a collaboration
 manuscript whose header has "number: N"). Any rStation paper link without a version (/vN) fails, ours or others':
 the 528 review asked for "conventional numbered bibliographic entries with authors, versions and immutable
-manuscript links".
+manuscript links". Last, a line that names an accepted paper of ours by its title must carry that paper's
+versioned rStation link, wherever its own link points (this catches a preprint cited from a path the source
+table does not know, as Paper 14 cited Paper 8 on 1 January 2027); a heading line is exempt, so a paper may
+carry its own title.
 
 Usage: python3 -I check_self_refs.py FILE... ; exit status 1 if any failure.
 """
@@ -28,6 +31,20 @@ def accepted():
         if p.get("badge") == "accepted":
             m = re.search(r"https://rstation\.ai/problems/collatz/papers/\d+/v\d+", p.get("status", ""))
             out[str(p["number"])] = m.group(0) if m else "?"
+    return out
+
+
+def key(s):
+    """Letters and digits only, lower case: a title compares equal however its markup and spacing are written."""
+    return re.sub(r"[^0-9a-z]", "", re.sub(r"<[^>]+>", "", s).lower())
+
+
+def titles(acc):
+    """Site paper number -> title key, for accepted papers."""
+    out = {}
+    for p in json.loads((ROOT / "site/data/papers.json").read_text(encoding="utf-8"))["papers"]:
+        if str(p["number"]) in acc and len(key(p.get("title", ""))) >= 20:
+            out[str(p["number"])] = key(p["title"])
     return out
 
 
@@ -55,7 +72,14 @@ def findings(text, acc):
         SOURCES = sources()
     out = []
     ours = " ".join(acc.values())
+    named = titles(acc)
     for ln, line in enumerate(text.splitlines(), 1):
+        if not line.lstrip().startswith("#"):
+            k = key(line)
+            for n, tk in named.items():
+                m = re.search(r"/papers/(\d+)/v\d+", acc[n])
+                if tk in k and not (m and f"/papers/{m.group(1)}/v" in line):
+                    out.append(("FAIL", ln, f"names Paper {n} by its title without its rStation entry {acc[n]}"))
         for n in re.findall(r"collatz\.jtauber\.com/papers/#paper-(\d+)", line):
             if n in acc:
                 out.append(("FAIL", ln, f"site link to Paper {n}, which is accepted as {acc[n]}; cite it by rStation number"))

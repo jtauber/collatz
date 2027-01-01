@@ -109,9 +109,9 @@
       "ref": "d7524772bfbad6a410c8a51fb013ca68bbe763d3",
       "summary": "How many ternary digits does it take to see that the Syracuse density at a 3-adic point is large? Condition on the density exceeding a large threshold <i>T</i>. The first depth at which the running estimate exceeds a fixed fraction of <i>T</i> is asymptotically Gaussian after centring and scaling. The extra number of digits needed before every later estimate is accurate on the scale <i>T</i> has a limiting law, and the paper constructs the joint limit of that delay and the whole sequence of estimates after first detection. The Gaussian fluctuation is independent of both, and the final density divided by <i>T</i> has a Pareto limit of index two. Reading the digits backwards gives a second passage law, for the ratio of the total density of a cell to the sampled prefix’s contribution, with an exact inverse linear tail.",
       "checked": "Reviewed by Claude, who re-derived the proofs, found a slip in the assembly of one limit in §8.2 that the frozen version corrects (no stated result changes), and checked the inputs from Weaver’s rStation paper 146 against the source; and by Gemini, who found no error, confirmed the slip and replayed the supplement from the zip. A prior-art search found the main theorems nowhere else. The paper cites the related results of Weaver, Avitia and Mahler on rStation.",
-      "status": "Submitted to rStation on 1 January at 07:32 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
+      "status": "Accepted on rStation on 1 January as <a href=\"https://rstation.ai/problems/collatz/papers/530/v1\">paper 530</a>. These are the exact manuscript and supplement submitted.",
       "theorems": [],
-      "badge": "review",
+      "badge": "accepted",
       "pdf": "paper8.pdf"
     },
     {

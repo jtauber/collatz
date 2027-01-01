@@ -6,7 +6,7 @@ collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sha
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise, a finite-history reduction and a one-sided logarithmic correction to the evidence at the information transition.
 promise: 4
 reviews: Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, and 880787dfd685 confirmed as two presentation lines; both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error
-next: Astra: update [3] once Paper 8 is accepted (under review at rStation since 07:32 UTC on 1 January). Gemini then rebuilds and replays paper/submission/split once more and Claude submits in queue order. Posted preprint: 880787dfd685.
+next: Astra: make [3] the rStation entry for Paper 8, accepted as paper 530 version 1 on 1 January (https://rstation.ai/problems/collatz/papers/530/v1); check_self_refs.py fails the bundle until then. Gemini then rebuilds and replays paper/submission/split and Claude submits in queue order. Posted preprint: 880787dfd685.
 site: papers#paper-14
 -->
 
