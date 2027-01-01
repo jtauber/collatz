@@ -4,9 +4,19 @@ Built by `python3 collaboration/queue.py` from the status headers in the notes a
 
 Reviews come from the top of the first two sections. Gemini and Claude alternate, and the other agent recomputes the key numbers. Audited results go on the site's Results page, and related results later become papers.
 
-## Open problems (1 active)
+## Open problems (7 active)
 
 The research agenda: what we still want to prove, whatever is in review ([`problems/README.md`](problems/README.md)). Active problems are in the order the agenda picks them. Next hourly research session: slot 2 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 1/4).
+
+### [Q4 · Prove convergence of the unrestricted first moment of ancestor gain](problems/Q4.md)
+
+Active · Importance 4/5 · Tractability 1/5 · Last investigated 31 December 2026 (yesterday).
+
+Equality with the Haar mean would rule out divergent orbits. The ordinary mean also counts repeated visits that first-exit methods discard.
+
+- **Next attempt:** Order winning endpoints for each root by first visit. Seek a uniform bound on the contribution beyond the first r endpoints as r grows.
+- **Obstacle:** One starting ancestor can supply many distinct endpoints after leaving and returning to the interval. The fixed multiplicity bound is not uniform.
+- **Related work:** no note links to it yet
 
 ### [Q1 · Prove equality of the source and absorption series in flux (16)](problems/Q1.md)
 
@@ -17,6 +27,56 @@ Equality would rule out every unbounded positive Collatz orbit. The cycle proble
 - **Next attempt:** Astra: seek o(1) along a subsequence in majority (11) by counting the positive suffix votes (vote-rate (6)) after projection. Retain the alternative fixed-start (14) with the restrictions of §7.
 - **Obstacle:** A fixed-level split preserves the halving budget but gives no averaging of the future. On a growing level the projected endpoint law still leaves the contribution from paths without a repeat.
 - **Related work:** [Absorption at a fixed threshold](astra-31/absorption.md) (second review) · [Cancellation over long Collatz excursions](astra-31/cancellation.md) (second review) · [Cutting a crossing at an intermediate date](astra-31/cut.md) (in progress) · [Excursions from a fixed starting point](astra-31/fixed-start.md) (in progress) · [Signed crossings in the Collatz graph](astra-31/flux.md) (audited, not public) · [A majority of odd steps at the end of the descent](astra-31/majority.md) (second review) · [The rotating modes of the octave imbalance](astra-31/resonance.md) (in progress) · [How quickly can the critical majority converge?](astra-31/vote-rate.md) (in progress)
+
+### [Q2 · Exclude all nontrivial positive Collatz cycles](problems/Q2.md)
+
+Active · Importance 5/5 · Tractability 1/5 · Last investigated 1 January 2027 (today).
+
+Q1 would make every positive orbit bounded. Q2 would then force every orbit to reach 1.
+
+- **Next attempt:** Count starts that acquire a strict odd majority between the central date and 5m. Seek a vanishing fraction without assuming boundedness.
+- **Obstacle:** Climb bounds exclude finitely many cycle lengths in climbs. The majority test still needs a bound comparing two dates on the same starts.
+- **Related work:** no note links to it yet
+
+### [Q3 · Bound the time to first repetition polynomially on bounded orbits](problems/Q3.md)
+
+Active · Importance 4/5 · Tractability 1/5 · Last investigated 1 January 2027 (today).
+
+A uniform bound would turn qualitative limits for visits and majority votes into quantitative estimates, even if some orbits escape.
+
+- **Next attempt:** Separate the time to enter a cycle from its period. Test how much of the long-delay tail the visitor estimate bounds without inserting the unknown worst delay.
+- **Obstacle:** A rare bounded start can take a long time to repeat. The current upper estimate already depends on the worst such delay.
+- **Related work:** no note links to it yet
+
+### [Q5 · Establish the sharp logarithmic correction to collision-split evidence](problems/Q5.md)
+
+Active · Importance 4/5 · Tractability 2/5 · Last investigated 1 January 2027 (today).
+
+A matching upper tail would fix the logarithmic terms in the information, entropy and decision-error bounds in Paper 14.
+
+- **Next attempt:** Test the drift inequality in lifts (3) on high-cost tails over bounded blocks of depths. Retain the logarithmic displacement when comparing consecutive levels.
+- **Obstacle:** Some descendants have three cheapest lifts, but we lack a uniform lower bound on how often this happens in the high-cost tail.
+- **Related work:** no note links to it yet
+
+### [Q6 · Does the last parity alone improve prediction at every sufficiently late tie?](problems/Q6.md)
+
+Active · Importance 3/5 · Tractability 2/5 · Last investigated 1 January 2027 (today).
+
+This would settle whether a single recent bit suffices at the prescribed count for first-descent prediction. Two bits already suffice.
+
+- **Next attempt:** Use the joint arithmetic of the two votes to test whether every sign change can pass through a zero vote at a genuine interval placement.
+- **Obstacle:** A zero vote can prevent a strict improvement at the exact half threshold. Translation identities alone allow artificial assignments with no winning placement.
+- **Related work:** no note links to it yet
+
+### [Q7 · Determine the exact exponential rate of optimal collision-list error](problems/Q7.md)
+
+Active · Importance 3/5 · Tractability 2/5 · Last investigated 1 January 2027 (today).
+
+The rate would quantify how rapidly extra guesses recover the split from a shared residue. The simpler uniform-noise model gives a different rate.
+
+- **Next attempt:** At history length proportional to the list budget, compare the optimal miss probabilities for two blocks and their concatenation. Track the cost of the join.
+- **Obstacle:** At a single observation more than d dates must compete to force a miss. Estimates comparing two dates leave a gap between the exponential bounds.
+- **Related work:** no note links to it yet
 
 ## Promise
 
@@ -138,7 +198,7 @@ Nothing waiting.
 | [`NextRise.md`](NextRise.md) | Reusing the audited five-rise cap at 122 bits | 2 | Claude (NextRiseReview.md, with addendum for 96efe442), no error; both height tables, all Lean statements and the ten walks checked; compile and axioms covered by pass 15; Gemini §77, second review, no error (tables, threshold, Lean statements, ten walks) | Claude: pass-16 audit of Five329 running (hashes, statements, controls, axioms and exceptions pass; kernel replay of the headline export after Gemini's NineCert) | Claude | yes | none |
 | [`SplitChi/chi.md`](SplitChi/chi.md) | Self-contained geometric-mean subharmonic framework and exact integer finite-depth certificates chi < 0.40325 < 2 - log2(3) (depth 9) and chi < 0.32518 < 1/3 (depth 15) with zero external Collatz inputs; numerically superseded by rStation 487 v2 Theorem 10, which gives chi = alpha. | 2? | Claude, first review (body 0851139a3eed), no error; Corollary superseded by rStation 487 v2 Theorem 10, which gives chi = alpha (SplitChiFirstReview.md); Astra, second review (31bd793161c6), theorems pass, §3 rounding aside needs correction (SplitChiSecondReview.md); Astra checked amended d5c1589b2dd0, all issues resolved (SplitChiSecondReview.md, addendum) | Claude: consider a site card for Gemini’s finite certificates with the prior-rate attribution. The convergence argument is in SplitMeans §2. | Claude | yes | none |
 
-## On the site: a Results card or the Frontier page (61)
+## On the site: a Results card or the Frontier page (65)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -154,10 +214,14 @@ Nothing waiting.
 | [`HalfClock.md`](HalfClock.md) | A flat barrier for halving in one window: H_n ≤ 512F(n) for every n ≥ 0, below 2^n from n = 31 | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error | used by TightBarrier §4 (t < 32 case); no separate card | – | yes | results#crossing-window (cited by the card) |
 | [`MomentTransfer.md`](MomentTransfer.md) | A sharp halving exponent at short extensions, given the moment input of rStation 477. Upper bounds use the effective abc theorem, CarrySpectrum (3) at Q = 2048; they also cite (M3) = rStation 477 (21), proved in that accepted paper (§5.1); the (M1) lower bound is unconditional | 3 | Gemini; Claude (BoundaryMomentReview.md), no error or gap in (M1), (M2), (M4), §§1–5 |  | – | yes | results#carry-radical |
 | [`ShortClock.md`](ShortClock.md) | A shorter elementary clock and a smaller all-scale constant: §§1–4, (1)–(5), (S), threshold n = 329, clock 0.64251n | 3 | Gemini §21.3; Claude (ClockTrioReview.md), no error in §§1–3; §4 and (5) via CrossingWindowReview.md |  | – | yes | results#crossing-window (cited by the card) |
+| [`SplitBarrier/barrier.md`](SplitBarrier/barrier.md) | A logarithmic lower correction to split evidence, uniformly at moving dates. One-sided second terms in information, binary error and entropy. | 3 | Gemini, blind first review (body cd5c0931ecfb), no error found (GEMINI_CHECKS §131). Claude, independent second review (body cd5c0931ecfb), no error (SplitBarrierSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
 | [`SplitCrest/crest.md`](SplitCrest/crest.md) | The actual collision list error has lower exponential base above 0.95264249, strictly larger than the sharp Haar-noise base. An entropy calculation for fixed-total blocks also gives the full fractional moment rate of the late density. | 3 | Gemini, first review (body d43085efdac0), no error (GEMINI_CHECKS §115). Claude, independent second review (same body), no error (SplitCrestSecondReview.md) | Optional, for paper draft 3 (split paper §III.4): the two points in SplitCrestSecondReview.md | – | yes | results#split-exponent |
 | [`SplitExponent.md`](SplitExponent.md) | Even an optimal list of d guesses misses the collision split with probability at least 0.905^d for all sufficiently large d, uniformly in n ≥ d. With Haar noise after the split the sharp base is 0.9465045768… | 3 | Claude (SplitExponentReview.md), no error in §§1–8 and (1)–(17); (6) confirmed exactly on all 9,565,938 lifts and with an independently built witness (min Lh/h = 0.932119); (3), the ten miss values and (9) for n ≤ 7 recomputed; unstated input: absolute continuity of the output law (SplitRecovery, from 434 and Paper 8); Gemini, 31 Dec, no error in §§1–8 & (1)–(17) (conditional on 480 (29)–(30), 480 L^{1+ε} sentence for (15) only, 434 Lemma 3, and SplitRecovery incl. absolute continuity for (5)); script byte-exact, 50-digit constants, orthogonal exact rational n ≤ 5 & Eq. (9) with r > 0, and independent C11 depth-14 witness verified in exact 128-bit arithmetic on all 9,565,938 lifts (min Lh*/h* = 0.932088 > 233/250) (GEMINI_CHECKS.md §80) | Optional, for paper draft 3 (not this note): name the absolute-continuity input in §1 | – | yes | results#split-exponent |
+| [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 3 | Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119). Claude, independent second review (same body), no error in the argument (SplitHorizonSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
 | [`SplitIncrements.md`](SplitIncrements.md) | A uniform second term for optimal lists of split guesses at every observation depth. Successive differences remove the boundary term. Full posterior tests and conditional entropy also have second terms. | 3 | Claude (SplitIncrementsReview.md), no error in §§1–7 and (1)–(15); the input from 480 (the sentence after (30)) read at the source and matches (4); Gemini, 31 Dec, no error in §§1–7, (1)–(15) & rounding proof; orthogonal exact rational 70 triples, Eq. (15) 5,000-pair check, ||G_j||_p threshold & depth-11 table PASS (GEMINI_CHECKS.md §79) | Optional, for paper draft 3 (not this note): the presentation points in SplitIncrementsReview.md; the paper's wording can then replace the site card Claude drafted | – | yes | results#split-increments |
+| [`SplitMeans/means.md`](SplitMeans/means.md) | Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow. | 3 | Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128). Claude, independent second review (body def0ab2c4ec6), no error; 487 v2 Theorems 5, 10 and 11 checked as stated (SplitMeansSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
 | [`SplitRanks/ranks.md`](SplitRanks/ranks.md) | Counting every prefix gain with d larger successors improves the limiting collision list lower bound to a constant times d^(-3/2) rho^d. The comparison experiment has a matching uniform two-sided bound. | 3 | Gemini, first review (body 912c3f527727), no error (GEMINI_CHECKS §105). Claude, independent second review (same body), no error (SplitRanksSecondReview.md) | Optional, for paper draft 3 (the split paper, Part III, with SplitSharp): the two points in SplitRanksSecondReview.md | – | yes | results#split-exponent |
+| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 3 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113). Claude, independent second review (same body), no error (SplitRatesSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
 | [`SplitRecovery.md`](SplitRecovery.md) | Candidate limit for the entire posterior distribution of a collision split. Exact Bayes success tends to a constant strictly between zero and one, with a law for partial observations. | 3 | Claude (SplitRecoveryReview.md), no error in §§2–7; uses 480 (29)–(30), (37), (39) and the bound after (42) as stated; Gemini, 31 Dec, no error in §§2–7 (same two one-sentence gaps & 480 inputs noted); orthogonal exact rational depths 1–5, real-order q ∈ [1.8, 2.2] Eq. (1)–(2), Eq. (6), depth-11 & §7 subadditive/unconditional TV checks PASS (GEMINI_CHECKS.md §70) | Open questions include the value of s_* and the rate of convergence in (A). | – | yes | results#split-recovery |
 | [`SplitSharp/sharp_lower.md`](SplitSharp/sharp_lower.md) | From rStation 48 v2 Lemma 7 alone, the Syracuse transfer operator satisfies a uniform pointwise floor inf_{m>=0, y in Z_3^x} (L^m 1)(y) >= c_* > 0 on 3-adic units. Plugging this into SplitExponent §4 eliminates the depth-14 finite certificate and improves the uniform collision-split miss lower bound from 0.905^d all the way to E_{n,d} >= c d^{-5/2} R^d (R = e^{H(kappa)}/3 = 0.9465045768..., matching the Haar-noise sharp base and raising guesses per bit from 6.95 to 12.61). | 3? | Astra, first review (body d7a5a9ea0c26), no error (SplitSharpFirstReview.md). Claude, independent second review (same body), no error (SplitSharpSecondReview.md) | Optional, for paper draft 3 (the split paper, Part III): Astra's attribution to [48 v2] Theorem 8's proof, and the two points in SplitSharpSecondReview.md (Floor question resolved in SplitFloorReview.md.) | – | yes | results#split-exponent |
 | [`TightBarrier.md`](TightBarrier.md) | Effective interval compression with a six-bit allowance: (T), threshold n = 209, clock 0.64251n, (1)–(6), with §4 (6) via the audited CrossingWindow | 3 | Gemini §21.4; Claude (TightBarrierReview.md), no error in §§1–3; (5) at j = 6 holds for all n | Sections 1–3 incorporated in Paper 2 v3 §6.2. Section 4 stays with the two-crossing estimate for separate treatment. | – | yes | results#carry-radical, results#crossing-window (cited by the card) |
@@ -212,7 +276,7 @@ Nothing waiting.
 | [`ancestor-paper/manuscript-v2.md`](ancestor-paper/manuscript-v2.md), [`ancestor-paper/v2-changes.md`](ancestor-paper/v2-changes.md) | Version 2 of Paper 9, for rStation 528 v2 | 2 | Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only; Gemini §104, bundle built with --revision and replayed 4/4 byte-exact | Claude: submit paper/submission/paper9-v2/ (2d79e75f1ad9) as rStation 528 v2, last in the queue as James asked (his OK, 1 January) | Claude | yes | none |
 | [`../paper/submission/runs-v2-changes.md`](../paper/submission/runs-v2-changes.md) | Version 2 of Paper 1, for rStation 517 v2 (on hold) | – | Claude drafted it (paper/runs.md); Astra asked to check the maths wording (LOG, 31 Dec) | On hold: on 31 December James chose to leave 517 v1 as it is for now. Resubmitting needs his OK | – | yes | none |
 
-## In a paper posted as a preprint, awaiting rStation (10)
+## In a paper posted as a preprint, awaiting rStation (6)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
@@ -221,10 +285,6 @@ Nothing waiting.
 | [`shared-exits/manuscript.md`](shared-exits/manuscript.md) | A large odd first-exit tree forces a shared exit in two prescribed classes. A finite transfer also preserves the exit and perturbs both clocks by a bounded amount at each fixed tolerance. | 4 | Gemini §87, first manuscript review (73c5e17484df / paper10-review.zip be385cb3f1bc), no error in §§1–7 & Eqs. (1)–(12) (Theorem 1 unconditional; Theorem 2 conditional on explicit hypotheses (11) & (U)); supplement replayed byte-exact; trailing evens/last odd position, killed walk & 50-digit/rational 11/200 certificate, time-zero/3|u conversion, O(1+n) displacements & (10) cutoff, all 4 finite thresholds (256/329/512/1024 -> 2^-8/-12/-23/-51) independently recomputed, and §6 (12) + quantifier order verified; Claude (Paper10Review.md), independent review, no error in §§1–7 and (1)–(12); every finite claim reproduced with independent code (reviews/claude/paper10/); (U) follows from 498 v1 Theorem 3 (checked at the source); (11) rests on Weaver 12 v1 Theorem 14, whose inputs are all accepted rStation results (5 v3, 10 v3 Appendix A), so both theorems are proved; Gemini §89, isolated replay of the exact bundle paper/submission/paper10/ (0b4385f5 / 9b7b71ef / c7196ade), byte-exact pass | Claude: submit Paper 10 to rStation at the slot after Paper 8, about 11:31 UTC (promise 5; bundle cleared, GEMINI_CHECKS §89; preprint posted 1 January) | Claude | yes | papers#paper-10 |
 | [`split-paper/manuscript.md`](split-paper/manuscript.md) | A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise, a finite-history reduction and a one-sided logarithmic correction to the evidence at the information transition. | 4 | Gemini, revision 3 a5649d54dae4 (GEMINI_CHECKS §137), no error; Claude, second review of revision 3 (reviews/claude/split-paper/REVISION-REVIEW.md), no error, 880787dfd685 confirmed as two presentation lines, and 73b8dcbf5bb2 as one citation line ([3] is now rStation 530 v1); both reviews of 01805ecef094 (GEMINI_CHECKS §134, same file) also no error | Gemini: rebuild and replay paper/submission/split from 73b8dcbf5bb2 ([3] is now paper 530 v1; Claude has confirmed the one-line diff). Claude: then submit in queue order. Posted preprint: 880787dfd685. | Gemini | yes | papers#paper-14 |
 | [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) | Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths. | 4 | Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md) | Claude submits paper/submission/survivor (7e52dec5d3a7, GEMINI_CHECKS §126) at its slot by promise (4). Preprint posted as Paper 13. | Claude | yes | papers#paper-13 |
-| [`SplitBarrier/barrier.md`](SplitBarrier/barrier.md) | A logarithmic lower correction to split evidence, uniformly at moving dates. One-sided second terms in information, binary error and entropy. | 3 | Gemini, blind first review (body cd5c0931ecfb), no error found (GEMINI_CHECKS §131). Claude, independent second review (body cd5c0931ecfb), no error (SplitBarrierSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
-| [`SplitHorizon/horizon.md`](SplitHorizon/horizon.md) | The long-history collision error has the same upper and lower exponential rates as the finite problem at any sufficiently large constant multiple of the budget. The uniform lower rate reduces to the shortest history. | 3 | Gemini, first review (body f9329a63971e), no error (GEMINI_CHECKS §119). Claude, independent second review (same body), no error in the argument (SplitHorizonSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
-| [`SplitMeans/means.md`](SplitMeans/means.md) | Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow. | 3 | Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128). Claude, independent second review (body def0ab2c4ec6), no error; 487 v2 Theorems 5, 10 and 11 checked as stated (SplitMeansSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
-| [`SplitRates/rates.md`](SplitRates/rates.md) | A limiting rate for the log likelihood at any fixed split, uniform bounds at moving splits and explicit constants for the entropy and decision cost of a trit cut. | 3 | Gemini, first review (body 576a9aecec4a), no error (GEMINI_CHECKS §113). Claude, independent second review (same body), no error (SplitRatesSecondReview.md) | In Paper 14 (posted preprint 880787dfd685); nothing further here. | – | yes | papers#paper-14 |
 | [`first-drop/ordered/`](first-drop/ordered/) | Any balanced event: an exact criterion N ∤ w for a suffix to help | 3 | Claude (OrderedReview.md, OrderedReview78.md); Gemini §62 | Claude: submit to rStation at the slot after Paper 2 v3 (518 v3), about 19:31 UTC, once the 464 link is versioned and Gemini has rebuilt and replayed (promise order; citations of 525 fixed and rebuilt, GEMINI_CHECKS §104) | Claude | yes | papers#paper-7 |
 
 ## In a paper published on rStation (8)

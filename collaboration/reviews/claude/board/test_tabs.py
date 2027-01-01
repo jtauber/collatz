@@ -53,5 +53,8 @@ revs = [e for e in json.loads((HERE / "queue.json").read_text(encoding="utf-8"))
 check("every revision card has a short title and says what it changes inside the card",
       revs and all(len(e["claim"]) <= q.REVISION_TITLE and e.get("detail") and f'<p class="detail">{q.html.escape(e["detail"])}</p>' in page for e in revs),
       str([(e["paths"][0], len(e["claim"])) for e in revs]))
+m = re.search(r'\(Site papers ([0-9, ]+)\)"><span class="icon[^>]*></span>Preprint, awaiting rStation<span class="count[^>]*>(\d+)<', page)
+check("a note that a paper collects is not a paper card: the preprint column has one card per paper",
+      bool(m) and len(m.group(1).split(", ")) == int(m.group(2)) and "Part of <a" in page, m.group(0)[:120] if m else "no preprint header")
 check("no problems at all still gives a panel", 'class="agenda"' in q.agenda_html(HERE, [], (None, 1), today))
 print("ALL PASS" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)

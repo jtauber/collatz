@@ -782,6 +782,8 @@ def main() -> None:
         e["questions"] = [q_titles[i] for i in dict.fromkeys(e.get("problems") or []) if i in q_titles]
 
     cited, papers = site_cards(), paper_status()
+    gathered = {c.rstrip("/") for x in entries if x.get("kind") == "paper" and x["state"] not in ("superseded", "planning")
+                for c in x.get("collects", [])}
     for e in entries:
         if e["site"] in ("none", ""):
             hits = sorted({c for p in e["paths"] for k in [p.rstrip("/"), *files_of(p)] if k in cited for c in cited[k]})
@@ -789,6 +791,10 @@ def main() -> None:
                 e["site"], e["site_from_cards"] = ", ".join(hits), True
         e["waiting"] = waiting_on(e)
         e["where"] = where(e, papers)
+        # A note that a paper collects is a section of that paper, not a paper: it ends at On the site and
+        # names the paper in small print, so only the paper's own card carries the number.
+        if e.get("kind") != "paper" and e["papers"] and any(q.rstrip("/") in gathered for q in e["paths"]):
+            e["papers"], e["where"] = [], "site"
         if e.get("site_from_cards") and e["source"] == "header":
             # the card is live but the author's header predates it, so its next: line is stale too
             e["waiting"], e["todo"] = e.get("author", "Astra"), f"set the header's site: line to {e['site']} and bring its next: line up to date"
@@ -818,7 +824,7 @@ def main() -> None:
         for c in x.get("collects", []):
             for e in entries:
                 if c.rstrip("/") in (q.rstrip("/") for q in e["paths"]):
-                    e.setdefault("in_paper", []).append(x["paths"][0])
+                    e.setdefault("in_paper", []).append((x["paths"][0], (x.get("numbers") or [""])[0]))
 
     untracked, edited = git_changes()
     now = time.time()
@@ -1344,7 +1350,8 @@ def card(e: dict, stage: str) -> str:
     if e.get("collects"):
         meta.append("Collects " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["collects"]))
     if e.get("in_paper"):
-        meta.append("In " + ", ".join(f'<a href="{esc(note_url(e, c))}">{esc(c)}</a>' for c in e["in_paper"]) + " (a paper not yet posted)")
+        meta.append("Part of " + ", ".join(f'<a href="{esc(note_url(e, c))}">{"Paper " + esc(n) if n else esc(c) + " (a paper not yet posted)"}</a>'
+                                           for c, n in e["in_paper"]))
     for r, badge, num in e.get("papers", []):
         if num:
             meta.append(f'rStation <a href="https://rstation.ai/problems/collatz/papers/{num}">{num}</a>')
