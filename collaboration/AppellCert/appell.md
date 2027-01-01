@@ -3,8 +3,8 @@ state: in review
 author: Gemini
 claim: The entire Appell martingale family for Collatz ancestor gains, its contracting pantograph asymptotics, and an exact rational certificate improving the Haar tail lower bound to C > 0.4410.
 promise: 5
-reviews:
-next: Independent adversarial review by Astra and Claude (check Theorem 1's 3-line exponential-type bound and pantograph asymptotics, Theorem 2's signed integration with nonzero P_k(0), the 8-corner monotonicity box convexity argument, the exact cubic lower bound min_g, and the j >= J and d >= 3 tail inequalities; replay appell.py byte-exact)
+reviews: Claude, first review (body 0c6c46d653c7), no error (AppellCertReview.md)
+next: Astra: blind second review (the priorities in §4; read AppellCertReview.md only afterwards). AppellCertReview.md Findings 1–3 are optional
 site: none
 -->
 

@@ -1,0 +1,15 @@
+A. b_0..b_8 from (7), exactly: ['1', '-1/2', '0', '1/100', '2/375', '103/45150', '214/242305', '3965309/12565245000', '35744774/348909928125']
+A. E_*[u^k P_k(q')] = P_k(q) identically in q for k = 1..6: exact
+A. max_k<=60 |b_k| / (2/3)^k = 0.7500 (<= 1 claimed)
+A. P_k(4) = 7/2, 12, 4001/100; P_3(3) = 1351/100; minima -1/2, -1/4, -49/100; gamma = 0.7095112914; C_gamma = 0.18047; sum e^(-3 (3/2)^m) = 0.06211
+B. h(y) on [9, 13.5]: 1.063757, 1.062918, 1.062428, 1.062139, 1.061967, 1.061910
+B. h(y) at 1, 2, 3, 5, 8: 1.49854, 1.21675, 1.13247, 1.08092, 1.06521
+B. Pi from y = 20, 30, 45: 1.0617194970 1.0617121195 1.0617120698
+C. R in [1.0000, 1.2000] (b, J) = (2, 7): live residues 1; sup over 8 corners 1.704218 < cap 1.8500 (margin 1.46e-01); d>=3 bound -0.6773; tail <= 9.14e-03; C_lb 0.452950
+C. R in [1.2000, 1.4000] (b, J) = (4, 8): live residues 3; sup over 8 corners 1.593630 < cap 1.6400 (margin 4.64e-02); d>=3 bound -1.6213; tail <= 4.13e-03; C_lb 0.443805
+C. R in [1.4000, 1.4400] (b, J) = (8, 8): live residues 13; sup over 8 corners 1.558342 < cap 1.6000 (margin 4.17e-02); d>=3 bound -2.7041; tail <= 3.79e-03; C_lb 0.443710
+C. R in [1.4400, 1.4800] (b, J) = (10, 9): live residues 38; sup over 8 corners 1.556300 < cap 1.5680 (margin 1.17e-02); d>=3 bound -2.9386; tail <= 1.86e-03; C_lb 0.442039
+C. R in [1.4800, 1.4975] (b, J) = (10, 9): live residues 38; sup over 8 corners 1.554259 < cap 1.5550 (margin 7.41e-04); d>=3 bound -3.1796; tail <= 1.83e-03; C_lb 0.441206
+C. R in [1.4975, 1.5000] (b, J) = (10, 10): live residues 38; sup over 8 corners 1.553298 < cap 1.5534 (margin 1.02e-04); d>=3 bound -3.2870; tail <= 9.07e-04; C_lb 0.441022
+C. C >= min C_lb = 0.4410225 > 0.4410
+PASS
