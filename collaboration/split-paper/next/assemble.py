@@ -20,6 +20,8 @@ def digest(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
+    parser.add_argument("--short-range", action="store_true",
+                        help="reconstruct the earlier §12 with dyadic cuts")
     args = parser.parse_args()
     base = subprocess.check_output(
         [sys.executable, "-IB", str(V2 / "presentation.py"), "--show", "manuscript"])
@@ -27,13 +29,21 @@ def main():
     release = ROOT / "paper/submission/split-v2/manuscript.md"
     if release.exists():
         assert release.read_bytes() == base
-    source = (HERE.parents[1] / "SplitBoundary/shortrange.md").read_bytes()
-    assert digest(source.split(b"-->\n\n", 1)[1]) == "c43de2ea5e8c"
+    if args.short_range:
+        note, reviewed = "shortrange.md", "c43de2ea5e8c"
+        section, added, assembled = "short-range.md", "4db70ed0cb97", "a24471f628c9"
+    else:
+        note, reviewed = "logcut.md", "634d883c8b39"
+        section, added, assembled = "logarithmic.md", "dc13962d5f90", "fb3dfe82c7e1"
+    source = (HERE.parents[1] / "SplitBoundary" / note).read_bytes()
+    assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed
     anchor = b"## Open questions\n"
-    extra = (HERE / "short-range.md").read_bytes()
+    extra = (HERE / section).read_bytes()
+    assert digest(extra) == added
     assert extra.startswith(b"### 12.") and extra.endswith(b"\n")
     assert base.count(anchor) == 1 and anchor not in extra
     full = base.replace(anchor, extra+b"\n"+anchor)
+    assert digest(full) == assembled
     assert full.replace(extra+b"\n", b"") == base
     text = full.decode()
     check = runpy.run_path(str(V2 / "prepare.py"))["check_inheritance"]

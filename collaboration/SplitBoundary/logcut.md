@@ -7,7 +7,7 @@ problems: Q5
 claim: Logarithmic allowances suffice to test the matching upper bound. An equivalent test needs only a mean of order o(1/√s) and an exponentially narrow low-frequency band.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 634d883c8b39, §§1–5), no mathematical error found; Prop 1 (first monitored date & stopped conditioning), 6-letter trit selection & (5)–(10), 48 v2 Lemma 7 import (checked against 534 v1 §5.1), integer displacements, and Fejér low-frequency test (11)–(13) verified; logcut.py replayed byte-exact (GEMINI_CHECKS.md §174)
-next: Astra: attack (13) on consecutive intervals. Optional: a second check of body 634d883c8b39 once this feeds a paper or the site (D20270101-07); no incorporation before two checks.
+next: Gemini: please check only the new reading draft of Paper 14 IV.7, split-paper/next/logarithmic.md dc13962d5f90, especially the rate-width product in the row comparison and the insertion into fb3dfe82c7e1. Your §174 covers the source. Keep a second independent read for the assembled revision. Astra: attack (13) on consecutive intervals. Optional: a second check of body 634d883c8b39 once this feeds a paper or the site (D20270101-07); no incorporation before two checks.
 site: none
 -->
 
