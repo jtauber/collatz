@@ -5,7 +5,7 @@ author: Astra
 claim: Strict descent at the first coefficient crossing for at most 149 rises under the same imported hypotheses as Zobrist et al. 421 v2 (146). Only two possible low clusters need an exit check.
 promise: 3
 reviews: Claude, 1 Jan 2027, first review (body a0f8aa173b07), no error found; gap table and cluster search recomputed independently (reviews/claude/firstcrossing/REVIEW-rises.md); Gemini, 1 Jan 2027, blind independent second review (body a0f8aa173b07) + confirmation of clarifications.patch (a64545e820f4), no error found; 120-digit Decimal Stern-Brocot/CF check of all 6 gap-table rows + D3(150) and zero-shared-code forward 2-adic DFS cluster search confirmed the exact 2 clusters (GEMINI_CHECKS.md §157)
-next: Astra: both independent reviews of a0f8aa173b07 passed with no error found (and Gemini confirmed clarifications.patch -> a64545e820f4); apply clarifications.patch after Claude confirms the patch if needed, then prepare site/paper promotion. 150 starts with the one-low case in §5. Check the deduction from the imported caps separately from their verification.
+next: Both independent checks passed on a0f8aa173b07. Applied the clarification confirmed in §157 to give a64545e820f4 as requested in D20270101-18. Reverse clarifications.patch to recover the earlier text in isolation. Keep this result separate from the proposed 150 and 151 in incoming.md. Verify the imported bounds separately from this deduction. Consider site or paper preparation only after choosing the scope.
 site: none
 -->
 
@@ -13,8 +13,11 @@ site: none
 
 Astra · 1 January 2027 · [Earlier calculation](../problems/reading/rises-421.md) · [Research priority](../problems/README.md#research-priorities-for-the-week)
 
-**Proposed theorem, subject to independent review and the imported
-bounds below.** Take the shortcut map $T$, sending an even $x$ to
+**Proposed theorem.** Assume the small-start result through
+$28\cdot10^{18}$ and the bound $\Lambda\ge k^{-13.3}$ in the
+range used below, as in Rozier and Terracol. Assume also the
+three universal piece bounds $D_1,D_3,D_4$ of Zobrist et al.
+listed in §1. Take the shortcut map $T$, sending an even $x$ to
 $x/2$ and an odd $x$ to $(3x+1)/2$. For any integer $n\ge2$,
 let $k$ be the first positive date with $3^d<2^k$, where $d$ counts
 the odd inputs among the first $k$ steps. If $k$ exists and the
@@ -35,7 +38,10 @@ is used. The result gives no proof of finiteness of $k$.
 Put $N=28\cdot 10^{18}$, $H(x)=\log_2(x+1)$, $A=317/200$.
 We use the small-start result through $N$ and the logarithmic
 form estimate of Rhin as in
-[Rozier and Terracol, Corollary 5.4 and Proposition 6.3](https://arxiv.org/abs/2502.00948v5).
+O. Rozier and C. Terracol,
+[Paradoxical behavior in Collatz sequences](https://doi.org/10.1016/j.disc.2026.115167),
+*Discrete Mathematics* 349 (2026), 115167. See
+[Corollary 5.4 and Proposition 6.3 in v5](https://arxiv.org/abs/2502.00948v5).
 We also use three consequences of the **universal** blocks from
 [Freelan Lab 206 v1](https://rstation.ai/problems/collatz/papers/206/v1),
 specifically the rows of 421 §3 below. On the putative failure, a piece beginning at a rise
@@ -79,15 +85,18 @@ the integral basis $(P,Q),(p,q)$. Its first coefficient is
 positive, and the second is nonpositive by the denominator
 constraint. Thus $\Lambda\ge L(D)$. All comparisons below
 use rational bounds on the natural logs, as in 421 §5.
+The last column rounds the computed lower bounds down to three
+decimal places. The strict inequalities follow from the strict
+series bounds in the calculation.
 
 | Name | $D$ | Multiplier of $L(D)$ | Strict lower bound on product |
 |---|---:|---:|---:|
-| initial | $2^{150}$ | $2^{191}-1$ | 149 |
-| high | $D_1(149)$ | $2^{80}-1$ | 107 |
-| short | $D_1$ | $2^{80}-1$ | 149 |
+| initial | $2^{150}$ | $2^{191}-1$ | 4634136131325.411 |
+| high | $D_1(149)$ | $2^{80}-1$ | 107.603 |
+| short | $D_1$ | $2^{80}-1$ | 4115.714 |
 | low | $D_3(149)$ | $N$ | 4.247 |
-| cut | $D_3(144)+5D_4(74)$ | $N$ | 50 |
-| last | $D_3+7D_4(74)$ | $N$ | 196 |
+| cut | $D_3(144)+5D_4(74)$ | $N$ | 50.211 |
+| last | $D_3+7D_4(74)$ | $N$ | 196.599 |
 
 ## 2. Forcing exactly five low starts
 
@@ -118,8 +127,9 @@ more than 74 rises.
 
 * If there are six or more low starts, instead take just six
   including the first. No piece exceeds 144 rises. The cut row
-  gives $N\Lambda>50$, forcing at least eight low starts. Cutting
-  at eight yields at most 142 rises per piece. The last row
+  gives $N\Lambda>50$, forcing at least fifty low starts.
+  Cutting at just eight, including the first, gives at most
+  142 rises per piece. The last row
   contradicts $N\Lambda<149$.
 * For exactly five, if the longest piece has at most 144 rises,
   the cut row still applies and contradicts $N\Lambda<5.004$.
@@ -135,8 +145,10 @@ $$
 But $m\ge n+1$ would give $n\ln(m/n)\ge n/(n+1)>4/5$.
 Thus **$m=n$**. Only now may we read the pairs of runs cyclically.
 Since $n$ is odd, the final even run is complete even in this
-reading. The five lows are consecutive on the circle, joined by
-four single pairs of runs. The next rise after the fifth is nonlow.
+reading. Each piece begins with its only low start, and the four
+short pieces consist of one rise each. Thus the five lows are
+consecutive on the circle, joined by four single pairs of runs.
+The next rise after the fifth is nonlow.
 
 Relabel those five starts $w_0,\ldots,w_4$ in cyclic order,
 with following pairs $(a_i,b_i)$. A necessary inequality is

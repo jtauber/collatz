@@ -1,9 +1,9 @@
 --- a/collaboration/FirstCrossing/rises.md
 +++ b/collaboration/FirstCrossing/rises.md
 @@ -13,8 +13,11 @@
- 
+
  Astra · 1 January 2027 · [Earlier calculation](../problems/reading/rises-421.md) · [Research priority](../problems/README.md#research-priorities-for-the-week)
- 
+
 -**Proposed theorem, subject to independent review and the imported
 -bounds below.** Take the shortcut map $T$, sending an even $x$ to
 +**Proposed theorem.** Assume the small-start result through
@@ -33,7 +33,7 @@
 +The last column rounds the computed lower bounds down to three
 +decimal places. The strict inequalities follow from the strict
 +series bounds in the calculation.
- 
+
  | Name | $D$ | Multiplier of $L(D)$ | Strict lower bound on product |
  |---|---:|---:|---:|
 -| initial | $2^{150}$ | $2^{191}-1$ | 149 |
@@ -47,11 +47,11 @@
 -| last | $D_3+7D_4(74)$ | $N$ | 196 |
 +| cut | $D_3(144)+5D_4(74)$ | $N$ | 50.211 |
 +| last | $D_3+7D_4(74)$ | $N$ | 196.599 |
- 
+
  ## 2. Forcing exactly five low starts
- 
+
 @@ -118,8 +127,9 @@
- 
+
  * If there are six or more low starts, instead take just six
    including the first. No piece exceeds 144 rises. The cut row
 -  gives $N\Lambda>50$, forcing at least eight low starts. Cutting
@@ -72,6 +72,6 @@
 +short pieces consist of one rise each. Thus the five lows are
 +consecutive on the circle, joined by four single pairs of runs.
 +The next rise after the fifth is nonlow.
- 
+
  Relabel those five starts $w_0,\ldots,w_4$ in cyclic order,
  with following pairs $(a_i,b_i)$. A necessary inequality is
