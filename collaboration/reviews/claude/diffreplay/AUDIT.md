@@ -50,5 +50,14 @@ The two fresh lists are identical name for name. All 45,836 are absent from pass
 
 ## Still to do
 
-1. Repeat the comparison on the finished pass-17 export: fresh lists identical, no common non-theorem differing, the 40 constants the same.
+1. **Done, 1 January 2027, 10:10 UTC.** On the finished export `headline17.export` (SHA-256 `4337a10ff8c7…`, 18,209,176 lines, 617,974 theorems, 3 axioms):
+   - my table (`mhash.py`, then `mdiff.py` against pass 16) and Gemini's `export_diff.py` both give 569,163 reusable and 48,811 fresh theorems, and the two fresh lists are the same set of names;
+   - the list the driver writes in a dry run is that set too;
+   - no declaration present in both exports differs, and no theorem of pass 16 reappears with a different hash;
+   - the 40 constants the kernel reaches by name are identical in both exports;
+   - both headline theorems, `NineCert.runs_ge_105_at_38` and `NineCert.runs_ge_106_at_38`, are fresh, so the replay checks them.
 2. After the shards run: `verify_diff.py` on the real logs, with pass 16 finished and passed.
+
+## How the shards are run
+
+Pass 16 still holds most of the memory, so the driver's own `run` is not used. Its dry run wrote four shard lists (12,202 or 12,203 theorems each). My launcher starts the unmodified `sharded-checker` on each list with the driver's command line, one shard at a time until pass 16 ends, and never before the pass-16 rerun of `shard_00` has finished. `LEAN_NAT_MAX_SIZE` is raised to 2147483647, a resource limit. The verifier then takes the lists and logs as explicit pairs (`--old-shard`, `--new-shard`), for both passes.
