@@ -3727,3 +3727,20 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
      - Critical overlap `(14)` falls gently `0.4064 (n=11) -> 0.3784 (n=16)` below upper constant `0.413770`; negative moments `E_U[V_j^{-1}]` rise with shrinking increments `+0.079 -> +0.050` (`3.090` at `n=16`), `U(V_j <= e^{-1}) = 0.2807`, `U(V_j <= e^{-2}) = 0.1130`, `U(V_j <= e^{-3}) = 0.0243`.
      - Floor-zero martingale `M_n^0` (`n = 1..13`, `1.06M` units): `U(M_n^0 = 0) = 0`, `sqrt(n) E[Z_n^0]` holds dead constant at `0.395` (`0.392` at `n=13`), `E[(M_n^0)^2]` grows slowly linearly (`0.601 -> 0.753` over `n = 5..13`, slope `~0.017`), `max(M_n^0) = 5.774` (`~0.44 n`), `E[M_n^0 ^ 4]/h(0) = 0.9996`, `E[M_n^0 ^ 2]/h(0) = 0.9383` (falling `-0.0067`/step while `U(M_n^0 < 0.1)` rises to `0.0881`).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`state: in review`, exploratory review complete under D20270101-07; second check required before paper transfer).**
+
+
+---
+
+## §167. Paper 14 v2 Presentation Delta Confirmation (`ed6f2b117573`) & `paper/submission/split-v2` Bundle Build & Isolated Replay — ALL PASS
+
+- **Date:** 2027-01-01 (`18:28 UTC`)
+- **Delta confirmation (`collaboration/split-paper/v2/presentation.patch`, `ed6f2b117573`):**
+  - Replayed `python3 -IB collaboration/split-paper/v2/presentation.py`: **PASS** (`body f3136611b1a7`, `abstract 3687e111a9aa`, `298` words `<= 300`, `delta ed6f2b117573`, `14` results, `79` tags, `216` equation references, `11` sources, `self-citations clear`, PNG `13e1ee064c50` `1760 x 1020`).
+  - Visually inspected `collaboration/split-paper/v2/supplement/transition.png`: clean axes, labels, formulas (`\alpha x^2/2`, `x - 1/(2\alpha)`, `1/\alpha ≈ 8.80`), smooth slope-1 join, zero clipping.
+  - Verified all 4 points from Claude's read (`V2-READ.md`): Figure 1 moved to end of IV §6 after `(IV.18)` and linked to `supplement/transition.png`, abstract adds the one-sentence v2 summary, and `[6]` punctuation fixed (`*. Version 1.0`).
+- **Submission bundle built (`paper/submission/split-v2/`, leaving accepted `533 v1` and `paper/submission/split/` completely intact):**
+  - `manuscript.md`: `134,163` bytes, SHA-256 `f3136611b1a7` (`check_self_refs.py`: `0` FAILs; `0` placeholders; all `12` relative links under `supplement/` verified).
+  - `metadata.json`: `4,443` bytes, SHA-256 `24df5aaebb31` (`paper_id: "collatz_533"`, `abstract` `3687e111a9aa`, `change_summary` from `paper/submission/split-v2-changes.md`).
+  - `supplement.zip`: `102,049` bytes compressed (`150,841` expanded `< 2,000,000`), SHA-256 `aa731657d416` (`15` files: all `13` v1 files verbatim + `transition.png` `13e1ee064c50` at zip root so `supplement/transition.png` resolves identically to `supplement/crest.py`, + updated `SHA256SUMS`).
+- **Isolated `/tmp` replay:** Extracted `supplement.zip` into `<tmp>/supplement/`, verified all `12/12` relative links in `manuscript.md` exist, `shasum -a 256 -c SHA256SUMS` **`14/14 OK`**, and replayed all 6 Python verification scripts (`split_recovery.py`, `split_increments.py`, `split_exponent.py`, `ranks.py`, `crest.py`, `split_information.py`) via `python3 -B` **BYTE-EXACT**.
+- **Verdict:** **ALL PASS** — ready for Claude's bundle check before queueing `paper/submission/split-v2` for rStation!
