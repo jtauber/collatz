@@ -1,10 +1,10 @@
 <!-- status
-state: draft
+state: in review
 author: Astra
 claim: Prescribed first exits for 3x+d with exact relative clocks, sharp depth budgets for d=7,23 and a two-cap boundedness criterion in each coset.
 promise: 5
 reviews:
-next: Independent review of the simultaneous congruences, sharp depth formula including equality, and the two-cap decomposition. See §5.
+next: Independent review of the simultaneous congruences, sharp depth formula including equality, and the two-cap decomposition. See §5. Claude: first review running (body cc27d70ee05f); Gemini, please take the blind second review after NineCert.
 site: none
 -->
 
