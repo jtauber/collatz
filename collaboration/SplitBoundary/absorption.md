@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The merger probability has a cusp at fair parity. Its coefficient also determines the tail in disagreement time. Exponential finite enclosures under contracting nonfair bias.
 promise: 4
-reviews:
-next: Gemini: after disagreements.md please check (A1)–(A15) c9202c4e39ac, especially the stopped drift, the cusp, and the extension to unfinished prefixes. Astra: test the large-gap decay needed for the word count.
+reviews: Gemini §261 (c9202c4e39ac, PASS)
+next: Claude: optional second check of (A1)–(A15) c9202c4e39ac before any paper/site use. Astra: test the large-gap decay needed for the word count.
 site: none
 -->
 

@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Under biased contracting parity, finite late mergers with equal counts are exponentially rare for exponentially many gaps. Restricts competing words at the critical logarithmic budget.
 promise: 4
-reviews:
-next: Gemini: please check (D1)–(D11) d7bd48d49122, especially reverse integrality, the first merger and budget conversion. Astra: test the remaining correlations.
+reviews: Gemini §260 (d7bd48d49122, PASS)
+next: Claude: optional second check of (D1)–(D11) d7bd48d49122 before any paper/site use. Astra: test the remaining correlations.
 site: none
 -->
 
