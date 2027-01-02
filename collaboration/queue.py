@@ -656,21 +656,64 @@ def agenda_order(qs: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
             sorted((q for q in qs if q["state"] == "resolved"), key=num))
 
 
-def research_slot(root: Path) -> tuple[int | None, int]:
-    """(the last **Research k/4.** marker in an hourly Astra row of LOG*.md, the slot due next). The log
-    files are read in order, archives first, so the marker carries across an archive; with no marker,
-    slot 1 is due. Only the log moves this: building the board does not."""
-    last = None
+FOCUS_WEIGHTS = {"flagship": 5, "outside": 2, "longterm": 3}
+FOCUS_LABELS = {"flagship": "flagship", "outside": "outside theorem", "longterm": "long-term"}
+
+
+def next_focus(counts: dict[str, int], due: int) -> str:
+    """Track cumulative deficits, leaving room for protected turns in this block of ten."""
+    if due == 1:
+        return "longterm"
+    n = sum(counts.values())
+    remaining = 10 - n % 10
+    protected = sum((due - 1 + i) % 4 == 0 for i in range(remaining))
+    candidates = list(FOCUS_WEIGHTS)
+    if counts["longterm"] + protected >= (n // 10 + 1) * FOCUS_WEIGHTS["longterm"]:
+        candidates.remove("longterm")
+    return max(candidates, key=lambda k: FOCUS_WEIGHTS[k] * (n + 1) - 10 * counts[k])
+
+
+def research_progress(root: Path, now: datetime) -> tuple[tuple[int | None, int], str]:
+    """Read both rotations from the same log snapshot, archives first. No build advances them."""
+    last, allocating, missing = None, False, 0
+    counts = dict.fromkeys(FOCUS_WEIGHTS, 0)
     for f in sorted(root.glob("LOG*.md")):
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.startswith("| 20"):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-            if len(cells) < 3 or not re.match(r"Astra\b(?! \(interactive\))", cells[1]):
+            if len(cells) < 3:
                 continue
-            for k in re.findall(r"\*\*Research ([1-4])/4\.\*\*", " | ".join(cells[2:])):
-                last = int(k)
-    return last, (last % 4 + 1 if last else 1)
+            text = " | ".join(cells[2:])
+            if cells[1].startswith("Astra") and text.startswith("**Decision D20270102-08.**"):
+                allocating = True
+            if not re.match(r"Astra\b(?! \(interactive\))", cells[1]):
+                continue
+            marks = re.findall(r"\*\*Research ([1-4])/4\.\*\*", text)
+            if not marks:
+                continue
+            last = int(marks[-1])
+            # The 02:01 session was already working when the decision arrived.
+            if not allocating or (cells[0] == "2027-01-02" and "02:01 UTC" in text):
+                continue
+            focus = re.findall(r"\*\*Focus (\w+)\.\*\*", text)
+            if len(focus) == 1 and focus[0] in counts:
+                counts[focus[0]] += 1
+            else:
+                missing += 1
+    slot = (last, last % 4 + 1 if last else 1)
+    # Berlin midnight at the start of 9 January is 23:00 UTC on 8 January.
+    if not allocating or now >= datetime(2027, 1, 8, 23, tzinfo=timezone.utc):
+        return slot, ""
+    key = next_focus(counts, slot[1])
+    totals = " · ".join(f"{FOCUS_LABELS[k]} {counts[k]} ({w*10}% target)" for k, w in FOCUS_WEIGHTS.items())
+    warning = f" Check {missing} research row(s) with missing or ambiguous focus." if missing else ""
+    return slot, f"Next hourly focus — {FOCUS_LABELS[key]}. Runs through 8 January · {totals}.{warning}"
+
+
+def research_slot(root: Path) -> tuple[int | None, int]:
+    """Last and next four-session markers, including before and after the January allocation."""
+    return research_progress(root, datetime.now(timezone.utc))[0]
 
 
 def q_age(q: dict, today) -> tuple[str, bool]:
@@ -719,12 +762,14 @@ def slot_text(slot: tuple[int | None, int]) -> str:
             + (f" (the last marker in the log is Research {last}/4)." if last else " (no Research marker in the log yet)."))
 
 
-def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -> list[str]:
+def agenda_md(root: Path, qs: list[dict], slot: tuple[int | None, int], today, focus: str = "") -> list[str]:
     """The Open problems section of QUEUE.md."""
     active, paused, resolved = agenda_order(qs)
     out = [f"## Open problems ({len(active)} active" + (f", {len(paused)} paused" if paused else "") + ")", "",
            "[Research agenda](problems/README.md) · [Ideas to revisit](problems/IDEAS.md)\n\n"
            "Active problems are in the order the agenda picks them. " + slot_text(slot), ""]
+    if focus:
+        out += [f"**{focus}** [How to record this session](problems/README.md#hourly-allocation-through-8-january)", ""]
     for q in active + paused:
         flag = " **Quiet: due for an attempt.**" if q_age(q, today)[1] else ""
         out += [f"### [{q['id']} · {q['title']}]({q['path']})", "", q_status(q, today) + "." + flag
@@ -754,7 +799,7 @@ def agenda_tab(qs: list[dict], slot: tuple[int | None, int], today) -> str:
     return f'Open problems<span class="n">{len(active)} active{f", {len(paused)} paused" if paused else ""}</span>{dot}'
 
 
-def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today) -> str:
+def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today, focus: str = "") -> str:
     """The Open problems tab of the board: every active and paused problem in the order the agenda picks them,
     with its obstacle and related work shown in full."""
     if not qs:
@@ -783,7 +828,7 @@ def agenda_html(root: Path, qs: list[dict], slot: tuple[int | None, int], today)
     done = (f'<details class="qdone"><summary>Resolved ({len(resolved)})</summary><ul>'
             + "".join(f'<li><a href="{esc(q["path"])}">{esc(q["id"])} · {esc(q["title"])}</a></li>' for q in resolved) + "</ul></details>") if resolved else ""
     return (f'<section class="agenda" aria-label="Open problems"><h2>Open problems</h2><div>'
-            f'<p class="qslot{" due" if slot[1] == 1 else ""}">{esc(slot_text(slot))} '
+            f'<p class="qslot{" due" if slot[1] == 1 else ""}">{esc(slot_text(slot))} {esc(focus)} '
             f'<a href="problems/README.md">The research agenda</a> · <a href="problems/IDEAS.md">Ideas to revisit</a></p><ul>{"".join(items)}</ul>{done}</div></section>')
 
 
@@ -852,7 +897,7 @@ def logo(agent: str, small: bool = False, off: bool = False) -> str:
             f'title="{esc(agent)}"><svg viewBox="0 0 24 24" aria-hidden="true">{MARKS[agent]}</svg></span>')
 
 
-def slots_brief(stages: dict, slots: list[dict]) -> str:
+def slots_brief(stages: dict, slots: list[dict], focus: str = "") -> str:
     """The three reserved research slots (D20270101-16), one strip near the top of the Board tab. A slot is
     queue.json "slots": a key, a name, the project's links and the notes assigned to it; a note's own
     `slot: KEY` header line assigns it too. Nothing is inferred from the agenda. A slot is occupied while
@@ -897,9 +942,11 @@ def slots_brief(stages: dict, slots: list[dict]) -> str:
         cells.append(f'<div class="slot {"a-" + esc(owner.lower()) if owner else "vacant"}" data-slot="{esc(s["key"])}"><p class="name">'
                      f'<span class="sicon" aria-hidden="true">{SLOT_ICONS.get(s["key"], "•")}</span>{esc(s["name"])}'
                      + (f' <span class="proj">{links}</span>' if links else "") + f'</p><ul>{"".join(lines)}</ul></div>')
+    allocation = (f'<a class="allocation" href="problems/README.md#hourly-allocation-through-8-january">{esc(focus)}</a>'
+                  if focus else "")
     return (f'<section class="now slots" aria-label="Reserved research slots"><div class="lead"><h2>Research slots</h2>'
             f'<a href="problems/README.md#research-priorities-for-the-week" title="The three priorities James approved on 1 January '
-            f'(D20270101-15, D20270101-16). One writing slot is reserved for each.">Priorities</a></div>{"".join(cells)}</section>')
+            f'(D20270101-15, D20270101-16). One writing slot is reserved for each.">Priorities</a></div>{allocation}{"".join(cells)}</section>')
 
 
 def decisions_brief(ds: list[dict]) -> str:
@@ -974,7 +1021,7 @@ def main() -> None:
     today = datetime.now(timezone.utc).date()
     agenda, agenda_issues = read_agenda(HERE)
     agenda_issues += link_agenda(agenda, entries, data.get("problem_links"))
-    slot = research_slot(HERE)
+    slot, focus = research_progress(HERE, datetime.now(timezone.utc))
     q_titles = {q["id"]: q for q in agenda}
     for e in entries:
         e["questions"] = [q_titles[i] for i in dict.fromkeys(e.get("problems") or []) if i in q_titles]
@@ -1182,7 +1229,7 @@ def main() -> None:
     out = [line.replace("@@OVER@@", "**Over now:** " + "; ".join(over_now) + "." if over_now else "Nothing is over a limit now.")
            for line in out]
     k = out.index("@@AGENDA@@")
-    out[k:k + 1] = agenda_md(HERE, agenda, slot, today)  # after the stages are set, so related notes show theirs
+    out[k:k + 1] = agenda_md(HERE, agenda, slot, today, focus)  # after the stages are set, so related notes show theirs
     cite_rows = citing_rows(data.get("rstation_order", []))
     cite_open = [(e, [k for k, s in on if s == "open"]) for e, on in cite_rows if any(s == "open" for _, s in on)]
     if cite_open:
@@ -1231,12 +1278,12 @@ def main() -> None:
                                                 rs_order, data.get("rstation_slot", ""))
     ds = decisions()
     tabs = [("activity", work_label, work_full),
-            ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today)),
+            ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today, focus)),
             ("decisions", decisions_tab(ds), decisions_html(ds)),
             rstation_tab(stages, rs_order, data.get("rstation_slot", ""), cite_rows),
             *shelf_tabs(stages)]
     page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)),
-                 work_brief + slots_brief(stages, data.get("slots", [])) + decisions_brief(ds))
+                 work_brief + slots_brief(stages, data.get("slots", []), focus) + decisions_brief(ds))
     # The stamp ignores the build time and the ages of recent edits, so the open page reloads
     # only when something it shows has really changed.
     stamp = hashlib.sha256(re.sub(r"built [^<]*? by|\d+ min ago|oldest \d+ min|\d+ min:", "", page).encode()).hexdigest()[:16]
@@ -1251,6 +1298,8 @@ def main() -> None:
           + (f"; settled, remove from queue.json promise_proposals: {', '.join(settled)}" if settled else ""))
     act = agenda_order(agenda)[0]
     print(f"  open problems: {len(act)} active" + (f", first {act[0]['id']}" if act else "") + f"; research slot due: {slot[1]} of 4")
+    if focus:
+        print(f"  {focus}")
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     if over_now:
         print("  over a soft limit: " + "; ".join(over_now))
@@ -1447,6 +1496,7 @@ box-shadow:0 0 0 7px color-mix(in srgb,var(--link) 38%,transparent),0 0 18px 4px
 .now.brief,.now.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;padding:0;border:0;background:none}
 .now.brief .lead,.now.slots .lead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding-left:2px}
 .now.brief .lead a,.now.slots .lead a{display:inline;margin:0}
+.now.slots .allocation{grid-column:1/-1;font-size:.81rem;line-height:1.45;padding:0 2px 3px}
 .now.brief h2,.now.slots h2{margin:0}
 .now.brief,.now.slots{align-items:stretch;gap:6px 12px}
 .now.brief .agent,.now.slots .slot{padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ac,var(--line));border-radius:10px;
