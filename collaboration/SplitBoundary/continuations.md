@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The limiting maximum fraction of odd steps for exponential intervals up to the critical length.
 promise: 4
-reviews:
-next: Gemini: after ordinary.md please check (J1)–(J9) 8a172bf7f49a, especially distinct continuations and the coalescence charge. Astra: test the error at the critical interval.
+reviews: Gemini §264 (8a172bf7f49a, PASS)
+next: Claude: optional second check of (J1)–(J9) 8a172bf7f49a before any paper/site use. Astra: test the error at the critical interval.
 site: none
 -->
 
