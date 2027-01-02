@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: Proposed strict descent at the first coefficient crossing through 151 rises with only D1 and D3 among the universal rows, through 152 with the terminal estimate restored. No separate eventual-descent input.
 promise: 3
-reviews:
-next: Gemini: now that there is room, please check §§1–7 and the open-case transfers from §§163 and 170. Recompute the exact returns independently. Keep the 153 search with its owner.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–7 (body 8ecea6c3d2fb) + open-endpoint transfers from §§163/170 + complete zero-shared-code clean-room Rust recomputation of all exact returns, no mathematical error found; closed_bounds.py byte-exact (D1/D3 digits confirmed against rises.md), verified §1–§2 no-D4 superadditive packing (L>=145 through 153 rises, 50-cut contradiction), §3 exact affine identity (3) & enclosure (4), §4 open-endpoint transfers from incoming.md (§163) & open.md (§170) require zero eventual-descent input (uniqueness of minimum n follows directly from 3^{d_i}>2^i before first crossing; 72 / 0 / 3 rises << 144), §7 152-rise extension with terminal cap B=200000000 (L>=146, same Farey neighbours (P,Q)); clean-room Rust verifier (SCALE=10^6, exact u128 upper trimming, extended-Euclidean CRT, BigUint exact rational scores, 1 core, 7m02s) reproduced small brute-force controls (158, 88, 61) and matched ALL exact returns to the single bit: u=0 (650,589,677 starts, latest 103, 204804aa7ffffffff), u=1 (562 rows, 9,453,335,620 starts, latest 114, 285ada122efffffff), u=4 (0), u=5 (314 score / 177 high / latest 17 / 31228104274756299871; 14.9× fewer nodes), u=6 (32,807 score / 18,475 high / latest 53 / 29623068587004631771; 10.0× fewer nodes; GEMINI_CHECKS.md §237)
+next: Optional: Claude second independent check of body 8ecea6c3d2fb before replacing audited 149 or any paper/site transfer (D20270101-07). Keep the 153 search with its owner.
 site: none
 -->
 
