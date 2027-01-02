@@ -381,6 +381,11 @@ def papers(name: str) -> str:
                             f'{c["paper"]}/v{c["version"]}">paper {c["paper"]}</a>, <i>{c["title"]}</i>, by '
                             f'u/{html.escape(c["author"])}. {c["note"]}</p>'
                             for c in p.get("cited_by", []))
+            if "next_version" in p:  # a revision of an accepted paper, posted while it waits for its rStation slot
+                v = p["next_version"]
+                cited += (f'<p class="cited"><span class="lead">Version {v["version"]}</span> {v["note"]} {v["status"]} '
+                          f'Read it: {at_tag(data, v["file"], v["ref"])} or as a <a href="../preprints/{v["pdf"]}">PDF</a> · '
+                          f'Check it: {at_tag(data, v["artifact"], v["ref"])}</p>')
             cards.append(f'<li class="paper" id="paper-{p["number"]}"><span class="paper-head">'
                          f'<span class="kicker">Paper {p["number"]}</span>{badge}</span>'
                          f'<b>{p["title"]}</b><p>{p["summary"]}</p>'

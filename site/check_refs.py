@@ -27,6 +27,9 @@ def main() -> None:
         if p.get("ref"):
             entries.append((f"papers#paper-{p['number']}", p["ref"],
                             [f for f in (p.get("file"), p.get("artifact")) if f]))
+        if "next_version" in p:
+            v = p["next_version"]
+            entries.append((f"papers#paper-{p['number']} version {v['version']}", v["ref"], [v["file"], v["artifact"]]))
     problems = []
     for name, ref, files in entries:
         full = git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}").stdout.strip()
