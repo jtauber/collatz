@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–36 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–38 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--expanding", action="store_true",
+                         help="reconstruct the reviewed §37 on overlaps at high odd density")
+    earlier.add_argument("--sublinear", action="store_true",
+                         help="reconstruct the reviewed §36 on sublinear prefix tests")
     earlier.add_argument("--budgets", action="store_true",
                          help="reconstruct the reviewed §35 on fixed budgets")
     earlier.add_argument("--early", action="store_true",
@@ -110,8 +114,14 @@ def main():
         ("Q5", "69cc013bae92", "early", "55dd99352c65", "505ba0329fe7", 250),
         ("budgets", "6e4c37ba8f01", "budgets", "e9540ce5caad", "0ec6555557c9", 250),
         ("sublinear", "7ce2b95571b9", "sublinear", "de83ce181fe7", "3ea5b3d7942f", 250),
+        ("expanding", "7b310801c4fe", "expanding", "affd63403c9d", "77f79881a168", 250),
+        ("decoding", "94af8f1c9345", "decoding", "3441edf47f71", "3dd5a8bf5c3f", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "decoding"
+        chain.pop()
+        assert chain[-1][2] == "expanding"
+        chain.pop()
         assert chain[-1][2] == "sublinear"
         chain.pop()
         assert chain[-1][2] == "budgets"
@@ -168,6 +178,9 @@ def main():
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
             layers = (HERE.parents[1] / "SplitBoundary" / "local_minima.md").read_bytes()
             assert digest(layers.split(b"-->\n\n", 1)[1]) == "df5cd200b591"
+        if section == "expanding":
+            fixed = (HERE.parents[1] / "SplitBoundary" / "zero_gaps.md").read_bytes()
+            assert digest(fixed.split(b"-->\n\n", 1)[1]) == "526a92729a79"
         if section == "sublinear":
             for support, pin in (("branches", "3f0d10fac724"), ("boundary", "60b39d5adbb1"), ("derivative", "07f327c9e5a1")):
                 proof = (HERE.parents[1] / "SplitBoundary" / (support + ".md")).read_bytes()
