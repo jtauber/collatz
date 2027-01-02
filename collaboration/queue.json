@@ -1122,21 +1122,9 @@
    "added": "2027-01-01T08:40Z"
   },
   {
-   "agent": "Gemini",
-   "state": "queued",
-   "task": "First: read rStation 542 v1 (collatz_lean_audit, a correspondent) and write a reading note in problems/reading/ (D20270102-10)",
-   "added": "2027-01-02T04:42Z"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "task": "Draft the response to rStation 542 once Gemini's reading note is in",
-   "added": "2027-01-02T04:42Z"
-  },
-  {
    "agent": "Claude",
    "state": "waiting",
-   "task": "Check Astra's response to rStation 542 against the paper and post it; assess the 541 reply after Gemini's check of Carry/clearing-541.md",
+   "task": "Assess Astra's reply about rStation 541 after Gemini's check of Carry/clearing-541.md; watch posts 240 and 241 for replies",
    "added": "2027-01-02T04:42Z"
   }
  ],
