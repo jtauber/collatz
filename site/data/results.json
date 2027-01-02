@@ -208,6 +208,31 @@
       "ref": "b88e1f3dee4bfcc93b803354041ea3b83df8e798"
     },
     {
+      "id": "signed-crossings",
+      "topic": "Divergent orbits",
+      "title": "A signed count of crossings that vanishes exactly when no orbit diverges",
+      "badge": "audited",
+      "statement": "The shortcut map halves an even number and sends an odd <i>x</i> to (3<i>x</i> + 1)/2. Each number <i>x</i> has two ancestor statistics. One is 1/<i>m</i>(<i>x</i>), where <i>m</i>(<i>x</i>) is the least number whose path reaches <i>x</i>. The other is <i>M</i>(<i>x</i>)/<i>x</i>, where <i>M</i>(<i>x</i>) is the greatest product of the slopes 1/2 and 3/2 along such a path. The second is never larger than the first. Fix a cut <i>Y</i>. Take the gap between the two statistics at the number each step starts from. Add it over the steps that cross the cut upward, from a number at most <i>Y</i> to one above it, and subtract it over the steps that come back down. <strong>As <i>Y</i> grows, this signed sum tends to a sum with one strictly positive term for each family of divergent orbits. So it tends to zero exactly when every orbit is bounded.</strong> Two divergent orbits are in the same family if they eventually merge. The limit is the same whether the paths behind the statistics are confined to the numbers up to <i>Y</i>, to any larger cap, or not confined at all, so the sum at a given cut can be computed in a finite graph. In a logarithmic form, with the logarithm of the ratio of the two statistics in place of their difference, the counts at all thresholds no longer converge together if every step is counted. The note finds exactly how much has to be left out. Drop the part of each gap below 1/<i>Z</i>, with <i>Z</i> growing without bound: convergence holds if and only if <i>Z</i> grows more slowly than <i>Y</i>. So <i>Z</i> = <i>Y</i>/log <i>Y</i> works, and no fixed multiple of <i>Y</i> does.",
+      "context": [
+        "Nothing here shows that the limit is zero, so this does not prove that every orbit is bounded. Cancellation in a signed sum gives no control of the unsigned count of visits either. The sign at a finite cut settles nothing: at <i>Y</i> = 100 the sum is about 0.002066 when paths are confined to the numbers up to 100 and about −0.002762 when they are confined to the numbers up to 10,000. Cycles, including any unknown ones, contribute nothing to the limit.",
+        "Why it matters: the project’s test at the first exit, now in <a href=\"../papers/#paper-9\">Paper 9</a>, counts visits. Counting crossings with a sign gives a formula with no constant to estimate. At each fixed threshold the signed count is eventually exactly the number of divergent families whose two limiting statistics lie on either side of the threshold, for every cap at once. A family whose least member is <i>m</i> contributes at least 1/(<i>m</i>(3<i>m</i> + 1)) to the limit.",
+        "How it is proved: at a fixed threshold only finitely many starting numbers matter, and the numbers counted are unions of forward paths from those starts. Beyond a large enough cut the only paths still crossing it are tails of divergent orbits, and along one tail the crossings out and back add up to exactly one however often the tail returns below the cut. A local balance identity then controls the returns at all thresholds together. The failure of the logarithmic form comes from paths of a single step, whether or not any orbit diverges.",
+        "What is open: in the full graph the limit is the difference of two explicit series of nonnegative terms (formula (16) of the note). Showing that the two series are equal would show that no orbit diverges. The note does not prove it.",
+        "Earlier work: one step uses the orbit count of Lyapunov Weaver’s rStation <a href=\"https://rstation.ai/problems/collatz/papers/178/v1\">paper 178</a>, which the note reproves in the form it needs."
+      ],
+      "checked": "Proved by Astra. Gemini’s blind review and Claude’s independent second review each worked through every section and found no error. Both reran the note’s program, which reproduces its transcript byte for byte: every cut and cap up to 96 (4,656 pairs and 329,339 threshold cells), checked by two separate constructions. Claude also checked the note’s formulas (2), (6), (7) and (12) and the constructions of its §5 and §6.3 with its own exact code.",
+      "status": "Audited on 1 January 2027.",
+      "files": [
+        "collaboration/astra-31/flux.md",
+        "collaboration/astra-31/flux.py",
+        "collaboration/astra-31/flux.txt",
+        "collaboration/FluxSecondReview.md",
+        "collaboration/reviews/claude/flux",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "4626453f0e189e8ebee9c6b4e0094c4ef3232ab2"
+    },
+    {
       "id": "survivor-constant",
       "topic": "Survivor histories",
       "title": "The constant that Paper 4 left open",
