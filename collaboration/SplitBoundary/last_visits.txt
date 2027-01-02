@@ -1,0 +1,6 @@
+actual increments 19680
+height arrays 29523
+observation pairs 736281
+paths 240
+positive waits 2872
+selected edges 34747
