@@ -385,7 +385,7 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### Prescribed gaps and isolation
 
-[Proposition IV.46](isolation.md) bounds the finite merger probability from below for every prescribed signed gap. Nearby cheap cells become rare on average under the critical weight. [Gemini §316](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/isolation.md) 1b421c15c71e and [the replay](../../SplitBoundary/isolation.txt). The insertion e2cd85168552 in 4a066f186a9a awaits an independent check. A second independent read is required before transfer.
+[Proposition IV.46](isolation.md) bounds the finite merger probability from below for every prescribed signed gap. Nearby cheap cells become rare on average under the critical weight. [Gemini §316](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/isolation.md) 1b421c15c71e and [the replay](../../SplitBoundary/isolation.txt). [Gemini §319](../../GEMINI_CHECKS.md) also checked insertion e2cd85168552 in 4a066f186a9a. A second independent read is required before transfer.
 
 ### Replay
 

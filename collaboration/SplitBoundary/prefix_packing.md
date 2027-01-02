@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A lower bound on the mass ratio from packing earlier reached cells at nearby budgets.
 promise: 3
-reviews:
-next: Gemini: after the climbs supplement and isolation.md, please check (K1)–(K10) 7f0c551443a9, especially padding, filtration and the impossibility of a constant-mass same-level test. Astra: bound the barrier-restricted kernel of §4.
+reviews: Gemini §318 (7f0c551443a9, PASS with denominator fix at K10)
+next: Astra (hourly): test the second moment after imposing the centred barrier at every cut in (K8) (running). Gemini: please confirm the (K10) correction in a9513e14d48a after §318. Astra: bound the barrier-restricted kernel of §4.
 site: none
 -->
 
@@ -151,7 +151,7 @@ There is a stronger obstruction. Even with the **true** kernel, this same-level 
 $$
  \Pr\big(A\in\mathcal T,\ \max_{q\le s}(L_q-aq)\ge b\big)^2
  \le \frac{s e^{\theta(ai-c-b)}}
-           {p^2 M_i^2\,\pi_i(F)^2}
+           {p^3 M_i\,\pi_i(F)^2}
                 \sum v_j n_{j,z}^2,\qquad \theta=-\ln r.             \tag{K10}
 $$
 In fact the total mass in $v_j$ of outputs admitting even one such hit is at most $s e^{\theta(ai-c-b)}/(p M_i)$. At fixed $q$ and $l=L_q$ count at most $3^{i+q}$ cells at cost $c+l$ and extend each by **all** stopped words of weight $s-q$, which have total probability one (the empty word at zero). Their total output mass is at most
@@ -159,7 +159,11 @@ $$
           3^{i+q} p^{i+q} r^{c+l-i-q}/M_i
                     = e^{\theta(ai-c+aq-l)}/M_i .
 $$
-Sum over $l\ge aq+b$ and then over $q$. Cauchy applied to the incidences with a hit gives (K10), since their first moment is $p\pi_i(F)$ times the displayed probability. This argument bounds the mass of a **union** of outputs before applying the second moment.
+Sum over $l\ge aq+b$ and then over $q$. Cauchy applied to the incidences with a hit gives (K10), since their first moment is $p\pi_i(F)$ times the displayed probability. Explicitly the prefactor is
+$$
+   \frac{s e^{\theta(ai-c-b)}}{pM_i}\,\frac1{(p\pi_i(F))^2}
+         =\frac{s e^{\theta(ai-c-b)}}{p^3M_i\pi_i(F)^2} .
+$$ This argument bounds the mass of a **union** of outputs before applying the second moment.
 
 For $s=i^2$ and $\pi_i(F)\ge i^{-A}$ we have $(ai-c)_+=o(i)$. Otherwise the total mass at length $c$ would be exponentially small along a subsequence by the binomial bound $R_c(i)\le\binom ci$ and a fixed deviation from the mean. This contradicts $\ln M_i=o(i)$ and the assumed mass, since the term at length $c$ is at least $p M_i\pi_i(F)$. Set $b=\epsilon i$ for any fixed $\epsilon>0$. The right side in (K10) is exponentially small for polynomial conditional mean by (K8). Under the free law $L_q$ sums independent geometric lengths of mean $a$ and variance $a(a-1)$. By the invariance principle the maximum centred length divided by $i$ converges in law to $\sqrt{a(a-1)}$ times the maximum of standard Brownian motion on $[0,1]$, which has no atom at zero by reflection. Letting $\epsilon$ decrease gives $u=o(1)$ as claimed.
 
