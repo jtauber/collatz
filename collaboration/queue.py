@@ -131,6 +131,35 @@ def citing_rows(order: list[str]) -> list[tuple[dict, list[tuple[str, str]]]]:
         return mod.items(order)
     except Exception:
         return []
+
+
+def slot_ready(key: str, citing: list) -> tuple[bool, str]:
+    """Whether a queue item is cleared for its slot, and if not, why: it needs a row in .work-ops/CLEARED.md
+    whose pinned checksums still match, and no outside paper that cites it left undecided (citing.py).
+    preslot.py is the full check, run before each submission."""
+    why, row = [], None
+    try:
+        for line in (HERE / ".work-ops" / "CLEARED.md").read_text(encoding="utf-8").splitlines():
+            cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 4 and cells[0] == key:
+                row = cells
+    except OSError:
+        pass
+    if not row:
+        why.append("no bundle check yet")
+    else:
+        try:
+            for line in (HERE.parent / row[2]).read_text(encoding="utf-8").splitlines():
+                digest, name = line.split(maxsplit=1)
+                if hashlib.sha256((HERE.parent / name.strip()).read_bytes()).hexdigest() != digest:
+                    why.append("bundle changed since it was cleared")
+                    break
+        except OSError:
+            why.append("pinned checksums missing")
+    undecided = [str(e["by"]) for e, on in citing for k, s in on if k == key and s == "open"]
+    if undecided:
+        why.append(("outside papers " if len(undecided) > 1 else "outside paper ") + ", ".join(undecided) + " undecided")
+    return not why, "; ".join(why)
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
 # The promise scale (see the top of this file). RUBRIC is shown on the board and in QUEUE.md.
 RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main theorem"),
@@ -1220,6 +1249,10 @@ def main() -> None:
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     if over_now:
         print("  over a soft limit: " + "; ".join(over_now))
+    for k, e in enumerate(rs_order[:2]):
+        key = e["numbers"][0] + (f" v{e['version']}" if e.get("version") else "")
+        good, why = slot_ready(key, cite_rows)
+        print(f"  {'next' if k == 0 else 'then'} for rStation: Paper {key}, " + ("cleared" if good else f"NOT cleared ({why})"))
     if cite_open:
         print("  outside papers citing ours, undecided: " + "; ".join(f"{e['by']} for {', '.join(ks)}" for e, ks in cite_open))
     for a, what in idle.items():
@@ -1489,6 +1522,9 @@ ul.reviews li{padding:1px 7px;border-radius:5px;background:rgb(var(--tint) / .14
 .pubqueue{margin:0;padding-left:1.6rem;font-size:.84rem;max-width:62rem}
 .pubqueue li{margin:0 0 6px}
 .pubqueue .when{margin-left:6px;color:var(--soft)}
+.pubqueue .ready{margin-left:8px;font-size:.72rem;padding:1px 8px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.pubqueue .ready.yes{color:var(--green)}
+.pubqueue .ready.no{color:var(--amber)}
 .pubcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:8px;align-items:start}
 .pubcards .card{margin:0}
 .shelf{margin:0 20px 24px;max-width:62rem}
@@ -1953,7 +1989,12 @@ def rstation_tab(stages: dict, rs_order: list[dict], slot: str, citing: list = (
              f'<tbody>{body}</tbody></table></div>') if body else "<p>None yet.</p>"
     titles = {str(p["number"]): p.get("title", "") for p in site}
     subs = submissions(rs_order, slot)
-    queue = "".join(f'<li><b>{esc(label)}</b> <span class="when">{esc(full)}</span><br>{titles.get(e["numbers"][0], "")}</li>'
+    def ready_chip(e: dict) -> str:
+        good, why = slot_ready(e["numbers"][0] + (f" v{e['version']}" if e.get("version") else ""), list(citing))
+        return ('<span class="ready yes" title="Bundle checked by Claude and replayed by Gemini; checksums pinned">cleared</span>' if good else
+                f'<span class="ready no">not cleared: {esc(why)}</span>')
+
+    queue = "".join(f'<li><b>{esc(label)}</b> <span class="when">{esc(full)}</span>{ready_chip(e)}<br>{titles.get(e["numbers"][0], "")}</li>'
                     for e, (label, _, full) in zip(rs_order, subs))
     n_new = sum(1 for e in rs_order if not e.get("version"))
     review = sum(1 for p in site if p.get("badge") == "review")
