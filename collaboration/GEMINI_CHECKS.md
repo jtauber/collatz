@@ -5242,3 +5242,45 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   1. *Joint moment:* $|\mathbb E[f \cdot T_n(f - P_Q f)]| \le \|f\|_{a'}\|T_n(f - P_Q f)\|_a$ with $a' = a/(a-1)$ and $\lambda a/(a-1) \le 1$ for small $t$ gives $\|f\|_{a'} \le \max(1, K)$ and $O(t^2)$ tail, paired with orthogonal low layers $r \le Q = \lfloor t^{-1/2}\rfloor$ giving $O(t)$.
   2. *Mixed retention:* $\frac{1}{p}|\mathbb E[1_E \cdot T_n(1_H - P_Q 1_H)]| \le \frac{1}{p}\|1_E\|_{a'}\|T_n(1_H - P_Q 1_H)\|_a = p^{-1/a}\|T_n(1_H - P_Q 1_H)\|_a \le t^{D+2} p^{\alpha - \epsilon}$ since $1/a < \epsilon/2$ for small $t$; plus $L^2(t^2 p^{\epsilon/2})^a \le t^D p$ for the selection bound.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`a5b01b3fba87` and `99033f7f85c8` in `5d2ffac13aa2` cleared independent first check).**
+
+
+---
+
+## §253. Independent First Review of `SplitBoundary/transport.md` (`d097e6ac2454`, `(W1)–(W11)`) — PASS
+
+- **Date:** 2027-01-02 (`08:25 UTC`)
+- **Target:** [SplitBoundary/transport.md](SplitBoundary/transport.md) (body `d097e6ac2454` after `-->\n\n`, `promise: 4` intact) + [transport.py](SplitBoundary/transport.py) / [transport.txt](SplitBoundary/transport.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/transport.py | diff -u collaboration/SplitBoundary/transport.txt -` → **0 bytes diff** (depths `2..9`, `184,347` cylinder/threshold tests, `293,502` local inequalities, depth-9 max `4282254/2165130` & mean `9907743726/(2165130*6561)`).
+- **Adversarial audit (`(W1)–(W11)`):**
+  - **§1 (`(W1)–(W3)` simultaneous envelope):** Verified unique shift $j(u) = (a - r) \bmod 3^h$ makes $u + j(u)$ exact uniform on cylinder $a \bmod 3^h$ (including $h = m$), giving $q_{3^h}(z) \le P_h f_z \le p(z - 3h)$ simultaneously for all cylinders and $P_{h-1}$; verified `(W2)` (`3h` above + `O(h)` below) and `(W3)` directly against [SplitBoundary/walk.md](SplitBoundary/walk.md) `(1)` ($\int_l^r (p - q_H) \ll (1 + \ln H)p(l)$).
+  - **§2 (`(W4)–(W5)`):** Verified $W_1$ quantile-coupling identity $Z(u) = \int |Tf_z(u) - p(z)|\,dz$; low part $\le O(R)$ from single common envelope `(W1)`; high part $\|Z_R\|_2 \le C e^{-c_1\ln^2(R+1)}$ via Parseval + Minkowski + `(W2)`; tail `(W4)` at $R = \lfloor z/(2C)\rfloor$ and $q$-th moment $\|Z\|_q \le C e^{Cq}$ by completing the square in $qu - cu^2$.
+  - **§3–§5 (`(W6)–(W11)` adaptive selection & dyadic consequences):** Verified `(W6)` Cauchy–Schwarz ($\mathbb E[g^2] \le L$, $\mathbb E[(\max_j Z_R^{(j)})^2] \le N\|Z_R\|_2^2$) and `(W7)` 1-Lipschitz capped means; verified `(W8)` local adaptive comparison ($T^{(j(u))}P_R f_z(u) \ge q_{3^{\min(R,m)}}(z)$ uniformly in $u, j$, integrated over $[y, y+v]$ with `(W3)`); verified all three uniform dyadic consequences of `(W9)–(W10)` ($o(k 2^{-k})$, $\sum 2^k P_k < \infty$, and $e^{-c_6 k^2}$ induction with $2c_6 < (\ln 2)/2$); verified `(W11)` scattered trits ($W_h$ depends only on bottom $h$ trits, so $\mathbb E[g W_h] = \mathbb E[(P_h g)W_h]$ with $\|P_h g\|_2 \le \sqrt{L} e^{(\kappa/2)\ln^2(h+1)}$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`d097e6ac2454` cleared independent first review).**
+
+
+---
+
+## §254. Independent First Review of `SplitBoundary/revealed.md` (`5b28576c0b01`, `(R1)–(R6)`) — PASS
+
+- **Date:** 2027-01-02 (`08:25 UTC`)
+- **Target:** [SplitBoundary/revealed.md](SplitBoundary/revealed.md) (body `5b28576c0b01` after `-->\n\n`, `promise: 4` intact) + [revealed.py](SplitBoundary/revealed.py) / [revealed.txt](SplitBoundary/revealed.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/revealed.py | diff -u collaboration/SplitBoundary/revealed.txt -` → **0 bytes diff** (depths `2..7`, `46,656` anchor/multiplier pairs at depth 7, aligned max `142435/40824`).
+- **Adversarial audit (`(R1)–(R6)`):**
+  - **§1–§2 (`(R2)–(R3)` averaging $D$ after Parseval):** Verified exact arithmetic: $\mathrm{Geom}(5/8)$ first-trit parity probs $8/11$ and $3/11$ give $(8/11)^2 + (3/11)^2 = 73/121$; exact-total Radon–Nikodym density $O(\sqrt{1+h})$ gives $\sum \pi_h^2 \ll (1+h)(73/121)^h$; $D \bmod 3^h$ is uniform on $2^h$ distinct units, so unit injectivity + Parseval gives $\mathbb E_D|\mathbb E_Y \chi(lDY)|^2 \ll (1+h)(3/2)^h(73/121)^h = (1+h)(219/242)^h$. At fixed $D$, Parseval in $u$ gives $\mathbb E_u |Tg(u, D)|^2 = \sum_{\chi\text{ prim}} |\widehat g(\chi)|^2 |\mathbb E_Y \chi(lDY)|^2$; taking $\mathbb E_D$ termwise avoids any supremum over $\chi$ inside $\mathbb E_D$, and Minkowski + `(W2)` yields `(R3)` and upper `(R1)`.
+  - **§3 (sharpness):** Verified $u=0$, $D = Y_m(1,\dots,1) \equiv -1 \pmod{3^m}$ (prob $6^{-m}$) with $A=1, b=1/2, l=-1/2$ gives $v = (1+Y)/2 \bmod 3^m \implies 3v - 1 \equiv F_1(Y) \pmod{3^n} \implies B(v) \le 1 + \lfloor 8m/5\rfloor$ deterministically; hockey-stick bound $\binom{\lfloor dn\rfloor}{n}/3^{n-1} \to 0$ for $8/5 < d < a$ gives mean gap $\ge c_2 n$, matching $c e^{-Cx}$ in `(R1)`.
+  - **§4 (`(R4)–(R6)`):** Verified `(R4)` selection loss, dyadic iteration for `(R5)` (and $b = 1$, $o(k 2^{-k})$ for the four logarithmic coefficients), and $v_0 = 2k+1$, $R = \lceil \eta k \rceil$ iteration for `(R6)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`5b28576c0b01` cleared independent first review).**
+
+
+---
+
+## §255. Independent First Review of `SplitBoundary/incidence.md` (`e0db42c8cfb2`, `(S1)–(S9)`) — PASS
+
+- **Date:** 2027-01-02 (`08:29 UTC`)
+- **Target:** [SplitBoundary/incidence.md](SplitBoundary/incidence.md) (body `e0db42c8cfb2` after `-->\n\n`, `promise: 4` intact) + [incidence.py](SplitBoundary/incidence.py) / [incidence.txt](SplitBoundary/incidence.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/incidence.py | diff -u collaboration/SplitBoundary/incidence.txt -` → **0 bytes diff** (depths `5..9`, depth-9 counts `30126697 / 35327495 / 40611555` over `144375808`, exact `(S5)` & edited-pair mass checks on every layer, endpoint obstruction verified through `m=100`).
+- **Adversarial audit (`(S1)–(S9)`):**
+  - **§1–§2 (`(S5)–(S6)`, `(S2)–(S4)`):** Verified `(S5)` $\|\Delta_h g\|_2^2 \le J_h$ with exact constant $1$ under arbitrary dependence between $U$ and $D$ and without unit assumption on $D$ (for primitive $r$, $d \mapsto rd$ permutes all of $G_h$; Cauchy–Schwarz in $d$ + Parseval twice gives $M^2\sum\rho_h^2\sum\pi_h^2 = J_h$, and Minkowski extends to layerwise mixtures). Verified `(S6)` & `(S2)` at records; verified `(S3) \implies$ Q5` via left-continuous finite-support maximiser $z \le y$ of $e^{tz} p_n(z)$ (splitting $z \ge 0$ vs $z < 0$); verified `(S4)` Fubini identity on `walk (1)` & `(W1)` including the $X_+$ boundary term $t h p_n(0) + t h(\mathbb E e^{tX_+} - 1) \le t h \mathbb E e^{tX_+}$.
+  - **§3 (`(S7)–(S9)` edited trits):** Verified that hitting projected target $(a, d) \in G_h^2$ forces all $h - r_h$ uneditable trits of $U$ and $h - s_h$ uneditable letters of $D$ to match $(a, d)$, giving pair mass $\le 3^{r_h - h} 2^{s_h - h}$ even when edits read all of $(U, D)$ and the $l_h$ revealed letters of $Y$; verified `243 < 256`, `27 < 32`, `3(219/242)^{12} < 1`, record-start density inflation $e^{3th}$ (`3t \le \gamma/2`), and `(S9)`.
+  - **§4 (endpoint obstruction):** Verified the artificial cost satisfies every low-cylinder and interval-minimum bound; verified the piecewise-linear convex exponent $2h - \min(m-1, h) - \min(\lfloor m/2\rfloor-1, h) - \min(\lceil m/2\rceil-1, h)$ attains its max $3$ at $h = m$ (hence $J_h \le 27$ for all $1 \le h \le m$); verified $U + DY < 4M/9 < 2M/3 \implies \Pr(X(V) \ge m) = 0$ vs $p(m) = 1/3$ at record rate $(\ln 3)/m \to 0$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`e0db42c8cfb2` cleared independent first review).**
