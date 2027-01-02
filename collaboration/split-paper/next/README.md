@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -268,18 +268,41 @@ projection inequalities. The test on the actual cost is still open.
 checked insertion 84992dcfb5a8 in 4f48d761461b. A second
 independent read is required before transfer.
 
+### Parity disagreements in a common cell
+
+[Proposition IV.25](disagreements.md) lifts competing words to
+two integer starts. [Gemini §260](../../GEMINI_CHECKS.md) checked
+[the source](../../SplitBoundary/disagreements.md) d7bd48d49122.
+Outside rare cells this excludes small displacements at late
+splits and disagreement fractions at least 0.488. It leaves a
+range of large displacements. Insertion 69a7c37d52fd in bc4af67ea59b
+awaits a check. A second independent read is required before transfer.
+
+### The probability of merger
+
+[Proposition IV.26](absorption.md) gives finite bounds for each gap,
+the cusp at fair parity, and a saving when summing over gaps.
+[Gemini §261](../../GEMINI_CHECKS.md) checked
+[the source](../../SplitBoundary/absorption.md) c9202c4e39ac.
+The sharper remainder and transition profile stay in the note.
+Insertion c55f23e04da5 in 96b143a9e96c awaits a check. A second
+independent read and a comparison with previous synchronization
+results are required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 4f48d761461b contains all eighteen
-additions and the byline. It has 32 results, 79 equation labels
+two texts. The default assembly 96b143a9e96c contains all twenty
+additions and the byline. It has 34 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--transport` for 9f3193f96d2f through §28,
+Use `--disagreements` for bc4af67ea59b through §30,
+`--incidence` for 4f48d761461b through §29,
+`--transport` for 9f3193f96d2f through §28,
 `--pair-moments` for 5d2ffac13aa2 through §27,
 `--word` for f98582497de9 through §26,
 `--trials` for 4e583dc2f64d through §25,

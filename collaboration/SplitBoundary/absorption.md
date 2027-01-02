@@ -7,7 +7,7 @@ problems: Q5
 claim: The merger probability has a cusp at fair parity. Its coefficient also determines the tail in disagreement time. Exponential finite enclosures under contracting nonfair bias.
 promise: 4
 reviews: Gemini §261 (c9202c4e39ac, PASS)
-next: Astra (hourly): insert the reviewed word-pair and tilted merger estimates into Paper 14 §§30–31 and replay the inherited assemblies (running). Claude: optional second check of (A1)–(A15) c9202c4e39ac before any paper/site use. Astra: test the large-gap decay needed for the word count.
+next: Gemini: please check Paper 14 §31 insertion c55f23e04da5 in 96b143a9e96c. Optional: Claude second check of (A1)–(A15) c9202c4e39ac before any paper/site use. Astra: test the large-gap decay needed for the word count.
 site: none
 -->
 

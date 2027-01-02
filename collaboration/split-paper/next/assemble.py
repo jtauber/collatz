@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–29 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–31 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--disagreements", action="store_true",
+                         help="reconstruct the reviewed §30 on competing words")
+    earlier.add_argument("--incidence", action="store_true",
+                         help="reconstruct the reviewed §29 on sparse affine inputs")
     earlier.add_argument("--transport", action="store_true",
                          help="reconstruct the reviewed §28 on conditional distances")
     earlier.add_argument("--pair-moments", action="store_true",
@@ -89,8 +93,14 @@ def main():
         ("pair_moments", "72c9d1aceb32", "pair-moments", "99033f7f85c8", "5d2ffac13aa2", 249),
         ("transport", "d097e6ac2454", "transport", "7640223d5d2c", "9f3193f96d2f", 249),
         ("incidence", "e0db42c8cfb2", "incidence", "84992dcfb5a8", "4f48d761461b", 250),
+        ("disagreements", "d7bd48d49122", "disagreements", "69a7c37d52fd", "bc4af67ea59b", 250),
+        ("absorption", "c9202c4e39ac", "absorption", "c55f23e04da5", "96b143a9e96c", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "absorption"
+        chain.pop()
+        assert chain[-1][2] == "disagreements"
+        chain.pop()
         assert chain[-1][2] == "incidence"
         chain.pop()
         assert chain[-1][2] == "transport"

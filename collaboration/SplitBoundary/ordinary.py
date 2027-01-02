@@ -45,6 +45,7 @@ def walk():
                 if word.bit_count() == b+Q and word&1 and word>>(t-1):
                     d,r = divmod(M-N,3*2**t)
                     assert not r
+                    assert N % 3 == M % 3 == 2**(t-1) % 3
                     y = (3*(U-d)-1)%g
                     assert (2**t*y-3**(b+Q)*w-N)%g == 0
                     if w%3:
