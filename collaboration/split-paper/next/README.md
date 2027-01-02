@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Section 46](nested.md) · [Section 47](power-pairs.md) · [Section 48](canonical.md) · [Section 49](gap-lists.md) · [Section 50](all-suffixes.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Section 46](nested.md) · [Section 47](power-pairs.md) · [Section 48](canonical.md) · [Section 49](gap-lists.md) · [Section 50](all-suffixes.md) · [Section 51](isolation.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -381,7 +381,11 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### All witnesses at one output
 
-[Proposition IV.45](all-suffixes.md) expresses the mass ratio as an exact mean reciprocal count. Failure of the short-block test forces a large family of suffixes with simultaneous pairwise restrictions. [Gemini §314](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/all_suffixes.md) 6bf5788e8232 and [the replay](../../SplitBoundary/all_suffixes.txt). The insertion fe417069a0ad in 74e5eb2e52e9 awaits an independent check. A second independent read is required before transfer.
+[Proposition IV.45](all-suffixes.md) expresses the mass ratio as an exact mean reciprocal count. Failure of the short-block test forces a large family of suffixes with simultaneous pairwise restrictions. [Gemini §314](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/all_suffixes.md) 6bf5788e8232 and [the replay](../../SplitBoundary/all_suffixes.txt). [Gemini §315](../../GEMINI_CHECKS.md) also checked insertion fe417069a0ad in 74e5eb2e52e9. A second independent read is required before transfer.
+
+### Prescribed gaps and isolation
+
+[Proposition IV.46](isolation.md) bounds the finite merger probability from below for every prescribed signed gap. Nearby cheap cells become rare on average under the critical weight. [Gemini §316](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/isolation.md) 1b421c15c71e and [the replay](../../SplitBoundary/isolation.txt). The insertion e2cd85168552 in 4a066f186a9a awaits an independent check. A second independent read is required before transfer.
 
 ### Replay
 
@@ -389,12 +393,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 74e5eb2e52e9 contains all thirty-nine
-additions and the byline. It has 53 results, 79 equation labels
+two texts. The default assembly 4a066f186a9a contains all forty
+additions and the byline. It has 54 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--gap-lists` for eb7e53ee01c8 through §49,
+Use `--all-suffixes` for 74e5eb2e52e9 through §50,
+`--gap-lists` for eb7e53ee01c8 through §49,
 `--canonical` for 9a3090c42df1 through §48,
 `--power-pairs` for cfda684b093d through §47,
 `--nested` for 7d57bdac0e37 through §46,

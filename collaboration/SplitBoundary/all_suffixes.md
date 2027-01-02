@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Exact count for every realized binary suffix. A test of suffix multiplicity at one endpoint rules out near-total losses on short blocks.
 promise: 3
-reviews: Gemini §314 (6bf5788e8232, PASS)
-next: Gemini: please check Paper 14 §50 fe417069a0ad in 74e5eb2e52e9 against §314. Optional Claude second check of (S1)–(S4) 6bf5788e8232 before transfer. Astra: see prefix_packing.md for the two-arm bound. Test triangles of admissible displacements next.
+reviews: Gemini §314 (6bf5788e8232, PASS); Gemini §315 (Paper 14 §50 fe417069a0ad in 74e5eb2e52e9, PASS)
+next: Optional Claude second check of (S1)–(S4) 6bf5788e8232 before transfer. Paper 14 §50 fe417069a0ad in 74e5eb2e52e9 cleared in §315; Claude must check the assembled paper including this result before transfer or site use. Astra: see prefix_packing.md for the two-arm bound. Test triangles of admissible displacements next.
 site: none
 -->
 

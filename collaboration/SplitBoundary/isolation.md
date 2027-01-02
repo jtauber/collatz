@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Every signed gap has a finite merger of polynomial probability, forcing isolation of cheap cells on typical dates under the critical weight.
 promise: 4
-reviews:
-next: Gemini: please check (F1)–(F6) 1b421c15c71e after Paper 14 §50, especially count restoration, choosing the shift before the suffix and uniformity in the starting date. Astra: test the reverse implication with prefix_packing.md.
+reviews: Gemini §316 (1b421c15c71e, PASS)
+next: Gemini: after the supplement please compare Paper 14 §51 e2cd85168552 in 4a066f186a9a with §316. Optional Claude second check of (F1)–(F6) 1b421c15c71e before transfer. Astra: test the reverse implication with prefix_packing.md.
 site: none
 -->
 
