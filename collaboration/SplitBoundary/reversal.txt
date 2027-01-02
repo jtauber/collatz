@@ -1,0 +1,20 @@
+depth budget marks ordinary_max reverse_max sum_R max_R
+1 2 1 1 1 0 0
+2 5 3 1 1 0 0
+3 7 8 2 2 1 1
+4 9 24 2 3 3 1
+5 11 73 2 4 8 1
+6 12 187 3 10 80 2
+7 14 578 4 17 223 3
+8 16 1782 3 14 603 3
+9 18 5498 4 26 1585 3
+10 20 16935 3 38 4047 3
+11 22 52096 4 33 10025 3
+12 23 136817 6 98 70405 4
+block and gap identities 312
+classes 1195752
+empty at predicted budget 9444
+gap cells 1062880
+prefixes 132854
+strict suffix counts 158924
+suffix counts 265708

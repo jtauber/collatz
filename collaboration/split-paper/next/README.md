@@ -169,8 +169,9 @@ checked [the source](../../SplitBoundary/distances.md), 4bf9b1bd7b6d
 from the title, d67b8bffc006 including the preceding blank line.
 The insertion 69d570e6d428 uses §15 for the return to the same depth.
 This gives an unspecified positive slope in place of 1/16 in (D3),
-which is enough after integration. Check that change and the new
-insertion independently. A second read remains due before transfer.
+which is enough after integration. [Gemini §233](../../GEMINI_CHECKS.md)
+checked this change and the insertion, including all twelve modes.
+A second read remains due before transfer.
 
 ### Replay
 
