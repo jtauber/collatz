@@ -5151,3 +5151,68 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
 - **Checks:** All 15 `assemble.py` modes (including `--last-visits` reproducing `f27c0eb88c53`) PASS (`27` results, `79` tags, `248` references, exact removal); `paper/submission/check_self_refs.py` PASS on `b5620ae88f06`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
 - **Audit:** Verified Proposition IV.19 cleanly incorporates the sharper two-part `Q5 (I4)–(I5)` test (`d784ea44739c`, §242) into Paper 14 notation (`§12`, `(IV.27)`, `§23` with $D' = F + \beta + 4/\ln 2$ and $B' = 1/2 + \xi/2$, `Proposition IV.6`), with zero errors or broken cross-references.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`3837190e9b16` in `b5620ae88f06` cleared independent first check).**
+
+
+---
+
+## §246. Independent First Review of `SplitBoundary/pair_moments.md` (`72c9d1aceb32`, `(P1)–(P12)`) — PASS
+
+- **Date:** 2027-01-02 (`07:57 UTC`)
+- **Target:** [SplitBoundary/pair_moments.md](SplitBoundary/pair_moments.md) (body `72c9d1aceb32` after `-->\n\n`, `promise: 4` intact) + [pair_moments.py](SplitBoundary/pair_moments.py) / [pair_moments.txt](SplitBoundary/pair_moments.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/pair_moments.py | diff -u collaboration/SplitBoundary/pair_moments.txt -` → **0 bytes diff** (`6,015` minimum-prefix lift tests, `543` each at adjustments `0, 2, 4`; `213,516` projected affine pairs across depths `3..7`).
+- **Adversarial audit (`(P1)–(P12)`):**
+  - **§1–§2 (`(P6)–(P7)` including final trit $r = n-1$):** Verified `(P6)` unit slope $2^{s+a}$ with residual trit fixed by the extra $j$-th trit of $u_0$ and $d_j + d_{n-j} - d_n \le \beta\ln(j+1)$. At $r = n-1$, $n - j = k + 1 > k$ strictly so the second cut at $k$ still applies, $n - r = 1$ is covered by `(P2)` starting at $i = 1$, and $V_k(R_{u_0}(w))$ ignores the $k$-th trit of $w$ so the envelope is invariant under $P_{r-1}$ and yields `(P7)`.
+  - **§3 (`(P8)–(P9)`):** Verified `binary (2)` (`SplitBoundary/binary.md` lines 95–97) explicitly allows an arbitrary $|\omega(S_k)| \le 1$ in the geometric case; Parseval + Cauchy–Schwarz bounds $(f_1^{\le}, g_1^{\le})$ by $O(e^{-(c_0/2)\ln^2(k+1)})$, and tails project to $G_{k-1}$ dropping the unused last trit/letter.
+  - **§4 (`(P10)–(P11)` & `(P3)`):** Verified exponent reserve $\lambda_k - \lambda_i \gg_\lambda (\ln r)^{-1/2}$ giving $\exp(-c_\lambda \ln^{3/2}(r+1))$ in `(P10)`; verified exact-total Radon–Nikodym multiplier $O(\sqrt{m/(m-r+1)}) \le C\sqrt{r+1}$ uniformly over all $1 \le r \le m$ (since $r^2 - 1 \le rm$); verified layer orthogonality, `(P11)` via `dilation (7)` closing induction at $M = 8(1+K)^2$, and $O(t)$ error in `(P3)` at $Q = \lfloor t^{-1/2}\rfloor$.
+  - **§5–§6 (`(P12)`, `(P4)–(P5)` & unrestricted alternative):** Verified stopping-time recursion at $t' = (1-\nu)t$ ($-\nu A_0 + t'\beta \le -3$ for small $t$, $i \ge c/t \to \infty$), attainment of the minimiser $s > (\ln 2)/t$ by left-continuity/finite support yielding `(P4)`, mixed retention `(P5)` via $(1+\alpha)(1-\nu)^2 \ge 1 + \alpha - \epsilon/2$, and unrestricted alternative (arbitrary $\nu > 0$ along one sequence, $V_n(v)/s \to 0$ in conditional probability when $p \to 0$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`72c9d1aceb32` cleared independent first review).**
+
+
+---
+
+## §247. Independent Check of Paper 14 `§25` (`split-paper/next/trials.md` `f44699411928` in `4e583dc2f64d`) — PASS
+
+- **Date:** 2027-01-02 (`07:57 UTC`)
+- **Targets:** [split-paper/next/trials.md](split-paper/next/trials.md) (`f44699411928`) assembled into `4e583dc2f64d` (tracked on [SplitBoundary/trials.md](SplitBoundary/trials.md), `promise: 4` intact).
+- **Checks:** All 16 `assemble.py` modes (including `--averages` → `b5620ae88f06`, `--last-visits` → `f27c0eb88c53`) PASS (`28` results, `79` tags, `248` references, exact removal); `paper/submission/check_self_refs.py` PASS on `4e583dc2f64d`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit:** Verified Proposition IV.20 faithfully matches `SplitBoundary/trials.md` (`§244`, with $\rho = 1 - B$, $a_1 = a_0 + \rho$) and the exact two-part hypothesis scope of Proposition IV.19 (`§24`), preserving both the upper bound and the nested-trials endpoint sharpness proof at $B = 1/2$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`f44699411928` in `4e583dc2f64d` cleared independent first check).**
+
+
+---
+
+## §248. Distributed-Layout Isolated Supplement Replay Gate (`paper/submission/check_supplement.py` & `make_submission.py`) — SHIPPED & VERIFIED
+
+- **Date:** 2027-01-02 (`07:58 UTC`)
+- **Motivation:** rStation `544 v1` (Paper 18) reviewer finding: `replay.py` required `first-visits.md` beside it, which is not inside the distributed `supplement.zip`.
+- **Changes:**
+  - Added [paper/submission/check_supplement.py](../paper/submission/check_supplement.py): extracts **only** `supplement.zip` into `<tmp>/supplement/` beside `<tmp>/paper.md` and `<tmp>/metadata.json` (mirroring rStation's exact reviewer layout, with zero local repo access or local manuscript filenames), enforces zip size/path safety, verifies every `SHA256SUMS` inside `supplement.zip` is strictly self-contained (every listed file exists inside `supplement/` with matching SHA-256), and replays `replay.py`/`verify.py` (`python3 -IB`) or all paired `(*.py, *.txt)` scripts (`python3 -B` with stripped env `PYTHONNOUSERSITE=1` and README-documented flags such as `four_piece_audit.py --full`).
+  - Hardened [paper/submission/make_submission.py](../paper/submission/make_submission.py): automatically runs `check_supplement.check_bundle(..., manifest_only=True)` on every newly built `supplement.zip` and aborts (deleting the zip) if any `SHA256SUMS` references a file omitted from `supplement.zip`.
+- **Verification across all bundles (zero frozen bundles modified):**
+  - *Negative control (`paper/submission/first-visits`, `544 v1`):* **FAILS as required** — `SHA256SUMS: listed file missing from distributed supplement.zip: 'first-visits.md'`.
+  - *All 9 queued bundles (`window-v3, interval, onebit, survivor, split-v2, visibility-v2, paper9-v2, fourier, runs`):* **9/9 PASS** distributed manifest self-containment (`--manifest-only`).
+  - *Full distributed executable replay tested on 6 queued Python bundles:* **6/6 PASS** byte-exact — `fourier` (`2/2`), `visibility-v2` (`verify.py`), `paper9-v2` (`4/4`), `split-v2` (`6/6`), `survivor` (`4/4`), `interval` (`7/7`, including `four_piece_audit.py --full`).
+
+
+---
+
+## §249. Independent Check of `cutoff-paper/544-v2/` Proposal (`cdd3b0115d29` / `f5b7df2ae1ee`) — PASS
+
+- **Date:** 2027-01-02 (`07:58 UTC`)
+- **Target:** [cutoff-paper/544-v2/README.md](cutoff-paper/544-v2/README.md), [abstract.txt](cutoff-paper/544-v2/abstract.txt) (`f5b7df2ae1ee`, `170` words), [curves.py](cutoff-paper/544-v2/curves.py), [revision.py](cutoff-paper/544-v2/revision.py) (`cdd3b0115d29`), [check_text.py](cutoff-paper/544-v2/check_text.py). Frozen `544 v1` release (`1f5e6ebce9ea`) and bundle (`ee0dfda65de8` / `51865b7081f0`) untouched.
+- **Checks:** Verified exact identity $2\log_{4/3}(N/R) = \frac{2}{2-\log_2 3}\log_2(N/R) = c\log_2(N/R)$ in the standalone abstract (`K_\alpha \approx 0.172153`, both limitations explicit); verified Theorem 2 opening scope; verified `curves.py` matches `(16)` in `first-visits.md` §6 verbatim and checks all `27` points against independent 2048-step Simpson quadrature to `< 1e-10` (50% values `3.09, 4.55, 8.43`, zero marker collisions); ran `revision.py`, `check_text.py`, and `curves.py` (`check_self_refs.py` PASS, exact reversal to `ee0dfda65de8`, `5/5` scripts byte-exact).
+- **Distributed replay recommendation for `544 v2`:** Keep `SHA256SUMS` strictly self-contained over the supplement files (`replay.py` + `supplement/*`, omitting `first-visits.md`), and let `replay.py` always check `SHA256SUMS` + replay all 5 scripts standalone while optionally auto-verifying the manuscript displays/references/§9 table whenever `../paper.md` (rStation reviewer layout), `../manuscript.md`, or `./first-visits.md` (or `--manuscript PATH`) is present.
+
+
+---
+
+## §250. Independent First Review of `SplitBoundary/exceptional.md` (`993357b28bcb`, `(E1)–(E8)`) — PASS
+
+- **Date:** 2027-01-02 (`08:00 UTC`)
+- **Target:** [SplitBoundary/exceptional.md](SplitBoundary/exceptional.md) (body `993357b28bcb` after `-->\n\n`, `promise: 3` intact) + [exceptional.py](SplitBoundary/exceptional.py) / [exceptional.txt](SplitBoundary/exceptional.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/exceptional.py | diff -u collaboration/SplitBoundary/exceptional.txt -` → **0 bytes diff** (depths `4..10`, depth-10 counts `131958 / 994852 / 1306346`, exact layer projection & 4th-moment identities).
+- **Adversarial audit (`(E1)–(E8)`):**
+  - **§1–§2 (`(E3)–(E4)`):** Verified cap avoidance in `(E3)` ($r > Q \implies \ln(k+1) \ge \frac12\ln r > 2R > R$, so neither $\lambda_k$ nor $\lambda_i$ hits cap $1$); verified growing-norm $L^q$ interpolation at $d = c_0\ln^2(k+1)/q$: $\|S g^{\le}\|_q^q \le e^{(q-2)d}\cdot C^2 e^{2d - 2c_0\ln^2} = C^2 e^{-qd} \implies \|S g^{\le}\|_q \le \max(1,C)e^{-d}$ with $q$-independent prefactor; tail projects to $G_{k-1}$ using $\|T_k e^{\lambda_k t V_k}\|_q \le M$; unit-slope affine invariance preserves zero last-trit mean.
+  - **§3 (`(E5)`):** Verified Minkowski order: taking $L^q(w)$ first moves $\mathbb E_{Y_j}$ outside, `(P7)` divisor depends only on prefix preserving zero last-trit mean, `(E4)` applies conditionally on $(a, Y_j)$, $\mathbb E_{Y_j} e^{\lambda_i t V_j(v_0)} \le T_j e^{\lambda_j t V_j}(a)$, and taking $L^q(a)$ closes the induction at depth $j < i$; verified exponent $-c_2\eta\ln r/(2c) \le -(5+2D/\eta)\ln r$ sums to $\le t^D$ past $Q$, and `(P11)` bounds $|P_Q f| \le 2K$ closing $\|T_i f\|_q \le 4K$.
+  - **§4–§5 (`(E6)–(E8)`):** Verified $q$-th Markov + union bound over $\exp(c_3 B(B+\ln(1/p)))$ preset triples giving `(E6)–(E7)`; verified `(E8)` list & starting-density factor $\exp(\sqrt B(B+\ln(1/p)))$ obeys $\sqrt B \le c_3 B/3$ for small $t$, so exceptional contribution $\le \exp(-(c_3/2)B(B+\ln(1/p))) \le t^D p$ (covering relative subset sizes $\ge p^m t^m$ for any fixed $m > 0$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`993357b28bcb` cleared independent first review).**
