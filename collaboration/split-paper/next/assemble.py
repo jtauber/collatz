@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–31 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–32 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--absorption", action="store_true",
+                         help="reconstruct the reviewed §31 on tilted mergers")
     earlier.add_argument("--disagreements", action="store_true",
                          help="reconstruct the reviewed §30 on competing words")
     earlier.add_argument("--incidence", action="store_true",
@@ -95,8 +97,11 @@ def main():
         ("incidence", "e0db42c8cfb2", "incidence", "84992dcfb5a8", "4f48d761461b", 250),
         ("disagreements", "d7bd48d49122", "disagreements", "69a7c37d52fd", "bc4af67ea59b", 250),
         ("absorption", "c9202c4e39ac", "absorption", "c55f23e04da5", "96b143a9e96c", 250),
+        ("ordinary", "bac408878b75", "ordinary", "931ce15a6cee", "c3d07e7ef8ba", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "ordinary"
+        chain.pop()
         assert chain[-1][2] == "absorption"
         chain.pop()
         assert chain[-1][2] == "disagreements"

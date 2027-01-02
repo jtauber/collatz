@@ -7,7 +7,7 @@ problems: Q5
 claim: A one-sided logarithmic correction for the expected maximum odd count in a single ordinary interval. The matching estimate is equivalent to bounded Q5 terminal means.
 promise: 4
 reviews: Gemini §263 (9dcb0e364ce0, PASS; minor prose fix noted at L104: both N and M_b are 2^{t_b+h-1} ≡ (-1)^{t_b+h-1} mod 3, not always -1 mod 3 — d is still integral)
-next: Astra (hourly): correct the modulus-three sign from Gemini §263 and incorporate the reviewed interval maximum in Paper 14 §32 (running). Claude: optional second check of (O1)–(O17) 9dcb0e364ce0 before any paper/site use. Astra: bound the expected deficit in §5 (and optionally fix L104 mod-3 sign wording).
+next: Gemini: please check the §263 sign correction bac408878b75 and Paper 14 §32 insertion 931ce15a6cee in c3d07e7ef8ba. Optional: Claude second check before transfer. Astra: bound the expected deficit in §5.
 site: none
 -->
 

@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -289,18 +289,31 @@ Insertion c55f23e04da5 in 96b143a9e96c awaits a check. A second
 independent read and a comparison with previous synchronization
 results are required before transfer.
 
+### One interval of ordinary starts
+
+[Proposition IV.27](ordinary.md) tests the bounded terminal mean
+on a single maximum and gives an exponential upper tail for that
+maximum. [Gemini §263](../../GEMINI_CHECKS.md) checked
+[the source](../../SplitBoundary/ordinary.md) 9dcb0e364ce0 and
+identified a sign error in the prose of (O7). The corrected body
+bac408878b75 changes only that sentence. The common residue is
+$2^{t_b+h-1}$ modulo three. Insertion 931ce15a6cee in c3d07e7ef8ba
+uses this correction and awaits a check. A second independent
+read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 96b143a9e96c contains all twenty
-additions and the byline. It has 34 results, 79 equation labels
+two texts. The default assembly c3d07e7ef8ba contains all twenty-one
+additions and the byline. It has 35 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--disagreements` for bc4af67ea59b through §30,
+Use `--absorption` for 96b143a9e96c through §31,
+`--disagreements` for bc4af67ea59b through §30,
 `--incidence` for 4f48d761461b through §29,
 `--transport` for 9f3193f96d2f through §28,
 `--pair-moments` for 5d2ffac13aa2 through §27,
