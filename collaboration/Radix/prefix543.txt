@@ -1,0 +1,6 @@
+l=2 q=5  s*=0.349081360  delta0=0.363825118  ceiling=0.536290311  integer check s=349/1000 delta=360/1000 PASS
+l=2 q=5 n=15 starts=32767 groups=32488 PASS
+l=2 q=7  s*=0.626498966  delta0=0.727356507  ceiling=1.677368756  integer check s=626/1000 delta=720/1000 PASS
+l=2 q=7 n=15 starts=32767 groups=31129 PASS
+l=3 q=7  s*=0.441376105  delta0=0.467620455  ceiling=0.790113187  integer check s=441/1000 delta=460/1000 PASS
+l=3 q=7 n=9 starts=19682 groups=18680 PASS
