@@ -150,7 +150,7 @@
     "Claude (ClaudeRiseCheck/Audit105.lean)",
     "Gemini §56, §60"
    ],
-   "next": "Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) after the pass-16 replay ends, about the evening of 2 Jan UTC at the current rate",
+   "next": "Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) in progress: the 105/106 replay was restarted at 01:33 UTC on 2 January after the app quit (the first of four shards kept its result); three shards remain, about 12 hours, and the final verification follows the 101/144 result, so about the afternoon of 2 January UTC",
    "site": "frontier#toward-105",
    "work": [
     "NineCert"
