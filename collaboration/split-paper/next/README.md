@@ -227,8 +227,8 @@ conditioned on the specified total. [Gemini §180](../../GEMINI_CHECKS.md)
 checked [the source](../../SplitBoundary/binary.md) caee0a8c002c.
 The argument includes the geometric proof with the total multiplier
 and the sum over primitive characters. The bridge and drift variants
-stay in the note. Insertion a5b01b3fba87 in f98582497de9 awaits a
-check. A second independent read is required before transfer.
+stay in the note. [Gemini §252](../../GEMINI_CHECKS.md) checked
+insertion a5b01b3fba87 in f98582497de9. A second independent read is required before transfer.
 
 ### Conditioning on a starting cell
 
@@ -241,8 +241,9 @@ both pair estimates by Hölder, with a separate sum on the low
 trits. This avoids repeating the bilinear induction. At a first
 violation the affine rule may be chosen from a growing list after
 seeing the starting cell. The lower bound needed to rule out
-such violations is open. Insertion 99033f7f85c8 in 5d2ffac13aa2
-awaits a check including the shortened argument. A second independent
+such violations is open. [Gemini §252](../../GEMINI_CHECKS.md)
+checked insertion 99033f7f85c8 in 5d2ffac13aa2, including both
+shorter Hölder deductions. A second independent
 read is required before transfer.
 
 ### Replay
