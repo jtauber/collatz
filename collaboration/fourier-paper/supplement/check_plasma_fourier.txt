@@ -1,0 +1,11 @@
+Chebyshev expansion: frequencies -280..0, constant 1, absolute sum < 2^141
+Wiener error < 1/1024, second derivative < 10, negative tail < 1/4096
+rank transfer, memory, decision margins, Paley constant and repeat cutoff passed
+N=1: 4 words, 0 least starts <= 8^N, 2 repeat pairs
+N=2: 16 words, 0 least starts <= 8^N, 48 repeat pairs
+N=3: 64 words, 0 least starts <= 8^N, 480 repeat pairs
+N=4: 256 words, 0 least starts <= 8^N, 3584 repeat pairs
+N=5: 1024 words, 0 least starts <= 8^N, 23040 repeat pairs
+N=6: 4096 words, 0 least starts <= 8^N, 135168 repeat pairs
+N=7: 16384 words, 0 least starts <= 8^N, 745472 repeat pairs
+N=8: 65536 words, 0 least starts <= 8^N, 3932160 repeat pairs

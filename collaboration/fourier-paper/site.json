@@ -1,0 +1,5 @@
+{
+  "title": "A quantitative Fourier criterion for two Collatz parity blocks",
+  "summary": "Can a positive integer follow just the parity triples 110 and 101 forever? In <a href=\"https://github.com/plasma-ai/collatz/issues/65\">Plasma AI issue 65</a>, HaruNegami proposed a test using the fraction of intervals that survive each sequence of steps. We show that an orbit following those triples forever would force the Fourier integral to grow at least as fast as the square root of the logarithm of the number of terms, even after appending any finite sequence of coefficients of magnitude at most one. Section 2 proves the sharp contraction factor 3/4 and the error estimates from <a href=\"https://github.com/plasma-ai/collatz/issues/65#issuecomment-8292329690\">our earlier comment</a>. The upper bound for every starting integer remains open.",
+  "theorems": []
+}

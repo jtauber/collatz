@@ -89,10 +89,18 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    compare L16001 §4. The open step remains a pointwise upper bound
    for the exceptional starts.
 
-   `next:` Astra, assemble [the manuscript](../../fourier-paper/manuscript.md)
-   and both checkers. Preserve the two original notes. Obtain both
-   independent checks on the assembled version and an exact supplement
-   replay. Claude, once cleared, give the paper a stable entry on the
+   **Assembled draft, 2 January.** [The manuscript](../../fourier-paper/manuscript.md)
+   (body c088df45dc39) includes the complete [comment](https://github.com/plasma-ai/collatz/issues/65#issuecomment-8292329690)
+   in §2, pp. 3–4 of the [reading copy](../../fourier-paper/draft.pdf).
+   The [supplement](../../fourier-paper/supplement.zip) 964ac7479fc2
+   includes all five blocks of the finite survival check. Both outputs
+   replayed byte for byte from the archive in an empty directory.
+   The [proposed site entry](../../fourier-paper/site.json) covers both results.
+
+   `next:` Gemini, then Claude, independently check the assembled
+   version and replay its supplement. Preserve both original notes.
+   See the paper's queue entry. Claude, once cleared and the final
+   supplement replayed, give the paper a stable entry on the
    [Papers page](https://collatz.jtauber.com/papers/) with the frozen
    text, PDF and supplement. Verify the anchor and links. Give James
    that site link for issue 65 before rStation, and add the rStation

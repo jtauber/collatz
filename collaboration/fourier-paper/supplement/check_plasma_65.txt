@@ -1,0 +1,10 @@
+A lengths 1,2,3 in bins 0,1,2,>=3: [[1, 5, 2, 0], [0, 0, 6, 2], [0, 0, 0, 8]]
+B lengths 1,2,3 in bins 0,1,2,>=3: [[2, 3, 3, 0], [0, 2, 2, 4], [0, 0, 0, 8]]
+depth, largest unresolved count, formula: 0 1 1
+depth, largest unresolved count, formula: 1 7 7
+depth, largest unresolved count, formula: 2 47 47
+depth, largest unresolved count, formula: 3 307 307
+depth, largest unresolved count, formula: 4 1967 1967
+depth, largest unresolved count, formula: 5 12427 12427
+Word, sample length and truncation checks: 6636321
+Componentwise recurrence checks through depth 301 passed.
