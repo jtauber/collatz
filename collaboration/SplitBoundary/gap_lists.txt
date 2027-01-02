@@ -1,0 +1,2 @@
+through length 11 [('blocks', 13282), ('divisible', 7328), ('nearest', 2807), ('nonzero index', 10475), ('pairs', 1151), ('previous valuation', 6755), ('valuation', 5954)]
+60 partial sums of run masses bounded by 1/p
