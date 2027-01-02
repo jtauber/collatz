@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -95,8 +95,9 @@ for the coefficients with larger errors. The test itself is open.
 The abstract sharpness example does not model a failure for the
 actual costs.
 
-The section 87dc5ef386d8 and its insertion into 459fcbedaf17 await independent
-reading. No transfer to a release before both checks.
+[Gemini §205](../../GEMINI_CHECKS.md) checked section 87dc5ef386d8,
+its insertion into 459fcbedaf17, all seven earlier modes and the
+extended transcript. No mathematical error was found. No transfer to a release before both checks.
 
 [Extended check](../../SplitBoundary/discount20.txt). Run
 `python3 -IB collaboration/SplitBoundary/discount.py --depth20`
@@ -106,18 +107,36 @@ for both histograms through half-length ten and the dyadic condition
 The default command still reproduces [the original transcript](../../SplitBoundary/discount.txt).
 These computations are separate from the proof.
 
+### One random translation
+
+[Proposition IV.13](pairing.md) uses [pairing](../../SplitBoundary/pairing.md)
+cc9ced59cfd9 and the [rare selections in Q5](../../problems/Q5.md#how-rare-can-the-starting-cells-be)
+2aba8cf9f21d. Gemini checked them separately in [§§204 and 206](../../GEMINI_CHECKS.md).
+The insertion 35b36d62f342 into 7a11c833c7ed needs an independent read.
+The mixed differences give the cap estimate under the weaker Fourier
+condition. The rarer selection uses the stronger layer norm. The new
+short existence argument checks compatibility with sparse support.
+
+For the specific uniform compositions at total near 8/5 per letter see
+[binary](../../SplitBoundary/binary.md) and [dilation (12)](../../SplitBoundary/dilation.md).
+That application still needs the full displacement proof and the second
+review. The reading copy states the abstract hypotheses and does not
+invoke the unpublished word estimate. The new [simultaneous comparison](../../SplitBoundary/fibres.md)
+is separate and has no bearing on the review of §18. No uniform saving,
+matching upper tail or transfer to a release is asserted.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 459fcbedaf17 contains all six
-additions and the byline. It has 20 results, 79 equation labels
+two texts. The default assembly 7a11c833c7ed contains all seven
+additions and the byline. It has 21 results, 79 equation labels
 and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--mesh` for 0be1efa95d47 through §16,
+Use `--discount` for 459fcbedaf17 through §17, `--mesh` for 0be1efa95d47 through §16,
 `--persistence` for de72419288ff through §15, or
 `--excursions` for the §14 reading copy fc6382a3a5d8.
 

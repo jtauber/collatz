@@ -1,0 +1,31 @@
+b 1 groups 6 paths 6 nontrivial mass 0 max size 1
+  l 2 gain 0 charge 5/3 slack 14/9
+  l 4 gain 0 charge 5/3 slack 5/3
+  l 6 gain 0 charge 5/3 slack 1238/729
+  l 8 gain 0 charge 5/3 slack 11179/6561
+  l 10 gain 0 charge 5/3 slack 33479/19683
+b 2 groups 36 paths 36 nontrivial mass 0 max size 1
+  l 2 gain 0 charge 28/9 slack 3
+  l 4 gain 0 charge 145/36 slack 3703/972
+  l 6 gain 0 charge 28/9 slack 6950/2187
+  l 8 gain 0 charge 28/9 slack 62684/19683
+b 3 groups 208 paths 216 nontrivial mass 2/27 max size 2
+  l 2 gain 0 charge 329/72 slack 107/24
+  l 4 gain 2/243 charge 1193/216 slack 31075/5832
+  l 6 gain 299/13122 charge 329/72 slack 81367/17496
+  l 8 gain 1082/59049 charge 329/72 slack 2200841/472392
+b 4 groups 1068 paths 1296 nontrivial mass 113/324 max size 3
+  l 2 gain 0 charge 3031/432 slack 25999/3888
+  l 4 gain 625/17496 charge 3031/432 slack 79655/11664
+  l 6 gain 2525/26244 charge 979/162 slack 479267/78732
+b 5 groups 4966 paths 7776 nontrivial mass 611/972 max size 5
+  l 2 gain 0 charge 5515/648 slack 47899/5832
+  l 4 gain 4669/69984 charge 5515/648 slack 1748885/209952
+  l 6 gain 21841/118098 charge 9755/1296 slack 7101595/944784
+b 6 groups 21234 paths 46656 nontrivial mass 3209/3888 max size 8
+  l 2 gain 0 charge 77815/7776 slack 681967/69984
+  l 4 gain 112781/1259712 charge 77815/7776 slack 4131755/419904
+checked [('groups', 27518), ('lift bounds', 256692), ('mean bounds', 42), ('paths', 55986)]
+blocks 1 6 W 1 paths 46656 largest fibre range 5 11
+blocks 2 3 W 5 paths 5832 largest fibre range 1 2
+blocks 3 2 W 8 paths 2916 largest fibre range 1 2
