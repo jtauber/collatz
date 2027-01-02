@@ -57,12 +57,10 @@ The only change from the rebuilt 518 v3 text `0b2a2431ed31` is
 there counts”. The parallel change in Paper 15 from `8bdf6ceea760`
 is “His image bound applies” → “The image bound there applies”.
 
-**8 January candidate.** Use the same generator with
-`--show cutoff` and `--show shifts` for the working texts after
-both [reference patches](cutoff-paper/LINKS.md). Expected digests
-0bc21f796c50 and dd007e81a9f2. Keep the byline once in an assembled
-manuscript. The separate card on consecutive histograms stays held
-until the assembled read.
+**8 January candidate.** Use the [first-visit sources](cutoff-paper/release/README.md)
+1f5e6ebce9ea with the checked byline. The generator options for cutoff
+and shifts reproduce the earlier histogram programme only. Theorems A and
+B of the histogram note have their own card under D20270102-12.
 
 ## Citation decisions
 
