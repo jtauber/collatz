@@ -1,0 +1,7 @@
+1 updates, residues and the n=9 example: ok
+2 values, table, period and the length-three rule: ok
+3 unresolved classes through five blocks: maximum U_h, attained at A^h: ok
+4 partial periods: 1034595 comparisons (x to three periods, through four blocks); largest |a-q| x^beta = 0.5110 < 5: ok
+5 invariant region, 3/4 contraction, separation >= 1/48 (least seen 0.02138), lag (3/4)^j/2: ok
+6 multiplier: p_0 = 1, frequencies -280..0, sum|p| = 2^122.3 < 2^150, sup bound 2^123.3 < 2^141, ||E''|| bound 7.771 < 10, ||E||_A bound 6.876e-04 < 1/1024: ok
+7 one class modulo 8^L for each of 30 words through four blocks; of the 4^6 words of length 12, 0 have least start <= 8^6 (at most 2^6): ok
