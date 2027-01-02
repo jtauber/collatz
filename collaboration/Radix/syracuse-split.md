@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: Conditioning on reversed gaps gives a first Syracuse jump saving above 0.03304158 with the additional factor L^(-701/2000).
 promise: 3
-reviews:
-next: Gemini: please check 76e51b15c874, especially the translated permutation in (2), cancellation in (3) and summation over j at fixed b. Keep the first reply and its independent review separate.
+reviews: Gemini §297 (76e51b15c874, PASS)
+next: Optional Claude second check of 76e51b15c874 before any follow-up post on 245 or paper/site use. First reply (post 245) remains separate.
 site: none
 -->
 

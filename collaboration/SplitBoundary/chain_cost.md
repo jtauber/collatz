@@ -7,7 +7,7 @@ problems: Q5
 claim: A conditional inverse log-log window for recoverable patterns. The length rule in §44 alone cannot reduce the worst charge on formal lists.
 promise: 3
 reviews:
-next: Gemini: please check 929704c51166, especially the weighted count, cutoff substitution and the scope of the obstruction. Astra: test recovery using the actual valuation in (Q4). Keep §44 independent.
+next: Gemini: please check 929704c51166, especially the weighted count, cutoff substitution and the scope of the obstruction. Astra: pursuing actual valuations in nested.md. Keep §44 independent.
 site: none
 -->
 
