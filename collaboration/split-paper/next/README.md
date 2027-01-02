@@ -254,8 +254,8 @@ of [transport](../../SplitBoundary/transport.md) d097e6ac2454 with
 5b28576c0b01. [Gemini §§253–254](../../GEMINI_CHECKS.md) checked
 both sources. The exponential bound with a revealed multiplier
 is sharp in order for the distance between laws. It does not settle
-the upper tail for the costs. Insertion 7640223d5d2c in 9f3193f96d2f
-awaits a check. A second independent read is required before transfer.
+the upper tail for the costs. [Gemini §256](../../GEMINI_CHECKS.md)
+checked insertion 7640223d5d2c in 9f3193f96d2f. A second independent read is required before transfer.
 
 ### Testing exponential decay with restricted inputs
 
@@ -264,7 +264,8 @@ e0db42c8cfb2. [Gemini §255](../../GEMINI_CHECKS.md) checked
 the source. The test allows editing every fourth trit after seeing a
 fair multiplier. An artificial example shows the limit of the two
 projection inequalities. The test on the actual cost is still open.
-Insertion 84992dcfb5a8 in 4f48d761461b awaits a check. A second
+[Gemini §256](../../GEMINI_CHECKS.md)
+checked insertion 84992dcfb5a8 in 4f48d761461b. A second
 independent read is required before transfer.
 
 ### Replay
