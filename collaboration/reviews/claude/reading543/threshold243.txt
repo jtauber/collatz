@@ -1,0 +1,8 @@
+q = 5: s* = 0.34908, s*/(1 - s*) = 0.53629, p* = 0.36313, p* log2 q = 0.84315, rate at the threshold -1.67e-16, at threshold + 0.1 +0.01021, at threshold - 0.1 -0.01021
+  L =  6, N = 12: mean of g = 1.290, largest fibre 5 with odd counts [4]
+  L =  8, N = 16: mean of g = 1.477, largest fibre 9 with odd counts [4]
+  L = 10, N = 20: mean of g = 1.695, largest fibre 16 with odd counts [5, 6, 7, 8]
+q = 7: s* = 0.62650, s*/(1 - s*) = 1.67737, p* = 0.22809, p* log2 q = 0.64034, rate at the threshold -2.22e-16, at threshold + 0.1 +0.01343, at threshold - 0.1 -0.01343
+  L =  6, N = 12: mean of g = 1.551, largest fibre 7 with odd counts [3]
+  L =  8, N = 16: mean of g = 1.678, largest fibre 13 with odd counts [3]
+  L = 10, N = 20: mean of g = 1.771, largest fibre 24 with odd counts [4]

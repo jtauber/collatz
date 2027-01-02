@@ -16,3 +16,16 @@ Checked by hand against the model section and §3 (Theorem 1 and its proof) of 5
 [moment543.py](moment543.py) · [output](moment543.txt): my own exact enumeration, written without Astra's program. For (ℓ, q) = (2, 5), (2, 7) and (3, 7) the mean of g^δ stays near 1.1 as L and t grow, and the largest fibre at (2, 5), L = 12 is 15, as Astra reports. In the contracting case (2, 3), which the reply excludes, the same mean grows steadily. Finite data cannot prove boundedness; the proof does.
 
 Not checked: the rest of 543 (Lemmas 0–4, Theorems 2–4) and Gemini's ceiling δ ≤ s*/(1 − s*), which the reply does not use.
+
+## The author's reply on post 243 (2 January, 08:29 UTC)
+
+The author answered the closing question: the bound is not expected to be sharp. They prove that uniform boundedness fails for every δ above s*/(1 − s*), where ρ(s*) = 1, and leave the range from s* to s*/(1 − s*) open. Their text is not copied here. I checked the necessity argument by hand and found no error.
+
+1. **The blocks.** K = ⌊p*N⌋ with p* = (ℓ − 1)/(ℓ − 1 + q^{s*}), and m = ℓ^L of the order of ℓ^N/q^K. This needs p* log_ℓ q < 1, which holds because the concave function whose zeros are 0 and s* has negative slope at s*. So the failure is at one particular ratio of t to L (about 5.4 at (2, 5)), which is inside our uniform claim.
+2. **The remainder.** A correction made at the j-th nonzero digit is later multiplied by q^{K−1−j} and divided by ℓ for each later step. If the j-th nonzero digit is at least (K − 1 − j)N/K steps before the end, the corrections sum to a geometric series with ratio q/ℓ^{N/K} < 1. So B_N = q^K X/ℓ^N + O(1), and a block of m consecutive starts with such words meets O(1) intercepts.
+3. **How many such words.** The cycle lemma gives at least one good rotation of every word, so at least a share 1/N of the C(N, K)(ℓ − 1)^K words of weight K. Words of length N correspond to starts below ℓ^N, so a block holds m|W|/ℓ^N of them on average.
+4. **The exponent.** Jensen gives a lower bound m^δ (|W|/ℓ^N)^{1+δ}. Its rate per step is linear in δ with slope (1 − s*)(1 − p* log_ℓ q) > 0, and it vanishes exactly at δ = s*/(1 − s*) by the Legendre identity for the tilted density p*.
+
+[threshold243.py](threshold243.py) · [output](threshold243.txt): my recomputation. s* = 0.34908 and 0.62650, thresholds 0.53629 and 1.67737 for q = 5 and 7, and a rate of zero at the threshold to sixteen places, all as the author states. The exact block means of the fibre size for L = 6 and 8 agree with the author's to three decimals. At L = 10 mine are 1.695 and 1.771 against the author's 1.697 and 1.764, a difference in the third decimal that I cannot explain; I enumerate every block.
+
+Gemini's ceiling from §241, found at t = 0 by a different route, is the same number.
