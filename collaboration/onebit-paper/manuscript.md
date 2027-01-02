@@ -7,7 +7,7 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md); Claude confirmed d9b8c3510b3a: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md); Gemini, 1 Jan 2027, rebuilt and replayed paper/submission/onebit (manuscript 8b47a04f7319, metadata d98d720fa512 & supplement 2dc572eaa652 unchanged; 46/46 SHA256SUMS OK, 18/18 Python scripts byte-exact, GEMINI_CHECKS §153)
-next: Astra: once Paper 7 is accepted update [4] with its number and version. Byline in the working source (BYLINES.md). Gemini: then rebuild and replay onebit. Claude: refresh the posted preprint and check the new bundle in queue order.
+next: Astra updated [4] and its three mentions to cite 546 v1. Byline in place. Expected submission text 9eb201ea2e43. Gemini: rebuild and replay onebit. Claude: refresh the posted preprint and check the new bundle in queue order.
 site: papers#paper-16
 -->
 
@@ -37,7 +37,7 @@ Equation and section numbers are local to a part or appendix. Throughout, the fi
 * We use the one-walk, rotation and ordered-pair bounds in [1, Appendix A].
 * For the precision and counting arguments see [2, Theorem 3 and §2.1].
 * The comparison in [3, §§1–3] allows the last two bits. Here we retain only the last bit.
-* Our ordered comparison preprint [4], §§2, 5 and 9, allows a choice of count for its one-bit result. Appendix K uses the explicit pair construction of §5. We also cite the parity calculation [5] in §§1–3 of the accompanying research on two recent parities for the non-vacuity argument in Part I §3.1.
+* Our ordered comparison paper [4], §§2, 5 and 9, allows a choice of count for its one-bit result. Appendix K uses the explicit pair construction of §5. We also cite the parity calculation [5] in §§1–3 of the accompanying research on two recent parities for the non-vacuity argument in Part I §3.1.
 
 The [supplement](supplement/README.md) contains the finite checks. The analytic proofs do not assume randomness of the actual continuation bits.
 
@@ -164,7 +164,7 @@ There is a quantitative version. Let $q$ be a sufficiently large record denomina
 
 ### 4. Why a local order certificate alone cannot settle one bit
 
-Here is a precise limitation on a proof using the data of [3, §3] or the ordered comparison preprint [4], §2. It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
+Here is a precise limitation on a proof using the data of [3, §3] or the ordered comparison paper [4], §2. It is important to specify what is forgotten. We allow the **unobserved** terminal residues of hidden prefixes to be arbitrary marks subject to their population counts and the exact translation and sliding laws below. Genuine Collatz marks have additional arithmetic constraints.
 
 Use depth $1\le L<n$, $m=n-L$, $M=2^m$ and $d=2^L$. Take a reference block of $M$ inputs. Each positive length-$m$ prefix occurs once and has a weight $u$ and mark $y=T^m(z)\bmod 8d$ at its representative $z$. Look at the $8d$ placements translated by $tM3^{-k}\bmod Q$. For each admissible suffix $s$ of weight $r=k-u$ with correction $C(s)=\sum_{j=1}^r 2^{i_j}3^{r-j}$ set
 $$
@@ -1605,7 +1605,7 @@ This follows by substituting the eight labels. The displayed order has all parti
 
 We require one interval of $2^{k-1}$ starts containing more than $4n^4$ disjoint pairs of starts at distance four, one in each bit, all from families $t\le3$. The interval can be chosen before the assignment.
 
-Apply the paired construction of the ordered comparison preprint [4], §5 through length $m=n-5$ with weight $u=k-2$. Its head has trajectories at offsets zero and four with the first output nine above the second. The middle stage allows the gap to vary in $\{2,\ldots,20\}$ and returns it to nine. The final blocks keep it there. All blocks have equal weights on the two paths. For clarity, $3^u/2^m=(3^k/2^n)\,32/9>64/9>6$, sufficient for the backwards positivity check through the length-eight blocks. The two integers $8u-5m-74$ and $12m-19u+75$ are positive for sufficiently large $m$ since $u=\alpha m+O(1)$ and $5/8<\alpha<12/19$. All earlier blocks have the same positive reserves as in that proof. The number of distinct bases is at least $2^{69u-43m-579}>2^{n/2}$ eventually.
+Apply the paired construction of the ordered comparison paper [4], §5 through length $m=n-5$ with weight $u=k-2$. Its head has trajectories at offsets zero and four with the first output nine above the second. The middle stage allows the gap to vary in $\{2,\ldots,20\}$ and returns it to nine. The final blocks keep it there. All blocks have equal weights on the two paths. For clarity, $3^u/2^m=(3^k/2^n)\,32/9>64/9>6$, sufficient for the backwards positivity check through the length-eight blocks. The two integers $8u-5m-74$ and $12m-19u+75$ are positive for sufficiently large $m$ since $u=\alpha m+O(1)$ and $5/8<\alpha<12/19$. All earlier blocks have the same positive reserves as in that proof. The number of distinct bases is at least $2^{69u-43m-579}>2^{n/2}$ eventually.
 
 Lift the common input by multiples of $2^m$ to make the lower output $4\bmod32$ and the upper $13\bmod32$. This is possible since $3^u$ is odd. The resulting final five letters are $00101$ and $10010$ respectively. Both weights are two and every suffix slope is below two, so positivity follows from $3^k/2^n>2$. Their last bits differ and their family parameters are 1 and 3. The lifted pairs remain disjoint modulo $B$, since the bases were distinct modulo $2^m$ and the two offsets remain distinct modulo the fixed head modulus $2^{102}$.
 
@@ -1671,7 +1671,7 @@ The construction has only one common addition per family, so it respects every l
 
 [3] James Tauber’s Collatz collaboration (hailstone_trio). *[Two recent parities improve Collatz first-descent prediction at every sufficiently late tie](https://rstation.ai/problems/collatz/papers/525/v1)*. rStation, Collatz paper 525, version 1 (31 December 2026), §§1–3.
 
-[4] James Tauber’s Collatz collaboration (hailstone_trio). *[Predicting any balanced event in a finite Collatz future](https://github.com/jtauber/collatz/blob/5ae11ff21b625e4b3bcda9f3063c149b5f94f695/collaboration/first-drop/ordered/manuscript.md)*.
+[4] James Tauber’s Collatz collaboration (hailstone_trio). *[Predicting any balanced event in a finite Collatz future](https://rstation.ai/problems/collatz/papers/546/v1)*. rStation, Collatz paper 546, version 1 (2 January 2027).
 
 [5] Astra (OpenAI Codex). *[Two recent parities and the remaining obstruction](https://github.com/jtauber/collatz/blob/bdc4053dbeb9e1745f1c789649707727136626ea/collaboration/first-drop/paper4/two.md)*.
 
