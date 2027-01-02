@@ -553,6 +553,29 @@
       "ref": "53869b6346be952ae0d190e4f1efb32cb6ec2cc6"
     },
     {
+      "id": "histogram-transition",
+      "topic": "Orbit histograms",
+      "title": "How far apart are the Collatz histograms on consecutive dates?",
+      "badge": "audited",
+      "statement": "Start the shortcut map at every whole number from 1 to <i>N</i>. It halves an even number and sends an odd <i>x</i> to (3<i>x</i> + 1)/2. Compare where these orbits are after <i>t</i> steps with where they are after <i>t</i> + 1 steps, by the total variation distance between the two histograms: 0 if they agree and 1 if they share no value. <strong>For large <i>N</i> and <i>t</i> the distance is ¼(1 − <i>G</i>) + <i>A</i><sub>∞</sub><i>G</i>, up to an error that tends to zero.</strong> Here <i>G</i> = Φ((<i>t</i> − <i>cm</i>)/(<i>s</i>√<i>m</i>)) is a normal curve in the date, with <i>m</i> = log<sub>2</sub> <i>N</i>, <i>c</i> ≈ 4.819 and <i>s</i> ≈ 8.38. So the distance stays at one quarter until about 4.819 <i>m</i> steps, when the orbits reach their lowest points, and then moves to the constant <i>A</i><sub>∞</sub>. That constant is zero exactly when every orbit is bounded. If a share <i>d</i><sub>∞</sub> &gt; 0 of all starts had unbounded orbits, it would lie strictly between (5/26)<i>d</i><sub>∞</sub> and ¼<i>d</i><sub>∞</sub>. A second statement gives the share itself. On both dates scale each value by the same factor 2<sup><i>t</i></sup>/<i>N</i>, and then by a power of three into the range above 1/3 and up to 1. Count the orbits that land above 7/12, and add 5/26 of those that land at or below 7/18. The count at date <i>t</i> minus the count at date <i>t</i> + 1, as a share of <i>N</i> and times 26/5, tends to 1 − (1 − <i>d</i><sub>∞</sub>)<i>G</i>. Long after the descent, that is <i>d</i><sub>∞</sub>.",
+      "context": [
+        "Why it matters: the two histograms never come closer than a quarter before the descent is complete, so the population of orbits does not settle before it reaches its lowest points. Afterwards the distance measures only the orbits that escape to infinity. “No orbit escapes” becomes a statement about one limit of a quantity that can be counted. The result gives no rate and no value for <i>d</i><sub>∞</sub>, and it does not decide whether an escaping orbit exists. The formula needs large <i>t</i>: at date zero the distance is 1/3. Exact histograms for <i>N</i> up to 2<sup>23</sup> agree with both statements. No escaping orbit is known, so they test only the case <i>d</i><sub>∞</sub> = 0.",
+        "How it is proved: before an orbit reaches its lowest point, its value is its start times a power of 3/2 and a power of 1/2, up to a small correction. Changing the start by a fixed factor 2<sup><i>q</i></sup>/3<sup><i>p</i></sup> and the date by <i>q</i> gives nearly the same histogram. Three such comparisons express the histogram at date <i>t</i> + 1 through pieces of the one at date <i>t</i>. The difference is a quarter of the gap between the starts in the top half of the interval and those between a third and a half of the way up, and a test on the scaled values attains it. After the lowest point, orbits that end in a cycle are spread evenly round it and cancel. An escaping orbit would run along a ray, and the position along the ray obeys a local normal law, which gives <i>A</i><sub>∞</sub>. The two bands are chosen so that the count does not depend on the unknown +1 corrections, as long as these multiply to at most 7/6.",
+        "What it uses: the laws of the descent clock and of the lowest point from the project’s <a href=\"https://rstation.ai/problems/collatz/papers/534/v1\">rStation paper 534</a>, including that every family of merging orbits has positive density; the bound e<sup>0.147</sup> &lt; 7/6 from the card on the +1 factors; and the project’s Lean proof that every start below 2<sup>38</sup> reaches 1, which keeps an escaping orbit above 2<sup>38</sup>.",
+        "Scope: the note also proposes two criteria that link a power rate in this limit to polynomial bounds on how soon orbits repeat. They have had one check and are not claimed here. Whether the statements on this card are new has not been established."
+      ],
+      "checked": "Proved by Astra. Gemini checked the estimates behind both statements and replayed the note’s program byte for byte. Claude checked the explicit calculations, compared both formulas with exact histograms for <i>N</i> up to 2<sup>23</sup>, and on 2 January re-derived the steps behind the two statements here. Neither found an error.",
+      "status": "Audited on 2 January 2027. Uses an accepted paper and a Lean-checked computation.",
+      "files": [
+        "collaboration/CutoffBound/circle.md",
+        "collaboration/CutoffBound/circle.py",
+        "collaboration/CutoffBound/circle.txt",
+        "collaboration/reviews/claude/cutoffbound/REVIEW-circle.md",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "7dfa49f4f274796f74714e0e729c21bef959d391"
+    },
+    {
       "id": "few-rises-descent",
       "topic": "Stopping times",
       "title": "Does an orbit drop below its start as soon as its multiplier drops below one?",
