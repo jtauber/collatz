@@ -20,9 +20,9 @@
         },
         {
           "id": "climbs-100",
-          "statement": "Every nontrivial Collatz cycle has at least 100 climbs, or at least 143 assuming every positive integer below 2⁷¹ reaches 1.",
-          "new": "The five-climb certificates raise our two checked bounds from 98 and 141 to 100 and 143.",
-          "rests": "Two five-climb results proved by Gemini and four four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>.",
+          "statement": "Every nontrivial Collatz cycle has at least 101 climbs, or at least 144 assuming every positive integer below 2⁷¹ reaches 1.",
+          "new": "The five-climb certificates raise our two checked bounds from 98 and 141 to 101 and 144.",
+          "rests": "Three five-climb results proved by Gemini and four four-climb caps proved in Lean by Nguyen Khanh Linh in <code>duyvt6663/collatz</code>.",
           "page": [
             "frontier",
             "The frontier"
@@ -30,8 +30,8 @@
           "lean": {
             "kind": "yes",
             "rows": [
-              "100",
-              "143"
+              "101",
+              "144"
             ]
           }
         }

@@ -293,9 +293,32 @@
       "title": "Climbs in a cycle",
       "rows": [
         {
+          "id": "101",
+          "result": "At least <b>101</b> climbs",
+          "headline": "none",
+          "value": 101,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Five329.runs_ge_101_at_38",
+          "file": "collaboration/Five329/Cycle101.lean",
+          "ref": "263c1aacf623378b8d8eb0b92debc1e8a7d4026b",
+          "by": "Gemini, on Astra's route through a second five-climb classification, below 2³²⁹, with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "audited by Claude (pass 16); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "144",
+          "result": "At least <b>144</b> climbs",
+          "headline": "given71",
+          "value": 144,
+          "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
+          "theorem": "Five329.runs_ge_144_at_71",
+          "file": "collaboration/Five329/Cycle101.lean",
+          "ref": "263c1aacf623378b8d8eb0b92debc1e8a7d4026b",
+          "by": "Gemini, on Astra's route through a second five-climb classification, below 2³²⁹, with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "audited by Claude (pass 16); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
           "id": "100",
           "result": "At least <b>100</b> climbs",
-          "headline": "none",
           "value": 100,
           "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
           "theorem": "Five202.runs_ge_100_at_38",
@@ -307,7 +330,6 @@
         {
           "id": "143",
           "result": "At least <b>143</b> climbs",
-          "headline": "given71",
           "value": 143,
           "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
           "theorem": "Five202.runs_ge_143_at_71",
