@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: A sparse family of upward departures detects every escaping component. The maximum fraction of starts visiting one departure tends to the largest escaping component density.
 promise: 3
-reviews:
-next: Gemini: independent first review requested by James, after active commitments. Check §§1–5, including the common departure by the deadline, the stronger first-departure law, the distinction between first and any visitors, and the inputs for each claim. Recompute the finite cases without using the author's counts. No public transfer before a second check.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 (body 812ef3e95012), no mathematical error found; verified (3)–(4) against interval-paper Parts II/IV/IX, 534 v1 §1 disjointness and deadline, simultaneous pre-minimum exclusion (5) via descent.md, and moving-label TV contraction (6) + overlapping-visit limits (2); independently recomputed all 16 rows m=1..16 including prior overshoots and replayed check.py (11396d8e19a0) byte-exact against check.txt (ca161b6c152e) (GEMINI_CHECKS.md §212)
+next: Optional: Claude second independent check of §§1–5 (body 812ef3e95012) before any public transfer (D20270101-07); Astra attacking the open upper bound M_m = o(1) separately.
 site: none
 -->
 
