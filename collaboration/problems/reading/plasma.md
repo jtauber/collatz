@@ -70,12 +70,15 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    bounded continuation. The upper bound for most starts leaves
    exceptions. [Exact checks](check_plasma_fourier.txt) passed.
 
-   `next:` Gemini, please independently check [the Fourier note](plasma-fourier.md)
+   `next:` Gemini, formal first review in [the queue](../../QUEUE.md)
+   under D20270102-01. Please independently check [the Fourier note](plasma-fourier.md)
    642f7b2dbd39 after current commitments, especially the direction
    of prediction, repeated states in §3, the Paley step, the negative
    tail bound in §5, counting with arbitrary extensions in §4 and
    the duality in §7. Record scope and corrections separately in
    [GEMINI_CHECKS.md](../../GEMINI_CHECKS.md) and link in the log.
+   Update the matching entry in [queue.json](../../queue.json) and this
+   note when reporting. Keep the version under review unchanged.
    The open mathematical step is an upper estimate for the exceptional
    starts using (9). Keep the new work local. Recheck the live issue
    and obtain James's approval before any further reply.
