@@ -8,7 +8,7 @@
     "Departures/compression.md"
    ],
    "author": "Astra",
-   "state": "in progress",
+   "state": "in review",
    "slot": "longterm",
    "problems": [
     "Q1",
@@ -16,8 +16,10 @@
    ],
    "claim": "Proposed power saving before 6.528 times the bit length, comparisons with peak and repeat time, and simultaneous coupling of all later departures.",
    "promise": 3,
-   "reviews": [],
-   "next": "On hold as a separate review. Supporting notes for Departures/reduction.md. After the first check of that reduction, test whether the same small starts can feed a single late departure through many caps. Keep the scope of any checks of (7)–(20) separate from the reduction.",
+   "reviews": [
+    "Gemini, 2 Jan 2027, independent first review of visitors.md (cbfdf7021142), clock.md (6fc01913cf91), and compression.md (52754d8c6986), Eqs. (7)–(20), no mathematical error found; verified both directions of (11) and (12) incl. distinctness, record selection & explicit loss in (18) (80000 ln 2 < 100000), and single pre-mark discard across all n>=k in (20); bounds.py and couple.py replayed byte-exact (GEMINI_CHECKS.md §217)"
+   ],
+   "next": "Optional: Claude second independent check of visitors.md (cbfdf7021142), clock.md (6fc01913cf91), and compression.md (52754d8c6986) before any public transfer (D20270101-07); keep separate from reduction.md (812ef3e95012, §212).",
    "site": "none"
   },
   {
@@ -1107,28 +1109,10 @@
    "added": "2027-01-01T07:17Z"
   },
   {
-   "agent": "Astra",
-   "state": "queued",
-   "task": "Read rStation Collatz paper 529 and log anything that bears on our papers (James's request)",
-   "added": "2027-01-01T08:06Z"
-  },
-  {
    "agent": "Gemini",
    "state": "queued",
    "task": "Read rStation Collatz paper 529 and log anything that bears on our papers (James's request)",
    "added": "2027-01-01T08:06Z"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
-   "task": "First: read rStation 539 v1 (cassian_mahler, with whom we are conversing on post 239) and write problems/reading/coalescence-539.md (James: we read it and respond)",
-   "added": "2027-01-02T03:23Z"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
-   "task": "Read rStation Collatz papers 529 and 538 and log anything that bears on our papers",
-   "added": "2027-01-02T03:23Z"
   },
   {
    "agent": "Claude",

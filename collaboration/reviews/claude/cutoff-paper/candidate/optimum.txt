@@ -1,0 +1,16 @@
+N = 2^9, t = 18: 788 vertices, 2 on cycles
+  date t-1: optimum 49
+  date t  : optimum 44
+  either  : optimum 79
+N = 2^12, t = 24: 6370 vertices, 2 on cycles
+  date t-1: optimum 320
+  date t  : optimum 291
+  either  : optimum 510
+N = 2^15, t = 30: 51318 vertices, 2 on cycles
+  date t-1: optimum 2106
+  date t  : optimum 2008
+  either  : optimum 3413
+N = 2^17, t = 34: 205910 vertices, 2 on cycles
+  date t-1: optimum 7531
+  date t  : optimum 7409
+  either  : optimum 12204

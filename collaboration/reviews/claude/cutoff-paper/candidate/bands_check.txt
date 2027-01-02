@@ -1,0 +1,8 @@
+N = 2^9, E = 1: best 22 (dates 17, 18: 7, 15) at delay 0, q = 17920/19683; 153 band sites, 102 cuts, delays 0..4
+N = 2^9, E = 2/3: best 22 (dates 17, 18: 19, 3) at delay 0, q = 17920/19683; 153 band sites, 102 cuts, delays 0..4
+N = 2^12, E = 1: best 188 (dates 23, 24: 120, 68) at delay 1, q = 1490944/1594323; 518 band sites, 346 cuts, delays 0..4
+N = 2^12, E = 2/3: best 286 (dates 23, 24: 170, 116) at delay 0, q = 495616/531441; 518 band sites, 346 cuts, delays 0..4
+N = 2^15, E = 1: best 1566 (dates 29, 30: 1009, 557) at delay 1, q = 39780352/43046721; 1751 band sites, 1168 cuts, delays 0..5
+N = 2^15, E = 2/3: best 1815 (dates 29, 30: 1152, 663) at delay 0, q = 13254656/14348907; 1751 band sites, 1168 cuts, delays 0..5
+N = 2^17, E = 1: best 6809 (dates 33, 34: 4232, 2577) at delay 1, q = 370147328/387420489; 3941 band sites, 2628 cuts, delays 0..5
+N = 2^17, E = 2/3: best 7382 (dates 33, 34: 4505, 2877) at delay 0, q = 123142144/129140163; 3941 band sites, 2628 cuts, delays 0..5

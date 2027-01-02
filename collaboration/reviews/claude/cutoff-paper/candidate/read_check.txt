@@ -1,0 +1,10 @@
+K: tau 0.172152813  J 0.229537084  tau+J 0.137722250  pair 0.114768542
+one date: mu*p(0)*phi(0) = 0.172152813; two dates: max p(z)+p(z-1) over p(0) = 1.666658 (5/3 = 1.666667)
+list of sqrt(L) guesses: pair 0.0970  odd count 0.1939  shortcut date 0.1455
+small lists: G_Q(x)/x at x = 1e-6: ['0.172150', '0.229533', '0.137720', '0.114767']
+largest gap for b = 8: 0.245112 = log2(32/27) = 0.245112; 2^(-4 gap) = 0.506821632; 531441/1048576 = 0.506821632
+direct band (21), N = 2^9: R_b = 153, 93 sites, first hits on dates 17, 18: 3 + 1 = 4
+direct band (21), N = 2^12: R_b = 518, 317 sites, first hits on dates 23, 24: 28 + 9 = 37
+direct band (21), N = 2^15: R_b = 1751, 1068 sites, first hits on dates 29, 30: 322 + 143 = 465
+direct band (21), N = 2^17: R_b = 3941, 2402 sites, first hits on dates 33, 34: 1258 + 610 = 1868
+band ending at 2/3 with q = 123142144/129140163, no delay, N = 2^17: 136 sites, first hits on dates 33, 34: 4505, 2877, total 7382
