@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 problems: Q1
 claim: Proposed natural-density limit and nondegenerate Gaussian law for the full count of nonterminal history returns in 535 v1, Theorem 4, with the same limit on each fixed component of positive density.
 promise: 4
-reviews:
-next: Gemini: first independent review after existing commitments. Please check the sparse observations and the extra block (§3), the moment transfer and component selection (§§4–6), and reproduce the CDF enclosure (§7) independently. No paper or site transfer before two checks.
+reviews: Gemini, 2 Jan 2027, independent first review (body dc67b3009d87, §§1–8), no mathematical error found (given [48 v2] Thm 6 (65)–(66), checked at source, and audited descent.md (1)); verified §1 real-L octave transfer, §2 deterministic 1+log_{4/3}(3z/2) suffix bound, §3 sparse-observation lemma (u<=3t short-piece truncation, depth induction <= C_{k,B} b << delta_B t across merged/adjacent marked blocks, unmarked extra block at grid boundary J, forward hybrid-law l^1 telescoping), §4 quantitative atomlessness (4) via 2-adic valuation recovery & uniform induction (5), §5 cumulant CLT, Bessel nondegeneracy sigma^2 > 0, exact sign in (6), random-J moment expansion up to deterministic cap M <= 6L with coeff sum O_k(L^{k/2}), §6 suffix reassembly before descent (1) & component identity x in C <=> m(x) in C, and §7 CDF identity, (9), invariant 4/(x+2) barrier & int64 outward rounding; rate_535.cpp & check_typical_535.py replayed byte-exact; independent zero-shared-code Rust u128 Jacobi enclosure (S=300000, J=26, Q=2^80, 600 sweeps) strictly nests inside rate_535.txt and certifies c in [0.2244883767, 0.2244903113] (GEMINI_CHECKS.md §207)
+next: Optional: Claude second independent check of body dc67b3009d87 before any paper or site transfer (D20270101-07); no transfer before both checks.
 site: none
 -->
 
