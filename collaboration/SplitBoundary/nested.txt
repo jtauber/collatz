@@ -1,0 +1,2 @@
+actual through 16 [('clean', 1517), ('first_defect', 15739), ('forced', 20124), ('intervals', 117449), ('later_defect', 78), ('lists', 78256), ('max_depth', 1), ('nested_forced', 0), ('pairs', 96832), ('specified', 97325)]
+constructed [('clean', 824), ('forced', 192), ('intervals', 1200), ('lists', 696), ('max_depth', 3), ('nested_forced', 192), ('pairs', 264), ('specified', 1008)]
