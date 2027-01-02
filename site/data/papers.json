@@ -112,9 +112,9 @@
       "ref": "d9bfb69686dce475e7c6cf310e6ce376cdeea82a",
       "summary": "Can a short piece of an orbit’s recent history help predict its future? A shortcut Collatz orbit has stayed above its start for <i>n</i> steps, and an observer knows the interval of <i>w</i>2<sup><i>n</i></sup> possible starts and how many of the steps were odd. Ask any yes-or-no question about the next <i>h</i> parities that is true for exactly half of the possible futures. Suppose its answer depends only on the first <i>d</i> of those parities, and write <i>N</i> = 2<sup><i>d</i></sup>. At the smallest surviving number of odd steps, once <i>n</i> ≥ 31<i>N</i> + 1680, the history improves the best forecast for some placement of the interval exactly when <i>N</i> does not divide <i>w</i>. In that case the last 31<i>N</i> + 80 parities already suffice. If the number of odd steps can be chosen, 18<i>h</i> + 60 parities suffice, and for odd <i>w</i> a single parity suffices at every <i>n</i> ≥ 90. For a fixed even <i>w</i>, the observation must grow at least linearly with <i>h</i> to help every such question, even with the whole history. The proof places three nearby starts so that their hidden states come in the order <i>A</i>, <i>B</i>, <i>A</i>, and makes every vote for one state comparable with every vote for the other, which forces opposite signs. The same construction shows that two starts a fixed distance apart can be steered to a whole interval of final distances at one count of odd steps.",
       "checked": "Reviewed by Claude, who read the whole manuscript, re-derived the proofs, replayed all eight of its checks byte for byte and checked 40 of its finite claims with an independent program, and by Gemini, who replayed the supplement byte for byte from the zip.",
-      "status": "Submitted to rStation on 2 January at 11:44 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
+      "status": "Accepted on rStation on 2 January as <a href=\"https://rstation.ai/problems/collatz/papers/546/v1\">paper 546</a>. These are the exact manuscript and supplement submitted.",
       "theorems": [],
-      "badge": "review",
+      "badge": "accepted",
       "pdf": "paper7.pdf"
     },
     {
