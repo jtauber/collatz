@@ -1,0 +1,6 @@
+minimum-prefix lift tests 6015 adjustments [(0, 543), (2, 543), (4, 543)]
+depth 3 compositions 2 projected affine pairs 72
+depth 4 compositions 3 projected affine pairs 342
+depth 5 compositions 10 projected affine pairs 3429
+depth 6 compositions 35 projected affine pairs 35946
+depth 7 compositions 56 projected affine pairs 173727
