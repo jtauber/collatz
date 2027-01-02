@@ -1,5 +1,7 @@
 """Exact controls for discount.md. Run from any directory with Python 3."""
+import argparse
 from collections import Counter
+from hashlib import sha256
 from contextlib import redirect_stdout
 from fractions import Fraction as Q
 from io import StringIO
@@ -96,11 +98,11 @@ def joined():
     return pairs
 
 
-def histograms():
+def histograms(max_half):
     pairs = joined()
     print("p lambda n first_cap max_gap integrated_positive actual_positive")
     for p, lam in [(1, Q(3, 5)), (1, Q(1, 2)), (1, Q(1)), (2, Q(3, 4))]:
-        for n in range(1, 9):
+        for n in range(1, max_half+1):
             c, cc = floor(n), floor(2*n)
             m, s = lam.numerator, lam.denominator
             def g(i, j):
@@ -134,8 +136,54 @@ def histograms():
             print(p, lam, n, Q(t, s**p), best/s**p, pos/s**p, direct)
 
 
+def extend():
+    # Gemini §203, separate from the histogram in the original replay.
+    data = Path(__file__).with_name('counts_17_20.txt').read_bytes()
+    assert sha256(data).hexdigest().startswith('49be1469423e')
+    lines = data.decode().splitlines()
+    assert lines[0] == 'n s cells_at_s'
+    assert not any(n > 16 for n in rows)
+    it = iter(lines[1:])
+    for n in range(17, 21):
+        for s in range(n, 4*n+1):
+            i, j, count = map(int, next(it).split())
+            assert (i, j) == (n, s) and count >= 0
+            if count:
+                rows[n][s] = count
+        assert sum(rows[n].values()) == 2*3**(n-1)
+    assert next(it, None) is None
+    assert max(rows[20]) == 44 and rows[20][44] == 183
+
+
+def dyadic():
+    # Test (12) with the actual d_n. As the thresholds are integers,
+    # C_n > d_n + 2**j iff C_n > floor(d_n) + 2**j.
+    print("depth k=1 k=2 k=3 k=4 (unnormalized dyadic sums)")
+    for n in range(1, 21):
+        a = floor(n)
+        assert max(rows[n])-a <= 16
+        N = sum(rows[n].values())
+        sums = []
+        for k in range(1, 5):
+            acc = sum((1 << j)*sum(h for x, h in rows[n].items() if x > a+(1 << j))
+                      for j in range(k))
+            # Direct sum over the cost bins, independently of threshold order.
+            assert acc == sum(h*((1 << min(k, max(x-a-1, 0).bit_length()))-1)
+                              for x, h in rows[n].items())
+            sums.append(Q(acc, N))
+        print(n, *sums)
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--depth20', action='store_true',
+                        help='include the later histograms and the dyadic test')
+    opts = parser.parse_args()
+    if opts.depth20:
+        extend()
     trim()
     trees()
-    histograms()
+    histograms(10 if opts.depth20 else 8)
     print(sorted(checks.items()))
+    if opts.depth20:
+        dyadic()
