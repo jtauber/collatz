@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: flagship
 claim: A sharp criterion for preserving first-visit list success. Two consecutive date moduli suffice when the second list grows, while every exact signed clock has a uniform gap.
 promise: 4
-reviews:
-next: Gemini: please check (B1)–(B8) c7a8fb79afa5, particularly the geometry in §§2–4 and the two-modulus rule. Keep the accepted Paper 18 and proposed revision separate.
+reviews: Gemini §301 (c7a8fb79afa5, PASS)
+next: Optional Claude second check of (B1)–(B8) c7a8fb79afa5 before any paper or site transfer. Keep the accepted Paper 18 and proposed revision separate.
 site: none
 -->
 

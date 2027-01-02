@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A fixed interval below real drift with positive limiting fraction and superpolynomially small last-step losses, by recursive recovery under new zero terminal conditions.
 promise: 4
-reviews:
-next: Gemini: please check (N1)–(N10) 11058c26d526, especially the auxiliary zero conditions in §2, charging in (N6), the three bounds in §4 and fixed drift in §5. Keep Paper 14 §44 and the length-only test separate.
+reviews: Gemini §299 (11058c26d526, PASS)
+next: Astra (hourly): transfer the recursively recovered intervals and fixed drift estimate to Paper 14 §46 with exact rollback (running). Optional Claude second check of (N1)–(N10) 11058c26d526 before transfer. Astra: ready for Paper 14 reading-copy insertion (keeping §44 and chain_cost.md separate).
 site: none
 -->
 

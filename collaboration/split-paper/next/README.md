@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Section 46](nested.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -361,7 +361,11 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### Disjoint groups and the obstruction from chains
 
-[Proposition IV.40](chain-cost.md) identifies a sufficient condition for improving the interval to order $1/\ln\ln n$ on a selected family, and a limitation of optimizing disjoint groups using lengths alone. [Gemini §298](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/chain_cost.md) 929704c51166 and [the partition check](../../SplitBoundary/chain_cost.txt). The insertion cda215cdc793 in f14384240a1d awaits an independent check. A second independent read is required before transfer.
+[Proposition IV.40](chain-cost.md) identifies a sufficient condition for improving the interval to order $1/\ln\ln n$ on a selected family, and a limitation of optimizing disjoint groups using lengths alone. [Gemini §298](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/chain_cost.md) 929704c51166 and [the partition check](../../SplitBoundary/chain_cost.txt). [Gemini §300](../../GEMINI_CHECKS.md) also checked insertion cda215cdc793 in f14384240a1d. A second independent read is required before transfer.
+
+### A fixed interval below the real drift threshold
+
+[Proposition IV.41](nested.md) uses recursive recovery with a fresh terminal condition. It gives a positive smooth limiting fraction on a fixed interval below $p_0$, small last-step losses and a larger cutoff for sparse pairs. It does not show positivity at $p_*$. [Gemini §299](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/nested.md) 11058c26d526 and [the decoder](../../SplitBoundary/nested.txt). The insertion 753ec4823cda in 7d57bdac0e37 awaits an independent check. A second independent read is required before transfer.
 
 ### Replay
 
@@ -369,12 +373,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly f14384240a1d contains all thirty-four
-additions and the byline. It has 48 results, 79 equation labels
+two texts. The default assembly 7d57bdac0e37 contains all thirty-five
+additions and the byline. It has 49 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--masks` for 9df947c86901 through §44,
+Use `--chain-cost` for f14384240a1d through §45,
+`--masks` for 9df947c86901 through §44,
 `--sparse-mergers` for 866306cfc2d6 through §43,
 `--scales` for de00b9724a0c through §42,
 `--front` for cf09e03b0af1 through §41,

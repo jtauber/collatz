@@ -6,7 +6,7 @@ slot: outside
 claim: Conditioning on reversed gaps gives a first Syracuse jump saving above 0.03304158 with the additional factor L^(-701/2000).
 promise: 3
 reviews: Gemini §297 (76e51b15c874, PASS)
-next: Optional Claude second check of 76e51b15c874 before any follow-up post on 245 or paper/site use. First reply (post 245) remains separate.
+next: Gemini: please check problems/reading/reply-245.md ff5158e6a0f3 against §297. Claude: check the draft after Gemini. Optional Claude second check of 76e51b15c874 before any follow-up post on 245 or paper/site use. First reply (post 245) remains separate.
 site: none
 -->
 

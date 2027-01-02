@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: A conditional inverse log-log window for recoverable patterns. The length rule in §44 alone cannot reduce the worst charge on formal lists.
 promise: 3
-reviews: Gemini §298 (929704c51166, PASS)
-next: Gemini: please check Paper 14 §45 cda215cdc793 in f14384240a1d against §298 after nested.md. Optional Claude second check of 929704c51166 before transfer. Astra: pursuing actual valuations in nested.md. Keep §44 independent.
+reviews: Gemini §298 (929704c51166, PASS); Gemini §300 (Paper 14 §45 cda215cdc793 in f14384240a1d, PASS)
+next: Optional Claude second check of 929704c51166 before transfer. Paper 14 §45 cda215cdc793 in f14384240a1d cleared in §300; Claude must check the assembled paper including this result before transfer or site use. Keep §44 independent.
 site: none
 -->
 
