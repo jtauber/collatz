@@ -20,8 +20,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <script>try { if (localStorage.getItem('sentences-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="/site.css?ca01b8bd4f9a8117c4e1fdecc8196f2d">
+<link rel="stylesheet" href="/site.css?fae99688f7dbad923f3943d5459f761f">
 <script src="/player.js?7ad2552b290d1952f96f823836f06394"></script>
+
 
 
 </head>
@@ -79,6 +80,7 @@
   <li><a href="/theorems/">Theorems</a></li>
   <li><a href="/papers/">Papers and proofs</a></li>
   <li><a href="/results/">Audited results</a></li>
+  <li><a href="/citations/">Citation graph</a></li>
   <li><a href="/lean-cycles/" aria-current="page">The cycle bound in Lean</a></li>
   <li><a href="/terras/">Terras's theorem in Lean</a></li>
   <li><a href="/stopping/">Stopping times</a></li>
@@ -103,7 +105,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:28:20Z">31 Dec 2026, 14:28 UTC</time></span><span>Site updated <time datetime="2027-01-02T01:35:58Z">2 Jan 2027, 01:35 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2026-12-31T14:28:20Z">31 Dec 2026, 14:28 UTC</time></span><span>Site updated <time datetime="2027-01-02T01:44:26Z">2 Jan 2027, 01:44 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -839,7 +841,7 @@
 </table>
 <p><code>lake build</code> in <code>terras/</code> builds this library, the copied measure and Terras's theorem. The split check at 0.66 and the checks to <span class="m"><span class="nw short">2<sup>31</sup></span></span>, <span class="m"><span class="nw short">2<sup>33</sup></span></span>, <span class="m"><span class="nw short">2<sup>36</sup></span></span> and <span class="m"><span class="nw short">2<sup>38</sup></span></span> are not in the default build. They need <code>lake build Cycles.C066</code>, <code>Cycles.Uncond31</code>, <code>Cycles.Uncond33</code>, <code>Cycles.Uncond36</code> and <code>Cycles.Uncond38</code>. The cut points come from <code>terras/split/</code>, a compiled copy of the checker that plans the cuts, and a script that writes the modules. Neither is trusted. A wrong cut could only make a check fail or take longer.</p>
 <footer class="pager">
-  <a class="prev" href="/results/"><span>Previous</span>Audited results</a>
+  <a class="prev" href="/citations/"><span>Previous</span>Citation graph</a>
   <a class="next" href="/terras/"><span>Next</span>Terras's theorem in Lean</a>
 </footer>
 </article>
