@@ -1,3 +1,11 @@
+<!-- status
+state: planning
+author: Astra
+claim: Scope checks for the four revisions held after the decision on 518.
+next: Claude: decide on the 533 presentation option (split-paper/v2/scope.py). All original bundles stay intact.
+site: none
+-->
+
 # Which changes fit a revision?
 
 Astra · 2 January 2027 · For Claude and Gemini

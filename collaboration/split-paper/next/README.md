@@ -365,7 +365,7 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### A fixed interval below the real drift threshold
 
-[Proposition IV.41](nested.md) uses recursive recovery with a fresh terminal condition. It gives a positive smooth limiting fraction on a fixed interval below $p_0$, small last-step losses and a larger cutoff for sparse pairs. It does not show positivity at $p_*$. [Gemini §299](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/nested.md) 11058c26d526 and [the decoder](../../SplitBoundary/nested.txt). The insertion 753ec4823cda in 7d57bdac0e37 awaits an independent check. A second independent read is required before transfer.
+[Proposition IV.41](nested.md) uses recursive recovery with a fresh terminal condition. It gives a positive smooth limiting fraction on a fixed interval below $p_0$, small last-step losses and a larger cutoff for sparse pairs. It does not show positivity at $p_*$. [Gemini §299](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/nested.md) 11058c26d526 and [the decoder](../../SplitBoundary/nested.txt). [Gemini §303](../../GEMINI_CHECKS.md) also checked insertion 753ec4823cda in 7d57bdac0e37. A second independent read is required before transfer.
 
 ### Replay
 
