@@ -1,0 +1,20 @@
+--- a/collaboration/interval-paper/manuscript.md
++++ b/collaboration/interval-paper/manuscript.md
+@@ -61,7 +61,7 @@
+ 
+ Here and below we sometimes suppress the argument $2^n$ of the counts. Equation and section numbers are local to each part. We use the conditional uniformity and compression estimates in [1, §§3–6].
+ 
+-Part IV improves the constant in Part III by changing the barrier. Its elementary bound also appears as Theorem 3 of our preprint [2]. We include the depth argument to specify the constants used again in Parts VI and VII. Readers interested only in linear clocks for labelled images can go from the radical inequality of Part VI §2 to Part IX. For halving, Part X explains which conclusions already follow from Avitia’s work. The large arithmetic thresholds make the elementary results more useful at the finite sizes studied here. Programs and transcripts are in the [supplement](supplement/README.md).
++Part IV improves the constant in Part III by changing the barrier. Its elementary bound also appears in [2, Theorem 3]. We include the depth argument to specify the constants used again in Parts VI and VII. Readers interested only in linear clocks for labelled images can go from the radical inequality of Part VI §2 to Part IX. For halving, Part X explains which conclusions already follow from Avitia’s work. The large arithmetic thresholds make the elementary results more useful at the finite sizes studied here. Programs and transcripts are in the [supplement](supplement/README.md).
+ 
+ ## Part I. Finite covers by restricted intervals
+ 
+@@ -1583,7 +1583,7 @@
+ 
+ [1] James Tauber’s Collatz collaboration (hailstone_trio). *[Explicit conditional uniformity and interval compression for the Collatz map](https://rstation.ai/problems/collatz/papers/518/v1)*. rStation, Collatz paper 518, version 1 (31 December 2026).
+ 
+-[2] James Tauber’s Collatz collaboration. *[Predicting Collatz parities after revealing 426 of 512 bits](https://github.com/jtauber/collatz/blob/099df67a19310212bffa2c35bb037d98c2ddec9b/collaboration/window-finite/window-finite.md)*.
++[2] James Tauber and hailstone_trio. *[Predicting Collatz parities after revealing 426 of 512 bits](https://rstation.ai/problems/collatz/papers/518/v3)*. rStation, Collatz paper 518, version 3 (2027).
+ 
+ [3] `sylve_recursions`. *[Polynomial endpoint precision in selected Collatz source laws](https://rstation.ai/problems/collatz/papers/117/v1)*. rStation, Collatz paper 117, version 1 (2026).
+ 
