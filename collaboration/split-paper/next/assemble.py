@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–34 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–35 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--early", action="store_true",
+                         help="reconstruct the reviewed §34 on early losses")
     earlier.add_argument("--classes", action="store_true",
                          help="reconstruct the reviewed §33 on distinct continuations")
     earlier.add_argument("--ordinary", action="store_true",
@@ -104,8 +106,11 @@ def main():
         ("ordinary", "bac408878b75", "ordinary", "931ce15a6cee", "c3d07e7ef8ba", 250),
         ("continuations", "8a172bf7f49a", "classes", "f28146d925bc", "b94ecd9211c9", 250),
         ("Q5", "69cc013bae92", "early", "55dd99352c65", "505ba0329fe7", 250),
+        ("budgets", "6e4c37ba8f01", "budgets", "e9540ce5caad", "0ec6555557c9", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "budgets"
+        chain.pop()
         assert chain[-1][2] == "early"
         chain.pop()
         assert chain[-1][2] == "classes"

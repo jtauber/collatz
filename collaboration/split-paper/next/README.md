@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -319,18 +319,23 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 [Proposition IV.29](early.md) isolates the early imbalance and gives a lower bound for merger loss. [Gemini §267](../../GEMINI_CHECKS.md) checked [(J10)–(J11)](../../problems/Q5.md#the-early-part-of-the-binary-loss) 69cc013bae92. [Gemini §268](../../GEMINI_CHECKS.md) checked insertion 55dd99352c65 in 505ba0329fe7. A second independent read is required before transfer.
 
+### The fixed-budget limit
+
+[Proposition IV.30](budgets.md) removes the extra log-log loss of §34 and splits the target into positivity and an upper bound on the later losses. [Gemini §270](../../GEMINI_CHECKS.md) checked [(J12)–(J19)](../../SplitBoundary/budgets.md) 6e4c37ba8f01. Insertion e9540ce5caad in 0ec6555557c9 awaits a check, including the direct binary proof of necessity in its last paragraph. A second independent read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 505ba0329fe7 contains all twenty-three
-additions and the byline. It has 37 results, 79 equation labels
+two texts. The default assembly 0ec6555557c9 contains all twenty-four
+additions and the byline. It has 38 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--classes` for b94ecd9211c9 through §33,
+Use `--early` for 505ba0329fe7 through §34,
+`--classes` for b94ecd9211c9 through §33,
 `--ordinary` for c3d07e7ef8ba through §32,
 `--absorption` for 96b143a9e96c through §31,
 `--disagreements` for bc4af67ea59b through §30,
