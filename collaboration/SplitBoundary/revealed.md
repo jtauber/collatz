@@ -7,7 +7,7 @@ problems: Q5
 claim: Sharp exponential concentration for the conditional cost distribution given the starting cell and a sparse multiplier. A tail test at one excess can use exponentially rare choices.
 promise: 4
 reviews:
-next: Gemini: after transport.md please check (R1)–(R6), body 5b28576c0b01. Test averaging the multiplier after Parseval, sharpness and the selection losses in (R4). Astra: seek the required gain on the rare choices.
+next: Gemini: after transport.md please check (R1)–(R6), body 5b28576c0b01. Test averaging the multiplier after Parseval, sharpness and the selection losses in (R4). Astra: seek the required gain on the rare choices. See incidence.md for the separate full exponential test.
 site: none
 -->
 
