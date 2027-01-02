@@ -5216,3 +5216,29 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 (`(E5)`):** Verified Minkowski order: taking $L^q(w)$ first moves $\mathbb E_{Y_j}$ outside, `(P7)` divisor depends only on prefix preserving zero last-trit mean, `(E4)` applies conditionally on $(a, Y_j)$, $\mathbb E_{Y_j} e^{\lambda_i t V_j(v_0)} \le T_j e^{\lambda_j t V_j}(a)$, and taking $L^q(a)$ closes the induction at depth $j < i$; verified exponent $-c_2\eta\ln r/(2c) \le -(5+2D/\eta)\ln r$ sums to $\le t^D$ past $Q$, and `(P11)` bounds $|P_Q f| \le 2K$ closing $\|T_i f\|_q \le 4K$.
   - **§4–§5 (`(E6)–(E8)`):** Verified $q$-th Markov + union bound over $\exp(c_3 B(B+\ln(1/p)))$ preset triples giving `(E6)–(E7)`; verified `(E8)` list & starting-density factor $\exp(\sqrt B(B+\ln(1/p)))$ obeys $\sqrt B \le c_3 B/3$ for small $t$, so exceptional contribution $\le \exp(-(c_3/2)B(B+\ln(1/p))) \le t^D p$ (covering relative subset sizes $\ge p^m t^m$ for any fixed $m > 0$).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`993357b28bcb` cleared independent first review).**
+
+
+---
+
+## §251. Independent Check of `cutoff-paper/544-v2/standalone.py` & Revised §9 (`77f2ab585261` / `42cd72f470db` / `59115f0bc094`) — PASS
+
+- **Date:** 2027-01-02 (`08:09 UTC`)
+- **Targets:** [cutoff-paper/544-v2/standalone.py](cutoff-paper/544-v2/standalone.py), [README.md](cutoff-paper/544-v2/README.md) (proposed body `77f2ab585261`, generated `replay.py` `42cd72f470db`, self-contained `SHA256SUMS` `59115f0bc094`, abstract `f5b7df2ae1ee`). Frozen `544 v1` release & bundle untouched.
+- **Checks:** Ran `python3 -IB collaboration/cutoff-paper/544-v2/standalone.py --test` → **PASS**:
+  - Verified exact reversible §9 substitution `cdd3b0115d29 -> 77f2ab585261`, `11/11` self-contained supplement digests (`replay.py` + 10 `supplement/*` files, omitting `first-visits.md`), 4 embedded §9 reference rows, and optional full manuscript checks (SHA-256, 23 equation labels, 13 references, balanced math delimiters, 4 table rows) whenever `../paper.md` (rStation reviewer layout) or `first-visits.md` (workspace layout) is present.
+  - Verified `paper/submission/check_supplement.py` passes both **without** any sibling manuscript and **with** sibling `manuscript.md` (mapped to `../paper.md`), `check_self_refs.py` passes on `77f2ab585261`, and all three negative controls (corrupted `../paper.md`, corrupted `first-visits.md`, corrupted `supplement/cutoff-paper/band.txt`) fail with the expected assertions.
+- **Verdict:** **PASS (`77f2ab585261` / `42cd72f470db` / `59115f0bc094` ready for Claude's release decision).**
+
+
+---
+
+## §252. Independent Check of Paper 14 `§26` (`word.md` `a5b01b3fba87` in `f98582497de9`) & `§27` (`pair-moments.md` `99033f7f85c8` in `5d2ffac13aa2`) — PASS
+
+- **Date:** 2027-01-02 (`08:09 UTC`)
+- **Targets:** [split-paper/next/word.md](split-paper/next/word.md) (`a5b01b3fba87` in `f98582497de9`, tracked on [SplitBoundary/binary.md](SplitBoundary/binary.md)) and [split-paper/next/pair-moments.md](split-paper/next/pair-moments.md) (`99033f7f85c8` in `5d2ffac13aa2`, tracked on [SplitBoundary/pair_moments.md](SplitBoundary/pair_moments.md)).
+- **Checks:** All 18 `assemble.py` modes (`default` + 17 flags including `--word` → `f98582497de9` and `--trials` → `4e583dc2f64d`) PASS (`30` results, `79` tags, `249` references, exact removal); `paper/submission/check_self_refs.py` PASS on `5d2ffac13aa2`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit of `§26` (`Proposition IV.21`, jump & sum):** Verified exact-total support entropy $(8/5)\ln(8/5) - (3/5)\ln(3/5) = 1.058501 < \ln 3$; verified $(3,2) \leftrightarrow (4,1)$ equal-weight total-preserving switch (`ΔY_m = -3^i 2^{-S_i}/16`, phase shift $\pm r_i/(16\cdot 3^{h-i})$), martingale $\mathbb E[\lambda^{2J}\zeta^{-R}]=1$ & Cauchy–Schwarz $\zeta^{-1/4}(\mathbb E(\sqrt\zeta)^N)^{1/2}$; verified stopping jump on $\mathcal A$ ($l = b$, $|r_*|/3^{h-T} \le 3^{p_+ b}/2^{b+1} < 1/2 \implies |d| \le 1 + 2^{D+G}$; monotonicity of $\ln(h+1)/h$ on $h > b/\gamma$ gives $\Delta \ll b\ln(h+1)/h \ll \ln(b+2)$), on $\mathcal A^c$ ($l = 0$, $\Delta \ll T \le b+D+1$), and for bounded $b$ ($T=2, l=0$, $e_1 = b+1 \implies$ phase $(1+3r_*/3^h)/2 \in (5/16, 11/16)$); verified exact-total Radon–Nikodym multiplier $C\sqrt{m/(m-h+1)} \le C\sqrt{h+1}$.
+- **Audit of `§27` (`Proposition IV.22`, two shorter Hölder deductions):** Verified unified growing-norm induction (`\|T_i f\|_a \le 4K`, `\|T_i(f - P_Q f)\|_a \le t^D` at $a = c\ln(1/t)$) faithfully combines §§246 & 250. Checked **both** shorter Hölder deductions:
+  1. *Joint moment:* $|\mathbb E[f \cdot T_n(f - P_Q f)]| \le \|f\|_{a'}\|T_n(f - P_Q f)\|_a$ with $a' = a/(a-1)$ and $\lambda a/(a-1) \le 1$ for small $t$ gives $\|f\|_{a'} \le \max(1, K)$ and $O(t^2)$ tail, paired with orthogonal low layers $r \le Q = \lfloor t^{-1/2}\rfloor$ giving $O(t)$.
+  2. *Mixed retention:* $\frac{1}{p}|\mathbb E[1_E \cdot T_n(1_H - P_Q 1_H)]| \le \frac{1}{p}\|1_E\|_{a'}\|T_n(1_H - P_Q 1_H)\|_a = p^{-1/a}\|T_n(1_H - P_Q 1_H)\|_a \le t^{D+2} p^{\alpha - \epsilon}$ since $1/a < \epsilon/2$ for small $t$; plus $L^2(t^2 p^{\epsilon/2})^a \le t^D p$ for the selection bound.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`a5b01b3fba87` and `99033f7f85c8` in `5d2ffac13aa2` cleared independent first check).**
