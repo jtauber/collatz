@@ -5038,3 +5038,44 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
     - **`u = 5` (`1.76s`):** `21,890,768` nodes (`14.9×` fewer), `314` exact score `> 4.24`, `177` high first successor, `latest = 17`, `first = 31228104274756299871` — **EXACT MATCH**.
     - **`u = 6` (`269.71s`):** `3,407,160,848` nodes (`10.0×` fewer than `34.21B`!), `32,815` leaves + `97` wide paths -> `32,807` exact score `> 4.24`, `18,475` high first successor, `latest = 53`, `first = 29623068587004631771` — **EXACT MATCH**.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`8ecea6c3d2fb` cleared independent first review & full clean-room recomputation; 153 search untouched; audited 149 unchanged pending second review).**
+
+
+---
+
+## §238. Independent First Review of `Departures/above.md` (`697d8fcf7019`, `(59)–(70)`, `D20270102-26`) — PASS
+
+- **Date:** 2027-01-02 (`07:12 UTC`)
+- **Targets:** [Departures/above.md](Departures/above.md) (body `697d8fcf7019`, `promise: 4` intact) + `above.py` / `above.txt`.
+- **Replay:** `(cd collaboration/Departures && python3 -B above.py | diff -u above.txt -)`: **BYTE-EXACT** (rational `(62)` check through depth 6, `38,029` target sites in `(66)`, `131,070` parity words, `146,332` crossing incidences with max `2 <= 3`, `x_t` through `t = 32`, `d_t` enclosures through `t = 12` & exact rationals through `t = 7`).
+- **Line-by-line mathematical audit:**
+  - **§2 (`(60)–(62)`):** Verified `(60)` ($\inf_{3\nmid b}\rho_m(b) \ge c_0 > 0$) via Paper 11 §5.1 (`48 v2 Lemma 7` over $|s-2m| \le \sqrt{m}$ on good cylinder $C_0$), primitive root $2 \bmod 3^{h_0+1}$ giving a single prepend letter $d \le 2\cdot 3^{h_0}$ into $C_0$, and finite short-depth induction; verified `(61)` ($2u = 3a+1$ unit $\implies \psi_{n+1}(2u) \ge c_0/(4a)$, $2D-1 \ge D$), exact telescoping `(62)` ($a_j = (4^j(3a+1)-1)/3 = F^j a$), and $\mathcal B(D) \ll 1/D$ (`collision (7)` tail + one of $Fv, F^2v$ unit).
+  - **§§3–5 (`(63)–(65)` — floor-preserving restart):** Verified single-step restart keeps heights $\ge 2^{B-4h-2} = 2^{96h-2} \gg n^{28} \ge A$ during the Paper 11 Thm A (power 600, piece length $2^{\lfloor h/2\rfloor}$) comparison window (total error $O(n^2 h^{-600}) = O(n^{-4}) \ll n^{-2}$); verified `(64)` crossing coefficient $O(2^{i-B})$ ($\log_2 W_{\text{prev}}$ unit spacing gives $\le 2 \le 3$ octaves meeting $D_i$, $d \ge B - i - 2$); verified §4 498 Thms 2–3 (`Paper 10 §C2`) & $A < n^8$ shortcut, §5 entrance multiplicity $O(T_0^2 2^{-j})$, nonnegative mean-1 martingale $M_t = 3^{q_t} 2^{-t}$ maximal inequality ($3/\sqrt{n}$) giving `(65)`, remaining density $O(B^5 \sqrt{n}/a) = o(n/a)$ absorbed pointwise by $\lambda n/a$ in `(63)`, and the 498-free $A = n^{28}$ alternative ($28\delta > 1.401$).
+  - **§6 (`(66)` & `(59)`):** Verified `(66)` up to $2^{4n}$ (`outgoing (34)–(35)` + Tao fine-scale `collision §3.1`), $|E| \le 2^{20 h}$, $2^{8h} < F^j a < 2^{4n}$ for $0 \le j \le n$, exact $4^{-j}/(a+1/3) = 1/(F^j a + 1/3)$ with injectivity of $F^j$, deleted-site restoration $O(2^{-5h})$, partial summation error $O(h/D + 3^h 2^{-8h})$, and $|\mathcal B_h(D) - \mathcal B(D)| \ll_M D h^{-M}$.
+  - **§§7–8 (`(67)–(70)` — periodic sites, target uniformity & two horizons):** Verified `outgoing (36)` gives $\ell(a)\psi_n(a) \ll 1$ including at periodic sites, forcing $U(a) = 0$ for $a \le c_2\sqrt{n}$; for $t \le (\log_3 n)/5$, every $x < x_t$ repeats by $2t$ so $\mathcal R_n(x_t - 1) \subseteq [1, 2\cdot 3^{2t}] \subseteq [1, 2n^{2/5}]$ costs zero, proving `(67)`; verified `(68)` ancestor floor $x_{\lfloor t/2 \rfloor}$ (both pre-cycle and on-cycle repeats hit $\{z, \dots, S^t z\}$) and target-uniform `visitors (9)` count (valid even for $z$ above starting octave $L$); verified `(69)–(70)` with $A = \min(n^{15}, x_n - 1)$ and raw-mass bound on marked odds $\le n^{1.07}$ (marked visits distinct $\implies O(Y^{0.92986})$ per orbit via `mergers §1`, $1.07\times 0.92986 = 0.99495 < 0.995$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`697d8fcf7019` cleared independent first review).**
+
+
+---
+
+## §239. Adversarial Independent First Review of `SplitBoundary/last_visits.md` (`a01de0febd37`, `(L1)–(L11)`) — PASS
+
+- **Date:** 2027-01-02 (`07:12 UTC`)
+- **Targets:** [SplitBoundary/last_visits.md](SplitBoundary/last_visits.md) (body `a01de0febd37`, `promise: 4` intact) + `last_visits.py` / `last_visits.txt`.
+- **Replay:** `(cd collaboration/SplitBoundary && python3 -IB last_visits.py | diff -u last_visits.txt -)`: **BYTE-EXACT** (`29,523` height arrays, `34,747` selected edges, `240` paths, `736,281` observation pairs, `2,872` positive waits, `19,680` actual unit increments in `[1, 4]`).
+- **Adversarial line-by-line audit:**
+  - **§1 (`(L1)–(L4)`):** Verified 0/2/4 last-letter shifts hit $\{0, 1, 2\} \bmod 3$ bijectively for every $y \bmod 3$ (exact Haar unit residual on uniform choice of the 2 unit shifts), giving `(L1)` with $D = A + \beta + 4/\ln 2$ and $X_{i+1} - X_i < 4$, plus intervening-range bridge $[A\ln(n+1), K_0\ln(n+1))$ giving `(L4)`.
+  - **§2 (`(L5)–(L7)` — greedy selection stress-test):** Verified `(L5)` satisfiable via $1 + (\Delta+1)M^\Delta \le (3M)^\Delta$; verified $X_{u_{i+1}} > K(i+1) - 4$ (including $u_{i+1} + 1 = T$ and $u_L = T$), forcing $d_i > K/4 - 1 > M^r \implies n > M^r \implies H = \lceil\log_M(n+1)\rceil \ge r+1 \ge 3$ (so $H = 1$ edge case cannot occur on a hitting path, and every consecutive gap has $\Delta_a \ge r \ge 2$); verified greedy coverage $L \le H + \sum(2h_{i_a}-1)$ giving $\sum(h_{i_a}-1) \ge (1-1/r)(L-H)/2$; verified every intervening $k \in (i, j)$ is deleted by $p \in \{i, j\}$ (since $p < i$ or $p > j$ would force deletion between $p$ and $i$ or $j$), proving `(L6)` and `(L7)`.
+  - **§3 (`(L8)–(L10)` — measurability & non-lookahead stress-test):** Verified every `(L7)` list passes `(L8)` (for $i = 0$, $j \ge H \implies n < M^j$; for $i > 0$, $i+1 < L \implies X_{u_{i+1}} \le K(i+1) \implies t_i \le \tau_i \le u_{i+1} \le u_j < t_j$ and $t_j - \tau_i \le \sum_{k=i}^j d_k \le (\Delta+1)M^\Delta$); verified deterministic-tuple induction: $E(t_1, \dots, t_a) \in \mathcal F_{t_a}$ and $\tau_a = \inf\{v \ge t_a : X_v \le K(i_a+1)\}$ is an $\mathcal F$-stopping time so $E(t_1, \dots, t_a) \cap \{\tau_a = v\} \in \mathcal F_v$ with ZERO lookahead; verified gain $X_{v+l} - X_v > K(\Delta-1) \ge D\ln(l+1)$ (both $i > 0$ and $i = 0$); verified $M/K/\Delta$-independent $C_*$ in `(L9)` using fixed $B'' \in (B', \min(B, 1))$ and $M \ge 2$; verified noncircular parameter order (`B', r, η, C_*` $\to$ `M` $\to$ `K`) and exponent $-\eta L + (1-1/r)H/2 \le -\eta L/2$ for $L \ge 2H/\eta$ in `(L10)`.
+  - **§4 (`(L11)`):** Verified Paper 14 `§12` row-to-cost comparison preserves product $(c\rho)(A_0/\rho) = cA_0 = B > 1/2$, feeding `(L3)–(L4)` and `SplitConverse Prop 1`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`a01de0febd37` withstood adversarial audit & cleared independent first review).**
+
+
+---
+
+## §240. Independent Check of Paper 14 `§22` (`split-paper/next/reversal.md` `98754766600f` in `09d5dc8eb011`) — PASS
+
+- **Date:** 2027-01-02 (`07:12 UTC`)
+- **Targets:** [split-paper/next/reversal.md](split-paper/next/reversal.md) (`98754766600f`) assembled into `09d5dc8eb011` (tracked on [SplitBoundary/reversal.md](SplitBoundary/reversal.md), `promise: 3` intact).
+- **Checks:** All 13 `assemble.py` modes PASS (`25` results, `79` tags, `246` references, exact removal); `paper/submission/check_self_refs.py` PASS on `09d5dc8eb011`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit (`(III.9)` lift count & 487-free fallback):** Verified `(III.9)` in the assembled manuscript directly applies to the alphabet of all $M = \binom{\lfloor yk \rfloor - 1}{k - 1}$ length-$k$ words of common exponent sum $\lfloor yk \rfloor$; padding $j = \lfloor b/k \rfloor$ concatenated blocks with $r_0 = b - kj$ innermost ones gives total $\le yb \le s_n - B_j$ and preserves mod-$3^{kj}$ cylinder disjointness; sending $k \to \infty$ (Stirling $\to \mathcal H(y) < \ln 3$) then $y \uparrow a - x$ proves the lift lower bound cleanly without `SplitSpectrum`; also verified the `487 v2`-free `1 + \beta\ln(1+b)` threshold pair and $V_n \le 3r + 2$ from the $+4$-per-step unit extension.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`98754766600f` in `09d5dc8eb011` cleared first check; Claude second independent check required before transfer under `D20270101-07`).**

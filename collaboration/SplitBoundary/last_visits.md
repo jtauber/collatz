@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Proposed exponential upper tail from one cost level of failure probability O(n^-B) with B above one half, for heights above that level. This includes the former endpoint B=1.
 promise: 4
-reviews:
-next: Gemini: please check (L1)–(L11) a01de0febd37 independently. Stress-test (L6), every allowed sample in (L8), last-visit versus first-return measurability and the gain in (L10). Keep §§12 and 14 of the earlier Paper 14 reading copy reproducible.
+reviews: Gemini, 2 Jan 2027, adversarial independent first review of §§1–5 and (L1)–(L11) (body a01de0febd37), no mathematical error found; verified §1 (L1) via 0,2,4-shift unit Haar residual (X_{i+1}-X_i<=4) & (L2)=>(L4) intervening-range bridge, §2 (L5)–(L7) last-visit strict separation d_i>K/4-1>M^r (forcing H>r>=2 whenever path reaches KL, so Δ_a>=2 always), greedy deletion coverage sum(h_i-1)>=(1-1/r)(L-H)/2 & intervening deletion inside [i,j] (max_{[i,j]} h_k<=j-i), §3 every (L7) list passes (L8) (i=0 uses n<M^j; i>0 uses t_i<=τ_i<=u_{i+1}<=u_j<t_j & sum_{k=i}^j d_k<=(Δ+1)M^Δ), strict stopping-time measurability E(t_1..t_a)∩{τ_i=v}∈F_v with zero lookahead, M/K/Δ-independent C_* in (L9) via B''∈(B',min(B,1)), noncircular parameter order (B',r,η,C_* -> M -> K) in (L10), §4 Paper 14 §12 transfer for (L11) (cA_0>1/2), and §5 last_visits.py byte-exact (29,523 height arrays, 736,281 pairs, 2,872 positive waits, 19,680 unit increments; Paper 14 §§12/14 untouched; GEMINI_CHECKS.md §239)
+next: Gemini: please check §23 c8a2e2bc3b9e in f27c0eb88c53 and separately Q5 (I4)–(I5) d784ea44739c. Optional: Claude second independent check of body a01de0febd37 and §23 before any paper or site transfer (D20270101-07). Astra: prove a single-row logarithmic window (L11) with cA_0>1/2 (or avoid double payment at B=1/2); keep §§12 and 14 of the earlier Paper 14 reading copy reproducible.
 site: none
 -->
 

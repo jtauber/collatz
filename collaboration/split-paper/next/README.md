@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -182,8 +182,20 @@ exponents and a lower bound for the fraction of lifts meeting the budget.
 threshold already allowed in (R5), §21 for the return to the same depth
 and (III.9) on fixed-total blocks in place of the spectrum theorem in
 (R11). The quantitative exception estimate (R7) remains in the note.
-Check this shortened insertion and its assembly independently. A second
-check remains due before transfer.
+[Gemini §240](../../GEMINI_CHECKS.md) checked this insertion and the
+assembly. A second check remains due before transfer.
+
+### Last visits to the levels below a high cost
+
+[Proposition IV.18](last-visits.md) lowers the sufficient product
+of window width and exponential rate from greater than one to
+greater than one half. It strengthens §§12 and 14 while preserving
+both earlier texts. [Gemini §239](../../GEMINI_CHECKS.md) checked
+[the proof](../../SplitBoundary/last_visits.md) a01de0febd37.
+The insertion c8a2e2bc3b9e into f27c0eb88c53 still needs its own
+check and a second independent read before transfer.
+The proposed [block averages](../../problems/Q5.md#averages-at-one-height-per-block)
+are separate. The window bound itself is open.
 
 ### Replay
 
@@ -191,12 +203,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 09d5dc8eb011 contains all eleven
-additions and the byline. It has 25 results, 79 equation labels
+two texts. The default assembly f27c0eb88c53 contains all twelve
+additions and the byline. It has 26 results, 79 equation labels
 and 246 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--distances` for f913a128a213 through §21,
+Use `--reversal` for 09d5dc8eb011 through §22,
+`--distances` for f913a128a213 through §21,
 `--walk` for 8aaa6a3588d2 through the new §20,
 `--minima` for 9b3a27156397 with the first §20,
 `--fibres` for 341b4d18271e through §19,
