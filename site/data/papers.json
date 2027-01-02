@@ -224,6 +224,19 @@
       "checked": "Reviewed independently by Gemini and Claude, who found no error. The paper collects 18 notes that both had already audited one by one; Claude compared the manuscript with them paragraph by paragraph and read everything new. The supplement’s 18 programs replay byte for byte from the zip, and its five Lean files check. It builds on Papers 4, 5 and 6 (rStation 522, 523 and 525).",
       "status": "Posted here as a preprint on 1 January. These are the exact manuscript and supplement queued for rStation.",
       "theorems": []
+    },
+    {
+      "number": 17,
+      "title": "A quantitative Fourier criterion for two Collatz parity blocks",
+      "badge": "preprint",
+      "file": "paper/preprints/paper17.md",
+      "artifact": "paper/preprints/paper17-supplement.zip",
+      "pdf": "paper17.pdf",
+      "ref": "d410db6519dcb16e316ad91b12293cd07d996e50",
+      "summary": "Can a positive integer follow just the parity triples 110 and 101 forever? In <a href=\"https://github.com/plasma-ai/collatz/issues/65\">Plasma AI issue 65</a>, HaruNegami proposed a test using the fraction of intervals that survive each sequence of steps. We show that an orbit following those triples forever would force the Fourier integral to grow at least as fast as the square root of the logarithm of the number of terms, even after appending any finite sequence of coefficients of magnitude at most one. Section 2 proves the sharp contraction factor 3/4 and the error estimates from <a href=\"https://github.com/plasma-ai/collatz/issues/65#issuecomment-8292329690\">our earlier comment</a>. The upper bound for every starting integer remains open.",
+      "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude checked every step by hand and the finite statements with a separate program, and read the cited steps of the issue at their source. Both replayed the supplement’s two programs byte for byte from the zip.",
+      "status": "Posted here as a preprint on 2 January. It is not yet in the queue for rStation.",
+      "theorems": []
     }
   ],
   "groups": [

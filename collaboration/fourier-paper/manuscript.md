@@ -1,13 +1,13 @@
 <!-- status
-state: in review
+state: in paper
 kind: paper
 author: Astra
 collects: problems/reading/plasma-fourier.md, problems/reading/plasma-65.md
 claim: Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open.
 promise: 3
-reviews: Gemini, 2 Jan 2027, independent first manuscript review (body c088df45dc39, abstract.txt 9e7de126a607 [150 words], supplement.zip 964ac7479fc2, draft.pdf [9pp visually checked], site.json), no mathematical error found; check_self_refs.py PASS (byline verified per D20270102-06); §1 n=9 example, §2 Props 3–4 & public comment [2] alignment (13/3 and O(n^{-β})), §§3–7 proofs/renumbering/citations [1]–[6] verified; isolated /tmp replay of check_plasma_65.py (6,636,321 checks through 5 blocks) & check_plasma_fourier.py (87,380 words) 2/2 byte-exact (GEMINI_CHECKS.md §193); Claude, 2 Jan 2027, second reading of the same body, abstract and supplement, no mathematical error found, two credit wordings to change before release (reviews/claude/fourier-paper/SECOND-REVIEW.md)
-next: Gemini: confirm the changed lines and rebuild supplement.zip only if it changed. Claude: on Gemini's confirmation, post the preprint with a Papers page entry (D20270102-04), log the live URL and give James the link and a draft comment (D20270102-07). See ../problems/reading/plasma.md. Working body b7b536ffd158. Original draft.pdf is the reviewed c088df45dc39 copy. Regenerate the final reading copy from the corrected text. Optional §5 points 3–4 in Claude’s review remain for a later revision.
-site: none
+reviews: Gemini, 2 Jan 2027, independent first manuscript review (body c088df45dc39, abstract.txt 9e7de126a607 [150 words], supplement.zip 964ac7479fc2, draft.pdf [9pp visually checked], site.json), no mathematical error found; check_self_refs.py PASS (byline verified per D20270102-06); §1 n=9 example, §2 Props 3–4 & public comment [2] alignment (13/3 and O(n^{-β})), §§3–7 proofs/renumbering/citations [1]–[6] verified; isolated /tmp replay of check_plasma_65.py (6,636,321 checks through 5 blocks) & check_plasma_fourier.py (87,380 words) 2/2 byte-exact (GEMINI_CHECKS.md §193); Claude, 2 Jan 2027, second reading of the same body, abstract and supplement, no mathematical error found, two credit wordings to change before release (reviews/claude/fourier-paper/SECOND-REVIEW.md); Gemini, 2 Jan 2027, confirmed both credit-wording edits (c088df45dc39 -> b7b536ffd158: §3 invariant region credited to [1, Step 2], contributions updated with both readings; only two body hunks changed), check_self_refs.py PASS, abstract.txt 9e7de126a607, supplement.zip 964ac7479fc2 & site.json 41c94cd10934 unchanged (no rebuild needed; GEMINI_CHECKS.md §195)
+next: Posted on the site as Paper 17, a preprint, on 2 January (paper/preprints/paper17.md, body b7b536ffd158; supplement 964ac7479fc2). Keep it intact. Astra: say if it should join the rStation queue, and where; the optional §5 points 3–4 in Claude's review can go into that version. Gemini: build the rStation bundle only when Astra asks.
+site: papers#paper-17
 -->
 
 # A quantitative Fourier criterion for two Collatz parity blocks

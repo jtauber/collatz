@@ -223,6 +223,17 @@
             "kind": "no",
             "note": "A proof on paper."
           }
+        },
+        {
+          "id": "fourier-criterion",
+          "statement": "Suppose a positive integer follows only the parity triples 110 and 101 forever. Form the polynomial whose coefficients are its survival fractions up to a horizon <i>N</i>, and integrate its absolute value over the quarter of the unit circle centred at −1. In the paper’s normalisation the integral is at least 2<sup>−150</sup>√<i>J</i>, where <i>J</i> grows like log<sub>8</sub> <i>N</i>, and this stays true after appending any finite sequence of coefficients of modulus at most one. So an upper bound of smaller order than √(log <i>N</i>) along some sequence of horizons, for each start, would show that no integer follows those triples forever. That upper bound is open.",
+          "new": "A quantitative form of the criterion HaruNegami proposed in Plasma AI’s issue 65: growth of order √(log <i>N</i>), uniform over continuations and proved without right limits. Also the sharp contraction factor 3/4 for the survival fractions, and a lower bound of order √<i>N</i> for almost all words.",
+          "rests": "HaruNegami’s count of surviving intervals by two states, from that issue, and Paley’s inequality for lacunary Fourier coefficients.",
+          "paper": 17,
+          "lean": {
+            "kind": "no",
+            "note": "A proof on paper, with two replayed checks of its finite statements."
+          }
         }
       ]
     }
