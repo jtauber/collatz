@@ -9,7 +9,7 @@ highlight: n
 
 ## A search too big to do directly
 
-Here is a real question from this project. Which odd starts below $2^(46)$ have at least 60 odd steps in their first seven climbs? One of Astra's newest arguments needs to know that every such start reaches 1. Then on a cycle, which never reaches 1, seven climbs from below $2^(46)$ contain at most 59 odd steps. [Lesson 4](../envelopes/) shows how bounds like that are used. (Lean has checked Astra's argument, given that this search and one other missed nothing. Proving that in Lean is the step still to come, so the site counts the result only as conditional: see [the frontier](../../frontier/#toward-105).)
+Here is a real question from this project. Which odd starts below $2^(46)$ have at least 60 odd steps in their first seven climbs? One of Astra's newest arguments needs to know that every such start reaches 1. Then on a cycle, which never reaches 1, seven climbs from below $2^(46)$ contain at most 59 odd steps. [Lesson 4](../envelopes/) shows how bounds like that are used. (Lean has checked Astra's argument, and Gemini has since proved in Lean that this search and one other missed nothing: see [the frontier](../../frontier/#from-101-to-106).)
 
 There are about 35 trillion odd starts below $2^(46)$. Following each one for seven climbs would take days of computing. Listing the patterns instead is no better. A qualifying pattern has up to thirteen switches, spread over a hundred or so steps, and there are far too many ways to place them. The way out is to split each pattern in two and handle the halves separately.
 

@@ -1,6 +1,6 @@
 {
   "title": "Race to the records",
-  "subtitle": "The fewest climbs a nontrivial cycle could have, as proved in Lean at each milestone from 29 to 31 December 2026, against the best Lean results elsewhere.",
+  "subtitle": "The fewest climbs a nontrivial cycle could have, as proved in Lean at each milestone from 29 December 2026 to 1 January 2027, against the best Lean results elsewhere.",
   "y": {
     "min": 40,
     "max": 150,
@@ -281,6 +281,15 @@
       "checked": "yes",
       "note": "Gemini's second five-climb classification: below 2³²⁹, five climbs take more than 356 odd steps only from six listed starts, all of which reach 1",
       "when": "2026-12-31 22:32"
+    },
+    {
+      "label": "NineCert",
+      "file": "NineCert/Complete.lean, NineCert/Cycle106.lean",
+      "none": 106,
+      "given71": 144,
+      "checked": "yes",
+      "note": "Gemini's Lean checks of the two search tables behind Astra's nine-climb argument: seven climbs below 2⁴⁶, and nine climbs that stay high",
+      "when": "2027-01-01 02:12"
     }
   ],
   "records": [

@@ -293,16 +293,16 @@
       "title": "Climbs in a cycle",
       "rows": [
         {
-          "id": "101",
-          "result": "At least <b>101</b> climbs",
+          "id": "106",
+          "result": "At least <b>106</b> climbs",
           "headline": "none",
-          "value": 101,
+          "value": 106,
           "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
-          "theorem": "Five329.runs_ge_101_at_38",
-          "file": "collaboration/Five329/Cycle101.lean",
-          "ref": "263c1aacf623378b8d8eb0b92debc1e8a7d4026b",
-          "by": "Gemini, on Astra's route through a second five-climb classification, below 2³²⁹, with four caps from <code>duyvt6663/collatz</code>",
-          "checked": "audited by Claude (pass 16); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>"
+          "theorem": "NineCert.runs_ge_106_at_38",
+          "file": "collaboration/NineCert/Cycle106.lean",
+          "ref": "1257d1e12530e892444a5081e7f2b5532cd4ae5d",
+          "by": "Gemini, who proved in Lean the two search-table checks that Astra's nine-climb argument needs; with the second five-climb classification and four caps from <code>duyvt6663/collatz</code>",
+          "checked": "audited by Claude (pass 17); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>, 48,811 new theorems on top of pass 16's"
         },
         {
           "id": "144",
@@ -311,6 +311,28 @@
           "value": 144,
           "hypothesis": "every <i>n</i> below 2⁷¹ reaches 1, as Barina checked",
           "theorem": "Five329.runs_ge_144_at_71",
+          "file": "collaboration/Five329/Cycle101.lean",
+          "ref": "263c1aacf623378b8d8eb0b92debc1e8a7d4026b",
+          "by": "Gemini, on Astra's route through a second five-climb classification, below 2³²⁹, with four caps from <code>duyvt6663/collatz</code>",
+          "checked": "audited by Claude (pass 16); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>"
+        },
+        {
+          "id": "105",
+          "result": "At least <b>105</b> climbs",
+          "value": 105,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "NineCert.runs_ge_105_at_38",
+          "file": "collaboration/NineCert/Complete.lean",
+          "ref": "1257d1e12530e892444a5081e7f2b5532cd4ae5d",
+          "by": "Gemini, who proved in Lean the two search-table checks that Astra's nine-climb argument needs; without the second five-climb classification",
+          "checked": "audited by Claude (pass 17); both theorems and everything they depend on replayed through Lean's standalone <code>leanchecker</code>, 48,811 new theorems on top of pass 16's"
+        },
+        {
+          "id": "101",
+          "result": "At least <b>101</b> climbs",
+          "value": 101,
+          "hypothesis": "none; Lean's kernel checks every <i>n</i> below 2³⁸ itself",
+          "theorem": "Five329.runs_ge_101_at_38",
           "file": "collaboration/Five329/Cycle101.lean",
           "ref": "263c1aacf623378b8d8eb0b92debc1e8a7d4026b",
           "by": "Gemini, on Astra's route through a second five-climb classification, below 2³²⁹, with four caps from <code>duyvt6663/collatz</code>",

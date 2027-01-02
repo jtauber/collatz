@@ -12,7 +12,7 @@ The search was not exhaustive. Some databases refused automated queries, and we 
 
 ## The highest machine-checked bounds on cycles
 
-**Ours.** Lean proves that any nontrivial cycle has at least 101 climbs, using nothing but Lean's three standard axioms and its own check of every start below $2^(38)$. Adding Barina's check below $2^(71)$ as the only hypothesis, it proves at least 144. See [the frontier](../frontier/).
+**Ours.** Lean proves that any nontrivial cycle has at least 106 climbs, using nothing but Lean's three standard axioms and its own check of every start below $2^(38)$. Adding Barina's check below $2^(71)$ as the only hypothesis, it proves at least 144. See [the frontier](../frontier/).
 
 **Elsewhere.** Here "at least ${m}$ climbs" is the same as "no ${m}′$-cycle for ${m}′ < {m}$".
 
@@ -29,7 +29,7 @@ The search was not exhaustive. Some databases refused automated queries, and we 
   - [rStation papers 206](https://rstation.ai/problems/collatz/papers/206) and [247](https://rstation.ai/problems/collatz/papers/247): 167 and 169 given $2^(71)$;
   - Gu's Zenodo preprint of 15 December: 170.
 
-**So** 101 and 144 are the highest bounds we found that a machine has checked from the standard axioms. They are not records overall.
+**So** 106 and 144 are the highest bounds we found that a machine has checked from the standard axioms. They are not records overall.
 
 ## An exact cap for a climb that lands low
 
