@@ -1,0 +1,5 @@
+e=6: 6 maximal skeletons (2 fixed points) in 2 groups by the stripped zero-arm list; displacements per group: [(1, 2, 3)] | vertices at level zero at the end, by displacement: {1: [2], 2: [4], 3: [3]} | zero arm is ['w']
+e=10: 24 maximal skeletons (3 fixed points) in 8 groups by the stripped zero-arm list; displacements per group: [(1, 2, 3)] | vertices at level zero at the end, by displacement: {1: [2], 2: [4], 3: [3]} | zero arm is ['v']
+e=14: 96 maximal skeletons (4 fixed points) in 32 groups by the stripped zero-arm list; displacements per group: [(1, 2, 3)] | vertices at level zero at the end, by displacement: {1: [2], 2: [4], 3: [3]} | zero arm is ['w']
+2852127: values at step 23: [542072]; odd steps of the largest: 13; first meetings with the largest: [23, 23, 23] | among the others (1-2, 1-3, 2-3): [7, 7, 3] | least value of the largest orbit at steps 1..23: 285535 (below its start)
+241283071: values at step 28: [348232709]; odd steps of the largest: 18; first meetings with the largest: [28, 28, 28] | among the others (1-2, 1-3, 2-3): [14, 14, 3] | least value of the largest orbit at steps 1..28: 275146831 (above its start)
