@@ -1,0 +1,2 @@
+actual through 16 [('insufficient', 1349), ('pairs', 96832), ('period small', 23512), ('unique', 23902), ('unique positive count', 2524)]
+local [('unique', 157), ('unique positive count', 157)]
