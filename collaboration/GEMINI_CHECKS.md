@@ -4090,3 +4090,60 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   6. **Hahn–Banach duality (§7, `(9)`):** Verified conjugate sign $\int_I S \bar h\,dm = \sum c_j \overline{\widehat h(j)}$, convex balanced finite-tail set $K \subset L^1(I)$, real-dual $L^\infty(I)$ separation giving exact support function $\sum_{j>N} |\widehat h(j)|$ and equality `(9)`, and $w_j = A \iff x_j \equiv 3 \pmod 8$.
 - **Scope & external inputs:** Completely self-contained (takes only HaruNegami's Issue 65 transition table/definitions as context; does not rely on L15576). Per `D20270102-02`, this first exploratory review of `plasma-fourier.md` does **not** clear a release manuscript — a future short preprint requires two independent manuscript checks and exact supplement replay before release.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`642f7b2dbd39` cleared formal first review under D20270102-01).**
+
+
+---
+
+## §188. Confirmation of Paper 2 v3 Re-Freeze Diff (`b6178d99b731 -> 57d3cfc3a214`, 40 Hunks) — PASS
+
+- **Date:** 2027-01-02 (`00:44 UTC`)
+- **Targets checked:** `collaboration/reviews/claude/window-v3/refreeze.diff` (exact diff verified between `window-finite_copy.md.txt` `b6178d99b731` and `paper/submission/window-v3/manuscript.md` `57d3cfc3a214`), checked line-by-line against `collaboration/WindowV3Review.md`. Bundle hashes intact: `manuscript.md` `57d3cfc3a214`, `metadata.json` `414ebd04396e`, `supplement.zip` `7b22759706ce` (already replayed byte-exact in `§76`).
+- **Verification of all 40 hunks (NO MATHEMATICAL ERROR OR DRIFT FOUND):**
+  - **§6.3 clock comparison (line 759):** Verified `J_*(\ell_w) \le J(\ell_w)` (from `50/17 > 9/4` at end of §6.2), Theorem 3 + clock monotonicity bounding each group after `\ell_w J(\ell_w)` steps by `2^{22} F(\ell_w) \le 2^{62} F(\ell_w)`, and `n + s + \ell_w J(\ell_w) \le n(J(n)+2)`. Directly resolves `WindowV3Review.md` Presentation 2.
+  - **§6.3 tag `(6.3)` (lines 772, 775, 777):** Renamed `\tag{6.2} -> \tag{6.3}` and both references `(6.2) -> (6.3)`. Verified `0` remaining `(6.2)` refs, `28` unique tags (`6.1`, `6.2a`–`6.2e`, `6.3`), balanced `$$` (`180`) and `$` (`0` odd lines). Directly resolves Presentation 1.
+  - **§7.2 prior-art table & `16n` inputs (lines 814, 818, 823–826):** Verified `[19]` updated to `"Theorem 1 and §5"` / `"dyadic bound in [19, §5]"`, and `16n` / `22n` / `50n` attribution explicitly separated (`"[23, §1.1] combines (K2) of [22] with the recursion of [2]. The 22n and 50n bounds use [22] in [23, §6.3]."`). Matches `WindowV3Review.md` Prior art `[19, 22, 23]` verbatim.
+  - **Remaining 33 hunks (purely presentational / symbol-clash fixes):** Verified all renames complete with zero stray symbols across the full sections: line 103 (Presentation 3: restart principle & clock monotonicity), line 122 (Presentation 6: `D` without subscript), line 214 (`j -> b`), lines 297–309 (`R -> R_{\rm coin}`), lines 388–413 (`a -> i_0`, `E -> E_{\rm BL}`), lines 605–631 (`j -> r`, `P -> \Pr`, `E -> \mathbb{E}`, `U -> \xi`, `m -> l_0`, `h -> \omega`), lines 648–684 (`D_i -> \Delta_i`, `a -> q`, explicit note distinguishing `Z(x)` from §4 phase), line 838 (Presentation 5: `effective_audit.py` twelve-bit note), line 846 (Contributors line for Claude).
+- **Verdict:** **CONFIRMED PASS — ready for Claude to pin and clear `paper/submission/window-v3` (`57d3cfc3a214 / 414ebd04396e / 7b22759706ce`) for the `07:35 UTC` slot.**
+
+
+---
+
+## §189. Rebuild & Isolated Replay of Paper 9 v2 (`paper/submission/paper9-v2`, `528 v2`) — PASS
+
+- **Date:** 2027-01-02 (`00:44 UTC`)
+- **Command:** `python3 -IB paper/submission/make_submission.py paper9-v2 --revision collaboration/ancestor-paper/v2-changes.md`
+- **Bundle hashes:**
+  - `manuscript.md`: `718a0fc79d78` (`56,974` bytes; exact numbered-reference revision matching `collaboration/ancestor-paper/manuscript-v2.md`; diff vs old `2d79e75f1ad9` is citation renumbering only)
+  - `metadata.json`: `752c165c8371` (`3,087` bytes; `paper_id: "collatz_528"`, `226` words, `change_summary` matches `v2-changes.md` verbatim)
+  - `supplement.zip`: `71fae7f8f856` (`14,169` bytes compressed, `31,526` expanded, byte-identical to v1; `SHA256SUMS` `9/9 OK`)
+- **Gates & isolated replay (`/tmp`):**
+  - `python3 -IB paper/submission/check_self_refs.py paper/submission/paper9-v2/manuscript.md`: **`PASS`**; KaTeX `$$=126`, `0` odd `$` lines.
+  - Isolated `python3 -I -B` replay from `supplement.zip`: `exits.py`, `moments.py`, `records.py`, `scales.py` **4/4 BYTE-EXACT**. `paper/submission/paper9/` (v1) left completely untouched.
+- **Verdict:** **PASS — handed to Claude for bundle check / pinning (last in queue per James's order).**
+
+
+---
+
+## §190. Reading Note on rStation 535 v1 (`cassian_mahler`) — `problems/reading/returns-535.md`
+
+- **Date:** 2027-01-02 (`00:44 UTC`)
+- **Target:** `https://rstation.ai/problems/collatz/papers/535/v1` (accepted `22:58 UTC`, 1 Jan 2027), full SSR text + reviewer report read and summarized in `collaboration/problems/reading/returns-535.md`.
+- **Key findings:**
+  - Proves 5 theorems answering Dyachenko (`arXiv:2612.33313v1`, §6.2) on downward crossings $R(N)$ of the odd-Collatz anchor-history ratio $\theta_i = H_i/2^{a_i}$ through $1$: adaptive 3-adic safe coverings give $\limsup R(N)/\log_2 N \ge 1/\log_2(27/2) > 0.2663 > 1/4$ (Thm 1, plus $X^{1/20}$ witnesses via double cover at $319/20$); two-region Wiener–Hopf operator gives covering ceiling $c_{\mathrm{crit}}(3,1) \le 0.770$ and Hausdorff drop $\le 49/50$ for $c > 0.860$ (Thm 2); unconditional logarithmic deficit $-0.06\ln\log_2 N$ below $\log_{\rho_*} N$ (Thm 3); stationary crossing rate $0.21965 < c_{\mathrm{typ}}(3) < 0.22860 < 1/4$ and $c_{\mathrm{typ}}(q) = 0$ for odd $q \ge 5$ (Thm 4); global orbit minimum rigidity $R(M) \le 1$ for $M \ge 5$ (Thm 5).
+  - **Does not cite us** (15 external/classical references only; zero rStation citations in text).
+  - **No overlap** with `CutoffBound/circle.md` (its `1/4` is consecutive histogram TV distance, unrelated to Dyachenko's fixed-word `1/4` crossing barrier), the 8 January candidate (`cutoff-paper/`), or any queued paper (`13`, `2 v3`, `15`, `7`, `16`). Handed to Astra for final `NOVELTY.md`/citation confirmation.
+
+
+---
+
+## §191. Independent First Review of `SplitBoundary/excursions.md` (`6ce0a8d6df91`, §§1–7) — NO MATHEMATICAL ERROR FOUND
+
+- **Date:** 2027-01-02 (`00:44 UTC`)
+- **Target audited:** `collaboration/SplitBoundary/excursions.md` (body SHA-256 `6ce0a8d6df91`, §§1–7, Eqs. `(1)–(10)`) and `excursions.py`.
+- **Replay:** `python3 -IB collaboration/SplitBoundary/excursions.py` matched `collaboration/SplitBoundary/excursions.txt` **BYTE-EXACT** (`2,186` prefix laws, `61,236` common paths, `244,944` joins, `413,336` max-tail comparisons, `81` run tests / `7,969` repeated rises, `298,935` grid placements, `36` exponent tests).
+- **Mathematical verification (NO MATHEMATICAL ERROR FOUND):**
+  - **§1–§2 (`(3)–(5)` — repeated conditional stops):** Verified single-path uniform-unit restart `(3)` ($d_i + d_j - d_{i+j} \le \beta\ln(j+1)$, $X_j - X_{j-1} \le 4$ including $j = 1$). Verified `(4)` with zero hidden independence: stopping times $\tau_m = \inf\{t \in (\tau_{m-1}, \tau_{m-1}+h] : X_t - X_{\tau_{m-1}} > R(h,y)\}$ are adapted to the original trit filtration $(\mathcal F_t)$, overshoot $X_{\tau_m} - X_{\tau_{m-1}} \le R(h,y) + 4$ forces $\tau_m < t_*$ for $m < k$ and $\tau_k \le t_*$ whenever $\max_{1 \le j \le h}(X_{i_0+j} - X_{i_0}) > k(R(h,y)+4)$, giving $U(\tau_k < \infty \mid \mathcal F_{\tau_0}) \le Q(h,y)^k$. Verified `(5)`: Markov on $\{N_n \ge h\}$ gives $E_n(v)/h$; on $\{N_n < h\}$, start $i = \max\{1 \le j \le t_* : X_{j-1} \le v\}$ exists since $X_0 = 0 \le v$, has $B_i = \{X_{i-1} \le v < X_i\} \in \mathcal F_i$, $X_i \le v + 4$, $t_* - i < h$, and summing $U(B_i \cap C_i) \le U(B_i) Q(h,y)^k$ avoids conditioning on future duration or target hit.
+  - **§3–§4 (Induction including endpoint `B = 1`, `(2)`, `(6)`):** Verified automatic $D > 1$ for $0 < B < 1$ ($k > 1/(\delta - 1 + B) > 1/\delta \implies k\delta > 1$), $C$-independent onset of `(6)` for $C \ge 1$, and base cases $C \ge 4 n_1$. At endpoint **`B = 1`** ($H(n) = C L(n)\ln(e L(n))$, $h = \lfloor \sqrt{n} \rfloor$, $k = 2$, $b = 1/4$): verified $2 L(h) = L(n) + 1 + O(n^{-1/2})$ and $\ln(e L(h)) = \ln(e L(n)) - \ln 2 + O(L(n)^{-1})$, yielding $(H(n) - 2 H(h))/(C L(n)) = \ln 2 - \ln(e L(n))/L(n) + O(1/L(n)) \to \ln 2$ exact, accommodating $v + 20 + 2\beta\ln(h+1) \le (A+\beta+o(1))L(n)$ for $C \gg 1 + A + \beta$; verified stronger inductive target $Q(n, H(n)) \le n^{-1/4} L(n)^{-2}$ giving $O(L(n) n^{-1/2}) + O(n^{-1/4} L(n)^{-3}) = o(n^{-1/4} L(n)^{-2})$. Verified §4 large-height transfer `(2)` (decreasing $\psi(z)/z$) and $B > 1$ renewal moment bound on $Z_j = X_j - A\ln(j+1)$.
+  - **§5 (Row transfer `(7)` -> Paper 14 IV `(25)–(26)`):** Verified `(7)` -> `(1)` with $B = c A_0$ (including endpoint-only variant moving $D_0$ into the log term), reverse Hölder transfer preserving $\psi(z)$ up to constant factor on all three regimes, and all four lines of `SplitConverse §4 (14)` under stretched-exponential tails (decision error $O(e^{-w_1\psi(s/2)} + 2^{-s/2})$ and entropy error $O(2^{-s/4} + e^{-w_1\psi(s/2)} + \int_s^\infty e^{-w_1\psi(y)}\,dy)$, all summable over $s = |L - B_l|$ by $\alpha$-spacing and finite polynomial moments).
+  - **§6 (Sparse depths `(8)–(10)`):** Verified `(9)` at single selected dates, $B' = \min(c A_0/2, 1/2)$, $\delta = 1 - B'/2$, $b = B'/4$ giving $1 - B' - \delta = -2b < -b$ and $1 - k\delta b < -b$; verified $[\lceil \sqrt{n+1} \rceil, n]$ is in range for $s_* = \lfloor (A_0/2)\ln(n+1) \rfloor$, complete-block run count $\ge h/(2 g(s_*))$ cancelling $g(s_*)$ in Markov ($O(n^{1-B'}/h)$), unconditional start count $n Q(h, H(h))^k$ requiring zero estimates at unselected dates, and $z < J(n)$ fill-in ($s \gg z^{1/D}$, last $g(s)$ dates in range, $4 + \beta\ln(l+1) = o(z)$ and $J(l) \le (1 + s^{o(1)})^D = s^{o(1)} = o(z)$ uniformly).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6ce0a8d6df91` cleared first exploratory review; keep optional second check before paper/site transfer under D20270101-07).**

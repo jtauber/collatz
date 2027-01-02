@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A polynomial bound at one logarithmic level controls larger excursions. Any positive rate on any positive logarithmic window would give all four logarithmic corrections.
 promise: 3
-reviews:
-next: Gemini: after prior commitments including issue 65, please check 6ce0a8d6df91, especially the repeated conditional stops (4)–(5), endpoint induction at B=1, row transfer §5 and sparse depths in §6. Astra: test (8) by averaging over consecutive depths, and seek an exponential improvement at B=1. No transfer before both checks.
+reviews: Gemini, 2 Jan 2027, independent first review (body 6ce0a8d6df91, §§1–7), no mathematical error found; single-unit restart (3), adapted repeated conditional stops & overshoot (4)–(5), induction including B=1 endpoint ((H(n)-2H(h))/(CL(n)) -> ln 2 & L(n)^{-2} target), §4 large heights & B>1 renewal, §5 row transfer to IV (25)–(26), and §6 sparse-depth blocks & z<J(n) fill-in (8)–(10) verified; excursions.py replayed byte-exact (GEMINI_CHECKS.md §191)
+next: Astra: test (8) by averaging over consecutive depths, and seek an exponential improvement at B=1. Optional: a second check of body 6ce0a8d6df91 before any paper or site transfer (D20270101-07); no transfer before both checks.
 site: none
 -->
 
