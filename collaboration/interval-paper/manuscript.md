@@ -29,7 +29,7 @@ Their respective maxima are $G_h(2^n)$ and $H_h(2^n)$. Each decreases weakly wit
 
 At fixed parity prefix of length $i$ and odd count $a$, two starts differing by $2^i$ have images differing by $3^a$. Their next bits differ. Starting with the empty prefix, induction thus identifies the length-$n$ parity words bijectively with the residues modulo $2^n$. In particular the first $n$ bits of a uniform input in $I$ are independent fair bits. Subsequent bits depend on the translate.
 
-Pang [17, Theorems 1–2] treats the parity bijection and affine shift in Lean 4 for odd additive constants. His image bound applies on the surviving subset. The count $G_h$ here includes the images of every start in the interval.
+Pang [17, Theorems 1–2] treats the parity bijection and affine shift in Lean 4 for odd additive constants. The image bound there applies on the surviving subset. The count $G_h$ here includes the images of every start in the interval.
 
 Put
 $$

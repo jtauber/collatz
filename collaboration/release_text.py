@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 GATE = runpy.run_path(str(HERE.parent / "paper/submission/check_self_refs.py"))
 LINE = GATE["BYLINE"]
 PANG = ("Pang [25, Theorems 1–2] treats the parity bijection and affine shift "
-        "in Lean 4 for odd additive constants. His labelled-image estimate counts "
+        "in Lean 4 for odd additive constants. The labelled-image estimate there counts "
         "the inputs surviving the block barriers. Our Theorems 3 and 4 also "
         "account for the images of inputs that leave the barrier.")
 REF = ("[25] Ignatius Pang (collatz_lean_audit). Lean 4 Formalisation of Uniform-in-Translate "
