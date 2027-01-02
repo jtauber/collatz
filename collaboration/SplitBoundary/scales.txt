@@ -1,0 +1,2 @@
+through 14 bits, opposite-final-bit pairs 16433 equal cuts 68825 runs 58336
+truncated source through six letters, trims 2732 final posterior disagreement rounded 0.04918546
