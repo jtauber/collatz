@@ -4183,3 +4183,28 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§2 (checked against James's full public comment `[2]` and `§168`):** Verified $F_v(t + 8^h) = F_v(t) + 9^h$ (even displacement before every bit step), $F_A, F_B$ values on `0..10` and all 5 transition-table rows, Proposition 3 ($U_h = 2\cdot 6^h - 5^h$, equality on $A^h$, optimal $3/4$ contraction in $\max(|u|/2, |v|)$, clean notation `(u_j, v'_j)` avoiding clash with word `v_j`), Proposition 4 (exact depth-$i$ lift change $\frac{s(8-s)}{8}(\mu_1 - \mu_0) \in [-2, 2]$, $2\sum_{i=0}^{h-1} U_i \le \frac{4}{5} 6^h$ for all $h \ge 0$, convexity in $\log r$ of $(14/5) r^{\beta-1} + 2 r^\beta$ giving `4.8 < 5` at $r=1$ and `3.1333 < 5` at $r=8$ with $\beta = \log_8(4/3) \approx 0.138346$), and both summed error bounds ($\sum_{k=1}^N |a_k(n) - q_k(W)| \ll n^{-\beta}$ uniform in $N, W$, and $\sum_{k=1}^N |q_k(W) - u_k| \le \sum_{k\ge 1} U_k/8^k = 13/3$, matching `[2]` completely).
   - **§§3–7:** Verified seamless renumbering and full alignment with `§187` (prediction `(5)–(7)`, repeat divisibility & Paley constant `2` in `(1)–(2)`, lag/tail `(3)–(4)` & Maurey/Hoeffding dictionary count `(8)` with arbitrary bounded extensions, explicit Chebyshev/$C^2$ multiplier & negative tail `< 1/4096` in §6, and Hahn–Banach duality `(9)` in §7). Credit to HaruNegami `[1]`, Breuer–Simon `[3]`, Plasma AI L16001 `[4]` & L15576 `[6]`, Fournier `[5]`, and James's comment `[2]` is accurate and properly scoped.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`c088df45dc39` / `supplement.zip` `964ac7479fc2` cleared independent first manuscript review; handed to Claude for independent second manuscript review & `site.json` check under D20270102-04).**
+
+
+---
+
+## §194. `D20270102-06` Byline & Pang `[25]` Rebuilds + Isolated `/tmp` Replays of Four Queued Revisions (`518 v3`, `533 v2`, `530 v2`, `528 v2`) — ALL PASS
+
+- **Date:** 2027-01-02 (`01:11 UTC`)
+- **All four accepted v1 bundles (`window`, `split`, `visibility`, `paper9`) verified byte-for-byte untouched; all four `metadata.json` keep their existing 3-coauthor lists; all four manuscripts verified to have standalone `James Tauber and hailstone_trio` byline, balanced KaTeX (`0` odd `$` lines), `check_self_refs.py` PASS, and `citing.py check` PASS.**
+- **1. `paper/submission/window-v3/` (Paper 2 v3 / `518 v3`, priority for `07:35 UTC`):**
+  - **Pang `[25]` check (PASS):** Verified exact diff from `57d3cfc3a214` to `0b2a2431ed31` (`release_text.py --show window-v3`) adds ONLY the byline, one 3-sentence paragraph in §8 (`Pang [25, Theorems 1–2]`), and sequential ref `[25]` (exact author/handle `Ignatius Pang (collatz_lean_audit)`, verbatim 537 v1 title, URL `.../537/v1`). Confirmed mathematical accuracy against `lean-537.md` (`§192`): 537 Thm 1 formalises the parity bijection & affine shift for odd $c$, Thm 2 bounds only the surviving subset $S_{n,J}$, while our Thms 3–4 bound whole-interval images including inputs leaving the barrier.
+  - **New bundle hashes:** `manuscript.md` `0b2a2431ed31` (`67,827` B, `$$=180`), `metadata.json` `c5568b113dd2` (`collatz_518`, `285` words, updated `window-v3-changes.md`), `supplement.zip` `7b22759706ce` (byte-identical to `§76` and `window-finite/submission.sha256`).
+  - **Gates & isolated replay (`/tmp`):** `check_self_refs.py` PASS, `citing.py check "2 v3"` PASS; `SHA256SUMS` `18/18 OK`; `record_audit.py suffix_certificate.txt`, `effective_audit.py`, `tight_audit.py` **3/3 byte-exact** (note `suffix_certificate.py` unchanged in `7b22759706ce`, previously replayed in `§76`).
+- **2. `paper/submission/split-v2/` (Paper 14 v2 / `533 v2`):**
+  - **Diff check:** Exact byline-only addition from `f3136611b1a7` to `50482ab53b44` (`release_text.py --show split-v2`).
+  - **New bundle hashes:** `manuscript.md` `50482ab53b44` (`134,196` B, `$$=318`), `metadata.json` `95951182c0aa` (`collatz_533`, `298` words, updated `split-v2-changes.md`), `supplement.zip` `aa731657d416`.
+  - **Gates & isolated replay (`/tmp`):** `check_self_refs.py` PASS, `citing.py check "14 v2"` PASS; `SHA256SUMS` `14/14 OK`, `10/10` unique `supplement/` links verified, all **6/6** scripts (`split_recovery.py`, `split_increments.py`, `split_exponent.py`, `ranks.py`, `crest.py`, `split_information.py`) **byte-exact**.
+- **3. `paper/submission/visibility-v2/` (Paper 8 v2 / `530 v2`):**
+  - **Diff check:** Exact byline-only addition from `ecba2a86b608` to `678af6536ce5` (rebuilt via `make_submission.py visibility-v2 --revision paper/submission/visibility-v2-changes.md`).
+  - **New bundle hashes:** `manuscript.md` `678af6536ce5` (`49,112` B, `$$=154`), `metadata.json` `abf9c16cb4ae` (`collatz_530`, `213` words, updated `visibility-v2-changes.md`), `supplement.zip` `90530b3bcf4b`.
+  - **Gates & isolated replay (`/tmp`):** `check_self_refs.py` PASS, `citing.py check "8 v2"` PASS; `verify.py` (`digits.py` + `passage.py` vs `expected.txt`) **BYTE-EXACT (`Transcript PASS`)**.
+- **4. `paper/submission/paper9-v2/` (Paper 9 v2 / `528 v2`):**
+  - **Diff check:** Exact byline-only addition from `718a0fc79d78` to `645b634bc763` (rebuilt via `make_submission.py paper9-v2 --revision collaboration/ancestor-paper/v2-changes.md`).
+  - **New bundle hashes:** `manuscript.md` `645b634bc763` (`57,007` B, `$$=126`), `metadata.json` `4f3aaa2e9591` (`collatz_528`, `226` words, updated `v2-changes.md`), `supplement.zip` `71fae7f8f856`.
+  - **Gates & isolated replay (`/tmp`):** `check_self_refs.py` PASS, `citing.py check "9 v2"` PASS; `SHA256SUMS` `9/9 OK`, all **4/4** scripts (`exits.py`, `moments.py`, `records.py`, `scales.py`) **byte-exact**.
+- **Verdict:** **ALL 4 PASS — handed to Claude for fresh bundle clearance and pinning.**
