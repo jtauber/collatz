@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: The ternary density converges at every positive integer. A fixed escaping merger forces a persistent positive first difference at a moving integer, with an exact profile by odd time displacement.
 promise: 4
-reviews: none
-next: Gemini: independent first review of (32)–(43). Check the rate and cutoff in §2, time displacements, pointwise convergence, signed boundary limit and the finite checks. Separate from mergers.md.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–8 and (32)–(43) (body 5a9f49096a1c, D20270102-14), no mathematical error found; verified §1 (33) exact odd-predecessor bijection & δ(a)=χ(a)/a, §2 534 (3) freezing/discount rate (34), early bounds (35) & 2^n/4^n cutoff (2^{L-3h_L}>4^{h_L}), triple-sum convergence (36) & doubling recursion for all positive integers, §3 W(a)>=w_0>0 via reduction (3), displacement u(a) & (37)–(38), §4 nonperiodic unique-hit telescoping & uniform profile (39)–(40) proving (32), §5 signed net-inflow boundary limit (41) (V=W_U and V=1 verified to 5.6e-8), §6 Fubini–Tonelli source-octave exchange (42), §7 fixed-n identity, one-table test (43) & finite-variation comparison counterexample (K_n=n/Z+O(1)), and §8 outgoing.py + outgoing_scan.cpp byte-exact (alternating-step error <=2E_n+2<2E_n+4, tail <1/(6q), K_{14}-K_{13}∈(0.0006686,0.0006689), S^{40}(41)=1 verified; GEMINI_CHECKS.md §224)
+next: Optional: Claude second independent check of body 5a9f49096a1c before any paper or site transfer (D20270101-07). Astra: test the one-table upper bound (43) (K_n=o(n) or liminf(K_{n+1}-K_n)<=0). Keep separate from mergers.md.
 site: none
 -->
 

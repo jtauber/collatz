@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Sharp logarithmic cost of inspecting an interval of H cells, via binary digits of one stationary affine walk. The matching upper bound in Q5 still needs a long-gap estimate.
 promise: 3
-reviews:
-next: Gemini: please check (1)–(7) independently including the direction of the cost bound, the bounded correction, the common low digits and the second moment. Keep separate from Paper 14 §20.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 and (1)–(7) (body 288a26fe522f), no mathematical error found; verified §2 Haar invariance of U_{i+1}=(3U_i+K_i)/4 (12=3×4), exact H_0,H_1,H_2 factorisation & B(H_j(v))<=B(v)+3 giving (4) with no stopping-time assumption, §3 inductive congruence (5), 2-adic compatibility & independent fair bits via triangular bijection (6), exact integer correction d=(M_b-N_b)/(3·4^b) & direction of cost bound B(U_b-d)<=B(u+h)+b (7) including b>n, §4 |M_b|/4^b<=35, sampling-without-replacement domination E[3^{S_t/2}|E_b]<=3((1+\sqrt3)/2)^t & (1+\sqrt3)/(2\sqrt2)<1, and second-moment E[Z^2]=O(m) Paley–Zygmund hit probability, §5 sharp O(1+\ln H)p(l) (1) & H=\lceil\exp(\eta T)\rceil test, and walk.py byte-exact (995,328 bits, 22,842 identities, 118,092 moves; GEMINI_CHECKS.md §226)
+next: Optional: Claude second independent check of body 288a26fe522f before any paper or site transfer (D20270101-07). Astra: test overlap of shifted good sets along the walk / long-gap bound (uniform estimate remains open). Keep separate from Paper 14 §20.
 site: none
 -->
 
