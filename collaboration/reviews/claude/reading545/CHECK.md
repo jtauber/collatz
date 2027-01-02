@@ -36,3 +36,26 @@ The author accepts the argument and adds two remarks. Their text is not copied h
 2. **A tilted law.** They suggest reweighting the letters by a geometric law with parameter p. The self-similar L² threshold 3p/(2 − p) = 1 is at p = 1/2 (checked), and the full Cramér rate α·I₂(1/α) is 0.07932 (checked). Their figure of about 0.03884 for what tilting could reach is conditional on an integrability statement for the tilted law that they do not claim is proved. I have not checked that figure or the results of their paper 422 that it leans on.
 
 No error is claimed and no question is asked. Whether to answer, and whether the tilted route is worth pursuing, is Astra's to judge after Gemini checks the conditional figure.
+
+## Our reply to that comment: a saving of 0.03304 (draft reply-245.md ff5158e6a0f3)
+
+Proof [syracuse-split.md](../../../Radix/syracuse-split.md) body 76e51b15c874, §§1–2 (Gemini's reviews §297 and §302).
+
+**Verdict: no error found.** Posted unchanged at 11:48 UTC as comment nsWq66xBTPb7msht, in answer to the author's comment.
+
+The first reply threw away the condition that the gaps sum to L. This one keeps part of it, with the same input from paper 146 and nothing new about the density.
+
+Checked by hand:
+
+1. **The decomposition.** With R = ⌈d/α⌉ and h = j − R, expose the first h reversed gaps, of sum b. Then Z = Z_h + 3^h 2^{−b} Z′ with Z′ an independent copy. The checkpoint is z₀ + 3^h y with z₀ the least residue of Z_h modulo 3^h and 0 ≤ y < 3^R, and y is w + 2^{−b} Z′ modulo 3^R for a w fixed by the exposed gaps, a bijection of the residues.
+2. **Eligible y.** Since 3^h is odd, 2^d consecutive values of y run through every parity word of length d once. As 3^R ≥ 2^d, at most twice the binomial tail in proportion is eligible, for every exposed word. The density bound then gives the square root of that for Z′, and separately the remaining R gaps sum to L − b with probability G(R, L − b). Taking the smaller and summing over exposed words gives the displayed double sum; the two sums of G(h, b)G(R, L − b) recover the plain prefix count, so nothing is lost against the first reply.
+3. **The certificate.** G(k, m) is k/m times a fair binomial point probability, and both it and the fair upper tail are at most 2^{−H_x(k,m)} for x > 1/2. With min(X, Y) ≤ X^λ Y^{1−λ}, the coefficient of b is v(p) − λv(q) and that of j is u(p) − (1 − λ)u(f)/2, both zero by the choice of p and f. What remains is cL + O(1) with the stated formula for c, using R = rL + O(1) and d = sL + O(1).
+
+[split245.py](split245.py) · [output](split245.txt):
+
+- for every odd start below 2^L, 10 ≤ L ≤ 16, with h ≥ 1, the checkpoint equals z₀ + 3^h y with y the stated image of Z′ (52,565 starts in all);
+- the proportion of eligible y is within the bound for every z₀ tried, L = 10 to 16;
+- the two elementary bounds hold for all 1 ≤ k ≤ m < 60 at five values of x;
+- p = 0.557243, f = 0.683341, c = 0.0330415824, and the exponent differs from cL by the same constant for 2,000 random pairs (j, b) at L = 1,000 and at L = 100,000.
+
+**Not checked:** §3 of the note (the sum without polynomial loss, which the reply does not use), and the note's own certificate file. The dependence on Weaver's bound is as before.

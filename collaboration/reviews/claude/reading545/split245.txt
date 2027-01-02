@@ -1,0 +1,12 @@
+1. L = 10: d = 5, R = 4; checkpoint = z0 + 3^h y with y the stated affine image of Z', 382 starts
+1. L = 11: d = 6, R = 4; checkpoint = z0 + 3^h y with y the stated affine image of Z', 848 starts
+1. L = 12: d = 7, R = 5; checkpoint = z0 + 3^h y with y the stated affine image of Z', 1486 starts
+1. L = 13: d = 7, R = 5; checkpoint = z0 + 3^h y with y the stated affine image of Z', 3302 starts
+1. L = 14: d = 8, R = 6; checkpoint = z0 + 3^h y with y the stated affine image of Z', 5812 starts
+1. L = 15: d = 8, R = 6; checkpoint = z0 + 3^h y with y the stated affine image of Z', 12911 starts
+1. L = 16: d = 9, R = 6; checkpoint = z0 + 3^h y with y the stated affine image of Z', 27824 starts
+2. eligible y for L = 10..16: within twice the binomial tail for every z0 tried; largest ratio to the bound 0.7023
+3. G(k,m) and the fair upper tail are at most 2^(-H_x(k,m)) for all 1 <= k <= m < 60 at five values of x > 1/2
+4. p = 0.557243, f = 0.683341, r = 0.369070, c = 0.0330415824
+   L = 1000: exponent minus cL over 2000 random (j, b) lies in [0.1912, 0.1912]
+   L = 100000: exponent minus cL over 2000 random (j, b) lies in [0.0498, 0.0498]
