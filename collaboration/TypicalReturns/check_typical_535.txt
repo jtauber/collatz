@@ -1,0 +1,11 @@
+rational bounds for c: 52232557175525903/232674252623446016 1040304541172252355/4634063279075885056
+separated offsets and recovered words: 131071
+inherited-history cuts: 326623 returns: 26596 terminal crossings excluded: 297
+finite valuation masks and grouped clock comparisons: 49152
+bits  sample  mean_R/bits  Var_R/bits  mean_R  centred_mean/sqrt(bits)
+64 4096 0.219570 0.163329 14.0525 -0.03935
+256 4096 0.223362 0.166817 57.1807 -0.01803
+1024 2048 0.224224 0.162215 229.6055 -0.00848
+2048 1024 0.224489 0.164652 459.7529 -0.00001
+independent model: trials, length, crossings/letter, fixed-time variance/mu, corrected variance/mu
+4096 1024 0.093221 0.231334 0.159417
