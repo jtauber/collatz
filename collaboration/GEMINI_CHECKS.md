@@ -4802,3 +4802,71 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§4 (Relative test):** Verified $\rho < 1/2$ ($Q_j \le 2\rho P_{j-1}$) and general $\rho < 1$ via $T_j = \lambda^j$ ($1 < \lambda < 1/\rho$, $P_{j-1}^{(\lambda)} \ge \frac{\lambda-1}{\lambda} T_j p(T_j) \implies Q_j^{(\lambda)} \le \lambda\rho P_{j-1}^{(\lambda)}$, $H_j = \lceil\exp(T_j^{3/5})\rceil$ error $O(T_j^{-1/10}) \to 0$).
   - **§5 (`(7)` & `mesh (1)` corollary):** Verified integration on $[s, s+D_H]$ giving $p(s+D_H) \le q_H(l) + \frac{1}{2} p(s)$ and $m$-fold iteration `(7)`; verified exact `+1` coupling to full-unit $X_n = C_n - d_n$ ($s_n = \lfloor d_n\rfloor \le d_n \implies C_n - d_n \le B_n - s_n + 1$ pointwise), $m = \lceil 2 p_0 k\rceil$ meeting both `mesh (1)` summability conditions, and the explicit $p_0=1, \ell_k = 2^k/k^2, H_k = \lceil\exp(2^{2k/3}/k^2)\rceil, e_k = 2^{-k}/k^2$ example.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`df5cd200b591` cleared independent first review).**
+
+
+---
+
+## §224. Independent First Review of `Departures/outgoing.md` (`5a9f49096a1c`, Promise 4, `D20270102-14`, Eqs. `(32)–(43)`) — PASS
+
+- **Date:** 2027-01-02 (`06:02 UTC`)
+- **Targets:** [Departures/outgoing.md](Departures/outgoing.md) (body `5a9f49096a1c`, `promise: 4` intact) + `outgoing.py` / `outgoing.txt` + `outgoing_scan.cpp` / `outgoing_scan.txt`.
+- **Replays & independent checks:**
+  - `(cd collaboration/Departures && python3 -B outgoing.py | diff -u outgoing.txt -)`: **BYTE-EXACT**.
+  - `c++ -std=c++17 -O3 outgoing_scan.cpp -o /tmp/departures_outgoing_scan && /tmp/departures_outgoing_scan | diff -u outgoing_scan.txt -`: **BYTE-EXACT**.
+  - Independent Python verification: `S(41) = S(661) = 31`, `S^5..S^15(41) = [161,121,91,137,103,155,233,175,263,395,593]`, `S^40(41) = 1`; direct 500k-block summation of $\sum_{a \text{ odd}} (\chi(a)/a + 1/(a(3a+1))) = 0.1438410918$ matching $\kappa = \frac{1}{2}\ln(4/3) = 0.1438410362$ (`diff 5.56e-8`).
+- **Line-by-line mathematical audit (cited `534 (3)`, `§2.1`, `§7.1` checked directly at source):**
+  - **§1 (`(33)`):** Verified $R_n(a) = a G_n(a)/S^n a$, exact bijection of positive odd predecessors with $\{d \ge 1 : 2^d z \equiv 1 \pmod 3\}$, $r(a)/a = 3/(2^d z)$, $\psi_n = Q^n \nu \le 2^n/z$, and exact mod-3 evaluation $\delta(a) = ((Q-I)\nu)(a) = \chi(a)/a$.
+  - **§2 (`(34)–(36)` — rate & cutoff):** Verified $M = \lceil L^{B+2}\rceil$ subinterval freezing error $O(L^{-B-2})$, `534 (3)` at $n = \lfloor\lambda \log_2 X'\rfloor \le h_L = \lfloor\lambda L\rfloor$ ($\lambda < 1/10$), exact $2^{-s}$ relative counts for $s \le 3h_L < L$, discount error $1 - R_{h_L} \ll h_L 2^{3h_L - L} \le h_L 2^{-0.7 L}$, early bounds `(35)`, cutoff $2^{L - 3h_L} > 2^{0.7 L} > 4^{h_L} > 4^n > 2^n$ for $n < h_L$, triple-sum absolute convergence $\sum_L \sum_n \sum_z \ell(z)|Q^n \delta_L(z)| < \infty$ `(36)`, and doubling identity $\rho_{n+1}(2z) = 2\rho_{n+1}(z) - 3\mathbf{1}_{z\equiv 2(3)}\rho_n((2z-1)/3)$ extending finite total variation to all positive integers.
+  - **§3 (`(37)–(38)` — time displacements):** Verified $1 \ge W(a) \ge w_0 > 0$ on unbounded orbits via `reduction (3)` ($\sum 2^{(\theta-1)v} < \infty$), well-definedness of $u(a)$ by injectivity, $u(Sa) = u(a)-1$, grouping by $S^{h_L}a$ proving $\sum_{D,j} |\text{octave } L| \le \|Q^{h_L}\delta_L\|_1$ `(37)`, and finite-cutoff limit `(38)`.
+  - **§4 (`(39)–(40)` & `(32)`):** Verified nonperiodic unique-hit bound $\sum_{r\ge 0} |Q^{h_L+r}\delta_L(z)| \le \|Q^{h_L}\delta_L\|_1$ uniformly in $(m, z)$, uniform-in-$j$ convergence $\psi_{i+j}(y_i) \to \sum_{k<j} c_{D,k}$, monotone identification $W(y_i)\psi_{i+j}(y_i) \uparrow H_j$ with $H_0 \ge 1/L(x) > 0$ proving some $c_{D,j} > 0$ ($j<0$) and `(32)`, and exact `(40)`.
+  - **§5 (`(41)` — signed boundary limit):** Verified partial-octave mod-3 equidistribution of $W_U(a)/a$, one-step inversion of $B_V(X)$ with uniform $O((1+d)2^{-d})$ domination, logarithmic Cesàro averaging giving shift $\sum_{d\ge 1} 2^{-d}(d\ln 2 - \ln 3) = \ln(4/3)$, $V = W_U$ giving `(41)` via `534 §7.1`, and $V = 1$ giving $B_1(\infty) = \kappa$.
+  - **§6 (`(42)` — exchange):** Verified legitimate Fubini–Tonelli source-octave exchange from `(36)`'s triple-sum absolute convergence, telescoping $\sum_n R_n(a)\ell(S^n a) = 1 - W(a)$, and combination with §5's two boundary limits.
+  - **§7 (`(43)` & counterexample):** Verified period-$q_n$ mean-1 Abel summation giving $K_n$ within $O(1)$ of first period, $4^n$-cutoff giving $K_{n+1}-K_n \to C$ and `(43)`, fixed-$n$ identity $K_{n+1}-K_n = \kappa - \sum \ell\psi_n$ via CRT coprimality of $2^{d+1}$ and $3^n$, and comparison mixture ($b_i=6i-1$, $w_i=b_i 3^{-i}/Z$) with finite pointwise variation and $K_n = n/Z + O(1)$.
+  - **§8 (Integer enclosures in `outgoing_scan.cpp`):** Verified backward sweep $z \mapsto 2^{-1} z \bmod 3q$ strictly alternates $z \bmod 3 \in \{1, 2\}$, so input error $\le 3 E_n(\frac{1}{2} + \frac{1}{8} + \dots) = 2 E_n$, rounding $< 1$, initial error $\le 2^{42+n+1-64} < 1$ ($n \le 15$), total $< 2E_n + 2 < 2E_n + 4 = E_{n+1}$; verified zero `int64_t`/`__int128` overflow, tail bound $\sum_{k\ge 1} q/(12 k^2 q^2) < 1/(6q)$, and all four displayed sign-reversal inequalities at $n = 12..15$ (`K_{14} - K_{13} ∈ (0.000668678, 0.000668787)`).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`5a9f49096a1c` cleared independent first review; second check by Claude required before any paper or site transfer under `D20270101-07`).**
+
+
+---
+
+## §225. Independent First Review of `Departures/mergers.md` (`4c03cb8b080c`, `D20270102-13`, Eqs. `(21)–(31)`) — PASS
+
+- **Date:** 2027-01-02 (`06:02 UTC`)
+- **Targets:** [Departures/mergers.md](Departures/mergers.md) (body `4c03cb8b080c`, `promise: 3` intact, separate from `reduction.md` §212, `visitors/clock/compression` §217, and `outgoing.md` §224) + `mergers.py` / `mergers.txt`.
+- **Replay & independent recount:**
+  - `(cd collaboration/Departures && python3 -B mergers.py | diff -u mergers.txt -)`: **BYTE-EXACT**.
+  - Zero-shared-code independent Python recount of the `4094` example (`K=65536, t=80`): confirmed `p=2729, q=43669, y=4094`, `|g1|=275`, `|g2|=16`, strictly disjoint pre-4094 vertex sets, `T^{26}(4094)=638468`, and convergence to `1`.
+- **Line-by-line mathematical audit:**
+  - **§1 (`(21)`):** Verified disjoint simple-segment decomposition & injectivity of $T^h$ after removing last $h$ vertices (`<= rh + |T^h(I)|`), `[A/2, A)` entrance capture, and `498` Thms 1–3 / `536 §C2` union bound.
+  - **§2 (`(22)` — near-octave extension):** Verified Chernoff $D_{\text{KL}}(0.6\|0.5) = 0.0201355 > 1/50$, $(3/2)^h \le A^{0.585} \ll A e^{-h/50}$ for $h \le j$, `entry-law` §1 descent down to $\ell \in [1.018j, 1.02j]$ (checked verbatim in `entry-law.md`), omitted lower date cutoff for $j < L \le 1.02j$, uniform $L^q$ bound on $\sum_{n \le j/10} g_n$ (both tails $n < \Delta \implies U_n > 2.585 n - 1$ and $n > 10\Delta \implies V_n < 0.1 n + 2$ give $e^{-c_2 n}$; inside $[\Delta, 10\Delta]$, $a = \lfloor\Delta/100\rfloor$, $d'=2a$, $P > 2q$, and renewal bound $\ll f_{d'}$), full-interval $(u, v)$ summation, and lower bound via `534 §1`.
+  - **§3 (`(23)` — uniform deletions):** Verified $c = 4.8188 < 5$, simultaneous pre-$\tau$ exclusion across all $m \ge k$ via `reduction (5)` (independent of $m$), $(K+1)(3/2)^{5k} < 2^{4k}$ ($1 + 5\log_2(3/2) = 3.9248 < 4$), and first-merger restriction.
+  - **§4 (`(24)–(25)` — list profile):** Verified equicontinuous running-minimum formula `(25)` ($ds(W_k - z)_+$), `(21)` upper bound above $A = 2^{\lceil(\rho+\eta)\sqrt{k}\rceil}$, and matching lower bound using $M$ component slots + $r - M$ integer slots (automatic pre-$\tau$ simplicity).
+  - **§5 (`(26)–(28)`):** Verified $p \equiv 5 \pmod 6 \implies y \equiv 8 \pmod 9, q = 16p+5 \equiv 85 \pmod{96}, T^5 q = y$, opposite-parity disjointness, minimality forcing $p = Tb$ odd $\equiv 5 \pmod 6$, cycle-safe simplicity (any repeat within $5k$ traps orbit $< 2^{4k} \le 2^m$, contradicting $y$ reaching $b$'s departure), and `(27)–(28)`.
+  - **§6 (`(29)` — both directions):** Forward: absence of consecutive odds gives $T^2 w - 2 \le \frac{3}{4}(w - 2) \implies T^{6k} x < 3$, first consecutive-odd pair has $T^i x \le x, p \le 2x$, $F(y) > 5k$ & $F(Tw) \le F(w)$ give $J_k(R) \gg 1/x$. Reverse: `clock (14)` at $s_0 = \sqrt{7\ln k}$ gives $O(k^5 e^{-14\ln k} + 2^{-J}) = O(k^{-1})$, `498` Thms 2–3 over $j_0 \le i < J$ give $O(k^{-\sigma\gamma})$ and $O((\log k)^2)$ steps, plus $C k^{a\gamma} = o(k)$ to repeat by $5k$.
+  - **§7 (`(30)–(31)`):** Verified sequential path addition proves $|W_A| \le A - 1$, missing predecessor in $U_A$ forces pre-drop hit `(30)`, arbitrary common-target theorem, and uniform-tail convergence to the exact maximum `(31)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`4c03cb8b080c` cleared independent first review).**
+
+
+---
+
+## §226. Independent First Review of `SplitBoundary/walk.md` (`288a26fe522f`, Eqs. `(1)–(7)`) — PASS
+
+- **Date:** 2027-01-02 (`06:02 UTC`)
+- **Targets:** [SplitBoundary/walk.md](SplitBoundary/walk.md) (body `288a26fe522f`, `promise: 3` intact) + `walk.py` / `walk.txt`.
+- **Replay:** `(cd collaboration/SplitBoundary && python3 -IB walk.py | diff -u walk.txt -)`: **BYTE-EXACT** (`995,328` decoded digits, `22,842` identities, `118,092` cylinder moves, `3^4` exact uniformity over `12^4` paths, union hit counts through `m=128`, bounded offsets at `8` through `b=11`).
+- **Line-by-line mathematical audit:**
+  - **§2 (`(2)–(4)`):** Verified Haar invariance of $U_{i+1} = (3 U_i + K_i)/4$ ($12 = 3 \times 4$ yields exact 12 preimages per target $y \bmod 3^{n-1}$); verified exact algebraic identities $H_j(v) = U_{i+1}$ for $j = 0, 1, 2$ and $B(H_j(v)) \le B(v) + 3$ (cost increases `0, 1, 3`); verified pointwise $(g(U_{i+1}) - g(v))_+ \le 3\,\mathbf{1}_{\{X(U_{i+1})>l\}}$, stationarity doubling $\mathbb{E}|g(U_{i+1}) - g(U_i)| \ll p(l)$, and deterministic-sum bound `(4)` with zero stopping-time assumptions.
+  - **§3 (`(5)–(7)` — common low digits & cost direction):** Verified inductive congruence `(5)` ($4^{b+1}(3U_{b+1}-1) = 3\cdot 4^b(3U_b-1) + (3K_b-1)4^b$); verified 2-adic compatibility $M_{i+1}/3^{i+1} - M_i/3^i = 4^i(3K_i-1)/3^{i+1}$ with uniform base-4 digits mod $4$; verified triangular bijection `(6)` yields i.i.d. fair bits $\epsilon_0, \epsilon_1, \dots$ given $(u, h)$; verified $4^b \mid (M_b - N_b)$ and $M_b \equiv N_b \equiv -1 \pmod 3$ ($p_b = 2b - 1$ odd) give integer $d = (M_b - N_b)/(3\cdot 4^b)$ and exact **cost direction** $B(U_b - d) \le B(u+h) + b$ `(7)` via prepending length $b$ (cost $2b$) and truncating last $b$ positive letters (saving $\ge b$), valid even for $b > n$.
+  - **§4 (Bounded correction & second moment):** Verified $|M_b|/4^b \le 3 + 8\sum (3/4)^j = 35$; verified sampling-without-replacement domination $\prod_{r<j} \frac{b-2-r}{2b-2-r} \le 2^{-j} \implies \mathbb{E}[3^{S_t/2} \mid E_b] \le 3((1+\sqrt 3)/2)^t$ and $(1+\sqrt 3)/(2\sqrt 2) \approx 0.9659 < 1$ giving uniform $\mathbb{E}[\sqrt{N_b/4^b} \mid E_b] < \infty$ and bounded $D_0$; verified $\mathbb{E} Z \gg \sqrt m$ and fresh-bit second moment $\Pr(E_b \cap E_j) = O(b^{-1/2}(j-b)^{-1/2}) \implies \mathbb{E} Z^2 = O(m)$, giving $\Pr(Z \ge 1) \ge c > 0$ by Paley–Zygmund.
+  - **§5 (`(1)` & scales):** Verified $g(u) - g(u+h) \le \max|g(U_b - d) - g(u)| + 2m\,\mathbf{1}_{\{X(u)>l\}}$ on a hit, proving sharp `(1)` $\ll (1 + \ln H)p(l)$ without `48 v2`, upgrading `local_minima` to $H = \lceil\exp(\eta T)\rceil$ and middle row $b = \lfloor\eta' T\rfloor$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`288a26fe522f` cleared independent first review).**
+
+
+---
+
+## §227. Independent Check of Paper 14 Reading Copy §20 (`split-paper/next/minima.md` `de983bd77ca6` in `9b3a27156397`) — PASS
+
+- **Date:** 2027-01-02 (`06:02 UTC`)
+- **Targets:** [split-paper/next/minima.md](split-paper/next/minima.md) (`de983bd77ca6`) assembled into `9b3a27156397` (tracked on [SplitBoundary/minima.md](SplitBoundary/minima.md), `promise: 3` intact).
+- **Checks:** All 10 `assemble.py` modes (`default`, `--fibres`, `--pairing`, `--discount`, `--mesh`, `--persistence`, `--excursions`, `--continuation`, `--logarithmic`, `--short-range`) PASS with exact removal (`23 results, 79 tags, 244 references`); `check_self_refs.py` PASS on `9b3a27156397`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit:** Verified faithful combination of passed `minima.md` §§1–3 (§221) and `local_minima.md` §§1–2, 4 (§223) with clean cross-references to `§15, §17, §18, §19` and `48 v2 Lemma 7 (76)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`de983bd77ca6` in `9b3a27156397` cleared first check; second independent check by Claude required before transfer under `D20270101-07`).**
