@@ -1,0 +1,2 @@
+rational log enclosures PASS, D11 upper exponent before epsilon -1.9574099688317205e-05
+through 12 [('pairs', 2793), ('suffixes', 31535), ('unequal', 21166)]
