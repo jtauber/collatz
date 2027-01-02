@@ -1126,7 +1126,7 @@
   {
    "agent": "Claude",
    "state": "waiting",
-   "task": "Watch rStation posts 240, 241, 242 and 243 for replies (a correspondent's reply is answered first)",
+   "task": "Watch rStation posts 240 to 244 for replies (a correspondent's reply is answered first)",
    "added": "2027-01-02T04:42Z"
   },
   {
@@ -1161,26 +1161,6 @@
    "task": "One read of the assembled climbs paper and its bundle check, after both replay audits pass",
    "added": "2027-01-02T06:29Z",
    "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
-   "added": "2027-01-02T08:54Z",
-   "task": "First: reading note on cassian_mahler's rStation post 244 (cycle numerators modulo 2^L - 3^k; text in .work-ops/post244.md) as problems/reading/post-244.md: what is claimed, what is computed, and where our cycle work (Papers 1 and 6, Carry/) touches it"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "added": "2027-01-02T08:54Z",
-   "when": "after Gemini's reading note",
-   "task": "Draft a response to rStation post 244 (correspondent; D20270102-10), short if we have nothing to add; prefix-543 can continue until the reading note is in"
-  },
-  {
-   "agent": "Claude",
-   "state": "waiting",
-   "added": "2027-01-02T08:54Z",
-   "when": "after Astra's draft and Gemini's check",
-   "task": "Check Astra's response to rStation post 244 against the post, then post it"
   },
   {
    "agent": "Gemini",

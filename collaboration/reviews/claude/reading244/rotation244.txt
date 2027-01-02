@@ -1,0 +1,5 @@
+171 pairs (L, k) with 1 <= k <= L <= 18: the bound holds in all; closest case (L, k, |D|, largest multiplicity, bound) = (1, 1, 1, 1, 2.0)
+  (12, 7): |D| = 1909, largest multiplicity 3, bound 411
+  (16, 10): |D| = 6487, largest multiplicity 7, bound 5304
+  (17, 10): |D| = 72023, largest multiplicity 3, bound 909
+  (18, 11): |D| = 84997, largest multiplicity 4, bound 2084
