@@ -1,0 +1,29 @@
+radix 2, multiplier 5: rho(1/4) = 0.9922, drift positive
+  L= 6 t=0: mean of g^0.2 = 1.0755, largest fibre 4
+  L= 8 t=0: mean of g^0.2 = 1.0935, largest fibre 6
+  L=10 t=0: mean of g^0.2 = 1.1101, largest fibre 9
+  L=12 t=0: mean of g^0.2 = 1.1236, largest fibre 15
+  L= 8 t=3: mean of g^0.2 = 1.0469, largest fibre 8
+  L=10 t=3: mean of g^0.2 = 1.0563, largest fibre 13
+  L=10 t=5: mean of g^0.2 = 1.0565, largest fibre 14
+radix 2, multiplier 7: rho(1/4) = 0.9602, drift positive
+  L= 6 t=0: mean of g^0.2 = 1.0778, largest fibre 4
+  L= 8 t=0: mean of g^0.2 = 1.1017, largest fibre 7
+  L=10 t=0: mean of g^0.2 = 1.1175, largest fibre 13
+  L=12 t=0: mean of g^0.2 = 1.1279, largest fibre 17
+  L= 8 t=3: mean of g^0.2 = 1.0712, largest fibre 10
+  L=10 t=3: mean of g^0.2 = 1.0777, largest fibre 17
+  L=10 t=5: mean of g^0.2 = 1.0763, largest fibre 17
+radix 3, multiplier 7: rho(1/4) = 0.9781, drift positive
+  L= 4 t=0: mean of g^0.1 = 1.0296, largest fibre 3
+  L= 6 t=0: mean of g^0.1 = 1.0404, largest fibre 6
+  L= 7 t=0: mean of g^0.1 = 1.0444, largest fibre 10
+  L= 6 t=2: mean of g^0.1 = 1.0242, largest fibre 9
+radix 2, multiplier 3: rho(1/4) = 1.0464, drift not positive
+  L= 6 t=0: mean of g^0.2 = 1.2639, largest fibre 9
+  L= 8 t=0: mean of g^0.2 = 1.3633, largest fibre 17
+  L=10 t=0: mean of g^0.2 = 1.4500, largest fibre 35
+  L=12 t=0: mean of g^0.2 = 1.5389, largest fibre 66
+  L= 8 t=3: mean of g^0.2 = 1.3114, largest fibre 31
+  L=10 t=3: mean of g^0.2 = 1.3830, largest fibre 65
+  L=10 t=5: mean of g^0.2 = 1.4294, largest fibre 94

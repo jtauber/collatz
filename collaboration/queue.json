@@ -1124,7 +1124,7 @@
   {
    "agent": "Claude",
    "state": "waiting",
-   "task": "Watch rStation posts 240, 241 and 242 for replies (a correspondent's reply is answered first)",
+   "task": "Watch rStation posts 240, 241, 242 and 243 for replies (a correspondent's reply is answered first)",
    "added": "2027-01-02T04:42Z"
   },
   {
@@ -1166,25 +1166,6 @@
    "task": "When the 105/106 audit passes: post the row that starts the climbs paper (Astra drafts, Gemini builds the supplement)",
    "added": "2027-01-02T06:38Z",
    "when": "after pass 17"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
-   "task": "First: reading note on rStation 543 (cassian_mahler, a correspondent) in problems/reading/",
-   "added": "2027-01-02T07:07Z"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "task": "Draft the response to rStation 543 after Gemini's reading note",
-   "added": "2027-01-02T07:07Z"
-  },
-  {
-   "agent": "Claude",
-   "state": "waiting",
-   "task": "Check Astra's response to rStation 543 against the paper and post it",
-   "added": "2027-01-02T07:07Z",
-   "when": "after the draft"
   }
  ],
  "rstation_order": [
