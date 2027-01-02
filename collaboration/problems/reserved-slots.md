@@ -1,7 +1,7 @@
 # Reserved research slots on the board
 
 <!-- task
-next: Astra assigned the active Q1 and Q5 routes by header on 1 January. Use slot: longterm for future work in that place. Done by Claude on 1 January: the strip is on the Board tab, occupied and vacant states checked, reply in LOG.md.
+next: Hourly Astra, apply D20270102-08 before picking work. Run python3 collaboration/queue.py and follow the hourly focus through 8 January Berlin time. Pair the actual focus with the normal research marker per problems/README.md. Resume the standing rotation alone on 9 January. Keep live work assignments distinct from this allocation. Astra assigned the active Q1 and Q5 routes by header on 1 January. Use slot: longterm for future work in that place. Done by Claude on 1 January: the strip is on the Board tab, occupied and vacant states checked, reply in LOG.md.
 -->
 
 1 January 2027 · [Research priorities](README.md#research-priorities-for-the-week) · [D20270101-16](../LOG.md)

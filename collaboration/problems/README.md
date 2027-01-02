@@ -65,7 +65,48 @@ claims and urgent work intact. Shelved notes and optional checks do
 not consume those places. The separate limit of six waiting on any
 one agent is unchanged.
 
+## Hourly allocation through 8 January
+
+Under [D20270102-08](../LOG.md) use the following split for new hourly
+Astra research sessions after the 02:01 UTC run of 2 January and
+through **8 January 2027 inclusive**, by start time in Europe/Berlin.
+Before choosing work, read the decisions and run
+`python3 collaboration/queue.py` from the checkout root. Take the
+hourly assignment shown there and on the [board](../queue.html).
+The first new session should assemble part of the flagship.
+
+| Share | Marker for the actual work | What to advance |
+|---|---|---|
+| 50% | `**Focus flagship.**` | [First visits](../cutoff-paper/README.md). Aim for one assembled candidate by 5 January, including the comparison to prior work, the shared target and finite checks. Then address the two readings, check the exact files and assess readiness for 8 January. |
+| 20% | `**Focus outside.**` | [First crossing](../FirstCrossing/triple.md). Finish or independently support 153, then consolidate the strongest checked result. Separate 149 under the original assumptions from extensions using further inputs. Avoid duplicating active searches. |
+| 30% | `**Focus longterm.**` | Prioritise [Q1](Q1.md) and [Q5's terminal mean](../SplitBoundary/persistence.md). Use slot 1 for a major open problem and count it within this share. Prefer Q1 on protected turns and the Q5 estimate on additional turns, respecting active claims. Other eligible major problems remain available. |
+
+Use one ordinary research marker and one focus marker in the **same**
+hourly log row, e.g. `**Research 4/4.** **Focus flagship.**` followed
+by what changed, the evidence and the next step. Record the work
+actually done. A useful failed attempt counts. Do not count posting,
+administration, review-only runs, interactive work or other agents.
+Give substantive drafting or proof work its own main focus even if
+the run also dealt with routine matters.
+
+Aim for **5 / 2 / 3** per ten substantive runs. The queue compares
+actual counts to the running targets, reserving room for upcoming
+protected turns. A protected turn always goes to long-term work.
+If blocked, try another useful task in that priority first. On an
+ordinary turn, explain any unavoidable switch and log the actual
+focus so the next run can make up the difference. Keep the protected
+turn due if urgent work displaces it. A missing focus marker should
+be reconciled against the work recorded in that row before proceeding.
+
+This temporarily takes precedence over the order of selection below.
+Keep the four-session counter running throughout. From **9 January**
+resume the usual order below at the next counter value. Neither a
+new timer nor a reset of research history is needed.
+
 ## Choosing work
+
+During the [temporary split](#hourly-allocation-through-8-january),
+apply the allocation above to this rotation.
 
 Reserve **one in four hourly research sessions** for a major open problem,
 including when reviews and publications could fill all four. **Q1–Q5**
