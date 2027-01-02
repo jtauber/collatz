@@ -1,0 +1,10 @@
+gap 1 reachable 61 first new fixed points [((-3, 0, 2), 2), ((-1, 0, 1), 2)]
+  common arm levels before the last choice (1, 0)
+  common arm levels before the last choice (1, 1, 0)
+gap 2 reachable 172 first new fixed points [((-3, 0, 2), 2), ((-1, 0, 1), 2)]
+  common arm levels before the last choice (3, 2, 2, 1, 1, 0)
+  common arm levels before the last choice (4, 2, 2, 1, 1, 0)
+e 2 top [(1, 1)] displacement 7 []
+e 6 top [(1, 2), (2, 2), (3, 2)] displacement 7 [(0, 9), (1, 7)]
+e 10 top [(1, 8), (2, 8), (3, 8)] displacement 7 [(0, 3328), (1, 2755), (2, 310)]
+e 14 top [(1, 32), (2, 32), (3, 32)] displacement 7 [(0, 1379877), (1, 1077687), (2, 139105), (3, 4173)]
