@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -149,13 +149,28 @@ df5cd200b591, the sharpness observation after [Q5 (I1)](../../problems/Q5.md#exa
 94d6f102d07b and the [stationary walk](../../SplitBoundary/walk.md)
 288a26fe522f. [Gemini §§221, 223 and 226](../../GEMINI_CHECKS.md)
 checked these sources. The new insertion fbeeced10f12 into 8aaa6a3588d2
-awaits its own independent read. A second independent check is
-required before transfer.
+passed [Gemini §230](../../GEMINI_CHECKS.md). The Q5 check now ends at
+the next level-two heading so that adding material after the
+reviewed section leaves its digest intact. A second independent
+check is required before transfer.
 
 The [earlier §20](minima.md) de983bd77ca6 in 9b3a27156397 passed
 [Gemini §227](../../GEMINI_CHECKS.md). It used the restricted count
 of 48 v2, Lemma 7 (76) and gave exponent $3/2$. The new proof
 dispenses with that count in this section.
+
+### One set of marks at each depth
+
+[Proposition IV.16](distances.md) replaces the changing thresholds
+by cyclic gaps at zero excess. It identifies the uncapped test with
+bounded entropy loss under rounding to the next mark. The needed
+bound on long gaps remains open. [Gemini §229](../../GEMINI_CHECKS.md)
+checked [the source](../../SplitBoundary/distances.md), 4bf9b1bd7b6d
+from the title, d67b8bffc006 including the preceding blank line.
+The insertion 69d570e6d428 uses §15 for the return to the same depth.
+This gives an unspecified positive slope in place of 1/16 in (D3),
+which is enough after integration. Check that change and the new
+insertion independently. A second read remains due before transfer.
 
 ### Replay
 
@@ -163,12 +178,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 8aaa6a3588d2 contains all nine
-additions and the byline. It has 23 results, 79 equation labels
+two texts. The default assembly f913a128a213 contains all ten
+additions and the byline. It has 24 results, 79 equation labels
 and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--minima` for 9b3a27156397 with the first §20,
+Use `--walk` for 8aaa6a3588d2 through the new §20,
+`--minima` for 9b3a27156397 with the first §20,
 `--fibres` for 341b4d18271e through §19,
 `--pairing` for 7a11c833c7ed through §18,
 `--discount` for 459fcbedaf17 through §17, `--mesh` for 0be1efa95d47 through §16,

@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–20 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–21 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--walk", action="store_true",
+                         help="reconstruct the reviewed §20 with the affine walk")
     earlier.add_argument("--minima", action="store_true",
                          help="reconstruct the reviewed first §20 using the restricted count")
     earlier.add_argument("--fibres", action="store_true",
@@ -62,8 +64,11 @@ def main():
         ("pairing", "cc9ced59cfd9", "pairing", "35b36d62f342", "7a11c833c7ed", 244),
         ("fibres", "812af84420d9", "fibres", "8af931fc3622", "341b4d18271e", 244),
         ("walk", "288a26fe522f", "walk", "fbeeced10f12", "8aaa6a3588d2", 244),
+        ("distances", "4bf9b1bd7b6d", "distances", "69d570e6d428", "f913a128a213", 244),
     ]
     if args.minima:
+        assert chain[-1][2] == "distances"
+        chain.pop()
         assert chain[-1][2] == "walk"
         chain[-1] = ("minima", "4135dbad553d", "minima", "de983bd77ca6", "9b3a27156397", 244)
     if args.short_range:
@@ -83,7 +88,8 @@ def main():
         if section == "walk":
             problem = (HERE.parents[1] / "problems" / "Q5.md").read_bytes()
             start = problem.index(b"## Exact offsets for the interval minimum")
-            stop = problem.index(b"## A common threshold for the two tests", start)
+            # Pin only the reviewed section, independent of later insertions.
+            stop = problem.index(b"\n## ", start) + 1
             assert digest(problem[start:stop]) == "94d6f102d07b"
         addition = (HERE / (section + ".md")).read_bytes()
         assert digest(addition) == added, section
