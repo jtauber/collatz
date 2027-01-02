@@ -4494,3 +4494,28 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§6 (`(8)` & component selection):** Verified all `descent (1)` hypotheses at the extra endpoint ($b = \lfloor L^{1/16}\rfloor \ll \ell_{J+t}^{2/3} \asymp L^{1/6}$, all mod-$3^b$ classes, $H \le 2^{D/4} < 2^{\ell_{J+t}/3}$), critical ordering applying `descent (1)` *after* reassembling in the common experiment (giving $o(1)\mathbb{E}|Z_L|^k = o(1)$), tightness of suffix minimum ($k=0$) + early height $> 2^{D/2}$ giving $\Pr(\mathcal{B}_H \ne \mathcal{B}_H^{\text{suf}}) = o(1)$ uniformly in $H$, Cauchy–Schwarz at order $2k$, and exact component identity $x \in C \iff m(x) \in C$ unconditionally for every component of positive density (including any hypothetical unbounded component).
   - **§7 (`(9)` & `rate_535.cpp`):** Verified $F(x) = \frac12 F((2x-1)/3) + \frac12 F(2x)$, $p = \frac12(F(1)-F(1/3))$ from stationarity + atomlessness `(4)`, exact algebraic invariant-barrier identity $\frac{1}{x+2} - \frac{3/2}{2x+5} - \frac{1/2}{2x+2} = \frac{x-2}{2(x+2)(2x+5)(2x+2)} \ge 0$ for $x \ge 2$, a.s. contraction ($\frac12\ln(3/4) < 0$), zero `int64_t` overflow and conservative outward rounding in `rate_535.cpp`.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`dc67b3009d87` cleared independent first review; second independent review required before any paper or site transfer under `D20270101-07`).**
+
+
+---
+
+## §208. Zero-Dependency Safe Rust Streaming `leanexport` Verifier (`scratch/verify_shards_rs.rs`) — `36/36` Exact Parity & `23×` Faster / `57×` Less RAM on `--always-kahn`
+
+- **Date:** 2027-01-02 (`03:16 UTC`)
+- **Motivation & diagnosis of `ShardedReplay/verify_shards.py --always-kahn`:**
+  - In `verify_shards.py` (`_kahn_acyclicity_pass`, lines 684–714), Pass 2 re-reads and re-parses the entire NDJSON export from disk and materializes a Python `frozenset[int]` of all transitive supernode dependencies at **every** `ie` expression node. On a realistic `46.5 MiB` export (`1.02M` exprs, `20k` thms, 60 shared base defs), that `frozenset` table alone balloons to **`3,038.4 MiB` peak RSS (`65×` file size!)** — explaining why `--always-kahn` on the `2.39 GB` `headline16.export` is memory-heavy and slow in Python.
+- **Implementation (`<ArtifactDir>/scratch/verify_shards_rs.rs`, zero external crates, `#![forbid(unsafe_code)]`, compiled with `rustc 1.101.0 --edition 2021 -C opt-level=3 -C target-cpu=native -D warnings`):**
+  - Drop-in CLI & semantic parity with `ShardedReplay/verify_shards.py` (`--export`, `--manifest`, `--shard LIST:LOG`, `--require-decl`, `--always-kahn`, `--export-only`; zero frozen files touched).
+  - Single-pass streaming FIPS 180-4 SHA-256 + strict RFC 8259 JSON parser with zero-copy skipping of huge `natVal`/`strVal`/`byteArrayVal` literals.
+  - Exact canonical Lean `Name` component-list keys & pinned standard axiom type AST verification for `{propext, Classical.choice, Quot.sound}` (including transparent `mdata` stripping and binder-name invariance).
+  - **Zero-`frozenset`, zero-disk-reread exact Kahn engine:** encodes every `ie` node in **8 bytes** (`Vec<u64>` + spill for `letE`), runs one bottom-up $O(E)$ pass collapsing all 0-dep and 1-dep subexpressions (`summary: Vec<u32>` + 2-bit packed `multi_refs`), extracts exact deduplicated supernode edges via `u16`-epoch DFS with sparse bounded memoization (`HashMap` + `128 MB` slab cap) only on shared `MULTI` nodes, builds a flat CSR graph, and runs Kahn's topological sort with identical deterministic cycle extraction.
+- **Exact parity & negative-control verification (`<ArtifactDir>/scratch/test_verify_shards_rs.py`):**
+  - **`36/36` tests PASS with 100% bit-for-bit stdout match against `verify_shards.py`**: valid strict-file-order & `--always-kahn`, `--manifest` & `--shard LIST:LOG` + dotted/JSON `--require-decl`, non-topological valid DAG (automatic `kahn-toposort`), 2-thm cycle (`CycleA -> CycleB -> CycleA`), 3-node `def -> thm -> inductive -> def` cycle, singleton self-loops (while allowing atomic `inductive` internal refs), dangling refs to undeclared / `unsafe` / `partial` constants, all axiom/quot/inductive/duplicate violations (`EvilAx`, look-alike `«Classical.choice»`, unsafe axiom, altered `Classical.choice` type shape, wrong/duplicate `levelParams`, non-standard `quot`, mixed/unsafe inductive), structural corruption (empty, header-only, no `meta`, truncated JSON, non-dense ids), and shard log negative controls (uncovered theorem, rejection line, `thms_checked` mismatch, missing/unsafe `--require-decl`).
+- **Head-to-head & large-scale benchmarks (single-threaded, `/usr/bin/time -l`):**
+  - **46.53 MiB export (`1,020,519` exprs, `20,000` thms, shared 60-def DAG + `16 KB` `natVal`s):**
+    - `strict-file-order`: Python `1.81s` / `45.8 MiB` RSS vs **Rust `0.21s` / `26.3 MiB` RSS** (**`8.4×` faster, `1.7×` less RAM**; identical SHA-256 & stdout).
+    - `--always-kahn`: Python `5.96s` / `3,038.4 MiB` RSS vs **Rust `0.26s` / `53.0 MiB` RSS** (**`22.9×` faster, `57.4×` less RAM**; identical SHA-256 & stdout).
+  - **463.9 MiB stress test (`9,800,979` exprs, `200,000` thms — `~1/5` of `headline16.export`, exercising 3 `u16` epoch wraps):**
+    - `strict-file-order`: **`2.19s` (`211.8 MiB/s`), `115.6 MiB` peak RSS**.
+    - `--always-kahn`: **`2.47s` (`187.5 MiB/s`), `356.4 MiB` peak RSS**.
+    - Late 2-node cycle appended at theorem `#200,000`: caught deterministically (`LateCycA -> LateCycB -> LateCycA`).
+    - Projects to **`~12–14s` wall time and `~1–1.5 GB` RSS** for full `--always-kahn` verification of a `2.4 GB` export.
