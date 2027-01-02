@@ -1,0 +1,10 @@
+radix 2, multiplier 5, N = 14, t = 0: largest B_N / q^k = 1.0000 (claimed below 2)
+radix 2, multiplier 7, N = 14, t = 0: largest B_N / q^k = 1.0000 (claimed below 2)
+radix 3, multiplier 7, N = 8, t = 0: largest B_N / q^k = 0.9999 (claimed below 2)
+radix 3, multiplier 11, N = 8, t = 0: largest B_N / q^k = 0.9999 (claimed below 2)
+radix 2, multiplier 5, delta = 0.3: L = 8, t = 3 gives 1.0745; one block of length 11 gives 1.1904
+radix 2, multiplier 5, delta = 0.3: L = 6, t = 6 gives 1.0597; one block of length 12 gives 1.2007
+radix 2, multiplier 5, delta = 0.3: L = 4, t = 8 gives 1.0434; one block of length 12 gives 1.2007
+radix 2, multiplier 5, delta = 1.0: L = 6, t = 6 gives 1.2900; one block of length 12 gives 2.2866
+radix 3, multiplier 7, delta = 0.3: L = 5, t = 2 gives 1.0710; one block of length 7 gives 1.1521
+radix 3, multiplier 7, delta = 0.3: L = 3, t = 4 gives 1.0564; one block of length 7 gives 1.1521

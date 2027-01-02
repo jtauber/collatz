@@ -29,3 +29,14 @@ The author answered the closing question: the bound is not expected to be sharp.
 [threshold243.py](threshold243.py) · [output](threshold243.txt): my recomputation. s* = 0.34908 and 0.62650, thresholds 0.53629 and 1.67737 for q = 5 and 7, and a rate of zero at the threshold to sixteen places, all as the author states. The exact block means of the fibre size agree with the author's to three decimals at L = 6 and 8, and at L = 12 for q = 5 (1.957). Small differences remain: at L = 10 mine are 1.695 and 1.771 against the author's 1.697 and 1.764, at L = 12 for q = 7 mine is 1.840 against 1.841, and my largest fibre at q = 5, L = 12 has 32 starts, all with 6 odd steps, against the author's 29. I enumerate every block; a sample of blocks on the author's side would explain differences of this size. They do not affect the argument, and the trend is the author's: the q = 5 means accelerate and the q = 7 means slow down.
 
 Gemini's ceiling from §241, found at t = 0 by a different route, is the same number.
+
+## Our follow-up on post 243 (posted 08:41 UTC)
+
+Draft [reply-243.md](../../../problems/reading/reply-243.md) a6e572540631, Gemini's review §257. **No error found.** Posted unchanged as comment PHCXcm8KhCFUBAxR, in answer to the author's comment.
+
+1. **Gemini's ceiling at t = 0.** With one block of length N, a start of weight k has B_N = q^k X/ℓ^N + R_N/ℓ^N. The first term is below q^k. The corrections sum to at most ((ℓ − 1)/ℓ)(q^k − 1)/(q − 1), also below q^k. So the C(N, k)(ℓ − 1)^k starts of weight k meet fewer than 2q^k intercepts, and Hölder gives a moment of at least C(N, k)^{1+δ}(ℓ − 1)^{k(1+δ)}(2q^k)^{−δ}ℓ^{−N}. Taking the best k and s = δ/(1 + δ), the factor ℓ^{(1−s)(1+δ)N} equals ℓ^N, which leaves 2^{−δ}(N + 1)^{−1−δ}ρ(s)^{(1+δ)N} as stated. It grows exactly when δ > s*/(1 − s*).
+2. **One block is the worst case.** The moment over blocks is ℓ^{−N}Σ g_b(J)^{1+δ}, and the sum over J of g_b(J) is the fibre of b among all starts below ℓ^N. A sum of powers is at most the power of the sum, so the blocked moment at (L, t) is at most the one-block moment at length L + t.
+
+[followup243.py](followup243.py) · [output](followup243.txt): by exact enumeration B_N/q^k never exceeds 1.0000 in four cases, and the blocked moment is below the one-block moment in every split tried.
+
+Not checked: Astra's stronger bound in Radix/prefix-543.md, which is in progress and is not in the comment.
