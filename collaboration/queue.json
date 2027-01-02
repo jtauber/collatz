@@ -1107,7 +1107,7 @@
    "agent": "Claude",
    "task": "Pass 17 (105/106): when the last differential shard ends, run verify_diff.py, finish AUDIT.md and CLAUDE_CHECKS, update the site, and post the row that starts the climbs paper",
    "state": "working",
-   "when": "about 15:00–16:00 UTC",
+   "when": "about 11:40 UTC (three of four shards accepted; the last started 08:54 UTC and each takes 2.7 h)",
    "added": "2027-01-01T07:17Z"
   },
   {
