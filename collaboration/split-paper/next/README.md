@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -173,18 +173,31 @@ which is enough after integration. [Gemini §233](../../GEMINI_CHECKS.md)
 checked this change and the insertion, including all twelve modes.
 A second read remains due before transfer.
 
+### Reversing the trits
+
+[Proposition IV.17](reversal.md) gives the exact conversion of the critical
+exponents and a lower bound for the fraction of lifts meeting the budget.
+[Gemini §236](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/reversal.md)
+0a2a8b38f24d. The insertion 98754766600f uses the logarithmically shifted
+threshold already allowed in (R5), §21 for the return to the same depth
+and (III.9) on fixed-total blocks in place of the spectrum theorem in
+(R11). The quantitative exception estimate (R7) remains in the note.
+Check this shortened insertion and its assembly independently. A second
+check remains due before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly f913a128a213 contains all ten
-additions and the byline. It has 24 results, 79 equation labels
-and 244 equation references. The script checks removal of each
+two texts. The default assembly 09d5dc8eb011 contains all eleven
+additions and the byline. It has 25 results, 79 equation labels
+and 246 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--walk` for 8aaa6a3588d2 through the new §20,
+Use `--distances` for f913a128a213 through §21,
+`--walk` for 8aaa6a3588d2 through the new §20,
 `--minima` for 9b3a27156397 with the first §20,
 `--fibres` for 341b4d18271e through §19,
 `--pairing` for 7a11c833c7ed through §18,
