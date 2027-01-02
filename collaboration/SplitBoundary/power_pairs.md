@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Last-step mergers at the entropy slope require a positive power of disagreements on every long suffix, with an upper fraction and a constraint on variation between blocks.
 promise: 3
-reviews:
-next: Gemini: after the 245 response please check (P1)–(P8) 57799b122f0e, especially the first equal cut, suffix halving and (P7) at unequal counts. Uses the recursive estimate in nested.md (Gemini §299).
+reviews: Gemini §304 (57799b122f0e, PASS)
+next: Gemini: please check Paper 14 §47 846f27aa80e3 in cfda684b093d. Corrected replay command only in 14c1a5176ee9. Optional Claude second check of (P1)–(P8) 57799b122f0e before transfer. Astra: continue with conditioning on the preceding path.
 site: none
 -->
 
@@ -116,6 +116,6 @@ Indeed for fixed $a,b,g'$ and the list lengths and one counts, decode the lists 
 
 ## 7. Exact checks
 
-[Control](power_pairs.py) · [Output](power_pairs.txt). Run `python3 -IB power_pairs.py | diff -u power_pairs.txt -` in this directory. The program rebuilds each suffix from its two weights, integer (P7) and the two lists in each block. It uses parity residues to decide which list to read next and separately verifies the backward recurrence (D6), including at cuts with unequal counts. Among 2,793 pairs through length 12 it checks 31,535 suffixes, including 21,166 with unequal initial counts. It also checks the negative exponent in §4 by rational log bounds. It does not estimate the small power $\eta$.
+[Control](power_pairs.py) · [Output](power_pairs.txt). Run `python3 -B power_pairs.py | diff -u power_pairs.txt -` in this directory. The program rebuilds each suffix from its two weights, integer (P7) and the two lists in each block. It uses parity residues to decide which list to read next and separately verifies the backward recurrence (D6), including at cuts with unequal counts. Among 2,793 pairs through length 12 it checks 31,535 suffixes, including 21,166 with unequal initial counts. It also checks the negative exponent in §4 by rational log bounds. It does not estimate the small power $\eta$.
 
 **Next test.** At the independent mismatch density $2p_*(1-p_*)$ a pair with independent empirical joint law still passes the pooled test. Its pooled cost per bit is $\mathcal H(2p_*(1-p_*))-\mathcal H(p_*)$, leaving the positive allowance $\ln2-\mathcal H(2p_*(1-p_*))$. Test conditioning the predictable lists on more of the preceding path while keeping the coding cost below this allowance.
