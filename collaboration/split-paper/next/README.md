@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -78,9 +78,33 @@ than the separate bounded means needed in §15. It allows much wider
 gaps than §14 when only the coefficients are sought. The hypothesis
 at the selected dates remains open.
 
-The two new sections 6f66e7128537 and 077ab2c6fcc1 and their
-insertion into 0be1efa95d47 await independent reading. No transfer
-to a release before both checks.
+[Gemini §201](../../GEMINI_CHECKS.md) checked both new sections
+6f66e7128537 and 077ab2c6fcc1, including the depth-$j+1$ detail,
+and their insertion into 0be1efa95d47. All six assemblies replayed.
+A second independent reading is still required before release.
+
+### A cap on the two costs
+
+[Proposition IV.12](discount.md) uses [the signed comparison](../../SplitBoundary/discount.md)
+6fc9b8ca8593, independently checked in [Gemini §203](../../GEMINI_CHECKS.md).
+It keeps the powers through order one, including the fractional moment
+needed at the endpoint. At any discount strictly below one half a
+uniform capped gap is equivalent to bounded means in §15. At one half
+even a gap of smaller order than the logarithm of the cap suffices
+for the coefficients with larger errors. The test itself is open.
+The abstract sharpness example does not model a failure for the
+actual costs.
+
+The section 87dc5ef386d8 and its insertion into 459fcbedaf17 await independent
+reading. No transfer to a release before both checks.
+
+[Extended check](../../SplitBoundary/discount20.txt). Run
+`python3 -IB collaboration/SplitBoundary/discount.py --depth20`
+for both histograms through half-length ten and the dyadic condition
+(12) of the source through depth twenty. This uses
+[Gemini’s count table](../../SplitBoundary/counts_17_20.txt) 49be1469423e.
+The default command still reproduces [the original transcript](../../SplitBoundary/discount.txt).
+These computations are separate from the proof.
 
 ### Replay
 
@@ -88,12 +112,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 0be1efa95d47 contains all five
-additions and the byline. It has 19 results, 79 equation labels
-and 237 equation references. The script checks removal of each
+two texts. The default assembly 459fcbedaf17 contains all six
+additions and the byline. It has 20 results, 79 equation labels
+and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--persistence` for de72419288ff through §15, or
+Use `--mesh` for 0be1efa95d47 through §16,
+`--persistence` for de72419288ff through §15, or
 `--excursions` for the §14 reading copy fc6382a3a5d8.
 
 To reproduce the earlier reviewed texts without the byline, use
