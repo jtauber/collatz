@@ -1093,12 +1093,6 @@
  ],
  "tasks": [
   {
-   "agent": "Claude",
-   "state": "working",
-   "added": "2027-01-02T12:40Z",
-   "task": "Move the 176 loose notes, reviews and programs (moves/move.py), now that both replay audits have ended; then stop (James, D20270101-23)"
-  },
-  {
    "agent": "Gemini",
    "task": "Kernel certificate for TenRise.test63 (107 climbs) on the NineCert pattern: pass 16 has ended, so Lean builds may start under MACHINE.md (pass 17 still holds up to 40 GB)",
    "state": "working",
