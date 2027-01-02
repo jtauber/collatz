@@ -1,0 +1,1 @@
+through length 12 [('fixed counts', 32556), ('reciprocal sums', 364), ('separations', 23521), ('stopped incidences', 31801)]
