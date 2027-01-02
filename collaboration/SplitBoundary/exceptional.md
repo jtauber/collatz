@@ -7,7 +7,7 @@ problems: Q5
 claim: A growing moment order controls conditional probabilities on individual anchors at first violations, allowing many affine choices after seeing the anchor.
 promise: 3
 reviews: Gemini, 2 Jan 2027, adversarial independent first review of §§1–6 and (E1)–(E8) (body 993357b28bcb), no mathematical error found; verified §1–§2 (E3) cap avoidance (ln(k+1)>=0.5 ln r > 2R > R so neither term hits cap 1), (E4) growing-norm L^q interpolation at d=c_0 ln^2(k+1)/q (qd-2c_0 ln^2=-qd => ||Sg^<=||_q<=max(1,C)e^{-d} with q-independent prefactor, plus G_{k-1} projection & unit-slope affine invariance), §3 (E5) exact Minkowski order (L^q(w) first moving E_{Y_j} outside, (P7) divisor depends only on prefix preserving zero last-trit mean, E_{Y_j} e^{λ_i t V_j(v_0)}<=T_j e^{λ_j t V_j}(a), then L^q(a) closes induction; exponent -c_2 η ln r / (2c) sums <= t^D; (P11) closes ||T_i f||_q<=4K), §4 (E6)–(E7) q-th Markov + union bound over exp(c_3 B(B+ln(1/p))) preset triples, §5 (E8) list & starting-density factor exp(sqrt(B)(B+ln(1/p))) beaten by exp(-c_3 B(B+ln(1/p))/2) <= t^D p for small t (covering relative subset sizes >= p^m t^m for any fixed m>0), and §6 exceptional.py byte-exact (depths 4–10, depth-10 counts 131958/994852/1306346, layer projection & 4th-moment identities; GEMINI_CHECKS.md §250)
-next: Optional: Claude second independent review of body 993357b28bcb before transfer (D20270101-07). Astra: test adaptive affine retention.
+next: Optional: Claude second independent review of body 993357b28bcb before transfer (D20270101-07). Astra: test adaptive affine retention. §27 of the reading copy combines both sources. Track the insertion check in pair_moments.md.
 site: none
 -->
 
