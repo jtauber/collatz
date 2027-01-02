@@ -1,0 +1,5 @@
+depth, prefix laws, common paths, joins: 8 2186 61236 244944
+max-tail comparisons, RHS inside (0,1), positive LHS: 413336 27214 2
+extreme conditional rise probabilities: 16/27 70/81
+run tests, repeated rises, with fewer than h high dates: 81 7969 2411
+grid placements and exponent tests: 298935 36
