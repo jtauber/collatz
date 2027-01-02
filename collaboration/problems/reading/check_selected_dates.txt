@@ -1,0 +1,4 @@
+p q K tests separate_strictly_better positive_bounds
+12 19 3 4620 1226 2616
+41 65 4 4620 764 1693
+53 84 5 4620 853 1303
