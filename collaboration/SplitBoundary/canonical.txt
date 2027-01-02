@@ -1,0 +1,7 @@
+rational mass identities through 7 at p = 3/5
+canonical pairs and checks [('coefficient', 1974), ('paired', 10408), ('prefix', 133242), ('suffix', 216)]
+critical mass agrees with histograms through 7
+scale 1 max full fractional loss on aligned blocks 0.116426644 start 1
+scale 2 max full fractional loss on aligned blocks 0.172257967 start 2
+scale 4 max full fractional loss on aligned blocks 0.199249593 start 4
+scale 8 max full fractional loss on aligned blocks 0.210279742 start 8
