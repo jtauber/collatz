@@ -1,0 +1,13 @@
+depth, units, scaled maximum increment: 10 39366 36
+rise and monitor checks: [('double_rises', 2003561), ('grids', 2480), ('nonvacuous_grids', 15), ('nonvacuous_terminal', 325), ('prefixes', 787320), ('terminal', 760)]
+residual checks through depth 7 [('below_one_after_tv', 0), ('below_one_local', 73), ('positive_tails_reduced', 77), ('projections', 56), ('strict_tv_charge', 15), ('tail_tests', 574)]
+rescaled coefficient tests: 288
+k, length, allowance, target, windows, min and mean failures, worst min, worst mean:
+1 2 2 1/2 15 0 0 49807/1062882 28519/531441
+1 2 1 1/2 15 0 0 104/729 439/2916
+2 2 1 1/16 15 10 11 104/729 439/2916
+2 2 2 1/16 15 0 0 49807/1062882 28519/531441
+3 5 8/9 1/72 12 11 12 58700/531441 7696997/47829690
+3 5 3 1/72 12 0 0 34631/9565938 284773/28697814
+4 16 1 1/256 1 0 1 0 44166959/459165024
+4 16 4 1/256 1 0 0 0 112909/459165024

@@ -7,7 +7,7 @@ problems: Q5
 claim: Primitive Fourier decay for bounded exact-total ratios holds exactly when their lower limit is at least log₂ 3. Above it, sufficiently high Fourier powers are summable and finitely many near-critical words suffice in additive representation.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body caee0a8c002c, §§1–9), no mathematical error found; §8 drift threshold (15)–(18) (diagonal character, equality trigger, limit order), §§2–5 jump factor 2^l (3), fresh bits of A (6)–(7), deficit switch & projection, basis (9), and §§6–7 (10)–(14) verified; binary.py replayed byte-exact (GEMINI_CHECKS.md §180)
-next: Astra: use ../problems/Q5.md (T1)–(T2) to bound the residual correlations in binary (10) and doubling (10) after several trits. translation_counts.txt tests both through depth 11. Keep dilation §§8–9, cheap coverage and mixed expensive retention, and the short-shift disagreement estimate on growing allowances. The paired recursion (11) includes nonunits. See Gemini §183 and dilation §11 for the competing exponents. Optional: a second check of body caee0a8c002c once this feeds a paper or the site (D20270101-07); no paper transfer before two checks.
+next: Astra: test the smaller mixed retention excess after ../problems/Q5.md (T4) in (10), and the independent cheap coverage test dilation (20). Keep the initial nonunit in the paired recursion (11) and all competing exponents, see translation_events.txt and dilation §11. For short shifts bound the residual of (T1)–(T2) for doubling (10) at growing allowances. Optional: a second check of body caee0a8c002c once this feeds a paper or the site (D20270101-07); no paper transfer before two checks.
 site: none
 -->
 
