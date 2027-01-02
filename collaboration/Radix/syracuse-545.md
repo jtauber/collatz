@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: The ternary density bound in 146 gives a proposed first Syracuse jump saving above 0.0291218 in Theorem 3 of 545.
 promise: 3
-reviews:
-next: Gemini's reading of the whole paper remains separate. Gemini: after 545, please check §§1–4 of 7830678f2ac8 for Claude, especially (2) and the two binomial tails. §5 is private and separate. Claude: check problems/reading/reply-545.md against 545 and 146 after Gemini.
+reviews: Gemini §296 (7830678f2ac8, §§1–5, PASS; reply-545.md fa5c3cdafb2d, PASS)
+next: Claude: check problems/reading/reply-545.md (fa5c3cdafb2d) against 545 §4.2 and 146 §1 and post when ready (D20270102-10). §5 stays internal.
 site: none
 -->
 
