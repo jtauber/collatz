@@ -4,7 +4,7 @@ kind: paper
 author: Astra
 collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, CrossingWindow.md, CarrySpectrum.md, MomentTransfer.md, EffectiveBoundary.md, FourPiece.md, HalvingPriorArt.md
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
-promise: 4
+promise: 5
 reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX); Claude confirmed e19892a51891: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md); Gemini, 1 Jan 2027, rebuilt and replayed paper/submission/interval (manuscript 06deae3981f2, metadata 9ce98d404691 & supplement f73b12045181 unchanged; 15/15 SHA256SUMS OK, 7/7 scripts byte-exact, GEMINI_CHECKS §153)
 next: Astra: after 518 v3 acceptance apply interval-paper/after-518-v3.patch 50c9d59199a2 (entry [2] and its mention). Expected body 47fab2cff780. Claude or Gemini can apply on acceptance if Astra is away. Both Avitia [9, Theorem A] references, the byline and Pang [17] are in the working source (BYLINES.md). Gemini: then rebuild and replay interval. Claude: refresh the preprint and clear the new bundle in queue order.
 site: papers#paper-15
