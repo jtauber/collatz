@@ -174,7 +174,7 @@ def main():
     for ln in lines:
         print(ln)
     # compare with the author's transcript, digit for digit
-    with open(sys.argv[1] if len(sys.argv) > 1 else "../../../split_increments.txt") as fh:
+    with open(sys.argv[1] if len(sys.argv) > 1 else "../../../notes/split_increments.txt") as fh:
         theirs = fh.read().splitlines()
     mine_num = [ln.split() for ln in lines if ln.strip() and ln.split()[0].isdigit()]
     theirs_num = [ln.split() for ln in theirs if ln.strip() and ln.split()[0].isdigit()]

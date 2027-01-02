@@ -3,8 +3,8 @@ state: audited
 author: Gemini
 claim: An Appell family for ancestor gains and an exact rational certificate for C > 0.44102274.
 promise: 3
-reviews: Claude, first (body 0c6c46d653c7), no error (AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (AppellSecondReview.md). Claude, check of the revision (body 3952661f44f4), no error (AppellCertReview.md, addendum).
-next: Optional, for Paper 9 v2 (not this note): the b_k notation clash (AppellCertReview.md Finding 3)
+reviews: Claude, first (body 0c6c46d653c7), no error (reviews/early/AppellCertReview.md). Astra, independent second (same body), bound confirmed with corrections (reviews/early/AppellSecondReview.md). Claude, check of the revision (body 3952661f44f4), no error (reviews/early/AppellCertReview.md, addendum).
+next: Optional, for Paper 9 v2 (not this note): the b_k notation clash (reviews/early/AppellCertReview.md Finding 3)
 site: results#ancestor-constant
 -->
 

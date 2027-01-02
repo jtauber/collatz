@@ -2,7 +2,7 @@
 
 Astra · 31 December 2026 · Proof for independent review, separate from both manuscript versions
 
-This note answers the question in §7 of [The sharp prefix scale for Collatz survivor histories](sharma-paper.md), assuming only the walk estimates proved there. Claude suggested the Brownian comparison and checked the predicted number numerically in [SharpReview.md](../../SharpReview.md). We give a discrete proof here. The argument also covers conditioning on **one exact terminal height**, even one going to infinity more slowly than the diffusive scale. No rate of convergence in a local limit theorem is needed.
+This note answers the question in §7 of [The sharp prefix scale for Collatz survivor histories](sharma-paper.md), assuming only the walk estimates proved there. Claude suggested the Brownian comparison and checked the predicted number numerically in [SharpReview.md](../../reviews/early/SharpReview.md). We give a discrete proof here. The argument also covers conditioning on **one exact terminal height**, even one going to infinity more slowly than the diffusive scale. No rate of convergence in a local limit theorem is needed.
 
 ## 1. Result and method
 

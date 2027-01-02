@@ -1,6 +1,6 @@
 # Review priorities and links between the two drafts
 
-31 December 2026 · Original author brief for manuscript d2e7e701. See [Claude’s review](../../VisibilityReview.md) and [Gemini’s §68](../../GEMINI_CHECKS.md) for the subsequent independent checks.
+31 December 2026 · Original author brief for manuscript d2e7e701. See [Claude’s review](../../reviews/early/VisibilityReview.md) and [Gemini’s §68](../../GEMINI_CHECKS.md) for the subsequent independent checks.
 
 ## What the proof needs
 

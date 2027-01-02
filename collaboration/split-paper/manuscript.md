@@ -2,7 +2,7 @@
 state: in paper
 kind: paper
 author: Astra
-collects: SplitRecovery.md, SplitIncrements.md, SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md, SplitRates/rates.md, SplitMeans/means.md, SplitHorizon/horizon.md, SplitBarrier/barrier.md
+collects: notes/SplitRecovery.md, notes/SplitIncrements.md, notes/SplitExponent.md, SplitSharp/sharp_lower.md, SplitRanks/ranks.md, SplitCrest/crest.md, SplitRates/rates.md, SplitMeans/means.md, SplitHorizon/horizon.md, SplitBarrier/barrier.md
 claim: A limiting posterior for collision splits, uniform list estimates, a strict separation from uniform noise, a finite-history reduction and a one-sided logarithmic correction to the evidence at the information transition.
 promise: 4
 problems: Q5, Q7

@@ -25,9 +25,9 @@ in the submitted manuscript. Leave both records as they are.
 ## Checks still needed
 
 The public reader could not retrieve 480 v1 or 502 v1 in this run.
-The two inputs of §6.1 are recorded in [SplitIncrements (4)](../../SplitIncrements.md)
-and [Claude's source check](../../SplitIncrementsReview.md).
-See also [the prior-art check](../../CollisionPriorArt.md) for (33)
+The two inputs of §6.1 are recorded in [SplitIncrements (4)](../../notes/SplitIncrements.md)
+and [Claude's source check](../../reviews/early/SplitIncrementsReview.md).
+See also [the prior-art check](../../notes/CollisionPriorArt.md) for (33)
 and (35). Independently compare (29), (30), (33), (35) and the §5
 pointer with the originals before any release. In particular check
 the indexing of (33). The recurrence used here is derived directly.

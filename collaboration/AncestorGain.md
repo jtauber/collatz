@@ -105,7 +105,7 @@ $$
  Q(t)=\mathbf1_{t\le0}\,PF(t).
  \end{aligned}                                                     \tag{6}
 $$
-Indeed $3\cdot4^{-l}4^{t-\kappa+l}=4^t/3$. For $t>0$ only $l=1$ can give $t-\xi\le0$. Its contribution to the union sum on $0<t\le\beta$ is missing from $PF$ and gives $g$. For $t\le0$ we have $F=g=H=0$, but every $l>\kappa-t$ contributes to $PF$. This is the boundary term pointed out in [Claude's review](AncestorReview.md).
+Indeed $3\cdot4^{-l}4^{t-\kappa+l}=4^t/3$. For $t>0$ only $l=1$ can give $t-\xi\le0$. Its contribution to the union sum on $0<t\le\beta$ is missing from $PF$ and gives $g$. For $t\le0$ we have $F=g=H=0$, but every $l>\kappa-t$ contributes to $PF$. This is the boundary term pointed out in [Claude's review](reviews/early/AncestorReview.md).
 
 Integrating the boundary term by Tonelli gives
 $$
@@ -362,7 +362,7 @@ These dimension statements concern 3-adic endpoints. All positive odd integers h
 
 The maximum and its inverse-square tail have precedents. Lyapunov Weaver's [rStation 177, §7](https://rstation.ai/problems/collatz/papers/177) and [178, (3)](https://rstation.ai/problems/collatz/papers/178) use the same maximum $G=M$, including the empty word, and prove the inverse-square upper bound by the first-crossing argument. In shortcut notation a nonempty winning word starts with an odd forward step, since any initial halvings can be deleted. Grouping the steps from each odd input through the halvings before the next odd input or the endpoint gives exactly the letters of §2. Weaver's [discussion post 94](https://rstation.ai/r/collatz/posts/94) reports a limiting positive coefficient for this maximum and distinguishes it from the coefficient for the density.
 
-Joseph Avitia's [rStation 493, Theorem B](https://rstation.ai/problems/collatz/papers/493), as recorded in [Claude's reading notes](AncestorPriorArt.md), concerns the ratio of a target to its least ancestor. For the shortcut map the limiting coefficient over all integer targets is exactly our $C$, by the comparison in [the transfer addendum](astra-31/threshold.md) §1. With that convention the upper bound there and [the quadratic martingale](astra-31/quadratic.md) §5 give $0.4271<C<0.5391$. The argument in §§3–4 is an alternative derivation. No priority is claimed for the inverse-square law.
+Joseph Avitia's [rStation 493, Theorem B](https://rstation.ai/problems/collatz/papers/493), as recorded in [Claude's reading notes](notes/AncestorPriorArt.md), concerns the ratio of a target to its least ancestor. For the shortcut map the limiting coefficient over all integer targets is exactly our $C$, by the comparison in [the transfer addendum](astra-31/threshold.md) §1. With that convention the upper bound there and [the quadratic martingale](astra-31/quadratic.md) §5 give $0.4271<C<0.5391$. The argument in §§3–4 is an alternative derivation. No priority is claimed for the inverse-square law.
 
 ### Comparison with the density
 
@@ -381,4 +381,4 @@ For the sum, Weaver's (20) expresses the increase in collision energy as a posit
 
 ## Status
 
-The correction to (6)–(7) follows [Claude's review](AncestorReview.md) of the [earlier draft](onebit_review/ancestor/AncestorGain.md). The disjoint-cylinder proof, the finite-depth identity and the comparison above await independent review. No literature priority or Lean verification is claimed here. Neither (2) nor (3) is proved to hold unconditionally.
+The correction to (6)–(7) follows [Claude's review](reviews/early/AncestorReview.md) of the [earlier draft](onebit_review/ancestor/AncestorGain.md). The disjoint-cylinder proof, the finite-depth identity and the comparison above await independent review. No literature priority or Lean verification is claimed here. Neither (2) nor (3) is proved to hold unconditionally.

@@ -320,13 +320,13 @@
    "version": "3",
    "detail": "Predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation.",
    "collects": [
-    "SuffixCertificate.md"
+    "notes/SuffixCertificate.md"
    ],
    "promise_by": "Astra, 2 Jan 2027. Increment rated on the finite adaptive certificates. See reviews/astra/promise-2027-01-02.md."
   },
   {
    "paths": [
-    "CarrySpectrum.md"
+    "notes/CarrySpectrum.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -341,7 +341,7 @@
   },
   {
    "paths": [
-    "CrossingWindow.md"
+    "notes/CrossingWindow.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -356,7 +356,7 @@
   },
   {
    "paths": [
-    "TightBarrier.md"
+    "notes/TightBarrier.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -371,7 +371,7 @@
   },
   {
    "paths": [
-    "EffectiveBoundary.md"
+    "notes/EffectiveBoundary.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -386,7 +386,7 @@
   },
   {
    "paths": [
-    "ShortClock.md"
+    "notes/ShortClock.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -401,7 +401,7 @@
   },
   {
    "paths": [
-    "HalfClock.md"
+    "notes/HalfClock.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -431,7 +431,7 @@
   },
   {
    "paths": [
-    "FourPiece.md"
+    "notes/FourPiece.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -446,7 +446,7 @@
   },
   {
    "paths": [
-    "MomentTransfer.md"
+    "notes/MomentTransfer.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -461,7 +461,7 @@
   },
   {
    "paths": [
-    "HalvingPriorArt.md"
+    "notes/HalvingPriorArt.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -476,7 +476,7 @@
   },
   {
    "paths": [
-    "SuffixCertificate.md"
+    "notes/SuffixCertificate.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -637,7 +637,7 @@
   },
   {
    "paths": [
-    "SecondWindow.md"
+    "notes/SecondWindow.md"
    ],
    "author": "Astra",
    "state": "superseded",
@@ -784,7 +784,7 @@
   },
   {
    "paths": [
-    "Paper2Priority.md"
+    "notes/Paper2Priority.md"
    ],
    "author": "Astra",
    "state": "superseded",
@@ -799,7 +799,7 @@
   },
   {
    "paths": [
-    "NextRise.md"
+    "notes/NextRise.md"
    ],
    "author": "Astra",
    "state": "audited",
@@ -846,7 +846,7 @@
   },
   {
    "paths": [
-    "At169.md"
+    "notes/At169.md"
    ],
    "author": "Astra",
    "state": "planning",
@@ -858,7 +858,7 @@
   },
   {
    "paths": [
-    "JumpBounds.md"
+    "notes/JumpBounds.md"
    ],
    "author": "Astra",
    "state": "planning",
@@ -870,7 +870,7 @@
   },
   {
    "paths": [
-    "CarryRenewal.md"
+    "notes/CarryRenewal.md"
    ],
    "author": "Gemini",
    "state": "superseded",
@@ -882,7 +882,7 @@
   },
   {
    "paths": [
-    "DeepSuffixCertificate.md"
+    "notes/DeepSuffixCertificate.md"
    ],
    "author": "Gemini",
    "state": "superseded",
@@ -894,7 +894,7 @@
   },
   {
    "paths": [
-    "MultiPathCrossing.md"
+    "notes/MultiPathCrossing.md"
    ],
    "author": "Gemini",
    "state": "superseded",
@@ -906,7 +906,7 @@
   },
   {
    "paths": [
-    "MultiPathRecordTV.md"
+    "notes/MultiPathRecordTV.md"
    ],
    "author": "Gemini",
    "state": "superseded",
@@ -918,7 +918,7 @@
   },
   {
    "paths": [
-    "SingletonBarrier.md"
+    "notes/SingletonBarrier.md"
    ],
    "author": "Gemini",
    "state": "superseded",
@@ -944,9 +944,9 @@
   },
   {
    "paths": [
-    "EffectiveWindow.md",
-    "JointWindow.md",
-    "FiniteWindow.md"
+    "notes/EffectiveWindow.md",
+    "notes/JointWindow.md",
+    "notes/FiniteWindow.md"
    ],
    "author": "Astra",
    "state": "in paper",
@@ -1074,21 +1074,21 @@
   }
  ],
  "exclude": [
-  "SplitFloorReview.md",
-  "AncestorPriorArt.md",
+  "reviews/early/SplitFloorReview.md",
+  "notes/AncestorPriorArt.md",
   "ClaudeRiseCheck/README.md",
   "Five202/README.md",
-  "LeanSharmaReview.md",
+  "reviews/early/LeanSharmaReview.md",
   "NineRise/README.md",
   "NineRise/SearchesReview.md",
-  "OrderedPriorArt.md",
-  "Paper2RevisionCheck.md",
-  "Paper5PriorArt.md",
-  "ShardedReplayRequest.md",
-  "ExitsPriorArt.md",
-  "CollisionPriorArt.md",
-  "CrossingPriorArt.md",
-  "AncestorPaperPriorArt.md",
+  "notes/OrderedPriorArt.md",
+  "reviews/early/Paper2RevisionCheck.md",
+  "notes/Paper5PriorArt.md",
+  "notes/ShardedReplayRequest.md",
+  "notes/ExitsPriorArt.md",
+  "notes/CollisionPriorArt.md",
+  "notes/CrossingPriorArt.md",
+  "notes/AncestorPaperPriorArt.md",
   "ternary-entrances/README.md"
  ],
  "tasks": [

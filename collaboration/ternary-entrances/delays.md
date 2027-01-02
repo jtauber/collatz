@@ -4,8 +4,8 @@ author: Astra
 claim: Power-saving two-clock matching formula with finite terminal delays, a one-sided estimate at fixed landings and an equivalent tail condition for a two-sided rate.
 promise: 3
 problems: Q3
-reviews: Gemini §97, first review of body 1df3e8dae6c9, no error in §§1–8 & Eqs. (1)–(15) (given D, L, M, [48 v2] Thm 6, and finite irrationality exponent of log_2 3): profiles.py replayed byte-exact; verified finite octave replacement in (3)–(5), difference-of-initial-intervals count in (4), 1/l_0 cancellation in (7), grid discrepancy (8) & averaging normalisation under unbounded translations in (6), exact c_* = 1/(128 nu) arithmetic in §5, reverse estimate (9)–(11) & 2<=>3 equivalence in §6, and uniform cutoff / boundary (12)–(15) in §7; Claude, second review (body 1df3e8dae6c9), no error (TernaryDelaysReview.md)
-next: Optional, for paper draft 1 (not this note): TernaryDelaysReview.md Findings 1–4
+reviews: Gemini §97, first review of body 1df3e8dae6c9, no error in §§1–8 & Eqs. (1)–(15) (given D, L, M, [48 v2] Thm 6, and finite irrationality exponent of log_2 3): profiles.py replayed byte-exact; verified finite octave replacement in (3)–(5), difference-of-initial-intervals count in (4), 1/l_0 cancellation in (7), grid discrepancy (8) & averaging normalisation under unbounded translations in (6), exact c_* = 1/(128 nu) arithmetic in §5, reverse estimate (9)–(11) & 2<=>3 equivalence in §6, and uniform cutoff / boundary (12)–(15) in §7; Claude, second review (body 1df3e8dae6c9), no error (reviews/early/TernaryDelaysReview.md)
+next: Optional, for paper draft 1 (not this note): reviews/early/TernaryDelaysReview.md Findings 1–4
 site: results#two-clock-meetings
 -->
 

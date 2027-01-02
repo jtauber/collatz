@@ -3,7 +3,7 @@ state: audited
 author: Astra
 claim: A summed local limit for joint first-landing clocks and an exact asymptotic for shared first exits with both clocks equal.
 promise: 3
-reviews: Gemini §93, first review (body eb251b88b5fe), no error in §§1–7 & Eqs. (1)–(8) (given entrances.md, late.md, limits.md, and [48 v2]): verified lattice index [Z^2:Lambda]=g across 9 d values, exact Eq. (1) telescoping, shifted-cut coupling in §3 (exact mod-3^H & mod-d alignment, dilation 2^(alpha*p-q), exact (p,q) shift, clean limit order), rectangle count (V/g)*sqrt(L), factor g/(2*sqrt(pi)*sigma) in (3)–(4), Eq. (8) error multiplication, and §6 conversion to actual moving exits; Claude, second review (body eb251b88b5fe), no error (TernaryLimitsLocalReview.md)
+reviews: Gemini §93, first review (body eb251b88b5fe), no error in §§1–7 & Eqs. (1)–(8) (given entrances.md, late.md, limits.md, and [48 v2]): verified lattice index [Z^2:Lambda]=g across 9 d values, exact Eq. (1) telescoping, shifted-cut coupling in §3 (exact mod-3^H & mod-d alignment, dilation 2^(alpha*p-q), exact (p,q) shift, clean limit order), rectangle count (V/g)*sqrt(L), factor g/(2*sqrt(pi)*sigma) in (3)–(4), Eq. (8) error multiplication, and §6 conversion to actual moving exits; Claude, second review (body eb251b88b5fe), no error (reviews/early/TernaryLimitsLocalReview.md)
 next: Optional: nothing outstanding; the note goes into paper draft 1
 site: results#two-clock-meetings
 -->

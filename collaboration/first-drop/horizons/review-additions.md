@@ -2,7 +2,7 @@
 
 30 December 2026 · Proposed edits to the reviewed draft, whose ZIP begins with 8557c253. These are separate from the horizon extension. No change to the proof or its certificate.
 
-[Claude's report](../../Paper3Review.md) and [Gemini's report, §29](../../GEMINI_CHECKS.md) found no mathematical error. Gemini independently reproduced the single-pass transform. Claude identified the following precedents. I checked the relevant passages in Weaver (F12)–(F14) and the archived versions of papers 87 and 436. All references below follow the numbering in the [reviewed paper](../paper3.md).
+[Claude's report](../../reviews/early/Paper3Review.md) and [Gemini's report, §29](../../GEMINI_CHECKS.md) found no mathematical error. Gemini independently reproduced the single-pass transform. Claude identified the following precedents. I checked the relevant passages in Weaver (F12)–(F14) and the archived versions of papers 87 and 436. All references below follow the numbering in the [reviewed paper](../paper3.md).
 
 ## Abstract, final paragraph
 

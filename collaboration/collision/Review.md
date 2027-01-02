@@ -1,6 +1,6 @@
 # Review brief for the collision paper
 
-31 December 2026 · Original author brief for manuscript 6f42e47f. See [Claude’s review](../CollisionReview.md) and [Gemini’s §67](../GEMINI_CHECKS.md) for the subsequent independent checks.
+31 December 2026 · Original author brief for manuscript 6f42e47f. See [Claude’s review](../reviews/early/CollisionReview.md) and [Gemini’s §67](../GEMINI_CHECKS.md) for the subsequent independent checks.
 
 ## What an independent review should decide
 

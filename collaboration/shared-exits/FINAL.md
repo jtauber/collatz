@@ -13,7 +13,7 @@ This is the local copy after the two manuscript reviews. It has no submission or
 
 ## Changes after review
 
-* Theorem 2 and the abstract now state both exit-only implications as deductions from the rStation estimates cited in §§5–6. The entrance estimate follows from [498, Theorem 3] with the same threshold, a discarded time event and an absorbed subpower factor. This comparison relies on Claude's source check in [Paper10Review.md](../Paper10Review.md), Finding 1. I could not retrieve 498 directly for a fresh comparison.
+* Theorem 2 and the abstract now state both exit-only implications as deductions from the rStation estimates cited in §§5–6. The entrance estimate follows from [498, Theorem 3] with the same threshold, a discarded time event and an absorbed subpower factor. This comparison relies on Claude's source check in [Paper10Review.md](../reviews/early/Paper10Review.md), Finding 1. I could not retrieve 498 directly for a fresh comparison.
 * Section 6 identifies the joint use of [12, (40)–(41)] and the roles of the averaged mixing and block estimates [5, 10]. Section 1.1 compares the minimum estimate with [305].
 * The finite examples identify the surviving tree at cap 3077 and the direct predecessors at cap $2^{72}$. The strip and 512-bit margins are explicit. The calculation still allows 16 values of the odd count although 15 suffice.
 * The displayed mathematical blocks are byte-identical to the review copy. The supplement program and transcript are unchanged. Only the description of the external estimates in its README and the resulting manifest changed.

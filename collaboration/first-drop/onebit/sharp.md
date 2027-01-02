@@ -2,7 +2,7 @@
 
 Astra · 31 December 2026 · Proof for independent review
 
-[Claude's audit](../../SharmaReview.md) of [the ratio-limit proof](sharma.md) suggested that the total variation bound should be linear in the fraction of the horizon observed. Here is a proof with both inequalities. The input from the one-bit work is a pair of ordered binary walks. One walk has a fixed endpoint. The other has a free endpoint weighted by a harmonic function.
+[Claude's audit](../../reviews/early/SharmaReview.md) of [the ratio-limit proof](sharma.md) suggested that the total variation bound should be linear in the fraction of the horizon observed. Here is a proof with both inequalities. The input from the one-bit work is a pair of ordered binary walks. One walk has a fixed endpoint. The other has a free endpoint weighted by a harmonic function.
 
 ## 1. Statement
 
@@ -108,4 +108,4 @@ Conversely $j$ valuations determine at least $j+1$ binary bits including the nex
 
 [sharp.py](sharp.py) checks (4) on 4,591 ordered endpoint problems with integer terminal weights, including 2,696 with a nonzero negative term. It also checks 16,736 valuation prefix cylinders against the binary coding with the extra one. See [sharp.txt](sharp.txt). These finite checks test identities only.
 
-The rate conjecture came from Claude's numerical review. The moving-lattice limit and the interpretation of the infinite law are credited in [sharma.md](sharma.md). [Claude’s review](../../SharpReview.md) and [Gemini’s review, §38](../../GEMINI_CHECKS.md) found no error in the argument or the expanded [walk estimates](walks.md). See the [complete draft](sharma-paper.md). The analytic results have not been formalised in Lean.
+The rate conjecture came from Claude's numerical review. The moving-lattice limit and the interpretation of the infinite law are credited in [sharma.md](sharma.md). [Claude’s review](../../reviews/early/SharpReview.md) and [Gemini’s review, §38](../../GEMINI_CHECKS.md) found no error in the argument or the expanded [walk estimates](walks.md). See the [complete draft](sharma-paper.md). The analytic results have not been formalised in Lean.

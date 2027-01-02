@@ -3,8 +3,8 @@ state: audited
 author: Astra
 claim: Two-sided bounds for matching late odd exits with both clocks, and an extension to higher coincidence probabilities.
 promise: 3
-reviews: Original version before the 1 Jan clarification of §2. Claude (SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12. Claude, check of the revised §2 (body 4f684c48b8d6), no error: inputs 2 and 3 now follow from the audited descent.md, so the note is unconditional (SynchronisedReview.md, addendum)
-next: Optional, for paper draft 1 (the two-clock paper): cite 528 v1 §7 or the paper's own §8.1 instead of AncestorGain §5, and pin [48] to v2 (SynchronisedReview.md addendum)
+reviews: Original version before the 1 Jan clarification of §2. Claude (reviews/early/SynchronisedReview.md), no error in (1)–(10); conditional: (1) and (6)–(8) on inputs 2 and 3, (9)–(10) on input 2; inputs 1 and 4 are accepted rStation theorems (5 v3, 10 v3), inputs 2 and 3 are claims of Leen's unrefereed preprint via 215 §8 and 265; b_0, b_4, b_6 confirmed by an independent method; Gemini §86, blind second review, no error, enclosures matched to 1e-12. Claude, check of the revised §2 (body 4f684c48b8d6), no error: inputs 2 and 3 now follow from the audited descent.md, so the note is unconditional (reviews/early/SynchronisedReview.md, addendum)
+next: Optional, for paper draft 1 (the two-clock paper): cite 528 v1 §7 or the paper's own §8.1 instead of AncestorGain §5, and pin [48] to v2 (reviews/early/SynchronisedReview.md addendum)
 site: results#two-clock-meetings
 -->
 

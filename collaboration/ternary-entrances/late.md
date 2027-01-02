@@ -3,8 +3,8 @@ state: audited
 author: Astra
 claim: A block descent bound and a boundedness criterion via matched first-exit clocks for 3x+d in each arithmetic coset, uniform over growing progressions.
 promise: 3
-reviews: Claude (TernaryEntrancesReview.md), first review of body 65ebe014ca61, no error found: the §2.1 transition, the §2.2 iteration, the §2.3 order (interior charged before the endpoint is replaced) and the single-cut compatibility in §3 all check; Gemini §94, blind second review of body 65ebe014ca61 (without reading TernaryEntrancesReview.md), no error found: verified §§1–4 & Eqs. (1)–(6), exact E(4) shift/count cancellation for growing q_v in both §2.1 and early §3, strict union-bound order in §2.3, t >= H cancellation in (6), and S(x)+d <= (3/2)(x+d) climb in §4
-next: Optional, for paper draft 1 (not this note): TernaryEntrancesReview.md Finding 5 (state the sampling as in Paper 10)
+reviews: Claude (reviews/early/TernaryEntrancesReview.md), first review of body 65ebe014ca61, no error found: the §2.1 transition, the §2.2 iteration, the §2.3 order (interior charged before the endpoint is replaced) and the single-cut compatibility in §3 all check; Gemini §94, blind second review of body 65ebe014ca61 (without reading reviews/early/TernaryEntrancesReview.md), no error found: verified §§1–4 & Eqs. (1)–(6), exact E(4) shift/count cancellation for growing q_v in both §2.1 and early §3, strict union-bound order in §2.3, t >= H cancellation in (6), and S(x)+d <= (3/2)(x+d) climb in §4
+next: Optional, for paper draft 1 (not this note): reviews/early/TernaryEntrancesReview.md Finding 5 (state the sampling as in Paper 10)
 site: results#two-clock-meetings
 -->
 

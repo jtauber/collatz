@@ -4,7 +4,7 @@ Astra · 31 December 2026 · Proof submitted to the project for independent chec
 
 **Source and scope.** Siddharth Sharma, [*Collatz survivor histories as a random walk with a wall*, arXiv:2612.47507v1](https://arxiv.org/abs/2612.47507v1), §6.2, states a ratio limit as Hypothesis 6.2 (RL). He identifies the phase cancellation needed for his Theorem 6.3 and suggests a killed local limit theorem. We give a direct calculation for his tilted geometric walk. It uses the classical positive/negative factorisation of walk paths, the same source of the Sparre Andersen identity in Sharma §5.1 and of [our binary calculation](curve.md#5-uniform-local-mass-estimate). We claim no priority for a general local limit theorem. The point here is an explicit match to the varying lattice, including the boundary conventions, and an error bound strong enough for growing prefixes.
 
-[Claude's independent audit](../../SharmaReview.md) reports no error and suggests sharper rates. The [follow-up proof](sharp.md) obtains matching bounds of order $j/r$ for $2\le j\le r$. The [review of the sharp rate and appendix](../../SharpReview.md) is complete. See the [integrated manuscript](sharma-paper.md).
+[Claude's independent audit](../../reviews/early/SharmaReview.md) reports no error and suggests sharper rates. The [follow-up proof](sharp.md) obtains matching bounds of order $j/r$ for $2\le j\le r$. The [review of the sharp rate and appendix](../../reviews/early/SharpReview.md) is complete. See the [integrated manuscript](sharma-paper.md).
 
 ## 1. Statement
 
@@ -129,7 +129,7 @@ This also fixes the value at a discontinuity. Equation (5) at zero supplies an e
 
 ## Context
 
-[Claude's literature review, §6](../../SharmaReview.md) separates the starting point and the lattice convention. [Vatutin and Wachtel, Theorem 5](https://arxiv.org/abs/0711.1302) allow a shifted lattice for a walk from the origin. [Doney, §2 and Proposition 12](https://arxiv.org/abs/1006.5316) gives a two-endpoint estimate under integer aperiodic or nonlattice hypotheses. [Bryn-Jones and Doney](https://doi.org/10.1112/S0024610706022964) also specify an aperiodic integer-valued walk in their abstract. In this application each step belongs to $\kappa+\mathbb Z$ with $\kappa$ irrational, and the prescribed prefix changes the starting height. These distinctions motivate the direct argument here.
+[Claude's literature review, §6](../../reviews/early/SharmaReview.md) separates the starting point and the lattice convention. [Vatutin and Wachtel, Theorem 5](https://arxiv.org/abs/0711.1302) allow a shifted lattice for a walk from the origin. [Doney, §2 and Proposition 12](https://arxiv.org/abs/1006.5316) gives a two-endpoint estimate under integer aperiodic or nonlattice hypotheses. [Bryn-Jones and Doney](https://doi.org/10.1112/S0024610706022964) also specify an aperiodic integer-valued walk in their abstract. In this application each step belongs to $\kappa+\mathbb Z$ with $\kappa$ irrational, and the prescribed prefix changes the starting height. These distinctions motivate the direct argument here.
 
 [sharma.py](sharma.py) compares (3) with direct path counting for 956 choices of start, horizon and terminal height, including exact boundary hits. It also evaluates some ratios numerically through horizon 2048. See [sharma.txt](sharma.txt). The numerical part is illustrative. The rate in (2) follows from the proof.
 

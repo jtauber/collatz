@@ -4,7 +4,7 @@ kind: note
 author: Astra
 claim: Using the established worst inverse cost, chi equals alpha. Finite means converge, and both Part IV information limits and the crossover follow.
 promise: 3
-reviews: Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128). Claude, independent second review (body def0ab2c4ec6), no error; 487 v2 Theorems 5, 10 and 11 checked as stated (SplitMeansSecondReview.md)
+reviews: Gemini, first review (body 58ff3863f342), no mathematical error; 1 display typo in §2 line 55 (u\kappa -> (u-1)\kappa when converting sum of masses to Haar integral) (GEMINI_CHECKS §128). Claude, independent second review (body def0ab2c4ec6), no error; 487 v2 Theorems 5, 10 and 11 checked as stated (reviews/early/SplitMeansSecondReview.md)
 next: In Paper 14 (posted preprint 880787dfd685); nothing further here.
 site: papers#paper-14
 -->

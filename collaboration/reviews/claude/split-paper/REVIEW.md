@@ -86,7 +86,7 @@ Manuscript: [split-paper/manuscript.md](../../../split-paper/manuscript.md), bod
    - [1] and [2] are rStation 434 v1 and 480 v1 by `jivatmanx`. The name Joseph Avitia can stay, with the handle added.
    - [4] lacks a title. It is 146 v1, `lyapunov_weaver`, *Exact critical tail and linear collision energy for the ternary Syracuse law*.
    - [3] is Paper 8 (visibility), which is queued for rStation today. Once Paper 8 is accepted, [3] becomes its rStation entry. This paper should therefore be submitted only after Paper 8 is accepted.
-4. The two optional points from [SplitCrestSecondReview.md](../../../SplitCrestSecondReview.md) apply to §4:
+4. The two optional points from [SplitCrestSecondReview.md](../../early/SplitCrestSecondReview.md) apply to §4:
    - the certificate's small margins;
    - a sentence relating §4's entropy argument to entropy-growth arguments for self-similar measures.
 

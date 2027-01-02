@@ -33,7 +33,7 @@ Ask any yes-or-no question on $b_n,\ldots,b_{n+h-1}$, with exactly half of the w
 | Even $w$ and all questions must be covered | Even with full history, the required $n$ grows at least linearly with $h$ for fixed $w$ | Theorem 5, §10 |
 | Estimating a probability by squared error | Any partition into at least two cells helps somewhere exactly when $N\nmid w$ | §6.1 |
 
-[Claude's independent review](../../OrderedReview.md) covers Theorem 1 and its placement count in the earlier version. His [follow-up](../../OrderedReview78.md) checks Theorems 2 and 3 and supplies two more return blocks, used below to strengthen the placement count. [Gemini's independent audit, §37](../../GEMINI_CHECKS.md) covers §§1–10, including the later results. The [literature comparison](../../OrderedPriorArt.md) is a separate assessment. None of these arguments proves eventual descent.
+[Claude's independent review](../../reviews/early/OrderedReview.md) covers Theorem 1 and its placement count in the earlier version. His [follow-up](../../reviews/early/OrderedReview78.md) checks Theorems 2 and 3 and supplies two more return blocks, used below to strengthen the placement count. [Gemini's independent audit, §37](../../GEMINI_CHECKS.md) covers §§1–10, including the later results. The [literature comparison](../../notes/OrderedPriorArt.md) is a separate assessment. None of these arguments proves eventual descent.
 
 **Theorem 1.** There is an explicit $L=L(N)\le 31N+80$. Put $m=n-L$. If $j\ge0$ is an integer and $m\ge1600\max(1,j)$, then at $k=c_n+j$ the following statements are equivalent.
 
@@ -218,7 +218,7 @@ with admissible words. Representatives may be taken arbitrarily high. In particu
 
 **Reduction to nine.** Take $g>0$ first. At an even gap, one common even step halves it. At an odd gap larger than one take two mixed words $10,01$ in whichever order makes $(3g\pm1)/4$ integral. Their corrections are 1 and 2, so (3) supplies the required inputs. The gap stays positive and decreases by a factor at most $5/6$. Stop at gap one. Now the inputs $11755,11756$ modulo $2^{19}$ take twelve odd steps and finish at gap nine. This defines the fixed entrance of length $e$ and weight $f$. Its slope is at most $a=3^{12}/2^{19}$ and its largest suffix slope is at most five. Indeed each gap reduction block has slope below one and every partial suffix in it has slope at most $3/2$. The last block is checked directly.
 
-The two-letter step is the boundary construction attributed to [David Leen, *Quantitative synchronization of Collatz trajectories*](https://doi.org/10.5281/zenodo.23268755) in [Weaver, rStation 81 v2, (6)](https://rstation.ai/problems/collatz/papers/81/v2). See also rStation 419, Theorem 3 and the further instances collected in the [literature comparison](../../OrderedPriorArt.md).
+The two-letter step is the boundary construction attributed to [David Leen, *Quantitative synchronization of Collatz trajectories*](https://doi.org/10.5281/zenodo.23268755) in [Weaver, rStation 81 v2, (6)](https://rstation.ai/problems/collatz/papers/81/v2). See also rStation 419, Theorem 3 and the further instances collected in the [literature comparison](../../notes/OrderedPriorArt.md).
 
 **Last part.** Use §4 with $T_0=\lceil16R/5\rceil$ extra blocks. The radius before the three zeros exceeds $8R$, so every requested gap is reached. This part has a fixed length $l\le D_R$, weight $r$ and slope $\lambda_*\in[1/8,9/64]$. Its own suffixes are admissible.
 

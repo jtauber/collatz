@@ -24,4 +24,4 @@ The archive omits the local status header and includes the supplement directory 
 
 ## Underlying notes
 
-[Leading constant](../first-drop/onebit/leading.md), [terminal height](../first-drop/onebit/radius.md), [bands](../first-drop/onebit/bands.md), [hierarchy](../first-drop/onebit/hierarchy.md), [sharp constants](../astra-31/survivor.md) and [windows](../astra-31/windows.md) remain unchanged. The earlier reviews do not cover the new wide-window result or this assembled body. The narrow-window argument was previously checked as a follow-up in [WindowsReview.md](../WindowsReview.md).
+[Leading constant](../first-drop/onebit/leading.md), [terminal height](../first-drop/onebit/radius.md), [bands](../first-drop/onebit/bands.md), [hierarchy](../first-drop/onebit/hierarchy.md), [sharp constants](../astra-31/survivor.md) and [windows](../astra-31/windows.md) remain unchanged. The earlier reviews do not cover the new wide-window result or this assembled body. The narrow-window argument was previously checked as a follow-up in [WindowsReview.md](../reviews/early/WindowsReview.md).

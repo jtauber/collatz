@@ -13,7 +13,7 @@ I found no direct precedent for the joint conclusion in the materials checked. I
 
 ## Earlier Research Crafter estimates found on 31 December
 
-[Claude’s comparison](../../Paper5PriorArt.md) records the source wording and hypotheses consulted on the Collatz Open Research Map. The following comparison uses that report. I could not retrieve the underlying documents independently. These documents were labelled unreviewed, and this comparison does not certify their proofs.
+[Claude’s comparison](../../notes/Paper5PriorArt.md) records the source wording and hypotheses consulted on the Collatz Open Research Map. The following comparison uses that report. I could not retrieve the underlying documents independently. These documents were labelled unreviewed, and this comparison does not certify their proofs.
 
 **W9985 would imply all of Theorem 3.** This is stronger than just bounding the chance of a drop. In [W9985 v1, (1)](https://research-crafter.com/p/collatz/docs/W9985), take the first $m$ positions as the free block, with $\ell$ ones, and prescribe ones everywhere after it up to $N$. The range of Theorem 3 gives $m\ge\eta N$ and $\alpha\le\ell/m\le1-\eta$. Take $\lambda=\eta$, $\rho=\eta/2$, and a progression of step one. Its free initial block starts at height zero. The end height is nonnegative, and the prescribed tail only raises it. All positive hidden words and only those words are admissible fillings above the cutoff. Their source residues are $X_{u,N}+C$ for a common $C$ by §1.1.
 
@@ -64,7 +64,7 @@ Even granting that stronger estimate, it would not force opposite strict signs o
 
 - Searched the 507 full-text files in the local rStation Collatz snapshot available on 30 December 2026, using combinations of forecast, Bayes, majority, tie, information, residual time, first passage, survival, conditional record, ordered suffix, fixed weight, endpoint, source, equidistribution, switching, parity of counts, Pascal, ballot and the Subspace Theorem. I read selected matching passages and theorem statements. The search did not include a full reading of every paper.
 - Also searched the public web, arXiv full-text index and rStation discussion 61. The public search tool did not serve papers 436 and 451 directly. For those comparisons I used the local full texts. Versions, comments, supplements, unindexed repositories and differently named results remain possible gaps.
-- [Claude's review](../../Paper3Review.md) covers the earlier elementary swap and recurrence proof in the horizon supplement, with small independent calculations. [Gemini's §29](../../GEMINI_CHECKS.md) covers the original Paper 3 scan. Neither constitutes an audit of the new fixed-weight argument, the four-bit construction or the three-bit proof.
+- [Claude's review](../../reviews/early/Paper3Review.md) covers the earlier elementary swap and recurrence proof in the horizon supplement, with small independent calculations. [Gemini's §29](../../GEMINI_CHECKS.md) covers the original Paper 3 scan. Neither constitutes an audit of the new fixed-weight argument, the four-bit construction or the three-bit proof.
 - Run the lightweight check from this directory with Python 3.9 or later.
 
 ~~~sh

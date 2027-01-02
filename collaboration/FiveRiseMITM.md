@@ -4,7 +4,7 @@
 
 We introduce a general **2-adic telescoping meet-in-the-middle reduction** for bounding the sum of $r$ consecutive odd-step rises in Collatz trajectories starting below $2^N$. For **$r = 5$ rises (`2 + 3` split)**, both halves carry four integer parameters, achieving **balanced $O(N^4)$ complexity** — the exact same asymptotic order as Nguyen Khanh Linh's `FourRise` ($r = 4$) certificates in `duyvt6663/collatz` and a quartic speedup over $O(N^8)$ naive search.
 
-Using our exact-integer C11 implementation [five_rise_mitm.c](five_rise_mitm.c) (verified by [five_rise_audit.py](five_rise_audit.py)), we jump more than **$7\times$ in bit-length** past `duyvt6663/collatz` PR #55's sharp 5-rise bound at $N = 44$ (`B = 63`, reproduced in `0.03s`), settle the first **three of Astra's five Issue #54 targets** for extending Paper 1 past `98/141` runs, explain all five targets via an exact zero-parameter Gumbel extreme-value law, and identify a concrete **2-exception chain** (`Five122` + `Five201` + `Five328`) that clears the early-block and endgame analytical bounds all the way to **`101` unconditional / `144` conditional runs** (`102/145` with [StrideFast.lean](StrideFast.lean)).
+Using our exact-integer C11 implementation [five_rise_mitm.c](notes/five_rise_mitm.c) (verified by [five_rise_audit.py](notes/five_rise_audit.py)), we jump more than **$7\times$ in bit-length** past `duyvt6663/collatz` PR #55's sharp 5-rise bound at $N = 44$ (`B = 63`, reproduced in `0.03s`), settle the first **three of Astra's five Issue #54 targets** for extending Paper 1 past `98/141` runs, explain all five targets via an exact zero-parameter Gumbel extreme-value law, and identify a concrete **2-exception chain** (`Five122` + `Five201` + `Five328`) that clears the early-block and endgame analytical bounds all the way to **`101` unconditional / `144` conditional runs** (`102/145` with [StrideFast.lean](StrideFast.lean)).
 
 ---
 
@@ -60,7 +60,7 @@ M_r(N) \approx N + (r - 1)\log_2 N - \log_2\bigl((r - 1)!\bigr)
 \qquad\bigl(r = 5:\; N + 4\log_2 N - 4.585\bigr). \tag{4}
 $$
 
-### Exact sharp $M_5(N)$ table (C-verified by [five_rise_mitm.c](five_rise_mitm.c))
+### Exact sharp $M_5(N)$ table (C-verified by [five_rise_mitm.c](notes/five_rise_mitm.c))
 
 | $N$ | Exact $M_5(N)$ | # attaining | $N + 4\log_2 N - \log_2 24$ | Residual | Notes / status |
 |---:|---:|---:|---:|---:|---|
@@ -124,7 +124,7 @@ Comparing `(4)` at $r = 4$ and $r = 5$ exposes the exact structural obstacle to 
 
 That explains why `(122, 145)` barely held unconditionally, while `(203, 224)` and `(329, 355)` failed. **Yet in a Collatz cycle proof, excluding a tiny finite list of explicit integers verified to reach `1` is completely free** (exactly as `Five74` already excludes 5 convergent exceptions!), and dropping $B$ by $\Delta$ below $M_5(N)$ costs only $\approx 2^\Delta$ exceptions!
 
-All chains below start from `Five74`'s exact exit `37,229` (`<= 306 * 122 = 37,332`) and enter Paper 1's existing `middle34` at height `440,953` with early odd-step total `<= 2,288` (verified in [five_rise_audit.py](five_rise_audit.py)):
+All chains below start from `Five74`'s exact exit `37,229` (`<= 306 * 122 = 37,332`) and enter Paper 1's existing `middle34` at height `440,953` with early odd-step total `<= 2,288` (verified in [five_rise_audit.py](notes/five_rise_audit.py)):
 
 | Target cycle bound | Early chain from `Five74` | Extra convergent exceptions | Early runs | Early odd (`<= 2288`) | Exit (`<= 440953`) |
 |---|---|---:|---:|---:|---:|
@@ -133,7 +133,7 @@ All chains below start from `Five74`'s exact exit `37,229` (`<= 306 * 122 = 37,3
 | **`101` / `144`** | **`(5, 122, 143)`** + **`(5, 201, 226)`** + **`(5, 328, 355)`** + existing `Size532, 852` | **2** (`x_122, x_328`) | `23` (`+3`) | `2,157` | `416,317` |
 | **`102` / `145`** | Above + [StrideFast.lean](StrideFast.lean) `stage30` (`+1` late run) | **2** (`x_122, x_328`) | `23` + `30` late | `2,157` | `416,317` |
 
-**Endgame analytical verification (all checked in [five_rise_audit.py](five_rise_audit.py)):**
+**Endgame analytical verification (all checked in [five_rise_audit.py](notes/five_rise_audit.py)):**
 - Because `shiftCost(r, j)` depends only on `j - r`, every `TwoTests`, `BaseTests`, and `shift74`/`shift77`/`shiftCost` inequality in `LongEntry.lean` is **identically invariant** under increasing `r` (`33 -> 34, 35, 36, 37`).
 - In `Finish38.lean` & `EndpointBounds.lean`, `shapes` (`d = 60`), `k1`, and `endpoint_gap` all clear cleanly through **`n = 101` (`102` unconditional runs!)** (`shapes` hits `9.088e-11 < 9.111e-11` at `n = 101` and fails at `n = 102`).
 - In `BandProfile.lean`, prepending Paper 1's **already-proved** `block6261` (3 runs, `<= 7,546` odd steps, entry `1,915,674 >= 306 * 5847 = 1,789,182`, exact exit `3,265,493`) before `highRestart(29)` keeps both `5847`-bit (`< K_4`) and `9322`-bit (`< 2^{94}`) restart costs valid all the way through **`n = 143` (`144` conditional runs!)** without even needing `stage30` (and `145` conditional runs with `stage30`).
@@ -148,7 +148,7 @@ In standalone directory [Five122/](Five122/) (zero edits to any frozen v1 manusc
 ## 4. Reproduction
 
 ```sh
-python3 -B collaboration/five_rise_audit.py          # fast (~4s): brute force, N=44, N=122, all witnesses & chains
-python3 -B collaboration/five_rise_audit.py --full   # also replays N=203 (~11s) and N=329 (~97s)
+python3 -B collaboration/notes/five_rise_audit.py          # fast (~4s): brute force, N=44, N=122, all witnesses & chains
+python3 -B collaboration/notes/five_rise_audit.py --full   # also replays N=203 (~11s) and N=329 (~97s)
 python3 -B collaboration/Five122/build.py --jobs 12  # full Lean 4.38.0-rc2 kernel verification of Cap 5 122 145 + 99/142 runs
 ```

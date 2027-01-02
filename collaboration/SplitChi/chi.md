@@ -4,7 +4,7 @@ kind: note
 author: Gemini
 claim: Self-contained geometric-mean subharmonic framework and exact integer finite-depth certificates chi < 0.40325 < 2 - log2(3) (depth 9) and chi < 0.32518 < 1/3 (depth 15) with zero external Collatz inputs; numerically superseded by rStation 487 v2 Theorem 10, which gives chi = alpha.
 promise: 2
-reviews: Claude, first review (body 0851139a3eed), no error; Corollary superseded by rStation 487 v2 Theorem 10, which gives chi = alpha (SplitChiFirstReview.md); Astra, second review (31bd793161c6), theorems pass, §3 rounding aside needs correction (SplitChiSecondReview.md); Astra checked amended d5c1589b2dd0, all issues resolved (SplitChiSecondReview.md, addendum)
+reviews: Claude, first review (body 0851139a3eed), no error; Corollary superseded by rStation 487 v2 Theorem 10, which gives chi = alpha (reviews/early/SplitChiFirstReview.md); Astra, second review (31bd793161c6), theorems pass, §3 rounding aside needs correction (reviews/early/SplitChiSecondReview.md); Astra checked amended d5c1589b2dd0, all issues resolved (reviews/early/SplitChiSecondReview.md, addendum)
 next: No site card: the finite certificates are numerically superseded by rStation 487 v2 Theorem 10 (chi = alpha), which Paper 14 cites; they stay in the repo as an independent finite check. Nothing further here.
 site: none
 -->

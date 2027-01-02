@@ -4,8 +4,8 @@ kind: note
 author: Astra
 claim: The actual collision list error has lower exponential base above 0.95264249, strictly larger than the sharp Haar-noise base. An entropy calculation for fixed-total blocks also gives the full fractional moment rate of the late density.
 promise: 3
-reviews: Gemini, first review (body d43085efdac0), no error (GEMINI_CHECKS §115). Claude, independent second review (same body), no error (SplitCrestSecondReview.md)
-next: Optional, for paper draft 3 (split paper §III.4): the two points in SplitCrestSecondReview.md
+reviews: Gemini, first review (body d43085efdac0), no error (GEMINI_CHECKS §115). Claude, independent second review (same body), no error (reviews/early/SplitCrestSecondReview.md)
+next: Optional, for paper draft 3 (split paper §III.4): the two points in reviews/early/SplitCrestSecondReview.md
 site: results#split-exponent
 -->
 
