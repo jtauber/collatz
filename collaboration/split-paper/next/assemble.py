@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–14 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–16 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--persistence", action="store_true",
+                         help="include the terminal comparison but omit §16")
+    earlier.add_argument("--excursions", action="store_true",
+                         help="reconstruct the reviewed §§12–14 with the byline")
     earlier.add_argument("--continuation", action="store_true",
                          help="reconstruct the reviewed §§12–13 before the byline")
     earlier.add_argument("--logarithmic", action="store_true",
@@ -37,63 +41,49 @@ def main():
     assert digest(signed(base)) == "50482ab53b44"
     if release.exists():
         assert release.read_bytes() in (base, signed(base))
+    # note, reviewed note body, paper section, section digest, resulting manuscript, ref count
+    chain = [
+        ("logcut", "634d883c8b39", "logarithmic", "dc13962d5f90", "fb3dfe82c7e1", 218),
+        ("cube", "5ddb18782498", "continuation", "e37de0004289", "fff1ba049a92", 218),
+        ("excursions", "6ce0a8d6df91", "excursions", "ff1d30ae8119", "fc6382a3a5d8", 224),
+        ("persistence", "cff5d0aa7638", "persistence", "6f66e7128537", "de72419288ff", 234),
+        ("mesh", "fe26ed12ec92", "mesh", "077ab2c6fcc1", "0be1efa95d47", 237),
+    ]
     if args.short_range:
-        note, reviewed = "shortrange.md", "c43de2ea5e8c"
-        section, added, assembled = "short-range.md", "4db70ed0cb97", "a24471f628c9"
-    else:
-        note, reviewed = "logcut.md", "634d883c8b39"
-        section, added, assembled = "logarithmic.md", "dc13962d5f90", "fb3dfe82c7e1"
-    source = (HERE.parents[1] / "SplitBoundary" / note).read_bytes()
-    assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed
+        chain = [("shortrange", "c43de2ea5e8c", "short-range", "4db70ed0cb97", "a24471f628c9", 218)]
     anchor = b"## Open questions\n"
-    extra = (HERE / section).read_bytes()
-    assert digest(extra) == added
-    assert extra.startswith(b"### 12.") and extra.endswith(b"\n")
-    assert base.count(anchor) == 1 and anchor not in extra
-    full = base.replace(anchor, extra+b"\n"+anchor)
-    assert digest(full) == assembled
-    assert full.replace(extra+b"\n", b"") == base
-    expected = 15
-    if not (args.short_range or args.logarithmic):
-        cube = (HERE.parents[1] / "SplitBoundary/cube.md").read_bytes()
-        assert digest(cube.split(b"-->\n\n", 1)[1]) == "5ddb18782498"
-        addition = (HERE / "continuation.md").read_bytes()
-        assert digest(addition) == "e37de0004289"
-        assert addition.startswith(b"### 13.") and addition.endswith(b"\n")
+    assert base.count(anchor) == 1
+    full = base
+    inserted = b""
+    for number, (note, reviewed, section, added, assembled, ref_count) in enumerate(chain, 12):
+        source = (HERE.parents[1] / "SplitBoundary" / (note + ".md")).read_bytes()
+        assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed, note
+        addition = (HERE / (section + ".md")).read_bytes()
+        assert digest(addition) == added, section
+        assert addition.startswith(f"### {number}. ".encode()) and addition.endswith(b"\n")
         assert anchor not in addition
-        prev = full
-        full = prev.replace(anchor, addition+b"\n"+anchor)
-        assert full.replace(addition+b"\n", b"") == prev
-        assert digest(full) == "fff1ba049a92"
-        extra += b"\n"+addition
-        assert full.replace(extra+b"\n", b"") == base
-        expected += 1
-        print(f"§13 {digest(addition)}, prior assembly {digest(prev)}", file=sys.stderr)
-    if not (args.short_range or args.logarithmic or args.continuation):
-        source = (HERE.parents[1] / "SplitBoundary/excursions.md").read_bytes()
-        assert digest(source.split(b"-->\n\n", 1)[1]) == "6ce0a8d6df91"
-        final = (HERE / "excursions.md").read_bytes()
-        assert digest(final) == "ff1d30ae8119"
-        assert final.startswith(b"### 14.") and final.endswith(b"\n")
-        assert anchor not in final
-        prev = full
-        full = signed(prev.replace(anchor, final+b"\n"+anchor))
-        assert digest(full) == "fc6382a3a5d8"
-        assert full.replace(final+b"\n", b"") == signed(prev)
-        assert full.replace(extra+b"\n"+final+b"\n", b"") == signed(base)
-        assert not rendering["GATE"]["byline"](full.decode())
-        expected += 1
-        print(f"§14 {digest(final)}, prior assembly {digest(prev)}", file=sys.stderr)
+        # The byline first appeared in the §14 reading copy.
+        prev = signed(full) if number == 14 else full
+        full = prev.replace(anchor, addition + b"\n" + anchor)
+        assert digest(full) == assembled and full.replace(addition + b"\n", b"") == prev
+        inserted += addition + b"\n"
+        assert full.replace(inserted, b"") == (signed(base) if number >= 14 else base)
+        if number >= 14:
+            assert not rendering["GATE"]["byline"](full.decode())
+        print(f"§{number} {added}, assembled {assembled}", file=sys.stderr)
+        if getattr(args, section.replace("-", "_"), False):
+            break
+    expected = 14 + (number - 11)
     text = full.decode()
     check = runpy.run_path(str(V2 / "prepare.py"))["check_inheritance"]
     check(base.decode(), text, expected_results=expected)
     tags = re.findall(r"\\tag\{([^}]+)\}", text)
     refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", text)
     assert len(set(tags)) == len(tags) == 79
-    assert len(refs) == (224 if expected == 17 else 218) and set(refs) <= set(tags)
+    assert len(refs) == ref_count and set(refs) <= set(tags)
     assert text.count("$$") % 2 == 0
     assert all(line.count("$") % 2 == 0 for line in text.splitlines())
-    print(f"§12 {added}, assembled {digest(full)}, "
+    print(f"Final {digest(full)}, "
           f"{len(tags)} tags, {len(refs)} references, exact removal", file=sys.stderr)
     if args.show:
         sys.stdout.buffer.write(full)

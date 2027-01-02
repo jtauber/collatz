@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -52,12 +52,35 @@ modes, with no mathematical error found. An independent second
 reading is required before transfer. This copy includes the
 [new byline](../../BYLINES.md). Do not use it to rebuild 533 v2.
 
-Two proposals remain outside the reading text. [Persistence](../../SplitBoundary/persistence.md)
-bounds the decision remainder by one terminal mean and would
-recover all four corrections under an ordinary first moment bound.
-[Selected depths](../../SplitBoundary/mesh.md) allows much larger
-gaps when only the correction terms are sought. Both require
-independent review. Their respective input estimates are open.
+### Decision error and one terminal mean
+
+[Proposition IV.10](persistence.md) gives an unconditional comparison
+of moving thresholds with the mean positive excess at one terminal
+depth. The absolute decision remainder at any cutoff is bounded by
+a constant times one plus that particular mean. Thus a bounded
+first moment alone would suffice for the four correction terms.
+The uniform mean bound remains open.
+
+The source is [persistence §§1–4](../../SplitBoundary/persistence.md)
+cff5d0aa7638. [Gemini §198](../../GEMINI_CHECKS.md) found no
+mathematical error and noted the depth of the density difference
+in the last paragraph. The paper explicitly uses depth $j+1$.
+The earlier reading of §14 is unchanged. The new proof does
+not need the path maximum or the variable-tilt result in §5
+of the source note.
+
+### Wider gaps between tested dates
+
+[Proposition IV.11](mesh.md) uses [mesh §§1–3](../../SplitBoundary/mesh.md)
+fe26ed12ec92, checked by [Gemini §197](../../GEMINI_CHECKS.md).
+It bounds an integral of the supremum of the tails. This is stronger
+than the separate bounded means needed in §15. It allows much wider
+gaps than §14 when only the coefficients are sought. The hypothesis
+at the selected dates remains open.
+
+The two new sections 6f66e7128537 and 077ab2c6fcc1 and their
+insertion into 0be1efa95d47 await independent reading. No transfer
+to a release before both checks.
 
 ### Replay
 
@@ -65,10 +88,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly includes all three sections and the
-byline. It has 17 results, 79 equation labels and 224 references.
-Removing §14 restores the bylined §§12–13 text. Removing all three
-additions restores the bylined version 2 text exactly.
+two texts. The default assembly 0be1efa95d47 contains all five
+additions and the byline. It has 19 results, 79 equation labels
+and 237 equation references. The script checks removal of each
+section in turn and exact recovery of the bylined version 2 base.
+
+Use `--persistence` for de72419288ff through §15, or
+`--excursions` for the §14 reading copy fc6382a3a5d8.
 
 To reproduce the earlier reviewed texts without the byline, use
 `--continuation` for fff1ba049a92 (16 results), `--logarithmic` for
