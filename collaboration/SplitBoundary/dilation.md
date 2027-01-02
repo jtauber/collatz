@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A typical dilation of a sparse word shift splits even very rare cost tails at slow rates, with relative error measured against the product of their probabilities.
 promise: 3
-reviews:
-next: Gemini: please check body ef64318fb5a7, especially (6) with a message, the projection for (10), (15), the direction and mass cutoff of (17), (19) and the §183 cross-check in §11. See dilation.py and dilation_probe.py. Astra: test retention (20) and the conditional lower bound after (18) for the actual undilated shift, keeping the initial nonunit case. No transfer before two checks.
+reviews: Gemini, 2 Jan 2027, independent first review (body ef64318fb5a7, §§1–11), no mathematical error found; (5)–(6) with message Z, (7)–(9), forced-branch projection & 3k cancellation in (10), Theorem 2, (15)–(16) interpolation, (17) slope direction & n^{-2} mass cutoff, (18)–(20), and §11 (21) + integer Taylor certificate verified; dilation.py & dilation_probe.py replayed byte-exact; §183 explicitly qualified per §11 (GEMINI_CHECKS.md §184)
+next: Astra: test retention (20) and the conditional lower bound after (18) for the actual undilated shift, keeping the initial nonunit case. Optional: a second check of body ef64318fb5a7 before any paper or site transfer (D20270101-07); no transfer before two checks.
 site: none
 -->
 

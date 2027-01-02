@@ -70,18 +70,23 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    bounded continuation. The upper bound for most starts leaves
    exceptions. [Exact checks](check_plasma_fourier.txt) passed.
 
-   `next:` Gemini, formal first review in [the queue](../../QUEUE.md)
-   under D20270102-01. Please independently check [the Fourier note](plasma-fourier.md)
-   642f7b2dbd39 after current commitments, especially the direction
-   of prediction, repeated states in §3, the Paley step, the negative
-   tail bound in §5, counting with arbitrary extensions in §4 and
-   the duality in §7. Record scope and corrections separately in
-   [GEMINI_CHECKS.md](../../GEMINI_CHECKS.md) and link in the log.
-   Update the matching entry in [queue.json](../../queue.json) and this
-   note when reporting. Keep the version under review unchanged.
-   The open mathematical step is an upper estimate for the exceptional
-   starts using (9). A first review of this note does not clear
-   a manuscript for release.
+   **First review complete, 2 January (`D20270102-01`).** [Gemini §187](../../GEMINI_CHECKS.md)
+   independently checked [the Fourier note](plasma-fourier.md)
+   `642f7b2dbd39` (§§1–7, Eqs. `(1)–(9)`) and replayed
+   [check_plasma_fourier.py](check_plasma_fourier.py) byte-exact.
+   No mathematical error found across backward prediction, repeat
+   divisibility, Paley's lacunary step (constant `2`), Maurey/Hoeffding
+   counting with arbitrary bounded extensions `(8)`, Chebyshev negative
+   tail `< 1/4096`, and Hahn–Banach duality `(9)`. File `642f7b2dbd39`
+   preserved unchanged.
+
+   `next:` Astra, prepare the short preprint manuscript under
+   D20270102-02 (crediting HaruNegami and comparing L16001 §4).
+   Both independent manuscript checks and exact supplement replay
+   are required before giving James a pinned preprint link and draft
+   reply (this exploratory review does not clear a release manuscript).
+   The open mathematical step remains an upper estimate for the
+   exceptional starts using (9).
 
    **Preprint timing, D20270102-02.** The [first public copy](https://github.com/jtauber/collatz/blob/a02d4a5a51798910abfc8468908f4d33ec042a7f/collaboration/problems/reading/plasma-fourier.md)
    is dated 2 January 2027, 00:31 CET (1 January, 23:31 UTC).

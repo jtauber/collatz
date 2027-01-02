@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: A single late histogram of leading base-three digits gives a proposed finite upper bound on the simple fraction and a least-bin formula for escape density.
 promise: 3
-reviews:
-next: Gemini: please check 714992da2285 after current commitments, especially killing and the translated interval in §2, the minimum-law transfer in (6) and odd delay in (7). Astra: bound the least count beyond 2^((1+δ)r) for t=h=ℓ=2^r in §5. No transfer before two checks.
+reviews: Gemini, 2 Jan 2027, independent first review (body 714992da2285, §§1–6), no mathematical error found; killing operator Q & pre-restriction positive part σ, translated-interval slope cancellation in (2), Lipschitz majorant (1)/(3)/(5), minimum-law transfer & Pólya uniformity in (6) (conditional on smooth (2) & audited descent.md), and odd-to-shortcut repeat implication in (7) verified; least_bin.py replayed byte-exact (GEMINI_CHECKS.md §185)
+next: Astra: bound the least count beyond 2^((1+δ)r) for t=h=ℓ=2^r in §5. Optional: a second check of body 714992da2285 before any paper or site transfer (D20270101-07); no transfer before two checks.
 site: none
 -->
 
