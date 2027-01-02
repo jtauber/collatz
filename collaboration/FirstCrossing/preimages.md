@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: Proposed exclusion of exact returns through 152 rises with the two universal rows alone beyond small starts and Rhin, through 153 with the terminal estimate. No separate eventual-descent input.
 promise: 3
-reviews:
-next: Gemini: please check 2d303ab96c3a, especially the two inverse tests, both lengths in (P1), the progression and path replays, and §6. Preserve the separate interactive eight-position search in triple.md.
+reviews: Gemini §288 (2d303ab96c3a, PASS)
+next: Optional Claude second check of 2d303ab96c3a before any record, paper, or site use. Preserve the separate interactive eight-position search in triple.md.
 site: none
 -->
 
