@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--minima", action="store_true",
+                         help="reconstruct the reviewed first §20 using the restricted count")
     earlier.add_argument("--fibres", action="store_true",
                          help="reconstruct the reviewed §§12–19 with the byline")
     earlier.add_argument("--pairing", action="store_true",
@@ -59,8 +61,11 @@ def main():
         ("discount", "6fc9b8ca8593", "discount", "87dc5ef386d8", "459fcbedaf17", 244),
         ("pairing", "cc9ced59cfd9", "pairing", "35b36d62f342", "7a11c833c7ed", 244),
         ("fibres", "812af84420d9", "fibres", "8af931fc3622", "341b4d18271e", 244),
-        ("minima", "4135dbad553d", "minima", "de983bd77ca6", "9b3a27156397", 244),
+        ("walk", "288a26fe522f", "walk", "fbeeced10f12", "8aaa6a3588d2", 244),
     ]
+    if args.minima:
+        assert chain[-1][2] == "walk"
+        chain[-1] = ("minima", "4135dbad553d", "minima", "de983bd77ca6", "9b3a27156397", 244)
     if args.short_range:
         chain = [("shortrange", "c43de2ea5e8c", "short-range", "4db70ed0cb97", "a24471f628c9", 218)]
     anchor = b"## Open questions\n"
@@ -70,9 +75,16 @@ def main():
     for number, (note, reviewed, section, added, assembled, ref_count) in enumerate(chain, 12):
         source = (HERE.parents[1] / "SplitBoundary" / (note + ".md")).read_bytes()
         assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed, note
-        if section == "minima":
+        if section in ("minima", "walk"):
+            fixed = (HERE.parents[1] / "SplitBoundary" / "minima.md").read_bytes()
+            assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
             layers = (HERE.parents[1] / "SplitBoundary" / "local_minima.md").read_bytes()
             assert digest(layers.split(b"-->\n\n", 1)[1]) == "df5cd200b591"
+        if section == "walk":
+            problem = (HERE.parents[1] / "problems" / "Q5.md").read_bytes()
+            start = problem.index(b"## Exact offsets for the interval minimum")
+            stop = problem.index(b"## A common threshold for the two tests", start)
+            assert digest(problem[start:stop]) == "94d6f102d07b"
         addition = (HERE / (section + ".md")).read_bytes()
         assert digest(addition) == added, section
         assert addition.startswith(f"### {number}. ".encode()) and addition.endswith(b"\n")

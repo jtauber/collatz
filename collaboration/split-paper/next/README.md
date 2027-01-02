@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](minima.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -136,15 +136,26 @@ independent check remains due before transfer.
 
 ### Testing just one cheap cell per interval
 
-[Proposition IV.15](minima.md) uses [the interval proof](../../SplitBoundary/minima.md)
-4135dbad553d and [the layer estimate](../../SplitBoundary/local_minima.md)
-df5cd200b591. [Gemini §§221 and 223](../../GEMINI_CHECKS.md) checked
-both sources. The proof uses the bounded-offset word count of
-48 v2, Lemma 7 (76). Summing at a fixed depth allows the interval
-length to grow with the threshold. Neither a uniform bound for the
-long gaps nor the matching upper estimate is known. The insertion
-de983bd77ca6 into 9b3a27156397 awaits its own independent read. A second
-independent check remains due before transfer.
+[Proposition IV.15](walk.md) gives the sharp order $\ln H$ for the
+mean saving over an interval of $H$ cells. At threshold $T$ one can
+search $\lceil\exp(\eta T)\rceil$ cells, using the same depth at
+every threshold before taking the supremum. The upper bound for
+the logarithmic correction still requires control of long intervals
+containing no cheap cell.
+
+The proof uses the fixed moves in [minima](../../SplitBoundary/minima.md)
+4135dbad553d and [local_minima](../../SplitBoundary/local_minima.md)
+df5cd200b591, the sharpness observation after [Q5 (I1)](../../problems/Q5.md#exact-offsets-for-the-interval-minimum)
+94d6f102d07b and the [stationary walk](../../SplitBoundary/walk.md)
+288a26fe522f. [Gemini §§221, 223 and 226](../../GEMINI_CHECKS.md)
+checked these sources. The new insertion fbeeced10f12 into 8aaa6a3588d2
+awaits its own independent read. A second independent check is
+required before transfer.
+
+The [earlier §20](minima.md) de983bd77ca6 in 9b3a27156397 passed
+[Gemini §227](../../GEMINI_CHECKS.md). It used the restricted count
+of 48 v2, Lemma 7 (76) and gave exponent $3/2$. The new proof
+dispenses with that count in this section.
 
 ### Replay
 
@@ -152,12 +163,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 9b3a27156397 contains all nine
+two texts. The default assembly 8aaa6a3588d2 contains all nine
 additions and the byline. It has 23 results, 79 equation labels
 and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--fibres` for 341b4d18271e through §19,
+Use `--minima` for 9b3a27156397 with the first §20,
+`--fibres` for 341b4d18271e through §19,
 `--pairing` for 7a11c833c7ed through §18,
 `--discount` for 459fcbedaf17 through §17, `--mesh` for 0be1efa95d47 through §16,
 `--persistence` for de72419288ff through §15, or
