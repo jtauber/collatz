@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–24 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–25 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--averages", action="store_true",
+                         help="reconstruct the reviewed §24 on one height per block")
     earlier.add_argument("--last-visits", action="store_true",
                          help="reconstruct the reviewed §23 on last visits")
     earlier.add_argument("--reversal", action="store_true",
@@ -74,8 +76,11 @@ def main():
         ("reversal", "0a2a8b38f24d", "reversal", "98754766600f", "09d5dc8eb011", 246),
         ("last_visits", "a01de0febd37", "last-visits", "c8a2e2bc3b9e", "f27c0eb88c53", 246),
         ("Q5", "d784ea44739c", "averages", "3837190e9b16", "b5620ae88f06", 248),
+        ("trials", "2cfb02356a93", "trials", "f44699411928", "4e583dc2f64d", 248),
     ]
     if args.minima:
+        assert chain[-1][2] == "trials"
+        chain.pop()
         assert chain[-1][2] == "averages"
         chain.pop()
         assert chain[-1][2] == "last-visits"

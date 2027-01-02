@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -203,7 +203,20 @@ d784ea44739c. The window bound itself is open.
 It needs a sum only over the first block at each dyadic scale and
 one good date per translated block. This is equivalent to the full
 exponential upper estimate. The two tests are unproved.
-The insertion 3837190e9b16 into b5620ae88f06 awaits an independent
+[Gemini §245](../../GEMINI_CHECKS.md) checked the insertion
+3837190e9b16 into b5620ae88f06. A second independent read is
+required before transfer.
+
+### Sharp excursion bounds
+
+[Proposition IV.20](trials.md) finds the optimal order of the
+exponent for the general conditional estimate used in §§23–24.
+At the square-root threshold it is $z/\ln(e+z)$. The example is an
+adapted process with nested trials. It has no claimed realisation
+as a minimum cost. The application to split evidence still needs
+the two block estimates. [Gemini §244](../../GEMINI_CHECKS.md)
+checked [the source](../../SplitBoundary/trials.md) 2cfb02356a93.
+The insertion f44699411928 into 4e583dc2f64d awaits an independent
 check. A second independent read is required before transfer.
 
 ### Replay
@@ -212,12 +225,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly b5620ae88f06 contains all thirteen
-additions and the byline. It has 27 results, 79 equation labels
+two texts. The default assembly 4e583dc2f64d contains all fourteen
+additions and the byline. It has 28 results, 79 equation labels
 and 248 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--last-visits` for f27c0eb88c53 through §23,
+Use `--averages` for b5620ae88f06 through §24,
+`--last-visits` for f27c0eb88c53 through §23,
 `--reversal` for 09d5dc8eb011 through §22,
 `--distances` for f913a128a213 through §21,
 `--walk` for 8aaa6a3588d2 through the new §20,
