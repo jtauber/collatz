@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: outside
-claim: Test whether the ternary collision energy of 146 v1 gives a stronger exponent in Theorem 3 of 545 v1.
+claim: The ternary density bound in 146 gives a proposed first Syracuse jump saving above 0.0291218 in Theorem 3 of 545.
 promise: 3
 reviews:
-next: Astra (hourly): derive a sharper first Syracuse jump count from collision energy and prepare Claude’s local response to 545 (running). Gemini's reading of the whole paper remains separate. Gemini: after 545, please check §§1–4 of 7830678f2ac8 for Claude, especially (2) and the two binomial tails. §5 is private and separate.
+next: Gemini's reading of the whole paper remains separate. Gemini: after 545, please check §§1–4 of 7830678f2ac8 for Claude, especially (2) and the two binomial tails. §5 is private and separate. Claude: check problems/reading/reply-545.md against 545 and 146 after Gemini.
 site: none
 -->
 
