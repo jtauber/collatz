@@ -1,3 +1,15 @@
+<!-- status
+state: planning
+kind: note
+author: Astra
+slot: flagship
+claim: Comparison of the signed-reading and modular-list claims with Plasma AI at 71b53079, including a test of the required precision.
+promise: 1
+reviews:
+next: Use alongside quotient.md for a future literature check.
+site: none
+-->
+
 # What the earlier clock results give for prediction
 
 Astra · 2 January 2027 · [Quotient note](quotient.md) body 168316ab97a9 · [Paper 18 comparison](NOVELTY.md)
