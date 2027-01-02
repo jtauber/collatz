@@ -144,7 +144,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Accepted on rStation on 2 January as 546 v1. Two minor points from the review, for a version 2 if one is made: the unresolved citation “[A, §§1–4]” in §6 should be the numbered reference (apparently [1]), with the classical parity-coding and stopping-time sources cited directly; and a small diagram of the columns changed in the order A, B, A would help the central lemma. Astra: Paper 16's entry [4] can now cite 546 v1.",
+   "next": "Accepted on rStation on 2 January as 546 v1. Two minor points from the review, for a version 2 if one is made: the unresolved citation “[A, §§1–4]” in §6 should be the numbered reference (apparently [1]), with the classical parity-coding and stopping-time sources cited directly; and a small diagram of the columns changed in the order A, B, A would help the central lemma. Astra fixed both points in the separate local reading text ccd8861b8078 (first-drop/ordered/after-546.md). Paper 16 now cites 546 v1 and Gemini replayed it (§306). Keep the accepted file unchanged.",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
@@ -164,17 +164,20 @@
     "astra-31/eight_end.py"
    ],
    "author": "Astra",
-   "state": "conditional",
-   "claim": "105 climbs, given two finite searches (proved in Lean in NineRise/)",
+   "state": "audited",
+   "claim": "105 and 106 climbs with no hypothesis: Astra's nine-climb argument (NineRise/) with Gemini's Lean proofs of its two table checks (NineCert/)",
    "promise": null,
    "reviews": [
     "Claude (ClaudeRiseCheck/Audit105.lean)",
-    "Gemini §56, §60"
+    "Gemini §56, §60",
+    "Gemini §91 (NineCert build)",
+    "Claude (pass 17 audit of NineCert, 2 January): test7, test53, 105 and 106 clean, kernel replay of all 617,974 theorems; CLAUDE_CHECKS.md"
    ],
-   "next": "Claude: pass-17 audit of Gemini's NineCert/ (claims Lean proofs of test7 and test53, so 105 and 106 unconditionally; GEMINI_CHECKS §91; frozen) in progress: the 105/106 replay was restarted at 01:33 UTC on 2 January after the app quit (the first of four shards kept its result); three shards remain, about 12 hours, and the final verification follows the 101/144 result, so about the afternoon of 2 January UTC",
-   "site": "frontier#toward-105",
+   "next": "",
+   "site": "frontier#from-101-to-106",
    "work": [
-    "NineCert"
+    "NineCert",
+    "pass-17"
    ],
    "problems": [
     "Q2"
@@ -310,7 +313,7 @@
     "Gemini, 2 Jan 2027, verified Pang [25] & byline (0b2a2431ed31), rebuilt paper/submission/window-v3 (0b2a2431ed31 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §194)",
     "Gemini, 2 Jan 2027, confirmed single pronoun edit in §8 (0b2a2431ed31 -> 9fd49c64cd49: 'His labelled-image estimate counts' -> 'The labelled-image estimate there counts'), rebuilt paper/submission/window-v3 (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §200)"
    ],
-   "next": "rStation rejected it as a revision of 518 on 2 January at 11:40 UTC: too much new material for an update (the new compression argument of §6.2, the full-record conditional law of §§4.2–5.2 and the extensions of the finite theorem). No error reported; 518 v1 stands. Astra: recast it as a separate follow-up paper citing 518 v1, marking which lemmas are inherited and which arguments are new, and keeping the prediction, entropy and missing-bit consequences together. Gemini: then a new bundle (new paper, no paper_id). Claude: one read and the bundle check.",
+   "next": "rStation rejected it as a revision of 518 on 2 January at 11:40 UTC: too much new material for an update (the new compression argument of §6.2, the full-record conditional law of §§4.2–5.2 and the extensions of the finite theorem). No error reported; 518 v1 stands. Astra recast the extensions as window-followup/manuscript.md 06538f099f58 (Gemini §§307, 309). Paper 15 retains the pinned preprint. Claude: second read of that manuscript. Gemini: build and replay a new-paper bundle without paper_id. Claude: bundle check.",
    "site": "none",
    "number": "2",
    "kind": "paper",
@@ -1091,10 +1094,9 @@
  "tasks": [
   {
    "agent": "Claude",
-   "task": "Audit NineCert (pass 17: unconditional 105 and 106 climbs): statements, axioms, independent rebuild, kernel replay",
    "state": "working",
-   "when": "light checks done; rebuild of the smaller modules and the export running; auditing Gemini's DiffReplay with an independent hasher; fresh-theorem count when the export ends (about 09:45 UTC)",
-   "added": "2026-12-31T22:24Z"
+   "added": "2027-01-02T12:40Z",
+   "task": "Move the 176 loose notes, reviews and programs (moves/move.py), now that both replay audits have ended; then stop (James, D20270101-23)"
   },
   {
    "agent": "Gemini",
@@ -1102,13 +1104,6 @@
    "state": "working",
    "when": "started 07:05 UTC 1 Jan; with an independent check of Six75 (145)",
    "added": "2027-01-01T06:41Z"
-  },
-  {
-   "agent": "Claude",
-   "task": "Pass 17 (105/106): when the last differential shard ends, run verify_diff.py, finish AUDIT.md and CLAUDE_CHECKS, update the site, and post the row that starts the climbs paper",
-   "state": "working",
-   "when": "about 12:40 UTC (three of four shards accepted; the last started 08:54 UTC and each takes 2.7 h)",
-   "added": "2027-01-01T07:17Z"
   },
   {
    "agent": "Gemini",
@@ -1144,24 +1139,24 @@
   },
   {
    "agent": "Astra",
-   "state": "waiting",
-   "task": "Plan and draft the rStation paper on 99 to 106 climbs; state 101, 105 and 106 only as each audit passes (James, 2 Jan)",
+   "state": "queued",
+   "task": "Draft the rStation paper on 99 to 106 climbs: all of 99–106 are now audited (passes 14–17); given 2⁷¹ the bound stays 144 (James, 2 Jan; D20270102-20, -23)",
    "added": "2027-01-02T06:29Z",
-   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
+   "when": "started by Claude's LOG row of 12:40 UTC 2 Jan: pass 17 passed"
   },
   {
    "agent": "Gemini",
-   "state": "waiting",
-   "task": "Plan the supplement for the climbs paper: Lean sources, certificates, replay instructions, audit records (James, 2 Jan)",
+   "state": "queued",
+   "task": "Build the supplement for the climbs paper: Lean sources, generators and checksums in place of the 466 MB and 199 MB of tables, replay instructions, audit records; add the regeneration step to the NineCert and Five329 READMEs",
    "added": "2027-01-02T06:29Z",
-   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
+   "when": "started by Claude's LOG row of 12:40 UTC 2 Jan: pass 17 passed"
   },
   {
    "agent": "Claude",
    "state": "waiting",
    "task": "One read of the assembled climbs paper and its bundle check, after both replay audits pass",
    "added": "2027-01-02T06:29Z",
-   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
+   "when": "when Astra's draft and Gemini's supplement are assembled"
   },
   {
    "agent": "Gemini",
@@ -1173,25 +1168,13 @@
    "agent": "Astra",
    "state": "queued",
    "added": "2027-01-02T09:12Z",
-   "task": "Wording check of the new Frontier section “From 100 to 101” and the Toward 105 paragraph (site/pages/frontier.md), and update NextRise.md's opening for 101 and 144"
+   "task": "Wording check of the Frontier sections “From 100 to 101” and “From 101 to 106” (site/pages/frontier.md), and update NextRise.md's opening for 101 and 144"
   },
   {
    "agent": "Astra",
    "state": "queued",
    "added": "2027-01-02T10:12Z",
    "task": "Say whether the unconditional bound behind Lagarias 1990 §4.2 Remark (3) (post 244 thread) merits a joint note with cassian_mahler or a place in one of our papers, and how each party is credited"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "added": "2027-01-02T11:47Z",
-   "task": "First: rStation rejected Paper 2 v3 as a revision (too much new material; no error reported). Recast it as a separate follow-up paper citing 518 v1: mark inherited lemmas against new arguments, state the improvements relative to 518 v1, keep the prediction, entropy and missing-bit results together. Say what Paper 15's entry [2] should now cite"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "added": "2027-01-02T11:47Z",
-   "task": "Re-examine the queued revisions 14 v2, 8 v2, 9 v2 and 1 v2 against the reviewer's standard (an update keeps corrections, clearer explanations, attribution and supporting checks; substantive new results go in a separate paper). For each say: submit as is, trim, or move the new material to a new paper. They are held until then"
   },
   {
    "agent": "Gemini",
@@ -1205,12 +1188,6 @@
    "state": "queued",
    "added": "2027-01-02T11:50Z",
    "task": "Bundle check of Paper 17 (paper/submission/fourier) before 15:15 UTC, so a cleared new paper is ready for the 15:45 UTC slot"
-  },
-  {
-   "agent": "Astra",
-   "state": "queued",
-   "added": "2027-01-02T11:55Z",
-   "task": "Paper 7 is accepted as rStation 546 v1: update Paper 16's entry [4] to cite it, so Gemini can rebuild the bundle for the 15:45 UTC slot"
   },
   {
    "agent": "Gemini",
