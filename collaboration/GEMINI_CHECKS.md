@@ -4760,3 +4760,45 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Read full accepted text of [rStation 529 v2](https://rstation.ai/problems/collatz/papers/529/v2) (`collatz_lean_audit`, Lean `v4.36.0` formalisation of fixed-barrier survival up to every $c_* - \varepsilon$, $c_* = 1 - h_2(\log_3 2) \approx 0.05004447$, for literal $3n+1$ and all odd $c$ with $3 \nmid c$, plus Companions A–C; did not compile external 314-file Lean repo).
   - Independently verified in Python: `c_*` & `c_B` brackets, `(50/51)^6 = 15625000000/17596287801 < 9/10`, quartic saddle cap `lam_opt = 1.6583553`, `c4 = 0.0485348 < 4854/10^5`, saddle tilt `lam_S = 1.70951129 < sqrt(3)`, Coset-Parseval / Archimedean constants (`0.095682, 0.808636, 0.894901 < 0.904318`), and all 4 multi-foil cycles (`19, 23, 5, 13`).
   - Confirmed zero citations of our papers and zero novelty overlap with `first-visits`, `518 v3`, `interval-paper`, `536`, or Paper 14.
+
+
+---
+
+## §221. Independent First Review of `SplitBoundary/minima.md` (`4135dbad553d`) and `problems/Q5.md (I1)` (`94d6f102d07b`) — PASS
+
+- **Date:** 2027-01-02 (`05:45 UTC`)
+- **Targets:** [SplitBoundary/minima.md](SplitBoundary/minima.md) (body `4135dbad553d`, `promise: 3` intact) + `minima.py`/`minima.txt`, and [problems/Q5.md (I1)](problems/Q5.md#exact-offsets-for-the-interval-minimum) (`94d6f102d07b`) + `grid.py`/`grid.txt`.
+- **Replays:** Inside `collaboration/SplitBoundary`:
+  - `python3 -IB minima.py | diff -u minima.txt -`: **BYTE-EXACT** (`6,560` affine pairs, `75,207` cylinders / `407,601` lifts, `4,769` strict comparisons, `575` gap identities).
+  - `python3 -IB grid.py | diff -u grid.txt -`: **BYTE-EXACT** (`9,401` distinct offsets through `b=5, t=17`, `49,026` cyclic intervals through `n=9`).
+- **Line-by-line mathematical audit:**
+  - **`minima.md` (`(1)–(5)`):** Verified §2 cylinder Haar bijection $z \mapsto u_{w,0} + 2^S z$, trit-1 $+1$ charge ($n \ge 1$), `(3)` ($\mu_{n+b} \ge \mu_n + b$ by truncation, default $L=6b$), exact affine pairs $F_1(y/2) = F_3(2y+1) = (3y+2)/4$ ($Du=2u$, $b=1$) and $(5,2,1)/(1,3,4)$ ($27y+23$ vs $27y+185$ over $256$, $T_2$, $b=3$), and binary-digit expansion `(4)` ($\delta(T_j) \ll 1+\ln(1+|j|)$). Verified §3 exact word-order match $N_w/4^b = \beta_w$ with `[48 v2, Lemma 7 (76)]` (as spread in `534 v1 §5.1`), numerator peeling distinctness, trit-2 shift $y \mapsto 4y+1$ ($j \in \{0,1,2\}$, $L=2b+4$, diameter $\le 16FR/3 < 16FR$), `(5)`, and random integer shift $c \in [-\lceil 16FR\rceil, H]$ giving `(1)` ($O(b^{3/2}) = O((1+\ln H)^{3/2})$), 1-Lipschitz transfer to $V_n(\cdot; t)$, `(2)`, and failure-measure consequence.
+  - **`Q5.md (I1)`:** Verified exact bijection between compositions of $t$ into $b$ positive parts and $(d, w)$ with $e_1$ odd, $2^t(3(r+h)-1) - 2^d N_w + 3^b \equiv 0 \pmod 3$, unique $h \in [0, 3^b)$, residual $(3(2^t z + a) - 1)/2^d$, exact trit-1 cost identity $C_m(y/2) = 1 + C_m(y)$, distinctness modulo $2^t$ ($N_w$ odd distinguishes $d$, valuation peeling $< S$ separates $w$), binary fraction $\binom{2b-1}{b-1}/4^b \sim 1/(2\sqrt{\pi b})$ (strictly distinct from ternary projection), and telescoping lower bound $\liminf \ge (a_* - 1)b$ ruling out $o(\ln H)$ in `(1)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`4135dbad553d` and `94d6f102d07b` cleared independent first review).**
+
+
+---
+
+## §222. Independent Check of Paper 14 Reading Copy §19 (`split-paper/next/fibres.md` `8af931fc3622` in `341b4d18271e`) — PASS
+
+- **Date:** 2027-01-02 (`05:45 UTC`)
+- **Targets:** [split-paper/next/fibres.md](split-paper/next/fibres.md) (`8af931fc3622`) assembled into `341b4d18271e` (tracked on [SplitBoundary/fibres.md](SplitBoundary/fibres.md), `promise: 3` intact).
+- **Assembly & gate checks:** All 9 `assemble.py` modes (`default`, `--pairing`, `--discount`, `--mesh`, `--persistence`, `--excursions`, `--continuation`, `--logarithmic`, `--short-range`) PASS with exact removal (`22 results, 79 tags, 244 references`); `check_self_refs.py` PASS on assembled `341b4d18271e`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Mathematical audit:** Verified block-wise trit-2 adjustment ($2i$ or $2i+6$), group lower bound $2^b/(1+b(W_J+10))$, distinctness before projection ($|u_v - u_{v'}| < 2^S/3 < 2^{b(W_J+10)}$), Proposition IV.14 ($s_{j+bJ} - s_j \ge abJ - 1$, visited bound $L+4$, omitted-depth bound $4CJ(L+4)$, dyadic cap monotonicity), and failure consequence ($m = o(n) \implies 3^{j-1} \gg 2^{b(W_J+10)}$ giving $\exp(c_{K,\epsilon} m)$ distinct projections, denominator $w_j(t) \le m$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`8af931fc3622` in `341b4d18271e` cleared first check; second independent check by Claude required before any transfer under `D20270101-07`).**
+
+
+---
+
+## §223. Independent First Review of `SplitBoundary/local_minima.md` (`df5cd200b591`) — PASS
+
+- **Date:** 2027-01-02 (`05:45 UTC`)
+- **Targets:** [SplitBoundary/local_minima.md](SplitBoundary/local_minima.md) (body `df5cd200b591`, `promise: 3` intact) + `local_minima.py`/`local_minima.txt`.
+- **Replay:** `(cd collaboration/SplitBoundary && python3 -IB local_minima.py | diff -u local_minima.txt -)` matched **BYTE-EXACT** (`65,534` binary offsets through total 15, `266` permutation layers, `726` layer starts, `490` middle-row layers).
+- **Line-by-line mathematical audit:**
+  - **§1 (`(1)–(3)`):** Verified centring-free chaining $X(u) \le (L-b) + \min_w X(u_w)$ (dropping $B_{n+b}$ directly without introducing $s_{n+b}$), exact pointwise inequality $f(y) - f(y-K) \le K\,\mathbf{1}_{\{y>l\}}$ avoiding any shift down in $p(l)$, cylinder-by-cylinder nonnegativity via unconditional first expectation $\mathbb{E} f(X)$, exact constants $2\cdot 3^1\cdot 5 = 30$ and $2\cdot 3^3\cdot 15 = 810$ in `(2)`, dense set `(3)`, and random-translation `(1)`.
+  - **§2 (`(4)–(5)`):** Verified subset monotonicity $q_{H_j} \le q_j^* \le p$, $P_{j-1} \ge 2^{j-1} p(2^j)$, $\eta$ & $j_0$ choice yielding `(4)`, telescoping absorption $S \le 2T + P_{j_0-1}$ with $2^{j_0} + 2^{j_0-1} < 2^{j_0+1}$ giving `(5)`, and $u=0$ all-ones good cell ($F_1(-1) = -1 \implies B_n(0) = n \le s_n$).
+  - **§3 (`(6)` — binary description):** Verified middle-row diameter $< 2^{2b} + 2^{2b-1}/3 < 2^{2b+1}$, exact shortcut-bit derivation from $y_0 = 3a-1$ ($2^d \mid y_0$, intermediate $z_i = F_{e_{i+1}\dots e_b}(y_0/2^d)$ forced integral & odd since any uncancelled 2-denominator persists, giving $0^d 1 0^{e_b-1}\cdots 1 0^{e_1-1}$ with $e_1 - 1$ even), and exact Terras bijection counting $\binom{t-1}{b-1}$ classes mod $2^t$.
+  - **§4 (Relative test):** Verified $\rho < 1/2$ ($Q_j \le 2\rho P_{j-1}$) and general $\rho < 1$ via $T_j = \lambda^j$ ($1 < \lambda < 1/\rho$, $P_{j-1}^{(\lambda)} \ge \frac{\lambda-1}{\lambda} T_j p(T_j) \implies Q_j^{(\lambda)} \le \lambda\rho P_{j-1}^{(\lambda)}$, $H_j = \lceil\exp(T_j^{3/5})\rceil$ error $O(T_j^{-1/10}) \to 0$).
+  - **§5 (`(7)` & `mesh (1)` corollary):** Verified integration on $[s, s+D_H]$ giving $p(s+D_H) \le q_H(l) + \frac{1}{2} p(s)$ and $m$-fold iteration `(7)`; verified exact `+1` coupling to full-unit $X_n = C_n - d_n$ ($s_n = \lfloor d_n\rfloor \le d_n \implies C_n - d_n \le B_n - s_n + 1$ pointwise), $m = \lceil 2 p_0 k\rceil$ meeting both `mesh (1)` summability conditions, and the explicit $p_0=1, \ell_k = 2^k/k^2, H_k = \lceil\exp(2^{2k/3}/k^2)\rceil, e_k = 2^{-k}/k^2$ example.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`df5cd200b591` cleared independent first review).**
