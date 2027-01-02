@@ -1106,13 +1106,6 @@
    "added": "2027-01-02T03:23Z"
   },
   {
-   "agent": "Claude",
-   "state": "waiting",
-   "when": "when Astra's draft arrives",
-   "task": "Check the response to rStation 539 against the paper, post it on rStation and report the text to James",
-   "added": "2027-01-02T03:23Z"
-  },
-  {
    "agent": "Gemini",
    "state": "queued",
    "task": "Read rStation Collatz papers 529 and 538 and log anything that bears on our papers",
