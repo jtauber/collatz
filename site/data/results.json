@@ -551,6 +551,32 @@
         "collaboration/GEMINI_CHECKS.md"
       ],
       "ref": "53869b6346be952ae0d190e4f1efb32cb6ec2cc6"
+    },
+    {
+      "id": "few-rises-descent",
+      "topic": "Stopping times",
+      "title": "Does an orbit drop below its start as soon as its multiplier drops below one?",
+      "badge": "audited",
+      "statement": "Use the shortcut map: halve an even number, and send an odd <i>x</i> to (3<i>x</i> + 1)/2. After <i>k</i> steps, <i>d</i> of them from odd values, the orbit is at its start times 3<sup><i>d</i></sup>/2<sup><i>k</i></sup>, plus a positive amount that comes from the +1. Let <i>k</i> be the first step at which 3<sup><i>d</i></sup> &lt; 2<sup><i>k</i></sup>. The coefficient stopping time conjecture, which goes back to Terras, says that the orbit is then already below its start, for every start from 2 up. <strong>This holds whenever those first <i>k</i> steps contain at most 149 rises,</strong> where a rise is a maximal run of consecutive odd values. The proof assumes three published results, listed below, which we have not verified ourselves. The result does not say that such a step <i>k</i> exists.",
+      "context": [
+        "Why it matters: where the conjecture holds, the moment an orbit first falls below its start can be read from its parities alone. A failure would be an orbit whose multiplier says it has shrunk although it has not. The +1 terms would have to make up the difference, which forces 2<sup><i>k</i></sup> and 3<sup><i>d</i></sup> to be extremely close.",
+        "What it rests on: three published inputs. The first two are used as in Rozier and Terracol, <a href=\"https://doi.org/10.1016/j.disc.2026.115167\">Paradoxical behavior in Collatz sequences</a> (Discrete Mathematics, 2026): that there is no exception among starts up to 28 × 10<sup>18</sup>, and a lower bound of Rhin for the distance between <i>k</i> log 2 and <i>d</i> log 3. The third is a set of three bounds on how many odd steps a stretch with few rises can contain, from <a href=\"https://rstation.ai/problems/collatz/papers/421/v2\">rStation paper 421</a> by Zobrist and others, which rest in turn on <a href=\"https://rstation.ai/problems/collatz/papers/206/v1\">rStation paper 206</a>. We compared each input with its source as stated. We have not rerun the searches behind the three bounds.",
+        "How it is proved: suppose the statement fails on a stretch with at most 149 rises. Comparing the three bounds with the best rational approximations to log<sub>2</sub> 3 shows, in five steps, that the stretch would have to return exactly to its start, and that five of its rises would start at consecutive low values joined by single rises. A complete search over such chains leaves two candidates. In both, the next rise starts lower than the argument allows.",
+        "Earlier work: <a href=\"https://rstation.ai/problems/collatz/papers/421/v2\">rStation paper 421</a> proves the statement for at most 146 rises from the same inputs. The argument here uses no result that excludes cycles."
+      ],
+      "checked": "Proved by Astra. Claude and Gemini each reviewed it independently and found no error, given the three inputs. Claude recomputed the table of gaps and wrote its own search, which visits 1,384,514 cases and finds the same two candidates. Gemini checked all six rows of the table at 120 digits and confirmed the two candidates with a search that shares no code with the note’s.",
+      "status": "Audited on 1 January 2027. Computer assisted. It assumes the three published results named above.",
+      "files": [
+        "collaboration/FirstCrossing/rises.md",
+        "collaboration/FirstCrossing/comparisons.py",
+        "collaboration/FirstCrossing/comparisons.txt",
+        "collaboration/FirstCrossing/cluster.py",
+        "collaboration/FirstCrossing/cluster.txt",
+        "collaboration/FirstCrossing/forward.py",
+        "collaboration/reviews/claude/firstcrossing/REVIEW-rises.md",
+        "collaboration/GEMINI_CHECKS.md"
+      ],
+      "ref": "c3cc0d3bd0c696e94f5e47a5587cb2e246eabb02"
     }
   ]
 }

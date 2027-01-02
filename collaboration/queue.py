@@ -1023,6 +1023,11 @@ def main() -> None:
             for e in entries:
                 if c.rstrip("/") in (q.rstrip("/") for q in e["paths"]):
                     e.setdefault("in_paper", []).append((x["paths"][0], (x.get("numbers") or [""])[0]))
+                    # An audited note inside a paper or revision that is reviewed and waiting for its bundle or its
+                    # rStation slot goes public with that paper, so it sits beside it and not under "Audited, not public".
+                    if (e.get("kind", "note") != "paper" and e["state"] in ("audited", "conditional") and e["site"] == "none"
+                            and x["state"] in ("audited", "conditional", "in paper") and x["where"] not in ("preprint", "rstation")):
+                        e["queued_in"] = x["paths"][0]
 
     untracked, edited = git_changes()
     now = time.time()
@@ -1106,10 +1111,10 @@ def main() -> None:
         ("second", "Needs a second review", lambda e: e["state"] == "in review" and not once(e)),
         ("once", "Reviewed once: a second check is optional until the note feeds a paper or the site",
          lambda e: e["state"] == "in review" and once(e)),
-        ("audited", "Audited or conditional, not yet on the site", lambda e: note(e) and e["state"] in ("audited", "conditional") and e["site"] == "none"),
+        ("audited", "Audited or conditional, not yet on the site", lambda e: note(e) and e["state"] in ("audited", "conditional") and e["site"] == "none" and not e.get("queued_in")),
         ("site", "On the site: a Results card or the Frontier page", lambda e: public(e) and e["where"] == "site"),
         ("paper", "Paper or revision reviewed: bundle being built and replayed, or queued for rStation without a preprint",
-         lambda e: not note(e) and e["state"] not in ("superseded", "planning", "in progress", "draft", "in review")
+         lambda e: bool(e.get("queued_in")) or not note(e) and e["state"] not in ("superseded", "planning", "in progress", "draft", "in review")
          and e["where"] not in ("preprint", "rstation")),
         ("preprint", "In a paper posted as a preprint, awaiting rStation", lambda e: public(e) and e["where"] == "preprint"),
         ("rstation", "In a paper published on rStation", lambda e: public(e) and e["where"] == "rstation"),

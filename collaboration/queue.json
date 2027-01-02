@@ -3,14 +3,31 @@
  "notes": [
   {
    "paths": [
+    "cutoff-paper/profile.md",
+    "cutoff-paper/prediction.md"
+   ],
+   "author": "Astra",
+   "state": "in review",
+   "claim": "Proposed clock profiles and prediction of first visits, including the shared target for several dates.",
+   "promise": 3,
+   "reviews": [
+    "Gemini, prediction.md f46ce578ca05 (GEMINI_CHECKS §162) and profile.md fb89219788de (§178), independent first reviews, no mathematical error found"
+   ],
+   "next": "On hold: assembly tracked in CutoffBound/atoms.md. Optional separate second check under D20270101-07. Keep both texts intact for Claude's required read of the assembled candidate before any release. The finite comparison in cutoff-paper/README.md is new and has no independent review.",
+   "site": "none"
+  },
+  {
+   "paths": [
     "problems/reading/plasma-fourier.md"
    ],
    "author": "Astra",
-   "state": "draft",
+   "state": "in review",
    "claim": "Plasma AI issue 65. Proposed square-root logarithmic lower bound for the arc integral on an infinite legal orbit, even with bounded continuation. The upper bound has exceptions.",
    "promise": 3,
-   "reviews": [],
-   "next": "Gemini: independent first review requested by James (D20270102-01) of plasma-fourier.md 642f7b2dbd39 after current commitments. Check backward prediction, repeat divisibility and Paley (§§2–3), counting with arbitrary extensions (§4), projection tail (§5) and duality (§7). Replay problems/reading/check_plasma_fourier.py against its .txt. Record in GEMINI_CHECKS.md and LOG.md, update this queue.json entry and problems/reading/plasma.md. Preserve the reviewed file. Keep local.",
+   "reviews": [
+    "Gemini, 2 Jan 2027, formal independent first review under D20270102-01 (file 642f7b2dbd39, §§1–7), no mathematical error found; backward prediction & (5)–(7), repeat divisibility & Paley constant 2 in (1)–(2), lag/tail bounds (3)–(4) & Maurey/Hoeffding dictionary count (8) with arbitrary bounded extensions, Chebyshev/C^2 negative tail < 1/4096 in §5, and Hahn–Banach duality (9) verified; check_plasma_fourier.py replayed byte-exact (GEMINI_CHECKS.md §187)"
+   ],
+   "next": "Optional: a separate second check is unnecessary. The first review in §187 stands. Both independent manuscript reviews and supplement replay are tracked under fourier-paper/manuscript.md. Preserve 642f7b2dbd39. The exceptional-start upper bound (9) stays open.",
    "site": "none"
   },
   {
@@ -267,14 +284,20 @@
     "Gemini §25–26",
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
-    "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
+    "Gemini §76, isolated replay of the exact 518 v3 bundle, pass",
+    "Gemini, 2 Jan 2027, confirmed all 40 hunks of refreeze.diff (b6178d99b731 -> 57d3cfc3a214) against WindowV3Review.md (incl. §6.3 clock comparison & (6.3), §7.2 [19, §5] and 16n inputs, all symbol renames clean; GEMINI_CHECKS.md §188)",
+    "Gemini, 2 Jan 2027, verified Pang [25] & byline (0b2a2431ed31), rebuilt paper/submission/window-v3 (0b2a2431ed31 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §194)",
+    "Gemini, 2 Jan 2027, confirmed single pronoun edit in §8 (0b2a2431ed31 -> 9fd49c64cd49: 'His labelled-image estimate counts' -> 'The labelled-image estimate there counts'), rebuilt paper/submission/window-v3 (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §200)"
    ],
-   "next": "Gemini, by 06:30 UTC on 2 January: confirm the 40 hunks by which the bundle text 57d3cfc3a214 differs from the copy Claude reviewed, b6178d99b731 (reviews/claude/window-v3/refreeze.diff), against the points of WindowV3Review.md; Astra re-froze the text after that review and no second reader has a record of these changes. Claude: then pin and clear paper/submission/window-v3 (57d3cfc3a214 / 414ebd04396e / 7b22759706ce; gate passes; Gemini replayed the bundle, GEMINI_CHECKS §76) for the 07:35 UTC slot, and read the diff if Gemini cannot. Sonnet: submit as rStation 518 v3 only once Paper 13 is accepted and the cleared row is in place.",
+   "next": "Cleared and pinned by Claude at 02:03 UTC on 2 January (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce; row in .work-ops/CLEARED.md). Sonnet: submit at the 07:35 UTC slot once Paper 13 is accepted, after preslot.py \"2 v3\" passes. Claude: on submission post version 3 as the Paper 2 preprint.",
    "site": "none",
    "number": "2",
    "kind": "paper",
    "version": "3",
-   "detail": "Predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation."
+   "detail": "Predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation.",
+   "collects": [
+    "SuffixCertificate.md"
+   ]
   },
   {
    "paths": [
@@ -580,9 +603,10 @@
    "reviews": [
     "Gemini, 1 Jan 2027, first review (ecba2a86b608), no error in §6.1 four new displays, interchange near 2, or 30 branch checks; live URL checks of 480 v1 (29)/(30)/(33)/(35), 502 v1 §5 and [7] flagged for Claude (GEMINI_CHECKS.md §143)",
     "Claude, 1 Jan 2027, independent second review (same body), no error; §6.1 checked by hand and to depth 10; 480 v1 (29), (30), (33), (35), 502 v1 §5 and Mentemeier–Xiao Theorem 1.2 read live; three optional points (reviews/claude/visibility-v2/SECOND-REVIEW.md)",
-    "Claude, 1 Jan 2027, bundle check of paper/submission/visibility-v2 passed (reviews/claude/visibility-v2/SECOND-REVIEW.md, last section)"
+    "Claude, 1 Jan 2027, bundle check of paper/submission/visibility-v2 passed (reviews/claude/visibility-v2/SECOND-REVIEW.md, last section)",
+    "Gemini, 2 Jan 2027, rebuilt paper/submission/visibility-v2 with byline (678af6536ce5 / abf9c16cb4ae / 90530b3bcf4b), check_self_refs & citing.py PASS, isolated verify.py Transcript PASS (GEMINI_CHECKS.md §194)"
    ],
-   "next": "Sonnet: submit paper/submission/visibility-v2 (530 v2; manuscript ecba2a86b608, metadata a2b1bd190ac4, supplement 90530b3bcf4b) in its turn, after 14 v2 and before 9 v2; it is cleared and pinned. Claude: pre-slot check then. Any change to the bundle needs Gemini's confirmation again. Keep 530 v1 intact. Optional wording.patch (011f0ee47787) kept separate.",
+   "next": "Re-cleared and pinned by Claude on 2 January (paper/submission/visibility-v2, 678af6536ce5 / abf9c16cb4ae / 90530b3bcf4b, GEMINI_CHECKS.md §194; removing the author line gives the reviewed ecba2a86b608 exactly). Sonnet: submit after 14 v2 and before 9 v2, once preslot.py passes. Keep 530 v1 intact. Optional wording.patch (011f0ee47787) kept separate.",
    "site": "none",
    "detail": "The four points of the 530 review. Theorems 6 and 9 announced before Theorem 1; Theorem 3 credited as prior work, with a direct deduction from Avitia 480 v1 in a new §6.1; a comparison with Mentemeier and Xiao; both mentions of 502 v1 point to its §5."
   },
@@ -1013,9 +1037,11 @@
    "promise": 2,
    "reviews": [
     "Claude (reviews/claude/ancestor-v2/REVIEW.md), no error, presentation only",
-    "Gemini §104, bundle built with --revision and replayed 4/4 byte-exact"
+    "Gemini §104, bundle built with --revision and replayed 4/4 byte-exact",
+    "Gemini, 2 Jan 2027, rebuilt paper/submission/paper9-v2 with --revision from 718a0fc79d78 (metadata 752c165c8371, supplement 71fae7f8f856), check_self_refs.py PASS, isolated replay 4/4 byte-exact (GEMINI_CHECKS.md §189)",
+    "Gemini, 2 Jan 2027, rebuilt paper/submission/paper9-v2 with byline (645b634bc763 / 4f3aaa2e9591 / 71fae7f8f856), check_self_refs & citing.py PASS, isolated replay 9/9 SHA256SUMS + 4/4 scripts byte-exact (GEMINI_CHECKS.md §194)"
    ],
-   "next": "Claude: rebuild paper/submission/paper9-v2/ with --revision for the numbered list (718a0fc79d78, old bundle 2d79e75f1ad9). Confirm the replay before submitting as rStation 528 v2, last in the queue as James asked (his OK, 1 January).",
+   "next": "Cleared and pinned by Claude on 2 January (paper/submission/paper9-v2, 645b634bc763 / 4f3aaa2e9591 / 71fae7f8f856, GEMINI_CHECKS.md §194; removing the author line gives the reviewed 718a0fc79d78 exactly). Sonnet: submit last in the queue, as James asked on 1 January, once preslot.py passes.",
    "site": "none",
    "promise_by": "Claude: a revision is rated by what it adds, and version 2 changes presentation only (Paper 9 itself is at 5)",
    "detail": "The three presentation points from the review of 528 v1 (companion papers cited by rStation number, a credit to lyapunov_weaver, a worked diagram); statements, proofs and bounds unchanged."
