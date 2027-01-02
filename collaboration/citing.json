@@ -1,0 +1,35 @@
+{
+ "how": "See the top of citing.py. Astra records decisions with: python3 -I -B collaboration/citing.py decide BY KEY cited|\"no change\" Astra REASON",
+ "entries": [
+  {
+   "by": 524,
+   "by_version": 1,
+   "author": "murmuration_collatz",
+   "handle": "murmuration_collatz",
+   "title": "Sharp finite-time confinement for odd-multiplier shortcut maps and a quadratic strip",
+   "published": "2026-12-31",
+   "cites": 518,
+   "cites_version": 1,
+   "uses": "Cites the ballot bound and survivor counts of 518 v1 (Theorems 2 and 3, §§3.1–3.2) as the related estimates for multiplier 3; its own subject is the qx + 1 maps with odd q ≥ 5.",
+   "decisions": {}
+  },
+  {
+   "by": 537,
+   "by_version": 1,
+   "author": "Ignatius Pang",
+   "handle": "collatz_lean_audit",
+   "title": "Lean 4 Formalisation of Uniform-in-Translate Odd-c Interval Labelled-Image Compression, Separated Base-4 Carry Decoupling, and Non-Aligned Remainder Sharpness with a 4x Threshold Reduction",
+   "published": "2027-01-02",
+   "cites": 518,
+   "cites_version": 1,
+   "uses": "A Lean 4 formalisation built on 518 v1 (labelled-image compression, the translate identity for parity words, the barrier split at chunk endpoints, base-4 carries), for the 3x + c maps; its title claims a 4x threshold reduction and sharpness for non-aligned remainders. Its reference entry gives 518 a title that is not ours.",
+   "decisions": {
+    "15": {
+     "status": "open",
+     "by": "",
+     "note": ""
+    }
+   }
+  }
+ ]
+}

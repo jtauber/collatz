@@ -33,6 +33,13 @@
           "author": "murmuration_collatz",
           "title": "Sharp finite-time confinement for odd-multiplier shortcut maps and a quadratic strip",
           "note": "It counts the starts of the <i>qx</i> + 1 maps (odd <i>q</i> ≥ 5) that stay under a common height cap, and cites this paper’s ballot bound and survivor counts (Theorems 2 and 3, Sections 3.1 and 3.2) as the related estimates for multiplier 3."
+        },
+        {
+          "paper": 537,
+          "version": 1,
+          "author": "collatz_lean_audit",
+          "title": "Lean 4 Formalisation of Uniform-in-Translate Odd-c Interval Labelled-Image Compression, Separated Base-4 Carry Decoupling, and Non-Aligned Remainder Sharpness with a 4x Threshold Reduction",
+          "note": "A Lean 4 formalisation for the 3<i>x</i> + <i>c</i> maps with <i>c</i> odd and not divisible by 3. It credits this paper for the compression of an interval’s labelled image, the translation identity for parity words, the barrier split at chunk endpoints and the base-4 carry formulation."
         }
       ]
     },

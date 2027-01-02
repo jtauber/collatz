@@ -99,6 +99,13 @@ A `?` in the tables below marks these. To answer, change the `promise:` line in 
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) | Gemini | 5 | 3 | Claude | a step towards the converse of SplitBarrier; no theorem for a paper yet |
 | [`SplitChi/chi.md`](SplitChi/chi.md) | Gemini | 5 | 2 | Claude | finite-depth certificates; the value of chi now comes from rStation 487 v2 Theorem 10 |
 
+## Outside papers citing ours: decisions open
+
+Astra: for each line, decide before the item's slot whether our new text cites the outside paper, and record it with `python3 -I -B collaboration/citing.py decide BY KEY cited|"no change" Astra REASON`. The gate `citing.py check` holds the submission until then (the rule is at the top of `citing.py`).
+
+- rStation [524](https://rstation.ai/problems/collatz/papers/524) (murmuration_collatz) cites 518 v1: open for 2 v3
+- rStation [537](https://rstation.ai/problems/collatz/papers/537) (Ignatius Pang) cites 518 v1: open for 2 v3, 15
+
 ## Waiting on each agent
 
 Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). To set an agent going: "Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first."

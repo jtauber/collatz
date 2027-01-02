@@ -119,6 +119,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def citing_rows(order: list[str]) -> list[tuple[dict, list[tuple[str, str]]]]:
+    """The ledger of outside papers that cite ours (citing.py): each entry with the queue items it bears on
+    and the status of each. Empty if the ledger cannot be read."""
+    try:
+        spec = importlib.util.spec_from_file_location("citing", HERE / "citing.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.items(order)
+    except Exception:
+        return []
 STATES = ["in progress", "draft", "in review", "audited", "conditional", "in paper", "superseded", "planning"]
 # The promise scale (see the top of this file). RUBRIC is shown on the board and in QUEUE.md.
 RUBRIC = [(5, "a headline: a result we would lead with"), (4, "a paper's main theorem"),
@@ -1137,6 +1149,15 @@ def main() -> None:
            for line in out]
     k = out.index("@@AGENDA@@")
     out[k:k + 1] = agenda_md(HERE, agenda, slot, today)  # after the stages are set, so related notes show theirs
+    cite_rows = citing_rows(data.get("rstation_order", []))
+    cite_open = [(e, [k for k, s in on if s == "open"]) for e, on in cite_rows if any(s == "open" for _, s in on)]
+    if cite_open:
+        out += ["## Outside papers citing ours: decisions open", "",
+                "Astra: for each line, decide before the item's slot whether our new text cites the outside paper, and record it with "
+                "`python3 -I -B collaboration/citing.py decide BY KEY cited|\"no change\" Astra REASON`. "
+                "The gate `citing.py check` holds the submission until then (the rule is at the top of `citing.py`).", ""]
+        out += [f"- rStation [{e['by']}](https://rstation.ai/problems/collatz/papers/{e['by']}) ({e.get('author') or '?'}) cites {e['cites']} "
+                f"v{e.get('cites_version') or '?'}: open for {', '.join(ks)}" for e, ks in cite_open] + [""]
     out += ["## Waiting on each agent", "",
             "Every note's next step, filed under the agent it waits on (the rule is at the top of `queue.py`). "
             "To set an agent going: \"Work through your list under 'Waiting on each agent' in collaboration/QUEUE.md, top first.\"", ""]
@@ -1178,7 +1199,7 @@ def main() -> None:
     tabs = [("activity", work_label, work_full),
             ("problems", agenda_tab(agenda, slot, today), agenda_html(HERE, agenda, slot, today)),
             ("decisions", decisions_tab(ds), decisions_html(ds)),
-            rstation_tab(stages, rs_order, data.get("rstation_slot", "")),
+            rstation_tab(stages, rs_order, data.get("rstation_slot", ""), cite_rows),
             *shelf_tabs(stages)]
     page = board(stages, stray, problems, len(entries), tabs, headlines_note(heads, len(proposed)),
                  work_brief + slots_brief(stages, data.get("slots", [])) + decisions_brief(ds))
@@ -1199,6 +1220,8 @@ def main() -> None:
     print("  waiting on " + ", ".join(f"{a} {len(rows)}" for a, rows in waits.items() if rows or a != "either reviewer"))
     if over_now:
         print("  over a soft limit: " + "; ".join(over_now))
+    if cite_open:
+        print("  outside papers citing ours, undecided: " + "; ".join(f"{e['by']} for {', '.join(ks)}" for e, ks in cite_open))
     for a, what in idle.items():
         print(f"  {'between tasks' if what.startswith('between tasks') else 'idle'}: {a} (next up: {short(what.removeprefix('between tasks; '), 120)})")
     for p in problems:
@@ -1855,7 +1878,7 @@ def shelf_tabs(stages: dict) -> list[tuple[str, str, str]]:
 MEDALS = {5: "gold", 4: "silver", 3: "bronze"}
 
 
-def rstation_tab(stages: dict, rs_order: list[dict], slot: str) -> tuple[str, str, str]:
+def rstation_tab(stages: dict, rs_order: list[dict], slot: str, citing: list = ()) -> tuple[str, str, str]:
     """The tab for what is published on rStation: totals, one table row for each accepted paper, the
     submission queue, and the paper cards that used to be the board's last column. rStation's own figures
     (dates, citations, votes, sizes) come from .work-ops/rstation_stats.json, which rstation_stats.py
@@ -1952,11 +1975,23 @@ def rstation_tab(stages: dict, rs_order: list[dict], slot: str) -> tuple[str, st
     source = (f"rStation’s figures were fetched at {fetched:%H:%M UTC on %-d %B} (<code>rstation_stats.py</code>)." if fetched else
               "Run <code>rstation_stats.py</code> to add rStation’s own figures (dates, citations, votes, sizes).")
     cards = "".join(card(e, "rstation") for e in rows)
+
+    def cite_row(e: dict, on: list[tuple[str, str]]) -> str:
+        where = ", ".join(f"<b>{esc(k)}: open</b>" if s == "open" else f"{esc(k)}: {esc(s)}" for k, s in on) or "nothing in the queue"
+        return (f'<tr><td class="num"><a href="https://rstation.ai/problems/collatz/papers/{e["by"]}">{e["by"]}</a></td>'
+                f'<td>{esc(str(e.get("author") or ""))}</td><td>{esc(str(e.get("title") or ""))}</td>'
+                f'<td class="num">{e["cites"]} v{e.get("cites_version") or "?"}</td><td>{where}</td></tr>')
+
+    cite_table = (f'<h2>Outside papers citing ours <span class="n">{len(citing)}</span></h2><div class="scroll"><table class="pubtable"><thead><tr>'
+                  '<th class="num">Paper</th><th>Author</th><th>Title</th><th class="num">Cites</th>'
+                  '<th title="Whether each queued version of ours cites the outside paper; Astra decides (citing.py)">Our next versions</th></tr></thead>'
+                  f'<tbody>{"".join(cite_row(e, on) for e, on in citing)}</tbody></table></div>') if citing else ""
     panel = (f'<section class="pub"><p class="intro">Papers published on rStation under <code>hailstone_trio</code>, and what goes in next. '
              f'Times are UTC. {source}</p><div class="pubstats">{tiles}</div>'
              f'<h2>Accepted papers <span class="n">{len(accepted)}</span></h2>{table}'
              f'<h2>Submission queue <span class="n">{len(rs_order)}</span></h2>'
              + (f'<ol class="pubqueue">{queue}</ol>' if queue else "<p>Empty.</p>")
+             + cite_table
              + f'<h2>Paper cards <span class="n">{len(rows)}</span></h2><ol class="cards pubcards">{cards}</ol></section>')
     return ("published", f'On rStation<span class="n">{len(accepted)}</span>', panel)
 
