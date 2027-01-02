@@ -189,7 +189,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`Departures/mergers.md`](Departures/mergers.md) · [Q1](problems/Q1.md) | Large groups must meet low and early. A pair of specified incoming branches seen in 5k steps controls departures at every cap exponent m ≥ 4k. | 3 | none | Hold for Gemini first review when capacity permits. Check (21)–(31), especially the near-octave transfer in §2, uniform deletions, list profile, distinct incoming edges, (29) and (31). Astra: test the bound at fixed pairs without assuming a rate. | – | no | none |
+| [`Departures/mergers.md`](Departures/mergers.md) · [Q1](problems/Q1.md) | Large groups must meet low and early. A pair of specified incoming branches seen in 5k steps controls departures at every cap exponent m ≥ 4k. | 3 | none | Hold for Gemini first review when capacity permits. Check (21)–(31), especially the near-octave transfer in §2, uniform deletions, list profile, distinct incoming edges, (29) and (31). Astra: test the bound at fixed pairs without assuming a rate. | – | yes | none |
 
 ## On hold or folded into another note: nothing to do until its author or a build releases it (29)
 

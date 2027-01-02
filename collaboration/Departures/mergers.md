@@ -143,7 +143,7 @@ calculation (4)–(5) there applies for every $1\le n\le j/10$ with
 $I_\Delta=[\Delta-1,\Delta+2]$ in place of its final interval.
 On the ternary integers with Haar probability write, as there,
 $$
- g_n(u)=3^n\Pr(\beta_n\equiv u\bmod3^n,\ 
+ g_n(u)=3^n\Pr(\beta_n\equiv u\bmod3^n,\,
          V_i>0\ (1\le i\le n),\ V_n\in I_\Delta),
 $$
 where $V_i$ is the sum of $i$ independent positive geometric letters
