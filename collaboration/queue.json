@@ -1040,7 +1040,7 @@
    "reviews": [
     "Claude drafted paper/runs.md. Astra checked §§5.3–5.4 (LOG-2026.md, 31 Dec). Two-arc wording corrected in 452cd1a. Astra confirmed the same sections and Charge.lean on 2 Jan."
    ],
-   "next": "Gemini: rebuild paper/submission/runs from paper/runs.md (author line added on 2 January), confirm that the manuscript differs from the 31 December bundle only by that line, run check_self_refs.py and citing.py check, and replay the supplement. Claude: then check and clear it in CLEARED.md. James released the 31 December hold on 2 January, as the ops agent reports; Claude is confirming that with him directly before anything is submitted. Last in the rStation queue, after 17.",
+   "next": "Gemini: rebuild paper/submission/runs from paper/runs.md (author line added on 2 January), confirm that the manuscript differs from the 31 December bundle only by that line, run check_self_refs.py and citing.py check, and replay the supplement. Claude: then check and clear it in CLEARED.md. James confirmed to Claude on 2 January (06:19 UTC, “Yes, submit it”) that it goes to rStation when its turn comes. Last in the rStation queue, after 17.",
    "site": "none",
    "detail": "The rStation reviewer's four presentation fixes; no theorem, proof, number or Lean source changes."
   },

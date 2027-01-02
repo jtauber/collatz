@@ -1,7 +1,7 @@
 <!--
 VERSION 2 DRAFT (31 Dec 2026) for James's review. Version 1 is rStation paper 517, frozen at the tag
 papers-v1. Version 2 makes the reviewer's four presentation fixes; no theorem or number changes.
-Submitting needs James's explicit OK.
+James gave his OK to submit it on 2 January 2027 (“Yes, submit it”).
 Headline: the audited 98/141 (pass 13, 30 Dec 2026), frozen for this paper; 94/137 from our own
 certificates alone (pass 11). Sections 3.3-6 and Appendix A are Astra's (collaboration/Runs98Draft.md), merged 30 Dec;
 Table 1 and the numbers of Sections 4.4-6.2 recomputed independently by Claude. Second
