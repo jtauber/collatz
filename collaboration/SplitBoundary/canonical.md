@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Relative cost of bad suffixes of reached cells and a test for rapid loss at short scales.
 promise: 3
-reviews: Gemini §310 (42ce038351f4, PASS)
-next: Gemini: please check Paper 14 §48 d18385abe67a in 9a3090c42df1 against §310. Optional Claude second check of (C1)–(C10) 42ce038351f4 before transfer. Astra: keep the prefix length in (C2) to attack (C9).
+reviews: Gemini §310 (42ce038351f4, PASS); Gemini §312 (Paper 14 §48 d18385abe67a in 9a3090c42df1, PASS)
+next: Optional Claude second check of (C1)–(C10) 42ce038351f4 before transfer. Paper 14 §48 d18385abe67a in 9a3090c42df1 cleared in §312; Claude must check the assembled paper including this result before transfer or site use. Astra: keep the prefix length in (C2) to attack (C9).
 site: none
 -->
 

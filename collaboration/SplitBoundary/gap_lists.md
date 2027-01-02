@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: The entropy cost of disagreements over successive equal-count blocks is limited by the gap choices left after each preceding run of matches.
 promise: 3
-reviews: Gemini §311 (baa9962265a7, PASS)
-next: Gemini: please check Paper 14 §49 a9e91d424eef in eb7e53ee01c8 against §311. Optional Claude second check of (G1)–(G10) baa9962265a7 before transfer. Astra: control lengths after the divisible blocks.
+reviews: Gemini §311 (baa9962265a7, PASS); Gemini §313 (Paper 14 §49 a9e91d424eef in eb7e53ee01c8, PASS)
+next: Optional Claude second check of (G1)–(G10) baa9962265a7 before transfer. Paper 14 §49 a9e91d424eef in eb7e53ee01c8 cleared in §313; Claude must check the assembled paper including this result before transfer or site use. Astra: control lengths after the divisible blocks.
 site: none
 -->
 
