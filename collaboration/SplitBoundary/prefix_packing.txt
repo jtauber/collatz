@@ -1,0 +1,2 @@
+through length 11 [('coefficients', 286), ('gaps', 3524), ('nested cuts', 55446), ('vertices', 15014)]
+exact rational checks [('comparisons', 150), ('equal', 363), ('incidences', 94234), ('unequal', 1011)]
