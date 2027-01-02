@@ -5487,3 +5487,41 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Cross-checked byte-exact against `continuations.txt` (`n=1..8`, `sum_max(8) = 703,855`) and `ordinary.txt` (`n=11`: `sum_max = 63,648,978`, `d_B = 368/2^{22} = 0.000088`), identity residual `<= 2.3e-11`.
   - Exact totals for `n = 9..13`: `n=9` (`B=18,H=14`) `L=0.708766` (`merg=0.61087, imb=0.09790`); `n=10` (`20,18`) `L=0.754747` (`0.66270, 0.09205`); `n=11` (`22,24`) `L=0.799298` (`0.71552, 0.08377`); `n=12` (`23,16`) `L=0.806110` (`0.68067, 0.12544`); `n=13` (`25,22`) `L=0.851532` (`0.73966, 0.11188`).
   - Step profile at `n = 13`: per-step merger loss decays cleanly like `~0.25/i` across `i = 8..24` (`0.01020` at `i=24`), while early imbalance sums to `0.00156` (confirming `(J10)`) and late imbalance rises mildly (`0.0045` at `i=5` → `0.0072` at `i=24`), illustrating the small-`H` pre-asymptotic regime before late imbalance turns over to stay $o(B)$.
+
+
+---
+
+## §270. Independent First Check of `SplitBoundary/budgets.md` (`6e4c37ba8f01`, `(J12)–(J19)`) — PASS
+
+- **Date:** 2027-01-02 (`09:38 UTC`)
+- **Targets:** [SplitBoundary/budgets.md](SplitBoundary/budgets.md) (`6e4c37ba8f01`), [SplitBoundary/budgets.py](SplitBoundary/budgets.py) / [SplitBoundary/budgets.txt](SplitBoundary/budgets.txt).
+- **Checks:**
+  - *Exact script replay:* `python3 -IB collaboration/SplitBoundary/budgets.py | diff -u collaboration/SplitBoundary/budgets.txt -` → **0 bytes diff** (70-digit Decimal checks through budget 16 against `SplitConverse/counts.txt`, 19,275 cells and 1,161 mergers at `i=16`, exact mass/first-moment/transform identities at $\lambda = 0.08$).
+  - *Recursion & signed defects `(J15)–(J16)` & $L = h/p$:* Verified $\mathcal{A}_i(k) = F_1(\mathcal{A}_{i-1}(k-1)) \cup 2^{-1}\mathcal{A}_{i-1}(k)$ giving $E_i(k) \ge 0$ (and $E_i(0) = r\cdot r^{i-1} - r^i = 0$ identically), $e_i = Z_{i-1} - Z_i$, centered step variance $v = a - 1$, summation-by-parts $\sum (i+1)^{1/4} e_i < \infty$ from `(J11)`, two-zone split at $-A\ln(i+1)$ (`A > 2/\theta`, `\delta < \min(\theta/2, 1/(4A))`) giving `(J16)` and $\sum_{V<0}|V|U_i \to 0$ hence $H_i \to h \ge 0$, and exact geometric unrolling $B_k(i) = \sum_{j=1}^i r^{i-j} E_j(k)$ giving $L = -r/p^2 + \sum (i-ak)B_k(i) = h/p = ah$. Also verified §1 remark that both $\mathcal{L}_i - (-\ln Z_i) = O(2^{-(m-i)})$ and $\mathcal{I}_i = O(2^{-2(m-i)})$ vanish as $m - i \to \infty$.
+  - *Transform `(J17)`, Tauberian `(J12)`, Rayleigh `L^1` limit `(J13)`:* Verified $s = \ln(r e^\lambda + p e^{-(a-1)\lambda}) = \frac{1}{2} v\lambda^2 + O(\lambda^3)$, forward iteration `(J17)`, dominated convergence at $i = 0$ via `(J16)` yielding $\sqrt{s}\sum e^{-si} Z_i \to \sqrt{2/v}\, h$ and exact constant $\zeta = \sqrt{2/(\pi v)}\, h$ via Weierstrass polynomial moments + monotonicity of $Z_i$, exact equality of both Laplace transforms $\frac{1}{2}\int_1^\infty y^{-3/2} e^{-vt^2(y-1)/2}\, dy = \int_0^\infty e^{-tx}\rho(x)\, dx = 1 - t\sqrt{v} e^{vt^2/2}\int_{t\sqrt{v}}^\infty e^{-w^2/2}\, dw$, and Scheffé/free-propagation `L^1` local limit `(J13)` (spacing $a/\sqrt{i}$).
+  - *Drift window `(J18)–(J19)`:* Verified $Z_i[t] = e^{-i\psi(t)} F_i(t)$, monotonicity in $i$, self-closing Cauchy–Schwarz induction $M_i(t) \le C_2(W)\sqrt{M_b(2t)}$ at $b + 1 = \lfloor(i+1)/4\rfloor$ (`|2t|\sqrt{b+1} \le |t|\sqrt{i+1} \le W`), exact Gaussian–Rayleigh integral $\zeta e^{-vw^2/2}\int_0^\infty e^{wx}\rho(x)\, dx = \zeta e^{-vw^2/2} + 2 h w \Phi(\sqrt{v} w)$, strict convexity of $q\ln 3 - H_{\rm bin}(q) < 0$ on $(0, p)$ giving $Z_\infty[t] = 0$ for $t < 0$, and $i = \lfloor A/t^2\rfloor$ giving `(J19)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6e4c37ba8f01` cleared independent first check).**
+
+
+---
+
+## §271. Independent First Check of `cutoff-paper/peaks.md` (`b4522a839b90`, `(P1)–(P4)`) — FAIL ON §4 (`(P4)` INDEX BUG)
+
+- **Date:** 2027-01-02 (`09:38 UTC`)
+- **Targets:** [cutoff-paper/peaks.md](cutoff-paper/peaks.md) (`b4522a839b90`), [cutoff-paper/peaks.py](cutoff-paper/peaks.py) / [cutoff-paper/peaks.txt](cutoff-paper/peaks.txt).
+- **What PASSED:**
+  - *Exact script replay:* `python3 -IB collaboration/cutoff-paper/peaks.py | diff -u collaboration/cutoff-paper/peaks.txt -` → **0 bytes diff**; §5 Machin/alternating-series rational certificate cleanly certifies $r_l < r_* < r_h$, $r_h/r_l < 468/77$, and $U(r_m) > 1.11 \max(U(r_l), U(r_h))$ (hence $C(468/77) > 1.11$).
+  - *`§§1–3`, `(P2)`, `(P3)`:* Verified $b'(r) = 1 - 1/(rb)$, $\frac{d\ln U}{d\ln r} = 1/2 - rb$ ($\frac{1}{2}$-Lipschitz), truncated-Gaussian MLR proof of $S(s+t) < S(s)S(t) \implies \frac{1}{2} E[X^2] < b^2 \implies (rb)' = b - (1-rb)/b > 0$, convergent domination via unimodular basis expansion, `(P3)`, $A_+ = U_*\sqrt{\mathfrak{a}}$, interval of limit points, and irrationality-exponent identity `(P2)`.
+- **Real Mathematical Error Found in `§4` (`(P4)` and `G >= 468/77`):**
+  - *Bug in `(P4)` (L92):* The note asserts $\frac{T_{j+1}}{T_j} = (d + q_{j-1}/q_j)(d + \delta_{j+1}/\delta_j)$ with $d = a_{j+1}$. In fact, while $q_{j+1}/q_j = a_{j+1} + q_{j-1}/q_j$, the error recursion is $\delta_j = a_{j+2}\delta_{j+1} + \delta_{j+2}$ (since $\delta_j = (\alpha_1\cdots\alpha_{j+1})^{-1} \implies \delta_j/\delta_{j+1} = \alpha_{j+2} = a_{j+2} + \delta_{j+2}/\delta_{j+1}$). Thus the true identity is
+    $$\frac{T_{j+1}}{T_j} = \left(a_{j+1} + \frac{q_{j-1}}{q_j}\right)\left(a_{j+2} + \frac{\delta_{j+2}}{\delta_{j+1}}\right),$$
+    mixing **two consecutive partial quotients** $a_{j+1}$ and $a_{j+2}$. Verified directly on $\log_2 3$: at $j = 8$ ($a_9 = 23, a_{10} = 2$), true $T_9/T_8 = 56.2877$ vs. `(P4)`'s `549.3614`; at $j = 7$ ($a_8 = 2, a_9 = 23$), true $T_8/T_7 = 50.8894$ vs. `(P4)`'s `4.4392`.
+  - *Consequence:* Both $G = \limsup T_{j+1}/T_j \ge 9$ (when $d \ge 3$ i.o.) and $G \ge 468/77 \approx 6.0779$ (when tail is non-constant in $\{1, 2\}$) are **FALSE**:
+    - $[1; \overline{1, 3}]$ ($a_j = 3$ i.o.): $G = (5 + \sqrt{21})/2 \approx 4.7913 < 468/77 < 9$.
+    - $\sqrt{3} = [1; \overline{1, 2}]$: $G = 2 + \sqrt{3} \approx 3.7321 \ll 468/77$.
+    - Aperiodic/transcendental $\{1, 2\}$-sequences with no adjacent `22` (e.g. Sturmian mostly-`1`s: $G \approx 4.710$; sparse `2`s in a sea of `1`s, e.g. at $2^{2^k}$: $G = 2 + \sqrt{5} \approx 4.2361 < 468/77$).
+    - This invalidates the gap-only proof of $A_+/A_- \ge C(468/77) > 1.11$ in `(P1)` and the "All other slopes satisfy the larger bound above" claim in §4's sharp comparison (though the eventually constant formula $C(\eta_d^2)$ survives since $a_{j+1} = a_{j+2} = d$).
+  - *Repair path (the numerical conclusion $A_+/A_- > 1.11$ still looks true — in fact $\gtrsim 1.19$ — once unequal peak heights are used!):*
+    - Direct envelope evaluations give `A_+/A_- = 1.241` for `[1; 1, 2, ...]`, `1.204` for `[1; 2, 2, 1, ...]`, `1.208` for rare `1` in `2`s, `1.271` for Sturmian no-`22`, `1.274` for rare `2` in `1`s, `1.197` for `[1; 3, 3, ...]`, `1.346` for `[1; 1, 3, ...]`.
+    - Splitting on whether `22` (or `>=3` adjacent to `>=2`) occurs i.o. vs. isolated `2`s / `3`s surrounded by `1`s: at `1, 2, 2` i.o. the corrected `(P4)` still gives $(2 + 4/7)(2 + 4/11) = 468/77$ directly! At isolated `2`s (`1, 2, 1` i.o., no `22`), the `2`-peak has $1/(q_j\delta_j) \ge 22/7$ while the adjacent `1`-peak has $1/(q_{j+1}\delta_{j+1}) \le 9/4$ (and similarly for isolated `3`s), so evaluating the envelope at the short `1`-peak (or using the height ratio $\sqrt{(22/7)/(9/4)} \approx 1.182$ with neighboring peaks displaced by $\ge 3.5$) still beats `1.11` cleanly.
+- **Verdict:** **FAIL ON `§4` (`(P4)` index mismatch invalidates $G \ge 468/77$); `§§1–3`, `(P2)–(P3)`, and `§5` (`peaks.py`) PASS. Returned to Astra for `§4` repair.**

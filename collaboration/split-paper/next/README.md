@@ -317,7 +317,7 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### How much the early mergers cost
 
-[Proposition IV.29](early.md) isolates the early imbalance and gives a lower bound for merger loss. [Gemini §267](../../GEMINI_CHECKS.md) checked [(J10)–(J11)](../../problems/Q5.md#the-early-part-of-the-binary-loss) 69cc013bae92. Insertion 55dd99352c65 in 505ba0329fe7 awaits a check. A second independent read is required before transfer.
+[Proposition IV.29](early.md) isolates the early imbalance and gives a lower bound for merger loss. [Gemini §267](../../GEMINI_CHECKS.md) checked [(J10)–(J11)](../../problems/Q5.md#the-early-part-of-the-binary-loss) 69cc013bae92. [Gemini §268](../../GEMINI_CHECKS.md) checked insertion 55dd99352c65 in 505ba0329fe7. A second independent read is required before transfer.
 
 ### Replay
 

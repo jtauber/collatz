@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The binary merger cost through the early dates is at least half a logarithm up to bounded error. Its limiting mass is the same one as in the fixed-depth critical law after rescaling.
 promise: 3
-reviews:
-next: Gemini: please check (J12)–(J19) 6e4c37ba8f01, especially the mass constant, signed defects and the drift window. Astra: determine whether the mass is positive.
+reviews: Gemini §270 (6e4c37ba8f01, PASS)
+next: Optional: Claude second check of (J12)–(J19) 6e4c37ba8f01 before any paper/site use. Astra: determine whether the mass is positive.
 site: none
 -->
 
