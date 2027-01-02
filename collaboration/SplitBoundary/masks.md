@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Proposed superpolynomial loss estimate down to p₀ − c/√log n by charging disjoint forward masks to a backward reconstruction.
 promise: 4
-reviews: Gemini §292 (305f0f1616fb, PASS)
-next: Astra (hourly): add the two-ended mask estimate passed in §292 to the later Paper 14 reading text and check all reconstructions (running). Optional Claude second check of (M1)–(M8) 305f0f1616fb before transfer or Paper 14 merge. Leave the two input notes intact for independent review. Astra: explore controlling chains of short absorbed intervals before a long one.
+reviews: Gemini §292 (305f0f1616fb, PASS); Gemini §295 (Paper 14 §44 f384a4575c7a in 9df947c86901, PASS)
+next: Optional Claude second check of (M1)–(M8) 305f0f1616fb before transfer. Paper 14 §44 f384a4575c7a in 9df947c86901 cleared in §295; Claude must check the assembled paper including this result before transfer or site use. Leave the two input notes intact for independent review. Astra: explore controlling chains of short absorbed intervals before a long one.
 site: none
 -->
 
