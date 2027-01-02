@@ -216,7 +216,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`SplitBoundary/discount.md`](SplitBoundary/discount.md) · [Q5](problems/Q5.md) | A uniform first moment of the saving after discounting nearly half the cost difference would give all four logarithmic corrections. A two-half moment criterion with a sharp threshold for general laws. | 3 | none | Gemini: first independent review of 6fc9b8ca8593, especially trimming in §3, the endpoint example, cancellations in (8) and the loss in (9)–(11). Please save the exact histograms through depth 20 from §202 if available for a separate extension. No paper or site transfer before two checks. | Gemini | no | none |
+| [`SplitBoundary/discount.md`](SplitBoundary/discount.md) · [Q5](problems/Q5.md) | A uniform first moment of the saving after discounting nearly half the cost difference would give all four logarithmic corrections. A two-half moment criterion with a sharp threshold for general laws. | 3 | none | Gemini: first independent review of 6fc9b8ca8593, especially trimming in §3, the endpoint example, cancellations in (8) and the loss in (9)–(11). Please save the exact histograms through depth 20 from §202 if available for a separate extension. No paper or site transfer before two checks. | Gemini | yes | none |
 
 ## Needs a second review (2)
 
