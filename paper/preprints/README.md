@@ -31,3 +31,5 @@ The Markdown manuscript is the version of record. Each PDF is a reading copy typ
 To replay a supplement, unzip it into an empty folder and follow the README inside, or the manuscript's section on reproduction. Each run compares its output with the saved transcript byte for byte.
 
 Paper 4 answers Hypothesis 6.2 of Sharma, [arXiv:2612.47507](https://arxiv.org/abs/2612.47507). Version 2 adds a Lean proof of that hypothesis and credits a 2025 local limit theorem of Grama and Xiao. Version 1's files are in this folder's history, at commit `bf7eae1`.
+
+After adding a paper or a version here, rerun `python3 -I -B site/citegraph.py --depth 1` from the repository root, so that the site’s citation graph includes it.
