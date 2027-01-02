@@ -105,7 +105,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2026-12-31T16:18:24Z">31 Dec 2026, 16:18 UTC</time></span><span>Site updated <time datetime="2027-01-02T11:51:50Z">2 Jan 2027, 11:51 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2027-01-02T12:33:29Z">2 Jan 2027, 12:33 UTC</time></span><span>Site updated <time datetime="2027-01-02T12:33:29Z">2 Jan 2027, 12:33 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -125,7 +125,7 @@
   <p class="lede">Splitting the formula of lesson 2 into two halves, sorting one half, and looking the other up, so that hundreds of trillions of pairs never have to be tried.</p>
 </header>
 <h2 id="a-search-too-big-to-do-directly">A search too big to do directly</h2>
-<p>Here is a real question from this project. Which odd starts below <span class="m"><span class="nw short">2<sup>46</sup></span></span> have at least 60 odd steps in their first seven climbs? One of Astra's newest arguments needs to know that every such start reaches 1. Then on a cycle, which never reaches 1, seven climbs from below <span class="m"><span class="nw short">2<sup>46</sup></span></span> contain at most 59 odd steps. <a href="../envelopes/">Lesson 4</a> shows how bounds like that are used. (Lean has checked Astra's argument, given that this search and one other missed nothing. Proving that in Lean is the step still to come, so the site counts the result only as conditional: see <a href="../../frontier/#toward-105">the frontier</a>.)</p>
+<p>Here is a real question from this project. Which odd starts below <span class="m"><span class="nw short">2<sup>46</sup></span></span> have at least 60 odd steps in their first seven climbs? One of Astra's newest arguments needs to know that every such start reaches 1. Then on a cycle, which never reaches 1, seven climbs from below <span class="m"><span class="nw short">2<sup>46</sup></span></span> contain at most 59 odd steps. <a href="../envelopes/">Lesson 4</a> shows how bounds like that are used. (Lean has checked Astra's argument, and Gemini has since proved in Lean that this search and one other missed nothing: see <a href="../../frontier/#from-101-to-106">the frontier</a>.)</p>
 <p>There are about 35 trillion odd starts below <span class="m"><span class="nw short">2<sup>46</sup></span></span>. Following each one for seven climbs would take days of computing. Listing the patterns instead is no better. A qualifying pattern has up to thirteen switches, spread over a hundred or so steps, and there are far too many ways to place them. The way out is to split each pattern in two and handle the halves separately.</p>
 <h2 id="splitting-the-sum">Splitting the sum</h2>
 <p>Lesson 2 wrote <span class="m"><span class="nw short"><var>x</var> + 1</span></span> as a sum with one term for each switch. Cut it after the first three climbs and falls:</p>

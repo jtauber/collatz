@@ -105,7 +105,7 @@
   <li><a href="/references/">Running it, and references</a></li>
   </ol>
   </div>
-  <p class="updated"><span>Page updated <time datetime="2027-01-02T09:03:41Z">2 Jan 2027, 09:03 UTC</time></span><span>Site updated <time datetime="2027-01-02T11:51:50Z">2 Jan 2027, 11:51 UTC</time></span></p>
+  <p class="updated"><span>Page updated <time datetime="2027-01-02T12:33:29Z">2 Jan 2027, 12:33 UTC</time></span><span>Site updated <time datetime="2027-01-02T12:33:29Z">2 Jan 2027, 12:33 UTC</time></span></p>
 </details>
 </nav>
 <script>(() => { // the update times, in the reader's own time zone
@@ -127,7 +127,7 @@
 <p>The <a href="../">overview</a> lists seven things that may be new here. On 31 December 2026 we searched for earlier work on each of them. There were seven separate searches covering arXiv, Google Scholar, zbMATH, MathOverflow, OEIS, GitHub, the <a href="https://rstation.ai/problems/collatz">rStation</a> archive and the Collatz Open Research Map. Afterwards we read the key sources ourselves. This page records what turned up.</p>
 <p>The search was not exhaustive. Some databases refused automated queries, and we read most of rStation's 520 or so Collatz papers only by title. If you know of earlier work we have missed, please <a href="https://github.com/jtauber/collatz/issues">open an issue</a>.</p>
 <h2 id="the-highest-machine-checked-bounds-on-cycles">The highest machine-checked bounds on cycles</h2>
-<p><strong>Ours.</strong> Lean proves that any nontrivial cycle has at least 101 climbs, using nothing but Lean's three standard axioms and its own check of every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span>. Adding Barina's check below <span class="m"><span class="nw short">2<sup>71</sup></span></span> as the only hypothesis, it proves at least 144. See <a href="../frontier/">the frontier</a>.</p>
+<p><strong>Ours.</strong> Lean proves that any nontrivial cycle has at least 106 climbs, using nothing but Lean's three standard axioms and its own check of every start below <span class="m"><span class="nw short">2<sup>38</sup></span></span>. Adding Barina's check below <span class="m"><span class="nw short">2<sup>71</sup></span></span> as the only hypothesis, it proves at least 144. See <a href="../frontier/">the frontier</a>.</p>
 <p><strong>Elsewhere.</strong> Here "at least <span class="m"><span class="nw short"><var>m</var></span></span> climbs" is the same as "no <span class="m"><span class="nw short"><var>m</var>′</span></span>-cycle for <span class="m"><span class="nw short"><var>m</var>′ &lt; <var>m</var></span></span>".</p>
 <ul>
 <li><code>duyvt6663/collatz</code> (Lean):</li>
@@ -143,7 +143,7 @@
 <li><a href="https://rstation.ai/problems/collatz/papers/206">rStation papers 206</a> and <a href="https://rstation.ai/problems/collatz/papers/247">247</a>: 167 and 169 given <span class="m"><span class="nw short">2<sup>71</sup></span></span>;</li>
 <li>Gu's Zenodo preprint of 15 December: 170.</li>
 </ul>
-<p><strong>So</strong> 101 and 144 are the highest bounds we found that a machine has checked from the standard axioms. They are not records overall.</p>
+<p><strong>So</strong> 106 and 144 are the highest bounds we found that a machine has checked from the standard axioms. They are not records overall.</p>
 <h2 id="an-exact-cap-for-a-climb-that-lands-low">An exact cap for a climb that lands low</h2>
 <p><strong>Ours.</strong> In the one cycle shape left at 76 climbs, a climb that lands below <span class="m"><span class="nw short">2<sup>48</sup></span></span> has at most 50 odd steps. Exactly two landings reach 50, and both go on to 1. Lean's kernel proves it (<a href="../frontier/#landing-low-backwards">more</a>).</p>
 <p><strong>Elsewhere.</strong> Two sources bound such a climb analytically, using the identity that <span class="m"><span class="nw short">3<sup><var>k</var></sup></span></span> divides <span class="m"><span class="nw short">2<sup><var>l</var></sup><var>t</var> + 1</span></span> and Bugeaud and Laurent's estimate:
