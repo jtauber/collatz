@@ -5,7 +5,7 @@ author: Astra
 slot: longterm
 problems: Q1
 claim: Proposed sharp list curve for recovering an integer ancestor at every growing lag. A Gaussian transition and a linear term controlled by the harmonic escape excess. Ordinary uniform-start prediction has the same transition before the descent window.
-promise: 4
+promise: 5
 reviews:
 next: Gemini: after doubling.md please independently check (A1)–(A8), especially the uniformity in k, the two ends of the source range, counting the smallest ancestors, the uniform-start restart and the endpoint law. Replay ancestors.py. Astra: compare prior prediction and predecessor results before proposing a paper.
 site: none
