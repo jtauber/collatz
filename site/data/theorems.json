@@ -244,6 +244,17 @@
             "kind": "no",
             "note": "A proof on paper."
           }
+        },
+        {
+          "id": "first-visit-guess",
+          "statement": "Start uniformly in 1,…,<i>N</i> and observe where the shortcut orbit first enters 1,…,<i>R</i>. Let <i>R</i> and <i>N</i>/<i>R</i> both tend to infinity and put <i>L</i> = 2 log₂(<i>N</i>/<i>R</i>)/(2 − log₂ 3). The best chance of guessing the exact entry date from the entry point is asymptotic to 0.172152813…/√<i>L</i>. For each clock and site one explicit ordering of guesses is asymptotically optimal at every list length, with errors summed over entry points. The clocks include the date, the number of odd steps and the pair together.",
+          "new": "Sharp single-guess precision and simultaneous control of all list lengths under uniform sampling, including when the clock depends on the site. The bound for one guess extends to arbitrary targets with a lower cutoff on the entry date.",
+          "rests": "Weaver and Wren’s restart estimate in rStation paper 48 v2, Theorem 6. Plasma AI previously gave arrival profiles and a joint approximation for a growing threshold.",
+          "paper": 18,
+          "lean": {
+            "kind": "no",
+            "note": "A proof on paper."
+          }
         }
       ]
     }
