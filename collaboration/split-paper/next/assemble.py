@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–43 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–44 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--sparse-mergers", action="store_true",
+                         help="reconstruct the reviewed §43 on sparse pairs at the entropy slope")
     earlier.add_argument("--scales", action="store_true",
                          help="reconstruct the reviewed §42 on shrinking observations and decoding")
     earlier.add_argument("--front", action="store_true",
@@ -131,8 +133,11 @@ def main():
         ("entrances", "0533bef8cbbd", "front", "66a8c61bcfce", "cf09e03b0af1", 250),
         ("scales", "0a2894a7ac30", "scales", "b2e90c638330", "de00b9724a0c", 250),
         ("sparse_mergers", "55241ea626ef", "sparse-mergers", "1180e3c15e46", "866306cfc2d6", 250),
+        ("masks", "305f0f1616fb", "masks", "f384a4575c7a", "9df947c86901", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "masks"
+        chain.pop()
         assert chain[-1][2] == "sparse-mergers"
         chain.pop()
         assert chain[-1][2] == "scales"

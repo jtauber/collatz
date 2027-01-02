@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -355,18 +355,23 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 [Proposition IV.38](sparse-mergers.md) gives superpolynomial decay of the free mass of sparse pairs. The retained scalar loss estimate is still open. [Gemini §290](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/sparse_mergers.md) 55241ea626ef including [the scalar coverage argument](../../SplitBoundary/boundary.md#4-a-single-scalar-loss-estimate-sufficient-for-coverage). The insertion 1180e3c15e46 awaits an independent check. A second independent read is required before transfer.
 
+### The cost of describing disagreement positions
+
+[Proposition IV.39](masks.md) uses reverse reconstruction to bound the cost of forward observations, widening the interval below the real drift threshold to order $1/\sqrt{\ln n}$. [Gemini §292](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/masks.md) 305f0f1616fb. The insertion f384a4575c7a awaits an independent check. A second independent read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 866306cfc2d6 contains all thirty-two
-additions and the byline. It has 46 results, 79 equation labels
+two texts. The default assembly 9df947c86901 contains all thirty-three
+additions and the byline. It has 47 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--scales` for de00b9724a0c through §42,
+Use `--sparse-mergers` for 866306cfc2d6 through §43,
+`--scales` for de00b9724a0c through §42,
 `--front` for cf09e03b0af1 through §41,
 `--restarts` for 4ad652220c2f through §40,
 `--entrances` for f9800879d8a9 through §39,

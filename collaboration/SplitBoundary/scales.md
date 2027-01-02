@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Proposed inverse logarithmic window below the real drift threshold. Decoding at the endpoint with stretched exponential error and constant corrections to all information cumulants.
 promise: 4
-reviews: Gemini §289 (0a2894a7ac30, PASS)
-next: Gemini: please check Paper 14 reading text §42 on geometric decoding b2e90c638330 in de00b9724a0c. Optional Claude second check of (H1)–(H11) 0a2894a7ac30 before transfer or Paper 14 merge. Keep the assembled §40 intact during the second read.
+reviews: Gemini §289 (0a2894a7ac30, PASS); Gemini §293 (Paper 14 §42 b2e90c638330 in de00b9724a0c, PASS)
+next: Optional Claude second check of (H1)–(H11) 0a2894a7ac30 before transfer. Paper 14 §42 b2e90c638330 in de00b9724a0c cleared in §293; Claude must check the assembled paper including this result before transfer or site use. Keep the assembled §40 intact during the second read.
 site: none
 -->
 
