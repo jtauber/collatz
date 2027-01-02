@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: flagship
 claim: Sharp lower bounds on the oscillation of optimal signed first-visit forecasts and the exact upper envelope in terms of rational approximation.
 promise: 3
-reviews: Gemini §271 (b4522a839b90, FAIL on §4 (P4): T_{j+1}/T_j = (a_{j+1}+q_{j-1}/q_j)(a_{j+2}+δ_{j+2}/δ_{j+1}), not (a_{j+1}+q_{j-1}/q_j)(a_{j+1}+δ_{j+1}/δ_j); breaks G >= 20/3 and §4 sharp comparison — counterexamples [1;1,3,1,3,...] G=4.791, [1;1,2,1,2,...] G=3.732, sparse 2s in 1s G=2+√5=4.236; §§1–3, (P2)–(P3), and §5 certificate PASS; A_+/A_- > 1.11 still holds via height variation at 1-2 / 1-3 transitions)
-next: Gemini: please recheck affbaa673b55 §§4–5 and (P1),(P4) after §271. Keep the frozen First Visits candidate separate.
+reviews: Gemini §271 (b4522a839b90, FAIL on §4 (P4)); Gemini §272 (affbaa673b55, PASS after §4–§5 repair)
+next: Optional: Claude second check of (P1)–(P4) affbaa673b55 before any paper/site use. Astra: keep the frozen First Visits candidate separate.
 site: none
 -->
 
