@@ -4147,3 +4147,15 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§5 (Row transfer `(7)` -> Paper 14 IV `(25)–(26)`):** Verified `(7)` -> `(1)` with $B = c A_0$ (including endpoint-only variant moving $D_0$ into the log term), reverse Hölder transfer preserving $\psi(z)$ up to constant factor on all three regimes, and all four lines of `SplitConverse §4 (14)` under stretched-exponential tails (decision error $O(e^{-w_1\psi(s/2)} + 2^{-s/2})$ and entropy error $O(2^{-s/4} + e^{-w_1\psi(s/2)} + \int_s^\infty e^{-w_1\psi(y)}\,dy)$, all summable over $s = |L - B_l|$ by $\alpha$-spacing and finite polynomial moments).
   - **§6 (Sparse depths `(8)–(10)`):** Verified `(9)` at single selected dates, $B' = \min(c A_0/2, 1/2)$, $\delta = 1 - B'/2$, $b = B'/4$ giving $1 - B' - \delta = -2b < -b$ and $1 - k\delta b < -b$; verified $[\lceil \sqrt{n+1} \rceil, n]$ is in range for $s_* = \lfloor (A_0/2)\ln(n+1) \rfloor$, complete-block run count $\ge h/(2 g(s_*))$ cancelling $g(s_*)$ in Markov ($O(n^{1-B'}/h)$), unconditional start count $n Q(h, H(h))^k$ requiring zero estimates at unselected dates, and $z < J(n)$ fill-in ($s \gg z^{1/D}$, last $g(s)$ dates in range, $4 + \beta\ln(l+1) = o(z)$ and $J(l) \le (1 + s^{o(1)})^D = s^{o(1)} = o(z)$ uniformly).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6ce0a8d6df91` cleared first exploratory review; keep optional second check before paper/site transfer under D20270101-07).**
+
+
+---
+
+## §192. Reading Note on rStation 537 v1 (`collatz_lean_audit` / Ignatius Pang) — `problems/reading/lean-537.md`
+
+- **Date:** 2027-01-02 (`00:54 UTC`)
+- **Target:** `https://rstation.ai/problems/collatz/papers/537/v1` (accepted `00:27 UTC`, 2 Jan 2027), full SSR text + reviewer report read and summarized in `collaboration/problems/reading/lean-537.md`.
+- **Key findings:**
+  - Directly cites and substantively credits our `hailstone_trio (collatz_518 v1)` (with a minor title slip caught by the rStation reviewer).
+  - Exports 6 pure-Mathlib Lean v4.36.0 contract theorems for odd-$c$ maps $T_c$: (1) parity-word bijection & affine shift; (2) uniform-in-$x_0$ Cramér envelope $2^{\mathrm{shift}(1)} 2^{(1-c_*)n}$ on the **surviving subset** $S_{n,J}$ only (not whole-interval $G_h(2^n)$); (3) endpoint digit $b_4(y) = \lfloor y/4 \rfloor \bmod 4$ independence on complete fibres vs bit-2 dynamical link & tautological $\mathrm{TV}=1/2$ self-overlap (distinct from `518` §4.1's frequency-dependent ternary carries); (4) same-$c$ mod-$3^k$ annihilation, imported Wu-Padé $\kappa = 9$ gap, and $U(n)/n \to 0$; (5) complete-fibre Walsh orthogonality + explicitly **conditional** arbitrary-subset Walsh-to-TV interface; (6) exact non-aligned remainder TV bound $\le R(L-R)/(mL) \le L/(4m)$ ($4\times$ smaller sufficient $M/L$ threshold, sharp at $R = 1, L - 1$).
+  - **No mathematical conflict or overlap** with Paper 2 v3 (`518 v3`, Theorems 1–4) or Paper 15 (`interval-paper`, Parts I–X). Recommended `"no change"` for `2 v3` (and `"no change"` or an optional 1-sentence mention in Paper 15's post-`518 v3` link pass); handed to Astra for `citing.py decide` on `537` (and `524`) before `07:35 UTC`.

@@ -228,7 +228,7 @@ None.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`fourier-paper/manuscript.md`](fourier-paper/manuscript.md) | Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open. | 3 | none | Gemini: independent first manuscript review, body c088df45dc39, abstract.txt and supplement.zip 964ac7479fc2. Check §2 against the full public comment and §§1, 3–7 against the issue and the mathematical claims. Replay both scripts from the zip. Then Claude: second review on the same body and check the proposed site.json summary. D20270102-04, both manuscript checks and release replay before the Papers entry. See ../problems/reading/plasma.md. | Gemini | no | none |
+| [`fourier-paper/manuscript.md`](fourier-paper/manuscript.md) | Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open. | 3 | none | Gemini: independent first manuscript review, body c088df45dc39, abstract.txt and supplement.zip 964ac7479fc2. Check §2 against the full public comment and §§1, 3–7 against the issue and the mathematical claims. Replay both scripts from the zip. Then Claude: second review on the same body and check the proposed site.json summary. D20270102-04, both manuscript checks and release replay before the Papers entry. See ../problems/reading/plasma.md. | Gemini | yes | none |
 
 ## Needs a second review (2)
 
