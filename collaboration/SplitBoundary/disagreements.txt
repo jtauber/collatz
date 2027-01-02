@@ -1,0 +1,5 @@
+rational log enclosures PASS, D11 upper exponent before epsilon -1.9574099688317205e-05
+D3 at six signed gaps and length 12 PASS
+D7 for all terminal classes through length 10 PASS
+D5 D6 D9 D11 ordered pairs by length 1..15
+[0, 0, 2, 8, 26, 70, 182, 460, 1148, 2850, 7048, 17380, 42724, 104764, 256436]
