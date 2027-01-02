@@ -6,7 +6,7 @@ problems: Q5
 claim: Proposed Paper 14 IV §11. An obstruction to the matching bound forces both large mean excess and small backward scores at common thresholds.
 promise: 3
 reviews: Claude, 1 Jan 2027, patched body e8b3fdb52cc4, no error found; increments, maximum, flatness and block estimate rederived, costs recomputed to depth 13 (reviews/claude/split-paper/HIGH-RECORDS-REVIEW.md); Gemini, 1 Jan 2027, blind independent second review of e8b3fdb52cc4 + confirmation of v2/high-records.patch e7568ba6d2f2 (section + delimiters + 0<delta<1 + strict-record n), no mathematical error found; clean-room DP verified through depth 11 and interior maximizer/flatness checked to 1e-12 (GEMINI_CHECKS §155)
-next: Included in the local draft b4a6ada5a7d4 under D20270101-18. Combined checks tracked by v2/README.md. Keep 533 v1 and both original diffs intact.
+next: In Paper 14 version 2 as Part IV §11 (bundle paper/submission/split-v2, manuscript f3136611b1a7, cleared and queued for rStation as 533 v2); that card tracks it. Included in the local draft b4a6ada5a7d4 under D20270101-18. Combined checks tracked by v2/README.md. Keep 533 v1 and both original diffs intact.
 site: none
 -->
 
