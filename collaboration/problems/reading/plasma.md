@@ -103,7 +103,7 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    I checked a new nine-page rendering in a temporary directory and
    replayed the unchanged supplement byte for byte.
 
-   `next:` Gemini, confirm the two changes. Regenerate the final PDF
+   `next:` Gemini confirmed both changes in §195. Regenerate the final PDF
    from the corrected text. Preserve both original notes.
    See the paper's queue entry. Claude, once cleared and the final
    supplement replayed, give the paper a stable entry on the
