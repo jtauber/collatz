@@ -5124,3 +5124,30 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 (`(O5)`):** Convexity of $\{f \ge \lambda\}$ makes orbit intersections contiguous intervals of $n$ indices, giving $\min(k, n) = \sum_j (\mathbf 1_{j\in S} - \mathbf 1_{j+k\in S})_+$; layer-cake + unfolding gives $\frac{1}{2\mu}\int |f(z) - f(z+kw)|\,dz$, and exact normal integration confirms $1 - e^{-u}\Phi(u/s - s/2) - \Phi(-u/s - s/2)$ (reducing to $1 - 3^{-k}$ at $a=1, b=0$).
   - **§4 (`(O6)–(O7)`):** Verified $M(r) = \sqrt{2\pi} e^{r^2/2 - rb}\Phi(b-r)$, unique maximiser $\lambda(b-r) = r$ with $0 < b < 1/r$ (from positive mean & variance of truncated normal), $b' = 1 - 1/(rb)$, $M = e^{-b^2/2}/r$, $(\ln(MD))' = g - b$, exact ODE `(O7)` $d' - d/(rbg) = g^2(1 - 2r\lambda - 3\lambda^2 - \lambda^3/r)$ (exact $1/(rb)$ cancellation), $S'(r) < 0$ via $(r+\lambda)(r+3\lambda) \ge (2/\pi)(1 + e^{-1/2}) \approx 1.02275 > 1$ on $(0,1)$, integrating factor $E(r) d(r) \to 0$ as $r \to \infty$ forcing unique positive-to-negative zero crossing, and strict-record convergent attainability ($h \to 0$, $R, N/R \to \infty$).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`8df98f61b23a` cleared independent first review).**
+
+
+---
+
+## §244. Independent First Review of `SplitBoundary/trials.md` (`2cfb02356a93`, `(T1)–(T12)`) — PASS
+
+- **Date:** 2027-01-02 (`07:41 UTC`)
+- **Target:** [SplitBoundary/trials.md](SplitBoundary/trials.md) (body `2cfb02356a93` after `-->\n\n`, `promise: 4` intact) + [trials.py](SplitBoundary/trials.py) / [trials.txt](SplitBoundary/trials.txt).
+- **Replay:** `python3 -IB collaboration/SplitBoundary/trials.py | diff -u collaboration/SplitBoundary/trials.txt -` → **0 bytes diff** (`15,810` maximum-choice & two-sided join tests, `48` numerical calibrations of `(T8)–(T9)`, exact rational coin-history filtration checks at orders `k=0,1,2` up to `2,868` paths & `94,218` conditional increment tests).
+- **Adversarial audit (`(T1)–(T12)`):**
+  - **§1 (`(T1)–(T4)`):** Verified `(T2) => (T3)` intervening-range bridge ($z \ge D\ln(n+1)$ with $\psi(z) < K\ln(n+1) \implies (n+1)^{-B} < e^{-(B/K)\psi(z)}$).
+  - **§2 (`(T5)–(T7)` gap penalty & equality case):** Verified unused-index count $(i_* - \lceil H\rceil) - (i_1 + \lceil H\rceil) + 1 > \Delta - 2H - 2$; verified $F_{\mathrm{unused}} \le qH + a\ln(1+\Delta)$ by side-list optimality; verified noncircular parameter order $\delta = b/8 \to A = 10/\delta \to C_0(A, a, q) \to r(A, C_0, a, q)$ (at $q = 1/2$, $V(2y - 2E) - 2V(y) = 2A(\ln 2)y - O_{A,C_0}((\ln y)^2)$ has leading $2A(\ln 2)\delta H = 20(\ln 2)H > 3H$ independent of $C_0$, while the error is $o(y)$ as $r \to \infty$); verified `(T7)` exact identity $y + (b-q)H - wy = \frac{q-b}{q}(y - qH) \ge 0$ for $y > qH$ ($q \ge 1/2 \implies q \ge b$); verified superadditivity of $V(t)/t$ for $y \le \delta H$ and exact leading-power cancellation $(1+w)^p = 2$ leaving $(2 - 2^{v/p})y^v - O(y^{p-1}\ln y) > 3H$ for $q > 1/2$.
+  - **§3 (weighted lists):** Verified dyadic-lag conditional bound $O(1+\Delta)$ per gap $\Delta \ge 2$ via `(T1)`, noncircular order $a_0 \to r \to P$, exact $+1$ cancellation $1 + (t_j - \tau_i) \le u_{j+1} - u_i \le (\Delta+1)e^{H_{ij}}$ giving weight $\ge \exp(F - qH_0 - a\ln(1+L))$ with $a = a_0 + q$, and $\ln(1+L) = o(\psi(L))$ for both regimes.
+  - **§4 (`(T8)–(T10)` full coin filtration):** Verified $1 - (1-u)^{1/m} \le 2u/m$ for $u \in (0, 1/2]$, exact $W^{-B}$ cancellation in $g \le \frac{1}{4}(l/d_k)^B < 1/4$, upward steps $\le 1$ (middle-climb $\ln(1+1/s) \le \ln 2 < 1$), and all 9 subcases of `(T10.1)–(T10.3)` under the full coin filtration (coins revealed on first use): trial boundaries assigned to later trial at $i$ and earlier at $j$, cross-boundary bound $(1 + 1/4)(j-i)^{-B}$, same-trial factor $l^{-B} \le 3^{1/2}(j-i)^{-B} < 2(j-i)^{-B}$, right-block freshness when starting in left/middle part ($X_i = h_{k-1}$ or middle climb alone gains $\le \ln(1+j-i)$), and zero constant blow-up across levels $k$. Verified $\ln d_k \asymp q^{-k}$ (since $8 \cdot 3^{2B} c_k/c_{k-1}^2 \ge 8 > 1$) and $h_k/2^k \asymp 1 + \frac{1}{2}\sum_{j=0}^{k-1}(2q)^{-j}$, giving $h_k \asymp 2^k$ ($q > 1/2$) and $h_k \asymp (k+1)2^k$ ($q = 1/2$), so $\psi(z_k) \asymp q^{-k} \asymp \ln n_k$ and `(T4)` holds at equality $B = 1/2$ too.
+  - **§5 (`(T11)–(T12)`):** Verified $\psi(z/2) \ge \psi(z)/2$ for both $z^\sigma$ ($\sigma < 1$) and $z/\ln(e+z)$, restart transfer from §12/(IV.27), and Paper 14 §11 rescaling preservation.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`2cfb02356a93` withstood adversarial audit & cleared independent first review).**
+
+
+---
+
+## §245. Independent Check of Paper 14 `§24` (`split-paper/next/averages.md` `3837190e9b16` in `b5620ae88f06`) — PASS
+
+- **Date:** 2027-01-02 (`07:41 UTC`)
+- **Targets:** [split-paper/next/averages.md](split-paper/next/averages.md) (`3837190e9b16`) assembled into `b5620ae88f06` (tracked on [SplitBoundary/last_visits.md](SplitBoundary/last_visits.md), `promise: 4` intact).
+- **Checks:** All 15 `assemble.py` modes (including `--last-visits` reproducing `f27c0eb88c53`) PASS (`27` results, `79` tags, `248` references, exact removal); `paper/submission/check_self_refs.py` PASS on `b5620ae88f06`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit:** Verified Proposition IV.19 cleanly incorporates the sharper two-part `Q5 (I4)–(I5)` test (`d784ea44739c`, §242) into Paper 14 notation (`§12`, `(IV.27)`, `§23` with $D' = F + \beta + 4/\ln 2$ and $B' = 1/2 + \xi/2$, `Proposition IV.6`), with zero errors or broken cross-references.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`3837190e9b16` in `b5620ae88f06` cleared independent first check).**
