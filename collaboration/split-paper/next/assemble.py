@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–23 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–24 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--last-visits", action="store_true",
+                         help="reconstruct the reviewed §23 on last visits")
     earlier.add_argument("--reversal", action="store_true",
                          help="reconstruct the reviewed §22 on gaps in reversed order")
     earlier.add_argument("--distances", action="store_true",
@@ -71,8 +73,11 @@ def main():
         ("distances", "4bf9b1bd7b6d", "distances", "69d570e6d428", "f913a128a213", 244),
         ("reversal", "0a2a8b38f24d", "reversal", "98754766600f", "09d5dc8eb011", 246),
         ("last_visits", "a01de0febd37", "last-visits", "c8a2e2bc3b9e", "f27c0eb88c53", 246),
+        ("Q5", "d784ea44739c", "averages", "3837190e9b16", "b5620ae88f06", 248),
     ]
     if args.minima:
+        assert chain[-1][2] == "averages"
+        chain.pop()
         assert chain[-1][2] == "last-visits"
         chain.pop()
         assert chain[-1][2] == "reversal"
@@ -88,8 +93,14 @@ def main():
     full = base
     inserted = b""
     for number, (note, reviewed, section, added, assembled, ref_count) in enumerate(chain, 12):
-        source = (HERE.parents[1] / "SplitBoundary" / (note + ".md")).read_bytes()
-        assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed, note
+        if note == "Q5":
+            source = (HERE.parents[1] / "problems" / "Q5.md").read_bytes()
+            start = source.index(b"## Averages at one height per block")
+            stop = source.index(b"\n## ", start) + 1
+            assert digest(source[start:stop]) == reviewed, note
+        else:
+            source = (HERE.parents[1] / "SplitBoundary" / (note + ".md")).read_bytes()
+            assert digest(source.split(b"-->\n\n", 1)[1]) == reviewed, note
         if section in ("minima", "walk"):
             fixed = (HERE.parents[1] / "SplitBoundary" / "minima.md").read_bytes()
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
