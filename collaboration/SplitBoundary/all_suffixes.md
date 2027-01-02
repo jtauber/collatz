@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Exact count for every realized binary suffix. A test of suffix multiplicity at one endpoint rules out near-total losses on short blocks.
 promise: 3
-reviews:
-next: Gemini: please check (S1)–(S4) 6bf5788e8232 after the insertions, especially the stopping law, uniformity at fixed output, variable cuts and class sizes. Astra: exploit the triangle relation on witnesses sharing an output.
+reviews: Gemini §314 (6bf5788e8232, PASS)
+next: Astra (hourly): bound simultaneous witness families at the short-block test by conditioning on the prefix budget (running). Optional Claude second check of (S1)–(S4) 6bf5788e8232 before transfer. Astra: exploit the triangle relation on witnesses sharing an output.
 site: none
 -->
 
