@@ -45,6 +45,15 @@ PAPERS = {
                 "tex": [("\\setminus", "\\smallsetminus")]},  # Latin Modern Math has no glyph for unicode-math's \setminus
     "paper16": {"number": 16, "running": "The last parity at a tie", "status": "Preprint, 1 January 2027"},
     "paper17": {"number": 17, "running": "A Fourier criterion for two parity blocks", "status": "Preprint, 2 January 2027"},
+    # revisions of accepted papers, posted while they wait for their rStation slots
+    "paper2-v3": {"number": 2, "running": "Predicting parities after 426 of 512 bits", "status": "Version 3 · preprint, 2 January 2027"},
+    "paper14-v2": {"number": 14, "running": "Locating the split", "status": "Version 2 · preprint, 2 January 2027"},
+    "paper8-v2": {"number": 8, "running": "Visibility of a large density", "status": "Version 2 · preprint, 2 January 2027"},
+    "paper9-v2": {"number": 9, "running": "Maximum ancestor gain", "status": "Version 2 · preprint, 2 January 2027",
+                  # the three-part display in the appendix is wider than the page: set it on two lines
+                  "tex": [("A_m(u,z)=\\max\\big(\\{0\\}", "\\begin{gathered}A_m(u,z)=\\max\\big(\\{0\\}"),
+                          ("\\qquad B_m=\\tfrac12\\int_1^{3/2}", "\\\\ B_m=\\tfrac12\\int_1^{3/2}"),
+                          ("\\qquad B=\\lim_m B_m .", "\\qquad B=\\lim_m B_m .\\end{gathered}")]},
 }
 
 TEMPLATE = r"""

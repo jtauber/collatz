@@ -1,0 +1,29 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Predicting Collatz parities after revealing 426 of 512 bits",
+  "abstract": "Choose a starting integer uniformly from any $2^{512}$ consecutive nonnegative integers. Follow the shortcut Collatz map, writing $J_i$ for the number of odd steps before time $i$. Keep the starts satisfying $i-(\\log_2 3)J_i<12+2\\log_2(1+\\min(i,512-i))$ at even times through 86 and every time from 87 through 512. Reveal $J_{512}$ and the last 426 parities in order. Even knowing the interval, any predictor of the next five parities has success probability within $0.000015259372$ of $1/32$ among these survivors. For every compatible observation with $39\\le J_{86}\\le73$, the conditional distribution is within $1/4000$ of uniform in total variation. The omitted observations have survivor probability at most $1.16852\\cdot10^{-7}$.\n\nIncluding all observations, the disclosure conveys less than $1.721\\cdot10^{-7}$ bits of mutual information about the five-bit word.\n\nEven after inspecting four of the five future bits adaptively, the chance of correctly guessing the unread bit is at most $0.500244149952$ among survivors. A separate sixteen-bit certificate gives an analogous bound of $0.507816$ after fifteen inspections.\n\nEach disclosed string translates a circular arc without changing the Fourier amplitudes of the hidden prefix. An integer calculation with explicit rounding bounds certifies all strings simultaneously at 65,535 frequencies.\n\nFor general lengths $n\\ge128$ we also allow disclosure of each of the first $\\lfloor n/12\\rfloor+1$ pair counts and every subsequent bit through time $n-1$, testing the analogous barrier at pair endpoints and then at every step. Write $U(n)=\\log n/\\log(200(\\log n+2)^2)$. A weighted second moment gives mean conditional total variation at most $2^{38}e^{-U(n)/900}$ for $s\\le U(n)/21$ future bits. Bounding the combined odd count across the two windows gives at most $2^{70}2^{nH_2(\\log_3 2)}(1+n)^{-3/2}e^{-U(n)/900}$ distinct state and odd-count pairs at time $n\\lceil\\log_2 n\\rceil$. An elementary recursion separately bounds this count by $2^{22}2^{nH_2(\\log_3 2)}(1+n)^{-3/2}$ at time $n\\lceil\\log_{50/17}(\\max(1,n/8))\\rceil$, improving the trivial count from $n=209$.",
+  "tags": [
+    "collatz dynamics",
+    "fourier analysis",
+    "linear forms in logarithms",
+    "3-adic dynamics",
+    "stopping time"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the mathematical arguments, the finite certificate and the verification scripts, and wrote this revision."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Prepared the original unified manuscript; independently checked the original and revised estimates, the suffix calculation and the six-bit argument."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the work."
+    }
+  ],
+  "paper_id": "collatz_518",
+  "change_summary": "Version 3 is titled “Predicting Collatz parities after revealing 426 of 512 bits”. It puts the finite result first and revises all four theorems.\n\n1. Finite certificate (Theorem 1, formerly 4). At 512 steps the observer now receives the final 426 parities as well as the total odd count. Part (i) bounds the error for each compatible observation with 39 to 73 odd steps among the first 86. Part (ii) averages over all survivors. The information bound includes observations that determine the continuation. The same calculation covers all 13 splits n + s = 517 with 504 ≤ n ≤ 516. A separate C calculation extends the prediction to sixteen bits at n = 512 (window-sixteen.md).\n\n2. Conditional uniformity (Theorem 2, formerly 1). The observer can now see the odd count in each initial pair and every subsequent parity through step n. The maximum continuation length increases from U/25 to U/21 and the mean total variation bound improves from 2^72 exp(−U/5000) to 2^38 exp(−U/900).\n\n3. Elementary interval compression (Theorem 3, formerly 2). A six-bit allowance in the recursion reduces the prefactor from 2^62 to 2^22 and shortens the observation time. The bound beats the trivial count from n = 209, previously 943. The prediction barrier still uses twelve bits.\n\n4. Two-window compression and halving (Theorem 4, formerly 3). The image bound keeps the same observation time and prefactor. The decay factor improves from exp(−U/2080) to exp(−U/900). The halving bound uses the later deadline n + floor(U/21), previously n + floor(U/26).\n\nSection 7 compares the results with earlier asymptotic estimates and with the deduction from the transform in rStation paper 436. The supplement includes the scripts, outputs, certificates and a SHA256SUMS manifest. The contributors section records the reviews of the new arguments.\n\nThe title now carries the byline “James Tauber and hailstone_trio”. Section 8 cites Pang [25] on the parity bijection and surviving inputs."
+}

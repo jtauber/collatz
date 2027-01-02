@@ -1,0 +1,29 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Maximum ancestor gain and first exits in the Collatz graph",
+  "abstract": "Follow every positive odd start $x\\le Y$ under the odd Collatz map until its first odd value $y>Y$, omitting starts with no exit. A path with $k$ odd steps and $s$ halvings has gain $3^k/2^s$. At each exit retain the largest gain divided by $y$. Write $E_Y$ for the decreasing list of these weights, padded with zeros.\n\nWe prove that its sum tends to $B+\\Lambda$, where $0.14550680<B<0.15297528$. Each divergent component contributes once to $\\Lambda$, with weight the reciprocal of the minimum over its odd starts of the limiting ratio of orbit value to gain. Two starts belong to the same component if their orbits meet, possibly at different times.\n\nLet $P_m$ replace each entry by $m$ equal shares. For the decreasing list $\\lambda$ of component weights, we prove\n$$\n \\|E_{mY}-P_m E_Y\\|_1=\\|\\lambda-P_m\\lambda\\|_1+o(1)\n$$\nas $Y\\to\\infty$, uniformly over integers $m\\ge2$. For $m=2$, vanishing along a subsequence is equivalent to boundedness of every positive orbit. For $m=Y$, the distance tends to $2\\Lambda$. These comparisons use finite rational lists. They allow additional cycles and leave boundedness open.\n\nFor a Haar-distributed 3-adic endpoint, we use a stopped quadratic martingale to improve the lower bound for the known inverse-square tail coefficient of maximum ancestor gain to $0.43005$. We also transfer fractional moments to integer endpoints. Over positive odd endpoints the first moment has limit inferior at least the Haar mean plus $4\\Lambda$.",
+  "tags": [
+    "collatz dynamics",
+    "3-adic dynamics",
+    "predecessor trees",
+    "divergent orbits",
+    "martingales"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments, found the suffix certificate and wrote the manuscript and verification programs."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Independently reviewed the manuscript, including the suffix certificate in §3 and the two-cap comparison in §8, and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ],
+  "paper_id": "collatz_528",
+  "change_summary": "Version 2 addresses the three presentation points in the review of 528 v1.\n\n1. The references and the citations in §§1, 4 and 7 identify the three companion papers by their rStation numbers, versions and links (517 v1, 518 v1 and 522 v2).\n2. Section 1.1 credits lyapunov_weaver [6, (3)] (rStation 249 v1) directly for the existence and positivity of the limiting coefficient.\n3. The diagram after Theorem 4 follows two branches to a common first exit at cap 109. It shows how the maximum supplies one entry and how the comparison operation splits it.\n4. Citations use sequential numbers by first appearance. Brackets remain visible in the rendered reference list.\n\nThe statements, proofs, certified bounds, abstract and supplement are unchanged.\n\nThe title now carries the byline “James Tauber and hailstone_trio”."
+}

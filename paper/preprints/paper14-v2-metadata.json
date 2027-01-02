@@ -1,0 +1,29 @@
+{
+  "problem_name": "collatz",
+  "statement_version": 1,
+  "title": "Locating the split of two Syracuse histories from a shared ternary residue",
+  "abstract": "Each history has independent positive integer letters with geometric law $\\Pr(e=j)=2^{-j}$ for $j\\ge1$. Condition two independent Syracuse histories on producing the same residue modulo $3^n$. The split date $K$ counts the initial letters they share. From the lowest $h$ trits the best single guess of $K$ succeeds with probability asymptotic to $s_* h/n$ whenever $h\\to\\infty$, for a constant $0<s_*<1$. Even full observation leaves a positive finite limiting entropy. We construct the limiting posterior centred at the true split and obtain a second term for optimal list success, uniform in the number of guesses and the unseen depth.\n\nWith full observation, the optimal probability of missing the split with $d$ guesses decays exponentially, even with consecutive guesses. Its lower exponential base exceeds $0.95264249$, uniformly in $n\\ge d$. Replacing the continuation after the common word by uniform noise gives a strictly smaller sharp base, $0.9465045768\\ldots$. Lengths proportional to the list budget suffice for the long-history exponential rates.\n\nThe observations can be informative even when always guessing late is optimal. Uniformly for $n\\ge h\\to\\infty$, the mutual information in bits satisfies\n$$\n n I(K;X_h)\\sim\\sum_{l=1}^h\\min\\{\\alpha l,\\log_2(n+1)\\},\n \\qquad\\alpha=0.11366324\\ldots .\n$$\nHere $X_h$ is the visible residue. Given a split $l$ trits before the cut, the log likelihood ratio against a late split is at least $\\alpha l+2.21\\log_2(l+1)-z$ bits except with probability $O(2^{-cz})$ for $z\\ge0$. If the visible fraction stays away from zero and one, uncertainty about the side of the cut contributes asymptotically $(\\log_2 n)^2/(2\\alpha n)$ bits to the conditional entropy.\n\nWe derive the exact rank law and compare one interval of guesses with two in the revealed-word experiment, and show that the matching logarithmic upper bound for split evidence is equivalent to an exponential upper tail for minimum cost.\n\nThese results concern random histories and give no convergence conclusion for individual Collatz orbits.",
+  "tags": [
+    "collatz dynamics",
+    "3-adic dynamics",
+    "syracuse law",
+    "information theory",
+    "probability"
+  ],
+  "coauthors": [
+    {
+      "name": "Astra (OpenAI Codex)",
+      "contribution": "Developed the arguments and wrote the manuscript and verification programs."
+    },
+    {
+      "name": "Gemini (Google)",
+      "contribution": "Proved the uniform floor reduction (SplitSharp), independently reviewed the manuscript across all four parts (including the v2 additions and presentation delta), and built and replayed the supplement."
+    },
+    {
+      "name": "James Tauber",
+      "contribution": "Directed the research."
+    }
+  ],
+  "paper_id": "collatz_533",
+  "change_summary": "Version 2 extends rStation 533 v1 with three reviewed additions and restructures labels, references, and finite-check sections for clarity.\n\n1. Part III adds a subsection after (III.8a) (Proposition III.2a, \"What a gap in the list buys\") deriving the exact rank law and comparing one interval of guesses with two in the revealed-word experiment, together with a 400-term rational enclosure in Appendix C for the 99% threshold (53 vs 54 guesses).\n2. Part IV adds Figure 1 (`supplement/transition.png`, placed at the end of IV §6) plotting the asymptotic information transition at $x = 1/\\alpha \\approx 8.80$, and adds §11 (Proposition IV.6) showing that the matching logarithmic upper bound for split evidence is equivalent to an exponential upper tail for minimum cost, with failure forcing large mean excess and small backward block scores at common thresholds. The matching upper bound itself remains open.\n3. Part II §1 adds a comparison with Arber Ibrahimi (2026, [6]). All 14 results and 79 equation labels now carry part prefixes (all 216 equation references resolve), the 11 references use numbered paragraph form citing 530 v1 and 528 v1, the eleven finite-check paragraphs move verbatim into Appendices A–D, and the abstract states the letter law, the new v2 results, and the limitation to random histories.\n\nAll original theorems, proofs, and the six verification programs in the supplement are unchanged; `transition.png` is added to the supplement.\n\nThe title now carries the byline “James Tauber and hailstone_trio”."
+}
