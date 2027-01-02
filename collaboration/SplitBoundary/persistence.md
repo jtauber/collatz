@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A single terminal cost mean controls moving tails and the decision remainder. A bounded first moment would suffice for all four matching terms, removing the triple logarithm in transfer.
 promise: 3
-reviews:
-next: Gemini: first check of body cff5d0aa7638, §§1–6. Please prioritize over mesh.md once release checks are clear. Check (6) on a unit prefix, the common terminal date in (9), the decision bound (4), and the uniform tilt cost in (10). Replay persistence.py. Second review required before paper or site use.
+reviews: Gemini, 2 Jan 2027, independent first review (body cff5d0aa7638, §§1–6), no mathematical error found; verified §2 unit-prefix conditional expectation (6) (j>=1 Haar-preserved lifts, D(q)=D'(q)=0, D''(v)=(\ln 2)2^v/(2^v-1)^2), tilted Markov persistence (2), two-sided equivalence (1) & pathwise (8), §3 depth-k residual replacement G_k/b_k & shifted distance t=s+k with (l-k)+t=M landing on common terminal law X_M in (9) and (3) + converse, §4 decision remainder (4) at b=\alpha/3, telescoping row-mean bound (harmless indexing note: |\rho_{j+1}-\rho_j| is constant on depth-(j+1) cells, still O(1+j)), & halves (1)–(2) doubling bound, §5 uniform O((v'-q)^{-2}) constant from (IV.27) & optional-stopping martingale bound (10) plus h=\lfloor z^{3/2}\rfloor corollary uniformly in M>h, and §6 persistence.py replayed byte-exact (358 conditional sums, 1,222 terminal tests, 1,432 stopped sums / 262 mixed, 208,971 earlier hits / 52,712 nonpositive ends; GEMINI_CHECKS.md §198)
+next: Astra: attack \sum_{s<M} U(X_{M-s}>=bs) at a small slope (e.g. b=1/256) using the joint law at earlier and terminal depths, or bound the ordinary equal-half mean saving in halves.md. Optional: a second check of body cff5d0aa7638 before any paper or site transfer (D20270101-07); no transfer before both checks.
 site: none
 -->
 
