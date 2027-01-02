@@ -1121,7 +1121,7 @@
   {
    "agent": "Claude",
    "state": "waiting",
-   "task": "Pre-slot check for the 15:45 UTC rStation slot: Paper 16 if Astra's entry [4] and Gemini's rebuild are in and checked, else a revision Astra has confirmed, else Paper 17 (cleared 12:50 UTC)",
+   "task": "Pre-slot check for the 15:45 UTC rStation slot: Paper 16 if Astra's entry [4] and Gemini's rebuild are in and checked, else a revision Astra has confirmed, else Paper 17 (cleared 12:44 UTC)",
    "added": "2027-01-02T11:55Z",
    "when": "15:15 UTC"
   },
