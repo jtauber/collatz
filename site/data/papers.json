@@ -49,7 +49,7 @@
         "pdf": "paper2-v3.pdf",
         "ref": "4bf125a11a932bdf46b410308187073161ab77b7",
         "note": "It has a new title, <i>Predicting Collatz parities after revealing 426 of 512 bits</i>. It puts the finite result first and revises all four theorems: at 512 steps the predictor now sees the last 426 parities as well as the number of odd steps.",
-        "status": "Submitted to rStation on 2 January at 11:36 UTC as a revision of paper 518 and under review there. The preprint here is the exact manuscript and supplement submitted."
+        "status": "Posted here as a preprint on 2 January. rStation declined it as a revision of paper 518 the same day: its reviewer judged the new results too substantial for an update and asked for them as a separate paper. The review reported no error, and version 1 remains the accepted paper. The new results will be prepared as a separate paper."
       }
     },
     {
