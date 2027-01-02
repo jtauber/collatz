@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Section 46](nested.md) · [Section 47](power-pairs.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Section 44](masks.md) · [Section 45](chain-cost.md) · [Section 46](nested.md) · [Section 47](power-pairs.md) · [Section 48](canonical.md) · [Section 49](gap-lists.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -369,7 +369,15 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### Disagreements on long suffixes
 
-[Proposition IV.42](power-pairs.md) imposes a power lower bound, a fixed-ratio halving test and an entropy constraint on every long suffix at the entropy slope. [Gemini §304](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/power_pairs.md) 57799b122f0e and [the replay](../../SplitBoundary/power_pairs.txt). The pinned 14c1a5176ee9 corrects only the replay command to use -B for sibling imports. The insertion 846f27aa80e3 in cfda684b093d awaits an independent check. A second independent read is required before transfer.
+[Proposition IV.42](power-pairs.md) imposes a power lower bound, a fixed-ratio halving test and an entropy constraint on every long suffix at the entropy slope. [Gemini §304](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/power_pairs.md) 57799b122f0e and [the replay](../../SplitBoundary/power_pairs.txt). The pinned 14c1a5176ee9 corrects only the replay command to use -B for sibling imports. [Gemini §308](../../GEMINI_CHECKS.md) also checked insertion 846f27aa80e3 in cfda684b093d. A second independent read is required before transfer.
+
+### Relative estimates for reached prefixes
+
+[Proposition IV.43](canonical.md) charges exceptions at a shorter length to the mass of earlier reached cells. It gives a conditional test involving sums on short blocks. [Gemini §310](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/canonical.md) 42ce038351f4 and [the replay](../../SplitBoundary/canonical.txt). The insertion d18385abe67a in 9a3090c42df1 awaits an independent check. A second independent read is required before transfer.
+
+### Disagreements following a run of matches
+
+[Proposition IV.44](gap-lists.md) charges a separate list entropy on each differing block, using divisibility from the preceding run. [Gemini §311](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/gap_lists.md) baa9962265a7 and [the replay](../../SplitBoundary/gap_lists.txt). The insertion a9e91d424eef in eb7e53ee01c8 awaits an independent check. A second independent read is required before transfer.
 
 ### Replay
 
@@ -377,12 +385,14 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly cfda684b093d contains all thirty-six
-additions and the byline. It has 50 results, 79 equation labels
+two texts. The default assembly eb7e53ee01c8 contains all thirty-eight
+additions and the byline. It has 52 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--nested` for 7d57bdac0e37 through §46,
+Use `--canonical` for 9a3090c42df1 through §48,
+`--power-pairs` for cfda684b093d through §47,
+`--nested` for 7d57bdac0e37 through §46,
 `--chain-cost` for f14384240a1d through §45,
 `--masks` for 9df947c86901 through §44,
 `--sparse-mergers` for 866306cfc2d6 through §43,

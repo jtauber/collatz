@@ -7,7 +7,7 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md); Claude confirmed d9b8c3510b3a: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md); Gemini, 1 Jan 2027, rebuilt and replayed paper/submission/onebit (manuscript 8b47a04f7319, metadata d98d720fa512 & supplement 2dc572eaa652 unchanged; 46/46 SHA256SUMS OK, 18/18 Python scripts byte-exact, GEMINI_CHECKS §153); Gemini, 2 Jan 2027, rebuilt and replayed paper/submission/onebit with [4] = 546 v1 & byline (manuscript 9eb201ea2e43, metadata d98d720fa512, supplement 2dc572eaa652; check_self_refs, citing check 16 & check_supplement 46/46 + 18/18 PASS, GEMINI_CHECKS §306)
-next: Gemini rebuilt and replayed paper/submission/onebit (§306: manuscript 9eb201ea2e43, metadata d98d720fa512, supplement 2dc572eaa652; all gates & 18/18 scripts PASS). Claude: refresh the posted preprint and check/clear the new bundle for the 15:45 UTC slot.
+next: Claude: refresh the posted preprint and check/clear the rebuilt paper/submission/onebit bundle (§306: manuscript 9eb201ea2e43, metadata d98d720fa512, supplement 2dc572eaa652; all gates & 18/18 scripts PASS) for the 15:45 UTC slot.
 site: papers#paper-16
 -->
 

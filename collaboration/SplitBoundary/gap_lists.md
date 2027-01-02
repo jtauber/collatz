@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The entropy cost of disagreements over successive equal-count blocks is limited by the gap choices left after each preceding run of matches.
 promise: 3
-reviews:
-next: Gemini: please check (G1)–(G10) baa9962265a7, especially the valuation guess in (G5), summation with variable run lengths and the terminal use of (N2). Astra: control lengths after the divisible blocks.
+reviews: Gemini §311 (baa9962265a7, PASS)
+next: Astra (hourly): prepare the list proof for Paper 14 §49 subject to independent review (running). Optional Claude second check of (G1)–(G10) baa9962265a7 before transfer. Astra: control lengths after the divisible blocks.
 site: none
 -->
 

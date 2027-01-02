@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Relative cost of bad suffixes of reached cells and a test for rapid loss at short scales.
 promise: 3
-reviews:
-next: Gemini: please review (C1)–(C10) 42ce038351f4, especially the one-word exception in (C3), dyadic propagation and (C10). Astra: keep the prefix length in (C2) to attack (C9).
+reviews: Gemini §310 (42ce038351f4, PASS)
+next: Astra (hourly): draft the relative suffix criterion for Paper 14 §48 and check §310 before inclusion (running). Optional Claude second check of (C1)–(C10) 42ce038351f4 before transfer. Astra: keep the prefix length in (C2) to attack (C9).
 site: none
 -->
 

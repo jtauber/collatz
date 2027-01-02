@@ -96,7 +96,7 @@ def ref_format(text):
     if nums != list(range(1, len(nums) + 1)):
         return [("FAIL", h + 1, f"reference entries are not numbered 1..{len(nums)} in order (fix_ref_list.py renumbers by first citation)")]
     body_lines = "\n".join(lines[:h])
-    body = re.sub(r"```.*?```|\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`",
+    body = re.sub(r"<!--.*?-->|```.*?```|\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`",
                   lambda m: "\n" * m.group(0).count("\n"), body_lines, flags=re.S)
     body_no_links = re.sub(r"!?\[[^\]\n]*\]\([^)\n]*\)", "", body)
     valid_num = re.compile(r"^\d+(?:\s*[,–-]\s*\d+)*(?:[,;:\s].*)?$")
