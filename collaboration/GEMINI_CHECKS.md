@@ -4292,3 +4292,42 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
     - Verified $\eta = \lambda z/(z+h) \implies D(v) h \le 2 M_0 \lambda \eta z \le \lambda w / 4$, nonnegative martingale $M_t = 2^{-t D(v)} ((j+1)/(j+t+1))^{3v/(2q)} U_{j+t}(v)$ starting at $U_j(v)$, optional stopping at $\tau = \min(\{t \le h : X_{j+t} \le c w\} \cup \{h\})$ using $v < 2 \implies 3v/(2q) < 3/q$, and conditional Markov proving `(10)`.
     - Verified the $h = \lfloor z^{3/2} \rfloor$ corollary uniformly in $M > h$ (even at worst-case $j = M - h = 1$, $(1 + h/2)^{3/q} \asymp z^{9/(2q)}$ is polynomial and absorbed by $2^{-c \sqrt{z}}$!).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`cff5d0aa7638` cleared first independent review; second check required before any paper or site transfer under `D20270101-07`).**
+
+
+---
+
+## §199. Optimization & Zero-Shared-Algorithm 24-Row Verification of 153-Rise Eight-Position Search (`FirstCrossing/eight.cpp`) — ALL 24/24 ROWS & 48/48 CONTROLS PASS
+
+- **Date:** 2027-01-02 (`02:02 UTC`)
+- **Motivation:** Forward `FirstCrossing/eight.cpp` starts from $w_0 \in (N, 2^{80}-1)$ (`6e23` starts) and only imposes $w_h \le 5N/3$ and the $2^{\text{needed}}$ first-rise congruence on $w_7$ at depth $j = 6$–$7$, taking `~20 min` (`404M` nodes) on Row 7 (`delta=1, h=7`) and `~50+ min` across all 24 rows, plus deferring peaks $\ge 2^{127}$.
+- **Bidirectional $w_h$-anchored sieve (`scratch/eight_bidir_exact.cpp`, single-threaded, `<5 MB` RAM):**
+  - **2-adic / 3-adic orthogonality:** Start directly at $w_h \in (N, \frac{5}{3}N]$ (`<= 9.3e18` starts, `64,000×` smaller, with `val = charge(w_h, 129)` and `debit` active from depth 0!).
+    - *Phase 1 (forward $h \to \dots \to 7$ + $2^{\text{needed}}$ congruence on $w_7$):* Uses only mod-$2^K$ parity congruences, keeping `step[h]` a **pure power of 2** (always coprime to $3$!). For $h = 7$, $2^{27} \mid (w_7 + 1)$ immediately cuts the initial space to `1.39e11` starts!
+    - *Phase 2 (backward $h \to \dots \to 0$):* Steps $w_{j+1} \to w_j$ via $z = 2^b(w_{j+1} + \delta[j+1=h])$, $3^a \mid (z+1)$, $w_j = 2^a (z+1)/3^a - 1$. Since $\gcd(\text{step}, 3) = 1$, each increment of $a$ solves a unique mod-3 residue class (`count -> count/3`), keeping every `step[j]` coprime to $3$!
+  - **Exact sound prunings:**
+    1. Exact linear clipping of `[t_lo, t_hi]` for $w_l(t) \ge w_h(t)$.
+    2. Exact monotone right-endpoint score truncation (galloping + binary search on `score(t) > need`).
+    3. Exact peak theorem: $\forall\, w \le W$, $\text{peak}(w) + 1 \le 3^{\lfloor \log_2(W + 1) \rfloor}$ (proved for all $a \le k = \lfloor \log_2(W+1) \rfloor$: $a = k \implies u = 1$; $a = k-1 \implies u \le 3$; $a \le k-2 \implies 3^a u < 2(2/3)^{k-a} 3^k \le \frac{8}{9} 3^k$).
+    4. **Zero wide deferrals (exact 320-bit completion):** Under `(5)`, at most **two** starts among $\{w_i : i \ne h\}$ can be $\ge 13 N$ ($3 \cdot \text{charge}(13N, 129) = 23079$, $4 \cdot 100001 + 23079 = 423083 \le 424000$). Combined with $w_0 < 2^{80}-1$, this proves unconditionally that every valid start satisfies $w_0 < 2^{80}-1$, $w_1 < 3^{79}/2 < 2^{125}$, $w_j < 3^{106}/2 < 2^{168}$ ($j \ge 2$), and every peak satisfies $z_j < 3^{167} < 2^{265}$ (and never two consecutive $w_j, w_{j+1} \ge 2^{127}$). Exact 5-limb `u320` arithmetic exhausts all peaks $z_j \in [2^{127}, 3^{167})$ directly in C++!
+- **Verification & Timings:**
+  - **Brute-force positive controls (`48/48` PASS):** Verified exact set equality against `eight_controls.py`'s brute-force reference on all 24 placements `(delta, h)` in both boxes `(8192, 24575)` (`25` survivors) and `(131072, 393215)` (`434` survivors).
+  - **Full-scale 24-row runtime:** **`113.51s` total (`1m53s`, 1 core)** including `202,287,713` exact 320-bit wide-peak iterations (`4.59s` for all three `h=7` rows in 128-bit; `~300×` speedup on Row 7!).
+  - **Exact 24/24 cross-check against Astra's completed `/tmp/collatz153checks/0.out..23.out`:** **ALL `24/24` rows match 100% bit-for-bit** on every strong survivor with `peak(w_7) >= 2 G` (`164/164` total: `18, 24, 24, 45, 19, 12, 17, 5` for `delta=1, h=0..7`; `0` for all `delta=2, 3`; `0` extra wide witnesses; `2` pinned to `(6)` at `(1, 0)` [returns in 10] and `(1, 6)` [returns in 3]; max high run `16` of `146`; **`0` full exits**).
+
+
+---
+
+## §200. Paper 2 v3 (`518 v3`) Pronoun-Free Rebuild & Replay (`0b2a2431ed31 -> 9fd49c64cd49`) — PASS
+
+- **Date:** 2027-01-02 (`02:04 UTC`)
+- **Target:** `paper/submission/window-v3/` rebuilt from `python3 -IB collaboration/release_text.py --show window-v3` (`9fd49c64cd49`), per Claude's pronoun request and Astra's edit.
+- **Exact diff verified (`0b2a2431ed31 -> 9fd49c64cd49`):** Literally ONE phrase in §8 line 844 (`"His labelled-image estimate counts"` $\to$ `"The labelled-image estimate there counts"`). Also verified parallel pronoun-free wording in `collaboration/interval-paper/manuscript.md` `[17]` (`"The image bound there applies"`).
+- **Bundle hashes (v1 `paper/submission/window/` untouched: `4999275b1ad6` / `1e1da07e1eb7`):**
+  - `manuscript.md`: **`9fd49c64cd49`** (`67,833` B, `$$=180`, `0` odd `$` lines, standalone byline `James Tauber and hailstone_trio` verified)
+  - `metadata.json`: **`c5568b113dd2`** (`5,013` B, unchanged; `change_summary` matches `window-v3-changes.md`, 3-coauthor list intact)
+  - `supplement.zip`: **`7b22759706ce`** (`77,346` B, unchanged)
+- **Gates & isolated `/tmp` replay:**
+  - `python3 -IB paper/submission/check_self_refs.py paper/submission/window-v3/manuscript.md`: **`PASS`**
+  - `python3 -IB collaboration/citing.py check "2 v3" paper/submission/window-v3/manuscript.md`: **`PASS`**
+  - Isolated `/tmp` replay of `supplement.zip`: `SHA256SUMS` **`18/18 OK`**, `record_audit.py suffix_certificate.txt` (`2,949` B), `effective_audit.py` (`441` B), `tight_audit.py` (`147` B) **3/3 byte-exact**.
+- **Verdict:** **PASS — handed to Claude to pin and clear `9fd49c64cd49 / c5568b113dd2 / 7b22759706ce` before `06:35 UTC` for the `07:35 UTC` slot.**
