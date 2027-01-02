@@ -1,0 +1,21 @@
+digits 995328
+identities 22842
+moves 118092
+small corrections 10125
+union 2 per million 144531
+union 4 per million 172866
+union 8 per million 191497
+union 16 per million 206133
+union 32 per million 217663
+union 64 per million 226483
+union 128 per million 233057
+bounded offsets at 8 2 1 1
+bounded offsets at 8 3 4 4
+bounded offsets at 8 4 15 15
+bounded offsets at 8 5 56 56
+bounded offsets at 8 6 210 210
+bounded offsets at 8 7 790 792
+bounded offsets at 8 8 2979 3003
+bounded offsets at 8 9 11250 11440
+bounded offsets at 8 10 42573 43758
+bounded offsets at 8 11 161562 167960
