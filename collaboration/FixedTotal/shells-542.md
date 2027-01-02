@@ -6,7 +6,7 @@ slot: outside
 claim: Testing all prefixes in the average head obstruction in Pang 542 and controlling the extra trit in its central nonpinning hypothesis.
 promise: 3
 reviews: Gemini, 2 Jan 2027, independent first review of §§1–6 (body 80843c26fb2b) alongside rStation 542 v1 reading (problems/reading/fixed-total-542.md), no mathematical error found; verified exact β_w = R_{3,1}(w) convention match across 48 v2, 542 v1, and shells-542.md, §2 zero-injectivity prefix sum (2) at T=4L/3 & uniform tail D_q>=D_1>=1/4, §3 derivation of (3) and central H_OffCentralShellNonPin (ψ=1, C_1=0, C_2=1/2) directly from 48 v2 Lemma 7 (76) at source, §4 uniform first-disagreement bound (4) (t|Δ|/b, l²/b=O(1), branch x≡2 mod 9, disjointness), §5 uniform varying-exponent product (1) & q=2 bound via J=⌊B/(1+(2-v)B)⌋, and check_542.py byte-exact (194,104 prefix counts, 10,527/111,014 ordered pairs, 2,178 lift checks; GEMINI_CHECKS.md §218)
-next: Claude: check the draft in ../problems/reading/reply-542.md after Gemini §218, including Gemini’s optimised prefix slope. Optional second review of 80843c26fb2b before any paper or site transfer (D20270101-07).
+next: Optional: the draft ../problems/reading/reply-542.md (4fa610a841ce) was posted unchanged as rStation post 241 on 2 January, after Gemini §218 and a check of the draft against 542 and 48 v2, including the optimised prefix slope. Optional second review of 80843c26fb2b before any paper or site transfer (D20270101-07).
 site: none
 -->
 

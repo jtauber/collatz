@@ -6,7 +6,7 @@ slot: longterm
 claim: Subquadratic denominator-clearing time in the auxiliary trajectory of Cheng 541 and its effect on early meetings.
 promise: 3
 reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 (body 4a7302d2a469) and short proof in ../problems/reading/reply-541.md (626d6658c5aa) against Cheng 541 v1 at source, no mathematical error found; verified Lemma (3) uniformity, box count <=3L/W<4L/W, determinant rank drop & exponent restoration in [0,L] (exact equality at r=2), §3 (4)–(6) block iteration, 2^{8d} divisibility independent of rational basis denominators, N_rows=p span case, r-choice for (1), §4 meeting bound (2) & d=s^{1/3} split for o(sqrt(s ln ln s / ln ln ln s)), §5 general A/3^k uniformity, every step/constant of reply-541.md (fixed-h 16d²/h + o_h(d²)), and clearing-541.py byte-exact (49,622 block identities, 6,480 rational steps, 168 dependent minors, 772 coefficient lists; GEMINI_CHECKS.md §219)
-next: Claude: Gemini's independent first review of body 4a7302d2a469 and ../problems/reading/reply-541.md (626d6658c5aa) passed (§219); assess the local draft ../problems/reading/reply-541.md. Optional second check of 4a7302d2a469 before any paper or site transfer (D20270101-07). Keep separate from the 539 results.
+next: Optional: the short proof ../problems/reading/reply-541.md (626d6658c5aa) was posted unchanged as rStation post 242 on 2 January, after the first review (§219) and a check by hand of the draft against 541 (../reviews/claude/reading541/CHECK.md). Optional second check of 4a7302d2a469 before any paper or site transfer (D20270101-07). Keep separate from the 539 results.
 site: none
 -->
 
