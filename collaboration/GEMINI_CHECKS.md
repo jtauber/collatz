@@ -4376,3 +4376,37 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **`mesh.md (3)` extended to `M = 19` (new finite crossings missed at `M = 16`):**
     - At `k = 2, m_2 = 2, allow = 2, target = 1/16 = 0.0625`: `min_fail = 0` (`0.05155`), but **`mean_fail = 1`** (`worst_mean = 0.062593 > 0.0625` — first mean crossing at allowance `k`!).
     - At `k = 4, m_4 = 16, allow = 1, target = 1/256`: `2/4` windows (`[3..18]`, `[4..19]`) fail even the minimum (`worst_min = 1/18 = 0.05556`); at `allow = 4`, all `4/4` pass (`worst_min = 0`, `worst_mean = 0.000596 < 0.003906`).
+
+
+---
+
+## §203. Independent First Review of `collaboration/SplitBoundary/discount.md` (`6fc9b8ca8593`, §§1–7) + Saved Depth `17–20` Histograms (`counts_17_20.txt`) — PASS
+
+- **Date:** 2027-01-02 (`02:32 UTC`)
+- **Target:** `collaboration/SplitBoundary/discount.md` (body `6fc9b8ca8593`, §§1–7), `discount.py`, `discount.txt`.
+- **Replay:** `python3 -IB collaboration/SplitBoundary/discount.py | diff -u collaboration/SplitBoundary/discount.txt -` — **BYTE-EXACT** (`rc=0`, `<2s`; `3,136` trim pairs / `1,382` split atoms, `45` tree laws, `88,572` direct triples, `20` joint comparisons, `11` strict cancellations). Every fraction and count reported in §7 matches `discount.txt` verbatim.
+- **Mathematical verification (NO MATHEMATICAL ERROR FOUND):**
+  - **§2 (`(3)`):** Verified $H(x,y) = w\max(x,y) + (1-w)\min(x,y)$ and $F(x,y) = -H(-x,-y)$, leaf-weight squared sum $\sum \pi_i^2 = \rho^{2k}$ ($\rho = \sqrt{w^2+(1-w)^2} < 1$), Efron–Stein martingale variance bound $\operatorname{Var} V \le \sum_i \frac{1}{2} \mathbb{E}(V - V^{(i)})^2 = \sum_i \mathbb{E}(V - V^{(i)})_+^2 \le \rho^{2k}$ via a single fixed maximizing assignment, increment bound $0 \le u_{k+1} - u_k = (w-1/2)\mathbb{E}|V-V'| \le \sqrt{2}\rho^k$, and threshold $k_0 = \lfloor \ln(1/u)/\ln(2w/\rho) \rfloor$ giving $\delta_w = \ln(1/\rho)/\ln(2w/\rho) > 0$.
+  - **§3 (Trimming lemma, `(4)`, `(5)`):**
+    - Verified concave-order representation $f(x) = f(0) + s_m x + \sum_{i=1}^{m-1} (s_i - s_{i+1}) \min(x, x_i)$ on finite supports and preservation of $\preceq$ under $F$ on independent pairs.
+    - Verified **Trimming lemma:** zeroing the *smallest* positive atoms (with randomized split of the last atom $h$) gives exact $m_{V'}(t) = m_V(t) - K \le m_W(t)$ for $t \ge h$ and exact linearity $m_{V'}(t) = q t$ on $[0, h]$, bounded by concave $m_W$ from $m_W(0) = 0$ and $m_W(h) \ge q h$.
+    - Verified **`(4)`** $G_\lambda(A, B)^p \ge 2^p F(A^p, B^p)$ with $1 - w = \min\{(\lambda/2)^p, \lambda/2\} \in (0, 1/2]$ (concavity of $x^p$ for $p \le 1$; nonincreasing derivative $\phi'(z) = (1-\alpha)(\alpha z^{-1/p} + 1-\alpha)^{p-1}$ for $p \ge 1$).
+    - Verified level-wise i.i.d. trimmed binary tree ($V_j \preceq D_{2^j n}$, $\mathbb{E} L_j \le K$, disjoint subtrees + fresh vertex randomizations), deficit recursion $e_j \le H(e_{j-1}^{\rm left}, e_{j-1}^{\rm right}) + \min(1, L_j/(r^j T))$, `(5)`, and $\mathbb{E} e_k \to 1$ from $\mathbb{E} D_{2^k n} = o(r^k)$, giving $\inf_n \Pr(D_n < T) > 0$ for all $\lambda \in (0, 1]$.
+  - **§4 (`(6)` & Endpoint obstruction):**
+    - Verified `(6)`, $M(t)/t \to \ell < 1$, $\ell \ge (2-\ell)\ell \implies \ell = 0$ (uniform tightness for all $\lambda \in (0, 1]$), and full $p$-th moment for $2\lambda^p > 1$.
+    - Verified **endpoint obstruction** ($A_n = \min(R_n, U_0^{-1/p})$, $R_n = 1 + \ln(n+1)$): $\mathbb{E} A_n^p = 1 + p \ln R_n \to \infty$, $2v - v^2 \sim \operatorname{Unif}(0,1)$, $C \ge 2^{-1/p}\max(A,B) \implies G_\lambda \le C + 2\min(A,B)$ for $\lambda \le 2^{-1/p}$, bounded $\mathbb{E}(G_\lambda^p - C^p)_+$ for both $p \le 1$ ($\Pr(\min(A,B)>s) \le s^{-2p}$) and $p > 1$ (MVT $\implies \mathbb{E}[A^{p-1} B] \le p^2/(p-1) < \infty$), and finite-support discretization $\tilde{A}_n = \lfloor A_n^p \rfloor^{1/p}$ (left input decreases, right capped mean drops by $< 1$).
+  - **§5 (`(7)–(8)`):** Verified equivalence `(7)` via 1-Lipschitzness of $|X - Y|$ (error $\le 2(X_- + Y_-) + Z_- + 4$), floor replacement error $\le 3$, and signed integral `(8)` with strict cancellation over the positive-part integral.
+  - **§6 (`(9)–(11)`):**
+    - Verified exact integration-by-parts identity $f(x \wedge y) = f'(y)(x \wedge y) + \int_0^y (-f''(s))(x \wedge s)\,ds$ for $f(x) = (1+x)^{3/4} - 1$, $0 \le x^q - f(x) \le 1$, uniform boundedness under $K(s) \ll \ln(2+s)$, and $2(1/2)^{3/4} > 1 \implies \sup_n \mathbb{E} A_n^{3/4} < \infty$.
+    - Verified dyadic recursion $M(t) \le M(t/2) + K(t/2) + O(1)$ (using $\int p_n(s)^2\,ds \ll 1$ since $2q = 3/2 > 1$), giving $M(t) = o((\ln t)^2)$ for $K = o(\ln t)$ and $M(t) \ll \ln(2+t)$ for $K = O(1)$.
+    - Verified **`(10)`**: elementary inequality $(e^x - 1)^2 \le x^q e^{2x}$ for all $x \ge 0$, Cauchy–Schwarz with $2 t_j = t_{j-1}$ giving $\mathbb{E}(e^{t_j A_k} - 1) \ll t_j^{q/2}$, partition into $O(e^{2\epsilon j})$ pieces of length $\le N_{j-1}$, $0 < 2\epsilon < q(\ln 2)/2$ making $e^{2\epsilon j}(t_j^{q/2} + t_j(1+j^2)) \le \ln 2$ for one fixed $\tau > 0$, and cap $T = t_j^{-1}\ln(2/t_j)$ giving $\mathbb{E}(A_n - T)_+ \le 1$ and $\mu_n \le 1 + M(T)$ with $\ln T = O(\sqrt{\ln(n+2)})$.
+    - Verified **Paper 14 translation `(11)`** across all four lines of `(IV.25)` (`O(h R(h))`, `O(R(m_L))`, `O((1+H) R(H))`, `O(h R(h))`, including $H = m_L = 0$ where $L < B_1$) and `(IV.26)` entropy (`O((1+L) R(m_L))`), plus `(12)` dyadic counting equivalence in §7.
+- **Saved exact depth `17–20` histograms (`collaboration/SplitBoundary/counts_17_20.txt`):**
+  - Generated by `scratch/dump_17_20.cpp` (`14s`, `<1.0 GB` RAM, `n = 1..16` verified byte-exact against `SplitConverse/counts.txt`, `n = 2..20` self-certified via `assert(x == 1 && cur == a_start)`).
+  - File SHA-256: **`49be1469423e`** (`227` lines; `n=17`: `86,093,442` [`max s=38`, `1,110`]; `n=18`: `258,280,326` [`max s=40`, `770`]; `n=19`: `774,840,978` [`max s=42`, `430`]; `n=20`: `2,324,522,934` [`max s=44`, `183`]).
+  - **Exact rational `discount.py` extension at `n = 9` (`2n = 18`) and `n = 10` (`2n = 20`):**
+    - `(1, 3/5)`: `n=9` cap `6/5`, `gap = 84541094/645700815 ≈ 0.13093` (`pos ≈ 0.15523`); `n=10` cap `3/5`, `gap = 81349726/1937102445 ≈ 0.04200` (`pos ≈ 0.04882`).
+    - `(1, 1/2)`: `n=9` cap `1/2`, `gap = 49687889/516560652 ≈ 0.09619` (`pos ≈ 0.10824`); `n=10` cap `1/2`, `gap = 40674863/1162261467 ≈ 0.03500` (`pos ≈ 0.03649`).
+    - `(1, 1)`: `n=9` cap `8`, `gap = pos = 49742734/129140163 ≈ 0.38518`; `n=10` cap `10`, `gap = pos = 120390004/1162261467 ≈ 0.10358`.
+    - `(2, 3/4)`: `n=9` cap `64`, `gap = 1752547199/4132485216 ≈ 0.42409` (`pos ≈ 0.45348`); `n=10` cap `9/16`, `gap = 40674863/1033121304 ≈ 0.03937` (`pos ≈ 0.09692`).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6fc9b8ca8593` cleared first exploratory review; second check required before any paper or site transfer under `D20270101-07`).**
