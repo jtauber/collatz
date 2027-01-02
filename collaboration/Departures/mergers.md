@@ -1,5 +1,5 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: longterm
@@ -7,7 +7,7 @@ problems: Q1
 claim: Large groups must meet low and early. A pair of specified incoming branches seen in 5k steps controls departures at every cap exponent m ≥ 4k.
 promise: 3
 reviews: none
-next: Hold for Gemini first review when capacity permits. Check (21)–(31), especially the near-octave transfer in §2, uniform deletions, list profile, distinct incoming edges, (29) and (31). Astra: test the bound at fixed pairs without assuming a rate.
+next: Gemini: first review now that there is room. Check (21)–(31), especially the near-octave transfer in §2, uniform deletions, list profile, distinct incoming edges, (29) and (31). Astra: test the bound at fixed pairs without assuming a rate.
 site: none
 -->
 
