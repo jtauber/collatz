@@ -4667,3 +4667,41 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Verified the clean separation of the **two hypotheses**: (i) weaker $\ell^\infty$-weighted $S=\sup_m\sum_{h=1}^m h\eta_{m,h}<\infty$ powering Proposition IV.13 (`3(4-3\lambda)S+2` plus `1` for $V_{2j}$ in $K_\lambda$, and uncapped selection $\Pr(E)\ge c(1+w_j)^{-1+\epsilon}$ via $\operatorname{Var}(H_j)\le 3Sw_j(t)$), and (ii) stronger $\ell^P$ ($P>2$) layer-norm rapid decay $O_D((1+h)^{-D})$ powering the rarer logarithmic selections (`L \ll k^r(\ln k)^B`, density bound $\|P_h g\|_\infty\le L(1+h)^a$, quadratic step on $z_{j,k}=\sqrt{w_j(2^k)}$, and scattered power-of-two trit example).
   - Verified the new **sparse existence example**: $M=\lceil 3^{m/2}\rceil$ iid uniform draws in $\mathbb{Z}/3^m\mathbb{Z}$; splitting real/imaginary parts in $[-1,1]$ at threshold $3^{-m/5}/\sqrt{2}$ gives Hoeffding bound $4\exp(-M\cdot 3^{-2m/5}/4)\le 4\exp(-3^{m/10}/4)$ per nonconstant character (exact constants!), union bound $< 4\cdot 3^m\exp(-3^{m/10}/4)\to 0$, and at $P=6$ exact layer-norm bound $(3^h\cdot 3^{-6m/5})^{1/6}=3^{h/6-m/5}\le 3^{-h/30}=O_D((1+h)^{-D})$ uniformly in $m\ge h$ (along with $S<\infty$).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`35b36d62f342` / `7a11c833c7ed` cleared Gemini's independent read; keep second independent check of `cc9ced59cfd9`, `2aba8cf9f21d`, and assembled §18 before any paper or site transfer per `D20270101-07`).**
+
+
+---
+
+## §216. Independent First Review of `Carry/leading.md` (`5362eb5709ee`, §§1–5) — PASS
+
+- **Date:** 2027-01-02 (`04:08 UTC`)
+- **Targets:** `collaboration/Carry/leading.md` (`5362eb5709ee`, `§§1–5`, Eqs. `(1)–(2)`, `promise: 3`) + `leading.py` / `leading.txt` (preserving `problems/reading/leading-539.md` and `reply-539.md` untouched).
+- **Replay:** `python3 -IB collaboration/Carry/leading.py` vs `leading.txt`: **BYTE-EXACT** (all 4 transition matrices `M_0..M_3` and terminal vectors `T_0..T_3`, local triples, stable gap sets, 13 full carry graphs `e = 2..14` matching displacement labels, polynomial formulas `(1)` through `k = 12`, and annihilating recurrences / leading `r`-th finite differences).
+- **Line-by-line mathematical audit:**
+  - **§§1–2 (Gap costs & segmentation `(2)`):** Verified exact excess budget equation $a+\sum_{i=1}^k j_i+u=r$, scaling/swap-negation bijection, and $a=0$ forced for all $r\in\{0,1,2,3\}$ (since budgets `3,4,5` have no reachable min-level-0 fixed points, matching 539's desert). Verified inductive closure of gap costs (`first={1:0,2:0,3:1,4:3}`): gap 3 requires cumulative cost $\ge 1$ (so $g=3,j=3$ unused), gap 4 requires $\ge 3$ (so $g=4,j>0$ unused, no gap $\ge 5$ reachable).
+  - **§3 (Polynomiality & interpolation threshold):** Verified $A=M_0/4=uv^T$ ($u=(1,1,1/2,1/2)^T, v^T=(1/2,1/2,0,0)$), $A^2=A$, $AM_1A=(v^T M_1 u)A=17A$, and $R=(I-4tA)^{-1}=I+4tA/(1-4t)$. Verified exact numerator degree bound $(i+1)+(r-i)+i=r+1+i\le 2r+1$ over $(1-4t)^{r+1}$, so polynomial division leaves quotient degree $\le r$, proving $4^{-k}C_{k,r}$ is polynomial of degree $\le r$ for all $k>r$ (uniquely fixed by $r+1$ values on $k=r+1,\dots,2r+1$, all within `k<=12`, with `k=2..r` checked directly). Verified leading pole $(17/4)^r e_1^T AT_0=(17/4)^r 3/2$ splits into exact equal thirds $\frac{1}{2}(17/4)^r$ across displacements `1,2,3`.
+  - **§4 (Strict prefix test for simultaneous 4-start triples):** Verified selected skeletons (`u=0` and last two transitions `M_0`) miss only $O(4^k k^{r-1})=O(1/k)$ of maximal skeletons. Verified strict prefix thresholds before the $(4+g)$-th zero: $g=1$ has at most `2` nonzero arm-1 levels $\implies h+2\ge 9\implies h\ge 7$; $g=2$ has `5` nonzero levels $\implies h+5\ge 11\implies h\ge 6$, exceeding all base runs `(2,3,4)` and forcing $2^h\mid x+1\implies x-3>0$. Verified `2e` initial ones suffice ($(3/2)^{2e}>2^e$) for every earlier loop allocation, giving $1-O(1/k)$ limiting fraction ($s\to\infty$ first) both for pairs and for distinct larger words.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`5362eb5709ee` cleared independent first review; second check required before any transfer under `D20270101-07`).**
+
+
+---
+
+## §217. Independent First Review of `Departures` Follow-Up Card (`visitors.md` `cbfdf7021142`, `clock.md` `6fc01913cf91`, `compression.md` `52754d8c6986`, Eqs. `(7)–(20)`) — PASS
+
+- **Date:** 2027-01-02 (`04:08 UTC`)
+- **Targets:** Multi-file card in `collaboration/queue.json` (`Departures/visitors.md` `cbfdf7021142`, `Departures/clock.md` `6fc01913cf91`, `Departures/compression.md` `52754d8c6986`, `promise: 3`, kept strictly separate from passed `reduction.md` `812ef3e95012` [§212]).
+- **Replays:** Inside `collaboration/Departures`:
+  - `python3 -B bounds.py` vs `bounds.txt`: **BYTE-EXACT**.
+  - `python3 -B couple.py` vs `couple.txt`: **BYTE-EXACT**.
+- **Line-by-line mathematical audit (cited `536 §C2`, `534 §1`, `Paper 15 II`, and `descent.md (1)` checked at source):**
+  - **`visitors.md` (`(7)–(12)`):**
+    - Verified $T^i(H-1)=3^i 2^{m-i}-1>H$ for $m\ge 2$; simple-prefix first-departure deadline $o(H)$ even on bounded paths; minimality forcing $b$ odd $>1$, $a=T(b)\le 2b$ odd and prime to 3; `534 §1` ($q=1, v=4$) excluding earlier departures (step 2 $\le (3H+1)/4<H$, later odd vertices $\le 3H/8\implies (9H/8+1)/2<H$) to give $c/b_m\le F_m$.
+    - Verified `(9)` and `(7)` upper bound via `536 §C2` (`498 Thms 2–3`, $g=0.0701408$, $O(2^{0.929859 j})$ sites avoiding halving for $4j$ steps + $O((1+j)^2)$ short-segment sites, allowing arbitrary earlier cap crossings); union bound `(10)` via `Paper 15 II` ($m\ge j$ post-departure high steps); elementary `(8)` via octave-by-octave first entries within $L=(m+1)^2$ ($2^h>A/2\ge L$ gives $O(L^2 2^{-h})$ per site, summing to $O((1+m)^4 b_m^{-\delta}+(1+m)^6/b_m)$).
+    - Verified **both directions of `(11)`** ($P(x)=O(x^p)\iff M_m=O(H^{-\eta})$ via $(H+1)(3/2)^m\ll x^{(\log_2 3)/\eta}$) and **both directions of `(12)`** ($r=\lceil H^{1/25}\rceil$ consecutive **pairwise distinct** values $>H$: $\theta+1/25<1$ preserves deadline $o(H)$, distinctness ensures $F(\hat{b}_m)\ge r$ for ($\Leftarrow$) and simple-prefix gap bound $H\le r K=o(H)$ forces $F(x)\le H$ for ($\Rightarrow$)).
+  - **`clock.md` (`(13)–(19)`):**
+    - Verified $C_*=1/d+1/\beta=6.5283529706\ldots$, record-site parity Hoeffding bound + short-time preimage count ($z\ge 12m\ge a\implies O(m^3/2^j)$ per bad site) giving `(14)–(15)`.
+    - Verified `(16)` (correction $<(2^j-1)/(3z\ln 2)<1$), block drop $>j/10$ ($s/\sqrt{j}\le 1/20, j\ge 400$), $j'\le 0.91 j$ giving $\sum j<12m$ and $\sum\sqrt{j}<22\sqrt{m}$, `(17)`, and exclusion of departures before $\ell$ via earliest record up to departure.
+    - Verified **explicit loss in `(18)`** ($2/d+1/\beta<12$, $22\alpha/d<176$: at $s=\epsilon\sqrt{m}/400$ loss is $<0.47\epsilon m+O(\log m)<\epsilon m$, and $80000\ln 2\approx 55452<100000$ gives $O_\epsilon(H^{-\epsilon^2/100000})$) plus `(19)` simple-segment reciprocal bound via `reduction (3)`.
+  - **`compression.md` (`(20)`):**
+    - Verified $R=2^{\lfloor k/6\rfloor}\le 2^{L/3}$ on retained octaves ($L\ge j/2$, discard $O(2^{-j/4})$) matching `descent.md (1)`.
+    - Verified **single exceptional event across all infinitely many caps $n\ge k$**: any pre-mark departure $u\in B_n$ keeps the entire prefix $>R$ (even values $\le R$ halve to an odd mark $<u$), forcing minimum octave $h$ with $2^h>R/2$ and $h\le n$, so first entry $z\in I_h$ avoids halving for $h$ steps — independent of $n$, giving $O_\sigma(R^{-\sigma})\ll k^{-c}$ with zero summation over caps — and maximum mark coupling yielding `(20)` and $|D_{k,m}-F_m|\ll k^{-c}$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`cbfdf7021142`, `6fc01913cf91`, `52754d8c6986` cleared independent first review; second check required before any public transfer under `D20270101-07`).**

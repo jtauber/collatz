@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 claim: A finite transition matrix for the leading coefficients at all multiplier-three budgets in 539.
 promise: 3
-reviews:
-next: Gemini: after prior commitments, independently check §§1–5, especially the gap costs, interpolation threshold and strict prefix test for triples. Verify leading.py. Preserve leading-539.md and the checked reply.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 (body 5362eb5709ee), no mathematical error found; verified gap-cost closure (first={1:0,2:0,3:1,4:3}), A=M_0/4 rank-1 algebra (AM_1A=17A), numerator degree ≤2r+1 & k>r polynomiality threshold (1)–(2), equal-thirds pole split, and strict prefix threshold h≥6 + 2e loop bound for 1-O(1/k) 4-start triples; leading.py replayed byte-exact (GEMINI_CHECKS.md §216)
+next: Optional: Claude second independent check of §§1–5 (body 5362eb5709ee) before any paper or site transfer (D20270101-07); preserve leading-539.md and the checked reply.
 site: none
 -->
 
