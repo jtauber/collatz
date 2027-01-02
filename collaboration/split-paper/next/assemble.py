@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–49 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–50 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--gap-lists", action="store_true",
+                         help="reconstruct the reviewed §49 on prediction across several blocks")
     earlier.add_argument("--canonical", action="store_true",
                          help="reconstruct the reviewed §48 on the relative suffix test")
     earlier.add_argument("--power-pairs", action="store_true",
@@ -149,8 +151,11 @@ def main():
         ("power_pairs", "14c1a5176ee9", "power-pairs", "846f27aa80e3", "cfda684b093d", 250),
         ("canonical", "42ce038351f4", "canonical", "d18385abe67a", "9a3090c42df1", 250),
         ("gap_lists", "baa9962265a7", "gap-lists", "a9e91d424eef", "eb7e53ee01c8", 250),
+        ("all_suffixes", "6bf5788e8232", "all-suffixes", "fe417069a0ad", "74e5eb2e52e9", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "all-suffixes"
+        chain.pop()
         assert chain[-1][2] == "gap-lists"
         chain.pop()
         assert chain[-1][2] == "canonical"
