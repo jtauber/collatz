@@ -1,5 +1,5 @@
 """Run with python3 -IB ordinary.py. No external dependencies."""
-from collections import Counter
+from collections import Counter, deque
 from itertools import product
 from math import comb, log
 from pathlib import Path
@@ -11,13 +11,18 @@ def walk():
     n = 7
     g = 3**n
     for levels in [(1,3), (1,1,3), (1,3,3)]:
-        for H,J in [(0,0), (1,1), (2,-3), (4,7), (3,6), (5,0)]:
+        for H,J,Q in [(0,0,0),(1,1,0),(2,-3,0),(4,7,0),(3,6,0),(5,0,0),
+                      (0,1,1),(1,-1,1),(2,1,2),(4,10,2),(1,2,3)]:
             v = min(H,(J & -J).bit_length()-1) if J else H
             h, j = H-v, J//(2**v)
             freq = Counter()
             hits = 0
             for ks in product(*(range(3*2**l) for l in levels)):
                 u = (sum(ks)*19+J) % (g//3)
+                if Q:
+                    assert (2**H-J)%3 == 0
+                    a = 3**(Q-1)
+                    u = (u-u%a+((2**H-J)//3)*pow(2**H,-1,a)%a) % (g//3)
                 U = u
                 M, t = -j, h
                 for l,k in zip(levels, ks):
@@ -26,8 +31,9 @@ def walk():
                     t += l
                 b = len(levels)
                 w = 2**h*(3*u-1)+j
-                assert (2**t*(3*U-1)-3**b*w-M)%g == 0
-                x = M * pow(3**b,-1,2**t) % 2**t
+                w,rem = divmod(w,3**Q)
+                assert not rem and (2**t*(3*U-1)-3**(b+Q)*w-M)%g == 0
+                x = M * pow(3**(b+Q),-1,2**t) % 2**t
                 word = N = 0
                 for i in range(t):
                     if x & 1:
@@ -36,17 +42,17 @@ def walk():
                         x = 3*x-1
                     x //= 2
                 freq[word] += 1
-                if word.bit_count() == b and word&1 and word>>(t-1):
+                if word.bit_count() == b+Q and word&1 and word>>(t-1):
                     d,r = divmod(M-N,3*2**t)
                     assert not r
                     y = (3*(U-d)-1)%g
-                    assert (2**t*y-3**b*w-N)%g == 0
+                    assert (2**t*y-3**(b+Q)*w-N)%g == 0
                     if w%3:
-                        assert costs[n][y] <= costs[n][w%g]+t-b
-                        assert costs[n][w%g] <= costs[n][(2**v*w)%g]+v
+                        assert costs[n][y] <= costs[n-Q][w%(3**(n-Q))]+t-b
+                        assert costs[n-Q][w%(3**(n-Q))] <= costs[n-Q][(2**v*w)%(3**(n-Q))]+v
                         hits += 1
             assert len(freq)==2**sum(levels) and set(freq.values())=={3**len(levels)}
-            print(levels, H, J, len(freq), hits)
+            print(levels, H, J, Q, len(freq), hits)
 
 
 def intervals(n):
@@ -68,9 +74,11 @@ def intervals(n):
     gap = [Counter(),Counter()]
     first = [None,None]
     last = [None,None]
+    counts = bytearray(S)
     for x in range(S):
         k, y = lo[x & mask]
         N = k+hi[(y+(x>>steps)*3**k) % len(hi)]
+        counts[x] = N
         if N >= n:
             if n<=7:
                 t = 0
@@ -91,6 +99,25 @@ def intervals(n):
                 else:
                     gap[i][x-last[i]] += 1
                 last[i]=x
+    d = deque()
+    H = S//G+1
+    total = deficit = below = 0
+    for i in range(S+H-1):
+        m = counts[i%S]
+        while d and d[-1][1] <= m:
+            d.pop()
+        d.append((i,m))
+        if d[0][0] <= i-H:
+            d.popleft()
+        if i >= H-1:
+            val = d[0][1]
+            if n<=6:
+                assert val == max(counts[j%S] for j in range(i-H+1,i+1))
+            total += val
+            below += val<n
+            deficit += max(0,n-val)
+    assert below == sum(v*max(0,g-H) for g,v in gap[0].items())
+    print(f"max n={n} B={B} length={H} sum={total} deficit={deficit} over {S}")
     for i,c in enumerate(gap):
         c[first[i]+S-last[i]] += 1
         assert sum(d*v for d,v in c.items()) == S
@@ -100,7 +127,7 @@ def intervals(n):
 
 
 if __name__ == '__main__':
-    print("l_i h j distinct words cost checks")
+    print("l_i h j q distinct words cost checks")
     walk()
     print("n B mode hits longest_gap missed_starts_at_b=0..6 denominator=2^B")
     for n in range(1,12):

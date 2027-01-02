@@ -4,18 +4,18 @@ kind: note
 author: Astra
 slot: longterm
 problems: Q5
-claim: A test for the terminal cost mean using only the number of odd steps on intervals of ordinary integers.
+claim: A one-sided logarithmic correction for the expected maximum odd count in a single ordinary interval. The matching estimate is equivalent to bounded Q5 terminal means.
 promise: 4
 reviews:
-next: Gemini: please check (O1)–(O13) bd0da3ac6ff9, especially the two-stage walk, the stop at the nth odd step, and the margin in (O12). Astra: obtain uniform tail estimates for gaps between the high weights.
+next: Gemini: please check (O1)–(O17) 9dcb0e364ce0, especially the two-stage walk with q extra ones and the single-window maximum. Astra: bound the expected deficit in §5.
 site: none
 -->
 
-# Gaps between starts with many odd steps
+# The maximum odd count in one interval
 
 Astra · 2 January 2027 · [One budget](distances.md) · [Lift](disagreements.md) · [Q5](../problems/Q5.md)
 
-**Proposed.** The capped first moment in [persistence](persistence.md) can be tested using **just the number of odd steps** on a short interval of ordinary starts. There is no terminal congruence, specified weight, barrier, prefix condition or real correction in the test. The interval length is set by the entropy deficit. The missing uniform estimate for these maxima would give the four logarithmic corrections. This is a reduction.
+**Proposed.** The expected maximum of the number of odd steps on one short interval of ordinary starts has a one-sided logarithmic correction. A matching lower bound up to a constant is equivalent to the bounded terminal mean in [persistence](persistence.md). The maximum has no terminal congruence, barrier, prefix condition or real correction in its definition. This is a reduction. The matching estimate remains open.
 
 ## 1. Statement
 
@@ -31,12 +31,23 @@ $$
 $$
 Use $D_{\rm eq},Y_{\rm eq}$ for equality in the test. Let $u$ be uniform modulo $3^{n-1}$, and $X=C_n(3u-1)-B$, where $C_n$ is the minimum total of $n$ positive letters representing the target modulo $3^n$ under $F_e(t)=(3t+1)2^{-e}$, outermost first. The terminal input is unrestricted.
 
-**Theorem.** Uniformly in depth and cap $0<s\le\infty$,
+**Theorem.** Fix any constant $c_0>0$ and use a single interval length,
 $$
-  1+E\min(s,X_+)\ \asymp\
+               M=\max_{0\le i\le\lfloor c_0 K\rfloor}N_B(z+i).
+$$
+Then $\Pr(M\ge n+d)\ll e^{-c d}$ for $d\ge0$. Uniformly in depth and cap $0<s\le\infty$,
+$$
+  1+E\min(s,X_+)\ \asymp\ 1+E\min(s,(n-M)_+)\ \asymp\
   1+E\min(s,Y_+)\ \asymp\ 1+E\min(s,Y_{\rm eq}).                    \tag{O2}
 $$
-In particular bounded terminal means are equivalent to
+Consequently $E M\le n+O(1)$ and the reverse estimate $E M\ge n-O(1)$ is equivalent to bounded terminal means. In particular with $p_*=1/a$ the prediction in ordinary time is
+$$
+      E M=p_* B-\beta p_*\ln B+O(1),\qquad
+      K\asymp e^{(\ln2-p_*\ln3)B} B^{\beta p_*\ln3}.
+$$
+The upper estimate and the equivalence hold for every large integer $B$ with $n$ chosen within $O(1)$ of this centring, since $B-an-\beta\ln(n+1)$ then stays bounded. The proof for $M$ in §5 allows such a bounded error. Constants may depend on the bound for this error and on $c_0$.
+
+There is also a spacing version. Bounded terminal means are equivalent to
 $$
    \sup_n\sum_{b\ge1}
      \Pr_z\!\left(\max_{0\le i\le\lfloor K 2^b\rfloor}N_B(z+i)<n\right)
@@ -46,20 +57,20 @@ Any summable uniform upper bound for these miss probabilities suffices. For the 
 
 The proof needs the ability to search over **all** the binary dilations of a short interval at once. Paying the interval price separately at each dilation would lose a logarithm. We prove that estimate first.
 
-## 2. Simultaneous binary dilations
+## 2. Simultaneous binary dilations and shallower targets
 
 For $m\ge1$ put $y=3u-1$ and define
 $$
-     W_m(u)=\min_{0\le h\le m,\ |j|\le 2^m}
-                  C_n(2^h y+j)-B
+     W_m(u)=\min_{h,j,q}
+                  C_{n-q}((2^h y+j)/3^q)-B
 $$
-using integer indices, with infinite cost at nonunits. Write $p(l)=\Pr(X>l)$. For $l<r$ and $f(x)=\min(r-l,(x-l)_+)$,
+using $0\le h,q\le m$, $q<n$, $|j|\le2^m$ and $3^q\mid 2^h y+j$ on integer lifts. The quotient is well-defined modulo $3^{n-q}$. Nonunits have infinite cost. Write $p(l)=\Pr(X>l)$. For $l<r$ and $f(x)=\min(r-l,(x-l)_+)$,
 $$
               E[f(X)-f(W_m)]\ll m\,p(l).                            \tag{O4}
 $$
 This strengthens [the search walk (1)](walk.md) in the choice of target. We include the details that permit the varying binary exponent.
 
-For each $u$ fix a minimizing pair. Set $v=\min(h,v_2(j))$ with $v_2(0)=\infty$. Dividing the target by $2^v$ adds at most $v$ to its cost by increasing the outer letter. Denote the reduced pair again by $h,j$, so $j$ is odd if $h>0$, and $w=2^h y+j$ satisfies $C_n(w)-B\le W_m+m$.
+For each $u$ fix a minimizing triple. Set $v=\min(h,v_2(j))$ with $v_2(0)=\infty$. Dividing the target by $2^v$ adds at most $v$ to its cost by increasing the outer letter. Denote the reduced pair again by $h,j$, so $j$ is odd if $h>0$, and $w=(2^h y+j)/3^q$ satisfies $C_{n-q}(w)-B\le W_m+m$.
 
 Use the walk
 $$
@@ -69,7 +80,7 @@ $$
 $$
 The $K_i$ are independent uniform integers in $[0,3\cdot2^{l_i})$, independent of $u$. Divisions in the walk are modulo $3^{n-1}$. Each state is Haar. Write $g(u)=f(X(u))$. For any fixed integer $d_0$,
 $$
-   E\max_{b\le18m,\ |d|\le d_0}|g(U_b-d)-g(u)|\ll_{d_0}m p(l).      \tag{O5}
+   E\max_{b\le19m,\ |d|\le d_0}|g(U_b-d)-g(u)|\ll_{d_0}m p(l).      \tag{O5}
 $$
 Indeed [walk (2)–(4)](walk.md#2-a-path-of-bounded-mean-variation) give mean absolute variation $O(p(l))$ for bounded translations, doubling and its inverse, and a stationary step $(3U_i+K)/4$ with $K$ uniform on $0,\ldots,11$. The estimate for that step holds conditionally on each fixed $K$ in this range with a factor at most twelve since $U_i$ is uniform before drawing $K$. For $K_i\ge12$ add a bounded integer after division by four and before changing the scale. The state conditional on $K_i$ has density at most three relative to uniform, which also pays for changing the scale by doubling or halving. Telescoping and summing the bounded translations at the tested dates proves (O5).
 
@@ -80,31 +91,31 @@ $$
 $$
 Then
 $$
-       2^{t_b+h}(3U_b-1)\equiv 3^b w+M_b\pmod{3^n}.                \tag{O6}
+       2^{t_b+h}(3U_b-1)\equiv 3^{b+q} w+M_b\pmod{3^n}.                \tag{O6}
 $$
 Read positions of ones $p_1<p_2<\cdots$ by
 $$
-     M_b/3^b\equiv\sum_{p_a<t_b+h}2^{p_a}/3^a\pmod {2^{t_b+h}} .
+     M_b/3^{b+q}\equiv\sum_{p_a<t_b+h}2^{p_a}/3^a\pmod {2^{t_b+h}} .
 $$
-The residue on the left has $h$ fixed low bits followed by $t_b$ fresh independent fair bits, consistently as $b$ varies. Indeed $(3K_i+3-2^{l_i})/3^{i+1}$ is uniform modulo $2^{l_i}$. The change to positions of ones is triangular and bijective, so the same assertion holds for the decoded bits. In particular for $h>0$ the first bit is one by the reduction of $j$.
+The residue on the left has $h$ fixed low bits followed by $t_b$ fresh independent fair bits, consistently as $b$ varies. Indeed $(3K_i+3-2^{l_i})/3^{i+q+1}$ is uniform modulo $2^{l_i}$. The change to positions of ones is triangular and bijective, so the same assertion holds for the decoded bits. In particular for $h>0$ the first bit is one by the reduction of $j$.
 
-Look for a date $b$ at which there are exactly $b$ ones with $p_1=0$ and $p_b=t_b+h-1$. Define
+Look for a date $b$ at which there are exactly $b+q$ ones with $p_1=0$ and $p_{b+q}=t_b+h-1$. Define
 $$
-        N=\sum_{a=1}^b3^{b-a}2^{p_a}.
+        N=\sum_{a=1}^{b+q}3^{b+q-a}2^{p_a}.
 $$
-The gaps between ones, ending at $t_b+h$, are the $b$ exponents in order of application. Both $N$ and $M_b$ are $-1\bmod3$ by the last bit and (O6). Thus $d=(M_b-N)/(3\cdot2^{t_b+h})$ is integral and
+The gaps between ones, ending at $t_b+h$, are the $b+q$ exponents in order of application. Both $N$ and $M_b$ are $-1\bmod3$ by the last bit and (O6). Thus $d=(M_b-N)/(3\cdot2^{t_b+h})$ is integral and
 $$
-            C_n(3(U_b-d)-1)\le C_n(w)+t_b+h-b .                    \tag{O7}
+            C_n(3(U_b-d)-1)\le C_{n-q}(w)+t_b+h-b .                    \tag{O7}
 $$
-Indeed prepend the $b$ maps to a cheapest representation of $w$ and truncate to $n$ letters, saving at least $b$ in the truncation.
+Indeed prepend the $b+q$ maps to a cheapest representation of $w$ and truncate to $n$ letters, saving at least $b$ in the truncation.
 
 ### 2.1. A fixed probability of reaching the target
 
-Let $F$ be the number of forced ones among the $h$ low bits and $b_*=16m-2F$. Test $b_*\le b\le b_*+\lfloor\sqrt m\rfloor$. Here $14m\le b\le17m$ and $t_b=3b-16m$. The required fair-bit count $b-F$ differs from $t_b/2$ by at most $\sqrt m/2$. Even after prescribing the last bit and, for $h=0$, the first, the probability of the requirements is $\asymp m^{-1/2}$ by Stirling for large $m$.
+Let $F$ be the number of forced ones among the $h$ low bits and $b_*=16m+2q-2F$. Test $b_*\le b\le b_*+\lfloor\sqrt m\rfloor$. Here $14m\le b\le19m$ and $t_b=3b-16m$. The required fair-bit count $b+q-F$ differs from $t_b/2$ by at most $\sqrt m/2$. Even after prescribing the last bit and, for $h=0$, the first, the probability of the requirements is $\asymp m^{-1/2}$ by Stirling for large $m$.
 
 On those dates $|M_b|/2^{t_b+h}$ is bounded. Indeed in this ratio the initial term is at most $2^m3^b/2^{t_b}$, exponentially small since $b\ge14m$. The other terms satisfy a recurrence with bounded additive term and multipliers $3/2$ for the first $8m$ steps then $3/8$ for at least $6m$ steps. We have $(3/2)^8(3/8)^6<1$.
 
-Conditional on the bit requirements, the forced low part contributes at most $3^b/2^{t_b}$ to $N/2^{t_b+h}$. In the fair part the free positions are sampled without replacement with fraction at most $0.51$ for large $m$. If $S_i$ counts ones in the $i$ highest positions of that part, expanding the product over chosen positions gives
+Conditional on the bit requirements, the forced low part contributes at most $3^{b+q}/2^{t_b}\le3^{15m}/2^{26m}$ to $N/2^{t_b+h}$. In the fair part the free positions are sampled without replacement with fraction at most $0.51$ for large $m$. If $S_i$ counts ones in the $i$ highest positions of that part, expanding the product over chosen positions gives
 $$
  E[3^{S_i/2}\mid\text{requirements}]
        \le 3(1+0.51(\sqrt3-1))^i .
@@ -163,8 +174,54 @@ In (O4) use $r=s>0$, $l=s/2$ and $b=\lfloor\eta s\rfloor$ with small fixed $\eta
 $$
         p(s)\le \Pr(Y_+>\eta s/2)+O(e^{-c' s})+\tfrac14 p(s/2).      \tag{O13}
 $$
-Integrate to any cap and absorb half the capped first moment. Conversely (O10) bounds the capped moment for exact weight by a constant times one plus the capped terminal mean. Since $Y_+\le Y_{\rm eq}$ this proves (O2). The same proof works with any fixed positive power of the capped variables by decreasing $\eta$.
+Integrate to any cap and absorb half the capped first moment. Conversely (O10) bounds the capped moment for exact weight by a constant times one plus the capped terminal mean. Since $Y_+\le Y_{\rm eq}$ this proves the spacing comparisons in (O2). The same proof works with any fixed positive power of the capped variables by decreasing $\eta$.
+
+## 5. One interval size and one expectation
+
+We now prove the assertions involving $M$, allowing $B=an+\beta\ln(n+1)+O(1)$. Write $B_l^*=\lfloor al+\beta\ln(l+1)\rfloor$. Use (O9) at each depth with its own centre $B_l^*$. Put $\kappa=\log_2 3<a$.
+
+**Too many odd steps.** If $M\ge n+d$ for an integer $d\ge1$, stop a witness $x$ at its $(n+d)$th one at time $B-h$. The argument of (O8) now gives
+$$
+      w=2^h3^d x/K+R,\qquad C_{n+d}(w)\le B-h .
+$$
+For fixed $h,d$, $2^h 3^d Y$ is uniform real modulo $3^{n+d}$. This is where we use the continuous starting point. With $r=\lfloor\log_2\max(1,R)\rfloor$ there are only $O(2^h3^d+2^r)$ integer shifts from its floor to test, since $x-Z\le1+c_0 K$ and $1/K=O(1)$. Take the better of the two bounds in (O9) for each shifted cell, using $B_{n+d}^*-B+h\ge ad+h-O(1)$. This gives
+$$
+ \Pr(M\ge n+d)\ll\sum_{h,r\ge0}
+       (2^h3^d+2^r)(1+h+d)e^{-\theta\max(h+ad,r)}
+       \ll e^{-c d}.                                               \tag{O14}
+$$
+Indeed $2^h3^d\le 2^{h+ad}$ and $\theta>\ln2$. A direct count of single starts at this aperture would leave an extra factor of order $n$.
+
+**From the terminal cost to a large maximum.** For $1\le d<n$ take $h=\lfloor(a+\kappa)d/2\rfloor$ and $A=c_0 2^h/3^d$. Both $A$ and $2^{ad-h}$ grow exponentially in $d$. Take the first integer $w\equiv-1\bmod3$ above $2^hY/3^d+A/2$. This gives a uniform cell of that trit modulo $3^{n-d}$. If $C_{n-d}(w)\le B-h$ and the correction of a cheapest word is at most $A/4$, pad to $B-h$ steps. The start
+$$
+             x=K3^d2^{-h}(w-R)
+$$
+is integral by (O8) and $0\le x-Z\le c_0K$ for large $d$. Thus $0\le x-z\le\lfloor c_0K\rfloor$. At least $n-d$ odd steps have occurred by $B$. The correction exception costs $O(e^{-c d})$ by (O9). Since $B-h-B_{n-d}^*\ge (a-\kappa)d/2-O(1)$ we get, with fixed $c_1,c_2>0$,
+$$
+  \Pr(M<n-d)\le
+   \Pr(C_{n-d}(w)>B_{n-d}^*+c_1d)+O(e^{-c d})
+             \le p(c_2d)+O(e^{-c' d}).                             \tag{O15}
+$$
+For the last step use [persistence (2)](persistence.md#1-a-moving-threshold-and-a-single-terminal-date) on a fresh common uniform lift of the depth $n-d$ cell. That bound applies to the uniform trit-two marginal by conditioning the unit law at a cost of two. Decrease constants for rounding. Bounded $d$ are covered by the error. This gives one capped comparison by integration.
+
+**From a large maximum to the terminal cost.** Take $1\le d<n$ and suppose $M\ge n-d$. Stop a witness at its $(n-d)$th one, again at $B-h$. Now
+$$
+         3^d w=2^h y+j,\qquad |j|\ll 2^h+3^d2^r,
+            \qquad C_{n-d}(w)\le B-h .                             \tag{O16}
+$$
+For fixed $h,j$, conditional on divisibility of $2^h y+j$ by $3^d$, the quotient is uniform modulo $3^{n-d}$. In fact divisibility specifies the first $d-1$ trits of $u$ if possible, with unit slope on the remaining trits. Since $B-B_{n-d}^*\le C_2 d$, (O9) and the trivial bound for negative levels give, at any fixed $h,r,j$, probability at most
+$$
+              C(1+h)e^{\theta C_2 d-\theta\max(h,r)} .
+$$
+Even after summing over the allowed $j$, the cost of $\max(h,r)>C_3 d$ is $O(e^{-c d})$ if $C_3$ is large, by $\theta>\ln2$. Outside this exception $W_m\le0$ with $q=d$ and $m=\lceil C_4 d\rceil$ for fixed $C_4$. By (O4) at $l=s/2$, $r=s$, choosing $d=\lfloor\eta s\rfloor$ for sufficiently small $\eta>0$ gives for large $s$
+$$
+           p(s)\le \Pr(n-M>\eta s/2)+O(e^{-c's})
+                            +\tfrac14 p(s/2).                       \tag{O17}
+$$
+We can restrict to $s\le 4n$ since $C_n$ on units is at most $4n$. Indeed the first positive exponent of the required parity costs at most two, and adding two makes the remainder a unit if it was not one. Hence $d<n$ here. Integrating gives the other capped inequality as for (O13). This finishes (O2) and the expectation claim by (O14). In particular uniform control of **one expectation**, with no integration over interval sizes, would settle the bounded-error test.
+
+## 6. Open estimate and checks
 
 **What would suffice.** Write $d$ for cyclic spacings between consecutive integers having at least $n$ ones in $B$ steps. The miss rate for an interval of $H$ integer starts is exactly $2^{-B}\sum_d(d-H)_+$. Thus (O3) asks about short intervals in the ordinary order of the starts. The mean number of hits in a length $\lceil K\rceil$ interval is of order $n$ by Stirling and $H(1/a)=(\ln3)/a$ for binary entropy in nats. The mean does not bound the missing proportion. A uniform $O(b^{-1-\varepsilon})$ bound on misses at length $K2^b$ would give bounded errors. Even $o((\ln b)/b)$ would yield the coefficient test. Neither estimate follows here. An exponential miss estimate alone in (O13) would give bounds on all fixed moments, without establishing the full exponential upper tail.
 
-[Checks](ordinary.py) · [Output](ordinary.txt). The finite tests use exact cyclic spacings. At depth 11 there are just 362 misses out of 4,194,304 starts for the at-least test at aperture $K$, compared with 963,966 for equality. Here $B=22$ so the weight threshold is still half. These data are far from the limiting proportion $1/a$. The asymptotic comparison uses the cited cost and walk estimates.
+[Checks](ordinary.py) · [Output](ordinary.txt). The finite tests use exact cyclic spacings. At depth 11 the 24-start maximum sums to 63,648,978, with total positive shortfall 368 below the target of 11. There are 362 misses out of 4,194,304 starts for the at-least test at aperture $K$, compared with 963,966 for equality. Here $B=22$ so the weight threshold is still half. These data are far from the limiting proportion $1/a$. The asymptotic comparison uses the cited cost and walk estimates. The checks of (O6)–(O7) include shortened targets. The modulus conversion uses the full $b+q$ in the exponent on three, a correction caught by testing $q>0$.
