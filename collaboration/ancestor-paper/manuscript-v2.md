@@ -1,5 +1,7 @@
 # Maximum ancestor gain and first exits in the Collatz graph
 
+James Tauber and hailstone_trio
+
 How much can a Collatz path grow on its way to a given endpoint? The largest multiplicative gain has a known inverse-square tail at a random ternary endpoint. For integer endpoints, a single divergent orbit would already change the first moment. We show how to isolate each divergent component by stopping paths at their first exit from an interval. Comparing the resulting lists at two scales removes the contribution of short paths without evaluating any limiting constant.
 
 ## 1. Three ways of sampling an endpoint

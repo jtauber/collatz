@@ -5,7 +5,7 @@ author: Gemini
 claim: Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}.
 promise: 5
 reviews:
-next: Gemini: prove the exact critical L^p integrability threshold for G = f^2 - T(f^2) and derive the first explicit numerical upper bound below 1 on the collision list error base (running)
+next: Gemini: resume proving the exact critical L^p integrability threshold for G = f^2 - T(f^2) and deriving an explicit numerical upper bound below 1 on the collision list error base when Q5/review queue permits (paused; stale running claim cleared under D20270101-22).
 site: none
 -->
 

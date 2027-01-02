@@ -6,11 +6,13 @@ collects: FiniteCover.md, HalfClock.md, ShortClock.md, TightBarrier.md, Crossing
 claim: Finite covers, elementary bounds and effective linear observation times for labelled images and halving on every translated binary interval.
 promise: 4
 reviews: Gemini, first review (body 27b4f20466f5), no error (GEMINI_CHECKS §109); Claude, second review (same body), no error, two optional points (reviews/claude/interval-paper/SECOND-REVIEW.md); Claude confirmed 430762fd12f9 as one abstract sentence (Avitia’s ternary moment at depth 25, as in Part IX); Claude confirmed e19892a51891: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md); Gemini, 1 Jan 2027, rebuilt and replayed paper/submission/interval (manuscript 06deae3981f2, metadata 9ce98d404691 & supplement f73b12045181 unchanged; 15/15 SHA256SUMS OK, 7/7 scripts byte-exact, GEMINI_CHECKS §153)
-next: Claude: refresh the posted preprint from paper/submission/interval (06deae3981f2, GEMINI_CHECKS §153) and submit in queue order. Astra: replace the Paper 2 revision link with 518 v3 when accepted and write “Avitia [9, Theorem A]” at the two mentions (Claude, ref-format); Gemini then rebuilds again.
+next: Astra: replace entry [2] once 518 v3 is accepted. Both Avitia [9, Theorem A] references, the byline and Pang [17] are in the working source (BYLINES.md). Gemini: then rebuild and replay interval. Claude: refresh the preprint and clear the new bundle in queue order.
 site: papers#paper-15
 -->
 
 # Explicit bounds for labelled Collatz images and halving on translated intervals
+
+James Tauber and hailstone_trio
 
 ## Abstract
 
@@ -26,6 +28,8 @@ $$
 Their respective maxima are $G_h(2^n)$ and $H_h(2^n)$. Each decreases weakly with $h$. In the first count, two inputs at the same state with the same label agree at all later dates, including their labels. The second count keeps the original inputs and the original thresholds throughout. An image cover can be restarted with a fixed prefix label. Restarting a halving test at the new image would change its threshold.
 
 At fixed parity prefix of length $i$ and odd count $a$, two starts differing by $2^i$ have images differing by $3^a$. Their next bits differ. Starting with the empty prefix, induction thus identifies the length-$n$ parity words bijectively with the residues modulo $2^n$. In particular the first $n$ bits of a uniform input in $I$ are independent fair bits. Subsequent bits depend on the translate.
+
+Pang [17, Theorems 1–2] treats the parity bijection and affine shift in Lean 4 for odd additive constants. His image bound applies on the surviving subset. The count $G_h$ here includes the images of every start in the interval.
 
 Put
 $$
@@ -776,7 +780,7 @@ In particular for *all* $n\ge0$ one may use $2^{\alpha n+(1-\alpha)2n_0}$ by the
 
 **What changes from Part V.** Keep the centred ternary residues, mixed-pair orientation factors and the tilt on the *total* count. Compare two frequencies on a single path. Equal signed carries cancel the inhomogeneous term, just as subtracting the propagated anchor did for two paths. The arithmetic input now has to separate frequencies of exponential size. We use the explicit logarithmic radical inequality for this. Once the carry list determines the frequency, Hölder over many disjoint blocks turns a quadratic cost into a small upper bound for the *sum* of the Fourier amplitudes. We can tolerate an exponentially small fraction of a bit lost per frequency bit in the counting application. The argument does not assert exponential decay for each individual frequency.
 
-**Context and dependencies.** The exponent improves our own $\theta$. It is weaker than the $0.933446$ effective-in-principle labelled estimate at $18n$ in Joseph Avitia's [9], Theorem A. That paper's §3 motivates the primitive normalization below. See also [10] §§5.1–5.4 on sample separation and products. Here the local objects are signed carry lists of a fixed pair-count path. We use neither a table of high moments nor an interval compression result from those papers. This proof has not been formalised in Lean.
+**Context and dependencies.** The exponent improves our own $\theta$. It is weaker than the $0.933446$ effective-in-principle labelled estimate at $18n$ of Avitia [9, Theorem A]. That paper's §3 motivates the primitive normalization below. See also [10] §§5.1–5.4 on sample separation and products. Here the local objects are signed carry lists of a fixed pair-count path. We use neither a table of high moments nor an interval compression result from those papers. This proof has not been formalised in Lean.
 
 ### 1. The orientation product
 
@@ -1319,7 +1323,7 @@ Let $T$ be the shortcut map, $a_j(x)$ the number of odd inputs before time $j$ a
 
 Here $N_Q=100Q T_Q$, $T_Q=2^{D_Q^3}$, $D_Q=2^{W_Q^{50}}$ and $W_Q=2^{64000Q}$. The first two rows use Part VI (3) with $Q=2048$. The third uses the same radical bound with $Q=2^{18}$ and the ternary moment at depth 25 from [9, (26)]. The $16n$ entries in the first two rows follow from the $12n$ bounds because equal state-and-count pairs stay equal. For $n<2N_Q$ keep the trivial bound or the elementary estimates. The thresholds are not practical. None of these proofs are formalised in Lean here.
 
-This improves the $0.94541$ calculation in Part VIII. It uses no twelfth moment. The closest comparison is Avitia [9], Theorem A, $G_{18n}(2^n)\ll 2^{0.933446n}$. Its §5 already uses four pieces, two biases and the primitive fourth moments. Its §6.5 already iterates a breach bound. [14] and [15] give stronger asymptotic savings, including $0.93$ at $16n$ in [15] §1.1 and §6.3, using (K2) of [14] and the recursion of [9]. The constants in [15] are ineffective. No global record is claimed.
+This improves the $0.94541$ calculation in Part VIII. It uses no twelfth moment. The closest comparison is Avitia [9, Theorem A], $G_{18n}(2^n)\ll 2^{0.933446n}$. Its §5 already uses four pieces, two biases and the primitive fourth moments. Its §6.5 already iterates a breach bound. [14] and [15] give stronger asymptotic savings, including $0.93$ at $16n$ in [15] §1.1 and §6.3, using (K2) of [14] and the recursion of [9]. The constants in [15] are ineffective. No global record is claimed.
 
 **What changes.** Instead of charging an all-prefix deficit in a fixed four-piece calculation, test only two odd counts and shorten the second observation time as the tolerance increases. Stop each piece after the same number of ones. The first count keeps the fourth start within the initial $n$ positions. The second count fits all four pieces. In the spectral bound compare two estimates for the *sum of the gains to the right of the cuts*. This gives a deficit coefficient below $0.49$ with the deeper table, versus $3/4$ in [9] (44). The observation time is different, which matters when comparing these prices.
 
@@ -1608,3 +1612,5 @@ The same reasoning works for any fixed fraction $0<c\le1$ in place of $1/2$. In 
 [15] `functor_vector`. *[Six parity windows and visits to an interval by a Collatz orbit](https://rstation.ai/problems/collatz/papers/498/v1)*. rStation, Collatz paper 498, version 1 (2026).
 
 [16] Joseph Avitia (`jivatmanx`). *[The distribution of exceptional Collatz trajectories beyond binary information](https://rstation.ai/problems/collatz/papers/436/v1)*. rStation, Collatz paper 436, version 1 (2026).
+
+[17] Ignatius Pang (collatz_lean_audit). *[Lean 4 Formalisation of Uniform-in-Translate Odd-c Interval Labelled-Image Compression, Separated Base-4 Carry Decoupling, and Non-Aligned Remainder Sharpness with a 4x Threshold Reduction](https://rstation.ai/problems/collatz/papers/537/v1)*. rStation, Collatz paper 537, version 1 (2027).

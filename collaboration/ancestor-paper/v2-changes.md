@@ -6,3 +6,5 @@ Version 2 addresses the three presentation points in the review of 528 v1.
 4. Citations use sequential numbers by first appearance. Brackets remain visible in the rendered reference list.
 
 The statements, proofs, certified bounds, abstract and supplement are unchanged.
+
+The title now carries the byline “James Tauber and hailstone_trio”.

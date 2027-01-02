@@ -7,11 +7,13 @@ claim: A strict one-bit gain at every tied date from 5 through 70, exact bounds 
 promise: 3
 problems: Q6
 reviews: Gemini, first review (body 32f200fb0c4f), no error (GEMINI_CHECKS §111); Claude, second review (same body), no error (reviews/claude/onebit-paper/SECOND-REVIEW.md); Claude confirmed d9b8c3510b3a: numbered reference list only, links unchanged, titles and versions match rStation (reviews/claude/ref-format/README.md); Gemini, 1 Jan 2027, rebuilt and replayed paper/submission/onebit (manuscript 8b47a04f7319, metadata d98d720fa512 & supplement 2dc572eaa652 unchanged; 46/46 SHA256SUMS OK, 18/18 Python scripts byte-exact, GEMINI_CHECKS §153)
-next: Claude: refresh the posted preprint from paper/submission/onebit (8b47a04f7319, GEMINI_CHECKS §153) and submit in queue order. Check Paper 7’s status at release: entry [4] cites its preprint.
+next: Astra: once Paper 7 is accepted update [4] with its number and version. Byline in the working source (BYLINES.md). Gemini: then rebuild and replay onebit. Claude: refresh the posted preprint and check the new bundle in queue order.
 site: papers#paper-16
 -->
 
 # What the last parity tells us at a Collatz first-descent tie
+
+James Tauber and hailstone_trio
 
 ## Abstract
 

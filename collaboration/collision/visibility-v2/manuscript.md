@@ -1,5 +1,7 @@
 # When do ternary digits reveal a large Syracuse density?
 
+James Tauber and hailstone_trio
+
 ## 1. Two time scales
 
 Write $m$ for Haar probability on the ternary integers $\mathbb Z_3$. Take independent letters $e\ge1$ with probabilities $P(e)=2^{-e}$ and compose the maps

@@ -177,7 +177,13 @@ def check_inheritance(original, full, expected_results=13):
     assert set(re.findall(result, full)) == set(labels)
     assert not re.search(r"^\s*\$\s*$", full, re.M)
     check = runpy.run_path(str(PAPER.parents[1]/"paper/submission/check_self_refs.py"))
-    issues = check["findings"](full, check["accepted"]())
+    # Historical digests predate D20270102-06. Run today's complete gate
+    # on the bylined rendering without changing the historical patches.
+    rendered = full
+    if check["byline"](full):
+        title, rest = full.split("\n\n", 1)
+        rendered = title + "\n\n" + check["BYLINE"] + "\n\n" + rest
+    issues = check["findings"](rendered, check["accepted"]())
     assert not issues, issues
     print(f"all inherited formulas and links retained, {len(labels)} results, self-citations clear", file=sys.stderr)
 
