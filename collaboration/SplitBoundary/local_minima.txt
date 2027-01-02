@@ -1,0 +1,12 @@
+row 1 offsets 1 diameter 0 excess sum 3718
+row 2 offsets 3 diameter 11 excess sum 19
+row 3 offsets 10 diameter 57 excess sum 0
+row 4 offsets 35 diameter 228 excess sum 0
+row 5 offsets 126 diameter 995 excess sum 0
+length 2 largest finite ratio 2 2 -2 tail at zero 4525 of 177147
+length 4 largest finite ratio 68377/31602 12 -4 tail at zero 91 of 177147
+length 16 largest finite ratio 83273/22135 12 -9 tail at zero 0 of 177147
+length 64 largest finite ratio 453897/88573 12 -11 tail at zero 0 of 177147
+length 256 largest finite ratio 555504/88573 12 -11 tail at zero 0 of 177147
+length 1024 largest finite ratio 644665/88573 12 -11 tail at zero 0 of 177147
+{'layer starts': 726, 'middle row layers': 490, 'permutation layers': 266, 'row offsets': 65534}
