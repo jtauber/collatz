@@ -1,0 +1,5 @@
+conditional factorial moment checks: 11700
+bits sample slope_R_on_K explained_variance/bits residual_variance/bits
+128 4096 0.033199 0.030309 0.129561
+512 4096 0.033448 0.031899 0.130255
+1024 4096 0.032776 0.030213 0.133662
