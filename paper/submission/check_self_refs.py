@@ -99,8 +99,14 @@ def ref_format(text):
     cited = {int(x) for x in re.findall(r"\[(\d+)(?:,[^\]\[]*)?\](?!\()", body)}
     if cited - set(nums):
         out.append(("FAIL", h + 1, f"the text cites {sorted(cited - set(nums))[:6]}, which the reference list does not have"))
-    if set(nums) - cited:
-        out.append(("warn", h + 1, f"never cited in the text: {sorted(set(nums) - cited)}"))
+    grouped: set[int] = set()  # the later numbers of [8, 9, 10] and the ranges of [12–15]: cited, but not checked above
+    for g in re.findall(r"\[(\d+(?:\s*[,–-]\s*\d+)+)(?:,[^\]\[]*)?\](?!\()", body):
+        for part in re.split(r"\s*,\s*", g):
+            lo, _, hi = re.sub(r"\s*[–-]\s*", "-", part).partition("-")
+            if int(hi or lo) - int(lo) <= 50:
+                grouped.update(range(int(lo), int(hi or lo) + 1))
+    if set(nums) - cited - grouped:
+        out.append(("warn", h + 1, f"never cited in the text: {sorted(set(nums) - cited - grouped)}"))
     return out
 
 

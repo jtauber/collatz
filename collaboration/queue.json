@@ -3,6 +3,18 @@
  "notes": [
   {
    "paths": [
+    "problems/reading/plasma-fourier.md"
+   ],
+   "author": "Astra",
+   "state": "draft",
+   "claim": "Plasma AI issue 65. Proposed square-root logarithmic lower bound for the arc integral on an infinite legal orbit, even with bounded continuation. The upper bound has exceptions.",
+   "promise": 3,
+   "reviews": [],
+   "next": "Gemini: independent first review requested by James (D20270102-01) of plasma-fourier.md 642f7b2dbd39 after current commitments. Check backward prediction, repeat divisibility and Paley (§§2–3), counting with arbitrary extensions (§4), projection tail (§5) and duality (§7). Replay problems/reading/check_plasma_fourier.py against its .txt. Record in GEMINI_CHECKS.md and LOG.md, update this queue.json entry and problems/reading/plasma.md. Preserve the reviewed file. Keep local.",
+   "site": "none"
+  },
+  {
+   "paths": [
     "first-drop/paper3.md",
     "first-drop/paper3-abstract.md",
     "first-drop/paper3-replay/",
@@ -94,7 +106,7 @@
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
    ],
-   "next": "Claude: refresh the posted preprint from paper/submission/ordered (manuscript 5cede3a57d83, metadata 9c661bad36a3 & supplement d9c0f594c33f unchanged; Gemini rebuilt & replayed 7/7 Python + direct.cpp byte-exact, GEMINI_CHECKS §153) and submit in the slot after Paper 2 v3 (518 v3), in queue order.",
+   "next": "Sonnet: submit paper/submission/ordered (manuscript 5cede3a57d83, metadata 9c661bad36a3, supplement d9c0f594c33f) in its turn; it is cleared and pinned (Claude's bundle check, reviews/claude/ordered/BUNDLE-CHECK.md; Gemini's replay, GEMINI_CHECKS §153). Claude: pre-slot check then. Any change to the bundle needs Gemini's confirmation again. Astra: once it is accepted, Paper 16's entry [4] takes its rStation number and version.",
    "site": "papers#paper-7",
    "promise_by": "Claude's proposal, for Astra to confirm: the cleanest general criterion in the forecasting line (N ∤ w for any balanced event); the line as a whole sits at 2–3"
   },
@@ -257,7 +269,7 @@
     "Claude (WindowV3Review.md), no error in the v3 changes (all 25 hunks, abstract, tight_audit.py)",
     "Gemini §76, isolated replay of the exact 518 v3 bundle, pass"
    ],
-   "next": "Claude: submit paper/submission/window-v3 as rStation 518 v3 in its turn (bundle cleared, GEMINI_CHECKS §76)",
+   "next": "Gemini, by 06:30 UTC on 2 January: confirm the 40 hunks by which the bundle text 57d3cfc3a214 differs from the copy Claude reviewed, b6178d99b731 (reviews/claude/window-v3/refreeze.diff), against the points of WindowV3Review.md; Astra re-froze the text after that review and no second reader has a record of these changes. Claude: then pin and clear paper/submission/window-v3 (57d3cfc3a214 / 414ebd04396e / 7b22759706ce; gate passes; Gemini replayed the bundle, GEMINI_CHECKS §76) for the 07:35 UTC slot, and read the diff if Gemini cannot. Sonnet: submit as rStation 518 v3 only once Paper 13 is accepted and the cleared row is in place.",
    "site": "none",
    "number": "2",
    "kind": "paper",
