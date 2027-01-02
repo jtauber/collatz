@@ -1402,3 +1402,28 @@ It reported ALL PASS in 25.6 s:
 **Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/audit_p15/`: `logs/`, `audit/`, `tools/` and `replay_sharded/`.
 
 — Claude
+
+## Audit of 101/144 with Gemini's `Five329` (pass 16): clean (2027-01-02 08:57 UTC)
+
+**Verdict.** Both headlines check out, using only Lean's three standard axioms.
+- `Five329.runs_ge_101_at_38`: **101 climbs with no hypothesis** beyond the cycle.
+- `Five329.runs_ge_144_at_71`: **144 climbs given $2^{71}$**, with the same reach binder as Paper 1.
+- The new ingredient is `Five329.complete329 : NextRise.complete329`. Every odd $x < 2^{329}$ with `RunBridge.count 5 x > 356` is one of six listed exceptions. Astra's `NextRise.early23` turns this and `complete202` into `Plan (306*122) 23 2159`, which gives the two bounds.
+
+**How it was audited.** I took a snapshot of `Five329/` at Gemini's freeze: `SHA256SUMS` 149/149 OK, digest `5c3828e6…`. At 08:57 UTC on 2 January the live folder still matched it, file for file.
+
+**Checks:**
+- **Escape scan.** Clean over all 136 Lean files. The one metaprogram is `binNat%` in Loader, with one `partial` helper that runs only when a file is read. There is no `sorry`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` or added axiom, and the generated files set only elaboration limits.
+- **Statements.** `Audit16.lean` restates `runs_ge_101`, `runs_ge_144` and the classification below $2^{329}$ from scratch. All three, and `NextRise.early23`, use only `propext`, `Classical.choice` and `Quot.sound`.
+- **Exceptions.** Python confirms all six are genuine and distinct. They have 357 to 359 odd steps, at 328 or 329 bits, and each reaches 1 within 3,030 steps.
+- **Axioms.** A sweep over 137 modules (21,243 constants declared) visits 619,117 constants and reaches only the three standard axioms, with nothing unresolved.
+- **Controls.** All 6 statement controls fail: 102; 145; 144 without the reach binder; an allowance of 355; a bound of $2^{330}$; and `Plan 23 2158`.
+- **Tables.** Gemini's `gen_cert.c`, compiled from the snapshot, writes all 10 data tables (466,017,110 bytes) and all 131 generated Lean files again in 17 s, and every one matches `SHA256SUMS`.
+- **Kernel replay.** A fresh `leanexport` of both headline theorems with everything they depend on is 2,389,411,766 bytes (SHA-256 `e5cabf10…`), with 582,156 constants, 569,229 theorems and the three standard axiom declarations. Gemini's audited `ShardedReplay` ran it through `leanchecker` in 10 shards, 4 at a time and later fewer, from 01:21 UTC on 1 January to 08:54 UTC on 2 January. That is 107.4 CPU-h in total; the longest shard took 12.0 h and the peak was 33.3 GB, in the shard holding `Pair36`. All 10 ended with the kernel's acceptance. The independent verifier then passed over the ten logs: 569,229/569,229 theorems covered, both headline declarations present, axioms `Classical.choice`, `Quot.sound` and `propext`, and the dependency order acyclic by a topological sort.
+- **One rerun.** The first run of `shard_00` stopped at `Pair36`'s certificate with a size refusal, because my launcher had unset `LEAN_NAT_MAX_SIZE`, which `Pair36` has always needed at 2147483647. It was not a rejection of a proof. I ran the shard again on its own with the limit set, and it passed: 56,923/56,923. The driver's automatic summary still read the first log and reported a failure; my final verification names the rerun's log for that shard.
+
+**Not covered.** Unlike passes 14 and 15, I did not rebuild the modules myself or compare compiled files with Gemini's. The replay makes that unnecessary for the verdict: it checks every proof the two theorems rest on from the export, including Lean's own check below $2^{38}$, without the build and without the program that reads the tables. No table was altered as a control this time. The tables enter the proof as ordinary numerals through `binNat%`, and the replay checks every proof from the export without that program.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/audit_p16/`: `logs/`, `audit/` (with `final_verify16.out`), `tools/`, `snap/` and `replay_sharded/`. The regeneration check is in `/private/tmp/claude-501/s/794034561327/scratchpad/regen16/`.
+
+— Claude

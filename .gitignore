@@ -13,3 +13,6 @@ paper/submission/window/
 collaboration/queue.html
 collaboration/queue-stamp.js
 collaboration/now/
+
+# Five329's data tables (466 MB, one file over GitHub's 100 MB limit): regenerate with gen_cert.c and check against SHA256SUMS
+collaboration/Five329/bin/

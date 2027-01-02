@@ -1,0 +1,76 @@
+import Five329.Data
+
+namespace Five329
+set_option Elab.async false
+set_option maxRecDepth 120000
+set_option maxHeartbeats 0
+
+private theorem s3_04_0 : pureInterval (checkStage3Pair invNat tableR) 1070 1072 = true := by decide +kernel
+private theorem s3_04_1 : pureInterval (checkStage3Pair invNat tableR) 1072 1075 = true := by decide +kernel
+private theorem s3_04_2 : pureInterval (checkStage3Pair invNat tableR) 1075 1077 = true := by decide +kernel
+private theorem s3_04_3 : pureInterval (checkStage3Pair invNat tableR) 1077 1079 = true := by decide +kernel
+private theorem s3_04_4 : pureInterval (checkStage3Pair invNat tableR) 1079 1081 = true := by decide +kernel
+private theorem s3_04_5 : pureInterval (checkStage3Pair invNat tableR) 1081 1083 = true := by decide +kernel
+private theorem s3_04_6 : pureInterval (checkStage3Pair invNat tableR) 1083 1085 = true := by decide +kernel
+private theorem s3_04_7 : pureInterval (checkStage3Pair invNat tableR) 1085 1087 = true := by decide +kernel
+private theorem s3_04_8 : pureInterval (checkStage3Pair invNat tableR) 1087 1090 = true := by decide +kernel
+private theorem s3_04_9 : pureInterval (checkStage3Pair invNat tableR) 1090 1092 = true := by decide +kernel
+private theorem s3_04_10 : pureInterval (checkStage3Pair invNat tableR) 1092 1095 = true := by decide +kernel
+private theorem s3_04_11 : pureInterval (checkStage3Pair invNat tableR) 1095 1097 = true := by decide +kernel
+private theorem s3_04_12 : pureInterval (checkStage3Pair invNat tableR) 1097 1099 = true := by decide +kernel
+private theorem s3_04_13 : pureInterval (checkStage3Pair invNat tableR) 1099 1102 = true := by decide +kernel
+private theorem s3_04_14 : pureInterval (checkStage3Pair invNat tableR) 1102 1105 = true := by decide +kernel
+private theorem s3_04_15 : pureInterval (checkStage3Pair invNat tableR) 1105 1107 = true := by decide +kernel
+private theorem s3_04_16 : pureInterval (checkStage3Pair invNat tableR) 1107 1110 = true := by decide +kernel
+private theorem s3_04_17 : pureInterval (checkStage3Pair invNat tableR) 1110 1113 = true := by decide +kernel
+private theorem s3_04_18 : pureInterval (checkStage3Pair invNat tableR) 1113 1116 = true := by decide +kernel
+private theorem s3_04_19 : pureInterval (checkStage3Pair invNat tableR) 1116 1119 = true := by decide +kernel
+private theorem s3_04_20 : pureInterval (checkStage3Pair invNat tableR) 1119 1122 = true := by decide +kernel
+private theorem s3_04_21 : pureInterval (checkStage3Pair invNat tableR) 1122 1125 = true := by decide +kernel
+private theorem s3_04_22 : pureInterval (checkStage3Pair invNat tableR) 1125 1128 = true := by decide +kernel
+private theorem s3_04_23 : pureInterval (checkStage3Pair invNat tableR) 1128 1132 = true := by decide +kernel
+private theorem s3_04_24 : pureInterval (checkStage3Pair invNat tableR) 1132 1135 = true := by decide +kernel
+private theorem s3_04_25 : pureInterval (checkStage3Pair invNat tableR) 1135 1139 = true := by decide +kernel
+private theorem s3_04_26 : pureInterval (checkStage3Pair invNat tableR) 1139 1143 = true := by decide +kernel
+private theorem s3_04_27 : pureInterval (checkStage3Pair invNat tableR) 1143 1147 = true := by decide +kernel
+private theorem s3_04_28 : pureInterval (checkStage3Pair invNat tableR) 1147 1151 = true := by decide +kernel
+private theorem s3_04_29 : pureInterval (checkStage3Pair invNat tableR) 1151 1155 = true := by decide +kernel
+private theorem s3_04_30 : pureInterval (checkStage3Pair invNat tableR) 1155 1160 = true := by decide +kernel
+private theorem s3_04_31 : pureInterval (checkStage3Pair invNat tableR) 1160 1165 = true := by decide +kernel
+private theorem s3_04_32 : pureInterval (checkStage3Pair invNat tableR) 1165 1170 = true := by decide +kernel
+private theorem s3_04_33 : pureInterval (checkStage3Pair invNat tableR) 1170 1176 = true := by decide +kernel
+private theorem s3_04_34 : pureInterval (checkStage3Pair invNat tableR) 1176 1182 = true := by decide +kernel
+private theorem s3_04_35 : pureInterval (checkStage3Pair invNat tableR) 1182 1188 = true := by decide +kernel
+private theorem s3_04_36 : pureInterval (checkStage3Pair invNat tableR) 1188 1196 = true := by decide +kernel
+private theorem s3_04_37 : pureInterval (checkStage3Pair invNat tableR) 1196 1204 = true := by decide +kernel
+private theorem s3_04_38 : pureInterval (checkStage3Pair invNat tableR) 1204 1214 = true := by decide +kernel
+private theorem s3_04_39 : pureInterval (checkStage3Pair invNat tableR) 1214 1225 = true := by decide +kernel
+private theorem s3_04_40 : pureInterval (checkStage3Pair invNat tableR) 1225 1240 = true := by decide +kernel
+private theorem s3_04_41 : pureInterval (checkStage3Pair invNat tableR) 1240 1263 = true := by decide +kernel
+private theorem s3_04_42 : pureInterval (checkStage3Pair invNat tableR) 1263 1335 = true := by decide +kernel
+private theorem s3_04_43 : pureInterval (checkStage3Pair invNat tableR) 1335 1336 = true := by decide +kernel
+private theorem s3_04_44 : pureInterval (checkStage3Pair invNat tableR) 1336 1337 = true := by decide +kernel
+private theorem s3_04_45 : pureInterval (checkStage3Pair invNat tableR) 1337 1338 = true := by decide +kernel
+private theorem s3_04_46 : pureInterval (checkStage3Pair invNat tableR) 1338 1340 = true := by decide +kernel
+private theorem s3_04_47 : pureInterval (checkStage3Pair invNat tableR) 1340 1341 = true := by decide +kernel
+private theorem s3_04_48 : pureInterval (checkStage3Pair invNat tableR) 1341 1342 = true := by decide +kernel
+private theorem s3_04_49 : pureInterval (checkStage3Pair invNat tableR) 1342 1344 = true := by decide +kernel
+private theorem s3_04_50 : pureInterval (checkStage3Pair invNat tableR) 1344 1345 = true := by decide +kernel
+private theorem s3_04_51 : pureInterval (checkStage3Pair invNat tableR) 1345 1346 = true := by decide +kernel
+private theorem s3_04_52 : pureInterval (checkStage3Pair invNat tableR) 1346 1348 = true := by decide +kernel
+private theorem s3_04_53 : pureInterval (checkStage3Pair invNat tableR) 1348 1349 = true := by decide +kernel
+private theorem s3_04_54 : pureInterval (checkStage3Pair invNat tableR) 1349 1350 = true := by decide +kernel
+private theorem s3_04_55 : pureInterval (checkStage3Pair invNat tableR) 1350 1352 = true := by decide +kernel
+private theorem s3_04_56 : pureInterval (checkStage3Pair invNat tableR) 1352 1353 = true := by decide +kernel
+private theorem s3_04_57 : pureInterval (checkStage3Pair invNat tableR) 1353 1355 = true := by decide +kernel
+private theorem s3_04_58 : pureInterval (checkStage3Pair invNat tableR) 1355 1356 = true := by decide +kernel
+private theorem s3_04_59 : pureInterval (checkStage3Pair invNat tableR) 1356 1358 = true := by decide +kernel
+private theorem s3_04_60 : pureInterval (checkStage3Pair invNat tableR) 1358 1359 = true := by decide +kernel
+private theorem s3_04_61 : pureInterval (checkStage3Pair invNat tableR) 1359 1360 = true := by decide +kernel
+private theorem s3_04_62 : pureInterval (checkStage3Pair invNat tableR) 1360 1362 = true := by decide +kernel
+private theorem s3_04_63 : pureInterval (checkStage3Pair invNat tableR) 1362 1363 = true := by decide +kernel
+
+theorem stage3_04 : PureDone (checkStage3Pair invNat tableR) 1070 1363 :=
+  ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((pureOfInterval s3_04_0).append (pureOfInterval s3_04_1)).append (pureOfInterval s3_04_2)).append (pureOfInterval s3_04_3)).append (pureOfInterval s3_04_4)).append (pureOfInterval s3_04_5)).append (pureOfInterval s3_04_6)).append (pureOfInterval s3_04_7)).append (pureOfInterval s3_04_8)).append (pureOfInterval s3_04_9)).append (pureOfInterval s3_04_10)).append (pureOfInterval s3_04_11)).append (pureOfInterval s3_04_12)).append (pureOfInterval s3_04_13)).append (pureOfInterval s3_04_14)).append (pureOfInterval s3_04_15)).append (pureOfInterval s3_04_16)).append (pureOfInterval s3_04_17)).append (pureOfInterval s3_04_18)).append (pureOfInterval s3_04_19)).append (pureOfInterval s3_04_20)).append (pureOfInterval s3_04_21)).append (pureOfInterval s3_04_22)).append (pureOfInterval s3_04_23)).append (pureOfInterval s3_04_24)).append (pureOfInterval s3_04_25)).append (pureOfInterval s3_04_26)).append (pureOfInterval s3_04_27)).append (pureOfInterval s3_04_28)).append (pureOfInterval s3_04_29)).append (pureOfInterval s3_04_30)).append (pureOfInterval s3_04_31)).append (pureOfInterval s3_04_32)).append (pureOfInterval s3_04_33)).append (pureOfInterval s3_04_34)).append (pureOfInterval s3_04_35)).append (pureOfInterval s3_04_36)).append (pureOfInterval s3_04_37)).append (pureOfInterval s3_04_38)).append (pureOfInterval s3_04_39)).append (pureOfInterval s3_04_40)).append (pureOfInterval s3_04_41)).append (pureOfInterval s3_04_42)).append (pureOfInterval s3_04_43)).append (pureOfInterval s3_04_44)).append (pureOfInterval s3_04_45)).append (pureOfInterval s3_04_46)).append (pureOfInterval s3_04_47)).append (pureOfInterval s3_04_48)).append (pureOfInterval s3_04_49)).append (pureOfInterval s3_04_50)).append (pureOfInterval s3_04_51)).append (pureOfInterval s3_04_52)).append (pureOfInterval s3_04_53)).append (pureOfInterval s3_04_54)).append (pureOfInterval s3_04_55)).append (pureOfInterval s3_04_56)).append (pureOfInterval s3_04_57)).append (pureOfInterval s3_04_58)).append (pureOfInterval s3_04_59)).append (pureOfInterval s3_04_60)).append (pureOfInterval s3_04_61)).append (pureOfInterval s3_04_62)).append (pureOfInterval s3_04_63))
+
+end Five329
