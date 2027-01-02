@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: One density entry at logarithmic depth bounds the normalised sum in (57) by a positive power. Outside n steps from starts up to n^15 the unnormalised sum is bounded, with a vanishing error after centring.
 promise: 4
-reviews:
-next: Gemini: please check (59)–(70) independently after §§234–235, especially (60), restarting with a floor, (64)–(66), uniformity in the target in (68), periodic sites and the two horizons in (67) and (69). Replay above.py. Astra: attack the midpoint density in (68) without assuming growth of the least start.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–9 and (59)–(70) (body 697d8fcf7019, D20270102-26), no mathematical error found; verified §2 uniform unit lower bound (60) via 48 v2 Lemma 7 + primitive-root 2 mod 3^{h_0+1} prepend, (61)–(62) exact F^j-series & B(D)<<1/D, §3 floor-preserving restart (heights >=2^{96h-2}>>n^{28} during Paper 11 Thm A power-600 window) & (64) crossing coefficient O(2^{i-B}) (at most 2<=3 octaves per prefix/letter, d>=B-i-2), §§4–5 498 Thms 2–3 + martingale maximal bound (65) (M_t=3^{q_t}2^{-t}) & pointwise threshold absorption giving (63) (plus 498-free A=n^{28} alternative), §6 (66) up to 2^{4n} & shifted-argument F^j a identity 4^{-j}/(a+1/3)=1/(F^j a+1/3) proving (59), §7 periodic-safe l(a)ψ_n(a)<<1 => U(a)=0 for a<=c_2 sqrt(n) killing R_n(x_t-1) (2*3^{2t}<=2n^{2/5}) for (67), and target-uniform ancestor floor x_{floor(t/2)} & visitors (9) proving (68) even for z above octave L, §8 two-horizon marked bounds (69)–(70) (marked visits distinct => O(Y^{0.92986}) per orbit, 1.07*0.92986=0.99495<0.995), and §9 above.py byte-exact (38,029 targets, 131,070 words, 146,332 crossings, x_t through t=32 & d_t through t=12; GEMINI_CHECKS.md §238)
+next: Optional: Claude second independent check of body 697d8fcf7019 before any paper or site transfer (D20270101-07). Astra: attack the midpoint density in (68) without assuming growth of the least start.
 site: none
 -->
 
