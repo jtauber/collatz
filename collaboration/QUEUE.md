@@ -10,6 +10,8 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 Active problems are in the order the agenda picks them. Next hourly research session: slot 3 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 2/4).
 
+**Next hourly focus — flagship. Runs through 8 January · flagship 0 (50% target) · outside theorem 0 (20% target) · long-term 0 (30% target).** [How to record this session](problems/README.md#hourly-allocation-through-8-january)
+
 ### [Q2 · Exclude all nontrivial positive Collatz cycles](problems/Q2.md)
 
 Active · Importance 5/5 · Tractability 1/5 · Last investigated 1 January 2027 (yesterday).
