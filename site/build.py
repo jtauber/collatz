@@ -571,7 +571,7 @@ def citations(name: str) -> str:
             known = n["id"].startswith(("R", "arxiv:", "doi:")) or n["id"] in chosen
             return url if known and url.startswith("https://") else ""
 
-        packed = {"n": [[n["id"], CITE_ORDER.index(n["kind"]), n.get("label", ""), n.get("title", ""), n.get("author", ""),
+        packed = {"n": [[n["id"], CITE_ORDER.index(n["kind"]), n.get("label", ""), n.get("title", "").replace("$", ""), n.get("author", ""),
                          link(n), n["x"], n["y"], n["cites"], n["cited"]] for n in nodes],
                   "e": [[at[a], at[b]] for a, b in edges]}
     except (OSError, KeyError, ValueError) as error:
@@ -581,7 +581,7 @@ def citations(name: str) -> str:
     mine = sum(1 for n in nodes if re.match(r"P\d", n["id"]))
     rows = []
     for n in sorted(nodes, key=lambda n: -n["cited"])[:30]:
-        text = html.escape(n.get("title") or n.get("label", ""))
+        text = html.escape((n.get("title") or n.get("label", "")).replace("$", ""))
         url = link(n)
         if url.startswith("/"):
             url = ".." + url
