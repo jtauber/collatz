@@ -275,8 +275,8 @@ two integer starts. [Gemini §260](../../GEMINI_CHECKS.md) checked
 [the source](../../SplitBoundary/disagreements.md) d7bd48d49122.
 Outside rare cells this excludes small displacements at late
 splits and disagreement fractions at least 0.488. It leaves a
-range of large displacements. Insertion 69a7c37d52fd in bc4af67ea59b
-awaits a check. A second independent read is required before transfer.
+range of large displacements. [Gemini §265](../../GEMINI_CHECKS.md) checked
+insertion 69a7c37d52fd in bc4af67ea59b. A second independent read is required before transfer.
 
 ### The probability of merger
 
@@ -285,7 +285,8 @@ the cusp at fair parity, and a saving when summing over gaps.
 [Gemini §261](../../GEMINI_CHECKS.md) checked
 [the source](../../SplitBoundary/absorption.md) c9202c4e39ac.
 The sharper remainder and transition profile stay in the note.
-Insertion c55f23e04da5 in 96b143a9e96c awaits a check. A second
+[Gemini §265](../../GEMINI_CHECKS.md) checked insertion
+c55f23e04da5 in 96b143a9e96c. A second
 independent read and a comparison with previous synchronization
 results are required before transfer.
 
@@ -298,7 +299,7 @@ maximum. [Gemini §263](../../GEMINI_CHECKS.md) checked
 identified a sign error in the prose of (O7). The corrected body
 bac408878b75 changes only that sentence. The common residue is
 $2^{t_b+h-1}$ modulo three. Insertion 931ce15a6cee in c3d07e7ef8ba
-uses this correction and awaits a check. A second independent
+uses this correction. [Gemini §265](../../GEMINI_CHECKS.md) checked both. A second independent
 read is required before transfer.
 
 ### The leading limit and the accumulated loss
@@ -308,7 +309,8 @@ gives the limiting maximum fraction through the critical scale.
 The remaining estimate for the mean is an upper bound on the sum
 of two nonnegative losses. [Gemini §264](../../GEMINI_CHECKS.md)
 checked [the source](../../SplitBoundary/continuations.md)
-8a172bf7f49a. Insertion f28146d925bc in b94ecd9211c9 awaits a check.
+8a172bf7f49a. [Gemini §266](../../GEMINI_CHECKS.md) checked
+insertion f28146d925bc in b94ecd9211c9.
 A second independent read is required before transfer. At transfer,
 extend the description of [3] to include Theorem 5 and its credits
 as in [SplitMeans §1](../../SplitMeans/means.md).

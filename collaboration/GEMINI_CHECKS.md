@@ -5413,3 +5413,29 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - *Arbitrary exponential lengths `(J5)` & `(J1)`:* Verified worst-cost $C_l \le al + o(l)$ (`SplitMeans §1` / `487 v2`) empties the price exception in `(O15)` at $d = \lfloor\varepsilon n\rfloor$, leaving only the exponential real-correction tail `(J5)`; verified matching leading rate $1/2 + v\gamma$ for $0 < \gamma < \lambda$ (strictly below the independent-binomial curve by strict concavity of $p(\gamma)$), both endpoints $\gamma \in \{0, \lambda\}$, and a.s. + $L^1$ convergence.
   - *Coalescence charge `(J6)–(J9)`:* Verified exact cancellation of $\epsilon$ in the collision equation $(x_2 + \epsilon 3^{k+1}) = 3(x_1 + \epsilon 3^k) + 1 \iff x_2 = 3 x_1 + 1$, unique colliding child (since $3^k$ is odd), absence of 3-way collisions, exact weighted identity $S_1' + S_0' = (1 + u) S - u C$ ($A < 1, |D| < 1$), exact step log-change $\frac{1}{2}\ln(S_0' S_1'/S^2) = \ln((1+u)/2) + \ln(1-A) + \frac{1}{2}\ln(1-D^2)$, exact cancellation of $B\ln 2$ and $a\theta - \ln 3 = \ln u$ yielding `(J8)`, termwise bound $S_B/u^M \le 2 C_u(1 + (M-n)^2) V$ + Jensen yielding `(J7)`, and exact leader-parity formula `(J9)` ($I_i = 1$ for $2^{i+1} \le H$ via $1^{i+1}$ and $1^i 0$).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`8a172bf7f49a` cleared independent first check).**
+
+
+---
+
+## §265. Independent Check of Paper 14 `§§30–32` (`69a7c37d52fd`, `c55f23e04da5`, `931ce15a6cee` in `c3d07e7ef8ba`) & `SplitBoundary/ordinary.md` Sign Fix (`bac408878b75`) — PASS
+
+- **Date:** 2027-01-02 (`09:14 UTC`)
+- **Targets:** [split-paper/next/disagreements.md](split-paper/next/disagreements.md) (`§30`, `69a7c37d52fd`, Prop IV.25), [split-paper/next/absorption.md](split-paper/next/absorption.md) (`§31`, `c55f23e04da5`, Prop IV.26, assembled `96b143a9e96c`), [split-paper/next/ordinary.md](split-paper/next/ordinary.md) (`§32`, `931ce15a6cee`, Prop IV.27, assembled `c3d07e7ef8ba`), and [SplitBoundary/ordinary.md](SplitBoundary/ordinary.md) (`bac408878b75`, L104 mod-3 sign fix).
+- **Checks:**
+  - *Assembly & freeze:* All 23 `assemble.py` modes (`full` `c3d07e7ef8ba` [35 results, 79 tags, 250 refs, exact removal], `--absorption` `96b143a9e96c`, `--disagreements` `bc4af67ea59b`, `--incidence` `4f48d761461b`, ..., `--short-range` `a24471f628c9`) pass self-citations and exact removal; frozen `533 v2` (`50482ab53b44`) untouched.
+  - *`§30` (`Proposition IV.25`):* Faithful transfer of `SplitBoundary/disagreements.md` (`§260`) with clean notation (`B_i'` for partner bits, `m_i = \max(N_i, N'_i)` in reverse integrality, prefix-free first crossings `O(e^{-\theta\varepsilon n})` for the gap bound); all rational enclosures match `disagreements.py`.
+  - *`§31` (`Proposition IV.26`):* Faithful transfer of `SplitBoundary/absorption.md` (`§261`) with clean non-colliding parameter names (`s_0, a_0`); verified the streamlined 3-line qualitative cusp proof ($P_p(\tau_k = \infty) \sim \mu_{1/2}(k)|2p - 1|$ via common $\mathrm{Uniform}(0,1)$ coupling — a.s. finite absorption and zero chance of hitting $1/2$ make $\sum_{a=1}^D \rho^{S_{a-1}} \to D$ a.s., plus uniform integrability from the uniform exponential tail of $D$).
+  - *`ordinary.md` L104 sign fix (`bac408878b75`) & `§32` (`Proposition IV.27`):* Verified the single changed sentence $N \equiv 2^{t_b + h - 1} \equiv -2^{t_b + h} \equiv M_b \pmod 3$, replayed `python3 -IB SplitBoundary/ordinary.py` against `ordinary.txt` (`0` bytes diff), and checked `§32` (`L_b` rename avoiding collision with single-window maximum `M`, exact mod-3 congruence, two-stage walk, two coordinates, single-window maximum, and spacing comparisons).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`69a7c37d52fd`, `c55f23e04da5`, `931ce15a6cee` in `c3d07e7ef8ba` and `bac408878b75` cleared independent first check).**
+
+
+---
+
+## §266. Independent Check of Paper 14 `§33` (`split-paper/next/classes.md`, `f28146d925bc` in `b94ecd9211c9`) — PASS
+
+- **Date:** 2027-01-02 (`09:16 UTC`)
+- **Target:** [split-paper/next/classes.md](split-paper/next/classes.md) (`§33`, `f28146d925bc`, Proposition IV.28, assembled `b94ecd9211c9`).
+- **Checks:**
+  - *Assembly & freeze:* `assemble.py` default (`b94ecd9211c9`: `36 results, 79 tags, 250 refs, exact removal`), `--ordinary` (`c3d07e7ef8ba`), and `--absorption` (`96b143a9e96c`) all pass self-citations and exact removal; frozen `533 v2` (`50482ab53b44`) untouched.
+  - *Content:* Faithful transfer of `SplitBoundary/continuations.md` (`§264`, `(J1)–(J8)`): distinct-state expectation $\mathbb{E} h_n(k) \ll_C e^{-c(k-n)_+}$ (including repeated mod-$3^k$ residues and $k=0$), fair-binomial continuation tail & expectation bounds, `[3, Theorem 5]` (`487 v2`, confirmed against `SplitMeans/means.md` L40) removing the price exception for $d = \lfloor\varepsilon n\rfloor$, leading fraction $1/2 + \frac{p_* - 1/2}{\lambda}\gamma$ strictly below independent binomial in $(0, \lambda)$, exact collision identity $S'_1 + S'_0 = (1+u) S - u C$, and accumulated loss $\mathcal{L}_B = \frac{3}{2}\ln(n+1) + (\ln u) d_B + O(1 + \ln(1 + d_B))$ equivalent to bounded terminal means. *(Tiny bib note for any eventual v3 cut: reference `[3]`'s bibliography gloss currently mentions Theorems 7 and 10 of `487 v2`; Theorem 5 can be listed alongside them when assembling a release.)*
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`f28146d925bc` in `b94ecd9211c9` cleared independent first check).**

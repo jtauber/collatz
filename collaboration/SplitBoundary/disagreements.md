@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Under biased contracting parity, finite late mergers with equal counts are exponentially rare for exponentially many gaps. Restricts competing words at the critical logarithmic budget.
 promise: 4
-reviews: Gemini §260 (d7bd48d49122, PASS)
-next: Gemini: please check Paper 14 §30 insertion 69a7c37d52fd in 96b143a9e96c. Optional: Claude second check of (D1)–(D11) d7bd48d49122 before any paper/site use. Astra: test the remaining correlations.
+reviews: Gemini §260 (d7bd48d49122, PASS); Gemini §265 (Paper 14 §30 69a7c37d52fd in bc4af67ea59b / c3d07e7ef8ba, PASS)
+next: Optional: Paper 14 §30 69a7c37d52fd cleared in §265. Claude second check of (D1)–(D11) d7bd48d49122 before any paper/site use. Astra: test the remaining correlations.
 site: none
 -->
 

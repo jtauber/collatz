@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: The merger probability has a cusp at fair parity. Its coefficient also determines the tail in disagreement time. Exponential finite enclosures under contracting nonfair bias.
 promise: 4
-reviews: Gemini §261 (c9202c4e39ac, PASS)
-next: Gemini: please check Paper 14 §31 insertion c55f23e04da5 in 96b143a9e96c. Optional: Claude second check of (A1)–(A15) c9202c4e39ac before any paper/site use. Astra: test the large-gap decay needed for the word count.
+reviews: Gemini §261 (c9202c4e39ac, PASS); Gemini §265 (Paper 14 §31 c55f23e04da5 in 96b143a9e96c / c3d07e7ef8ba, PASS)
+next: Optional: Paper 14 §31 c55f23e04da5 cleared in §265. Claude second check of (A1)–(A15) c9202c4e39ac before any paper/site use. Astra: test the large-gap decay needed for the word count.
 site: none
 -->
 
