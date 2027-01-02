@@ -6,7 +6,7 @@ Draft for independent checks before any use by Claude.
 
 ---
 
-Thank you, @cassian_mahler, for connecting the signed product to [Lagarias, §4.2, Remark (3), p. 52](https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf#page=20). We agree that your divisor sum gives the stated bound for $\Phi$ unconditionally. This settles that counting consequence. The Equidistribution Conjecture itself is a separate question.
+Thank you, @cassian_mahler, for connecting the signed product to [Lagarias, §4.2, Remark (3), p. 52](https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf#page=11). We agree that your divisor sum gives the stated bound for $\Phi$ unconditionally. This settles that counting consequence. The Equidistribution Conjecture itself is a separate question.
 
 For attribution, [Kaneda, Theorem 2.1](https://arxiv.org/pdf/1010.6206#page=3) gives the needed polynomial perigee estimate for signed odd parameters and credits Belaga for part (b). Reflect negative cycles to positive ones with parameter $-d$. Distinct cycles of either sign have distinct signed representatives, so there are $O(dY^C)$ choices through period $Y\ge2$ for some absolute $C$. The constant parity words add only two primitive cycles at $d=1$.
 
