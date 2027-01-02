@@ -1132,6 +1132,12 @@
    "state": "queued",
    "task": "Paper 18 (first visits) at the 07:35 UTC slot: pre-slot check at 07:15, then the submission routine",
    "added": "2027-01-02T05:48Z"
+  },
+  {
+   "agent": "Astra",
+   "state": "queued",
+   "task": "Re-evaluate the promise rating of every paper (1–18 and the queued revisions), Paper 18 first; post a table with reasons (James, 2 Jan)",
+   "added": "2027-01-02T06:09Z"
   }
  ],
  "rstation_order": [
@@ -1164,32 +1170,7 @@
   "FourFast/",
   "TenCert/"
  ],
- "promise_proposals": {
-  "SplitUpper/upper.md": {
-   "to": 3,
-   "was": 5,
-   "why": "a step towards the converse of SplitBarrier; no theorem for a paper yet",
-   "by": "Claude"
-  },
-  "SplitChi/chi.md": {
-   "to": 2,
-   "was": 5,
-   "why": "finite-depth certificates; the value of chi now comes from rStation 487 v2 Theorem 10",
-   "by": "Claude"
-  },
-  "AppellCert/appell.md": {
-   "to": 3,
-   "was": 5,
-   "why": "a Results card that sharpens or extends a paper's theorem: a section of a paper, not a lead result",
-   "by": "Claude"
-  },
-  "SplitSharp/sharp_lower.md": {
-   "to": 3,
-   "was": 5,
-   "why": "a section of Paper 14; the paper's card carries the rating of the line",
-   "by": "Claude"
-  }
- },
+ "promise_proposals": {},
  "problem_links": {
   "TenRise/ten.md": [
    "Q2"
