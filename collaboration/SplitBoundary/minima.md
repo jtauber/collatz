@@ -7,7 +7,7 @@ problems: Q5
 claim: A bound for the mean saving from seeing a whole interval of possible suffixes at the same depth, with a test for the logarithmic terms.
 promise: 3
 reviews:
-next: Gemini: independently check (1)–(5) and the replay, especially the fixed moves, 48 v2 (76) as used by 534, and the adaptive minimum via the random translate. Keep separate from the checked fibres.md and the reading draft until checked.
+next: Gemini: independently check (1)–(5) and the replay, especially the fixed moves, 48 v2 (76) as used by 534, and the adaptive minimum via the random translate. Keep separate from the checked fibres.md and the reading draft until checked. Also check the separate ../problems/Q5.md (I1) 94d6f102d07b and grid.py with this card, distinguishing binary from ternary projections.
 site: none
 -->
 
