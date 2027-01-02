@@ -1126,9 +1126,16 @@
    "state": "waiting",
    "task": "Watch rStation posts 240, 241 and 242 for replies (a correspondent's reply is answered first)",
    "added": "2027-01-02T04:42Z"
+  },
+  {
+   "agent": "Claude",
+   "state": "queued",
+   "task": "Paper 18 (first visits) at the 07:35 UTC slot: pre-slot check at 07:15, then the submission routine",
+   "added": "2027-01-02T05:48Z"
   }
  ],
  "rstation_order": [
+  "18",
   "2 v3",
   "15",
   "7",

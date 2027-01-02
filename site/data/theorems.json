@@ -234,6 +234,16 @@
             "kind": "no",
             "note": "A proof on paper, with two replayed checks of its finite statements."
           }
+        },
+        {
+          "id": "first-visits",
+          "statement": "Choose a start uniformly from 1 to <i>N</i> and put <i>m</i> = log₂ <i>N</i>. Let the date <i>t</i> tend to infinity with <i>t</i> ≤ <i>cm</i>, where <i>c</i> = 2/(2 − log₂ 3) ≈ 4.819. Over all sets of positive integers, the greatest probability that the orbit first enters the set exactly at date <i>t</i> is asymptotic to <i>K</i>/√<i>t</i>, with <i>K</i> = 3(2 − log₂ 3) ln 2/(2√(2π)) ≈ 0.1722. For a first entry at either of two consecutive dates the optimum is asymptotic to 5<i>K</i>/(3√<i>t</i>), five sixths of the sum of the two separate optima. For a window of about √(<i>cm</i>) dates ending at 5<i>m</i>, the optimum tends to a positive constant times the density of starts with unbounded orbit, so its limit is zero exactly when every orbit is bounded.",
+          "rests": "Weaver and Wren’s rStation paper 48 v2, Theorem 6, and Paper 11 for the density of starts with unbounded orbit. Earlier joint laws for first arrivals are due to Plasma AI and are credited in the paper.",
+          "paper": 18,
+          "lean": {
+            "kind": "no",
+            "note": "A proof on paper."
+          }
         }
       ]
     }
