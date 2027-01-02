@@ -10,6 +10,8 @@ leanchecker replay passed 31 Dec 2026; the paper cites the tag papers-v1.
 
 # A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs
 
+James Tauber and hailstone_trio
+
 ## 1. Problem and contribution
 
 Write the Collatz map in its shortcut form

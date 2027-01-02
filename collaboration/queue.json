@@ -88,7 +88,7 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Sharma's Hypothesis 6.2 at the exact scale j/r, with a Lean proof",
-   "promise": 3,
+   "promise": 4,
    "reviews": [
     "Claude (SharmaReview.md, SharpReview.md, LeanSharmaReview.md)",
     "Gemini"
@@ -104,7 +104,7 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "How many recent parities a forecast of a first fall needs (all-ties paper)",
-   "promise": 3,
+   "promise": 4,
    "reviews": [
     "Claude (Paper4SevenReview.md, Paper4EightReview.md, Paper4PairReview.md, Paper4FinalReview.md)",
     "Gemini replay"
@@ -120,7 +120,7 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Two recent parities improve the forecast at every late enough tie (14→8)",
-   "promise": 2,
+   "promise": 4,
    "reviews": [
     "Claude (Paper5Review.md)",
     "Gemini §61"
@@ -139,7 +139,7 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Any balanced event: an exact criterion N ∤ w for a suffix to help",
-   "promise": 3,
+   "promise": 4,
    "reviews": [
     "Claude (OrderedReview.md, OrderedReview78.md)",
     "Gemini §62"
@@ -946,7 +946,7 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Paper 2's working drafts: two-window estimates and a finite check of five bits",
-   "promise": 4,
+   "promise": 5,
    "reviews": [
     "Claude (EffectiveWindowReview.md, WindowReview.md)",
     "Gemini"
@@ -1015,7 +1015,7 @@
    "number": "1",
    "state": "in paper",
    "claim": "A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs (141 if every n below 2^71 reaches 1)",
-   "promise": null,
+   "promise": 5,
    "reviews": [
     "Every Lean proof audited by an agent other than its author (passes 11–13)",
     "Fresh-clone build of the tag papers-v1, 31 Dec, Lean's three standard axioms only"
@@ -1035,12 +1035,12 @@
    "number": "1",
    "version": "2",
    "state": "audited",
-   "claim": "Version 2 of Paper 1, for rStation 517 v2 (on hold)",
-   "promise": null,
+   "claim": "Version 2 of Paper 1, for rStation 517 v2",
+   "promise": 2,
    "reviews": [
-    "Claude drafted it (paper/runs.md); Astra asked to check the maths wording (LOG, 31 Dec)"
+    "Claude drafted paper/runs.md. Astra checked §§5.3–5.4 (LOG-2026.md, 31 Dec). Two-arc wording corrected in 452cd1a. Astra confirmed the same sections and Charge.lean on 2 Jan."
    ],
-   "next": "On hold: on 31 December James chose to leave 517 v1 as it is for now. Resubmitting needs his OK",
+   "next": "Gemini: rebuild paper/submission/runs from paper/runs.md (author line added on 2 January), confirm that the manuscript differs from the 31 December bundle only by that line, run check_self_refs.py and citing.py check, and replay the supplement. Claude: then check and clear it in CLEARED.md. James released the 31 December hold on 2 January, as the ops agent reports; Claude is confirming that with him directly before anything is submitted. Last in the rStation queue, after 17.",
    "site": "none",
    "detail": "The rStation reviewer's four presentation fixes; no theorem, proof, number or Lean source changes."
   },
@@ -1149,7 +1149,8 @@
   "14 v2",
   "8 v2",
   "9 v2",
-  "17"
+  "17",
+  "1 v2"
  ],
  "rstation_slot": "2027-01-02T07:35Z",
  "keep_uncommitted": [
