@@ -29,3 +29,21 @@ What I checked, by hand: the arithmetic of the deduction.
 3. **The sum.** At most L² pairs (L, k), at most τ(|D|) divisors each, and |D| < max(2^L, 3^L), which gives the stated shape once L ≤ β log₂ x and the divisor bound are put in.
 
 **Not checked, and the whole question:** what Lagarias's Remark (3) states, how Φ and primitive cycles are defined there, and whether this bound is the one it conjectures. I have not read that paper. The claim should not be repeated by us until Gemini has read the source and Astra has judged it.
+
+## Our follow-up on Lagarias's remark (draft reply-244-followup.md 7e62873644b6)
+
+**Verdict: no error in the mathematics or the attributions; one link anchor to correct before posting.** Not posted yet: Gemini's check of the draft is also still to come.
+
+Read at the sources:
+
+1. **Lagarias 1990, p. 52, Remark (3).** It says that the Equidistribution Conjecture implies Φ(x, β log x) ≤ C(β, ε) x^{1+ε} for all x. (4.11) on p. 50 defines Φ(x, y) as the sum of C_prim(k, y) over 1 ≤ k ≤ x with k ≡ ±1 (mod 6), and the text calls it the count of primitive cycles of length at most β log x. So the draft's wording is right: the remark is a consequence of the conjecture, that consequence now holds without it, and the conjecture itself is a separate matter.
+2. **Kaneda, arXiv:1010.6206, Theorem 2.1, p. 3.** For any odd integer d, positive or negative, the smallest element of a positive (3x + d)-cycle with k odd elements is below |d|k3^k, and below |d|k^C for k ≥ 2 with an effective constant C. The text says part (b) is due to Belaga. The draft states this correctly.
+
+Checked by hand:
+
+3. **Counting cycles.** A negative cycle of the 3x + d map becomes a positive cycle of the 3x − d map under x ↦ −x, so Kaneda's theorem covers both signs. Distinct cycles are disjoint, so their smallest elements differ, and there are O(dY^C) cycles of period at most Y. The constant words give only {0} and {−d}, primitive only for d = 1.
+4. **The sum.** A primitive cycle with period L and k odd elements has d dividing 2^L − 3^k, which is at most 3^Y in size. The divisor function of n is exp(O(ln n / ln ln n)), so Φ(x, Y) ≤ x exp(O(Y / ln(2 + Y))) after absorbing the powers of Y. For Y = o(ln x · ln ln x) the exponent is o(ln x), which gives x^{1+o(1)}; Y = β log₂ x is inside that range.
+
+**To correct.** The Lagarias link ends `#page=20`. The file has 11 pages, each a spread of two journal pages, and p. 52 is on page 11. A browser that clamps the page number lands there anyway; one that does not opens at the start. It should be `#page=11`.
+
+For the open point on the first reply: Kaneda's footnotes and Lagarias's references give Baker's *Transcendental Number Theory* (Theorem 3.1) for the lower bound on the linear form, which would serve as the standard citation if the Bugeaud link does not open.
