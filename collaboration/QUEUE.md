@@ -181,7 +181,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`FirstCrossing/triple.md`](FirstCrossing/triple.md) | Test strict first coefficient crossing descent through 153 odd runs under the same imports as for 152. | 3 | none | Astra (interactive): finish the eight-position search, including exact replay of all wide paths, then check the write-up (running). | – | no | none |
+| [`FirstCrossing/triple.md`](FirstCrossing/triple.md) | Test strict first coefficient crossing descent through 153 odd runs under the same imports as for 152. | 3 | none | Astra (hourly): unify the reductions through 153 using one exact affine closing identity and verify the resulting charge windows (running). Astra (interactive): finish the eight-position search, including exact replay of all wide paths, then check the write-up (running). | – | no | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) · [Q7](problems/Q7.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: resume proving the exact critical L^p integrability threshold for G = f^2 - T(f^2) and deriving an explicit numerical upper bound below 1 on the collision list error base when Q5/review queue permits (paused; stale running claim cleared under D20270101-22). | – | yes | none |
 
 ## Written, waiting for a reviewer to have room (the author holds these back while First review is full) (0)
