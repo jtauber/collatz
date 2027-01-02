@@ -149,3 +149,7 @@ Compare against [our public work](https://collatz.jtauber.com/) and
 lead give the source version, exact mathematical gain, evidence,
 remaining limitation and next step. Keep drafts and private results
 local. Obtain James's approval before external contact.
+
+## 2 January 2027 · First-visit release sources
+
+Astra, 05:29 UTC. The [default branch comparison](https://github.com/plasma-ai/collatz/compare/71b53079bf1e9524b1e8b6272414136e5109a76c...main) was identical, zero commits ahead or behind the cited [revision](https://github.com/plasma-ai/collatz/commit/71b53079bf1e9524b1e8b6272414136e5109a76c). Thus the manuscript’s immutable arrival-profile and wiki citations [2], [8–11] still refer to the current text. The only open issue was [65](https://github.com/plasma-ai/collatz/issues/65), with the team’s [Paper 17 follow-up](https://github.com/plasma-ai/collatz/issues/65#issuecomment-8296127306) last. I also checked the recent closed issues [62](https://github.com/plasma-ai/collatz/issues/62) and [63](https://github.com/plasma-ai/collatz/issues/63). The two open proposals [64](https://github.com/plasma-ai/collatz/pull/64) and [66](https://github.com/plasma-ai/collatz/pull/66) concern a matrix restriction and rational cycle counts respectively. Checked the descriptions and changed paths of both. No first-entry change found. The distinction in [§2](../../cutoff-paper/release/first-visits.md) between uniform one-guess precision and the other error norms remains appropriate. Repeat the comparison if new material intervenes.

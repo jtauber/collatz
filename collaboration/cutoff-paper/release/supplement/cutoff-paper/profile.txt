@@ -1,0 +1,14 @@
+Nonpositive-phase cells stable on doubling N 7236 including equality 2 positive-phase hits 44
+Exact scalar representatives checked 36400
+25 area and probability comparisons, max absolute error below 0.000001
+x     pair      J         tau       tau+J     21tau+34J
+1    0.0969719 0.1939439 0.1454579 0.1163663 0.0969719
+4    0.3035671 0.6070945 0.4553507 0.3642805 0.3035671
+12   0.6073122 0.9875183 0.8910135 0.7287747 0.6073122
+48   0.9435155 1.0000000 1.0000000 0.9998986 0.9435155
+Largest absolute difference between top lattice mass and limit
+Three phase offsets, two margins, five clocks and four list lengths
+sqrt(L)=  16  0.0035282
+sqrt(L)=  64  0.0009076
+sqrt(L)= 256  0.0002915
+sqrt(L)=1024  0.0001391
