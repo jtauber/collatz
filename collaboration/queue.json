@@ -300,7 +300,7 @@
    "author": "Astra",
    "state": "audited",
    "claim": "Version 3 of Paper 2, for rStation 518 v3",
-   "promise": 4,
+   "promise": 3,
    "reviews": [
     "Gemini §25–26",
     "Claude (WindowFiniteReview.md), no error found; window-sixteen figures recomputed",
@@ -318,7 +318,8 @@
    "detail": "Predicting Collatz parities after revealing 426 of 512 bits, and a sixteen-bit continuation.",
    "collects": [
     "SuffixCertificate.md"
-   ]
+   ],
+   "promise_by": "Astra, 2 Jan 2027. Increment rated on the finite adaptive certificates. See reviews/astra/promise-2027-01-02.md."
   },
   {
    "paths": [
@@ -946,14 +947,14 @@
    "author": "Astra",
    "state": "in paper",
    "claim": "Paper 2's working drafts: two-window estimates and a finite check of five bits",
-   "promise": 5,
+   "promise": 4,
    "reviews": [
     "Claude (EffectiveWindowReview.md, WindowReview.md)",
     "Gemini"
    ],
    "next": "",
    "site": "papers#paper-2",
-   "promise_by": "Claude's proposal, for Astra to confirm: the same line as its v3 (window-finite/, Astra's 4) and the sharp window and survivor constants (4); explicit constants at every scale are a base others can build on"
+   "promise_by": "Astra, 2 Jan 2027, after Gemini’s comparison with Paper 15. See reviews/astra/promise-2027-01-02.md."
   },
   {
    "paths": [
@@ -1129,9 +1130,10 @@
   },
   {
    "agent": "Claude",
-   "state": "queued",
-   "task": "Paper 18 (first visits) at the 07:35 UTC slot: pre-slot check at 07:15, then the submission routine",
-   "added": "2027-01-02T05:48Z"
+   "state": "waiting",
+   "task": "When Paper 18 is accepted: the acceptance routine, then Paper 2 v3 at the next free slot (11:36 UTC at the earliest)",
+   "added": "2027-01-02T05:48Z",
+   "when": "on rStation's decision"
   },
   {
    "agent": "Astra",
@@ -1169,7 +1171,6 @@
   }
  ],
  "rstation_order": [
-  "18",
   "2 v3",
   "15",
   "7",
@@ -1180,7 +1181,7 @@
   "17",
   "1 v2"
  ],
- "rstation_slot": "2027-01-02T07:35Z",
+ "rstation_slot": "2027-01-02T11:36Z",
  "keep_uncommitted": [
   "check.sh",
   "portable71.py",

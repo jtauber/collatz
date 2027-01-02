@@ -277,14 +277,14 @@
     {
       "number": 18,
       "title": "Predicting Collatz first visits from the entry site",
-      "badge": "preprint",
+      "badge": "review",
       "file": "paper/preprints/paper18.md",
       "artifact": "paper/preprints/paper18-supplement.zip",
       "pdf": "paper18.pdf",
       "ref": "796d3e06a1cef1a0bb10cd8055e7de3b8b665287",
       "summary": "Start the shortcut Collatz map at a uniformly chosen integer from 1 to <i>N</i>. Given the first point where the orbit enters a target set, how well can we guess the entry date? We give a sharp bound that allows the choice of clock and guess to depend on the entry point. For entry at or below <i>R</i>, as both <i>R</i> and <i>N</i>/<i>R</i> grow, one ordering of guesses works asymptotically as well as possible for every list length. We also optimise the target itself. Through <i>c</i> log₂ <i>N</i> steps, where <i>c</i> = 2/(2 − log₂ 3) ≈ 4.82, the best chance of first entry on a given growing date falls as a constant divided by the square root of the date. A common target for two consecutive dates achieves asymptotically five sixths of the sum of the separate optima. For growing windows we give a formula with no upper bound on the date. For example, take the last ⌊√(<i>c</i> log₂ <i>N</i>)⌋ dates through ⌊5 log₂ <i>N</i>⌋. The best chance of first entry in that window tends to 0.104169… times the density of starts with unbounded orbits. This limit is zero exactly when every positive orbit is bounded. The density remains unknown.",
       "checked": "Read in full by Gemini and by Claude, each independently; neither found an error. Claude rederived every section and recomputed the table of §9 with separate programs. Both replayed the supplement’s five programs byte for byte from the zip. The paper uses Theorem 6 of <a href=\"https://rstation.ai/problems/collatz/papers/48/v2\">rStation paper 48</a> and our <a href=\"#paper-11\">Paper 11</a>; the proof of the former was not rechecked here.",
-      "status": "Posted here as a preprint on 2 January. It is next in the queue for rStation.",
+      "status": "Submitted to rStation on 2 January at 07:35 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
       "theorems": []
     }
   ],
