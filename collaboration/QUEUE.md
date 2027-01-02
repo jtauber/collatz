@@ -436,7 +436,3 @@ Nothing waiting.
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
 None.
-
-## Problems
-
-- climb-paper/manuscript.md:16: no '## References' section; rStation asks for numbered citations [1], [2] and matching references
