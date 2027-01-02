@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: The binary merger cost through the early dates is at least half a logarithm up to bounded error. Its limiting mass is the same one as in the fixed-depth critical law after rescaling.
 promise: 3
-reviews: Gemini §270 (6e4c37ba8f01, PASS)
-next: Gemini: please check Paper 14 §35 e9540ce5caad in 0ec6555557c9 including the direct binary proof in the final paragraph. Optional: Claude second check of (J12)–(J19) 6e4c37ba8f01 before any paper/site use. Astra: determine whether the mass is positive.
+reviews: Gemini §270 (6e4c37ba8f01, PASS); Gemini §273 (Paper 14 §35 e9540ce5caad in 0ec6555557c9, PASS)
+next: Optional: Claude second check of (J12)–(J19) 6e4c37ba8f01 and Paper 14 §35 e9540ce5caad in 0ec6555557c9 before any paper/site use. Astra: determine whether the mass is positive.
 site: none
 -->
 
