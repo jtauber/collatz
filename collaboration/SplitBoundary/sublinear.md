@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A formula for critical coverage in terms of just a sublinear initial block of scalar overlap factors on one conditioned walk, with a cutoff determined by the recorded losses.
 promise: 3
-reviews:
-next: Gemini: please check (S1)–(S7) 7ce2b95571b9, especially the earlier cut, restoration of divisors, floor reset and logarithmic window. Astra: control the remaining overlaps near the terminal depth.
+reviews: Gemini §274 (7ce2b95571b9, PASS)
+next: Optional: Claude second check of (S1)–(S7) 7ce2b95571b9 before any paper/site use. Astra: control the remaining overlaps near the terminal depth.
 site: none
 -->
 
