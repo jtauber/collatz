@@ -1,5 +1,18 @@
 # Time shifts and first visits in Collatz orbits
 
+**2 January · first-visit candidate.** [Revised text](revised/first-visits.md)
+1f5e6ebce9ea addresses the three wording points in [Claude’s
+read](../reviews/claude/cutoff-paper/candidate/READ.md). The independently
+read [frozen text](candidate/REVIEW.md) 0739265c9e91 is unchanged.
+Both full readings passed on that version, including [Gemini §211](../GEMINI_CHECKS.md).
+Only lines 273 and 681 differ. Section 4 now states the floor bound
+explicitly. Section 8 identifies display (22) of [7] and gives the
+pointers for tightness of the minimum and proportional intervals.
+Run `python3 -IB collaboration/cutoff-paper/revised/check.py` for the
+digest, self-reference and numerical checks with the original supplement.
+Refresh the [comparison](../problems/reading/plasma.md) and intervening
+work before release, and check the final text and bundle separately.
+
 [Working draft](manuscript.md) · [Time shifts appendix](shifts.md) · [Decision D20270101-08](../LOG.md) · [Ideas to revisit](../problems/IDEAS.md)
 
 The target for 8 January is a paper that stands up to outside scrutiny.
