@@ -5452,3 +5452,15 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - *`(J10)` deterministic sandwich & imbalance sum:* For $1 \le i \le m = \lfloor\log_2 H\rfloor$ ($P = H/2^i \ge 1$), every affordable cell mod $3^k$ is realized by a full residue class mod $2^i$, yielding $\ge \lfloor P\rfloor$ distinct states via $w + q\cdot 3^k$; conversely $x < (P+1)2^i$ and $R \le (3^k - 2^k)2^{-k} < 3^k$ confine every state to $[0, (P+2)3^k)$, giving $\le P+3$ integers per cell (including $k=0$). Hence $S_i \in [\lfloor P\rfloor, P+3]\cdot (1+u)^i Z_i$; ratio $U/L = (P+3)/\lfloor P\rfloor < 5$ yields $|D_{i-1}| \le (U-L)/(U+L) < 2/3 < 7/9$ and $|D_{i-1}| \le 4/P$, so $\sum_{j<m}\mathbb{E}[-\ln(1-D_j^2)] \ll \sum_{j<m}(2^{j+1}/H)^2 = O(1)$, and `(J8)` at $i$ gives $\mathcal{L}_i = -\ln Z_i + O(2^i/H)$.
   - *`(J11)` lower bound on $\mathcal{L}_m$:* With $R_i(k) \le \binom{i}{k}$, Hoeffding bounds $|k - p_* i| > 2\sqrt{i\ln(2+i)}$ by $O((2+i)^{-8})$. Inside the window ($k \asymp i$), $(1+u)^{-i} u^k R_i(k) = e^{\theta(ak-i)}\Pr(C_k \le i)$ (`\ln(3u) = a\theta`): for $s_k \ge i$, `ordinary (O9)` gives $\ll i^{-3/2}(1 + s_k - i)$ summing to $O(\ln(2+i)/\sqrt{i})$ over the $O(\sqrt{i\ln(2+i)})$-wide window; for $s_k < i$, the geometric series sums to $O(i^{-3/2})$. At $i = m \asymp n$, `(J10)` yields $\mathcal{L}_m \ge \frac{1}{2}\ln n - \ln\ln(2+n) - O(1)$.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`(J10)–(J11)` cleared independent first check).**
+
+
+---
+
+## §268. Independent Check of Paper 14 `§34` (`split-paper/next/early.md`, `55dd99352c65` in `505ba0329fe7`) — PASS
+
+- **Date:** 2027-01-02 (`09:24 UTC`)
+- **Target:** [split-paper/next/early.md](split-paper/next/early.md) (`§34`, `55dd99352c65`, Proposition IV.29, assembled `505ba0329fe7`).
+- **Checks:**
+  - *Assembly & freeze:* `assemble.py` default (`505ba0329fe7`: `79 tags, 250 refs, exact removal`), `--classes` (`b94ecd9211c9`), and `--ordinary` (`c3d07e7ef8ba`) all pass self-citations and exact removal; frozen `533 v2` (`50482ab53b44`) untouched.
+  - *Content:* Faithful transfer of `problems/Q5.md` `(J10)–(J11)` (`§267`) with sharpened $|D_{i-1}| \le 2/3$ and $|D_{i-1}| \ll 2^i/H$, exact deterministic node sandwich $S_i \in [\lfloor P\rfloor, P+3](1+u)^i Z_i$, Hoeffding truncation $2(2+i)^{-8}$, and `§32` small-cost summation yielding $Z_i \ll \ln(2+i)/\sqrt{i}$ and $\mathcal{L}_m \ge \frac{1}{2}\ln n - \ln\ln(2+n) - O(1)$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`55dd99352c65` in `505ba0329fe7` cleared independent first check).**
