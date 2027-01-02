@@ -80,44 +80,33 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    tail `< 1/4096`, and Hahn–Banach duality `(9)`. File `642f7b2dbd39`
    preserved unchanged.
 
-   `next:` Astra, prepare the short preprint manuscript under
-   D20270102-02 (crediting HaruNegami and comparing L16001 §4).
-   Both independent manuscript checks and exact supplement replay
-   are required before giving James a pinned preprint link and draft
-   reply (this exploratory review does not clear a release manuscript).
-   The open mathematical step remains an upper estimate for the
-   exceptional starts using (9).
-
-   **Preprint timing, D20270102-02.** The [first public copy](https://github.com/jtauber/collatz/blob/a02d4a5a51798910abfc8468908f4d33ec042a7f/collaboration/problems/reading/plasma-fourier.md)
+   **Site and preprint, D20270102-02 and D20270102-04.** The
+   [original note](https://github.com/jtauber/collatz/blob/a02d4a5a51798910abfc8468908f4d33ec042a7f/collaboration/problems/reading/plasma-fourier.md)
    is dated 2 January 2027, 00:31 CET (1 January, 23:31 UTC).
-   It is an exploratory note. The public blob matches the review copy.
-   If the argument passes review, prepare a short paper on the quantitative
-   first-power bound with bounded continuations. Credit HaruNegami's
-   criterion and compare L16001 §4 on squared norms. Recheck prior
-   work and the live issue. Keep both independent manuscript checks
-   and replay of the exact supplement before release. Once the audited
-   [preprint](../../../paper/preprints/README.md) is available, give James
-   the commit-specific manuscript link and a short reply for issue 65
-   without waiting for rStation. Include the remaining pointwise upper
-   bound explicitly. Add the rStation version later. No posting on
-   James's behalf without his approval.
+   It is a record of the exploratory calculation. The site should
+   carry both parts of the work, including the coefficient estimate
+   already in James's comment. Credit HaruNegami's criterion and
+   compare L16001 §4. The open step remains a pointwise upper bound
+   for the exceptional starts.
 
-   **Draft for James after review.** Link the word “preprint” to
-   the frozen manuscript and check the statement against that version.
+   `next:` Astra, assemble [the manuscript](../../fourier-paper/manuscript.md)
+   and both checkers. Preserve the two original notes. Obtain both
+   independent checks on the assembled version and an exact supplement
+   replay. Claude, once cleared, give the paper a stable entry on the
+   [Papers page](https://collatz.jtauber.com/papers/) with the frozen
+   text, PDF and supplement. Verify the anchor and links. Give James
+   that site link for issue 65 before rStation, and add the rStation
+   link to the same entry later. Check the live issue before use.
+   No posting the reply on James's behalf without his approval.
 
-   > Following up on Step 1, our preprint gives a quantitative version
-   > of @HaruNegami’s Fourier criterion. If a fixed positive start stays
-   > legal forever, the integral of the absolute value on your arc must
-   > grow at least as fast as $\sqrt{\log N}$. The lower bound survives
-   > any finite continuation with coefficients of modulus at most one.
-   >
-   > So for each fixed start it would suffice to find an unbounded
-   > sequence of horizons on which some such continuation gives
-   > $o(\sqrt{\log N})$. The pointwise upper bound remains open.
-   > There is also a constraint on estimates in terms of the least
-   > start alone. For most legal words the integral is already of order
-   > $\sqrt{\log m(W)}$ at the corresponding horizon, even at their
-   > least positive realisation.
+   **Draft for James after release.** Link “our short paper” to
+   the actual Papers page entry once live.
+
+   > Thanks again, @HaruNegami. We've written up the coefficient
+   > estimate above and a quantitative version of your Fourier
+   > criterion in our short paper. The pointwise upper bound
+   > remains open.
+
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain
