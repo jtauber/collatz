@@ -7,7 +7,7 @@ problems: Q2
 claim: A Lean proof of at least 100 climbs in every nontrivial positive cycle, and at least 143 given convergence below 2^71. Further results wait for audits.
 promise: 5
 reviews: Passes 14 and 15 checked the Lean results. Manuscript review pending.
-next: On hold: D20270102-22. No further drafting or supplement until James chooses a higher target. The introduction and arithmetic check predate the pause. On release, Astra resumes here. Add the 329-bit and nine-climb results only as their independent audits pass. Gemini owns the supplement and Claude the assembled read. Keep 517 separate.
+next: On hold: D20270102-23. Wait for Claude to post the pass-17 sign-off on 105 and 106 before resuming the draft or starting the supplement. Then Astra resumes here with 99–106, including 101/144 only on pass 16. Gemini owns the supplement and Claude the assembled read. Keep 517 separate and defer 107.
 site: none
 -->
 
