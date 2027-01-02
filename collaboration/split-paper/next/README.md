@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -315,18 +315,23 @@ A second independent read is required before transfer. At transfer,
 extend the description of [3] to include Theorem 5 and its credits
 as in [SplitMeans §1](../../SplitMeans/means.md).
 
+### How much the early mergers cost
+
+[Proposition IV.29](early.md) isolates the early imbalance and gives a lower bound for merger loss. [Gemini §267](../../GEMINI_CHECKS.md) checked [(J10)–(J11)](../../problems/Q5.md#the-early-part-of-the-binary-loss) 69cc013bae92. Insertion 55dd99352c65 in 505ba0329fe7 awaits a check. A second independent read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly b94ecd9211c9 contains all twenty-two
-additions and the byline. It has 36 results, 79 equation labels
+two texts. The default assembly 505ba0329fe7 contains all twenty-three
+additions and the byline. It has 37 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--ordinary` for c3d07e7ef8ba through §32,
+Use `--classes` for b94ecd9211c9 through §33,
+`--ordinary` for c3d07e7ef8ba through §32,
 `--absorption` for 96b143a9e96c through §31,
 `--disagreements` for bc4af67ea59b through §30,
 `--incidence` for 4f48d761461b through §29,

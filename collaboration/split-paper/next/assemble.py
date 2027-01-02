@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–33 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–34 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--classes", action="store_true",
+                         help="reconstruct the reviewed §33 on distinct continuations")
     earlier.add_argument("--ordinary", action="store_true",
                          help="reconstruct the reviewed §32 on ordinary intervals")
     earlier.add_argument("--absorption", action="store_true",
@@ -101,8 +103,11 @@ def main():
         ("absorption", "c9202c4e39ac", "absorption", "c55f23e04da5", "96b143a9e96c", 250),
         ("ordinary", "bac408878b75", "ordinary", "931ce15a6cee", "c3d07e7ef8ba", 250),
         ("continuations", "8a172bf7f49a", "classes", "f28146d925bc", "b94ecd9211c9", 250),
+        ("Q5", "69cc013bae92", "early", "55dd99352c65", "505ba0329fe7", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "early"
+        chain.pop()
         assert chain[-1][2] == "classes"
         chain.pop()
         assert chain[-1][2] == "ordinary"
@@ -140,7 +145,9 @@ def main():
     for number, (note, reviewed, section, added, assembled, ref_count) in enumerate(chain, 12):
         if note == "Q5":
             source = (HERE.parents[1] / "problems" / "Q5.md").read_bytes()
-            start = source.index(b"## Averages at one height per block")
+            heading = (b"## The early part of the binary loss" if section == "early"
+                       else b"## Averages at one height per block")
+            start = source.index(heading)
             stop = source.index(b"\n## ", start) + 1
             assert digest(source[start:stop]) == reviewed, note
         else:
