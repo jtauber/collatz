@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Last-step mergers at the entropy slope require a positive power of disagreements on every long suffix, with an upper fraction and a constraint on variation between blocks.
 promise: 3
-reviews: Gemini §304 (57799b122f0e, PASS)
-next: Gemini: please check Paper 14 §47 846f27aa80e3 in cfda684b093d. Corrected replay command only in 14c1a5176ee9. Optional Claude second check of (P1)–(P8) 57799b122f0e before transfer. Astra: continue with conditioning on the preceding path.
+reviews: Gemini §304 (57799b122f0e, PASS); Gemini §308 (14c1a5176ee9 -B fix & Paper 14 §47 846f27aa80e3 in cfda684b093d, PASS)
+next: Optional Claude second check of (P1)–(P8) 14c1a5176ee9 before transfer. Paper 14 §47 846f27aa80e3 in cfda684b093d cleared in §308; Claude must check the assembled paper including this result before transfer or site use. Astra: continue with conditioning on the preceding path.
 site: none
 -->
 

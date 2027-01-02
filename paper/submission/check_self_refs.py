@@ -95,16 +95,27 @@ def ref_format(text):
         return [("FAIL", h + 1, "no entries of the form '[n] …' under the References heading")]
     if nums != list(range(1, len(nums) + 1)):
         return [("FAIL", h + 1, f"reference entries are not numbered 1..{len(nums)} in order (fix_ref_list.py renumbers by first citation)")]
-    body = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`", " ", "\n".join(lines[:h]), flags=re.S)
-    cited = {int(x) for x in re.findall(r"\[(\d+)(?:,[^\]\[]*)?\](?!\()", body)}
-    if cited - set(nums):
-        out.append(("FAIL", h + 1, f"the text cites {sorted(cited - set(nums))[:6]}, which the reference list does not have"))
+    body_lines = "\n".join(lines[:h])
+    body = re.sub(r"```.*?```|\$\$.*?\$\$|\$[^$\n]*\$|`[^`\n]*`",
+                  lambda m: "\n" * m.group(0).count("\n"), body_lines, flags=re.S)
+    body_no_links = re.sub(r"!?\[[^\]\n]*\]\([^)\n]*\)", "", body)
+    valid_num = re.compile(r"^\d+(?:\s*[,–-]\s*\d+)*(?:[,;:\s].*)?$")
+    for ln, line in enumerate(body_no_links.splitlines(), 1):
+        for m in re.finditer(r"\[([^\]\[\n]+)\]", line):
+            inner = m.group(1).strip()
+            if not valid_num.match(inner):
+                out.append(("FAIL", ln,
+                            f"non-numeric bracketed text '[{inner}]' outside math/code/links "
+                            f"(unresolved citation? use a numbered reference [n])"))
+    cited = {int(x) for x in re.findall(r"\[(\d+)(?:,[^\]\[]*)?\](?!\()", body_no_links)}
     grouped: set[int] = set()  # the later numbers of [8, 9, 10] and the ranges of [12–15]: cited, but not checked above
-    for g in re.findall(r"\[(\d+(?:\s*[,–-]\s*\d+)+)(?:,[^\]\[]*)?\](?!\()", body):
+    for g in re.findall(r"\[(\d+(?:\s*[,–-]\s*\d+)+)(?:,[^\]\[]*)?\](?!\()", body_no_links):
         for part in re.split(r"\s*,\s*", g):
             lo, _, hi = re.sub(r"\s*[–-]\s*", "-", part).partition("-")
             if int(hi or lo) - int(lo) <= 50:
                 grouped.update(range(int(lo), int(hi or lo) + 1))
+    if (cited | grouped) - set(nums):
+        out.append(("FAIL", h + 1, f"the text cites {sorted((cited | grouped) - set(nums))[:6]}, which the reference list does not have"))
     if set(nums) - cited - grouped:
         out.append(("warn", h + 1, f"never cited in the text: {sorted(set(nums) - cited - grouped)}"))
     return out

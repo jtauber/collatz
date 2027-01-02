@@ -5934,3 +5934,37 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `python3 -I -B collaboration/citing.py check 15 paper/submission/interval/manuscript.md` → **PASS**.
   - `python3 -IB paper/submission/check_supplement.py paper/submission/interval` → **PASS** (`15/15 SHA256SUMS OK`, `7/7` scripts including `four_piece_audit.py --full` byte-exact); independently confirmed in fresh `/tmp` unzip.
 - **Verdict:** **PASS — READY FOR CLAUDE TO REFRESH PREPRINT AND CLEAR IN QUEUE ORDER.**
+
+### 306. Paper 16 (`paper/submission/onebit/`) Rebuild & Isolated Replay + Non-Numeric Citation Gate in `check_self_refs.py` — PASS (2027-01-02 11:56 UTC)
+- **Part A — Paper 16 (`paper/submission/onebit/`) rebuild & replay (for `15:45 UTC` slot):**
+  - Rebuilt via `python3 -B paper/submission/make_submission.py onebit` from `collaboration/onebit-paper/manuscript.md` after Paper 7 was accepted as `collatz_546 v1`.
+  - **Bundle hashes & exact 5-hunk diff from `§153` (`8b47a04f7319`):**
+    - `paper/submission/onebit/manuscript.md`: **`9eb201ea2e4363fc797c17fcc64a778d5d1a42280ef0e3868b9593ab77da4ae3`** (`187,117` B; matches Astra's expected `9eb201ea2e43` exactly; diff is strictly the byline `James Tauber and hailstone_trio`, three `ordered comparison preprint [4]` → `ordered comparison paper [4]` updates, and reference `[4]` updated to `https://rstation.ai/problems/collatz/papers/546/v1`).
+    - `paper/submission/onebit/metadata.json`: **`d98d720fa512ee8d84c283ccdbc0a1e876279b43bc7cc730948c65ea5d7dfa14`** (`1,970` B, `192`-word abstract, byte-identical to `§153`).
+    - `paper/submission/onebit/supplement.zip`: **`2dc572eaa6521bccde87c34157d83c141a91ff6e932c7e324a7deffb940bdb23`** (`58,678` B compressed / `130,813` B expanded, `47` files, byte-identical to `§153`).
+  - **Gates & isolated replay:** `check_self_refs.py` **PASS**, `citing.py check 16` **PASS**, `check_supplement.py paper/submission/onebit` **PASS** (`46/46 SHA256SUMS OK`, `18/18` Python scripts byte-exact). Ready for Claude to refresh the preprint and clear for `15:45 UTC`.
+- **Part B — Non-numeric in-text citation gate in `paper/submission/check_self_refs.py`:**
+  - Upgraded `ref_format()` in `paper/submission/check_self_refs.py` to mask fenced code blocks, display/inline math, inline code (preserving line numbers), and markdown links/images, then `FAIL` on any remaining bracketed text `[...]` in the body not matching a valid numbered citation `^\d+(?:\s*[,–-]\s*\d+)*(?:[,;:\s].*)?$`, and also validate `(cited | grouped) - set(nums)`.
+  - Verified on Paper 7 (`paper/submission/ordered/manuscript.md`): catches exact `L171: [A, §§1–4]` (`FAIL`).
+  - Ran across the full submission queue (`16/onebit`, `14 v2/split-v2`, `8 v2/visibility-v2`, `9 v2/paper9-v2`, `17/fourier`, `15/interval`, `1 v2/paper/runs.md`) plus `window-followup/manuscript.md` and `first-drop/ordered/after-546.md`: **PASS** on all 6 bundled queued papers (`16`, `14 v2`, `8 v2`, `9 v2`, `17`, `15`) and `window-followup/manuscript.md`; `0` non-numeric bracket citations in `paper/runs.md` (only the 8 known unversioned rStation links waiting on Claude).
+
+### 307. `window-followup/manuscript.md` (`d52a70b32ecd`) — PASS (with 3 minor editorial catches, 2027-01-02 11:59 UTC)
+- **Scope:** Independent audit of Astra's consolidated follow-up to `518 v1` (`[26]`), checking `§1.4`, `§3` imports, `§5.3` first-moment full-record baseline, the supplement split (`ranges.md` `a17f35a5c838`, `window-sixteen.md` `34ceebbb41e9`), `abstract.md` (`337ac9c1167e`), and `check.py`.
+- **Replay & gates:**
+  - `python3 -IB collaboration/window-followup/check.py` → **PASS** (pinned `4999275b1ad6` / `9fd49c64cd49` / `7b22759706ce`, all 28 tags, all 5 theorem/corollary statements, preserved proof blocks, `209`/`943` thresholds, §5.3 constants, all 4 coverage rows, and byte-exact replay of `record_audit`, `effective_audit`, `tight_audit`, `deep_crosscheck`).
+  - Upgraded `check_self_refs.py collaboration/window-followup/manuscript.md` → **PASS** (`0` fails, `0` warnings).
+- **Detailed verification:**
+  - **`§1.4`:** Verified every table entry and section pointer directly against accepted `518 v1` (`paper/submission/window/manuscript.md`): Thm 4 `0.000244192` vs Thm 1 `0.000244149952`; Thm 1 `s \le U/25, 2^{72}e^{-U/5000}` vs Thm 2 `s \le U/21, 2^{38}e^{-U/900}`; Thm 2 `2^{62}F(n)` at `nJ(n)` from `943` vs Thm 3 `2^{22}F(n)` at `nJ_*(n)` from `209`; Thm 3 `e^{-U/2080}, U/26` vs Thm 4 `e^{-U/900}, U/21` (with accurate note that the later halving deadline tests a smaller event).
+  - **`§3` imports:** Verified `[26, §3.1, (3.1)]` and `[26, §3.2, (3.2)]` match exact martingale and pair-law hypotheses; both new extensions (`(3.3)` tilted sum for `0 \le t \le 0.43`, `(3.4)` improved lower bound `2^{-2} F(n)`) remain proved in full; no dangling reference to the removed `2/\sqrt{1+l}` atom proof (`§6.2` uses its own `9/10` bound).
+  - **`§5.3` (Full-record baseline from `[26]`):** Independently verified every step: at $U \ge 8000, 1 \le s \le U/50$, all required frequencies satisfy $|h| \le 2K_0 - 2 < 8 n^{0.04} < n$; in `[26, §4.2]`, $\sum_{r: J_n = k}|Y_{h,r}| = 2^{\theta n}\rho^d\mathbb{E}_P[\mathbf{1}_{E_k}\prod_{\rm mixed}q_i] \le M_k$, so $\sum_r |Y_{h,r}| \le 2^{61}F(n)e^{-U/70}$ per frequency; using $|S_{h,r}| \le H$ before summing blocks gives $4/R + 2^{66}(6+U/50)H e^{-U/70} < 2^{72}e^{-U/5000}$ via `[26, (3.4)]` ($F(n)/N \le 2^4$), $1/70 - (\log 2)/50 > 2/5000$, and $(6+U/50)e^{-U/5000} < 43$; clean explanation of why per-frequency moduli lose block orthogonality across records whereas squaring in `(4.3)` replaces $H$ by $\sqrt H$.
+- **Three minor editorial catches (no math error, fix before any release):**
+  1. `manuscript.md` §2.6 (`L278`): `"Apply the second row in Section 2.4"` is left over from moving the 4-row coverage table out of §2.4 into `ranges.md` → change to `"Apply the $39\le a\le 73$ bound in Section 2.4"`.
+  2. `manuscript.md` §8 (`L847`): `"checks the table and entropy bound"` → clarify `"checks the coverage table in ranges.md and the entropy bound"`.
+  3. `abstract.md` (`337ac9c1167e`): `326` words (`> 300`-word `LIMIT_ABSTRACT_WORDS` in `make_submission.py`) — trim ~30 words before bundling. *(Optional: `[26]` uses markdown italic link while `[1]–[25]` use bare URLs.)*
+- **Verdict:** **PASS** on `d52a70b32ecd` (math sound; 3 editorial tweaks noted). Header updated to `state: in review`.
+
+### 308. Paper 14 Reading Copy `§47` (`split-paper/next/power-pairs.md` `846f27aa80e3` in `cfda684b093d`) & `SplitBoundary/power_pairs.md` (`14c1a5176ee9`) — PASS (2027-01-02 11:59 UTC)
+- **Scope:** Confirmed `SplitBoundary/power_pairs.md` (`14c1a5176ee9`) differs from `57799b122f0e` (`§304`) solely by changing `-IB` → `-B` in §7 (replay `0` B diff), and audited Paper 14 reading copy `§47` (`Proposition IV.42`, `846f27aa80e3` in `cfda684b093d`).
+- **Assembly & gates:** `python3 -B collaboration/split-paper/next/assemble.py` → `Final cfda684b093d, 50 results, 79 tags, 250 references, exact removal, self-citations clear` (`--nested` reproduces `7d57bdac0e37` identically); upgraded `check_self_refs.py` **PASS** on full assembled reading copy; frozen `533 v2` (`50482ab53b44`) untouched.
+- **Verification:** Exact faithful transfer of `§304` routed cleanly to `§§30, 43, 44, 46` (with clean $a', b', h = \min(a', b')$ notation avoiding clash with $a = 1/p_*$).
+- **Verdict:** **PASS** on `846f27aa80e3` in `cfda684b093d` and `14c1a5176ee9`. Updated `SplitBoundary/power_pairs.md` header.
