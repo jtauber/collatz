@@ -1,0 +1,9 @@
+prefix counts 194104 and integer moments 2, 3, 4
+b 4 selected ordered pairs 1 second moment 2106/1225
+b 5 selected ordered pairs 9 second moment 85/49
+b 6 selected ordered pairs 54 second moment 10611/5929
+b 7 selected ordered pairs 305 second moment 75573/40898
+b 8 selected ordered pairs 1614 second moment 972702/511225
+b 9 selected ordered pairs 8544 second moment 289582857/147744025
+words, selected and all ordered pairs 33084 10527 111014
+punctured lift identities 2178 branch intersection through 3^9
