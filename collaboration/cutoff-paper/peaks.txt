@@ -1,10 +1,13 @@
-x= 1.2930  r=0.19172061  rb=0.28465153  U=0.75855531
+x=  1.327  r=0.18220698  rb=0.27498805  U=0.75010141
 x= 0.5506  r=0.48350970  rb=0.50000207  U=0.84252707
-x=-0.5327  r=1.16508480  rb=0.73678191  U=0.75854572
+x= -0.595  r=1.21129131  rb=0.74650830  U=0.75144972
+x=   1.33  r=0.18138329  rb=0.27413967  U=0.74933563
+x=  -0.61  r=1.22250609  rb=0.74879243  U=0.74973661
 Rational comparisons passed. Decimal displays rounded for orientation.
 Numerical peak 0.483505940  value 0.842527072
 gap 2.618033989   r 0.296803600   oscillation factor 1.031015505
 gap 5.828427125   r 0.195952714   oscillation factor 1.105540229
-gap 6.077922078   r 0.191699902   oscillation factor 1.110725429
+gap 6.666666667   r 0.182631652   oscillation factor 1.122629904
 gap 9.000000000   r 0.155968599   oscillation factor 1.165780735
 Nearest-integer records through 1024: 2/1 3/2 8/5 19/12 65/41 84/53 485/306 1054/665
+Gap and height regression passed, including 4 unequal adjacent digits.

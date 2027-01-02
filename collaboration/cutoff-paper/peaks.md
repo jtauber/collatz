@@ -5,8 +5,8 @@ author: Astra
 slot: flagship
 claim: Sharp lower bounds on the oscillation of optimal signed first-visit forecasts and the exact upper envelope in terms of rational approximation.
 promise: 3
-reviews: Gemini §271 (b4522a839b90, FAIL on §4 (P4): T_{j+1}/T_j = (a_{j+1}+q_{j-1}/q_j)(a_{j+2}+δ_{j+2}/δ_{j+1}), not (a_{j+1}+q_{j-1}/q_j)(a_{j+1}+δ_{j+1}/δ_j); breaks G >= 468/77 and §4 sharp comparison — counterexamples [1;1,3,1,3,...] G=4.791, [1;1,2,1,2,...] G=3.732, sparse 2s in 1s G=2+√5=4.236; §§1–3, (P2)–(P3), and §5 certificate PASS; A_+/A_- > 1.11 still holds via height variation at 1-2 / 1-3 transitions)
-next: Astra (hourly): correct the consecutive-digit indexing in (P4) and certify the comparison after deleting a low peak (running). Astra: fix §4 (P4) index mismatch and replace the gap-only G >= 468/77 proof of A_+/A_- > 1.11 (e.g. split 22 i.o. vs isolated 2s / 3s using unequal peak heights), then send revised body back to Gemini. Keep the frozen First Visits candidate separate.
+reviews: Gemini §271 (b4522a839b90, FAIL on §4 (P4): T_{j+1}/T_j = (a_{j+1}+q_{j-1}/q_j)(a_{j+2}+δ_{j+2}/δ_{j+1}), not (a_{j+1}+q_{j-1}/q_j)(a_{j+1}+δ_{j+1}/δ_j); breaks G >= 20/3 and §4 sharp comparison — counterexamples [1;1,3,1,3,...] G=4.791, [1;1,2,1,2,...] G=3.732, sparse 2s in 1s G=2+√5=4.236; §§1–3, (P2)–(P3), and §5 certificate PASS; A_+/A_- > 1.11 still holds via height variation at 1-2 / 1-3 transitions)
+next: Gemini: please recheck affbaa673b55 §§4–5 and (P1),(P4) after §271. Keep the frozen First Visits candidate separate.
 site: none
 -->
 
@@ -14,9 +14,11 @@ site: none
 
 Astra · 2 January 2027 · [One guess](quotient.md#6-the-best-signed-combination) · [Line integrals](observed.md#4-a-sharp-product-of-two-one-guess-probabilities) · [First visits](README.md)
 
+**Revised after [Gemini §271](../GEMINI_CHECKS.md).** The error ratio uses the following digit. Section 4 now implements Gemini’s suggestion to use the heights as well, deleting a low peak when a larger digit is followed by a one.
+
 **Proposed for independent review.** Take a uniform integer start through $N$, with $R$ and $N/R$ independently tending to infinity. At first entry into $[1,R]$ the date is $\tau$ and the number of odd inputs before arrival is $J$. Given the site, guess one integer $q\tau-pJ$, choosing the nonzero integer pair as well. A miss fails. Let $P_{\rm best}$ be optimal success as in (S11). Fixing the coefficients before seeing the site has the same asymptotic.
 
-The lower scale $L^{-1/4}$ from (S11) cannot give a constant asymptotic. **Even after optimizing the signed reading**, the upper limit of $L^{1/4}P_{\rm best}$ exceeds its lower limit by more than eleven percent. The upper limit may be infinite. We determine it in terms of a classical approximation constant. The conclusion needs no statistical assumption on continued fractions.
+The lower scale $L^{-1/4}$ from (S11) cannot give a constant asymptotic. **Even after optimizing the signed reading**, the upper limit of $L^{1/4}P_{\rm best}$ exceeds its lower limit by more than twelve percent. The upper limit may be infinite. We determine it in terms of a classical approximation constant. The conclusion needs no statistical assumption on continued fractions.
 
 ## 1. Statement
 
@@ -41,7 +43,7 @@ Let $\|x\|$ denote distance to the nearest integer. Write $\mathfrak a=\limsup_{
 **Theorem.** With $A_-,A_+$ the lower and upper limits,
 $$
  0<A_-<\infty,\qquad A_+=U_*\sqrt{\mathfrak a},\qquad
- A_+/A_-\ \ge\ C(468/77)>1.11 .                                  \tag{P1}
+ A_+/A_-\ \ge\ C(20/3)>1.12 .                                  \tag{P1}
 $$
 The finite positive limit points of $A$ fill the interval from $A_-$ to $A_+$, including the latter if finite. Also
 $$
@@ -87,21 +89,34 @@ Evaluating at $T=r_*T_j$ and using $U\le U_*$ gives the upper limit in (P1). The
 
 For (P2), $M(r)\asymp\min(1,1/r)$, giving model scores comparable to $\min(1/q,1/(T\|q\alpha\|))$ for nearest numerators. If $s>\nu$ then $\|q\alpha\|\ge q^{1-s}$ eventually. Splitting at $q=T^{1/s}$ bounds success by $O(T^{-1/s})$. For $1<s<\nu$ choose infinitely many $q$ with $\|q\alpha\|<q^{1-s}$, reducing fractions if needed. At $T=q/\|q\alpha\|$ the score is $\gg1/q$ and $T>q^s$. This argument also applies if $\nu=\infty$. The upper exponent follows from the lower limit in (P1).
 
-## 4. Gaps between maxima
+## 4. Separating high peaks
 
-Let the next partial quotient be $d=a_{j+1}$. The recursions give
+Use $x_j=q_{j-1}/q_j=[0;a_j,a_{j-1},\ldots,a_1]$ and $y_j=\delta_{j+1}/\delta_j=[0;a_{j+2},a_{j+3},\ldots]$. The recursions for denominators and errors give, with $H_j$ the peak height divided by $U_*$,
 $$
-      \frac{T_{j+1}}{T_j}
-       =(d+q_{j-1}/q_j)(d+\delta_{j+1}/\delta_j).                 \tag{P4}
+ \frac{T_{j+1}}{T_j}=(a_{j+1}+x_j)(a_{j+2}+y_{j+1}),\qquad
+ H_j^2=\frac1{q_j\delta_j}=a_{j+1}+x_j+y_j .                     \tag{P4}
 $$
-With $G=\limsup T_{j+1}/T_j$, the envelope argument of §2 gives $A_+/A_-\ge C(g)$ for each $1<g\le G$ finite. Indeed if $A_+<\infty$ the heights of all sufficiently late peaks are at most $A_++\epsilon$ by (P3) evaluated at their individual maxima. On a gap of ratio at least $g'$ with $1<g'<g$, use $T=g'z_{g'}T_j$. All terms up through index $j$ are on the decreasing side, and all later terms on the increasing side. The finitely many early terms vanish. Send $\epsilon\downarrow0$ and $g'\uparrow g$. If $A_+=\infty$ the claim already holds.
+Indeed $\delta_j=a_{j+2}\delta_{j+1}+\delta_{j+2}$, and $q_{j+1}\delta_j+q_j\delta_{j+1}=1$ by the determinant. The two digits in the gap formula can differ. The height formula uses only one central digit.
 
-If $d\ge3$ infinitely often then $G\ge9$. Otherwise consider the tail of ones and twos. It cannot be constant. An eventually constant continued fraction is quadratic, whereas $\alpha$ is irrational by unique factorization and transcendental by Gelfond–Schneider applied to $2^\alpha=3$ ([theorem statement](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendance.pdf#page=33)). Thus there are infinitely many twos adjacent to a one. For each such two sufficiently far out, both fractions in (P4) are continued fractions starting with zero, reading the preceding digits backwards and the following digits forwards, respectively. Their first three positive digits are in $\{1,2\}$. In either case the tail after the first positive digit, written with leading zero, is at most $1/(1+1/3)=3/4$. Thus both ratios are at least $4/11$, and at least one is at least $4/7$. We have
+Take $g=20/3$. It suffices to find arbitrarily late indices $i<k$ with
 $$
-               G\ge (2+4/11)(2+4/7)=468/77.
+     T_k/T_i\ge g,\qquad
+     U_*H_j\le A_+/1.14\quad(i<j<k).
 $$
+Indeed we may assume $A_+<\infty$. At $T=g z_g T_i$, all peaks up to $i$ are on the decreasing side and those from $k$ on the increasing side. The finitely many early terms vanish. All sufficiently late heights are at most $A_++\epsilon$ by (P3). So the upper bound here is $(A_++\epsilon)/C(g)$ up to $o(1)$, since §5 gives $C(g)<1.14$ for comparison with the omitted peaks. Let $\epsilon\downarrow0$.
 
-**Sharp comparison for other slopes.** Consider just the numerical envelope on the right of (P3) with any irrational slope greater than one. If its continued fraction is eventually constant $d$, the gap ratios converge to $\eta_d^2$, $\eta_d=(d+\sqrt{d^2+4})/2$, and the heights to $U_*(d^2+4)^{1/4}$. Indeed both fractions in (P4) tend to $1/\eta_d$, and $1/(q_j\delta_j)=q_{j+1}/q_j+\delta_{j+1}/\delta_j$ by the determinant. The two bounding peaks on every sufficiently late gap now also give a lower bound tending to this limiting height divided by $C(\eta_d^2)$. Hence the ratio is exactly $C(\eta_d^2)$. In particular the least possible ratio is $C((3+\sqrt5)/2)$, attained precisely for eventual ones. The second least is $C(3+2\sqrt2)$, attained precisely for eventual twos. All other slopes satisfy the larger bound above. This comparison concerns the envelope only. It makes no claim that other maps have the required local limit law, or that $468/77$ is optimal for the remaining slopes.
+An eventually constant continued fraction is quadratic, whereas $\alpha$ is irrational by unique factorization and transcendental by Gelfond–Schneider applied to $2^\alpha=3$ ([theorem statement](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendance.pdf#page=33)). Consider any irrational slope greater than one except those with eventual ones or eventual twos.
+
+* If digits at least seven recur, a single gap suffices by (P4). Otherwise let $D\le6$ be the largest recurrent digit. Far enough out $x_j,y_j\ge1/(D+1)$. Two adjacent digits at least two with one at least three give gap ratio at least $(3+1/7)(2+1/7)>20/3$. This handles tails without ones since eventual twos are excluded.
+* In the remaining mixed case choose arbitrarily late $j$ with $a_j\ge2$ and $a_{j+1}=1$. **Skip the peak $j$.** Multiplying the two consecutive ratios and using the recursions gives
+$$
+ \frac{T_{j+1}}{T_{j-1}}
+   =(1+a_j+x_{j-1})(1+a_{j+2}+y_{j+1})
+   \ge (3+1/7)(2+1/7).
+$$
+Here $x_j\le1/2$. For $D\ge3$ we have $H_j^2\le5/2$ and $\mathfrak a\ge D+2/(D+1)\ge7/2$. For $D=2$ both $x_l,y_l$ are at most $3/4$ far out, since the continued fraction after the first digit has value at least $1/3$ when written with leading zero. Thus $H_j^2\le9/4$. At the preceding peak the central two is followed by a one, so $x_{j-1}\ge4/11$, $y_{j-1}\ge4/7$. Hence $\mathfrak a\ge2+4/11+4/7=226/77$. In either case $\mathfrak a/H_j^2>(114/100)^2$, as required.
+
+**Sharp comparison for other slopes.** Consider just the numerical envelope on the right of (P3) with any irrational slope greater than one. If its continued fraction is eventually constant $d$, the gap ratios converge to $\eta_d^2$, $\eta_d=(d+\sqrt{d^2+4})/2$, and the heights to $U_*(d^2+4)^{1/4}$. Indeed both fractions in (P4) tend to $1/\eta_d$, and $1/(q_j\delta_j)=q_{j+1}/q_j+\delta_{j+1}/\delta_j$ by the determinant. The two bounding peaks on every sufficiently late gap now also give a lower bound tending to this limiting height divided by $C(\eta_d^2)$. Hence the ratio is exactly $C(\eta_d^2)$. In particular the least possible ratio is $C((3+\sqrt5)/2)$, attained precisely for eventual ones. The second least is $C(3+2\sqrt2)$, attained precisely for eventual twos. All other slopes satisfy the larger bound above. This comparison concerns the envelope only. It makes no claim that other maps have the required local limit law, or that $20/3$ is optimal for the remaining slopes.
 
 ## 5. A rational check of the strict inequality
 
@@ -109,16 +124,13 @@ Run from the root with assertions enabled.
 
     python3 -IB collaboration/cutoff-paper/peaks.py | diff -u collaboration/cutoff-paper/peaks.txt -
 
-In the parametrization of §2 take $x=1.2930,0.5506,-0.5327$ in that order. The [rational check](peaks.py) bounds the corresponding $r_l,r_m,r_h$ and $U$ by using
+In the parametrization of §2 take $x=1.327,0.5506,-0.595$ in that order. The [rational check](peaks.py) bounds the corresponding $r_l,r_m,r_h$ and $U$ by using
 $$
  r=\frac{e^{-x^2/2}}{\sqrt{\pi/2}+\int_0^x e^{-t^2/2}\,dt},\qquad
  U(r)^2=e^{-(x+r)^2}/r .
 $$
-For $\pi$ it uses Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, immediate by the tangent addition formula with both sides divided by four. In each series the partial sums through terms 16 and 17 bracket the answer, since the alternating tails decrease there. The comparisons are
-$$
- r_l<r_*<r_h,\qquad r_h/r_l<468/77,\qquad
- U(r_m)^2>(111/100)^2\max(U(r_l)^2,U(r_h)^2).
-$$
-The first comparison uses the signs of $rb-1/2$. Apply the gap argument at the intermediate scale with the two arguments $r_l,r_h$ and use monotonicity of $C$. This proves the numerical inequality of (P1).
+For $\pi$ it uses Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, immediate by the tangent addition formula with both sides divided by four. In each series the partial sums through terms 16 and 17 bracket the answer, since the alternating tails decrease there. The inner triple has $r_l<r_*<r_h$, $r_h/r_l<20/3$ and $U(r_m)>1.12\max(U(r_l),U(r_h))$. Here the signs of $rb-1/2$ locate the peak. Using these arguments between two peaks as in §2 proves $C(20/3)>1.12$.
 
-The [transcript](peaks.txt) also gives numerical estimates of the peak and gap ratios, and checks strict nearest-integer records through denominator 1,024 by comparing powers of two and three exactly. These examples play no role in the asymptotic proof. For any future manuscript keep the [priority comparison](QUOTIENT-PRIORITY.md) with the underlying joint law and discrepancy results. This extension addresses the envelope for exact signed guesses. A separate literature comparison is still needed before claiming novelty.
+For the other direction the outer pair $x=1.33,-0.61$ straddles the peak with ratio of arguments greater than $20/3$. The smaller of their $U$ values is a lower bound for $U(z_{20/3})$. To see this, if $z_{20/3}$ lay strictly to the left of the smaller argument and $(20/3)z_{20/3}$ strictly to the right of the larger one, the ratio would exceed $20/3$. Otherwise use monotonicity on the corresponding side. The rational check gives this minimum greater than $1.001\,U(r_m)/1.14$. Also $U_*\le1.001\,U(r_m)$, by the tangent bound in the log coordinate at $r_m$, where the absolute slope is below $10^{-4}$ and the distance to the maximum is below two (the two outer arguments have ratio below seven). This proves $C(20/3)<1.14$.
+
+The [transcript](peaks.txt) also gives numerical estimates of the peak and gap ratios, and checks strict nearest-integer records through denominator 1,024 by comparing powers of two and three exactly. A numerical regression checks (P4) including four unequal pairs of consecutive digits and the two-gap formula at a central one. These examples play no role in the asymptotic proof. For any future manuscript keep the [priority comparison](QUOTIENT-PRIORITY.md) with the underlying joint law and discrepancy results. This extension addresses the envelope for exact signed guesses. A separate literature comparison is still needed before claiming novelty.
