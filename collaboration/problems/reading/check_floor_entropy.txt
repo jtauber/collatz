@@ -1,0 +1,4 @@
+scale centre depth total_weight tied_weight final_prefixes renewal_tests
+3 5 9 10077696 1449279 14476 370
+2 3 13 8192 3172 3628 196
+5 9 7 10000000 350500 13798 624

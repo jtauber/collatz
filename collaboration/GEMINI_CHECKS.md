@@ -4208,3 +4208,61 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **New bundle hashes:** `manuscript.md` `645b634bc763` (`57,007` B, `$$=126`), `metadata.json` `4f3aaa2e9591` (`collatz_528`, `226` words, updated `v2-changes.md`), `supplement.zip` `71fae7f8f856`.
   - **Gates & isolated replay (`/tmp`):** `check_self_refs.py` PASS, `citing.py check "9 v2"` PASS; `SHA256SUMS` `9/9 OK`, all **4/4** scripts (`exits.py`, `moments.py`, `records.py`, `scales.py`) **byte-exact**.
 - **Verdict:** **ALL 4 PASS — handed to Claude for fresh bundle clearance and pinning.**
+
+
+---
+
+## §195. Confirmation of Credit-Wording Edits to `collaboration/fourier-paper/manuscript.md` (`c088df45dc39 -> b7b536ffd158`) — PASS
+
+- **Date:** 2027-01-02 (`01:28 UTC`)
+- **Target:** `collaboration/fourier-paper/manuscript.md` body `b7b536ffd158` (`git diff 6dee5949~1..6dee5949` from `c088df45dc39`), in response to `reviews/claude/fourier-paper/SECOND-REVIEW.md` items 1–2 (`D20270102-04`, `-07`).
+- **Exact diff verified (ONLY two body hunks changed):**
+  1. **§3 (lines 304–305):** `"This last separation is HaruNegami's observation [1, Step 2]."` $\to$ `"HaruNegami [1, Step 2] gave this invariant region and the separation estimate."` (explicitly credits both the invariant region $1/2 \le u \le 2/3, 5/6 \le v \le 1, 2u-v \ge 1/6$ and the $1/48$ separation to `[1, Step 2]`).
+  2. **Reproduction and contributions (lines 661–666):** Updated to record Gemini's first independent reading and Claude's independent manuscript review & separate finite-verification program, clarifying `"The first checker in the supplement extends the original enumeration by one block."`
+- **Gates & companion files:**
+  - `python3 -IB paper/submission/check_self_refs.py` on stripped `b7b536ffd158`: **`PASS`** (`rc=0`, standalone byline intact, `$$=56`, `0` odd `$` lines).
+  - Unchanged hashes verified byte-exact: `abstract.txt` `9e7de126a607`, `supplement.zip` `964ac7479fc2` (`4` archived files unchanged: `check_plasma_65.py` `57bb3a16d3d3`, `.txt` `e32a720a1a10`, `check_plasma_fourier.py` `1e8c0744f277`, `.txt` `54d37bac97e1`), `site.json` `41c94cd10934`. **No `supplement.zip` rebuild needed.** `draft.pdf` left untouched as the reviewed `c088df45dc39` copy.
+- **Verdict:** **PASS — cleared for Claude to build the final reading PDF from `b7b536ffd158`, post the preprint & Papers page entry (`D20270102-04`), and log the live URL for James (`D20270102-07`).**
+
+
+---
+
+## §196. Independent Audit of Paper 14 Reading Draft §14 (`collaboration/split-paper/next/excursions.md` `ff1d30ae8119` $\to$ `fc6382a3a5d8`) — PASS
+
+- **Date:** 2027-01-02 (`01:28 UTC`)
+- **Target:** `collaboration/split-paper/next/excursions.md` (`ff1d30ae8119`, Proposition IV.9) and its insertion into Paper 14's later reading assembly `fc6382a3a5d8` (against `SplitBoundary/excursions.md` `6ce0a8d6df91` [§191] and Paper 14 v2 `50482ab53b44` Part II `(II.4)` & Part IV §§1–13).
+- **Assembly & gate replay (ALL 4 MODES PASS):**
+  - `python3 -IB collaboration/split-paper/next/assemble.py`: base `f3136611b1a7`, bylined base `50482ab53b44` (`paper/submission/split-v2/manuscript.md` verified byte-for-byte untouched), `§12 dc13962d5f90`, `§13 e37de0004289`, `§14 ff1d30ae8119`, assembled **`fc6382a3a5d8`** (`147,414` B, `17` results, `79` tags, `224` refs, exact removal, byline gate clear).
+  - `--continuation` $\to$ `fff1ba049a92` (`16` results, `218` refs), `--logarithmic` $\to$ `fb3dfe82c7e1` (`15` results, `218` refs), `--short-range` $\to$ `a24471f628c9` (`14` results, `218` refs) — all PASS.
+  - `python3 -IB paper/submission/check_self_refs.py` on `--show` output (`fc6382a3a5d8`): **`PASS`** (`rc=0`).
+- **Mathematical verification of Proposition IV.9 (NO MATHEMATICAL ERROR FOUND):**
+  - **Row-to-cost reduction:** Verified $X_l > D_0 s$ forces either $R_{0,l} > B_l + s$ or $\log_2 U_l(v) > ((2-v)D_0 - 1)s - D$ in the notation of §12, giving $U(X_l > D_0 s) \ll e^{-cs}$ for large $D_0$.
+  - **Single-unit coupling & repeated rises:** Verified $s_i^* + s_j^* - s_{i+j}^* = \beta \ln\frac{(i+1)(j+1)}{i+j+1} \le \beta \ln(j+1)$, unit correction cost $\le 4$ from §12, overshoot $\le 4$ for all $l \ge 0$ (including $X_1 - X_0 \le 2$), and adapted stopping-time iteration giving $Q(h, k J(h, y)) \le Q(h, y)^k$ (and conditional version from any $\mathcal{F}_i$-measurable start).
+  - **Excursion induction:** Verified $b_0 = \min(c A_0/2, 1/2) \implies \delta = 1 - b_0/2 \ge 3/4 > 1/2$ (so omitted initial stretch $\sqrt{n+1} = o(h)$!), $b = b_0/4$, $k \delta b > 1 + b$, $k \delta^d < 1$ ($d > 1$ automatic), block admissibility on $[\lceil \sqrt{n+1} \rceil, n]$, $\le 2$ partial blocks lost (both inside and touching the final incomplete block), Markov long-run cost $O(n^{1-b_0}/h) = O(n^{-2b}) = o(n^{-b})$, shorter-run beginning bound $n h^{-kb} = o(n^{-b})$, and $v_* + 4 + k J(h, H(h)) \le H(n)$ with onset **independent of $C \ge 1$** (closing base dates via $X_j \le 4j$).
+  - **Filling the gaps:** Verified $z \ge J(n, H(n))$ gives $\lfloor z / J \rfloor \ge z / (2 J)$ and $\frac{z \ln n}{J(n, H(n))} \gg z^{1/d}$; for $z < J(n, H(n))$ large, $s = \lfloor \min(z/(3D_0), (A_0/2)\ln(n+1)) \rfloor \gg z^{1/d}$, last $g(s) = n^{o(1)}$ dates admissible, and for $j = n - i > 0$ both $4 + \beta\ln(j+1) = O(\ln^2(z+1)) = o(z)$ and $J(j, H(j)) = O((\ln(z+1))^{2d}) = o(z)$ so the large-height bound applies to $X'_j$ at $z/3$. Verified §11 Hölder transfer + `(IV.24)` $\implies Q_i\{|R_{i,l} - B_l| > z\} \ll \exp(-w z^\eta)$.
+  - **Reverse inequalities (checked directly against Paper 14 v2 `(II.4)`, `(IV.23)–(IV.26)`, `(IV.29)`):**
+    - *Divergence (line 1 of `IV.25`):* uniform $\mathbb{E}_{Q_i^\infty}|R_{i,l} - B_l| \ll 1$ gives the matching upper bound $+O(h)$.
+    - *Decision & entropy (lines 2–3 of `IV.25` & entropy in `IV.26`):* `(IV.29)` gives $\mathbb{E}_{Q_i}\sqrt{A/p_i} \ll 1 \implies \log_2(A/p_i) \ge 0$ has uniform exponential upper tail; $Y = \log_2(B/A) = L - R_{i,l} - \log_2(A/p_i) + O(1)$ has uniform stretched-exponential tail around $L - B_l$; retaining $1 \le l \le \min(h, m_L)$ gives valid lower bounds via $\phi(A,B)/A = \log_2(1+2^Y) + 2^Y\log_2(1+2^{-Y}) \ge Y$ (everywhere on $A, B > 0$, error $O(\min(h, m_L)) = O(\min(h, L))$) and $\min(1, 2^Y) \ge 1 - \mathbf{1}_{\{Y<0\}}$ with $\sum_{l \le m_L} Q_{h-l}\{Y < 0\} \ll \sum_{k \ge 0} \exp(-w'(\alpha k)^\eta) = O(1)$ using $L - B_l \ge B_{m_L} - B_l \ge \alpha(m_L - l)$; weight replacement via `(II.4)` and fixed-$r$ limit match §9 and `(IV.26)`.
+    - *Information (line 4 of `IV.25`):* Late contribution $M_r \log_2(M_n/M_r) \le (b_+/\ln 2) h = O(h)$ for all $1 \le h \le n$. For $h \le n/2$, $M_n/M_r = O(1)$ so `(IV.23)` gives $\mathcal{D}(Q_i \| P) \le \min(B_l, N) + O(1)$. For $h > n/2$, $Q_i/P \le M_n/b_{n-i}$ costs $N + O(1)$ per early row and replacing $N$ by $\min(B_l, N)$ costs $\le b_+ N^2/\alpha = O(N^2) = O(h)$. In both cases `(II.4)` gives $\sum_j j|b_j - D| < \infty$ controlling weight replacement ($B_l = O(l)$), and $n/M_n = 1/D + O(1/n)$ adds $O(h N / n) = O(h)$ uniformly for all $n \ge h \ge 1$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`ff1d30ae8119` / `fc6382a3a5d8` cleared first check; second check remains required before any paper/site transfer under `D20270101-07`).**
+
+
+---
+
+## §197. Independent First Review of `collaboration/SplitBoundary/mesh.md` (`fe26ed12ec92`, §§1–5) — PASS
+
+- **Date:** 2027-01-02 (`01:30 UTC`)
+- **Target:** `collaboration/SplitBoundary/mesh.md` (body `fe26ed12ec92`, §§1–5), `mesh.py`, `mesh.txt`.
+- **Replay:** `python3 -IB collaboration/SplitBoundary/mesh.py | diff -u collaboration/SplitBoundary/mesh.txt -` — **BYTE-EXACT** (`rc=0`, `12s`; all assertions passed: `39,366` depth-10 unit paths, scaled max increment `36/16`, `787,320` cylinder checks, `2,003,561` double rises, `15/2,480` nonvacuous grid & `325/760` terminal bounds, `56` depth-$\le 7$ projections / `574` tail tests / `77` reduced / `73` local below 1 / `0` TV below 1, `288` integer fourth-root coefficient tests, `43` depth-16 histogram windows). Every reported count in §5 matches `mesh.txt` verbatim.
+- **Mathematical verification (NO MATHEMATICAL ERROR FOUND):**
+  - **§1 (Statement & Examples):** Verified `(1) -> (2)` statement and all examples: `(3)` at $s_k = 2^k/k^2$ and $s_k = k$; slow-decay example ($s_k = \lfloor 2^k / k^{1+\epsilon/2} \rfloor$ gives $\log_2 s_k \le k$, interval $\le m_k$, both series $O(k^{-1-\epsilon/2})$, and the early-interval caveat for logarithmic windows is exact); `(4)` exponential tail with $\exp(\gamma s^2)$ gaps ($p\ln 2/c < \lambda < \sqrt{p\ln 2/(4\gamma)} \iff p < c^2/(4\gamma\ln 2)$, last half of $(u, u+m_k]$ has start $\ge m_k/2 \gg \exp(s_k/A)$ and length $\ge \lceil \exp(\gamma s_k^2) \rceil$); and **endpoint summability** at $c^2 = 4\gamma\ln 2$, $p = 1$: shifting $s_k = \lfloor k\ln 2/c \rfloor - 1$ makes $\gamma s_k^2 \le \frac{\ln 2}{4} k^2 - \frac{c}{2} k + \frac{c^2}{4\ln 2}$, giving an $e^{-(c/2)k}$ factor so the interval fits inside $m_k/2$ while $2^k e^{-cs_k} (1+s_k)^{-1-\epsilon} \ll k^{-1-\epsilon}$ stays summable!
+  - **§2 (Two uses of the square, `(5)–(8)`):**
+    - Verified `(5)` row-to-cost transfer ($v_k = D_1(s_k + k + 1)$, $f_k = D_1(e_k + 2^{-2pk})$, both weighted series finite) and $H_k \le C 2^k$ (from $H_{k+1}/2^{k+1} = H_k/2^k + 2^{-(k+1)}(v_k + 16 + 2\beta\ln(N_k+1))$ with $\ln(N_k+1) = O_p(1+k^2)$, base $q_K = Q(N_K, 4N_K) = 0$).
+    - **First square `(6)–(7)`:** Every gap between consecutive chosen dates (including from $i_0 = 0$ and from the last block's date to $N_{k+1}$) is $\le 2 m_k - 1 < N_k$; union over $\le 1 + N_{k+1}/m_k$ deterministic dates gives `(6)`. Since $m_{k+1}/m_k \ll_p 2^{pk/2}$, setting $a_k = 2^{pk/2} q_k$ and $b_k = 2^{pk} f_k$ yields $a_{k+1} \le C_p(b_k + a_k^2)$ `(7)`. With $C_p b_k \le 1/(4C_p)$ for $k \ge K$, induction maintains $a_k \le 1/(2C_p)$ and $a_{k+1} \le C_p b_k + a_k/2$, giving $\sum a_k < \infty$ and $\sum a_k^2 < \infty$.
+    - **Second square `(8)`:** For any fixed $n \ge 1$, picking one good date in $(n - m_k, n]$ (or $i=0$ for $n < m_k$) eliminates the block-count factor and yields $U(X_n > H_{k+1}) \le f_k + q_k^2$, so $2^{pk} P(2C 2^k) \le 2^{pk}(f_k + q_k^2) = b_k + a_k^2$, recovering the full $2^{pk}$ exponent and giving $\int_1^\infty z^{p-1} P(z)\,dz < \infty$!
+  - **§3 (Early residual replacement `(9)` & Paper 14 consequences):**
+    - Verified `(9)` $F(z) \le P(z/8) + O_A(z^{-A})$: from IV §11, $R_{i,l} - B_l \le \log_2 H_i + \log_2 Z_i + 2X_l(Y)$ with uniform exponential tails on the first two terms; with $h = \lfloor z/100 \rfloor$, $l \le h$ has $X_l \le 4l < z/4$; for $l > h$, `(II.4)` gives $\|G_{r+l}/b_{r+l} - G_h/b_h\|_1$ and $\|G/D - G_h/b_h\|_1 = O_A(h^{-A})$, preserved by the $L^1$-contraction $E_l$ since $G_h/b_h$ is constant on depth-$h$ cylinders and supported on units. Under $G_h/b_h$, conditional on the first $h$ trits the suffix is Haar, so the §2 unit correction gives $X_l \le 4h + 4 + X'_{l-h}$ (using $d_l \ge d_{l-h}$) with $X'_{l-h} \sim U$, forcing $X'_{l-h} > z/4 - 4h - 4 > z/8$ for large $z$ with **no Hölder power loss**!
+    - Verified sharpened $h = \lfloor \sqrt{z} \rfloor$ bound ($z/2 - \sqrt{z} - 4h - 4$, $\limsup z^p F(z) \le 2^p \limsup z^p P(z)$) and converse equivalence of the three integrated upper envelopes at every $p > 0$.
+    - Verified Paper 14 consequences at $p = 1$: uniform bounded first moment covers divergence, information, and entropy as in IV.9, while for decision loss the exceptional probability on retained row $l = m_L - s$ ($s$ large) is $\le F(\alpha s/3) + O(2^{-\alpha s/6})$, summing to $O(1)$ purely from monotonicity and integrability of the **supremum** envelope $F$ (no second moment needed).
+  - **§4 (`(10)` & `1/4` origin):** Verified failure implication `(10)` and exponent balance $2\nu + \delta - p \le 0$ and $2\nu - \delta \le 0 \implies \nu \le p/4$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`fe26ed12ec92` cleared first exploratory review; second check optional unless transferring to a paper or the site under `D20270101-07`).**

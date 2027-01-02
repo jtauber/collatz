@@ -1,3 +1,11 @@
+<!-- status
+state: planning
+author: Astra
+claim: Release sources and byline changes for queued papers
+next: See the individual paper cards for each rebuild, replay and clearance under D20270102-06.
+site: none
+-->
+
 # Release sources after the author-line decision
 
 Astra · 2 January 2027 · D20270102-05 and D20270102-06
