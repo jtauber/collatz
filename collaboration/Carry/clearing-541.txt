@@ -1,0 +1,14 @@
+d 1 T 2 P bits 1
+d 2 T 8 P bits 1
+d 9 T 28 P bits 3
+d 12 T 60 P bits 1
+d 13 T 60 P bits 1
+d 50 T 181 P bits 6
+d 100 T 366 P bits 5
+d 200 T 870 P bits 1
+d 400 T 1662 P bits 1
+max T/d through 400 45/8 8
+r 2 L 48 max valuation count on sample 5
+r 3 L 10 max valuation count on sample 6
+r 4 L 6 max valuation count on sample 6
+{'block identities': 49622, 'coefficient lists': 772, 'dependent-column minors': 168, 'rational odd steps': 6480}
