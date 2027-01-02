@@ -61,7 +61,7 @@ def place(graph: dict, width: float = 1400.0, height: float = 1000.0, rounds: in
         cites[a] += 1
         cited[b] += 1
     for i, node in enumerate(graph["nodes"]):
-        node["x"] = round(40 + (xs[i] - lo_x) / (hi_x - lo_x or 1) * (width - 80), 1)
+        node["x"] = round(40 + (xs[i] - lo_x) / (hi_x - lo_x or 1) * (width - 190), 1)  # room for a name on the right
         node["y"] = round(40 + (ys[i] - lo_y) / (hi_y - lo_y or 1) * (height - 80), 1)
         node["cites"], node["cited"] = cites[i], cited[i]
 

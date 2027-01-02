@@ -31,6 +31,8 @@ shows in pink). Beyond Markdown, a page can contain
     {{widget: name}}      a "try a number" box, run by pantry/learn.js: trajectory
                           (the 3n + 1 rule) or shortcut (the shortcut map, with parities)
     {{papers: name}}      the papers listed in data/name.json
+    {{citations: name}}   the citation graph in data/name.json (written by citegraph.py),
+                          drawn by pantry/citations.js, with its most cited works in a table
     {{proofs: name}}      the Lean theorems listed in data/name.json, as a table; its
                           headline bounds must match the last row of charts/race.json
     {{theorems: name}}    the original theorems listed in data/name.json, as a table: the
@@ -105,7 +107,7 @@ ryland = Ryland(__file__, url_root=URL_ROOT, markdown_extensions=["fenced_code",
 STASH_OPEN, STASH_CLOSE = "\u27e6", "\u27e7"  # ⟦ ⟧ survive Markdown untouched
 DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 INLINE = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<!\\)\$")
-DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs|results|theorems):\s*([\w-]+)\s*\}\}(?:</p>)?")
+DIRECTIVE = re.compile(r"(?:<p>)?\{\{\s*(diagram|derivation|outline|chart|history|widget|papers|proofs|results|theorems|citations):\s*([\w-]+)\s*\}\}(?:</p>)?")
 
 
 # --- maths ------------------------------------------------------------------------
@@ -539,10 +541,67 @@ def widget(name: str) -> str:
             f'<noscript><p class="fine">This box needs JavaScript.</p></noscript></form>')
 
 
+CITE_ORDER = ["ours", "rstation", "ai", "preprint", "journal", "other"]
+CITE_KINDS = ["Our papers", "Other work on rStation", "AI-written work elsewhere", "Preprints",
+              "Refereed journals and books", "Software, data and web pages"]
+
+
+def citations(name: str) -> str:
+    """The citation graph in data/name.json (written by citegraph.py, which also places the marks),
+    drawn by pantry/citations.js, with its counts in a sentence and the most cited works in a table.
+    Titles and addresses come from other people's reference lists, so every one is escaped, and an
+    address becomes a link only when it is ours, rStation's, arXiv's or a DOI, or when one of our
+    own papers cites it."""
+    path = DATA_DIR / f"{name}.json"
+    try:
+        graph = json.loads(path.read_text(encoding="utf-8"))
+        nodes, edges = graph["nodes"], graph["edges"]
+        at = {n["id"]: i for i, n in enumerate(nodes)}
+        chosen = {b for a, b in edges if re.match(r"P\d", a)}
+
+        def link(n: dict) -> str:
+            url = n.get("url", "")
+            if re.match(r"P\d", n["id"]) and url.startswith("/"):
+                return url
+            known = n["id"].startswith(("R", "arxiv:", "doi:")) or n["id"] in chosen
+            return url if known and url.startswith("https://") else ""
+
+        packed = {"n": [[n["id"], CITE_ORDER.index(n["kind"]), n.get("label", ""), n.get("title", ""), n.get("author", ""),
+                         link(n), n["x"], n["y"], n["cites"], n["cited"]] for n in nodes],
+                  "e": [[at[a], at[b]] for a, b in edges]}
+    except (OSError, KeyError, ValueError) as error:
+        raise SystemExit(f"{path.name}: {error!r}")
+    blob = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    read = sum(1 for n in nodes if n["cites"])
+    mine = sum(1 for n in nodes if re.match(r"P\d", n["id"]))
+    rows = []
+    for n in sorted(nodes, key=lambda n: -n["cited"])[:30]:
+        text = html.escape(n.get("title") or n.get("label", ""))
+        url = link(n)
+        if url.startswith("/"):
+            url = ".." + url
+        work = f'<a href="{html.escape(url)}">{text}</a>' if url else text
+        who = html.escape(n["author"]) + ". " if n.get("author") else ""
+        rows.append(f'<tr><td>{who}{work}</td><td>{CITE_KINDS[CITE_ORDER.index(n["kind"])]}</td><td class="num">{n["cited"]}</td></tr>')
+    return (f'<figure class="cites"><div class="cites-legend"></div>'
+            f'<div class="cites-stage"><svg viewBox="0 0 1400 1000" role="img" aria-label="A network of {len(nodes):,} works joined by '
+            f'{len(edges):,} citations. The table under the drawing lists the most cited."></svg><div class="cites-tip"></div></div>'
+            f'<figcaption class="cites-hint">Point at a work to see what it cites (solid lines) and what cites it (dashed lines), and select '
+            f'it to keep it. The buttons zoom, as does a pinch, and a drag moves a zoomed drawing. Zooming in shows more names.</figcaption>'
+            f'<div class="cites-panel" aria-live="polite">Select a work to list what it cites and what cites it.</div>'
+            f'<script type="application/json">{blob}</script>'
+            f'<noscript><p class="fine">The drawing needs JavaScript. The table below lists the most cited works.</p></noscript></figure>'
+            f'<p class="cites-count">The drawing has {len(nodes):,} works and {len(edges):,} citations. It holds the reference lists of '
+            f'{read} of them: our {mine} papers and {read - mine} others on rStation. The other {len(nodes) - read:,} works are here only '
+            f'because one of those cites them.</p>'
+            f'<details class="cites-table"><summary>The 30 most cited works, as a table</summary><table><thead><tr><th>Work</th>'
+            f'<th>Kind</th><th class="num">Cited here by</th></tr></thead><tbody>{"".join(rows)}</tbody></table></details>')
+
+
 INPUTS = {"diagram": (DIAGRAMS_DIR, ".svgn"), "derivation": (DERIVATIONS_DIR, ".txt"), "outline": (OUTLINES_DIR, ".txt"),
           "chart": (CHARTS_DIR, ".json"), "history": (CHARTS_DIR, ".json"), "widget": (PANTRY_DIR, ".js"),
           "papers": (DATA_DIR, ".json"), "proofs": (DATA_DIR, ".json"), "results": (DATA_DIR, ".json"),
-          "theorems": (DATA_DIR, ".json")}
+          "theorems": (DATA_DIR, ".json"), "citations": (DATA_DIR, ".json")}
 
 
 def directives(ryland: Ryland, context: dict) -> dict:
@@ -558,11 +617,12 @@ def directives(ryland: Ryland, context: dict) -> dict:
         if kind == "theorems":  # its review status and Lean names come from these two
             inputs.extend([DATA_DIR / "papers.json", DATA_DIR / "results.json"])
         return {"diagram": diagram, "derivation": derivation, "outline": outline, "chart": chart, "history": history,
-                "widget": widget, "papers": papers, "proofs": proofs, "results": results, "theorems": theorems}[kind](name)
+                "widget": widget, "papers": papers, "proofs": proofs, "results": results, "theorems": theorems, "citations": citations}[kind](name)
 
     content = DIRECTIVE.sub(expand, context["content"])
     return {**context, "content": content, "inputs": inputs,
-            "needs_player": "derivation" in uses, "needs_chart": "chart" in uses, "needs_learn": "widget" in uses}
+            "needs_player": "derivation" in uses, "needs_chart": "chart" in uses, "needs_learn": "widget" in uses,
+            "needs_cites": "citations" in uses}
 
 
 # --- last updated ------------------------------------------------------------------
@@ -702,6 +762,8 @@ def main() -> None:
     ryland.add_hash("player.js")
     ryland.write_output("charts.js", (PANTRY_DIR / "charts.js").read_text(encoding="utf-8"))
     ryland.add_hash("charts.js")
+    ryland.write_output("citations.js", (PANTRY_DIR / "citations.js").read_text(encoding="utf-8"))
+    ryland.add_hash("citations.js")
     ryland.copy_to_output(PANTRY_DIR / "card.png")
     for pdf in sorted(PREPRINTS_DIR.glob("*.pdf")):
         ryland.copy_to_output(pdf, f"preprints/{pdf.name}")

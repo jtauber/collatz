@@ -76,11 +76,13 @@ def entries(text: str) -> list[str]:
     refs = text[heads[-1].end():]
     stop = re.search(r"^#{1,4} ", refs, re.M)
     refs = refs[:stop.start()] if stop else refs
-    parts = re.split(r"\n(?=\s*(?:[-*]\s+)?(?:\[\^?[\w.+-]{1,24}\]:?|\d{1,3}[.)])\s)|\n\s*\n", "\n" + refs)
-    return [re.sub(r"\s+", " ", p).strip() for p in parts if len(p.strip()) > 25]
+    parts = re.split(r"\n(?=\s*(?:[-*]\s+)?(?:\[\^?[\w.+-]{1,24}\]:?|\d{1,3}[.)])\s)|\n(?=\s*[-*]\s+\S)|\n\s*\n", "\n" + refs)
+    parts = [re.sub(r"\s+", " ", p).strip() for p in parts if len(p.strip()) > 25]
+    # an entry names a link, a year or an identifier; a sentence that introduces the list does not
+    return [p for p in parts if re.search(r"https?://|\b(1[89]\d\d|20\d\d)\b|arXiv|doi|collatz_\d", p, re.I)]
 
 
-MARK = r"^\s*(?:[-*]\s+)?(?:\[\^?[\w.+-]{1,24}\]:?|\d{1,3}[.)])\s*"
+MARK = r"^\s*(?:[-*]\s+)?(?:(?:\[\^?[\w.+-]{1,24}\]:?|\d{1,3}[.)])\s+)?"
 VENUE = re.compile(r"^(arXiv|https?:|doi\b|rStation|Journal|J\.|Acta|Annals|Ann\.|Proc|Trans|Bull|Math\.|Mathematics of|Mathematika|Séminaire|"
                    r"Discrete|The American|The Journal|Boletín|Automated Deduction|Forum|Duke|Invent|Compos|Adv|Comm|Pacific|Israel|"
                    r"Experiment|Integers|Nonlinearity|SIAM|Electron|Probab|Stoch|Preprint|Zenodo|Lecture Notes|Springer|Cambridge|Not used)", re.I)
@@ -177,6 +179,8 @@ def main() -> None:
                                     "author": "James Tauber and hailstone_trio", "url": f"/papers/#paper-{p['number']}",
                                     "rstation": int(m.group(1)) if m else None}
     titles: dict[str, str] = {}          # normalised title -> node id, to merge entries that carry no link
+    for node_id, node in nodes.items():  # an entry that names one of our papers by its title is that paper
+        titles[norm(node["title"])] = node_id
 
     def canon(node_id: str) -> str:
         node_id = SAME.get(node_id, node_id)
@@ -274,6 +278,17 @@ def main() -> None:
         node["label"] = LABEL.get(node_id, node["label"])
         node["depth"] = 0 if node_id.startswith("P") else frontier.get(node_id)
     for node_id, node in nodes.items():
+        where = node_id[4:] if node_id.startswith("url:") else ""
+        repo = re.match(r"github\.com/([^/]+/[^/]+)", where)
+        post = re.match(r"rstation\.ai/r/collatz/posts/(\d+)", where)
+        if node["kind"] == "ours" and not node_id.startswith("P"):
+            node["label"] = "jtauber/collatz" if where == "github.com/jtauber/collatz" else "Our note"
+        elif post:
+            node["label"] = f"rS post {post.group(1)}"
+        elif where.startswith("research-crafter.com"):
+            node["label"] = "Research Crafter"
+        elif repo:
+            node["label"] = repo.group(1)
         if not node["label"]:
             text = re.sub(r"\]\([^)]*\)|https?://\S+|arXiv:\S+", "", node.get("entry", ""))
             m = re.match(r"arxiv:(\d\d)\d\d\.", node_id)
