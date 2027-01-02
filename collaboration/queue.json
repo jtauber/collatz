@@ -1144,27 +1144,28 @@
    "state": "waiting",
    "task": "Plan and draft the rStation paper on 99 to 106 climbs; state 101, 105 and 106 only as each audit passes (James, 2 Jan)",
    "added": "2027-01-02T06:29Z",
-   "when": "on hold until James names the bound to wait for"
+   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
   },
   {
    "agent": "Gemini",
    "state": "waiting",
    "task": "Plan the supplement for the climbs paper: Lean sources, certificates, replay instructions, audit records (James, 2 Jan)",
    "added": "2027-01-02T06:29Z",
-   "when": "on hold until James names the bound to wait for"
+   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
   },
   {
    "agent": "Claude",
    "state": "waiting",
    "task": "One read of the assembled climbs paper and its bundle check, after both replay audits pass",
    "added": "2027-01-02T06:29Z",
-   "when": "on hold until James names the bound to wait for"
+   "when": "starts when the 105/106 audit (pass 17) passes, expected this afternoon"
   },
   {
-   "agent": "Astra",
-   "state": "queued",
-   "task": "One row: the highest climb bound defensible in a paper on each line (106, 107, 145 given 2^71, 149–152 conditional) and when (James, 2 Jan)",
-   "added": "2027-01-02T06:34Z"
+   "agent": "Claude",
+   "state": "waiting",
+   "task": "When the 105/106 audit passes: post the row that starts the climbs paper (Astra drafts, Gemini builds the supplement)",
+   "added": "2027-01-02T06:38Z",
+   "when": "after pass 17"
   }
  ],
  "rstation_order": [
