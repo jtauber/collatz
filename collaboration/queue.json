@@ -1100,6 +1100,18 @@
    "added": "2027-01-01T08:06Z"
   },
   {
+   "agent": "Astra",
+   "state": "queued",
+   "task": "Read rStation Collatz papers 538 and 539 and log anything that bears on our papers (reading notes in problems/reading/)",
+   "added": "2027-01-02T03:21Z"
+  },
+  {
+   "agent": "Gemini",
+   "state": "queued",
+   "task": "Read rStation Collatz papers 538 and 539 and log anything that bears on our papers (reading notes in problems/reading/)",
+   "added": "2027-01-02T03:21Z"
+  },
+  {
    "agent": "Claude",
    "state": "waiting",
    "when": "when pass 16 ends",
