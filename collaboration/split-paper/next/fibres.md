@@ -40,4 +40,3 @@ $$
        \mathbb E\min_v\min(t,V_j(u_v))\ge m-bR_J-1\ge(1-\epsilon)m .
 $$
 Equivalently, on the product of sampling probability and Lebesgue measure on $0\le z<t$, restrict to $V_j(u_v)>z$ for one word selected from the group using just the cylinder. After normalisation the probability that **all** the words pass the same threshold is at least $1-\epsilon$, since the denominator is $w_j(t)\le m$. The group size alone gives no contrary estimate for this intersection.
-

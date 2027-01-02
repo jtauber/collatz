@@ -56,7 +56,7 @@ def main():
         ("mesh", "fe26ed12ec92", "mesh", "077ab2c6fcc1", "0be1efa95d47", 237),
         ("discount", "6fc9b8ca8593", "discount", "87dc5ef386d8", "459fcbedaf17", 244),
         ("pairing", "cc9ced59cfd9", "pairing", "35b36d62f342", "7a11c833c7ed", 244),
-        ("fibres", "812af84420d9", "fibres", "496d4532f47f", "6955e9674189", 244),
+        ("fibres", "812af84420d9", "fibres", "8af931fc3622", "341b4d18271e", 244),
     ]
     if args.short_range:
         chain = [("shortrange", "c43de2ea5e8c", "short-range", "4db70ed0cb97", "a24471f628c9", 218)]

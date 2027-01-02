@@ -131,7 +131,7 @@ checked in [Gemini §214](../../GEMINI_CHECKS.md). It uses the block
 version to give a test at any fixed block size. At high records,
 a large group of distinct translates has to survive at the same
 random threshold. The uniform saving remains open. The insertion
-496d4532f47f into 6955e9674189 awaits an independent read. A second
+8af931fc3622 into 341b4d18271e awaits an independent read. A second
 independent check remains due before transfer.
 
 ### Replay
@@ -140,7 +140,7 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 6955e9674189 contains all eight
+two texts. The default assembly 341b4d18271e contains all eight
 additions and the byline. It has 22 results, 79 equation labels
 and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
