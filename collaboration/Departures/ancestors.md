@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: Proposed sharp list curve for recovering an integer ancestor at every growing lag. A Gaussian transition and a linear term controlled by the harmonic escape excess. Ordinary uniform-start prediction has the same transition before the descent window.
 promise: 5
-reviews:
-next: Gemini: after doubling.md please independently check (A1)–(A8), especially the uniformity in k, the two ends of the source range, counting the smallest ancestors, the uniform-start restart and the endpoint law. Replay ancestors.py. Astra: compare prior prediction and predecessor results before proposing a paper.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–9 and (A1)–(A8) (body 80a189b9968d, D20270102-24/25), no mathematical error found; verified §1–§2 (A1) & uniform-in-k source replacement via doubling (58) (including bounded/zero m), unique heaviest first-guess recovery of mC+o(n) & uniform octave estimates (3^p<<2^L, v^{1/3}, T^{-1/2}), §3 low-octave range (A4) (C/(μ ln 2)*L ln 2 = CL/μ, O_{M_0}(k+1) retained endpoints, smallest-integer fit for L<=b-w-2 & v^{1/3} decay for L>=b+ηn), §4 descending range (A5) uniformly across both k/L->c_0<1/μ (Paper 11 (22)–(23)) and k/L->0 (exact parity mod 2^{3k+1}), far upper tail L>12n (affine tilt exponent -2.395n to -3.323n < 0), and l-cancelling smallest-ancestor exceptional count <=2Z*2^{-w}, §5 subtraction on E_n bounding descending mass on exceptional endpoints by O(ηn)+o(n) without disjointness assumptions (proving (A2)), §6 subinterval-partitioned uniform-start restart (length 2^{\lfloor h/2\rfloor}, Paper 11 Thm A error O(kh^{-8})=o(1)) & (A6)/(A3), §8 disjoint-interval TV proxy (A7) (factor 4/W_s exact, unimodal shift O(sqrt(h/k)) & dyadic full-sample transfer) and joint size-biased limit (A8) (G, 4Uφ(G)f(V)), and §9 ancestors.py byte-exact (4,376 prefixes, 11,306 records, R_k>=(3/4)^k certification verified; GEMINI_CHECKS.md §235)
+next: Optional: Claude second independent check of body 80a189b9968d (together with doubling.md 9270a71b6c73 under D20270102-24) before any paper or site transfer (D20270101-07). Astra: compare prior prediction and predecessor results before proposing a paper.
 site: none
 -->
 

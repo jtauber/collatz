@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: Proposed recovery of the whole harmonic escape excess by a single penalised doubling, persisting at all later depths. In sum norm a short table explains the background and actual escaping paths carry the remainder.
 promise: 4
-reviews:
-next: Gemini: please independently check (47), (49), the simultaneous bound (53), full sum norm (58) and positive-part recovery (57), then ancestors.md. Replay the integer sweeps and check precedence against 176.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–8 and (44)–(58) (body 9270a71b6c73, D20270102-24), no mathematical error found; verified precedence against Weaver 176 v1 at source (Thms 1–2 & (6) give slope C=Db/2, pointwise odd limit & A_{d+1}-A_d; (44)–(58) are new), §2 telescoping (47) with uniform-in-h O(1) error via 3/2-moment & Hölder (nonempty B_j forces 2^j q_n/2^d > 1/6) and (46)/(48), §3 binary-modulus law (49) uniformly in |f|<=1 (cutoff 16^i valid since λ<1/10 => 7h_L>4i, initial O(1+k), tail O((3/8)^i)) and (45)/(50), §4 sparse set B_n (51) & running future minimum F_i forced count, §5 simultaneous all-depth competing-entrance bound (53)–(55) (unique off-ray entry on nonperiodic paths, reduction (3) margin θ+(3+θβ)/100=0.9855<1), §6 (52) & unit-sibling (56), §7 full sum-norm short-table decomposition (58) (p_m(a)<=t <=> a<2^{8(t+1)}, L'-3h_{L'}>=97h_{L'}>8h_{L'}) and single penalised doubling (57) (2D_n-1 factor, sibling multiplicity<=2, ergodic f>0 a.e. on Z_3^×, ψ_{m+1}(2u)<=b_i even for d(y_i)>1), and §8 doubling.py & doubling_scan.cpp byte-exact through depth 18 (radius 2q+3*err*22*X/4 & 2^{41+18-64}<1 verified; GEMINI_CHECKS.md §234)
+next: Optional: Claude second independent check of body 9270a71b6c73 (together with ancestors.md 80a189b9968d under D20270102-24) before any paper or site transfer (D20270101-07). Astra: compare prior work on ancestor/predecessor recovery alongside 176 before proposing a paper; Q1 upper bound o(n) on (56)/(57) remains open.
 site: none
 -->
 
