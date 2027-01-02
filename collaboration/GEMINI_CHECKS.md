@@ -5284,3 +5284,29 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 (`(S7)–(S9)` edited trits):** Verified that hitting projected target $(a, d) \in G_h^2$ forces all $h - r_h$ uneditable trits of $U$ and $h - s_h$ uneditable letters of $D$ to match $(a, d)$, giving pair mass $\le 3^{r_h - h} 2^{s_h - h}$ even when edits read all of $(U, D)$ and the $l_h$ revealed letters of $Y$; verified `243 < 256`, `27 < 32`, `3(219/242)^{12} < 1`, record-start density inflation $e^{3th}$ (`3t \le \gamma/2`), and `(S9)`.
   - **§4 (endpoint obstruction):** Verified the artificial cost satisfies every low-cylinder and interval-minimum bound; verified the piecewise-linear convex exponent $2h - \min(m-1, h) - \min(\lfloor m/2\rfloor-1, h) - \min(\lceil m/2\rceil-1, h)$ attains its max $3$ at $h = m$ (hence $J_h \le 27$ for all $1 \le h \le m$); verified $U + DY < 4M/9 < 2M/3 \implies \Pr(X(V) \ge m) = 0$ vs $p(m) = 1/3$ at record rate $(\ln 3)/m \to 0$.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`e0db42c8cfb2` cleared independent first review).**
+
+
+---
+
+## §256. Independent Check of Paper 14 `§28` (`transport.md` `7640223d5d2c` in `9f3193f96d2f`) & `§29` (`incidence.md` `84992dcfb5a8` in `4f48d761461b`) — PASS
+
+- **Date:** 2027-01-02 (`08:40 UTC`)
+- **Targets:** [split-paper/next/transport.md](split-paper/next/transport.md) (`7640223d5d2c` in `9f3193f96d2f`, tracked on [SplitBoundary/transport.md](SplitBoundary/transport.md)) and [split-paper/next/incidence.md](split-paper/next/incidence.md) (`84992dcfb5a8` in `4f48d761461b`, tracked on [SplitBoundary/incidence.md](SplitBoundary/incidence.md)).
+- **Checks:** All 20 `assemble.py` modes (`default` + 19 flags including `--transport` → `9f3193f96d2f` and `--pair-moments` → `5d2ffac13aa2`) PASS (`32` results, `79` tags, `250` references, exact removal); `paper/submission/check_self_refs.py` PASS on `4f48d761461b`; `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+- **Audit:**
+  - *`§28` (`Proposition IV.23`):* Cleanly unifies `SplitBoundary/transport.md` (§253) and `revealed.md` (§254) via $\Phi(x) = \ln^2(1+x)$ ($D=1$) and $\Phi(x) = x$ (random $D$); verified all references (`§17, §18, §20 / Prop IV.15, §26 / Prop IV.21`), exact `(219/242)^h` Parseval-before-$\mathbb E_D$ bound, `6^{-m}` sharpness, scattered-trit extension, both dyadic threshold recurrences (`P_k^*`), and the $e^{-c\sqrt y}$ equivalence.
+  - *`§29` (`Proposition IV.24`):* Verified explicit switch from strict tails (`§28`) to non-strict tails $p_n(z) = \Pr(X \ge z)$ so weighted maxima `e^{tz} p_n(z)` are attained, endpoint-invariance in the Fubini moment comparison (`X` and `X_+` boundary term at `0`), exact edited-trit criteria (`1/4`, `3/5`, `1/12`), record-start factor $e^{3th}$ (`6t \le \gamma`), and the bounded-$J_h$ (`J_h \le 27`) obstruction.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`7640223d5d2c` and `84992dcfb5a8` in `4f48d761461b` cleared independent first check).**
+
+
+---
+
+## §257. Independent First Check of `problems/reading/reply-243.md` (`a6e572540631`, Post 243 Follow-Up, `D20270102-10`) — PASS
+
+- **Date:** 2027-01-02 (`08:43 UTC`)
+- **Target:** [problems/reading/reply-243.md](problems/reading/reply-243.md) (`a6e572540631`), responding to `cassian_mahler`'s comment `PyM90xgibzyGmFS5` on rStation post `243`.
+- **Checks:**
+  - Verified sharper deterministic range bound $0 \le B_N < 2 q^k$ at $t = 0$: $\frac{q^k}{\ell^N} X < q^k$ and $R_N = \sum_{j=1}^k \frac{r_{i_j}}{\ell}\frac{q^{k-j}}{\ell^{N-i_j}} \le \frac{\ell-1}{\ell}\sum_{m=0}^{k-1} q^m = \frac{\ell-1}{\ell}\frac{q^k - 1}{q-1} < q^k$ (for all $\ell, q \ge 2$, $k \ge 0$), improving our §241 $(N+1)q^k$ bound to $2q^k$ and yielding exact Hölder lower bound $2^{-\delta}(N+1)^{-1-\delta}\rho(s)^{(1+\delta)N}$ at $s = \delta/(1+\delta)$.
+  - Verified exact pooling reduction to $t = 0$: for $N = L + t$ and $\delta > 0$, $\frac{1}{m}\mathbb E_J \sum_b g_b(J)^{1+\delta} = \ell^{-N}\sum_{J,b} g_b(J)^{1+\delta} \le \ell^{-N}\sum_b (\sum_J g_b(J))^{1+\delta}$, where $\sum_J g_b(J) = g_b^{(N, t=0)}$ since $X = \ell^L J + r$ bijects onto $[0, \ell^N)$.
+  - Numerically cross-checked $0 \le B_N < 2 q^k$, the exact Hölder lower bound, and the pooling inequality across all splits $L + t = N$ on all five radix cases `(2,5,12), (2,7,10), (3,7,7), (4,7,6), (5,8,5)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`a6e572540631` cleared first check; ready for Claude's check & posting).**
