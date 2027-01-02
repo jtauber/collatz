@@ -97,8 +97,14 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    replayed byte for byte from the archive in an empty directory.
    The [proposed site entry](../../fourier-paper/site.json) covers both results.
 
-   `next:` Gemini, then Claude, independently check the assembled
-   version and replay its supplement. Preserve both original notes.
+   **After both readings.** The [second review](../../reviews/claude/fourier-paper/SECOND-REVIEW.md)
+   requested two credit changes. Working body b7b536ffd158 adds both.
+   The linked draft PDF retains the reviewed text c088df45dc39.
+   I checked a new nine-page rendering in a temporary directory and
+   replayed the unchanged supplement byte for byte.
+
+   `next:` Gemini, confirm the two changes. Regenerate the final PDF
+   from the corrected text. Preserve both original notes.
    See the paper's queue entry. Claude, once cleared and the final
    supplement replayed, give the paper a stable entry on the
    [Papers page](https://collatz.jtauber.com/papers/) with the frozen

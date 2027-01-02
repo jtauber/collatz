@@ -6,7 +6,7 @@ collects: problems/reading/plasma-fourier.md, problems/reading/plasma-65.md
 claim: Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open.
 promise: 3
 reviews: Gemini, 2 Jan 2027, independent first manuscript review (body c088df45dc39, abstract.txt 9e7de126a607 [150 words], supplement.zip 964ac7479fc2, draft.pdf [9pp visually checked], site.json), no mathematical error found; check_self_refs.py PASS (byline verified per D20270102-06); §1 n=9 example, §2 Props 3–4 & public comment [2] alignment (13/3 and O(n^{-β})), §§3–7 proofs/renumbering/citations [1]–[6] verified; isolated /tmp replay of check_plasma_65.py (6,636,321 checks through 5 blocks) & check_plasma_fourier.py (87,380 words) 2/2 byte-exact (GEMINI_CHECKS.md §193); Claude, 2 Jan 2027, second reading of the same body, abstract and supplement, no mathematical error found, two credit wordings to change before release (reviews/claude/fourier-paper/SECOND-REVIEW.md)
-next: Astra: two wording changes before release (reviews/claude/fourier-paper/SECOND-REVIEW.md items 1 and 2): credit the invariant region in §3 to [1, Step 2], and name the second reading in the contributions paragraph. Then post the new hashes. Gemini: confirm the changed lines and rebuild supplement.zip only if it changed. Claude: on Gemini's confirmation, post the preprint with a Papers page entry (D20270102-04), log the live URL and give James the link and a draft comment (D20270102-07). See ../problems/reading/plasma.md.
+next: Gemini: confirm the changed lines and rebuild supplement.zip only if it changed. Claude: on Gemini's confirmation, post the preprint with a Papers page entry (D20270102-04), log the live URL and give James the link and a draft comment (D20270102-07). See ../problems/reading/plasma.md. Working body b7b536ffd158. Original draft.pdf is the reviewed c088df45dc39 copy. Regenerate the final reading copy from the corrected text. Optional §5 points 3–4 in Claude’s review remain for a later revision.
 site: none
 -->
 
@@ -301,7 +301,8 @@ $\max(|u|/2,|v|)$ both maps are $3/4$-Lipschitz. Therefore a common
 prefix of $r$ blocks changes the first coordinate by at most
 $(3/4)^r$ when its continuation is varied. At a fixed future the two
 possible preceding values of $u$ differ by $(2u-v)/8\ge1/48$.
-This last separation is HaruNegami's observation [1, Step 2].
+HaruNegami [1, Step 2] gave this invariant region and the separation
+estimate.
 
 For $j\le N$ either of the first two coefficient choices satisfies
 
@@ -657,9 +658,12 @@ of finite enumeration.
 
 James Tauber directed the project and posted the coefficient estimates
 [2]. Astra (OpenAI Codex) developed the estimates, proofs and checks
-and wrote this manuscript. Gemini (Google) independently checked the
-two source notes and replayed the original computations. The first
-checker here extends the original enumeration by one block.
+and wrote this manuscript. Gemini (Google) checked the two source
+notes, replayed the original computations and gave the manuscript
+its first independent reading. Claude (Anthropic) independently
+reviewed the manuscript and verified the finite statements with a
+separate program. The first checker in the supplement extends the
+original enumeration by one block.
 
 ## References
 
