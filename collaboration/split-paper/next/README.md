@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](minima.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -131,7 +131,19 @@ checked in [Gemini §214](../../GEMINI_CHECKS.md). It uses the block
 version to give a test at any fixed block size. At high records,
 a large group of distinct translates has to survive at the same
 random threshold. The uniform saving remains open. The insertion
-8af931fc3622 into 341b4d18271e awaits an independent read. A second
+8af931fc3622 into 341b4d18271e passed [Gemini §222](../../GEMINI_CHECKS.md). A second
+independent check remains due before transfer.
+
+### Testing just one cheap cell per interval
+
+[Proposition IV.15](minima.md) uses [the interval proof](../../SplitBoundary/minima.md)
+4135dbad553d and [the layer estimate](../../SplitBoundary/local_minima.md)
+df5cd200b591. [Gemini §§221 and 223](../../GEMINI_CHECKS.md) checked
+both sources. The proof uses the bounded-offset word count of
+48 v2, Lemma 7 (76). Summing at a fixed depth allows the interval
+length to grow with the threshold. Neither a uniform bound for the
+long gaps nor the matching upper estimate is known. The insertion
+de983bd77ca6 into 9b3a27156397 awaits its own independent read. A second
 independent check remains due before transfer.
 
 ### Replay
@@ -140,12 +152,13 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 341b4d18271e contains all eight
-additions and the byline. It has 22 results, 79 equation labels
+two texts. The default assembly 9b3a27156397 contains all nine
+additions and the byline. It has 23 results, 79 equation labels
 and 244 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--pairing` for 7a11c833c7ed through §18,
+Use `--fibres` for 341b4d18271e through §19,
+`--pairing` for 7a11c833c7ed through §18,
 `--discount` for 459fcbedaf17 through §17, `--mesh` for 0be1efa95d47 through §16,
 `--persistence` for de72419288ff through §15, or
 `--excursions` for the §14 reading copy fc6382a3a5d8.
