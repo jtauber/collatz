@@ -1,0 +1,8 @@
+all maximum choices and two-sided joins 15810
+numerical calibrations of (T8)-(T9) 48
+order, W, paths, conditional tests 0 1 2 1
+order, W, paths, conditional tests 0 9 2 1
+order, W, paths, conditional tests 1 6 13 75
+order, W, paths, conditional tests 1 54 13 75
+order, W, paths, conditional tests 2 36 2868 94218
+order, W, paths, conditional tests 2 324 2868 94218
