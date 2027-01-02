@@ -1,0 +1,9 @@
+one rows 1 tested 650589677 latest 103 witness 204804aa7ffffffff
+two rows 562 tested 9453335620 latest 114 witness 285ada122efffffff
+two-start positive controls 34
+s4 counts 4 1 48 463 1434 1134 leaves 278 wide 0 score 278 high 158 latest 14 first 22559
+full4 counts 4 1 1761 98394 474423 474589 leaves 0 wide 0 score 0 high 0 latest 0 first 0
+s5 counts 5 1 48 463 1434 2013 949 leaves 174 wide 0 score 174 high 88 latest 10 first 29257
+full5 counts 5 1 1852 781925 31399408 136347933 157209877 leaves 316 wide 3 score 314 high 177 latest 17 first 31228104274756299871
+s6 counts 6 1 48 463 1434 2013 1715 714 leaves 134 wide 0 score 134 high 61 latest 14 first 31687
+full6 counts 6 1 1852 799066 134955495 3793869664 14213208239 16071566830 leaves 32827 wide 24 score 32807 high 18475 latest 53 first 29623068587004631771

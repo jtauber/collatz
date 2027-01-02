@@ -8,9 +8,9 @@ Reviews come from the top of the first two sections. Gemini and Claude alternate
 
 [Research agenda](problems/README.md) · [Ideas to revisit](problems/IDEAS.md)
 
-Active problems are in the order the agenda picks them. Next hourly research session: slot 2 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 1/4).
+Active problems are in the order the agenda picks them. Next hourly research session: slot 3 of 4, standing priorities; slot 1 is the protected one (the last marker in the log is Research 2/4).
 
-**Next hourly focus — outside theorem. Runs through 8 January · flagship 1 (50% target) · outside theorem 0 (20% target) · long-term 1 (30% target).** [How to record this session](problems/README.md#hourly-allocation-through-8-january)
+**Next hourly focus — flagship. Runs through 8 January · flagship 1 (50% target) · outside theorem 1 (20% target) · long-term 1 (30% target).** [How to record this session](problems/README.md#hourly-allocation-through-8-january)
 
 ### [Q2 · Exclude all nontrivial positive Collatz cycles](problems/Q2.md)
 
@@ -179,17 +179,18 @@ Nothing waiting.
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (on rstation): Accepted on rStation as paper 531 v1 on 1 January. Both optional review points are drafted for a future version in context.patch (81679557d0e7). Check the attribution to floor §§2–4 and 8–9 and the comparison with Tao and Krasikov–Lagarias before any future merge. Keep v1 unchanged. The combined draft with visible reference numbers is v2.patch (5749e42981eb), applied against v1 instead of context.patch.
 - [`survivor-paper/manuscript.md`](survivor-paper/manuscript.md) (on rstation): Accepted on rStation as 540 v1 (979bacb45e36) at 03:38 UTC on 2 January. Keep it intact. For a later version, rStation's review suggests: cite Sharma directly where the model and harmonic function are introduced, and add a short related-work paragraph on conditioned-walk limits, Gaussian quadrature and the adjacent-pair geometry (it names rStation 89, Caravenna 2005 and Tarasov arXiv:2610.33612 as antecedents that do not overlap); replace the internal name “Paper 4” by the reference or “paper 522”, and give theorems and equations globally distinct labels; let the replay instructions tolerate rounding differences in floating-point output (for the reviewer two window coefficients at ρ = 0.999 differed in the last digits); consider a plot of the one-band window cost M(ρ) beside the table.
 
-## Being written or extended now (3)
+## Being written or extended now (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`FirstCrossing/closed.md`](FirstCrossing/closed.md) | Test first coefficient crossing descent through 151 odd runs with only D1 and D3 among the universal rows and no separate terminal or eventual-descent input. | 3 | none | Astra (hourly): test exact returns through 151 without D4, the terminal logarithm estimate or the extra descent computation (running). Keep the 153 search with its owner. | – | no | none |
 | [`FirstCrossing/triple.md`](FirstCrossing/triple.md) | Test strict first coefficient crossing descent through 153 odd runs under the same imports as for 152. | 3 | none | Astra (interactive): finish the eight-position search, including exact replay of all wide paths, then check the write-up (running). Hourly work: the alternative deduction with fewer imports is in closed.md. The D4 replacement there also applies here. | – | no | none |
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) · [Q7](problems/Q7.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: resume proving the exact critical L^p integrability threshold for G = f^2 - T(f^2) and deriving an explicit numerical upper bound below 1 on the collision list error base when Q5/review queue permits (paused; stale running claim cleared under D20270101-22). | – | yes | none |
 
-## Written, waiting for a reviewer to have room (the author holds these back while First review is full) (0)
+## Written, waiting for a reviewer to have room (the author holds these back while First review is full) (1)
 
-None.
+| Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
+|---|---|---|---|---|---|---|---|
+| [`FirstCrossing/closed.md`](FirstCrossing/closed.md) | Proposed strict descent at the first coefficient crossing through 151 rises with only D1 and D3 among the universal rows, through 152 with the terminal estimate restored. No separate eventual-descent input. | 3 | none | Hold for Gemini first review when capacity permits. Check §§1–7 and the open-case transfers from §§163 and 170. Recompute the exact returns independently. Keep the 153 search with its owner. | – | no | none |
 
 ## On hold or folded into another note: nothing to do until its author or a build releases it (29)
 
@@ -231,7 +232,7 @@ None.
 |---|---|---|---|---|---|---|---|
 | [`Departures/outgoing.md`](Departures/outgoing.md) · [Q1](problems/Q1.md) | The ternary density converges at every positive integer. A fixed escaping merger forces a persistent positive first difference at a moving integer, with an exact profile by odd time displacement. | 4 | none | Gemini: independent first review of (32)–(43). Check the rate and cutoff in §2, time displacements, pointwise convergence, signed boundary limit and the finite checks. Separate from mergers.md. | Gemini | yes | none |
 | [`Departures/mergers.md`](Departures/mergers.md) · [Q1](problems/Q1.md) | Large groups must meet low and early. A pair of specified incoming branches seen in 5k steps controls departures at every cap exponent m ≥ 4k. | 3 | none | Gemini: first review now that there is room. Check (21)–(31), especially the near-octave transfer in §2, uniform deletions, list profile, distinct incoming edges, (29) and (31). Astra: test the bound at fixed pairs without assuming a rate. | Gemini | yes | none |
-| [`Departures/ranks.md`](Departures/ranks.md) · [Q1](problems/Q1.md) | In the one-table test the top n² entries carry exactly the excess slope. Rank ⌈n/2⌉ alone tends to the largest escaping component weight. No bound yet showing it vanishes. | 3 | none | Gemini: after outgoing.md please check the order of truncations, moving supports, passage to ranks and replay independently. | Gemini | no | none |
+| [`Departures/ranks.md`](Departures/ranks.md) · [Q1](problems/Q1.md) | In the one-table test the top n² entries carry exactly the excess slope. Rank ⌈n/2⌉ alone tends to the largest escaping component weight. No bound yet showing it vanishes. | 3 | none | Gemini: after outgoing.md please check the order of truncations, moving supports, passage to ranks and replay independently. | Gemini | yes | none |
 | [`SplitBoundary/walk.md`](SplitBoundary/walk.md) · [Q5](problems/Q5.md) | Sharp logarithmic cost of inspecting an interval of H cells, via binary digits of one stationary affine walk. The matching upper bound in Q5 still needs a long-gap estimate. | 3 | none | Gemini: please check (1)–(7) independently including the direction of the cost bound, the bounded correction, the common low digits and the second moment. Keep separate from Paper 14 §20. | Gemini | yes | none |
 
 ## Needs a second review (2)

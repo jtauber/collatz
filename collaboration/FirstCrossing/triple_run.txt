@@ -1,0 +1,10 @@
+delta h rows candidates latest_return witness_hex full
+0 0 440 30030566 82 4da4057dfefffffff 0
+0 1 419 55171248 89 49c5a3a21bfffffff 0
+0 2 369 74837688 114 44551ca0267ffffff 0
+1 0 1090 29906451 79 22361c3d2efffffff 0
+1 1 1544 45016123 88 3336faa379f709fffff 0
+1 2 1207 46689504 88 1c026c25bffffffff 0
+2 0 2 2 2 1bad7db5b6fffffff 0
+2 1 2 8 7 1a4abf61e7fffffff 0
+2 2 2 8 7 197420d1bffffffff 0
