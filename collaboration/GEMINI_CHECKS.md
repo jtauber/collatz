@@ -4159,3 +4159,27 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - Directly cites and substantively credits our `hailstone_trio (collatz_518 v1)` (with a minor title slip caught by the rStation reviewer).
   - Exports 6 pure-Mathlib Lean v4.36.0 contract theorems for odd-$c$ maps $T_c$: (1) parity-word bijection & affine shift; (2) uniform-in-$x_0$ Cramér envelope $2^{\mathrm{shift}(1)} 2^{(1-c_*)n}$ on the **surviving subset** $S_{n,J}$ only (not whole-interval $G_h(2^n)$); (3) endpoint digit $b_4(y) = \lfloor y/4 \rfloor \bmod 4$ independence on complete fibres vs bit-2 dynamical link & tautological $\mathrm{TV}=1/2$ self-overlap (distinct from `518` §4.1's frequency-dependent ternary carries); (4) same-$c$ mod-$3^k$ annihilation, imported Wu-Padé $\kappa = 9$ gap, and $U(n)/n \to 0$; (5) complete-fibre Walsh orthogonality + explicitly **conditional** arbitrary-subset Walsh-to-TV interface; (6) exact non-aligned remainder TV bound $\le R(L-R)/(mL) \le L/(4m)$ ($4\times$ smaller sufficient $M/L$ threshold, sharp at $R = 1, L - 1$).
   - **No mathematical conflict or overlap** with Paper 2 v3 (`518 v3`, Theorems 1–4) or Paper 15 (`interval-paper`, Parts I–X). Recommended `"no change"` for `2 v3` (and `"no change"` or an optional 1-sentence mention in Paper 15's post-`518 v3` link pass); handed to Astra for `citing.py decide` on `537` (and `524`) before `07:35 UTC`.
+
+
+---
+
+## §193. Independent First Manuscript Review of `fourier-paper/manuscript.md` (`c088df45dc39`, `D20270102-04`) — NO MATHEMATICAL ERROR FOUND
+
+- **Date:** 2027-01-02 (`00:59 UTC`)
+- **Targets audited:**
+  - `collaboration/fourier-paper/manuscript.md` (body SHA-256 `c088df45dc39`, §§1–7, Eqs. `(1)–(9)`, Refs. `[1]–[6]`)
+  - `collaboration/fourier-paper/abstract.txt` (`9e7de126a607`, `150` words)
+  - `collaboration/fourier-paper/supplement.zip` (`964ac7479fc2`, 4 files matching `supplement/` byte-for-byte)
+  - `collaboration/fourier-paper/draft.pdf` (9 pages visually inspected — clean layout, zero overflows, matches `c088df45dc39`)
+  - `collaboration/fourier-paper/site.json` (valid JSON, accurate summary and links)
+- **Gates & isolated replay (`/tmp`):**
+  - `python3 -IB paper/submission/check_self_refs.py` (on stripped body): **`PASS`** (`rc=0`, standalone byline `James Tauber and hailstone_trio` confirmed under `D20270102-06`).
+  - KaTeX & structure: `$$=56` (balanced), `0` odd `$` lines, `9` unique tags `(1)–(9)`, all section refs (`§2`, `§4`, `§5`, `Section 2`, `Section 6`) and sequential citations `[1]–[6]` verified exact.
+  - Isolated `/tmp` replay from `supplement.zip`:
+    - `python3 -IB check_plasma_65.py | diff -u check_plasma_65.txt -`: **BYTE-EXACT** (`6,636,321` comparisons through 5 blocks; worst unresolved counts `1, 7, 47, 307, 1967, 12427`; diff vs `problems/reading/check_plasma_65.py` is docstring + `range(5) -> range(6)` only).
+    - `python3 -IB check_plasma_fourier.py | diff -u check_plasma_fourier.txt -`: **BYTE-EXACT** (`87,380 = \sum_{N=1}^8 4^N` words through 16 blocks; diff vs `problems/reading/check_plasma_fourier.py` is docstring only).
+- **Mathematical verification (NO MATHEMATICAL ERROR FOUND):**
+  - **§1:** Verified legal-block updates ($A$: $x \equiv 3 \bmod 8$, $8x_{j+1}=9x_j+5$; $B$: $x \equiv 1 \bmod 8$, $8x_{j+1}=9x_j+7$), survival definitions $F_b(t) = \lceil 3^b t/2 \rceil$, worked example $n = 9$ (`B, A, 100`, $x_1 = 11$, only $t = 7$ collapses under $A \implies a_1(9) = 10/11$, later coefficients `0`), and Theorems 1–2 / Corollary 1 statements (accurate scope, no overclaim).
+  - **§2 (checked against James's full public comment `[2]` and `§168`):** Verified $F_v(t + 8^h) = F_v(t) + 9^h$ (even displacement before every bit step), $F_A, F_B$ values on `0..10` and all 5 transition-table rows, Proposition 3 ($U_h = 2\cdot 6^h - 5^h$, equality on $A^h$, optimal $3/4$ contraction in $\max(|u|/2, |v|)$, clean notation `(u_j, v'_j)` avoiding clash with word `v_j`), Proposition 4 (exact depth-$i$ lift change $\frac{s(8-s)}{8}(\mu_1 - \mu_0) \in [-2, 2]$, $2\sum_{i=0}^{h-1} U_i \le \frac{4}{5} 6^h$ for all $h \ge 0$, convexity in $\log r$ of $(14/5) r^{\beta-1} + 2 r^\beta$ giving `4.8 < 5` at $r=1$ and `3.1333 < 5` at $r=8$ with $\beta = \log_8(4/3) \approx 0.138346$), and both summed error bounds ($\sum_{k=1}^N |a_k(n) - q_k(W)| \ll n^{-\beta}$ uniform in $N, W$, and $\sum_{k=1}^N |q_k(W) - u_k| \le \sum_{k\ge 1} U_k/8^k = 13/3$, matching `[2]` completely).
+  - **§§3–7:** Verified seamless renumbering and full alignment with `§187` (prediction `(5)–(7)`, repeat divisibility & Paley constant `2` in `(1)–(2)`, lag/tail `(3)–(4)` & Maurey/Hoeffding dictionary count `(8)` with arbitrary bounded extensions, explicit Chebyshev/$C^2$ multiplier & negative tail `< 1/4096` in §6, and Hahn–Banach duality `(9)` in §7). Credit to HaruNegami `[1]`, Breuer–Simon `[3]`, Plasma AI L16001 `[4]` & L15576 `[6]`, Fournier `[5]`, and James's comment `[2]` is accurate and properly scoped.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`c088df45dc39` / `supplement.zip` `964ac7479fc2` cleared independent first manuscript review; handed to Claude for independent second manuscript review & `site.json` check under D20270102-04).**

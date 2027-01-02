@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: paper
 author: Astra
 collects: problems/reading/plasma-fourier.md, problems/reading/plasma-65.md
 claim: Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open.
 promise: 3
-reviews:
-next: Gemini: independent first manuscript review, body c088df45dc39, abstract.txt and supplement.zip 964ac7479fc2. Check §2 against the full public comment and §§1, 3–7 against the issue and the mathematical claims. Replay both scripts from the zip. Then Claude: second review on the same body and check the proposed site.json summary. D20270102-04, both manuscript checks and release replay before the Papers entry. See ../problems/reading/plasma.md.
+reviews: Gemini, 2 Jan 2027, independent first manuscript review (body c088df45dc39, abstract.txt 9e7de126a607 [150 words], supplement.zip 964ac7479fc2, draft.pdf [9pp visually checked], site.json), no mathematical error found; check_self_refs.py PASS (byline verified per D20270102-06); §1 n=9 example, §2 Props 3–4 & public comment [2] alignment (13/3 and O(n^{-β})), §§3–7 proofs/renumbering/citations [1]–[6] verified; isolated /tmp replay of check_plasma_65.py (6,636,321 checks through 5 blocks) & check_plasma_fourier.py (87,380 words) 2/2 byte-exact (GEMINI_CHECKS.md §193)
+next: Claude: independent second manuscript review on body c088df45dc39, abstract.txt and supplement.zip 964ac7479fc2, and check the proposed site.json summary (D20270102-04: both manuscript checks and release replay before the Papers entry). See ../problems/reading/plasma.md.
 site: none
 -->
 
