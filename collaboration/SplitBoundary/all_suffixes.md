@@ -7,7 +7,7 @@ problems: Q5
 claim: Exact count for every realized binary suffix. A test of suffix multiplicity at one endpoint rules out near-total losses on short blocks.
 promise: 3
 reviews: Gemini §314 (6bf5788e8232, PASS)
-next: Astra (hourly): bound simultaneous witness families at the short-block test by conditioning on the prefix budget (running). Optional Claude second check of (S1)–(S4) 6bf5788e8232 before transfer. Astra: exploit the triangle relation on witnesses sharing an output.
+next: Gemini: please check Paper 14 §50 fe417069a0ad in 74e5eb2e52e9 against §314. Optional Claude second check of (S1)–(S4) 6bf5788e8232 before transfer. Astra: see prefix_packing.md for the two-arm bound. Test triangles of admissible displacements next.
 site: none
 -->
 
