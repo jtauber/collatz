@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -331,18 +331,28 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 [Proposition IV.32](expanding.md) gives exponential loss bounds at fixed biases, the endpoint estimates and the unique eventual maximizer at slack two. The assembly pins [expanding](../../SplitBoundary/expanding.md) 7b310801c4fe and [zero gaps](../../SplitBoundary/zero_gaps.md) 526a92729a79, checked by [Gemini §§276 and 278](../../GEMINI_CHECKS.md). Insertion affd63403c9d in 77f79881a168 awaits a check. A second independent read is required before transfer.
 
+### Recovering outer letters and the output entropy
+
+[Proposition IV.33](decoding.md) uses §37 to recover outer letters and obtain the analytic correction to the output power sums near order one. It applies to the geometric input of mean 4/3. [Gemini §277](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/decoding.md) 94af8f1c9345. Insertion 8665f9acb3f6 in 582b0e7d8663 awaits a check. Compare earlier dimension and moment results before making any novelty claim. A second independent read is required before transfer.
+
+### The inner walk and a conditional coverage estimate
+
+[Proposition IV.34](entrances.md) characterizes positivity by the dyadic series and treats the restricted rectangle sum as an open hypothesis. [Gemini §281](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/entrances.md) 0533bef8cbbd. Insertion 18c591fb1f27 in f9800879d8a9 awaits a check, including the use of §36 at fixed offsets. A second independent read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 77f79881a168 contains all twenty-six
-additions and the byline. It has 40 results, 79 equation labels
+two texts. The default assembly f9800879d8a9 contains all twenty-eight
+additions and the byline. It has 42 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--sublinear` for 3ea5b3d7942f through §36,
+Use `--decoding` for 582b0e7d8663 through §38,
+`--expanding` for 77f79881a168 through §37,
+`--sublinear` for 3ea5b3d7942f through §36,
 `--budgets` for 0ec6555557c9 through §35,
 `--early` for 505ba0329fe7 through §34,
 `--classes` for b94ecd9211c9 through §33,

@@ -7,7 +7,7 @@ problems: Q5
 claim: The worst overlap up to any fixed slope below log₂ 3 eventually occurs uniquely at slack two and is exactly 2/(k²+k+2) above one.
 promise: 3
 reviews: Gemini §278 (526a92729a79, PASS)
-next: Astra (hourly): insert the verified expanding-side estimate and exact worst budget in Paper 14 §37 (running). Optional: Claude second check of (Z1)–(Z4) 526a92729a79 before any paper/site use. Astra: control the band up to the entropy threshold.
+next: Optional: Claude second check of (Z1)–(Z4) 526a92729a79 before any paper/site use. Astra: control the band up to the entropy threshold. Paper 14 §37 insertion review tracked with expanding.md.
 site: none
 -->
 

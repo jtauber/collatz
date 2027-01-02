@@ -11,7 +11,7 @@ $$
 $$
 In particular for $1\le l\le n$, except with probability $O(e^{-cl})$, **all** words in the cell of total at most $S(W)+\epsilon l$ agree with $W$ in the first $n-l+1$ letters. For an independent posterior sample given the cell the probability of disagreement there is $O(e^{-cl})$ as well.
 
-**Proof.** Write $r=1-p$ and put $i=\lceil(1/p+2\epsilon)n\rceil$. Discard the events $|S(W)-n/p|>\epsilon n$ and $W_1>\epsilon n$. Both cost $O_\epsilon(e^{-c_\epsilon n})$ by exponential moments of the geometric law. Code each word of total at most $i$ as the binary string of length $i$ with ones at positions $i-S_j$ for its successive partial sums, starting positions at zero. This is a bijection with strings of weight $n$ and the output cell is $2^{-i} Q\bmod 3^n$ as in §37.md). Each remaining true word has probability at most
+**Proof.** Write $r=1-p$ and put $i=\lceil(1/p+2\epsilon)n\rceil$. Discard the events $|S(W)-n/p|>\epsilon n$ and $W_1>\epsilon n$. Both cost $O_\epsilon(e^{-c_\epsilon n})$ by exponential moments of the geometric law. Code each word of total at most $i$ as the binary string of length $i$ with ones at positions $i-S_j$ for its successive partial sums, starting positions at zero. This is a bijection with strings of weight $n$ and the output cell is $2^{-i} Q\bmod 3^n$ as in §37. Each remaining true word has probability at most
 $$
        r^{-3\epsilon n-1}p^n r^{i-n}.
 $$
