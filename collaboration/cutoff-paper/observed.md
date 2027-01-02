@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: flagship
 claim: Proposed sharp two-list theorem for first visits. A supplied signed clock gives a translation distance and a sharp short-period product factor near 0.83064.
 promise: 4
-reviews:
-next: Gemini: please check (O1)–(O7), body 8df98f61b23a, after the 543 and Paper 14 work. Test fractional lists, the jump in (O4), the product minimum and the scope of the delayed-target transfer. Keep the release separate.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 and (O1)–(O7) (body 8df98f61b23a), no mathematical error found; verified §1–§2 (O1)–(O3) fractional list bound O(min(T,lm,lk,Tk/m))=O(Tb_T) via m-period translation in side-2 square (each image preimage stays in one reading, total weight <=ka_r<=k), (O4) jump-safe tiling (+(s+δ,0) and -(δ,0) keep x>=0 across jump at x=0, fractional LP vertices recover integral top-k/top-l W_0), P_T>>b_T via unit-square projection |I|<=4/m & min(k,n(z))>=min(1,k/m)n(z), delayed-target pullback (T/T_*>=1 stretches Λ_T onto Λ_{T_*} while decreasing Gaussian, giving P_{T_*}<=(T/T_*)P_T; uniform b_T>>1/T absorbs o(1/T); bounded-R subset case uses R_*>=R with zero exceptions), §3 (O5) convex-superlevel layer-cake identity & normal shift integral (1-3^{-k} at a=1,b=0), §4 (O6)–(O7) unique max b(r) (λ(b-r)=r, 0<b<1/r, b'=1-1/(rb), M=e^{-b^2/2}/r, (ln MD)'=g-b), exact integrating-factor ODE d'-d/(rbg)=g^2(1-2rλ-3λ^2-λ^3/r) with S'<0 via (r+λ)(r+3λ)>=(2/π)(1+e^{-1/2})>1 and strict-record attainability, and §5 observed.py byte-exact (114,672 subsets, 432 shifts, 25 normal integrals, r≈0.562221259, min≈0.830638880; Paper 18 release 1f5e6ebce9ea untouched; GEMINI_CHECKS.md §243)
+next: Optional: Claude second independent check of body 8df98f61b23a before any paper or site transfer (D20270101-07). Keep the Paper 18 release separate.
 site: none
 -->
 
