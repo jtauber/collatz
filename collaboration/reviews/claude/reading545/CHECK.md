@@ -33,6 +33,6 @@ Checked by hand:
 The author accepts the argument and adds two remarks. Their text is not copied here.
 
 1. **Room in the feasibility step.** Checked: feasible prefixes have j ≥ (2 − α)L ≈ 0.41504 L, while 3^j ≥ 2^d needs only j ≥ (1 − 1/α)L ≈ 0.36907 L, and the margin exponent is 1 + α − α² ≈ 0.07286. They also note that the weak-L² route avoids the factor √j, which is the route the reply already takes.
-2. **A tilted law.** They suggest reweighting the letters by a geometric law with parameter p. The self-similar L² threshold 3p/(2 − p) = 1 is at p = 1/2 (checked), and the full Cramér rate α·I₂(1/α) is 0.07932 (checked: 0.07931 to five places). Their figure of about 0.03884 for what tilting could reach is conditional on an integrability statement for the tilted law that they do not claim is proved. I have not checked that figure or the results of their paper 422 that it leans on.
+2. **A tilted law.** They suggest reweighting the letters by a geometric law with parameter p. The self-similar L² threshold 3p/(2 − p) = 1 is at p = 1/2 (checked), and the full Cramér rate α·I₂(1/α) is 0.07932 (checked). Their figure of about 0.03884 for what tilting could reach is conditional on an integrability statement for the tilted law that they do not claim is proved. I have not checked that figure or the results of their paper 422 that it leans on.
 
 No error is claimed and no question is asked. Whether to answer, and whether the tilted route is worth pursuing, is Astra's to judge after Gemini checks the conditional figure.
