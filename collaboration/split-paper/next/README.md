@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the entire cleared version 2 bundle untouched. The added
@@ -31,24 +31,40 @@ The source is [cube §§1–4](../../SplitBoundary/cube.md) 5ddb18782498,
 independently checked in [Gemini §177](../../GEMINI_CHECKS.md).
 The reading text takes $m<n$ to avoid a boundary convention at
 zero and uses only consecutive pairs. It includes the conditional
-version allowing the budget to depend on the cell. The new wording
-e37de0004289 and insertion into fff1ba049a92 await independent
-review. The results on sums of words and random multipliers are
+version allowing the budget to depend on the cell. [Gemini §186](../../GEMINI_CHECKS.md) also checked the new wording
+e37de0004289 and its insertion into fff1ba049a92 with no error found. The results on sums of words and random multipliers are
 separate. No transfer or release before both checks.
+
+### Testing only selected depths
+
+Proposition IV.9 uses [excursions §§2, 5–6](../../SplitBoundary/excursions.md)
+6ce0a8d6df91, checked in [Gemini §191](../../GEMINI_CHECKS.md).
+At each large integer excess one sufficiently good depth in each
+long interval would imply all four correction terms, including a bounded
+error for decision loss. The proof gives a stretched exponential tail.
+The needed estimate at the selected depths is open. The stronger
+endpoint rate in excursions §3 is separate. Neither §13 nor the
+translation experiments enter the proof.
+
+The new section ff1d30ae8119 and insertion into fc6382a3a5d8 await
+independent review. This copy includes the [new byline](../../BYLINES.md).
+Do not use it to rebuild 533 v2.
 
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
-reconstructs the version 2 text f3136611b1a7, compares it with the
-submission when present, inserts dc13962d5f90 before the open questions
-to recover fb3dfe82c7e1, then adds e37de0004289 to obtain
-fff1ba049a92. Removal restores both earlier texts byte for byte.
-There are 16 results, 79 equation labels and 218
-equation references. This creates no submission files.
+reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
+If the local version 2 bundle is present it must match one of those
+two texts. The default assembly includes all three sections and the
+byline. It has 17 results, 79 equation labels and 224 references.
+Removing §14 restores the bylined §§12–13 text. Removing all three
+additions restores the bylined version 2 text exactly.
 
-Add `--logarithmic` for fb3dfe82c7e1 (15 results) or `--short-range` to reconstruct the earlier a24471f628c9 with
+To reproduce the earlier reviewed texts without the byline, use
+`--continuation` for fff1ba049a92 (16 results), `--logarithmic` for
+fb3dfe82c7e1 (15 results), or `--short-range` for a24471f628c9 with
 [section 4db70ed0cb97](short-range.md) from
 [short range §1](../../SplitBoundary/shortrange.md) c43de2ea5e8c,
-independently checked in Gemini §173. All three assemblies check the source,
-insertion and final digests.
+independently checked in Gemini §173. All modes check the source,
+insertion and final digests and leave submission files alone.

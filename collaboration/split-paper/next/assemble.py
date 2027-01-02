@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–13 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–14 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--continuation", action="store_true",
+                         help="reconstruct the reviewed §§12–13 before the byline")
     earlier.add_argument("--logarithmic", action="store_true",
                          help="reconstruct the reviewed logarithmic §12 alone")
     earlier.add_argument("--short-range", action="store_true",
@@ -30,8 +32,11 @@ def main():
         [sys.executable, "-IB", str(V2 / "presentation.py"), "--show", "manuscript"])
     assert digest(base) == "f3136611b1a7"
     release = ROOT / "paper/submission/split-v2/manuscript.md"
+    rendering = runpy.run_path(str(HERE.parents[1] / "release_text.py"))
+    signed = lambda data: rendering["signed"](data.decode()).encode()
+    assert digest(signed(base)) == "50482ab53b44"
     if release.exists():
-        assert release.read_bytes() == base
+        assert release.read_bytes() in (base, signed(base))
     if args.short_range:
         note, reviewed = "shortrange.md", "c43de2ea5e8c"
         section, added, assembled = "short-range.md", "4db70ed0cb97", "a24471f628c9"
@@ -64,13 +69,28 @@ def main():
         assert full.replace(extra+b"\n", b"") == base
         expected += 1
         print(f"§13 {digest(addition)}, prior assembly {digest(prev)}", file=sys.stderr)
+    if not (args.short_range or args.logarithmic or args.continuation):
+        source = (HERE.parents[1] / "SplitBoundary/excursions.md").read_bytes()
+        assert digest(source.split(b"-->\n\n", 1)[1]) == "6ce0a8d6df91"
+        final = (HERE / "excursions.md").read_bytes()
+        assert digest(final) == "ff1d30ae8119"
+        assert final.startswith(b"### 14.") and final.endswith(b"\n")
+        assert anchor not in final
+        prev = full
+        full = signed(prev.replace(anchor, final+b"\n"+anchor))
+        assert digest(full) == "fc6382a3a5d8"
+        assert full.replace(final+b"\n", b"") == signed(prev)
+        assert full.replace(extra+b"\n"+final+b"\n", b"") == signed(base)
+        assert not rendering["GATE"]["byline"](full.decode())
+        expected += 1
+        print(f"§14 {digest(final)}, prior assembly {digest(prev)}", file=sys.stderr)
     text = full.decode()
     check = runpy.run_path(str(V2 / "prepare.py"))["check_inheritance"]
     check(base.decode(), text, expected_results=expected)
     tags = re.findall(r"\\tag\{([^}]+)\}", text)
     refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", text)
     assert len(set(tags)) == len(tags) == 79
-    assert len(refs) == 218 and set(refs) <= set(tags)
+    assert len(refs) == (224 if expected == 17 else 218) and set(refs) <= set(tags)
     assert text.count("$$") % 2 == 0
     assert all(line.count("$") % 2 == 0 for line in text.splitlines())
     print(f"§12 {added}, assembled {digest(full)}, "
