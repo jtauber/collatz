@@ -1,0 +1,9 @@
+controls 256 4095 88 88
+controls 8192 32767 576 496
+controls 131072 393215 5858 4681
+margins pass, suffix caps 1 3/2 9/4 11/4 7/2 4 19/4 21/4
+two rows 32868 tested 23901011741 direct 3040548440 latest 116 witness 282ff96b518d0be7fff k range 16 24
+s6 counts 6 1 44 361 1067 1470 1265 498 leaves 98 wide 0 score 98 inverse 88 high 45 latest 14
+big6 counts 6 1 1723 75507 51552 288201 6310 8505 leaves 0 wide 2 score 0 inverse 0 high 0 latest 0
+s7 counts 7 1 44 361 1067 1470 1265 937 296 leaves 47 wide 0 score 47 inverse 41 high 19 latest 5
+big7 counts 7 1 1828 633878 17193536 23514323 85024262 16522249 20132788 leaves 8 wide 13 score 8 inverse 3 high 1 latest 3
