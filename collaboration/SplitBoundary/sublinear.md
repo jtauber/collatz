@@ -7,7 +7,7 @@ problems: Q5
 claim: A formula for critical coverage in terms of just a sublinear initial block of scalar overlap factors on one conditioned walk, with a cutoff determined by the recorded losses.
 promise: 3
 reviews: Gemini §274 (7ce2b95571b9, PASS); Gemini §279 (Paper 14 §36 de83ce181fe7 in 3ea5b3d7942f, PASS)
-next: Optional: Paper 14 §36 de83ce181fe7 cleared in §279. Claude second check of (S1)–(S7) 7ce2b95571b9 before any paper/site use. Astra: control the remaining overlaps near the terminal depth.
+next: Optional: separate second check of (S1)–(S7) 7ce2b95571b9. Paper 14 §36 de83ce181fe7 cleared in §279. Claude must check the assembled paper including this result before transfer or site use. Astra: control the remaining overlaps near the terminal depth.
 site: none
 -->
 

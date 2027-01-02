@@ -7,7 +7,7 @@ problems: Q5
 claim: Exponentially small last-bit overlaps above the real drift threshold, with a positive analytic limiting fraction of distinct cells at fixed weight.
 promise: 3
 reviews: Gemini §276 (7b310801c4fe, PASS); Gemini §283 (Paper 14 §37 affd63403c9d in 77f79881a168, PASS)
-next: Optional: Paper 14 §37 affd63403c9d cleared in §283. Claude second check of (E1)–(E5) 7b310801c4fe before any paper/site use. Astra: bridge the gap from the real drift threshold to the entropy threshold.
+next: Optional: separate second check of (E1)–(E5) 7b310801c4fe. Paper 14 §37 affd63403c9d cleared in §283. Claude must check the assembled paper including this result before transfer or site use. Astra: bridge the gap from the real drift threshold to the entropy threshold.
 site: none
 -->
 

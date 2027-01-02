@@ -5672,3 +5672,67 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
     - Block decoupling `(I7)`: Markov reweighting by $R(X_m, X_n)$, $\|R\|_{L^p(\nu\otimes\nu)} = O(1)$ for $p = c_3\sqrt{n/m} \ge 4$, Hölder $\mathbb{E}_\nu[U_j U_k] \ll (b_j b_k)^{1-1/p} \ll b_j b_k + 2^{-(k-j)/2}(b_j + b_k)$, and Paley–Zygmund + §3 zero-one law closing `(I2)`.
   - *Rectangle average `(I8)–(I10)` & narrower range `(I11)`:* Verified inner point bound `(I10)` (including $x^2 t^{-3/2} e^{-c_2 x^2/t} \ll 1/x \ll 1/R$ at $l = 0$); verified outer shifted-average partition of $[B, 2B)$ into $\lceil 1/\epsilon \rceil$ intervals with common floor $b = M - \epsilon B$: exact deficit identity $d_t - (s - S_j) = y + (D_m - b) + \beta\ln((t+1)/(n+1)) \ge \epsilon B/2$, $1/B = O_\epsilon(1/R)$ shift averaging for $l = 0, R \le 8B$ (including $j = 0$), impossible $j = 0$ for $R > 8B$ (deficit $\le 2B < R$), opposite-sign tilted point bound cancelling $1+b$ for $R > 8B$, upper bound via `(S2)` at $b' = m$ with $e^{\theta D_m} r_{n,m} \le e^\theta$, lower bound with $h(b)/D_m \ge 1 - O(\epsilon) - O(1/B)$, and $\epsilon \downarrow 0$ giving `(I9)` + positive coverage by monotonicity. Verified `(I11)` ($T_R = \lfloor R^2/(C_0 \ln\ln(e^e + R)) \rfloor$) via Kolmogorov maximal inequality ($P(G) \ge 1/2$), harmonic ratio $\ge 1/2$ on $G$, exponential/Gaussian endpoint tail sum ($\ll e^{-c R^2/T_R} \asymp (\ln R)^{-c C_0}$, summable over dyadic $R$), Borel–Cantelli for inner `(I2)`, and capped product loss $\le 1$ on rare outer union over $R > 8B$.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`0533bef8cbbd` cleared independent first check).**
+
+
+---
+
+## §282. Independent First Check of `SplitBoundary/restarts.md` (`cf1dd04396c7`, `(G1)–(G6)`) — PASS
+
+- **Date:** 2027-01-02 (`10:13 UTC`)
+- **Targets:** [SplitBoundary/restarts.md](SplitBoundary/restarts.md) (`cf1dd04396c7`), [SplitBoundary/restarts.py](SplitBoundary/restarts.py) / [SplitBoundary/restarts.txt](SplitBoundary/restarts.txt).
+- **Checks:**
+  - *Exact script replay:* `python3 -IB collaboration/SplitBoundary/restarts.py | diff -u collaboration/SplitBoundary/restarts.txt -` → **0 bytes diff** (`68,825` cut recoveries across `16,433` pairs through 14 bits, `48,864` exact conditional martingale prefix sums at $p = 2/3$).
+  - *Short observations & `(G4)`:* Verified $g_j = X(A_{[j..n-1]}) - X(B_{[j..n-1]})$ at admissible cuts; Hoeffding union over $\le n^2$ intervals gives $O(n^2 e^{-2n/T^2}) = O(e^{-cT})$ since $T \le n^{1/3} \implies n/T^2 \ge T \ge (\ln n)^3$; verified $b\ln 2 - N_b\ln 3 \le 2\ln(3) n/T$ on $p \ge p_0 - 1/T$, hence $|g_j| \le n \cdot 2^{(2\log_2 3)n/T} < 2^{L-1}$ for $L = \lceil 6n/T \rceil$ ($2\log_2 3 \approx 3.17 < 6$, $n/T \ge n^{2/3} \gg \log_2 n$), forbidding $L$ consecutive equal bits from any admissible cut.
+  - *Adaptive gap recovery `(G5)` & `(G6)`:* Verified that for deterministic $j$, exposing $A_{[j..j+L-1]}$ and fixing a size-$h$ mask $S$ determines $B_{[j..j+L-1]}$ and hence $g_j \bmod 2^L$, uniquely fixing $g_j \in (-2^{L-1}, 2^{L-1})$ using **zero** future bits; verified future disagreement predictability from $(A_{[j..j+t-1]}, g_j)$ alone ($x_j \mapsto x_j + 2^t$ flips both $A_{j+t}$ and $B_{j+t}$), exact conditional martingale $\mathbb{E}[e^{\nu r_{n-j}}\gamma^{-M_{n-j}} \mid A_{[j..j+L-1]}] = e^{\nu r}$ giving $\Pr(r_{\text{end}} = 0, m_{j+L} \ge d \mid \text{block}) \le e^{\nu r}\gamma^d$ with $|r| \le h$, single-stream union bound avoiding cut conditioning, and `(G6)` via `(D8)` on $[j, n)$ with $r_j = r_n = z_n = 0$.
+  - *Iteration, skipped dates, & contradiction `(G1)`:* Verified $u = \epsilon T/\ln n \ge \epsilon(\ln n)^2 \gg \ln n$, initial $l_0 + m_0 = O(L\ln^2 n + u\ln n) = O(n/\ln n) = o(n)$, pairwise-disjoint skipped intervals $[j_r+L, j_{r+1})$ having $N_t(A) \ne N_t(B)$ at every skipped bit (so total skipped $\le m_0 + l_0 = o(n)$, keeping $j_K \le n/4 + o(n) < n/2$ through $K = \lfloor n/(4L)\rfloor \gg T$), contraction $m_{j_{r+1}} \le m_{j_r}(1 - 1/(2C_1\ln n))$ driving $m_{j_*} \le 2C_1 u$, hence $m_{j_*} + l_{j_*} \le C_3\epsilon T$ ($C_3$ independent of $\epsilon$) and $n/2 \le n - j_* \le (1 + C_3\epsilon T)(L+1) = (6C_3\epsilon + o(1))n$, contradicting $\epsilon = 1/(24 C_3)$.
+  - *Positive fraction & moving biases `(G2)–(G3)`:* Verified $|F_n^{(h)}(p)| \le C_h n^h F_n(p)$ on $[p_0, P]$ giving right $C^\infty$ smoothness and $z(p_0) > 0$ via `expanding (E3)`; verified $R_n(k)/\binom{n}{k} \to z(p')$ via $T_j = (\ln j)^3$ in `(E5)` with $O(1)$ ($j \le n/2$) / $O(\sqrt{n})$ ($j > n/2$) conditioning ratios; verified $\rho_k(n) - 1 \ll \exp(-c' T/\ln n)$ via $T_j = \max((j/n)^{1/3}T, (\ln j)^3) \in [(\ln j)^3, \min(T, j^{1/3})]$ for $k \le j \le n$ (using $j/n \ge k/n > 1/2$); verified `(G3)` ($p_0 - k/n \le (p_0^2 + o(1))/(\ln n)^3 < (\ln n)^{-3}$ since $p_0^2 \approx 0.398 < 1$) and the uniform `(E2)` expansion on $[p_0, P]$ with cutoff $(\ln n)^6$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`cf1dd04396c7` cleared independent first check).**
+
+
+---
+
+## §283. Independent Check of Paper 14 `§37` (`split-paper/next/expanding.md`, `affd63403c9d` in `77f79881a168`) — PASS
+
+- **Date:** 2027-01-02 (`10:15 UTC`)
+- **Target:** [split-paper/next/expanding.md](split-paper/next/expanding.md) (`§37`, `affd63403c9d`, Proposition IV.32, assembled `77f79881a168`).
+- **Checks:**
+  - *Assembly & freeze:* `python3 -IB collaboration/split-paper/next/assemble.py` passes cleanly (`§37 affd63403c9d, assembled 77f79881a168`, `all inherited formulas and links retained, self-citations clear, exact removal`); frozen `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+  - *Content transfer from `§§276, 278`:* Verified faithful transfer of `SplitBoundary/expanding.md` (`(E1)–(E5)`) and `SplitBoundary/zero_gaps.md` (`(Z1)–(Z4)`), including reverse excursion height bound, `(D8)`/`(D3)` exponential decay, complex analyticity, `(E3)` critical-tilt/cyclic-rotation endpoint bounds, `(E5)` second-order expansion, `(Z2)` telescoping, slack-two exact value $2/(k^2+k+2)$, $s \ge 3$ three-short-gaps contradiction, sparse-bias bound, and hypergeometric $\mathbb{E}[3^{U_j}] \le (1+2q)^j$.
+  - *Streamlined $\rho_k(i) - 1 \ll e^{-ci}$ proof (lines 72–74):* Verified the simplified bound $d_j(k) p^k(1-p)^{i-k} \le (1-p)^{i-j} F_j(p)$ for all $k \le j \le i$ (using fixed $p = k/i \in [p_1, p_2]$), giving $\binom{i}{k}^{-1} \sum_{j=k}^i d_j(k) \ll \sqrt{i} \sum_{j=k}^i (1-p)^{i-j} e^{-c_1 j} \le \frac{\sqrt{i}}{p} e^{-c_1 p_1 i} \ll e^{-ci}$ directly without splitting at $(1-\epsilon)i$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`affd63403c9d` in `77f79881a168` cleared independent first check).**
+
+
+---
+
+## §284. Independent Check of Paper 14 `§38` (`split-paper/next/decoding.md`, `8665f9acb3f6` in `582b0e7d8663`) — PASS
+
+- **Date:** 2027-01-02 (`10:15 UTC`)
+- **Target:** [split-paper/next/decoding.md](split-paper/next/decoding.md) (`§38`, `8665f9acb3f6`, Proposition IV.33, assembled `582b0e7d8663`).
+- **Checks:**
+  - *Assembly & freeze:* `python3 -IB collaboration/split-paper/next/assemble.py` passes cleanly (`§38 8665f9acb3f6, assembled 582b0e7d8663`, `79 tags, 250 references, exact removal`); frozen `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+  - *Content transfer from `§277`:* Verified faithful transfer of `SplitBoundary/decoding.md` (`(F1)–(F3)`) with internal links cleanly routed to `§37`: deterministic padding $i = \lceil(1/p+2\epsilon)n\rceil$, truncation of $\min(W_1, W'_1)-1$ common trailing zeros, prefix recovery + deterministic min-word decoder + posterior two-sample bound, a.s. measurable inverse, prepending-coupling saving exponential tail & exponential moment, complex-disk telescoping $A_n(z) - A_{n-1}(z)$ via $|e^{(1-z)I_n} - e^{(1-z)J_n}| \le d L_n e^{d J_n}$ and $\mathbb{E}[e^{2d J_n}] \le B(1-2d)^n$, $A_n'(1) = n H(P_p) - H(Y_n) > 0$, Rényi entropy difference, and cumulant variance formula.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`8665f9acb3f6` in `582b0e7d8663` cleared independent first check).**
+
+
+---
+
+## §285. Independent Check of Paper 14 `§39` (`split-paper/next/entrances.md`, `18c591fb1f27` in `f9800879d8a9`) — PASS
+
+- **Date:** 2027-01-02 (`10:15 UTC`)
+- **Target:** [split-paper/next/entrances.md](split-paper/next/entrances.md) (`§39`, `18c591fb1f27`, Proposition IV.34, assembled `f9800879d8a9`).
+- **Checks:**
+  - *Assembly & freeze:* `python3 -IB collaboration/split-paper/next/assemble.py` passes cleanly (`Final f9800879d8a9, 42 results, 79 tags, 250 references, exact removal, self-citations clear`); frozen `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+  - *Content transfer from `§281` & fixed-offset check:* Verified faithful transfer of `SplitBoundary/entrances.md` (`(I1)–(I11)`) with `H` notation harmonized to `§36` and all internal links routed to `§§35–36`. Explicitly audited the new fixed-offset justification in the outer calculation (L138): for $s = \lfloor d_n \rfloor - m$ at fixed $m$, $e^{\theta(s-an)} = e^{-\theta D_m}(n+1)^{3/2} \asymp_m n^{3/2}$, $|an - s| = \beta\ln(n+1) + O_m(1) \ll_m \ln(n+1)$, parent-to-child increases keep $1 + b + W_j \ll_{b,m} 1 + \ln(n-j+1) + |a(n-j)-u|$, and the floor-crossing bound $e^{-\theta b} P(\tau_b > J)$ is independent of $s$, so `§36`'s projection formula carries over verbatim at fixed $m$. (Tiny harmless prose note: L111 reads `"By the ratio estimate–the moment bound"` from replacing `(I5)–(I6)` — no mathematical issue.)
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`18c591fb1f27` in `f9800879d8a9` cleared independent first check).**
+
+
+---
+
+## §286. Independent Check of Paper 14 `§40` (`split-paper/next/restarts.md`, `5642134a807d` in `4ad652220c2f`) — PASS
+
+- **Date:** 2027-01-02 (`10:16 UTC`)
+- **Target:** [split-paper/next/restarts.md](split-paper/next/restarts.md) (`§40`, `5642134a807d`, Proposition IV.35, assembled `4ad652220c2f`).
+- **Checks:**
+  - *Assembly & freeze:* `python3 -IB collaboration/split-paper/next/assemble.py` passes all 31 modes (`Final 4ad652220c2f, 43 results, 79 tags, 250 references, exact removal, self-citations clear`); frozen `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+  - *Content transfer from `§282`:* Verified faithful transfer of `SplitBoundary/restarts.md` (`(G1)–(G6)`) routed to `§§30, 37`: gap bound $0 < |g_j| < 2^{L-1}$ ($L = \lceil 6n/T\rceil$), adaptive single-stream gap determination & conditional martingale $\le e^{\nu r}\gamma^d$, unequal-count match bound via `§30`, iteration with total skipped positions $\le l_0 + m_0 = o(n)$ and contraction to contradiction $(1 + C_3\epsilon T)(L+1) < n/2$, right $C^\infty$ smoothness & $z(p_0) > 0$, moving-bias lower bound $R_n(k) \gg \binom{n}{k}$, overlap decay $\rho_k(n)-1 \ll \exp(-c' T/\ln n)$ via $T_j = \max((j/n)^{1/3}T, (\ln j)^3)$, unique maximizing budget $k+2$ up to $k(\log_2 3 + (\ln k)^{-3})$, and uniform second-order expansion on $[p_0, P]$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`5642134a807d` in `4ad652220c2f` cleared independent first check).**

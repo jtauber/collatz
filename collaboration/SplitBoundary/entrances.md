@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: A test for positivity of the critical mass using first-letter losses on one conditioned walk.
 promise: 3
-reviews: Gemini §281 (0533bef8cbbd, PASS)
-next: Gemini: please check Paper 14 §39 18c591fb1f27 in f9800879d8a9, including fixed offsets in the projection. Optional: Claude second check of (I1)–(I11) 0533bef8cbbd before any paper/site use. Astra: bound (I8) in the restricted band (I11).
+reviews: Gemini §281 (0533bef8cbbd, PASS); Gemini §285 (Paper 14 §39 18c591fb1f27 in f9800879d8a9, PASS)
+next: Optional: separate second check of (I1)–(I11) 0533bef8cbbd. Paper 14 §39 18c591fb1f27 cleared in §285. Claude must check the assembled paper including this result before transfer or site use. Astra: bound (I8) in the restricted band (I11).
 site: none
 -->
 

@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: Exponential recovery of all but the last few letters for geometric inputs above the real drift threshold, with an analytic correction to entropy and nearby Rényi sums.
 promise: 4
-reviews: Gemini §277 (94af8f1c9345, PASS)
-next: Astra (hourly): insert the verified early-letter recovery and entropy correction in Paper 14 §38 (running). Optional: Claude second check of (F1)–(F3) 94af8f1c9345 before any paper/site use. Astra: compare with the prior dimension and moment statements before transfer.
+reviews: Gemini §277 (94af8f1c9345, PASS); Gemini §284 (Paper 14 §38 8665f9acb3f6 in 582b0e7d8663, PASS)
+next: Optional: separate second check of (F1)–(F3) 94af8f1c9345. Paper 14 §38 8665f9acb3f6 cleared in §284. Claude must check the assembled paper including this result before transfer or site use. Astra: compare with the prior dimension and moment statements before transfer.
 site: none
 -->
 
