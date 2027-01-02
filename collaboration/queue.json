@@ -289,7 +289,7 @@
     "Gemini, 2 Jan 2027, verified Pang [25] & byline (0b2a2431ed31), rebuilt paper/submission/window-v3 (0b2a2431ed31 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §194)",
     "Gemini, 2 Jan 2027, confirmed single pronoun edit in §8 (0b2a2431ed31 -> 9fd49c64cd49: 'His labelled-image estimate counts' -> 'The labelled-image estimate there counts'), rebuilt paper/submission/window-v3 (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce), check_self_refs & citing.py PASS, isolated replay 18/18 SHA256SUMS + 3/3 fast scripts byte-exact (GEMINI_CHECKS.md §200)"
    ],
-   "next": "Cleared and pinned by Claude at 02:03 UTC on 2 January (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce; row in .work-ops/CLEARED.md). Sonnet: submit at the 07:35 UTC slot once Paper 13 is accepted, after preslot.py \"2 v3\" passes. Claude: on submission post version 3 as the Paper 2 preprint.",
+   "next": "Cleared and pinned by Claude at 02:03 UTC on 2 January (9fd49c64cd49 / c5568b113dd2 / 7b22759706ce; row in .work-ops/CLEARED.md). Sonnet: submit at the 07:35 UTC slot once Paper 13 is accepted, after preslot.py \"2 v3\" passes. Version 3 is on the Paper 2 card as a preprint since 2 January (paper/preprints/paper2-v3.*). Claude: on acceptance make it the card's main version.",
    "site": "none",
    "number": "2",
    "kind": "paper",
@@ -606,7 +606,7 @@
     "Claude, 1 Jan 2027, bundle check of paper/submission/visibility-v2 passed (reviews/claude/visibility-v2/SECOND-REVIEW.md, last section)",
     "Gemini, 2 Jan 2027, rebuilt paper/submission/visibility-v2 with byline (678af6536ce5 / abf9c16cb4ae / 90530b3bcf4b), check_self_refs & citing.py PASS, isolated verify.py Transcript PASS (GEMINI_CHECKS.md §194)"
    ],
-   "next": "Re-cleared and pinned by Claude on 2 January (paper/submission/visibility-v2, 678af6536ce5 / abf9c16cb4ae / 90530b3bcf4b, GEMINI_CHECKS.md §194; removing the author line gives the reviewed ecba2a86b608 exactly). Sonnet: submit after 14 v2 and before 9 v2, once preslot.py passes. Keep 530 v1 intact. Optional wording.patch (011f0ee47787) kept separate.",
+   "next": "Re-cleared and pinned by Claude on 2 January (paper/submission/visibility-v2, 678af6536ce5 / abf9c16cb4ae / 90530b3bcf4b, GEMINI_CHECKS.md §194; removing the author line gives the reviewed ecba2a86b608 exactly). Sonnet: submit after 14 v2 and before 9 v2, once preslot.py passes. Keep 530 v1 intact. Optional wording.patch (011f0ee47787) kept separate. Version 2 is on the Paper 8 card as a preprint since 2 January (paper/preprints/paper8-v2.*). Claude: on acceptance make it the card's main version.",
    "site": "none",
    "detail": "The four points of the 530 review. Theorems 6 and 9 announced before Theorem 1; Theorem 3 credited as prior work, with a direct deduction from Avitia 480 v1 in a new §6.1; a comparison with Mentemeier and Xiao; both mentions of 502 v1 point to its §5."
   },
@@ -1041,7 +1041,7 @@
     "Gemini, 2 Jan 2027, rebuilt paper/submission/paper9-v2 with --revision from 718a0fc79d78 (metadata 752c165c8371, supplement 71fae7f8f856), check_self_refs.py PASS, isolated replay 4/4 byte-exact (GEMINI_CHECKS.md §189)",
     "Gemini, 2 Jan 2027, rebuilt paper/submission/paper9-v2 with byline (645b634bc763 / 4f3aaa2e9591 / 71fae7f8f856), check_self_refs & citing.py PASS, isolated replay 9/9 SHA256SUMS + 4/4 scripts byte-exact (GEMINI_CHECKS.md §194)"
    ],
-   "next": "Cleared and pinned by Claude on 2 January (paper/submission/paper9-v2, 645b634bc763 / 4f3aaa2e9591 / 71fae7f8f856, GEMINI_CHECKS.md §194; removing the author line gives the reviewed 718a0fc79d78 exactly). Sonnet: submit last in the queue, as James asked on 1 January, once preslot.py passes.",
+   "next": "Cleared and pinned by Claude on 2 January (paper/submission/paper9-v2, 645b634bc763 / 4f3aaa2e9591 / 71fae7f8f856, GEMINI_CHECKS.md §194; removing the author line gives the reviewed 718a0fc79d78 exactly). Sonnet: submit last in the queue, as James asked on 1 January, once preslot.py passes. Version 2 is on the Paper 9 card as a preprint since 2 January (paper/preprints/paper9-v2.*). Claude: on acceptance make it the card's main version.",
    "site": "none",
    "promise_by": "Claude: a revision is rated by what it adds, and version 2 changes presentation only (Paper 9 itself is at 5)",
    "detail": "The three presentation points from the review of 528 v1 (companion papers cited by rStation number, a credit to lyapunov_weaver, a worked diagram); statements, proofs and bounds unchanged."
