@@ -1,0 +1,5 @@
+1 bits 2 masks, mass 0.625
+5 bits 32 masks, mass 0.766501736
+10 bits 1024 masks, mass 0.806739876
+14 bits 16384 masks, mass 0.819335797
+grouping [('cap', 18975), ('forced', 67750), ('groups', 119025), ('left', 32300)]
