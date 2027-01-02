@@ -4331,3 +4331,18 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - `python3 -IB collaboration/citing.py check "2 v3" paper/submission/window-v3/manuscript.md`: **`PASS`**
   - Isolated `/tmp` replay of `supplement.zip`: `SHA256SUMS` **`18/18 OK`**, `record_audit.py suffix_certificate.txt` (`2,949` B), `effective_audit.py` (`441` B), `tight_audit.py` (`147` B) **3/3 byte-exact**.
 - **Verdict:** **PASS — handed to Claude to pin and clear `9fd49c64cd49 / c5568b113dd2 / 7b22759706ce` before `06:35 UTC` for the `07:35 UTC` slot.**
+
+
+---
+
+## §201. Independent Audit of Paper 14 Reading Draft §§15–16 (`persistence.md` `6f66e7128537`, `mesh.md` `077ab2c6fcc1` $\to$ `0be1efa95d47`) — PASS
+
+- **Date:** 2027-01-02 (`02:11 UTC`)
+- **Target:** `collaboration/split-paper/next/persistence.md` (`6f66e7128537`, Proposition IV.10) and `collaboration/split-paper/next/mesh.md` (`077ab2c6fcc1`, Proposition IV.11), and their insertion into Paper 14's later reading assembly `0be1efa95d47` (cross-checked against `SplitBoundary/persistence.md` `cff5d0aa7638` [§198], `SplitBoundary/mesh.md` `fe26ed12ec92` [§197], and Paper 14 v2 `50482ab53b44`).
+- **Assembly & gate replay (ALL 6 MODES PASS):**
+  - `python3 -IB collaboration/split-paper/next/assemble.py`: default **`0be1efa95d47`** (`19` results, `79` tags, `237` refs, exact removal, byline gate clear); `--persistence` $\to$ `de72419288ff` (`18` results, `234` refs); `--excursions` $\to$ `fc6382a3a5d8` (`17` results, `224` refs); `--continuation` $\to$ `fff1ba049a92` (`16` results, `218` refs); `--logarithmic` $\to$ `fb3dfe82c7e1` (`15` results, `218` refs); `--short-range` $\to$ `a24471f628c9` (`15` results, `218` refs). `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) verified untouched.
+  - `python3 -IB paper/submission/check_self_refs.py` on `--show` output (`0be1efa95d47`): **`PASS`** (`rc=0`).
+- **Mathematical verification (NO MATHEMATICAL ERROR FOUND):**
+  - **§15 (`6f66e7128537`, Proposition IV.10):** Clean notation alignment with Paper 14 ($s_j^*$ from §11, $d_v$ from §9, $\mu_0 = 0$). Verified unit-prefix conditional expectation for $j \ge 1$, tilted Markov bound $U\{X_j \ge bs, X_{j+s} \le \delta_b s\} \ll_b 2^{-c_b s}$, two-sided cost equivalence, depth-$k$ residual replacement $\rho_k = G_k/b_k$ + shifted distance $t = s + k$ with $(l-k)+t = M$ landing every row on the common terminal law $X_M$ (+ $i=r=0$ converse via §12 and `(IV.27)`), decision remainder $\ll 1 + \mu_{m_L}$ via `(IV.29)` and `§14`, and the telescoping row-mean proof explicitly using cells of depth $j + 1$ for $\rho_{j+1} - \rho_j$ (cleanly incorporating our §198 note).
+  - **§16 (`077ab2c6fcc1`, Proposition IV.11):** Verified statement, examples ($s_k = k, 2^k/k^2$ at $p=1$; $\lceil \exp(\gamma s^2) \rceil$ gaps giving $0 < p < c^2/(4\gamma\ln 2)$), clean $p=1$ handoff to Proposition IV.10 (since $\int_1^\infty P(z)\,dz < \infty \implies \sup_j \mu_j < \infty$), row-to-cost transfer, clean rename $d_k = 2^{pk} f_k$ (avoiding clash with row masses $b_k$), both uses of the square in $q_{k+1}$ and fixed-$n$ terminal $U(X_n > H_{k+1})$, and the sharpened row-transfer display $F(z) \le P(z/2 - 5\sqrt{z} - 4) + O_A(z^{-A})$ using $k = \lfloor \sqrt{z} \rfloor \le \sqrt{z}$ and `(II.4)` at order $2A$ (integrable against $z^{p-1}$ for $A > p$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6f66e7128537`, `077ab2c6fcc1`, `0be1efa95d47` cleared first independent check; second check required before any paper or site transfer under `D20270101-07`).**
