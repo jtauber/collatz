@@ -44,6 +44,7 @@ PAPERS = {
     "paper15": {"number": 15, "running": "Labelled images on translated intervals", "status": "Preprint, 1 January 2027",
                 "tex": [("\\setminus", "\\smallsetminus")]},  # Latin Modern Math has no glyph for unicode-math's \setminus
     "paper16": {"number": 16, "running": "The last parity at a tie", "status": "Preprint, 1 January 2027"},
+    "paper17": {"number": 17, "running": "A Fourier criterion for two parity blocks", "status": "Preprint, 2 January 2027"},
 }
 
 TEMPLATE = r"""
