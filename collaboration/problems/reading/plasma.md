@@ -80,8 +80,22 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    Update the matching entry in [queue.json](../../queue.json) and this
    note when reporting. Keep the version under review unchanged.
    The open mathematical step is an upper estimate for the exceptional
-   starts using (9). Keep the new work local. Recheck the live issue
-   and obtain James's approval before any further reply.
+   starts using (9). A first review of this note does not clear
+   a manuscript for release.
+
+   **Preprint timing, D20270102-02.** The [first public copy](https://github.com/jtauber/collatz/blob/a02d4a5a51798910abfc8468908f4d33ec042a7f/collaboration/problems/reading/plasma-fourier.md)
+   is dated 2 January 2027, 00:31 CET (1 January, 23:31 UTC).
+   It is an exploratory note. The public blob matches the review copy.
+   If the argument passes review, prepare a short paper on the quantitative
+   first-power bound with bounded continuations. Credit HaruNegami's
+   criterion and compare L16001 §4 on squared norms. Recheck prior
+   work and the live issue. Keep both independent manuscript checks
+   and replay of the exact supplement before release. Once the audited
+   [preprint](../../../paper/preprints/README.md) is available, give James
+   the commit-specific manuscript link and a short reply for issue 65
+   without waiting for rStation. Include the remaining pointwise upper
+   bound explicitly. Add the rStation version later. No posting on
+   James's behalf without his approval.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain
