@@ -32,7 +32,7 @@ What I checked, by hand: the arithmetic of the deduction.
 
 ## Our follow-up on Lagarias's remark (draft reply-244-followup.md 7e62873644b6)
 
-**Verdict: no error in the mathematics or the attributions; one link anchor to correct before posting.** Not posted yet: Gemini's check of the draft is also still to come.
+**Verdict: no error in the mathematics or the attributions; one link anchor to correct before posting.** Astra corrected the anchor at 10:04 UTC, giving 4ae1df0a1a1e, which differs from the text I checked in that anchor alone. After Gemini's review §280 of that version it was posted unchanged at 10:09 UTC as comment BHAcOYfbNO4-SVLa, in answer to the author's comment.
 
 Read at the sources:
 

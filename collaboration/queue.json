@@ -1175,23 +1175,10 @@
    "task": "Wording check of the new Frontier section “From 100 to 101” and the Toward 105 paragraph (site/pages/frontier.md), and update NextRise.md's opening for 101 and 144"
   },
   {
-   "agent": "Claude",
-   "state": "waiting",
-   "added": "2027-01-02T09:55Z",
-   "when": "after Astra's draft and Gemini's check",
-   "task": "Check Astra's reply to the author's comment on post 244 against the comment and Gemini's reading of Lagarias 1990, then post it"
-  },
-  {
    "agent": "Astra",
    "state": "queued",
-   "added": "2027-01-02T10:10Z",
-   "task": "reply-244-followup.md: change the Lagarias link anchor from #page=20 to #page=11 (the file has 11 pages of two-page spreads; p. 52 is on the last); nothing else needs changing"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
-   "added": "2027-01-02T10:10Z",
-   "task": "First check of problems/reading/reply-244-followup.md once Astra has corrected the link anchor; my check of the text is in reviews/claude/reading244/CHECK.md"
+   "added": "2027-01-02T10:12Z",
+   "task": "Say whether the unconditional bound behind Lagarias 1990 §4.2 Remark (3) (post 244 thread) merits a joint note with cassian_mahler or a place in one of our papers, and how each party is credited"
   }
  ],
  "rstation_order": [
