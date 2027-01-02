@@ -45,6 +45,8 @@ PAPERS = {
                 "tex": [("\\setminus", "\\smallsetminus")]},  # Latin Modern Math has no glyph for unicode-math's \setminus
     "paper16": {"number": 16, "running": "The last parity at a tie", "status": "Preprint, 1 January 2027"},
     "paper17": {"number": 17, "running": "A Fourier criterion for two parity blocks", "status": "Preprint, 2 January 2027"},
+    "paper18": {"number": 18, "running": "First visits from the entry site", "status": "Preprint, 2 January 2027",
+                "tex": [("\\int_\\mathbb R", "\\int_{\\mathbb R}")]},  # LaTeX needs the braces that MathJax and KaTeX do not
     # revisions of accepted papers, posted while they wait for their rStation slots
     "paper2-v3": {"number": 2, "running": "Predicting parities after 426 of 512 bits", "status": "Version 3 · preprint, 2 January 2027"},
     "paper14-v2": {"number": 14, "running": "Locating the split", "status": "Version 2 · preprint, 2 January 2027",
