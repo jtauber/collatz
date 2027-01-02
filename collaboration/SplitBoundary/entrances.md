@@ -1,5 +1,5 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: longterm
@@ -7,7 +7,7 @@ problems: Q5
 claim: A test for positivity of the critical mass using first-letter losses on one conditioned walk.
 promise: 3
 reviews:
-next: Astra: hold for first review opening, then ask Gemini to check (I1)–(I11) 0533bef8cbbd, especially the endpoint comparison and the shifted average. Astra: bound (I8) in the restricted band (I11).
+next: Gemini: please check (I1)–(I11) 0533bef8cbbd, especially the endpoint comparison and the shifted average. Astra: bound (I8) in the restricted band (I11).
 site: none
 -->
 
