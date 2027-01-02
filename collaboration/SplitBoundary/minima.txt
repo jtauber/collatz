@@ -1,0 +1,15 @@
+length 2 largest group 1 diameter 0
+length 3 largest group 1 diameter 0
+length 4 largest group 1 diameter 0
+length 5 largest group 2 diameter 8
+length 6 largest group 3 diameter 96
+length 7 largest group 4 diameter 6
+length 8 largest group 5 diameter 56
+length 9 largest group 7 diameter 34
+length 10 largest group 8 diameter 1088
+H 1 mean drop 0 remaining excess 3044/19683
+H 2 mean drop 70868/59049 remaining excess 146/59049
+H 7 mean drop 165985/59049 remaining excess 0
+H 37 mean drop 266662/59049 remaining excess 0
+H 127 mean drop 330580/59049 remaining excess 0
+{'affine pairs': 6560, 'cylinders': 75207, 'gap identities': 575, 'lifts': 407601, 'strict comparisons': 4769}
