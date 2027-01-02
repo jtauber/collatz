@@ -92,7 +92,7 @@ TEMPLATE = r"""
 \vspace{11pt}
 {\raggedright\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont @TITLE@\par}
 \vspace{3pt}
-{\sffamily\small\color{accent}James Tauber's Collatz project\quad\textperiodcentered\quad Astra, Claude and Gemini\par}
+{\sffamily\small\color{accent}@AUTHORS@\par}
 \vspace{7pt}
 {\small\setlength{\parskip}{3pt}\textbf{\sffamily\color{accent}Abstract}\quad @ABSTRACT@\par}
 \vspace{4pt}
@@ -130,6 +130,12 @@ def make(name: str) -> None:
     raw = source.read_bytes()
     title, content = raw.decode("utf-8").split("\n", 1)
     title = title.removeprefix("# ").strip()
+    # An author line under the title ("James Tauber and hailstone_trio", papers from 2 January 2027) is set once, in the
+    # title block; a manuscript without one keeps the project line the earlier reading copies carry.
+    byline = re.match(r"\s*(James Tauber and hailstone_trio)[ \t]*\n", content)
+    content = content[byline.end():] if byline else content
+    authors = (r"James Tauber and hailstone\_trio" if byline else
+               r"James Tauber's Collatz project\quad\textperiodcentered\quad Astra, Claude and Gemini")
     # A paper without a "## References" section (Paper 7 cites its one companion in its last section) gets none.
     # The references start at a "## References" heading ("## References and inputs" in Paper 14).
     split = re.search(r"^## References[^\n]*\n", content, re.M)
@@ -172,7 +178,7 @@ def make(name: str) -> None:
     plain_title = re.sub(r"\$([^$]*)\$", r"\1", title)
     title = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"([A-Za-z])", r"\\textit{\1}", m.group(1)), title)
     tex = (TEMPLATE.replace("pdftitle={@TITLE@}", "pdftitle={" + plain_title + "}")
-           .replace("@TITLE@", title).replace("@NUMBER@", str(cfg["number"]))
+           .replace("@TITLE@", title).replace("@AUTHORS@", authors).replace("@NUMBER@", str(cfg["number"]))
            .replace("@RUNNING@", cfg["running"]).replace("@STATUS@", cfg["status"])
            .replace("@KIND@", cfg.get("kind", "PREPRINT")).replace("@FOOT@", cfg.get("foot", "Preprint, not yet reviewed"))
            .replace("@FILE@", source.name).replace("@SHA@", hashlib.sha256(raw).hexdigest()[:16] + r"\ldots")

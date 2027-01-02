@@ -110,6 +110,20 @@ def ref_format(text):
     return out
 
 
+BYLINE = "James Tauber and hailstone_trio"
+
+
+def byline(text):
+    """The author line under the title (James, 2 January 2027): the first paragraph after the '# Title' line is
+    exactly BYLINE, so that a reader who cites the paper has a name beside the account's handle. A warning, not a
+    failure, while bundles cleared before the rule are still in the queue."""
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("# "):
+        return []
+    after = next((l.strip() for l in lines[1:] if l.strip()), "")
+    return [] if after == BYLINE else [("warn", 2, f"no author line '{BYLINE}' under the title")]
+
+
 def findings(text, acc):
     """(level, line number, message) for each self-citation or reference-list problem in a manuscript's text."""
     global SOURCES
@@ -139,7 +153,7 @@ def findings(text, acc):
             n = SOURCES.get(src)
             if n and n in acc:
                 out.append(("FAIL", ln, f"GitHub link to the source of Paper {n}, which is accepted as {acc[n]}; cite it by rStation number"))
-    return out + ref_format(text)
+    return out + ref_format(text) + byline(text)
 
 
 def main(files):

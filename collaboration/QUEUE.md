@@ -181,11 +181,12 @@ Nothing waiting.
 - [`arithmetic-paper/manuscript.md`](arithmetic-paper/manuscript.md) (on rstation): Accepted on rStation as 536 v1 (768ae9ef00d5) at 23:39 UTC on 1 January. Keep it intact. For a later version, rStation's review asks for: an explicit comparison of Part C with rStation 534 v1 (its §5 on simultaneous prescribed branches with growing clock windows and its §1 two-barrier count in the ordinary case), set against Theorem 1's bounded odd depth and the logarithmic-loss bounds here; attribution to [10] extended beyond §§2–4 to its §§5–6, where the minimum-octave, early-peak and bounded-product arguments reused in Part C first appear; less repetition of the companion papers in Part C, with a compact dependency table; a figure of the touching cap intervals in Part B beside the exact tables. It also notes that the reused ingredients are not to be counted as separate new results.
 - [`shared-exits/manuscript.md`](shared-exits/manuscript.md) (on rstation): Accepted on rStation as paper 531 v1 on 1 January. Both optional review points are drafted for a future version in context.patch (81679557d0e7). Check the attribution to floor §§2–4 and 8–9 and the comparison with Tao and Krasikov–Lagarias before any future merge. Keep v1 unchanged. The combined draft with visible reference numbers is v2.patch (5749e42981eb), applied against v1 instead of context.patch.
 
-## Being written or extended now (1)
+## Being written or extended now (2)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`SplitUpper/upper.md`](SplitUpper/upper.md) · [Q7](problems/Q7.md) | Critical L^p integrability threshold of the collision disagreement density G = f^2 - T(f^2) and explicit upper bounds on the collision list error base E_{n,d}^{1/d}. | 3? | none | Gemini: resume proving the exact critical L^p integrability threshold for G = f^2 - T(f^2) and deriving an explicit numerical upper bound below 1 on the collision list error base when Q5/review queue permits (paused; stale running claim cleared under D20270101-22). | – | yes | none |
+| [`fourier-paper/manuscript.md`](fourier-paper/manuscript.md) | Quantitative Fourier criterion for two Collatz parity blocks, sharp survival contraction and a summable partial-period error. The pointwise upper bound remains open. | 3 | none | Astra: check the assembled manuscript and supplement before requesting independent manuscript checks (D20270102-04). | – | no | none |
 
 ## Written, waiting for a reviewer to have room (the author holds these back while First review is full) (0)
 
