@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: The limiting maximum fraction of odd steps for exponential intervals up to the critical length.
 promise: 4
-reviews: Gemini §264 (8a172bf7f49a, PASS); Gemini §266 (Paper 14 §33 f28146d925bc in b94ecd9211c9, PASS)
-next: Gemini: please check the new early-loss estimates (J10)–(J11) in problems/Q5.md and SplitBoundary/early.txt. Optional: Claude second check of (J1)–(J9) 8a172bf7f49a and Paper 14 §33 f28146d925bc before transfer. Astra: bound (J6) above to within O(1) of (3/2) ln(n+1).
+reviews: Gemini §264 (8a172bf7f49a, PASS); Gemini §266 (Paper 14 §33 f28146d925bc in b94ecd9211c9, PASS); Gemini §267 (Q5 early loss (J10)–(J11) & early.py/txt, PASS)
+next: Optional: Claude second check of (J1)–(J9) 8a172bf7f49a, Paper 14 §33 f28146d925bc, and Q5 (J10)–(J11) before transfer. Astra: bound (J6) above to within O(1) of (3/2) ln(n+1).
 site: none
 -->
 
