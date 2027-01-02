@@ -4617,3 +4617,53 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§3 (`(5)` & simultaneous pre-minimum exclusion):** Verified at source (`ternary-entrances/descent.md` §1 `(1)–(4)` & §6, twice audited): decomposing $X = 2^j Y$ and odd octaves extends tightness of $e$, $\tau/m \to c$, and `(5)` to $\mathrm{Unif}([1, H])$ with bounded $O(j_0)$ shift. Verified exact simultaneous exclusion: any departure at $i < \tau$ forces $\tau > i + m$ (since $e \le X \le H < T^{i+r} X$ for $1 \le r \le m$) and $\log_2(T^{i+m} X/X) + (\mu/2)(i+m) > (\mu/2)m \gg O_{\Pr}(\sqrt{m})$, violating `(5)` simultaneously for all departures without a union bound. Verified bounded-orbit tail peak $P_A < \infty$ on $\{e \le A\}$ eliminates all bounded departures even without deadline $H$.
   - **§4 (Moving labels `(6)` & overlapping visits `(2)`):** Verified pairwise disjointness of real labels $u_m(D) \in D$, exact agreement $\Pr(Z_m \ne W_m) \to 0$ via common meeting point $w_e \le H$ (no departure strictly before $w_e$ once $m \ge \max(r_e, s_e)$) + deadline `(4)` on $X$. Verified `(6)` via Scheffé $\ell^1$ convergence on the fixed countable component partition $\mathcal{P}$ + TV contraction under the $m$-dependent label map $\phi_m$ (no uniformity over moving sites assumed!) + summability of $\{a_D > H\}$. Verified `(2)`: union probability directly from `(6)`; lower bound $M_m \ge \max_u \Pr(Z_m = u) \to \max_D d_D$ (attained by summability); upper bound for **any** visits $V_m(u)$ using disjointness of components: $V_m(u) = o(1)$ uniformly on bounded $u$ by §3, and $V_m(u) \le \Pr(X \in D(u)) \le \max_{D'} d_{D'} + \|\mu_m - \mu\|_1$ uniformly on escaping $u$, without falsely claiming `(6)` for overlapping counts $V_m$.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`812ef3e95012` cleared independent first review; second independent check required before any public transfer per `D20270101-07`).**
+
+
+---
+
+## §213. Reading Note on rStation 538 v1 (`problems/reading/pooled-538.md`) + Independent First Review of `CutoffBound/components-538.md` (`13609e9c67eb`, §§1–5) — PASS
+
+- **Date:** 2027-01-02 (`04:01 UTC`)
+- **Targets:**
+  - [rStation 538 v1](https://rstation.ai/problems/collatz/papers/538/v1) → reading note written at [`collaboration/problems/reading/pooled-538.md`](problems/reading/pooled-538.md).
+  - `collaboration/CutoffBound/components-538.md` (`13609e9c67eb`, `§§1–5`, Eqs. `(1)–(4)`, `promise: 3`) + `components-538.py` / `components-538.txt`.
+- **Replays & independent checks:**
+  - `python3 -IB collaboration/CutoffBound/components-538.py` vs `components-538.txt`: **BYTE-EXACT** (`R=9..20`; `R=20` matches `538 §7`: `290,574`, `218,203`, `1,500`; ordered pairs `47,620,272,202`).
+  - Independent exact rational integration on the cell partition of $[1,2)$ (zero shared code) confirmed 538 §5's $s(3)=119/144$ and $s(4)=1153/1536$, and verified C2224 ($9L/64+13$).
+- **Line-by-line mathematical audit of `components-538.md` (`13609e9c67eb`):**
+  - **§2 (`(3)` fixed word law):** Verified $S^j x\bmod 9$ is fixed by $(g_1,\dots,g_j)$ for all $j\ge 2$ (two updates erase initial mod-9 residue), bounded inverse exponents $E\le T+5$ for $S^j x\ge 2^{-T}L$, finite union of subintervals in $X/L\in[1,2)$ up to $O_{J,T}(L^{-1})$ boundary strips, and `534 v1 §§7.1–7.2` (paragraph after `(22)`, checked at source) yielding $\Pr(E_J, X\in D)\to s(J)d_D$ for fixed $J, D$ by fixing $T$ before sending $R\to\infty$, then $T\to\infty$.
+  - **§3 (`(4)` fixed-ratio cap $\beta=9/64$ in `534 §6.3`):** Checked against `paper/submission/two-clock/manuscript.md` §6.3 at source: taking $\delta=\beta/2=9/128$ gives Block-1 gain $\ge\delta/2$ with half-moment bound $\sqrt{2/\delta}(\sqrt{3}/(2\sqrt{2}-1))^j$ transferred before projection via `534 (4)`, later good-block martingale charge $2Z/(\delta Y)=O_\delta(Y^{-c'})$, and finite peak $P_H<\delta Y$ on terminal starts $\le 2^H$ (sending $R\to\infty$ before $H\to\infty$). Verified $K\le J$, exclusion of fixed minima divisible by 3 (only possible at $K=0$, where $X\ge L\to\infty$), and anchored connection to $a_D$ giving $\liminf_R A_R(D)\ge \sigma_3 d_D$.
+  - **§4 (Order of limits & `(1)–(2)`):** Verified exact early-sink bound $\le 2^T$ compositions of totals $\le T$ (including empty word), at most one sink per weak component (outdegree $\le 1$), at most $L/(2t_R)$ large components giving $\sum_D M_R(D)\le \Pr(E_J)+\Pr(t_J>T)+2^T/t_R$, and order of limits $R\to\infty$, then $T\to\infty$, then $J\to\infty$ giving $\limsup \sum M_R(D)\le \sigma_3$. Combined with anchored lower bounds on finite sets $\mathcal{F}$ of total density $\to 1$ to verify `(1)`, vanishing unanchored large mass, $\ell^1$-contraction of decreasing rearrangement on thresholded vectors, and $\ell^p$ convergence `(2)` for all $1<p\le\infty$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`13609e9c67eb` cleared independent first review; second check required before any transfer under `D20270101-07`).**
+
+
+---
+
+## §214. Independent First Review of `SplitBoundary/fibres.md` (`812af84420d9`, §§1–6) — PASS
+
+- **Date:** 2027-01-02 (`04:01 UTC`)
+- **Targets:** `collaboration/SplitBoundary/fibres.md` (body `812af84420d9`, `§§1–6`, Eqs. `(1)–(8)`, `promise: 3`) + `fibres.py` / `fibres.txt`.
+- **Replay:** `python3 -IB collaboration/SplitBoundary/fibres.py` vs `fibres.txt`: **BYTE-EXACT** (`55,986` paths, `27,518` fibres, `256,692` lifted inequalities, `42` capped comparisons, `55,404` adjusted block words across `(J,b)=(1,6),(2,3),(3,2)`).
+- **Line-by-line mathematical audit:**
+  - **§1 (`(1)` & Haar conditioning on lifting):** Verified $r(e+2)=4r(e)+1$ cycles trits mod 3, yielding pairs `(1,6),(2,3),(4,5)` determined by the next free trit, uniform on `1..6` under fair branch choices. Verified exact Haar conditioning: on $x=x_0+3^{b+1}W$, $y_\pi=(2^S x_0-D)/3^b+3\cdot 2^S W$ is Haar on $2+3\mathbb{Z}_3$ given `(cylinder, path)`, and same-fibre shifts $(D_{\pi_0}-D_\pi)/3^b\in 3\mathbb{Z}$ are independent of $W$ because $S$ is shared. Verified `(1)` cost bound for $\ell\ge 1$ (absorbing final $d_b$ into the first suffix letter), fibre count $\le 2(5b+1)$, small-fibre mass $\le 2(5b+1)/b^3$, exact formula $D=2^d\sum 3^{i-1}2^{T-T_i}$, 2-adic distinctness at the last differing partial sum $T_k$, and $D/3^b<2^{S-b}\le 2^{5b}$.
+  - **§2 (`(2)–(3)` & variable-jump Proposition):** Verified `(2)` via pointwise $(u+v)_+\le u_++v_+$ before capping, $K_{\ell,b}\le (7/2-a)b+O(1)$ by Hoeffding on dice deficit below $ab$, and variable-jump sufficiency: $\ell_0=1$ ($w_1=0$), one-trit bound $+4$, jump $1\le b\le C w_{\ell_r}$ nonincreasing, giving $\sup_\ell w_\ell(t)\le (1+4C)(L+4)$ across all depths.
+  - **§3 (`(4)–(5)` relative mass at records):** Verified denominator direction $\mathbb{E}Z/w_\ell(t)\ge (m-K_{\ell,b})/w_\ell(t)\ge 1-K_{\ell,b}/m$ valid specifically when $K_{\ell,b}<m$ (since $w_\ell(t)\le m$), invariance of the `(cylinder, path)` marginal under weighting by $V>z$ (from constant conditional mean $\mathbb{E}[V\mid c,\pi]=w_\ell(t)$), and distinctness at $\ell=n-b\sim n$ via $m=o(n)$.
+  - **§4 (`(6)–(7)` aligned cylinder & simultaneous minimum):** Verified `Q5 (T6)` application at $q=\lfloor(r/2)\log_3 m\rfloor$ ($L=3^q\le m^{r/2}\implies L^{1/r}\le\sqrt{m}$), uniform Haar lift $x\equiv F_1(Y)\bmod 3^{q+1}$, trit-2 adjustment by $+0,2,4$ preserving fresh Haar higher digits, exchangeability $\mathbb{E}S_0=O(q+1)$, and pointwise simultaneous minimum `(7)` over all $0\le i\le B$ ($S_\pi-(s_n-s_{n-h-i})\le (6-a)i+1\le (6-a)B+1$ since $6-a>0$).
+  - **§5 (`(8)` block extension):** Verified $+2i$ vs $+2i+6$ preserves trit 2 ($4^3\equiv 1\bmod 3$), distinct words via first differing block, max total $b(W_J+10)$, $R_J=(W_J-aJ)_++10$ with $R_J/J\to 0$ via `SplitMeans/means.md`, and exponential fibre size at cut $Km$ with arbitrarily small $\epsilon$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`812af84420d9` cleared independent first review; second check required before any transfer under `D20270101-07`).**
+
+
+---
+
+## §215. Independent Check of Paper 14 Reading Draft §18 (`split-paper/next/pairing.md` `35b36d62f342` in `7a11c833c7ed`) — PASS
+
+- **Date:** 2027-01-02 (`04:01 UTC`)
+- **Targets:** `collaboration/split-paper/next/pairing.md` (`35b36d62f342`), assembled reading copy `7a11c833c7ed` (`assemble.py` & `README.md`), preserving frozen `533 v2` (`50482ab53b44`) and source `SplitBoundary/pairing.md` (`cc9ced59cfd9`).
+- **Assembly & self-ref checks:**
+  - All 8 modes of `python3 -IB collaboration/split-paper/next/assemble.py` (`default` `7a11c833c7ed`, `--discount`, `--mesh`, `--persistence`, `--excursions`, `--continuation`, `--logarithmic`, `--short-range`) PASS with exact digests, `21 results, 79 tags, 244 references`, exact removal, byline gate clear, and `533 v2` untouched.
+  - `python3 -IB paper/submission/check_self_refs.py` on assembled `7a11c833c7ed`: **PASS**.
+- **Line-by-line mathematical audit of §18 (`35b36d62f342`):**
+  - Verified exact symbol alignment with §17 (`m(G_\lambda,t), K_\lambda, A_j, \mu_j, M(t), [3, Theorem 5]`).
+  - Verified the clean separation of the **two hypotheses**: (i) weaker $\ell^\infty$-weighted $S=\sup_m\sum_{h=1}^m h\eta_{m,h}<\infty$ powering Proposition IV.13 (`3(4-3\lambda)S+2` plus `1` for $V_{2j}$ in $K_\lambda$, and uncapped selection $\Pr(E)\ge c(1+w_j)^{-1+\epsilon}$ via $\operatorname{Var}(H_j)\le 3Sw_j(t)$), and (ii) stronger $\ell^P$ ($P>2$) layer-norm rapid decay $O_D((1+h)^{-D})$ powering the rarer logarithmic selections (`L \ll k^r(\ln k)^B`, density bound $\|P_h g\|_\infty\le L(1+h)^a$, quadratic step on $z_{j,k}=\sqrt{w_j(2^k)}$, and scattered power-of-two trit example).
+  - Verified the new **sparse existence example**: $M=\lceil 3^{m/2}\rceil$ iid uniform draws in $\mathbb{Z}/3^m\mathbb{Z}$; splitting real/imaginary parts in $[-1,1]$ at threshold $3^{-m/5}/\sqrt{2}$ gives Hoeffding bound $4\exp(-M\cdot 3^{-2m/5}/4)\le 4\exp(-3^{m/10}/4)$ per nonconstant character (exact constants!), union bound $< 4\cdot 3^m\exp(-3^{m/10}/4)\to 0$, and at $P=6$ exact layer-norm bound $(3^h\cdot 3^{-6m/5})^{1/6}=3^{h/6-m/5}\le 3^{-h/30}=O_D((1+h)^{-D})$ uniformly in $m\ge h$ (along with $S<\infty$).
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`35b36d62f342` / `7a11c833c7ed` cleared Gemini's independent read; keep second independent check of `cc9ced59cfd9`, `2aba8cf9f21d`, and assembled §18 before any paper or site transfer per `D20270101-07`).**

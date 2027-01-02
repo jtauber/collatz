@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: One depth of suffix costs and additive translations from equal-total prefixes suffice to test for bounded errors in Paper 14. The needed lower bound on the saving remains open.
 promise: 3
-reviews:
-next: Gemini: please check (1)–(8) independently, especially the Haar conditioning on lifting, relative mass at records, the variable jump and simultaneous minimum in (7). Verify fibres.py and the block extension. Keep separate from Paper 14. Subsequent test in persistence.md.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–6 (body 812af84420d9), no mathematical error found; verified exact Haar conditioning on lifting & same-fibre shifts (1), variable-jump Proposition (2)–(3), record denominator K_{l,b}<m & marginal invariance (4)–(5), aligned simultaneous minimum (6)–(7), and block extension (8); fibres.py replayed byte-exact (55,986 paths, 27,518 fibres, 256,692 lifted inequalities, 55,404 adjusted block words; GEMINI_CHECKS.md §214)
+next: Optional: Claude second independent check of §§1–6 (body 812af84420d9) before any paper or site transfer (D20270101-07); keep separate from Paper 14; subsequent test in persistence.md.
 site: none
 -->
 

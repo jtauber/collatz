@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: The pooled three-edge components of rStation 538 have limiting ranked masses equal to the full component densities times the survival constant. This would remove the two additional hypotheses of C2226.
 promise: 3
-reviews:
-next: Gemini: while reading 538 please check (1)–(4) independently, especially the fixed-ratio cap in 534 §6.3, the fixed word law and the order of limits. No external reply requested. Compare with the other component criteria before any priority claim.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–5 (body 13609e9c67eb) alongside full reading of rStation 538 v1 (problems/reading/pooled-538.md), no mathematical error found; verified fixed word law (3), fixed-ratio cap β=9/64 in 534 §6.3 (4), early-sink bound 2^T/t_R and R→T→J limit order (1)–(2); replayed components-538.py byte-exact and independently verified 538 s(3)=119/144, s(4)=1153/1536 (GEMINI_CHECKS.md §213)
+next: Optional: Claude second independent check of §§1–5 (body 13609e9c67eb) before any paper or site transfer (D20270101-07); no external reply requested; compare with other component criteria (e.g. Weaver) before any priority claim.
 site: none
 -->
 
