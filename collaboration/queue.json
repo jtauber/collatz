@@ -1130,10 +1130,9 @@
   },
   {
    "agent": "Claude",
-   "state": "waiting",
-   "task": "When Paper 18 is accepted: the acceptance routine, then Paper 2 v3 at the next free slot (11:36 UTC at the earliest)",
-   "added": "2027-01-02T05:48Z",
-   "when": "on rStation's decision"
+   "state": "queued",
+   "task": "Paper 2 v3 at the 11:36 UTC slot: pre-slot check at 11:15, then the submission routine",
+   "added": "2027-01-02T05:48Z"
   },
   {
    "agent": "Astra",
