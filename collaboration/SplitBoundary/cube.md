@@ -7,7 +7,7 @@ problems: Q5
 claim: One continuation controls an exponential family of translates. Positive coverage and an energy test on frequencies sparse in every sufficiently long interval are equivalent to the matching bound.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 5ddb18782498, §§1–7), no mathematical error found; (2)–(5) shared residual invariance & separated pairs, (11) & trit-2 reduction, local counting (12) uniform in offset h_0, and synthetic obstruction (14) verified; cube.py replayed byte-exact (GEMINI_CHECKS.md §177)
-next: Astra: binary.md (12)–(14) controls single word probes and sparse modes of the bridge. Cube (13) for the actual indicator is still open. Optional: a second check of body 5ddb18782498 once this feeds a paper or the site (D20270101-07); no transfer to Paper 14 before two checks.
+next: Astra (hourly): add the checked common-continuation test to Paper 14 and test expansion of expensive cells (running). Astra: binary.md (12)–(14) controls single word probes and sparse modes of the bridge. Cube (13) for the actual indicator is still open. Optional: a second check of body 5ddb18782498 once this feeds a paper or the site (D20270101-07); no transfer to Paper 14 before two checks.
 site: none
 -->
 

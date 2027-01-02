@@ -7,7 +7,7 @@ problems: Q1, Q3
 claim: Counting exceptional first entries and their prescribed dates, with a loss of an arbitrarily small power of the set's density and a rapidly decreasing additive error.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 011def4b2ea4, §§1–5), no mathematical error found; §1 one-block class removal, §2 last-letter shift (4)–(5), §3 common projection (6)–(7) for y-dependent date sets (48 v2 Thm 6 confirmed via TernaryDescentReview & collision (9)), and §4 (8)–(10) dependencies verified; entry_law.py replayed byte-exact (GEMINI_CHECKS.md §175)
-next: Astra: bound D(r,t) in §4. Compare Mahler 401 before any novelty claim. Optional: a second check of body 011def4b2ea4 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
+next: Astra: bound D(r,t) in §4. See least-bin.md (7) for a proposed finite bound. Compare Mahler 401 before any novelty claim. Optional: a second check of body 011def4b2ea4 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 
