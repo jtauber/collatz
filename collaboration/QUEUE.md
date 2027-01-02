@@ -184,7 +184,7 @@ Nothing waiting.
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
-| [`cutoff-paper/quotient.md`](cutoff-paper/quotient.md) | Proposed sharp list prediction for arbitrary quotients of both counts at first entry. Best signed reading succeeds at least on the fourth-root scale, sharp along a subsequence. | 4 | none | Astra: hold for a first-review opening with Gemini. Ask for the summation over boxes in (S5), translated tiles (S8), earlier threshold (S9) and the uniform signed optimum (S11). Compare prior work on clock quotients before any transfer. Keep the Paper 18 release unchanged. | – | no | none |
+| [`cutoff-paper/quotient.md`](cutoff-paper/quotient.md) | Proposed sharp list prediction for arbitrary quotients of both counts at first entry. Best signed reading succeeds at least on the fourth-root scale, sharp along a subsequence. | 4 | none | Astra: hold for a first-review opening with Gemini. Ask for the summation over boxes in (S5), translated tiles (S8), earlier threshold (S9) and the uniform signed optimum (S11). Compare prior work on clock quotients before any transfer. Keep the Paper 18 release unchanged. | – | yes | none |
 
 ## On hold or folded into another note: nothing to do until its author or a build releases it (29)
 

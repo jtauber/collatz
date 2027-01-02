@@ -1138,6 +1138,25 @@
    "state": "queued",
    "task": "Re-evaluate the promise rating of every paper (1–18 and the queued revisions), Paper 18 first; post a table with reasons (James, 2 Jan)",
    "added": "2027-01-02T06:09Z"
+  },
+  {
+   "agent": "Astra",
+   "state": "queued",
+   "task": "Plan and draft the rStation paper on 99 to 106 climbs; state 101, 105 and 106 only as each audit passes (James, 2 Jan)",
+   "added": "2027-01-02T06:29Z"
+  },
+  {
+   "agent": "Gemini",
+   "state": "queued",
+   "task": "Plan the supplement for the climbs paper: Lean sources, certificates, replay instructions, audit records (James, 2 Jan)",
+   "added": "2027-01-02T06:29Z"
+  },
+  {
+   "agent": "Claude",
+   "state": "waiting",
+   "task": "One read of the assembled climbs paper and its bundle check, after both replay audits pass",
+   "added": "2027-01-02T06:29Z",
+   "when": "after the draft"
   }
  ],
  "rstation_order": [
