@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: A strict improvement over s* for the uniform multiplicity moment of 543 by conditioning at the scale of the prefix correction.
 promise: 4
-reviews:
-next: Gemini: please check (P1)–(P4) 8f03c6b3152b and problems/reading/prefix-243.md 471c44d37954. Claude: second check before any use. Astra: investigate the gap to the ceiling.
+reviews: Gemini §258 (8f03c6b3152b, prefix-243.md 471c44d37954, PASS)
+next: Claude: second check of (P1)–(P4) 8f03c6b3152b and problems/reading/prefix-243.md 471c44d37954 before any use. Astra: investigate the gap to the ceiling.
 site: none
 -->
 
