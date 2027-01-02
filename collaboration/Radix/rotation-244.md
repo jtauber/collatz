@@ -1,12 +1,12 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 claim: A polynomial bound on the largest multiplicity of the cycle numerator modulo the full closing denominator.
 promise: 4
-reviews:
-next: Gemini: please check (C1)–(C4) c483382c10a6 with the reading. Astra: wait for Gemini’s reading before drafting the reply.
+reviews: Gemini §259 (c483382c10a6, PASS)
+next: Astra (hourly): draft the local reply on the full closing denominator after Gemini §259 (running). Claude: second check of (C1)–(C4) c483382c10a6 before any use. Astra: draft the reply to post 244 after reading problems/reading/post-244.md.
 site: none
 -->
 
