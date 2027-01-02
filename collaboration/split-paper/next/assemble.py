@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–40 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–41 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--restarts", action="store_true",
+                         help="reconstruct the reviewed §40 on repeated gap determination")
     earlier.add_argument("--entrances", action="store_true",
                          help="reconstruct the reviewed §39 on the inner walk and the dyadic loss test")
     earlier.add_argument("--decoding", action="store_true",
@@ -122,8 +124,11 @@ def main():
         ("decoding", "94af8f1c9345", "decoding", "8665f9acb3f6", "582b0e7d8663", 250),
         ("entrances", "0533bef8cbbd", "entrances", "18c591fb1f27", "f9800879d8a9", 250),
         ("restarts", "cf1dd04396c7", "restarts", "5642134a807d", "4ad652220c2f", 250),
+        ("entrances", "0533bef8cbbd", "front", "66a8c61bcfce", "cf09e03b0af1", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "front"
+        chain.pop()
         assert chain[-1][2] == "restarts"
         chain.pop()
         assert chain[-1][2] == "entrances"
@@ -188,6 +193,16 @@ def main():
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
             layers = (HERE.parents[1] / "SplitBoundary" / "local_minima.md").read_bytes()
             assert digest(layers.split(b"-->\n\n", 1)[1]) == "df5cd200b591"
+        if section == "front":
+            folder = HERE.parents[1] / "SplitBoundary"
+            for filename, tag in (("front_panel.py", "324e7a501afc"),
+                                  ("front_panel.txt", "736bb7a8a8dc"),
+                                  ("counts_17_20.txt", "49be1469423e"),
+                                  ("../SplitConverse/counts.txt", "6784b6486b66")):
+                assert digest((folder / filename).read_bytes()) == tag, filename
+            assert subprocess.check_output(
+                [sys.executable, "-IB", str(folder / "front_panel.py")]
+            ) == (folder / "front_panel.txt").read_bytes()
         if section == "expanding":
             fixed = (HERE.parents[1] / "SplitBoundary" / "zero_gaps.md").read_bytes()
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "526a92729a79"
