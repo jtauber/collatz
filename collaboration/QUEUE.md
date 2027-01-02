@@ -410,8 +410,8 @@ None.
 | [`first-drop/OUTREACH.md`](first-drop/OUTREACH.md) | Outreach plan | – | none |  | – | yes | none |
 | [`first-drop/first-drop.md`](first-drop/first-drop.md) | An early draft of Papers 3 and 5 | – | none |  | – | yes | none |
 
-## Not yet in the queue (0)
+## Not yet in the queue (1)
 
 Notes that mention Astra near the top but have no status header and no entry in `queue.json`. Add a header or an entry.
 
-None.
+- [`Departures/visitors.md`](Departures/visitors.md)

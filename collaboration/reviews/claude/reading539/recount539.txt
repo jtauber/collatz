@@ -1,0 +1,9 @@
+from (16, 5, 4) | reachable 61 | fixed points reachable [(-3, 0, 2), (-1, 0, 1), (16, 5, 4)] | paths to the next fixed point [((-3, 0, 2), 2), ((-1, 0, 1), 2)]
+from (48, 6, 4) | reachable 172 | fixed points reachable [(-3, 0, 2), (-1, 0, 1), (48, 6, 4)] | paths to the next fixed point [((-3, 0, 2), 2), ((-1, 0, 1), 2)]
+edges out of (-1, 0, 1) (self-loop excluded): []
+edges out of (-3, 0, 2) (self-loop excluded): [(-2, 0, 0)]
+edges out of (-2, 0, 0) (self-loop excluded): []
+e=2: reachable 2, most fixed points 1, skeletons with that many by |final carry|: {1: 1} | total 1 | |final carry| 7 by fixed points: {}
+e=6: reachable 77, most fixed points 2, skeletons with that many by |final carry|: {1: 2, 2: 2, 3: 2} | total 6 | |final carry| 7 by fixed points: {0: 9, 1: 7}
+e=10: reachable 3851, most fixed points 3, skeletons with that many by |final carry|: {1: 8, 2: 8, 3: 8} | total 24 | |final carry| 7 by fixed points: {0: 3328, 1: 2755, 2: 310}
+e=14: reachable 103041, most fixed points 4, skeletons with that many by |final carry|: {1: 32, 2: 32, 3: 32} | total 96 | |final carry| 7 by fixed points: {0: 1379877, 1: 1077687, 2: 139105, 3: 4173}
