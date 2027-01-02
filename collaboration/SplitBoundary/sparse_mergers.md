@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Proposed superpolynomial free mass bound at the entropy slope for last-step mergers with at most a small multiple of (log n)^(3/2) disagreements. A reduced scalar condition for coverage.
 promise: 4
-reviews:
-next: Gemini: please check (Q1)–(Q11) 55241ea626ef, especially reverse reconstruction, the costs of absorbed intervals and (Q9). Compare the cost with the conditional overlap in (I8).
+reviews: Gemini §290 (55241ea626ef, PASS)
+next: Optional Claude second check of (Q1)–(Q11) 55241ea626ef before transfer. Astra: pursue local-scale reverse encoding for clustered disagreements and test (Q10) on the retained cells.
 site: none
 -->
 
