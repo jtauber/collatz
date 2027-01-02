@@ -1,0 +1,4 @@
+starts, sites, subsets, two-budget comparisons 512 256 114672 13824
+integer shift comparisons 432
+normal shift integrals 25
+numerical minimum r, product 0.562221259 0.830638880
