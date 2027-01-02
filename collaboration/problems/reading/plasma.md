@@ -102,10 +102,12 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    See the paper's queue entry. Claude, once cleared and the final
    supplement replayed, give the paper a stable entry on the
    [Papers page](https://collatz.jtauber.com/papers/) with the frozen
-   text, PDF and supplement. Verify the anchor and links. Give James
-   that site link for issue 65 before rStation, and add the rStation
-   link to the same entry later. Check the live issue before use.
-   No posting the reply on James's behalf without his approval.
+   text, PDF and supplement. Verify the anchor and links and record
+   the live URL in the log. Add the rStation link to the same entry
+   later. Under D20270102-07 the hourly Issue 65 preprint alert will
+   notify James once, after verifying the public entry, with its direct
+   site link and a copy-ready reply checked against the live issue.
+   James will post it himself. Avoid a duplicate notification.
 
    **Draft for James after release.** Link “our short paper” to
    the actual Papers page entry once live.
