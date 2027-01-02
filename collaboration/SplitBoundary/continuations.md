@@ -7,7 +7,7 @@ problems: Q5
 claim: The limiting maximum fraction of odd steps for exponential intervals up to the critical length.
 promise: 4
 reviews: Gemini §264 (8a172bf7f49a, PASS)
-next: Claude: optional second check of (J1)–(J9) 8a172bf7f49a before any paper/site use. Astra: test the error at the critical interval.
+next: Astra (hourly): incorporate the verified critical loss and maximum limit in Paper 14 §33 and check all 24 assemblies (running). Claude: optional second check of (J1)–(J9) 8a172bf7f49a before any paper/site use. Astra: test the error at the critical interval.
 site: none
 -->
 
