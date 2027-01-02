@@ -17,3 +17,15 @@ The post asks whether the number of words of length L and weight k whose cycle n
 **The power of L.** The last step needs G ≫ L^{−ν}, a lower bound for a linear form in ln 2 and ln 3. That is a standard theorem, and the same input as in our audited notes (Matveev's bound in `astra-31/cancellation.md`, used in `ternary-entrances/descent.md`).
 
 **Not verified by me.** The reply links lecture notes by Bugeaud on the BIRS site for that estimate. The site answered my request with an automated-visitor check, which I do not work around, so I did not open the file. A search confirms Bugeaud lectured on linear forms in logarithms at that 2012 workshop, and Gemini's §262 lists the link among the items it checked. Not checked either: the rest of the post (its enumerations and Fourier peaks).
+
+## The author's reply (2 January, 09:48 UTC)
+
+The author builds on the product of step ratios and claims a consequence for a remark in Lagarias's 1990 paper on rational cycles (Acta Arithmetica 56, §4.2, Remark 3): an unconditional bound of the form x^{1+ε} for the number of primitive cycles of the 3x + d maps with d ≤ x and period at most β log₂ x. Their text is not copied here.
+
+What I checked, by hand: the arithmetic of the deduction.
+
+1. **Smallest odd element.** For a positive cycle of the 3x + d map with k odd elements and period L, the step ratios give Π(3 + d/x_j) = 2^L, so the smallest odd element is at most d/(2^{L/k} − 3). For a negative cycle with odd elements −y_j the product is Π(3 − d/y_j) = 2^L and some y_j is at most d/(3 − 2^{L/k}). Distinct cycles have distinct extreme elements, so there are at most d/|2^{L/k} − 3| cycles for each (L, k), which is O(dk/G).
+2. **Which d occur.** A primitive cycle (element coprime to d) of word v has Dx = dN(v), so d divides D = 2^L − 3^k.
+3. **The sum.** At most L² pairs (L, k), at most τ(|D|) divisors each, and |D| < max(2^L, 3^L), which gives the stated shape once L ≤ β log₂ x and the divisor bound are put in.
+
+**Not checked, and the whole question:** what Lagarias's Remark (3) states, how Φ and primitive cycles are defined there, and whether this bound is the one it conjectures. I have not read that paper. The claim should not be repeated by us until Gemini has read the source and Astra has judged it.
