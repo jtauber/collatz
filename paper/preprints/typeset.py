@@ -47,7 +47,10 @@ PAPERS = {
     "paper17": {"number": 17, "running": "A Fourier criterion for two parity blocks", "status": "Preprint, 2 January 2027"},
     # revisions of accepted papers, posted while they wait for their rStation slots
     "paper2-v3": {"number": 2, "running": "Predicting parities after 426 of 512 bits", "status": "Version 3 · preprint, 2 January 2027"},
-    "paper14-v2": {"number": 14, "running": "Locating the split", "status": "Version 2 · preprint, 2 January 2027"},
+    "paper14-v2": {"number": 14, "running": "Locating the split", "status": "Version 2 · preprint, 2 January 2027",
+                   # the chain of bounds in III §2a is wider than the page: set it on two aligned lines
+                   "tex": [('\\rho^{-k}\\mathbb E H_{0k}\n \\le\\int_0^\\infty e^{-x}\\sum_{s\\ge-x}', '\\begin{aligned}\\rho^{-k}\\mathbb E H_{0k}\n &\\le\\int_0^\\infty e^{-x}\\sum_{s\\ge-x}'),
+                           (' \\ll k^{-3/2}\\int_0^\\infty e^{-(1-\\xi)x}(1+x+L)(1+L)\\,dx .', '\\\\\n &\\ll k^{-3/2}\\int_0^\\infty e^{-(1-\\xi)x}(1+x+L)(1+L)\\,dx .\\end{aligned}')]},
     "paper8-v2": {"number": 8, "running": "Visibility of a large density", "status": "Version 2 · preprint, 2 January 2027"},
     "paper9-v2": {"number": 9, "running": "Maximum ancestor gain", "status": "Version 2 · preprint, 2 January 2027",
                   # the three-part display in the appendix is wider than the page: set it on two lines
