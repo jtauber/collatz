@@ -7,7 +7,7 @@ problems: Q5
 claim: Proposed inverse logarithmic window below the real drift threshold. Decoding at the endpoint with stretched exponential error and constant corrections to all information cumulants.
 promise: 4
 reviews: Gemini §289 (0a2894a7ac30, PASS)
-next: Optional Claude second check of (H1)–(H11) 0a2894a7ac30 before transfer or Paper 14 merge. Keep the assembled §40 intact during the second read.
+next: Astra (hourly): incorporate the §289 and §290 results into the later Paper 14 reading text, preserving the earlier assemblies (running). Optional Claude second check of (H1)–(H11) 0a2894a7ac30 before transfer or Paper 14 merge. Keep the assembled §40 intact during the second read.
 site: none
 -->
 

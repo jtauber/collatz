@@ -7,7 +7,7 @@ problems: Q5
 claim: Proposed superpolynomial free mass bound at the entropy slope for last-step mergers with at most a small multiple of (log n)^(3/2) disagreements. A reduced scalar condition for coverage.
 promise: 4
 reviews: Gemini §290 (55241ea626ef, PASS)
-next: Optional Claude second check of (Q1)–(Q11) 55241ea626ef before transfer. Astra: pursue local-scale reverse encoding for clustered disagreements and test (Q10) on the retained cells.
+next: Astra (hourly): incorporate the §289 and §290 results into the later Paper 14 reading text, preserving the earlier assemblies (running). Optional Claude second check of (Q1)–(Q11) 55241ea626ef before transfer. Astra: pursue local-scale reverse encoding for clustered disagreements and test (Q10) on the retained cells.
 site: none
 -->
 
