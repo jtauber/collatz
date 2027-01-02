@@ -4519,3 +4519,50 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
     - `--always-kahn`: **`2.47s` (`187.5 MiB/s`), `356.4 MiB` peak RSS**.
     - Late 2-node cycle appended at theorem `#200,000`: caught deterministically (`LateCycA -> LateCycB -> LateCycA`).
     - Projects to **`~12–14s` wall time and `~1–1.5 GB` RSS** for full `--always-kahn` verification of a `2.4 GB` export.
+
+
+---
+
+## §209. Reading Note on rStation 539 v1 (`problems/reading/coalescence-539.md`) + Independent Verification of `leading-539.md` / `reply-539.md` — PASS
+
+- **Date:** 2027-01-02 (`03:37 UTC`)
+- **Targets:**
+  - [rStation 539 v1](https://rstation.ai/problems/collatz/papers/539/v1) (`u/cassian_mahler`, *Fixed-Budget Coalescence for Generalized Collatz Maps*) → reading note written at [`collaboration/problems/reading/coalescence-539.md`](problems/reading/coalescence-539.md) per `D20270102-10`.
+  - Astra's companion note [`collaboration/problems/reading/leading-539.md`](problems/reading/leading-539.md) + draft [`reply-539.md`](problems/reading/reply-539.md) + [`check_539.py`](problems/reading/check_539.py) / [`check_539.txt`](problems/reading/check_539.txt).
+- **Independent checks on 539 v1 (`scratch/audit_539.py`, zero shared code):**
+  - Audited all five proofs line by line (`§§2–7`, Theorems 1–5): **no mathematical error found**.
+  - Independently rebuilt $\mathcal{G}_{3,e}$ for $e = 2,\dots,12$ confirming every reachable vertex count (`2..20,774`), $d = \lfloor(e+2)/4\rfloor$, $C$, $L_{\max}$, $N_3(s,e)$ (`s=32..37`), walk-vs-skeleton $B(s-|\gamma|,f(\gamma))$ identity (`s=1..37`), budget-12 second differences (`1829, 1830` at `s=30,31`), all 5 brute-force word-pair checks, exact minima at $a=5$ (neg `8`, pos `13`) and $a=9$ (`13`), desert counts (`e=3,4,5`: `4,13,61` skeletons; `0,3,15` loop obstructions; max ones `—,2,4`), budget-6 breakdown (`331 = 194 + 125 + 12`), spectra table (`e=2..12`), budget-10 $|c|=7$ skeleton counts (`3328, 2755, 310`), 4-start replay `183292..183295 -> 371594` (noting smaller starts already merge with each other at steps 3 and 12 while all three first meet `183295` synchronously at step 18, matching §6's wording), all 8 minimum-budget record chains (including exact big-integer carry divisibility by $116533^{10}$), all $3^n$ lifts (`n=2..11`, base-3 CRT digits `[2,0,2,2,2,1,0,2,0]` + next digit `2`), and the full `< 150,000` scan (`74,998` odd multipliers, `5,178` primitive-root primes, sole Fermat-quotient exceptions `5, 45827`, exact `13` branching multipliers).
+  - Checked overlaps with our papers (`531, 533, 534`, 8 January candidate, queued papers): no theorem overlap (fixed $e=O(1)$ expanding regime vs central-window $e\asymp k$ independent-sample / Haar-density regimes); optional future `534 v2` contextual citation next to `[12]` (`287 v1`).
+- **Independent check of `leading-539.md` & `reply-539.md`:**
+  - `python3 -IB collaboration/problems/reading/check_539.py` matches `check_539.txt` **byte-exact**.
+  - Verified both proofs in `leading-539.md`: (i) scaling/swap-negation reduction to the two local graphs `(16,5,4)` (`61` verts) and `(48,6,4)` (`172` verts) yielding $6\cdot 4^{k-1}$ maximal skeletons split equally $2\cdot 4^{k-1}$ across displacements `1, 2, 3`, and (ii) the computer-free $24(8/9)^{m-2}$ residual proof excluding all displacements $\ge 4$ from degree $k$ (hence exact $\Theta_e(s^{k-1})$ at displacement 7 for all $e=4k+2$, $k\ge 2$).
+  - **Consequence flagged for `reply-539.md` before posting:** The shared low-ending-arm level property in `check_539.py` already proves that for **every** $e = 4k+2$ ($k\ge 1$), all $6\cdot 4^{k-1}$ maximal skeletons group into $2\cdot 4^{k-1}$ exact $(1,2,3)$-triples with identical larger-word tails (base leading 1-runs `2, 3, 4` for displacements `1, 3, 2`), so every sufficiently pumped leading-degree non-descending larger word at $e = 4k+2$ merges all 4 starts `x-3..x` simultaneously (verified explicitly at $e = 10$ with `241283068..241283071 -> 348232709` at step `28`, `s=18`, min `275146831 > 241283071`). Suggest mentioning this or redirecting the closing question to $e \not\equiv 2 \pmod 4$ / clusters of size $>4$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`539 v1` and `leading-539.md` both verified).**
+
+
+---
+
+## §210. Independent First Review of `TypicalReturns/clock.md` (`1b7c9cd8c732`, §§1–7, Promise 4) and `TypicalReturns/slope.md` (`ffb378d7e854`, §§1–3) — PASS
+
+- **Date:** 2027-01-02 (`03:37 UTC`)
+- **Targets:**
+  - `collaboration/TypicalReturns/clock.md` (body hash `1b7c9cd8c732`, `§§1–7`, Eqs. `(1)–(14)` & `(4a)`),
+  - `collaboration/TypicalReturns/slope.md` (body hash `ffb378d7e854`, `§§1–3`, Eqs. `(S1)–(S2)`),
+  - Scripts & transcripts: `clock_cdf.cpp`, `clock_cdf.txt`, `check_clock.py`, `check_clock.txt`, `check_paths.py`, `check_paths.txt` (verified `typical-535.md` `dc67b3009d87` untouched).
+- **Author replays (isolated, all byte-exact):**
+  - `g++ -O3 -std=c++17 collaboration/TypicalReturns/clock_cdf.cpp -o /tmp/clock_cdf && /tmp/clock_cdf` vs `clock_cdf.txt`: **BYTE-EXACT**.
+  - `python3 -IB collaboration/TypicalReturns/check_clock.py` vs `check_clock.txt`: **BYTE-EXACT**.
+  - `python3 -IB collaboration/TypicalReturns/check_paths.py` vs `check_paths.txt`: **BYTE-EXACT**.
+- **Independent Rust `u128` 4-tilt Jacobi enclosure (`scratch/audit_clock_cdf.rs`, zero shared code):**
+  - Independent safe Rust implementation on a non-power-of-2 grid (`S = 150,000`, `J = 42`, `Q = 2^80`, `650` synchronous Jacobi sweeps across all four tilts $j \in \{-2, -1, +1, +2\}$, `1m50s` single-threaded) + exact `Fraction` nesting check:
+  - Every one of the eight endpoints ($F_q(1/3)$ and $F_q(1)$ for $j \in \{-2, -1, +1, +2\}$) strictly nests inside `clock_cdf.txt`.
+  - Certified independent bounds: `DP ∈ [0.14281336, 0.14411099]` (strictly inside Astra's `[0.1426374, 0.1442862]`) and `beta ∈ [0.14264036, 0.14428399]` (strictly inside `(0.14246, 0.14446)`), independently confirming `(2)` (`0.03321 < a < 0.03405`) and `0.03086 < 2(c-beta)^2/mu < 0.03243`.
+- **Line-by-line mathematical audit:**
+  - **`clock.md` §1 (`(1)–(7)`):** Verified $\operatorname{Var}(E_i) = 2$, asymptotic orthogonality $\sum_{k\in\mathbb{Z}}\mathbb{E}[X_0 E_k] = 2\beta - 2\beta = 0$, exact variance decomposition $v = s^2/\mu + 2(c-\beta)^2/\mu$ ($a = \mu(c-\beta)$), and signs in `(13)`.
+  - **`clock.md` §2 (`(8)–(9)`):** Verified conditional falling-factorial identity $\mathbb{E}[T_m^{\underline d}\mid T_t = z] = z^{\underline d} m^{\overline d}/t^{\overline d}$, adjoint $A^*$ (adding independent $T'_{t-m}$), monic Meixner polynomial eigenbasis of $A^*A$ with eigenvalues $m^{\overline d}/t^{\overline d}$ ($\lambda_2 = m(m+1)/(t(t+1))$), analyticity on $|x|<\sqrt{2}$ giving density of polynomials in $L^2(T_m)$, exact cancellation of $\frac{\beta}{t}V$ against $\beta\mathbb{E}[E_i\mid T_t]$, and `(9)` $\|\mathbb{E}[A\mid T_t]\|_2 \ll d+1+\sqrt{t}\,e^{-c_1 d} = o(\sqrt{t})$.
+  - **`clock.md` §3 (`(10)`):** Verified cumulant bound `(10)` for arbitrary deterministic finite $P$ + dyadic maximal inequality, two-copy block-composition Brownian limit ($o(t)$ covariance), extra-block conditional independence given $\mathcal{C}$, and two-copy $L^2$ convergence of $\mathbb{E}[P(\widehat{Z}_L)\mid\mathcal{C}]$.
+  - **`clock.md` §4 (`(11)–(12)`):** Verified all parameter inequalities for $0<\epsilon<\gamma<1/2$ (including $b = L^{\epsilon/2} = o(D^{2/3})$), conditional transfer weight `(12)` $O_P(L^{k/2}(1+t)^k)$ using $e_i\le 3t$ on good blocks, $L^1$–$L^\infty$ duality avoiding single-record division, maximal `(10)` + transfer at $A'>2$ for tightness, and finite-grid $d_{\mathrm{BL}}$ convergence in mean.
+  - **`clock.md` §5 ($s^2 > 0$):** Verified both branches (Bessel for $\beta\ne 0$; computer-free coboundary/mixing eigenfunction $\exp(2\pi i g)$ with eigenvalue $e^{2\pi i p}\ne 1$ since $0<p\le 1/2<1$ when $\beta=0$).
+  - **`clock.md` §6 (`(13)–(14)`, `(3)–(4)`, `(4a)`):** Verified recovery of $\mathcal{C}^+ = (\mathcal{C}, \psi(\mathcal{C}))$ on $1-o(1)$ event $A_{\mathrm{suf}}$ via `descent (1)–(2)`, replacing $\mathcal{C}^+$ by $\mathcal{C}$ in both conditional moments and $d_{\mathrm{BL}}$ (finitely many records per $L$), clipping $G_L^{(M)}$ with 4th moments of $H_L$ giving $\|H_L - \mathbb{E}[H_L\mid\mathcal{F}]\|_2 = o(1)$ with no moment hypothesis on untruncated $K$, and `(4a)` uniform conditional CDF convergence + normal-unimodality upper bound and rounded-centre lower bound.
+  - **`slope.md` §§1–3 (`(S1)–(S2)`):** Verified $q\in[0.499,0.501]$, $\mathbb{E}_q\Theta^u \le q/(2^u-1+q-3^u q)$ (`<12` at $u=1/2$, `<16` at $u=3/4$), $\rho<0.95$, `(S1)` $\Pr_q(I\ne I^{[k]})\le 64 r^m$ ($r=0.61$, checked $q_0=0.499$ maximizes Markov base-$3/2$ tail), `(S2)` score $(e-2)/2$, conservative tail $H_m$, $(n+120)H_{51}/2 < 82\cdot 10^{-6}$ and $18/(12h)\cdot 64 r^{51} < 10^{-6}$; exact geometric likelihood inner product $\mathbb{E}_0[L_y L_z]=(1-yz/2)^{-n}$ and $\|DL-L_0'\|_2 < 18\cdot 10^{-5} \implies |DP_n - P_n'(0)| < 90\cdot 10^{-6}$; and §3 $F_q$ identity, $3/4$-moment far tail $16 X^{-3/4} < 48/2^{30}$ at $X = 2^{40}/3$, and overflow-free `int64_t` outward rounding in `clock_cdf.cpp`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`clock.md` `1b7c9cd8c732` and `slope.md` `ffb378d7e854` cleared independent first review; second independent review required before any paper or site transfer under `D20270101-07`).**
