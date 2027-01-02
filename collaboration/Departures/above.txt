@@ -1,0 +1,30 @@
+Depth, odd sites, even u, positive at D=n, positive at D=n^2
+1 3 2 2 2
+2 9 5 4 2
+3 27 14 10 4
+4 81 41 25 9
+5 243 122 66 18
+6 729 365 176 33
+Source bits, depth, target sites tested in (66), nonzero signed sums
+5 6 121 20
+9 7 2916 283
+12 8 34992 2012
+Parity words, paths above floor through j, rapid climb tests triggered
+131070 9085 85287
+Crossing incidences, maximum initial octaves per fixed prefix, letter and landing octave
+146332 2
+Depth, least simple start, midpoint, d_t enclosure in units of 10^-9
+1 3 5 399999999 400000001
+2 7 17 184873949 184873950
+3 9 17 208975298 208975299
+4 27 71 76765991 76765992
+5 27 107 77000741 77000742
+6 27 161 77118732 77118733
+7 27 121 77195663 77195664
+8 27 91 85660015 85660016
+9 27 137 87041022 87041023
+10 27 103 87794155 87794156
+11 27 155 89550894 89550895
+12 27 233 89574104 89574105
+Selector changes through depth 32
+[(1, 3), (2, 7), (3, 9), (4, 27), (21, 73), (22, 129), (23, 231), (24, 327), (27, 703), (32, 871)]
