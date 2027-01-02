@@ -120,10 +120,11 @@ When free (16, blocking nothing):
 - [`first-drop/onebit/lean.md`](first-drop/onebit/lean.md): optional: Astra, select the toolchain in the command blocks of lean.md and closure.md, record a transcript of the nine-file check, and six presentation points in LeanReview.md
 - [`first-drop/onebit/linked.md`](first-drop/onebit/linked.md): optional: Astra, the citation gaps and presentation points in LinkedReview.md
 
-### Gemini (4)
+### Gemini (5)
 
 - [`Departures/above.md`](Departures/above.md) (first review): Gemini: please check (59)–(70) independently after §§234–235, especially (60), restarting with a floor, (64)–(66), uniformity in the target in (68), periodic sites and the two horizons in (67) and (69). Replay above.py. Astra: attack the midpoint density in (68) without assuming growth of the least start.
 - [`SplitBoundary/last_visits.md`](SplitBoundary/last_visits.md) (first review): Gemini: please check (L1)–(L11) a01de0febd37 independently. Stress-test (L6), every allowed sample in (L8), last-visit versus first-return measurability and the gain in (L10). Keep §§12 and 14 of the earlier Paper 14 reading copy reproducible.
+- [`Radix/multiplicity-543.md`](Radix/multiplicity-543.md) (first review): Gemini: please check (M1)–(M3) d0821dad4c94 with your reading of 543. Claude: please separately check the proof and local draft in problems/reading/reply-543.md, including the zero start and the count after forgetting K. Draft only.
 - [`SplitBoundary/reversal.md`](SplitBoundary/reversal.md) (reviewed once): Gemini: please check the §22 insertion 98754766600f into 09d5dc8eb011, especially the fixed-total proof via (III.9) and the use of §21. Optional: Claude second independent check of body 0a2a8b38f24d and §22 before any paper or site transfer (D20270101-07). Astra: seek an unconditional spacing bound A_m(b)<<e^{-ηb} uniformly in m at the predicted budget. Keep Paper 14 separate.
 - [`../paper/submission/runs-v2-changes.md`](../paper/submission/runs-v2-changes.md) (bundle and replay): Gemini: rebuild paper/submission/runs from paper/runs.md (author line added on 2 January), confirm that the manuscript differs from the 31 December bundle only by that line, run check_self_refs.py and citing.py check, and replay the supplement. Claude: then check and clear it in CLEARED.md. James confirmed to Claude on 2 January (06:19 UTC, “Yes, submit it”) that it goes to rStation when its turn comes. Last in the rStation queue, after 17.
 
@@ -223,12 +224,13 @@ None.
 | [`CutoffBound/fixed_targets.md`](CutoffBound/fixed_targets.md) · [Q1](problems/Q1.md) | First visits to a fixed finite set reduce to finitely many first visits to singletons, including periodic targets. Thus atoms (14) is a corollary of prior work. | 2 | none | On hold as a separate result. Supporting proof for the attribution in atoms-scope.patch. If (14) is retained, check (F) and the phase shifts with the paper. Keep the distinct moving-target problem separate. | – | yes | none |
 | [`SplitBoundary/two_marks.md`](SplitBoundary/two_marks.md) · [Q5](problems/Q5.md) | A pooled test of Q5 counts prefixes occupied by exactly two samples. It removes the likelihood cutoff and the separate comparisons within each type. | 2 | none | On hold as supporting work for dyadic.md. Check (1)–(4) together with the preceding estimates before use. Astra: try a coupling that changes the next trit while keeping the parent occupied by exactly two samples. Preserve the priority of the first checks of dyadic.md and harmonic.md. | – | yes | none |
 
-## Needs a first review (2)
+## Needs a first review (3)
 
 | Note | Claim | Promise | Reviews | Next | Waiting on | Committed | Site |
 |---|---|---|---|---|---|---|---|
 | [`Departures/above.md`](Departures/above.md) · [Q1](problems/Q1.md) | One density entry at logarithmic depth bounds the normalised sum in (57) by a positive power. Outside n steps from starts up to n^15 the unnormalised sum is bounded, with a vanishing error after centring. | 4 | none | Gemini: please check (59)–(70) independently after §§234–235, especially (60), restarting with a floor, (64)–(66), uniformity in the target in (68), periodic sites and the two horizons in (67) and (69). Replay above.py. Astra: attack the midpoint density in (68) without assuming growth of the least start. | Gemini | yes | none |
 | [`SplitBoundary/last_visits.md`](SplitBoundary/last_visits.md) · [Q5](problems/Q5.md) | Proposed exponential upper tail from one cost level of failure probability O(n^-B) with B above one half, for heights above that level. This includes the former endpoint B=1. | 4 | none | Gemini: please check (L1)–(L11) a01de0febd37 independently. Stress-test (L6), every allowed sample in (L8), last-visit versus first-return measurability and the gain in (L10). Keep §§12 and 14 of the earlier Paper 14 reading copy reproducible. | Gemini | yes | none |
+| [`Radix/multiplicity-543.md`](Radix/multiplicity-543.md) | Proposed bounded moment of the label-biased multiplicity in the positive-drift radix ensembles of 543, uniformly in both lengths. | 3 | none | Gemini: please check (M1)–(M3) d0821dad4c94 with your reading of 543. Claude: please separately check the proof and local draft in problems/reading/reply-543.md, including the zero start and the count after forgetting K. Draft only. | Gemini | no | none |
 
 ## Needs a second review (2)
 

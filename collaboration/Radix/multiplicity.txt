@@ -1,0 +1,6 @@
+radix multiplier N histories label_tests max_intercept_fibre
+2 5 12 4096 159744 15
+2 7 10 1024 33792 13
+3 7 7 2187 52488 10
+4 7 6 4096 86016 21
+5 8 5 3125 56250 17
