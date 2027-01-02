@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -246,18 +246,41 @@ checked insertion 99033f7f85c8 in 5d2ffac13aa2, including both
 shorter Hölder deductions. A second independent
 read is required before transfer.
 
+### Conditional cost distributions
+
+[Proposition IV.23](transport.md) combines the common envelope
+of [transport](../../SplitBoundary/transport.md) d097e6ac2454 with
+[the revealed multiplier](../../SplitBoundary/revealed.md)
+5b28576c0b01. [Gemini §§253–254](../../GEMINI_CHECKS.md) checked
+both sources. The exponential bound with a revealed multiplier
+is sharp in order for the distance between laws. It does not settle
+the upper tail for the costs. Insertion 7640223d5d2c in 9f3193f96d2f
+awaits a check. A second independent read is required before transfer.
+
+### Testing exponential decay with restricted inputs
+
+[Proposition IV.24](incidence.md) uses [sparse affine inputs](../../SplitBoundary/incidence.md)
+e0db42c8cfb2. [Gemini §255](../../GEMINI_CHECKS.md) checked
+the source. The test allows editing every fourth trit after seeing a
+fair multiplier. An artificial example shows the limit of the two
+projection inequalities. The test on the actual cost is still open.
+Insertion 84992dcfb5a8 in 4f48d761461b awaits a check. A second
+independent read is required before transfer.
+
 ### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 5d2ffac13aa2 contains all sixteen
-additions and the byline. It has 30 results, 79 equation labels
-and 249 equation references. The script checks removal of each
+two texts. The default assembly 4f48d761461b contains all eighteen
+additions and the byline. It has 32 results, 79 equation labels
+and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--word` for f98582497de9 through §26,
+Use `--transport` for 9f3193f96d2f through §28,
+`--pair-moments` for 5d2ffac13aa2 through §27,
+`--word` for f98582497de9 through §26,
 `--trials` for 4e583dc2f64d through §25,
 `--averages` for b5620ae88f06 through §24,
 `--last-visits` for f27c0eb88c53 through §23,
