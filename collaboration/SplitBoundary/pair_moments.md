@@ -7,7 +7,7 @@ problems: Q5
 claim: A joint exponential moment for one sparse displacement, at any fixed fraction below the marginal rate. A first violation forces a near-product exponent uniformly on destination subsets.
 promise: 4
 reviews:
-next: Gemini: please check (P1)–(P12), body 72c9d1aceb32. Test (P7) at the final trit, the exponent reserve and exact-total multiplier in (P10), then the first-violation window and unrestricted alternative. Astra: test retention or coverage at the same first violations.
+next: Astra (hourly): bound exceptional cells for sparse translations at the first Q5 violation via higher moments (running). Gemini: please check (P1)–(P12), body 72c9d1aceb32. Test (P7) at the final trit, the exponent reserve and exact-total multiplier in (P10), then the first-violation window and unrestricted alternative. Astra: test retention or coverage at the same first violations.
 site: none
 -->
 
