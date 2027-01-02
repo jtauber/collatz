@@ -342,6 +342,21 @@ the finite test at that resolution.
 
 ## Results others could use
 
+[Typical returns after Cassian Mahler 535](../TypicalReturns/typical-535.md).
+For [535 v1, Theorem 4](https://rstation.ai/problems/collatz/papers/535/v1)
+the integer lower bound has coefficient $p/2$ up to an arbitrarily small
+loss. The proposed density limit is the stationary rate $p/\log_2(4/3)$,
+between 0.2244879 and 0.2244908. The argument imports 48 v2, Theorem 6.
+It also gives Gaussian fluctuations on each fixed positive-density
+component, with the extra minimum-law input. Gemini's first check of
+the original proof passed (§207). A proposed [conditional path
+limit](../TypicalReturns/clock.md) and [slope bound](../TypicalReturns/slope.md)
+now ask how much of this variation can be predicted from the descent
+clock. Review them together. The original paper and the extension
+each need two checks before release.
+Keep this separate from [the minimum question](reading/record-lows-535.md)
+and the active 153-rise work.
+
 [Plasma AI watch](reading/plasma.md) under D20270101-20. Check for
 work to cite, opportunities to contribute and results that would help
 them. The first leads are [issue 65](reading/plasma-65.md) and
