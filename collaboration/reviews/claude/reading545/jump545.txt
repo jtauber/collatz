@@ -1,0 +1,23 @@
+1. m_L(j,x) from odd starts below 2^L equals the count of compositions with the stated residue, L = 1..14; every endpoint is below 3^j
+2. L: odd L-bit starts whose first Syracuse jump does not descend / passing the test 'at least L odd steps in the first floor(alpha L)'
+    3:     1 /     1
+    4:     1 /     2
+    5:     2 /     2
+    6:     4 /     4
+    7:    13 /    14
+    8:    16 /    24
+    9:    28 /    39
+   10:    38 /    53
+   11:    79 /   110
+   12:   173 /   229
+   13:   267 /   369
+   14:   580 /   780
+   15:   847 /  1155
+   16:  1869 /  2510
+   17:  2685 /  3690
+   18:  6083 /  8098
+3. eligible endpoints: fraction is at most twice the binomial tail for all feasible j, L = 3..14; largest ratio to the bound 0.5000
+4. survivors are at most the number of odd starts below 2^L whose checkpoint endpoint is eligible, L = 3..14
+5. t = 0.600124: prefix saving 0.029121987, suffix saving 0.029121821, suffix fraction 0.683593
+5. t = 0.6: prefix saving 0.029049406, suffix saving 0.029190769, suffix fraction 0.683805
+   crossing at t = 0.6001238543, common saving 0.029121902, power of the length 0.37171
