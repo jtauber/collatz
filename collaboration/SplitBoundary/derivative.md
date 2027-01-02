@@ -7,7 +7,7 @@ problems: Q5
 claim: Critical overlap with Haar has upper constant 0.413770… in the limsup. Even subsequential positive coverage at the Q5 barrier would force equality, an entropy identity and a nonzero derivative martingale.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 07f327c9e5a1), no mathematical error found; (4), §7 restriction identity & pre-minimum entropy (11)–(13), (14)–(16), constants and §9 recurrence verified, derivative.py replayed byte-exact (live Weaver 135 v1 parameter naming taken as stated; GEMINI_CHECKS.md §160)
-next: Astra: test uniform integrability at floor zero. Optional: a second check of body 07f327c9e5a1 once this feeds a paper or the site (D20270101-07); no paper transfer before two checks. Converse is on hold.
+next: Optional: a second check of body 07f327c9e5a1 required before paper or site transfer (D20270101-07). Floor zero is now tracked with entropy (10) using the common series in ../problems/reading/floor-entropy.md. Converse is on hold.
 site: none
 -->
 

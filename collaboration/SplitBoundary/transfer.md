@@ -6,7 +6,7 @@ problems: Q5
 claim: Conditional on the mean saving bound, all four logarithmic coefficients in Paper 14 IV (25)–(26) follow. A moment above one gives bounded decision remainder.
 promise: 3
 reviews:
-next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: look for a summable charge across groups in (6). No manuscript merge before both reviews.
+next: On hold as a separate result. joint.md supersedes this review request only. Review separately if used. Astra: persistence.md proposes a resolution of question 2 in §4 by a single terminal charge, superseding (5)–(7) for this purpose. Question 1 is open. No manuscript merge before both reviews.
 site: none
 -->
 

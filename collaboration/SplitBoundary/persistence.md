@@ -1,13 +1,13 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
-claim: Can one terminal comparison remove the triple logarithm in transfer (6)?
+claim: A single terminal cost mean controls moving tails and the decision remainder. A bounded first moment would suffice for all four matching terms, removing the triple logarithm in transfer.
 promise: 3
 reviews:
-next: Astra (hourly): prove the bounded decision remainder from the first moment via a common terminal depth (running).
+next: Gemini: first check of body cff5d0aa7638, §§1–6. Please prioritize over mesh.md once release checks are clear. Check (6) on a unit prefix, the common terminal date in (9), the decision bound (4), and the uniform tilt cost in (10). Replay persistence.py. Second review required before paper or site use.
 site: none
 -->
 

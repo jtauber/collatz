@@ -1,0 +1,7 @@
+r, u, slope, ceiling of 10^6 * 4D(v)/(v-v'): 3/8 7/18 1/8 96987
+r, u, slope, ceiling of 10^6 * 4D(v)/(v-v'): 977/2500 7817/20000 1/256 1310
+depth, slope, earlier hits, ending nonpositive, max on path: 10 1/256 73158 24372 8
+depth, slope, earlier hits, ending nonpositive, max on path: 10 1/8 48885 12599 7
+depth, slope, earlier hits, ending nonpositive, max on path: 10 1/2 18735 3083 5
+depth, slope, earlier hits, ending nonpositive, max on path: 10 1 6054 0 3
+[('conditional_sums', 358), ('earlier_hits', 208971), ('forced_hits', 2779), ('hits_ending_nonpositive', 52712), ('mixed_stops', 262), ('paths_at_slopes', 236184), ('positive_below_one', 290), ('stopped_tests', 1432), ('terminal_tests', 1222), ('tilts', 242)]
