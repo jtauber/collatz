@@ -7,7 +7,7 @@ problems: Q5
 claim: Cheap words in a typical cell first disagree near either end. Their surviving prefix count has a limiting mean after normalisation.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 3f0d10fac724, §§1–4) + boundary.md §§1–2 (1)–(5), no mathematical error found; loss charge (4), smoothing (9a), variable floor (9b)–(9d), equality sequence (10), and (11)–(12) verified; branches.py replayed byte-exact (GEMINI_CHECKS.md §179)
-next: Astra: bound the multiplicity in (12) from first disagreements at sublinear cuts. Optional: a second check of body 3f0d10fac724 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
+next: On hold: Return for the cheap coverage part of the binary test when first disagreements can be counted at a sublinear cut. Astra: bound the multiplicity in (12) from first disagreements at sublinear cuts. Optional: a second check of body 3f0d10fac724 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 

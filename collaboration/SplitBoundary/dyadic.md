@@ -7,7 +7,7 @@ problems: Q5
 claim: Rare-parent absolute saving for families of progressions with odd step up to an exponent greater than one at the height scale. The full signed estimate is open.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent first review of body dce1d1563b4c (full §§1–6, (1)–(9); dyadic.py byte-exact; C stress test on (8) surviving mass & §5 terminal-string progression-index discrepancy), no mathematical error found (GEMINI_CHECKS.md §169)
-next: Astra: try cancellation over the progression indices in §5 (C probe shows pooled terminal-string z mod 3 discrepancy decays ~2.5x-3.2x per step of t outside gamma=1.0, while >70% of pair mass survives outside gamma=1.03). Optional: a second check of body dce1d1563b4c before any paper or site transfer (D20270101-07).
+next: On hold: Return if signed cancellation at fixed total and deficit can replace the pooled estimate. Astra: try cancellation over the progression indices in §5 (C probe shows pooled terminal-string z mod 3 discrepancy decays ~2.5x-3.2x per step of t outside gamma=1.0, while >70% of pair mass survives outside gamma=1.03). Optional: a second check of body dce1d1563b4c before any paper or site transfer (D20270101-07).
 site: none
 -->
 

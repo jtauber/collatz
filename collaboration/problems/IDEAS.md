@@ -10,6 +10,30 @@ give the current questions, claims and next attempts. A candidate here
 can be worth returning to after a failed proof, a new estimate or a
 publication by someone else. The entries carry no ratings or review requests.
 
+## Q5 alternatives on 2 January
+
+The two active attempts answer different parts of [Q5](Q5.md).
+[Persistence (1)](../SplitBoundary/persistence.md) asks for a uniform
+bound on one terminal mean to obtain the four coefficients. Start at
+slope 1/256 and compare with the saving in equal halves.
+[Binary (10)](../SplitBoundary/binary.md) targets the full exponential
+tail. Test the excess in (T4) and cheap coverage in dilation (20)
+separately. Keep the nonunit first trit and all competing exponents.
+
+Each alternative below keeps its detailed instructions and review
+conditions in its source. None of the eight estimates is settled.
+
+| Source | When to return and what to test |
+|---|---|
+| [Mesh (3)](../SplitBoundary/mesh.md) | If the uniform mean stalls, average cost failures at allowance $2^k/k^2$ over blocks of $m_k$ depths starting beyond $m_k^2$. One good depth in each block suffices. |
+| [Logarithmic cut (13)](../SplitBoundary/logcut.md) | If that average fails, try the low-frequency bound on consecutive intervals. |
+| [Entropy (10)](../SplitBoundary/entropy.md) | With control of the [conditioned suffix](reading/floor-entropy.md), test summability of the mean squared trit errors. The last good prefix in (5) controls a separate posterior term. |
+| [Excursions (8)](../SplitBoundary/excursions.md) | For a stretched exponential tail, revisit the excursion sum. For an exponential improvement at $B=1$, find a way to avoid repeated losses. |
+| [Branches (12)](../SplitBoundary/branches.md) | For cheap coverage, bound multiplicity from the first disagreements when a sublinear cut can be controlled. |
+| [Bridge (29)–(30)](../SplitBoundary/bridge.md) | With new reversed-walk estimates, test decay of $q_n(0)$ with both shifts. Check the last trit separately via annulus (1). |
+| [Cube (13)](../SplitBoundary/cube.md) | Revisit with a bound on the actual indicator beyond the sparse modes controlled by binary (12)–(14). |
+| [Dyadic §5](../SplitBoundary/dyadic.md) | If signed cancellation is available for progression indices, test it at fixed total and deficit. The pooled numerical decay does not establish this. |
+
 ## Notes set aside on 1 January
 
 Under [D20270101-15](README.md#research-priorities-for-the-week) these

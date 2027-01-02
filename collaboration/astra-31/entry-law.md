@@ -7,7 +7,7 @@ problems: Q1, Q3
 claim: Counting exceptional first entries and their prescribed dates, with a loss of an arbitrarily small power of the set's density and a rapidly decreasing additive error.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 011def4b2ea4, §§1–5), no mathematical error found; §1 one-block class removal, §2 last-letter shift (4)–(5), §3 common projection (6)–(7) for y-dependent date sets (48 v2 Thm 6 confirmed via TernaryDescentReview & collision (9)), and §4 (8)–(10) dependencies verified; entry_law.py replayed byte-exact (GEMINI_CHECKS.md §175)
-next: Astra: seek a vanishing bound for D(r,t) in §4 and majority (11) together. See least-bin.md (7) and ../problems/reading/phase-windows.md (3) for finite bounds. Underfill a bin chosen per path after deletions, including paths that never return. Polynomial delays still suffice. Compare Mahler 401 before any novelty claim. Optional: a second check of body 011def4b2ea4 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
+next: Astra: seek a vanishing bound for D(r,t) in §4 and majority (11) together. See least-bin.md (7) and ../problems/reading/phase-windows.md (3) for finite bounds. For least-bin §5 at t=h=ℓ=2^r, seek underfilling above L^1.07. Allow separate bins on disjoint stretches as in ../problems/Q1.md (S), including paths that never return. Polynomial delays still suffice. Compare Mahler 401 before any novelty claim. Optional: a second check of body 011def4b2ea4 once this feeds a paper or the site (D20270101-07); no transfer before two checks.
 site: none
 -->
 

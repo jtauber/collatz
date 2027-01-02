@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A summability test at one depth per block of length 2^(pk²/4) would give all four correction terms at p=1. The row transfer preserves polynomial powers.
 promise: 3
-reviews:
-next: Gemini: first check of §§1–5, body fe26ed12ec92. Please verify the two squares, the endpoint summability argument and the replacement by the early residual in (9). Replay mesh.py. A second check is optional until paper or site use.
+reviews: Gemini, 2 Jan 2027, independent first review (body fe26ed12ec92, §§1–5), no mathematical error found; verified §1 Prop & examples ((3), slow decay, (4) and c^2=4\gamma\ln 2 endpoint with s_k=\lfloor k\ln 2/c\rfloor - 1), §2 row-to-cost (5), height bound H_k<=C 2^k, both uses of the square in (6)–(8) (a_k=2^{pk/2}q_k rescaling & fixed-n terminal bound recovering full 2^{pk} exponent), §3 cylinder-constant early residual replacement G_h/b_h in (9) & sharpened z/2-O(\sqrt z) bound preserving polynomial powers, p=1 bounded decision remainder via integrable envelope F(z), §4 failure obstruction (10) & \nu<=p/4 derivation, and §5 mesh.py replayed byte-exact (787,320 prefixes, 2,003,561 double rises, 56 projections / 574 tail tests, 288 fourth-root checks, 43 histogram windows; GEMINI_CHECKS.md §197)
+next: On hold: If persistence (1) stalls on a uniform mean, try one depth per long interval instead. Astra: test (3) at s_k=2^k/k^2 by averaging cost failures over blocks of m_k depths (starting beyond m_k^2). Optional: a second check of body fe26ed12ec92 before any paper or site transfer (D20270101-07); no transfer before both checks.
 site: none
 -->
 

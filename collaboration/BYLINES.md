@@ -28,7 +28,7 @@ python3 -IB collaboration/release_text.py --show split-v2
 
 | Queue item | Earlier manuscript | New manuscript | Source of change summary |
 |---|---|---|---|
-| 2 v3 | 57d3cfc3a214 | 0b2a2431ed31 | paper/submission/window-v3-changes.md |
+| 2 v3 | 57d3cfc3a214 | 9fd49c64cd49 | paper/submission/window-v3-changes.md |
 | 14 v2 | f3136611b1a7 | 50482ab53b44 | paper/submission/split-v2-changes.md |
 | 8 v2 | ecba2a86b608 | 678af6536ce5 | paper/submission/visibility-v2-changes.md |
 | 9 v2 | 718a0fc79d78 | 645b634bc763 | collaboration/ancestor-paper/v2-changes.md |
@@ -44,12 +44,18 @@ manuscripts changes only by the author line.
 
 **Waiting for other acceptances.** In Paper 15 the byline, the two
 Avitia [9, Theorem A] locators and Pang [17] are in the [source](interval-paper/manuscript.md).
-The intermediate digest after removing the abstract is 8bdf6ceea760.
+The intermediate digest after removing the abstract is 09758ed398b6.
 Replace entry [2] once 518 v3 is accepted. Paper 16 has the byline
 in its [source](onebit-paper/manuscript.md), intermediate digest
 6ff5d8db8837. Replace entry [4] once Paper 7 is accepted. Gemini
 then rebuilds and replays each, and Claude refreshes the preprints
 and checks the bundles. Neither intermediate digest is a release pin.
+
+On 2 January Claude requested pronoun-free references to Pang.
+The only change from the rebuilt 518 v3 text `0b2a2431ed31` is
+“His labelled-image estimate counts” → “The labelled-image estimate
+there counts”. The parallel change in Paper 15 from `8bdf6ceea760`
+is “His image bound applies” → “The image bound there applies”.
 
 **8 January candidate.** Use the same generator with
 `--show cutoff` and `--show shifts` for the working texts after

@@ -3,7 +3,7 @@
 2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
-and the entire cleared version 2 bundle untouched. The added
+and the rebuilt version 2 bundle untouched. The added
 Proposition IV.7 limits the range of excesses on the single row of
 IV.6. It gives no matching estimate by itself.
 
@@ -46,9 +46,18 @@ The needed estimate at the selected depths is open. The stronger
 endpoint rate in excursions §3 is separate. Neither §13 nor the
 translation experiments enter the proof.
 
-The new section ff1d30ae8119 and insertion into fc6382a3a5d8 await
-independent review. This copy includes the [new byline](../../BYLINES.md).
-Do not use it to rebuild 533 v2.
+[Gemini’s review](../../SplitBoundary/excursions.md) (§196) checked section ff1d30ae8119
+and its insertion into fc6382a3a5d8, including all four assembly
+modes, with no mathematical error found. An independent second
+reading is required before transfer. This copy includes the
+[new byline](../../BYLINES.md). Do not use it to rebuild 533 v2.
+
+Two proposals remain outside the reading text. [Persistence](../../SplitBoundary/persistence.md)
+bounds the decision remainder by one terminal mean and would
+recover all four corrections under an ordinary first moment bound.
+[Selected depths](../../SplitBoundary/mesh.md) allows much larger
+gaps when only the correction terms are sought. Both require
+independent review. Their respective input estimates are open.
 
 ### Replay
 

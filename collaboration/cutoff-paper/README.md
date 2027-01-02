@@ -86,6 +86,61 @@ correction. Keep the time-shift results and the histogram criterion
 only where they serve the argument. Show the finite gap between the
 explicit construction and the exact optimum, even when it is large.
 
+## One target for two dates
+
+2 January · Working comparison for [prediction (12)](prediction.md).
+The [calculation](compare_targets.py) and [transcript](compare_targets.txt)
+are separate from the reviewed proofs and await independent checking.
+
+Of the first 131,072 starts, 7,382 first reach the best set in the
+family below on date 33 or 34. The unrestricted optimum is 12,204.
+The predicted endpoint for two dates improves on the one-date choice
+by 573 starts even after optimising the delay for each.
+
+| Starts | Dates | End 1 | End 2/3 | Unrestricted | Gap from better band |
+|---:|:---:|---:|---:|---:|---:|
+| 512 | 17–18 | 22 | 22 | 79 | 57 |
+| 4,096 | 23–24 | 188 | 286 | 510 | 224 |
+| 32,768 | 29–30 | 1,566 | 1,815 | 3,413 | 1,598 |
+| 131,072 | 33–34 | 6,809 | 7,382 | 12,204 | 4,822 |
+
+**Family tested.** Put $N=2^m$, $t=2m$ and
+$R=\lfloor (3/2)^m 2^{\lfloor t^{1/4}\rfloor}\rfloor$.
+For $R/2^{16}<y\le R$ divide $2^m y/E$ by powers of three to
+obtain $r(y)\in(1/3,1]$. Set $r=0$ outside the band. The two
+choices $E=1,2/3$ are the multiplicative phases of $0,1-\log_2 3$.
+Neither folded phase can equal 1 here, by the factor of two in the
+numerator. Use the same target $T^{-d}\{y:r(y)>q\}$ for both dates.
+Vary $1/3\le q\le1$ and $0\le d\le\lfloor\sqrt t\rfloor$.
+The fixed band thickness, rounded height and unrestricted choice of
+delay in that range are finite test parameters. The comparisons give
+no estimate for the rate in (12).
+
+**Counting all cuts.** For a start $x$ put $r_j=r(T^j x)$.
+The first hit of the pullback is at $i$ exactly when
+
+$$
+\max_{d\le j<d+i} r_j\le q<r_{d+i}.
+$$
+
+For each of $i=t-1,t$, add one at the left endpoint and subtract
+one at the right whenever this interval is nonempty. Use rank zero
+for an earlier maximum outside the band. Summing in order over
+distinct rational cuts handles ties and yields the counts at all
+widths. Maximise their sum with a single $d,q$. At $m=17$ the
+winning $E=2/3$ has $d=0$ and $q=123142144/129140163$, giving
+4,505 and 2,877 hits. For $E=1$, delay one raises 6,244 to 6,809.
+
+The script builds each winning inverse image and replays its first
+hits from time zero. It checks all 1,346 cut and delay choices for
+$m=3,\ldots,7$ with $R=N$. It also checks the [unrestricted
+optimiser](../CutoffBound/first_windows.py) against all 4,240 subsets
+of the two dates' endpoint sets for $m=3,4,5$ combined. Removing
+other target sites can only eliminate earlier obstructions. Run
+from the checkout root with assertions enabled.
+
+    python3 -IB collaboration/cutoff-paper/compare_targets.py | diff -u collaboration/cutoff-paper/compare_targets.txt -
+
 ## What would justify a paper?
 
 A researcher given two consecutive histograms should be able to read
