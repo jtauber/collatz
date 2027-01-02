@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-1 January 2027 · [Section 12](logarithmic.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the entire cleared version 2 bundle untouched. The added
@@ -18,21 +18,37 @@ fb3dfe82c7e1, with no error found. An independent second read of
 the assembled revision is still required before transfer. No release
 is requested.
 
-The other recent checks concern the word law, additive representation,
-critical weights and the geometry of the remaining obstruction. None is
-needed for IV.7. In particular a bound for sums of endpoints does not
-give the single-word estimate in [binary (10)](../../SplitBoundary/binary.md).
+### One continuation for many translates
+
+The new Proposition IV.8 gives a different test for the same
+upper bound. All $6^k$ translates have a common continuation.
+At a record for the tail probability their union within **any**
+chosen prefix cell costs at most an explicit factor in probability.
+These records need not be records for the integrated tail in §11.
+The expansion needed for a contradiction is open.
+
+The source is [cube §§1–4](../../SplitBoundary/cube.md) 5ddb18782498,
+independently checked in [Gemini §177](../../GEMINI_CHECKS.md).
+The reading text takes $m<n$ to avoid a boundary convention at
+zero and uses only consecutive pairs. It includes the conditional
+version allowing the budget to depend on the cell. The new wording
+e37de0004289 and insertion into fff1ba049a92 await independent
+review. The results on sums of words and random multipliers are
+separate. No transfer or release before both checks.
+
+### Replay
 
 Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs the version 2 text f3136611b1a7, compares it with the
 submission when present, inserts dc13962d5f90 before the open questions
-and checks the resulting fb3dfe82c7e1. Removal restores version 2
-byte for byte. There are 15 results, 79 equation labels and 218
+to recover fb3dfe82c7e1, then adds e37de0004289 to obtain
+fff1ba049a92. Removal restores both earlier texts byte for byte.
+There are 16 results, 79 equation labels and 218
 equation references. This creates no submission files.
 
-Add `--short-range` to reconstruct the earlier a24471f628c9 with
+Add `--logarithmic` for fb3dfe82c7e1 (15 results) or `--short-range` to reconstruct the earlier a24471f628c9 with
 [section 4db70ed0cb97](short-range.md) from
 [short range §1](../../SplitBoundary/shortrange.md) c43de2ea5e8c,
-independently checked in Gemini §173. Both assemblies check the source,
+independently checked in Gemini §173. All three assemblies check the source,
 insertion and final digests.

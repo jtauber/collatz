@@ -1,4 +1,4 @@
-"""Assemble the exploratory §12 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–13 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -20,7 +20,10 @@ def digest(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
-    parser.add_argument("--short-range", action="store_true",
+    earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--logarithmic", action="store_true",
+                         help="reconstruct the reviewed logarithmic §12 alone")
+    earlier.add_argument("--short-range", action="store_true",
                         help="reconstruct the earlier §12 with dyadic cuts")
     args = parser.parse_args()
     base = subprocess.check_output(
@@ -45,16 +48,32 @@ def main():
     full = base.replace(anchor, extra+b"\n"+anchor)
     assert digest(full) == assembled
     assert full.replace(extra+b"\n", b"") == base
+    expected = 15
+    if not (args.short_range or args.logarithmic):
+        cube = (HERE.parents[1] / "SplitBoundary/cube.md").read_bytes()
+        assert digest(cube.split(b"-->\n\n", 1)[1]) == "5ddb18782498"
+        addition = (HERE / "continuation.md").read_bytes()
+        assert digest(addition) == "e37de0004289"
+        assert addition.startswith(b"### 13.") and addition.endswith(b"\n")
+        assert anchor not in addition
+        prev = full
+        full = prev.replace(anchor, addition+b"\n"+anchor)
+        assert full.replace(addition+b"\n", b"") == prev
+        assert digest(full) == "fff1ba049a92"
+        extra += b"\n"+addition
+        assert full.replace(extra+b"\n", b"") == base
+        expected += 1
+        print(f"§13 {digest(addition)}, prior assembly {digest(prev)}", file=sys.stderr)
     text = full.decode()
     check = runpy.run_path(str(V2 / "prepare.py"))["check_inheritance"]
-    check(base.decode(), text, expected_results=15)
+    check(base.decode(), text, expected_results=expected)
     tags = re.findall(r"\\tag\{([^}]+)\}", text)
     refs = re.findall(r"\(([IV]+\.[\dAB]+[a-z]?)\)", text)
     assert len(set(tags)) == len(tags) == 79
     assert len(refs) == 218 and set(refs) <= set(tags)
     assert text.count("$$") % 2 == 0
     assert all(line.count("$") % 2 == 0 for line in text.splitlines())
-    print(f"section {digest(extra)}, assembled {digest(full)}, "
+    print(f"§12 {added}, assembled {digest(full)}, "
           f"{len(tags)} tags, {len(refs)} references, exact removal", file=sys.stderr)
     if args.show:
         sys.stdout.buffer.write(full)
