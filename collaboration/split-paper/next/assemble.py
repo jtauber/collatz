@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–18 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–19 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--pairing", action="store_true",
+                         help="reconstruct the reviewed §§12–18 with the byline")
     earlier.add_argument("--discount", action="store_true",
                          help="reconstruct the reviewed §§12–17 with the byline")
     earlier.add_argument("--mesh", action="store_true",
@@ -54,6 +56,7 @@ def main():
         ("mesh", "fe26ed12ec92", "mesh", "077ab2c6fcc1", "0be1efa95d47", 237),
         ("discount", "6fc9b8ca8593", "discount", "87dc5ef386d8", "459fcbedaf17", 244),
         ("pairing", "cc9ced59cfd9", "pairing", "35b36d62f342", "7a11c833c7ed", 244),
+        ("fibres", "812af84420d9", "fibres", "496d4532f47f", "6955e9674189", 244),
     ]
     if args.short_range:
         chain = [("shortrange", "c43de2ea5e8c", "short-range", "4db70ed0cb97", "a24471f628c9", 218)]
