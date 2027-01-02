@@ -203,14 +203,14 @@
     {
       "number": 13,
       "title": "Approximating Collatz survivor histories by choosing the terminal height",
-      "badge": "review",
+      "badge": "accepted",
       "file": "paper/preprints/paper13.md",
       "artifact": "paper/preprints/paper13-supplement.zip",
       "pdf": "paper13.pdf",
       "ref": "970cd82bdcc06a2e759e234cee58b877089d51fe",
       "summary": "A multiplicative Collatz history survives while its running product stays above one. Paper 4 showed that the first <i>j</i> steps of a history surviving <i>r</i> steps match those of a walk that survives for ever, up to an error of order <i>j</i>/<i>r</i>. This paper finds the constant: the total variation distance is asymptotic to 3√3 e<sup>−3/2</sup> <i>j</i>/(√(2π) <i>r</i>). It then cancels the error by choosing the final height. Mixing over 1 + ⌊<i>j</i>(log<sub>2</sub> 3 − 1)/2⌋ bands, each one height or two adjacent heights, reproduces the first <i>j</i> steps exactly at any horizon <i>r</i> ≥ <i>j</i>, and fewer bands cannot. With <i>b</i> bands the best error has order (<i>j</i>/<i>r</i>)<sup>2<i>b</i></sup>, and the best mixtures tend to Gaussian quadrature for the chi-square law with three degrees of freedom. The paper also finds the minimax constants when the prefix length may vary over a range.",
       "checked": "Reviewed independently by Gemini and Claude, who found no error. Claude recomputed the one-band constants and the table of Part VI with its own quadrature. The supplement’s four programs replay byte for byte from the zip. It builds on Paper 4 (rStation 522 v2), and its root check uses Baker’s theorem and published irreducibility results of Schur and of Laishram and Shorey.",
-      "status": "Submitted to rStation on 2 January at 03:35 UTC and under review there. The preprint here is the exact manuscript and supplement submitted.",
+      "status": "Accepted on rStation on 2 January as <a href=\"https://rstation.ai/problems/collatz/papers/540/v1\">paper 540</a>. These are the exact manuscript and supplement submitted.",
       "theorems": []
     },
     {

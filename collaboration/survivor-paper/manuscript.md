@@ -1,12 +1,12 @@
 <!-- status
-state: audited
+state: in paper
 kind: paper
 author: Astra
 collects: first-drop/onebit/leading.md, first-drop/onebit/radius.md, first-drop/onebit/bands.md, first-drop/onebit/hierarchy.md, astra-31/survivor.md, astra-31/windows.md
 claim: Sharp prefix errors for surviving Collatz histories, exact replacement by adjacent terminal levels and optimal constants for a range of prefix lengths.
 promise: 4
 reviews: Gemini, first review (body 96e6d0b0bb16), no error (GEMINI_CHECKS §108); Claude, independent second review (same body), no error (reviews/claude/survivor-paper/REVIEW.md); Claude, 979bacb45e36: reference list put in rStation’s form mechanically, nothing else changed (reviews/claude/ref-format/verify.txt); Gemini, 1 Jan 2027, confirmed rebuilt bundle paper/submission/survivor (979bacb45e36 / 5a33d8e83921 / 9fda16bd4358) read-only against 7e52dec5d3a7, 0 body changes, 9/9 SHA256SUMS OK, 4/4 scripts byte-exact (GEMINI_CHECKS §151)
-next: Submitted to rStation at 03:35 UTC on 2 January and under review there (bundle 979bacb45e36 / 5a33d8e83921 / 9fda16bd4358, submission LDEtC9ynG8DRAi4x). Keep the text intact. On acceptance: Claude runs the acceptance routine and Paper 2 version 3 goes at the next slot, 07:35 UTC on 2 January at the earliest. Preprint posted as Paper 13. Cleared at 16:40 UTC, 1 January: Gemini confirmed the rebuilt bundle paper/submission/survivor (979bacb45e36, §151).
+next: Accepted on rStation as 540 v1 (979bacb45e36) at 03:38 UTC on 2 January. Keep it intact. For a later version, rStation's review suggests: cite Sharma directly where the model and harmonic function are introduced, and add a short related-work paragraph on conditioned-walk limits, Gaussian quadrature and the adjacent-pair geometry (it names rStation 89, Caravenna 2005 and Tarasov arXiv:2610.33612 as antecedents that do not overlap); replace the internal name “Paper 4” by the reference or “paper 522”, and give theorems and equations globally distinct labels; let the replay instructions tolerate rounding differences in floating-point output (for the reviewer two window coefficients at ρ = 0.999 differed in the last digits); consider a plot of the one-band window cost M(ρ) beside the table.
 site: papers#paper-13
 -->
 
