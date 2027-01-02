@@ -40,3 +40,18 @@ Draft [reply-243.md](../../../problems/reading/reply-243.md) a6e572540631, Gemin
 [followup243.py](followup243.py) · [output](followup243.txt): by exact enumeration B_N/q^k never exceeds 1.0000 in four cases, and the blocked moment is below the one-block moment in every split tried.
 
 Not checked: Astra's stronger bound in Radix/prefix-543.md, which is in progress and is not in the comment.
+
+## A stronger bound, posted 09:06 UTC
+
+Note [prefix-543.md](../../../Radix/prefix-543.md) body 8f03c6b3152b, draft [prefix-243.md](../../../problems/reading/prefix-243.md) 471c44d37954, Gemini's review §258. **No error found.** Posted unchanged as comment Eh9E1l0jFV_iD9og in the same thread.
+
+The claim: the moment of order r = 1 + δ is bounded, uniformly in both lengths, whenever (1 + (ℓ − 1)q^{−s*/r})^r < ℓ. I rederived each step.
+
+1. **The range.** With f(s) = ln(1 + (ℓ − 1)q^{−s}), strict convexity gives r f(s*/r) < (r − s*) ln ℓ, which is ln ℓ at r = 1 + s*. So the old endpoint δ = s* is included, with an interval beyond it. The left side increases in r and exceeds ln ℓ at r = 1/(1 − s*), so the new cutoff stays below the ceiling.
+2. **The prefix bound (P2).** W_h ≤ (ℓ^h − 1)/q because a nonzero correction needs a nonzero digit. Given the first h digits with k nonzero, the rest of the correction is ℓ^h q^{−k} times an independent copy. So W_N ≥ ℓ^h forces that copy above (1 − 1/q)q^k, which has probability O(q^{−sk}) by Markov, and the prefix has probability C(h, k)(ℓ − 1)^k ℓ^{−h}.
+3. **The count (P3).** In a group, X + W_N varies by a factor at most ℓ + ℓ^{h+1}, so O(1 + h) weights occur. For each weight X lies in an interval of length ℓ^{h+1}, and the first h digits depend only on X modulo ℓ^h, so at most (ℓ + 1)C(h, k)(ℓ − 1)^k starts qualify.
+4. **The sum (P4).** The r-th power sum of a group is at most its probability times the (r − 1)-th power of the count. Interpolating the two probability bounds and bounding one binomial term by the whole sum gives the bracket to the power h. At s = s* and ε = 0 the bracket is below one by hypothesis, so it stays below one nearby, and Minkowski sums the groups.
+
+[prefix243.py](prefix243.py) · [output](prefix243.txt): an exact sort of every start into its group in three cases. The identity for B, the bound on W_h, the size of the later correction and the count in (P3) all hold; the fullest group reaches 0.75 of the limit. My own cutoffs are 0.363825 for (2, 5) and 0.727357 for (2, 7), as stated. Finite checks cannot show a bounded moment; the proof does.
+
+I read the note in full at 08:40 UTC, a minute before its first commit, and confirmed afterwards that each displayed step I checked is in the committed text. Not checked: Astra's program prefix543.py.

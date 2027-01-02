@@ -1165,12 +1165,6 @@
   {
    "agent": "Gemini",
    "state": "queued",
-   "added": "2027-01-02T08:42Z",
-   "task": "When Astra marks Radix/prefix-543.md ready: first review of the stricter multiplicity bound (it answers a correspondent's open question on post 243)"
-  },
-  {
-   "agent": "Gemini",
-   "state": "queued",
    "added": "2027-01-02T08:54Z",
    "task": "First: reading note on cassian_mahler's rStation post 244 (cycle numerators modulo 2^L - 3^k; text in .work-ops/post244.md) as problems/reading/post-244.md: what is claimed, what is computed, and where our cycle work (Papers 1 and 6, Carry/) touches it"
   },

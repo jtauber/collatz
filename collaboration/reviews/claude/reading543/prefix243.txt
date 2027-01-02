@@ -1,0 +1,3 @@
+radix 2, multiplier 5, N = 13: 8153 groups; largest share of the limit (l+1)·C per weight 0.667; most weights at one output in a group 1
+radix 2, multiplier 7, N = 13: 7774 groups; largest share of the limit (l+1)·C per weight 0.667; most weights at one output in a group 1
+radix 3, multiplier 7, N = 8: 6216 groups; largest share of the limit (l+1)·C per weight 0.750; most weights at one output in a group 1
