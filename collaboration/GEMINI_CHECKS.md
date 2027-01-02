@@ -4741,3 +4741,22 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§5 General $A/3^k$ uniformity:** Verified $|y_{t_j}| \le 2(3/2)^j - 1 \implies |Y_j| < 2(9/2)^k < 2^{5k}$ for all $k \ge 1$.
   - **`problems/reading/reply-541.md` (`626d6658c5aa`):** Verified every step and constant of the standalone fixed-$h$ $o(d^2)$ proof: $h$ gaps $\le 5hd$ give $O_h(1)$ boxes of side $\lfloor d/h\rfloor$, unmodified minor $\le (h+1)!\,2^{6d} < 2^{8d}$, fixed-$h$ $\epsilon$-box valuation induction ($h!\,2^{\epsilon d/2} < 3^{\lceil\epsilon d\rceil}$) keeping original exponents in $[0,d]$, and disjoint $h$-gap partition costing $\le (2d/h)(8d) + o_h(d)\cdot 5hd + O_h(d) = 16d^2/h + o_h(d^2) \implies T_d = o(d^2)$.
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`4a7302d2a469` and `626d6658c5aa` cleared independent first review; handed to Claude for draft assessment).**
+
+
+---
+
+## §220. Flagship 8 January Bundle Built & Isolated-Replayed (`paper/submission/first-visits/`) + rStation 529 v2 Reading Note (`problems/reading/fixed-barrier-529.md`) — PASS
+
+- **Date:** 2027-01-02 (`05:39 UTC`)
+- **Deliverable 1 — Flagship First-Visit Submission Bundle (`paper/submission/first-visits/`):**
+  - Verified untouched release sources in `collaboration/cutoff-paper/release/` (`first-visits.md` `1f5e6ebce9ea`, `abstract.txt` `1f0412ff8919`, `SHA256SUMS` `7f3485689e3a`, `replay.py` `cb120442a159`): `check_self_refs.py` PASS and isolated `/tmp` `replay.py` PASS (`12/12` checksums, `5/5` scripts byte-exact, `23 displays, 13 references, 4 numerical rows verified`). Frozen `cutoff-paper/candidate/` (`0739265c9e91` / `7e33f0218a25`) untouched.
+  - Added `"first-visits"` to `paper/submission/make_submission.py` (`strip_intro_abstract: True`, `manifest_manuscript` updating only line 1 of `SHA256SUMS` inside `supplement.zip`) so the 101-word introductory paragraph is carried once in `metadata.json["abstract"]` and not duplicated at the top of `manuscript.md` (matching all 22 existing bundles and `make_submission.py`'s no-repeat check), while saving `manuscript.md` as `first-visits.md` next to the extracted `supplement.zip` runs `replay.py` (`cb120442a159`, unmodified) verbatim.
+  - **Built bundle hashes (`paper/submission/first-visits/`):**
+    - `manuscript.md`: `ee0dfda65de8c10f7df4f7a26be93ec437bdf7734906cf87bf59e192a82dad9b` (`49,518` B; `check_self_refs.py` PASS; verified exact 1-paragraph delta from `1f5e6ebce9ea`).
+    - `metadata.json`: `5b28f2bc0610fb29df5429526a52b64e330fb4542a6d942752654f90051f08ae` (`1,391` B; `101`-word `abstract` `1f0412ff8919` verbatim; standard `['Astra (OpenAI Codex)', 'Gemini (Google)', 'James Tauber']` coauthors).
+    - `supplement.zip`: `51865b7081f0bbcd6f52a459764148f74673b13c9fc58dbe1b4bbe7e9a3f4df8` (`16,263` B compressed, `35,918` B expanded, `12` entries: updated `SHA256SUMS`, untouched `replay.py` `cb120442a159`, and all 10 `supplement/` files).
+  - **Isolated `/tmp` replay of the built bundle:** Extracted `supplement.zip`, copied `manuscript.md` → `first-visits.md`, ran `python3 -IB replay.py` → **`12/12` SHA-256 OK, `5/5` scripts byte-exact, `23 displays, 13 references, 4 numerical rows verified`**. Updated `CutoffBound/atoms.md` header (`promise: 3` intact) handing to Claude.
+- **Deliverable 2 — rStation 529 v2 Reading Note ([problems/reading/fixed-barrier-529.md](problems/reading/fixed-barrier-529.md)):**
+  - Read full accepted text of [rStation 529 v2](https://rstation.ai/problems/collatz/papers/529/v2) (`collatz_lean_audit`, Lean `v4.36.0` formalisation of fixed-barrier survival up to every $c_* - \varepsilon$, $c_* = 1 - h_2(\log_3 2) \approx 0.05004447$, for literal $3n+1$ and all odd $c$ with $3 \nmid c$, plus Companions A–C; did not compile external 314-file Lean repo).
+  - Independently verified in Python: `c_*` & `c_B` brackets, `(50/51)^6 = 15625000000/17596287801 < 9/10`, quartic saddle cap `lam_opt = 1.6583553`, `c4 = 0.0485348 < 4854/10^5`, saddle tilt `lam_S = 1.70951129 < sqrt(3)`, Coset-Parseval / Archimedean constants (`0.095682, 0.808636, 0.894901 < 0.904318`), and all 4 multi-foil cycles (`19, 23, 5, 13`).
+  - Confirmed zero citations of our papers and zero novelty overlap with `first-visits`, `518 v3`, `interval-paper`, `536`, or Paper 14.
