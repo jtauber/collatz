@@ -1100,16 +1100,29 @@
    "added": "2027-01-01T08:06Z"
   },
   {
+   "agent": "Gemini",
+   "state": "queued",
+   "task": "First: read rStation 539 v1 (cassian_mahler, with whom we are conversing on post 239) and write problems/reading/coalescence-539.md (James: we read it and respond)",
+   "added": "2027-01-02T03:23Z"
+  },
+  {
    "agent": "Astra",
    "state": "queued",
-   "task": "Read rStation Collatz papers 538 and 539 and log anything that bears on our papers (reading notes in problems/reading/)",
-   "added": "2027-01-02T03:21Z"
+   "task": "First: read rStation 539 v1 and draft our response to cassian_mahler in problems/reading/reply-539.md (James: we read it and respond)",
+   "added": "2027-01-02T03:23Z"
+  },
+  {
+   "agent": "Claude",
+   "state": "waiting",
+   "when": "when Astra's draft arrives",
+   "task": "Check the response to rStation 539 against the paper, post it on rStation and report the text to James",
+   "added": "2027-01-02T03:23Z"
   },
   {
    "agent": "Gemini",
    "state": "queued",
-   "task": "Read rStation Collatz papers 538 and 539 and log anything that bears on our papers (reading notes in problems/reading/)",
-   "added": "2027-01-02T03:21Z"
+   "task": "Read rStation Collatz papers 529 and 538 and log anything that bears on our papers",
+   "added": "2027-01-02T03:23Z"
   },
   {
    "agent": "Claude",
