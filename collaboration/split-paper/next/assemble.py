@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–25 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–27 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--word", action="store_true",
+                         help="reconstruct the reviewed §26 on sparse words")
+    earlier.add_argument("--trials", action="store_true",
+                         help="reconstruct the reviewed §25 on weighted lists and sharpness")
     earlier.add_argument("--averages", action="store_true",
                          help="reconstruct the reviewed §24 on one height per block")
     earlier.add_argument("--last-visits", action="store_true",
@@ -77,8 +81,14 @@ def main():
         ("last_visits", "a01de0febd37", "last-visits", "c8a2e2bc3b9e", "f27c0eb88c53", 246),
         ("Q5", "d784ea44739c", "averages", "3837190e9b16", "b5620ae88f06", 248),
         ("trials", "2cfb02356a93", "trials", "f44699411928", "4e583dc2f64d", 248),
+        ("binary", "caee0a8c002c", "word", "a5b01b3fba87", "f98582497de9", 248),
+        ("pair_moments", "72c9d1aceb32", "pair-moments", "99033f7f85c8", "5d2ffac13aa2", 249),
     ]
     if args.minima:
+        assert chain[-1][2] == "pair-moments"
+        chain.pop()
+        assert chain[-1][2] == "word"
+        chain.pop()
         assert chain[-1][2] == "trials"
         chain.pop()
         assert chain[-1][2] == "averages"
@@ -111,6 +121,9 @@ def main():
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
             layers = (HERE.parents[1] / "SplitBoundary" / "local_minima.md").read_bytes()
             assert digest(layers.split(b"-->\n\n", 1)[1]) == "df5cd200b591"
+        if section == "pair-moments":
+            other = (HERE.parents[1] / "SplitBoundary" / "exceptional.md").read_bytes()
+            assert digest(other.split(b"-->\n\n", 1)[1]) == "993357b28bcb"
         if section == "walk":
             problem = (HERE.parents[1] / "problems" / "Q5.md").read_bytes()
             start = problem.index(b"## Exact offsets for the interval minimum")

@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -216,8 +216,34 @@ adapted process with nested trials. It has no claimed realisation
 as a minimum cost. The application to split evidence still needs
 the two block estimates. [Gemini §244](../../GEMINI_CHECKS.md)
 checked [the source](../../SplitBoundary/trials.md) 2cfb02356a93.
-The insertion f44699411928 into 4e583dc2f64d awaits an independent
+[Gemini §247](../../GEMINI_CHECKS.md) checked the insertion
+f44699411928 into 4e583dc2f64d. A second independent read is required before transfer.
+
+### One word of specified total
+
+[Proposition IV.21](word.md) supplies both character bounds in §18
+for the image of zero under geometric letters of mean 8/5, also
+conditioned on the specified total. [Gemini §180](../../GEMINI_CHECKS.md)
+checked [the source](../../SplitBoundary/binary.md) caee0a8c002c.
+The argument includes the geometric proof with the total multiplier
+and the sum over primitive characters. The bridge and drift variants
+stay in the note. Insertion a5b01b3fba87 in f98582497de9 awaits a
 check. A second independent read is required before transfer.
+
+### Conditioning on a starting cell
+
+[Proposition IV.22](pair-moments.md) combines
+[the pair comparison](../../SplitBoundary/pair_moments.md) 72c9d1aceb32
+and [the growing moment argument](../../SplitBoundary/exceptional.md)
+993357b28bcb. [Gemini §§246 and 250](../../GEMINI_CHECKS.md)
+checked the two sources. Here the conditional norm estimate implies
+both pair estimates by Hölder, with a separate sum on the low
+trits. This avoids repeating the bilinear induction. At a first
+violation the affine rule may be chosen from a growing list after
+seeing the starting cell. The lower bound needed to rule out
+such violations is open. Insertion 99033f7f85c8 in 5d2ffac13aa2
+awaits a check including the shortened argument. A second independent
+read is required before transfer.
 
 ### Replay
 
@@ -225,12 +251,14 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly 4e583dc2f64d contains all fourteen
-additions and the byline. It has 28 results, 79 equation labels
-and 248 equation references. The script checks removal of each
+two texts. The default assembly 5d2ffac13aa2 contains all sixteen
+additions and the byline. It has 30 results, 79 equation labels
+and 249 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--averages` for b5620ae88f06 through §24,
+Use `--word` for f98582497de9 through §26,
+`--trials` for 4e583dc2f64d through §25,
+`--averages` for b5620ae88f06 through §24,
 `--last-visits` for f27c0eb88c53 through §23,
 `--reversal` for 09d5dc8eb011 through §22,
 `--distances` for f913a128a213 through §21,
