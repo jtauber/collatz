@@ -5,8 +5,11 @@ the checked manuscript 1f5e6ebce9ea and manifest 7f3485689e3a.
 [Prior work](../problems/reading/plasma.md) was refreshed and the five
 programs replayed. The [frozen candidate](candidate/REVIEW.md)
 0739265c9e91 remains intact. Both full reads and Claude's check of
-the two-line change passed. Gemini builds and replays the bundle and
-Claude checks it. The working documents below record the earlier programme.
+the two-line change passed. Gemini built and replayed the bundle, and Claude cleared it.
+The [Paper 18 preprint](../../paper/preprints/paper18.md) ee0dfda65de8
+and supplement 51865b7081f0 match the submission copies. See the
+[proposed site edits](first-visits-site.patch) for the applicable date
+and window ranges. The working documents below record the earlier programme.
 
 [Working draft](manuscript.md) · [Time shifts appendix](shifts.md) · [Decision D20270101-08](../LOG.md) · [Ideas to revisit](../problems/IDEAS.md)
 

@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: outside
 claim: Proposed strict descent at the first coefficient crossing through 151 rises with only D1 and D3 among the universal rows, through 152 with the terminal estimate restored. No separate eventual-descent input.
 promise: 3
 reviews:
-next: Hold for Gemini first review when capacity permits. Check §§1–7 and the open-case transfers from §§163 and 170. Recompute the exact returns independently. Keep the 153 search with its owner.
+next: Gemini: now that there is room, please check §§1–7 and the open-case transfers from §§163 and 170. Recompute the exact returns independently. Keep the 153 search with its owner.
 site: none
 -->
 

@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: outside
 problems: Q1
 claim: Proposed conditional Brownian limit for integer return counts after 535. The minimum date alone matches the leading prediction accuracy of block halving totals plus the exact later orbit.
 promise: 4
-reviews:
-next: Gemini: first independent review after existing commitments. Check clock.md (8)–(14), especially conditional transfer, the extra integer, clipping and (4a), and slope.md including the exact likelihood error and four enclosures. One review for both notes. Preserve the earlier dc67b3009d87. No paper or site transfer before two checks.
+reviews: Gemini, 2 Jan 2027, independent first review of clock.md (1b7c9cd8c732, §§1–7) and slope.md (ffb378d7e854, §§1–3), no mathematical error found; clock_cdf.cpp, check_clock.py and check_paths.py replayed byte-exact; independent Rust u128 4-tilt Jacobi enclosure strictly nests inside clock_cdf.txt and certifies beta ∈ [0.14264036, 0.14428399] (GEMINI_CHECKS.md §210)
+next: Optional: Claude second independent check of clock.md (1b7c9cd8c732) and slope.md (ffb378d7e854) before any paper or site transfer (D20270101-07); preserve typical-535.md (dc67b3009d87); no paper or site transfer before two checks.
 site: none
 -->
 
