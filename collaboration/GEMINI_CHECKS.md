@@ -4346,3 +4346,33 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
   - **§15 (`6f66e7128537`, Proposition IV.10):** Clean notation alignment with Paper 14 ($s_j^*$ from §11, $d_v$ from §9, $\mu_0 = 0$). Verified unit-prefix conditional expectation for $j \ge 1$, tilted Markov bound $U\{X_j \ge bs, X_{j+s} \le \delta_b s\} \ll_b 2^{-c_b s}$, two-sided cost equivalence, depth-$k$ residual replacement $\rho_k = G_k/b_k$ + shifted distance $t = s + k$ with $(l-k)+t = M$ landing every row on the common terminal law $X_M$ (+ $i=r=0$ converse via §12 and `(IV.27)`), decision remainder $\ll 1 + \mu_{m_L}$ via `(IV.29)` and `§14`, and the telescoping row-mean proof explicitly using cells of depth $j + 1$ for $\rho_{j+1} - \rho_j$ (cleanly incorporating our §198 note).
   - **§16 (`077ab2c6fcc1`, Proposition IV.11):** Verified statement, examples ($s_k = k, 2^k/k^2$ at $p=1$; $\lceil \exp(\gamma s^2) \rceil$ gaps giving $0 < p < c^2/(4\gamma\ln 2)$), clean $p=1$ handoff to Proposition IV.10 (since $\int_1^\infty P(z)\,dz < \infty \implies \sup_j \mu_j < \infty$), row-to-cost transfer, clean rename $d_k = 2^{pk} f_k$ (avoiding clash with row masses $b_k$), both uses of the square in $q_{k+1}$ and fixed-$n$ terminal $U(X_n > H_{k+1})$, and the sharpened row-transfer display $F(z) \le P(z/2 - 5\sqrt{z} - 4) + O_A(z^{-A})$ using $k = \lfloor \sqrt{z} \rfloor \le \sqrt{z}$ and `(II.4)` at order $2A$ (integrable against $z^{p-1}$ for $A > p$).
 - **Verdict:** **NO MATHEMATICAL ERROR FOUND (`6f66e7128537`, `077ab2c6fcc1`, `0be1efa95d47` cleared first independent check; second check required before any paper or site transfer under `D20270101-07`).**
+
+
+---
+
+## §202. Exact High-Scale C++ Q5 Terminal-Mean, Joint Persistence, Equal-Half Saving & `mesh (3)` Engine Through Depth `20` (`2,324,522,934` Units)
+
+- **Date:** 2027-01-02 (`02:23 UTC`)
+- **Motivation & Method (`D20270102-08` Q5 terminal mean):** Built single-threaded exact C++ solvers (`scratch/q5_terminal_mean.cpp`, `scratch/q5_depth20.cpp`; `<1.0 GB` peak RAM, `0` approximation) using three algorithmic speedups over `SplitConverse/counts.cpp`:
+  1. **Compact unit-only indexing** (`2 * (x/3) + (x%3 - 1)` via 128-bit magic-multiply `div3`, cutting RAM by $1/3$ to `246 MiB` at depth 18 and `739 MiB` at depth 19).
+  2. **1-lap self-certified period-6 unrolled DP:** Since $2^{-1} \equiv 5 \pmod 9$ cycles `1->5->7->8->4->2->1`, only `2` of every `6` steps touch `prev` (`rem9 ∈ {4, 7}`); starting `W = 6*ceil((4n+6)/6)` steps before `x=1` eliminates the full pass-0 lap (`2×` speedup), with `assert(x == 1 && cur == a_start)` mathematically certifying exact fixed-point convergence.
+  3. **Zero-allocation streaming depth-20 scan:** Streams all `2,324,522,934` depth-20 units in **`13.3s` (`739 MiB` RAM, `181M` units/s on 1 core)** without allocating any depth-20 array; simultaneous `C_1..C_18` (`387 MiB` total) enables zero-modulo DFS over all `258,280,326` 18-step paths in `21.7s` total (including depth 19!).
+- **Self-verification:** `M = 1..16` histograms matched `collaboration/SplitConverse/counts.txt` **100% byte-for-byte**; `M = 10` joint moving hits & nonpositive ends matched `collaboration/SplitBoundary/persistence.txt` **4/4 slopes exactly** (`73158/24372`, `48885/12599`, `18735/3083`, `6054/0`).
+- **Key exact results (`a = 1.641794120772`, `q = 1.355090747220`, `α = 0.113663240103`):**
+  - **Terminal mean $f(M) = \mathbb{E}_U[X_M]$ and $\mu_M = \mathbb{E}_U[(X_M)_+]$ (`M = 16..20`):**
+    - `M=16` (`28.7M`): `f = -1.298789`, `μ = 0.328854`, `Std = 2.125003`
+    - `M=17` (`86.1M`): `f = -1.295338`, `μ = 0.340569`, `Std = 2.139439`
+    - `M=18` (`258.3M`): `f = -1.292333`, `μ = 0.339172`, `Std = 2.152243`
+    - `M=19` (`774.8M`): `f = -1.289769`, `μ = 0.329639`, `Std = 2.163646`
+    - `M=20` (`2,324.5M`): `f = -1.287588`, `μ = 0.349529`, `Std = 2.173861`, `min = -17.6979`, `max = +6.3021` (`C_20 = 44` occurs on only `183 / 2,324,522,934` units; right-tail ratios `counts[s]/counts[s-1]` for `s=38..44`: `0.832, 0.651, 0.488, 0.312, 0.138, 0.0278, 0.00134`).
+    - First differences $f(M) - f(M-1)$ decelerate faster than $M^{-2}$: `+0.00418 (14->15)`, `+0.00381`, `+0.00345`, `+0.00301`, `+0.00256`, **`+0.00218 (19->20)`** ($20^2 \cdot \Delta f = 0.872$).
+  - **Equal-half saving excess (`halves.md` / `persistence.md` §4, `j = 1..10 -> 2j = 2..20`):**
+    - `excess = 2 f(j) - f(2j) + 2` peaks at `j = 3` (`+0.90410`) and **decreases monotonically for all 7 subsequent doublings**: `+0.85793 (4->8)`, `+0.79777 (5->10)`, `+0.72767 (6->12)`, `+0.68827 (7->14)`, `+0.66293 (8->16)`, `+0.64985 (9->18)`, **`+0.64517 (10->20)`** (`E[S_10] = 3.441895`, `b_10 = 2.796727`).
+    - By contrast, tilted two-half $D_t(n) = 2 f_t(n) - f_t(2n)$ turns upward at `n = 10 -> 20` for $t > 0$ (`t = 0.25`: `-0.9951 -> -0.9693`; `t = 0.50`: `-0.6726 -> -0.6119`; `t = 1.00`: `-0.1154 -> -0.0029`; `t = 2.00`: `+0.6410 -> +0.8498`).
+  - **Joint persistence at `M = 18` (`258,280,326` paths, `persistence.md` `(1)–(2)`):**
+    - Moving sums $S_{18}(b)$: `3.7634 (1/256)`, `1.9292 (1/8)`, `1.1209 (1/4)`, `0.4604 (1/2)` (flat vs `0.4759` at `M=10`!).
+    - Nonpositive end fractions given earlier hit: `31.29% (1/256)`, `19.71% (1/8)`, `15.55% (1/4)`, **`5.27% (1/2)`** (dropping to `0.92%–1.00%` at lags `s = 5..8`, where `E[X_18 | X_{18-s} >= s/2]` rises from `+1.75` to `+3.04`).
+    - Longest consecutive run with $X_j > 0$ in `1..18` (`excursions.md`): `run_len = 17` carries **`4.58%`** of all depth-18 units (`27.5%` of the `1/6` units with $C_2 = 6$ stay strictly above $0$ for all `17` steps `j = 2..18`!).
+  - **`mesh.md (3)` extended to `M = 19` (new finite crossings missed at `M = 16`):**
+    - At `k = 2, m_2 = 2, allow = 2, target = 1/16 = 0.0625`: `min_fail = 0` (`0.05155`), but **`mean_fail = 1`** (`worst_mean = 0.062593 > 0.0625` — first mean crossing at allowance `k`!).
+    - At `k = 4, m_4 = 16, allow = 1, target = 1/256`: `2/4` windows (`[3..18]`, `[4..19]`) fail even the minimum (`worst_min = 1/18 = 0.05556`); at `allow = 4`, all `4/4` pass (`worst_min = 0`, `worst_mean = 0.000596 < 0.003906`).
