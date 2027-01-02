@@ -1,0 +1,6 @@
+signed restorations 65536 max restoration and extension 20 38
+R 2 min finite mass 529488/9765625 checked i=0..8, s=7
+R 4 min finite mass 1335456/48828125 checked i=0..8, s=7
+R 8 min finite mass 456192/48828125 checked i=0..8, s=7
+power at 0.60908976 0.16953640
+power at 0.60908978 0.16953646
