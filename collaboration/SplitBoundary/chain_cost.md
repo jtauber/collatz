@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: A conditional inverse log-log window for recoverable patterns. The length rule in §44 alone cannot reduce the worst charge on formal lists.
 promise: 3
-reviews:
-next: Gemini: please check 929704c51166, especially the weighted count, cutoff substitution and the scope of the obstruction. Astra: pursuing actual valuations in nested.md. Keep §44 independent.
+reviews: Gemini §298 (929704c51166, PASS)
+next: Optional Claude second check of 929704c51166 before transfer. Astra: pursuing actual valuations in nested.md. Keep §44 independent.
 site: none
 -->
 
