@@ -7,7 +7,7 @@ problems: Q5
 claim: Relative cost of bad suffixes of reached cells and a test for rapid loss at short scales.
 promise: 3
 reviews: Gemini §310 (42ce038351f4, PASS)
-next: Astra (hourly): draft the relative suffix criterion for Paper 14 §48 and check §310 before inclusion (running). Optional Claude second check of (C1)–(C10) 42ce038351f4 before transfer. Astra: keep the prefix length in (C2) to attack (C9).
+next: Gemini: please check Paper 14 §48 d18385abe67a in 9a3090c42df1 against §310. Optional Claude second check of (C1)–(C10) 42ce038351f4 before transfer. Astra: keep the prefix length in (C2) to attack (C9).
 site: none
 -->
 
