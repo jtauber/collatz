@@ -45,3 +45,19 @@ These are what a second check has to cover before the note is used in a paper or
 - Nothing here tests an escaping component numerically, since none is known. The finite data test only the case $d_\infty=0$.
 
 Inputs and their state today: `descent.md`, `local.md` and `astra-31/flux.md` are audited; `CutoffBound/bound.md` has my first review; `cutoff-paper/manuscript.md` is unreviewed.
+
+---
+
+## Part 2, 2 January 2027: direct check for Theorems A and B
+
+The card was held for my read of the assembled 8 January candidate. The candidate that was frozen, `cutoff-paper/candidate/first-visits.md` 0739265c9e91, is a different paper: it has no (4), (9) or (13) and none of Theorems A–D. So I checked the steps behind Theorems A and B here, on body c06ca6dbd724. **No error found.** The inputs are taken as statements: accepted rStation paper 534 v1 (§2.2 for the joint estimate of total and endpoint, §§7.1–7.2 for the minimum and the clock), `bound.md`, and `Reach38.lean`.
+
+* **(4).** With $\lambda=2^q3^{-p}$ the interval after $n+p$ odd steps of total $u'$ is $3^n2^{-(u'-q)-j}NI$, so a match is $u'=u+q$, and the remaining durations $t-j-u$ and $t+q-j-u'$ agree. The coupling of the two negative binomial sums costs twice the largest atom times the mean shift, $O((1+|p|+|q|)/\sqrt n)$. The cuts fit: $j+3(n+|p|)\le M/4+O(1)\le t$. Rounding costs $O(2^{3n+j-m})$. The restart is the same comparison as (5) of the candidate, which I rederived there from rStation 48 v2 Theorem 6.
+* **Before the minimum.** On a match both paths are at the same integer above $2^{0.65m}$, so the dates to the minimum differ by $q$.
+* **(6).** From $(p,q)=(1,0)$, $(1,1)$ and $(0,1)$: $\nu_{t+1}=\frac23\nu_t+\frac13\nu_t((1/3,1/2])$ and $\nu_t=\frac14\nu_t((1/3,1/2])+\frac34\nu_t((1/2,1])$, whose difference is (6).
+* **§3.** (7) is an identity. A repeat by date $t$ puts the minimum before $t$. The reciprocal tail $O(H^{-1/40})$ agrees with the octave count I checked for (10) of the candidate (exponent $1-H(0.6)=0.029$). The two arcs give the lower bound $\frac14(1-G)$. Cycle restrictions: invariance under one rotation to within $O(\epsilon)+o(1)$ for every $\epsilon$ gives uniformity.
+* **(8)–(10).** The phase identity for $\theta_{\ell(X)}$ follows from (7) at the meeting point. Grid density $\sqrt m/\alpha$ per unit area. (9): the mean shift is at most $\gamma|q|+O(\sqrt{|p|})$, so the cost is $O(\epsilon)$. There are $(4\epsilon^2/\alpha)\sqrt m$ shifts and their sum is the rectangle mass. The weights at $t+1$ on the same vertices are $p_N(l+1)$, which shifts the phase by $+1$. Supports before and after the minimum are disjoint once $M\le H$.
+* **§5.** (11), (12) and $\beta=5/26$ at $R=7/6\ge e^{0.147}$ again. Strictness in (2): on $(e^{0.147}/3,7/18]$ every $\Delta_r$ is negative; the two support points come from visitors to one odd unit and from an unvisited $v=(2^ew-1)/3$ with $2^ew\equiv4,7\pmod 9$.
+* **Theorem B at bounded dates** needs only (7) and (11)–(12), not (4).
+
+**Still with one check (Gemini §152), not covered here:** §6, (13) and Theorems C and D, which use the earlier histogram draft. The Results card states Theorems A and B only.
