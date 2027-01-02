@@ -1,6 +1,6 @@
 # Paper 14 · later reading text
 
-2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
+2 January 2027 · [Section 12](logarithmic.md) · [Section 13](continuation.md) · [Section 14](excursions.md) · [Section 15](persistence.md) · [Section 16](mesh.md) · [Section 17](discount.md) · [Section 18](pairing.md) · [Section 19](fibres.md) · [Section 20](walk.md) · [Section 21](distances.md) · [Section 22](reversal.md) · [Section 23](last-visits.md) · [Section 24](averages.md) · [Section 25](trials.md) · [Section 26](word.md) · [Section 27](pair-moments.md) · [Section 28](transport.md) · [Section 29](incidence.md) · [Section 30](disagreements.md) · [Section 31](absorption.md) · [Section 32](ordinary.md) · [Section 33](classes.md) · [Section 34](early.md) · [Section 35](budgets.md) · [Section 36](sublinear.md) · [Section 37](expanding.md) · [Section 38](decoding.md) · [Section 39](entrances.md) · [Section 40](restarts.md) · [Section 41](front.md) · [Section 42](scales.md) · [Section 43](sparse-mergers.md) · [Verified base](../v2/README.md) · [Source](../../SplitBoundary/logcut.md)
 
 This is a local reading copy for a later revision. It leaves 533 v1
 and the rebuilt version 2 bundle untouched. The added
@@ -345,7 +345,15 @@ as in [SplitMeans §1](../../SplitMeans/means.md).
 
 ### Testing coverage at one binary time
 
-[Proposition IV.36](front.md) turns the sufficient estimate in §39 into a comparison of the two predecessor sets at each binary time beyond the range of §40. The hypothesis and amplification remain open. The finite examples from [Gemini §287](../../GEMINI_CHECKS.md) were reproduced from the two cost histograms by [direct differencing](../../SplitBoundary/front_panel.py). The [transcript](../../SplitBoundary/front_panel.txt) gives the actual ranges. The six ratios at depth 20 do not bound all depths 10–20, and the three single-step examples do not bound all weights in the band. The assembly checks the histograms, program and output and replays the calculation. The insertion and the assembled revision still need independent review before transfer.
+[Proposition IV.36](front.md) turns the sufficient estimate in §39 into a comparison of the two predecessor sets at each binary time beyond the range of §40. The hypothesis and amplification remain open. The finite examples from [Gemini §287](../../GEMINI_CHECKS.md) were reproduced from the two cost histograms by [direct differencing](../../SplitBoundary/front_panel.py). The [transcript](../../SplitBoundary/front_panel.txt) gives the actual ranges. The six ratios at depth 20 do not bound all depths 10–20, and the three single-step examples do not bound all weights in the band. The assembly checks the histograms, program and output and replays the calculation. [Gemini §291](../../GEMINI_CHECKS.md) checked insertion 66a8c61bcfce in cf09e03b0af1 including the sufficient condition and the corrected ranges. The assembled text awaits a second independent review.
+
+### Shrinking observations and decoding at zero drift
+
+[Proposition IV.37](scales.md) gives an inverse logarithmic window, decoding of geometric inputs including the endpoint and a constant correction for every fixed information cumulant. [Gemini §289](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/scales.md) 0a2894a7ac30 and its replay. The insertion b2e90c638330 awaits an independent check. A second independent read is required before transfer.
+
+### Sparse pairs at the entropy slope
+
+[Proposition IV.38](sparse-mergers.md) gives superpolynomial decay of the free mass of sparse pairs. The retained scalar loss estimate is still open. [Gemini §290](../../GEMINI_CHECKS.md) checked [the source](../../SplitBoundary/sparse_mergers.md) 55241ea626ef including [the scalar coverage argument](../../SplitBoundary/boundary.md#4-a-single-scalar-loss-estimate-sufficient-for-coverage). The insertion 1180e3c15e46 awaits an independent check. A second independent read is required before transfer.
 
 ### Replay
 
@@ -353,12 +361,14 @@ Run `python3 -IB collaboration/split-paper/next/assemble.py` from the
 root, adding `--show` to print the complete manuscript. The check
 reconstructs f3136611b1a7 and verifies its bylined version 50482ab53b44.
 If the local version 2 bundle is present it must match one of those
-two texts. The default assembly cf09e03b0af1 contains all thirty
-additions and the byline. It has 44 results, 79 equation labels
+two texts. The default assembly 866306cfc2d6 contains all thirty-two
+additions and the byline. It has 46 results, 79 equation labels
 and 250 equation references. The script checks removal of each
 section in turn and exact recovery of the bylined version 2 base.
 
-Use `--restarts` for 4ad652220c2f through §40,
+Use `--scales` for de00b9724a0c through §42,
+`--front` for cf09e03b0af1 through §41,
+`--restarts` for 4ad652220c2f through §40,
 `--entrances` for f9800879d8a9 through §39,
 `--decoding` for 582b0e7d8663 through §38,
 `--expanding` for 77f79881a168 through §37,

@@ -1,4 +1,4 @@
-"""Assemble the exploratory §§12–41 in memory. --show prints the complete reading text."""
+"""Assemble the exploratory §§12–43 in memory. --show prints the complete reading text."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -21,6 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show", action="store_true")
     earlier = parser.add_mutually_exclusive_group()
+    earlier.add_argument("--scales", action="store_true",
+                         help="reconstruct the reviewed §42 on shrinking observations and decoding")
+    earlier.add_argument("--front", action="store_true",
+                         help="reconstruct the reviewed §41 on the single-step test")
     earlier.add_argument("--restarts", action="store_true",
                          help="reconstruct the reviewed §40 on repeated gap determination")
     earlier.add_argument("--entrances", action="store_true",
@@ -125,8 +129,14 @@ def main():
         ("entrances", "0533bef8cbbd", "entrances", "18c591fb1f27", "f9800879d8a9", 250),
         ("restarts", "cf1dd04396c7", "restarts", "5642134a807d", "4ad652220c2f", 250),
         ("entrances", "0533bef8cbbd", "front", "66a8c61bcfce", "cf09e03b0af1", 250),
+        ("scales", "0a2894a7ac30", "scales", "b2e90c638330", "de00b9724a0c", 250),
+        ("sparse_mergers", "55241ea626ef", "sparse-mergers", "1180e3c15e46", "866306cfc2d6", 250),
     ]
     if args.minima:
+        assert chain[-1][2] == "sparse-mergers"
+        chain.pop()
+        assert chain[-1][2] == "scales"
+        chain.pop()
         assert chain[-1][2] == "front"
         chain.pop()
         assert chain[-1][2] == "restarts"
@@ -193,6 +203,9 @@ def main():
             assert digest(fixed.split(b"-->\n\n", 1)[1]) == "4135dbad553d"
             layers = (HERE.parents[1] / "SplitBoundary" / "local_minima.md").read_bytes()
             assert digest(layers.split(b"-->\n\n", 1)[1]) == "df5cd200b591"
+        if section == "sparse-mergers":
+            proof = (HERE.parents[1] / "SplitBoundary" / "boundary.md").read_bytes()
+            assert digest(proof.split(b"-->\n\n", 1)[1]) == "60b39d5adbb1"
         if section == "front":
             folder = HERE.parents[1] / "SplitBoundary"
             for filename, tag in (("front_panel.py", "324e7a501afc"),
