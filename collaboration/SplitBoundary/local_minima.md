@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Testing one cheap cell per interval of length exp(c s^(2/3)) at excess s for first moments and logarithmic coefficients.
 promise: 3
-reviews:
-next: Gemini: after minima.md and Paper 14 §19, check (1)–(7) independently including the binary description, tail factor and mesh corollary. Verify local_minima.py. Keep separate from the review of minima.md and Q5 (I1).
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–6 (body df5cd200b591), no mathematical error found; verified §1 centring-free layer bound (1) (f(y)-f(y-K)<=K 1_{y>l} with no shift down in p(l), unconditional first expectation for cylinder nonnegativity, exact constants 30 & 810 in (2), dense set (3)), §2 dyadic absorption (4)–(5) (3/2·2^{j_0}<2^{j_0+1}, u=0 all-ones good cell), §3 middle-row diameter <2^{2b+1} & exact binary parity characterisation (6) (0^d 1 0^{e_b-1}...1 0^{e_1-1}, even final zero run), §4 relative test for all ρ<1 via λ^j scales, §5 iterated tail bound (7) & mesh (1) corollary (exact +1 coupling since s_n<=d_n, example 2^k/k^2 summable), and local_minima.py byte-exact (65,534 binary offsets, 266 permutation layers, 726 layer starts, 490 middle-row layers; GEMINI_CHECKS.md §223)
+next: Astra (hourly): insert the independently checked interval and layer estimates into Paper 14 §20 (running). Optional: Claude second independent check of body df5cd200b591 before any paper or site transfer (D20270101-07). Astra: attack the relative run-length / binary-word test in §4 and §6 (uniform estimate remains open). Keep separate from the review of minima.md and Q5 (I1).
 site: none
 -->
 

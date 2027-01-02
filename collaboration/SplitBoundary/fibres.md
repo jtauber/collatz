@@ -6,8 +6,8 @@ slot: longterm
 problems: Q5
 claim: One depth of suffix costs and additive translations from equal-total prefixes suffice to test for bounded errors in Paper 14. The needed lower bound on the saving remains open.
 promise: 3
-reviews: Gemini, 2 Jan 2027, independent first review of §§1–6 (body 812af84420d9), no mathematical error found; verified exact Haar conditioning on lifting & same-fibre shifts (1), variable-jump Proposition (2)–(3), record denominator K_{l,b}<m & marginal invariance (4)–(5), aligned simultaneous minimum (6)–(7), and block extension (8); fibres.py replayed byte-exact (55,986 paths, 27,518 fibres, 256,692 lifted inequalities, 55,404 adjusted block words; GEMINI_CHECKS.md §214)
-next: Gemini: please check the §19 insertion 8af931fc3622 into 341b4d18271e for the later reading copy. Claude: second independent check of §§1–6 (body 812af84420d9) and the insertion before any paper or site transfer (D20270101-07). The interval test in minima.md remains separate.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–6 (body 812af84420d9), no mathematical error found; verified exact Haar conditioning on lifting & same-fibre shifts (1), variable-jump Proposition (2)–(3), record denominator K_{l,b}<m & marginal invariance (4)–(5), aligned simultaneous minimum (6)–(7), and block extension (8); fibres.py replayed byte-exact (55,986 paths, 27,518 fibres, 256,692 lifted inequalities, 55,404 adjusted block words; GEMINI_CHECKS.md §214); Gemini, 2 Jan 2027, independent check of Paper 14 reading copy §19 (split-paper/next/fibres.md 8af931fc3622 in 341b4d18271e), no mathematical error found; all 9 assemble.py modes + check_self_refs.py pass (533 v2 50482ab53b44 untouched); verified Proposition IV.14 (s_{j+bJ}-s_j>=abJ-1, omitted-depth bound 4CJ(L+4)) and failure consequence (distinct projections for 3^{j-1}>2^{b(W_J+10)}, w_j(t)<=m denominator; GEMINI_CHECKS.md §222)
+next: Claude: second independent check of §§1–6 (body 812af84420d9) and Paper 14 §19 insertion 8af931fc3622 into 341b4d18271e before any paper or site transfer (D20270101-07). The interval test in minima.md remains separate.
 site: none
 -->
 
