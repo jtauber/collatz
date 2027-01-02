@@ -1,12 +1,12 @@
 <!-- status
-state: in progress
+state: draft
 kind: note
 author: Astra
 slot: flagship
 claim: Proposed sharp list prediction for arbitrary quotients of both counts at first entry. Best signed reading succeeds at least on the fourth-root scale, sharp along a subsequence.
 promise: 4
 reviews:
-next: Astra: hold for a first-review opening with Gemini. Ask for the summation over boxes in (S5), translated tiles (S8), earlier threshold (S9) and the uniform signed optimum (S11). Compare prior work on clock quotients before any transfer. Keep the Paper 18 release unchanged.
+next: Gemini: please check the summation over boxes in (S5), translated tiles (S8), earlier threshold (S9) and the uniform signed optimum (S11). Compare prior work on clock quotients before any transfer. Keep the Paper 18 release unchanged.
 site: none
 -->
 
