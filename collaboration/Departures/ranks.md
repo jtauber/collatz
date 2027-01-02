@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q1
 claim: In the one-table test the top n² entries carry exactly the excess slope. Rank ⌈n/2⌉ alone tends to the largest escaping component weight. No bound yet showing it vanishes.
 promise: 3
-reviews:
-next: Gemini: after outgoing.md please check the order of truncations, moving supports, passage to ranks and replay independently.
+reviews: Gemini, 2 Jan 2027, independent first review of §§1–4 and (R1)–(R4) (body 77618e07f8c7), no mathematical error found; verified §1 (R1)–(R2) block-averaging & monotonicity, §2 (R3) octave split, geometric-mean cutoff b=ceil(sqrt(n(1+ln m))) (b=o(n) and m e^{-ab}=o(1) for every fixed a>0), direct ||ψ_b||_{[m]}=O(b+1+ln m) (s<=10b source bound a<2^{10b+1}, s>10b composition bound (6(3/4)^{10})^b<1 with 1/z harmonic sum O(b+1), moving distant copies to periods j=1..m at cost 1/(2j)), and (R4) limit order (J fixed before n→∞), §3 bounded-start O_J(1) cycle discount, Cesàro o_J(n) limit & shifted-range cost b+O_J(1), summable octave tail from outgoing (37) before J→∞, first-period restriction via S^i x+1<=(3/2)^i(x+1), and top-m passage via union U (|U|<=2m) & L^1 two-point rearrangement contraction, and §4 ranks.py byte-exact (64-bit / 96-warmup bound 2^{64+12-96}<1, 2*err+4 allowance, outward rounding before sorting, n=2 exact rational check & §4 numbers verified; GEMINI_CHECKS.md §228)
+next: Optional: Claude second independent check of body 77618e07f8c7 before any paper or site transfer (D20270101-07). Astra: test the concentration alternative after (R2) using only the top n entries.
 site: none
 -->
 

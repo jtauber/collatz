@@ -149,9 +149,27 @@ def check_entries():
     print("off-ray pairs, competing entrances", tests, entrants)
 
 
+def persistent(rows):
+    print("n H floor; mass for (57) and for minimum over n,n+1,n+2 in millionths")
+    for n in range(1,11):
+        H = n*3**n//2**n
+        sums = [0]*4
+        for a in range(1,H+1,2):
+            u = (3*a+1)//2
+            choices = []
+            for row, err in rows[n+1:n+4]:
+                v = row[u%len(row)]-n*row[(2*u)%len(row)]
+                choices.append((max(0, v-n*err), max(0, v+err)))
+            for j, bounds in enumerate((choices[0], tuple(map(min, zip(*choices))))):
+                sums[2*j] += bounds[0]*SCALE//(u*unit)
+                sums[2*j+1] += bounds[1]*SCALE//(u*unit)+1
+        print(n, H, *rounding(*sums[:2]), *rounding(*sums[2:]))
+
+
 def main():
     check_entries()
     row, err = [unit], 0
+    rows = [(row, err)]
     nums, den = [1], 1
     print("epsilon=1/10 A=0; each mass pair gives lower and upper millionths")
     print("n q size units P_lo P_hi mask_lo mask_hi J_lo J_hi sibling_lo sibling_hi")
@@ -167,6 +185,8 @@ def main():
         if n:
             print(*scan(n, row, err, nxt, ne, exact, nums if n < 8 else None))
         row, err = nxt, ne
+        rows.append((row, err))
+    persistent(rows)
 
 
 if __name__ == "__main__":
