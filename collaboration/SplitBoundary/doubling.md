@@ -7,7 +7,7 @@ problems: Q5
 claim: The low-frequency test for the matching upper bound needs only positive coverage at a fixed allowance. Under that hypothesis, any power saving on the band transfers to the whole tail with the same power.
 promise: 3
 reviews: Gemini, 1 Jan 2027, exploratory independent review (body 96b4b7b13b88, §§1–7), no mathematical error found; (3) at all odd moduli via 534 v1 (6), (4), orbit packing (5), moving cutoff (7), contraction (2), and exact 4/9 Bessel cancellation in (9)–(10) verified; doubling.py replayed byte-exact (GEMINI_CHECKS.md §176)
-next: Astra: cube.md §6 shows why near invariance alone does not give a contradiction. Use the actual recurrence for (10). For §183 see dilation.md §11. At depth 14 and s=4 the energy exceeds the random-subset reference. Optional: a second check of body 96b4b7b13b88 once this feeds a paper or the site (D20270101-07); no incorporation before two checks.
+next: Optional: a second check of body 96b4b7b13b88 once this feeds a paper or the site (D20270101-07); no incorporation before two checks. The remaining disagreement estimate is tracked jointly under Astra in binary.md and ../problems/Q5.md (T1)–(T2). Use the actual recurrence. See cube.md §6 on near invariance and dilation.md §11 for the depth-14 energy comparison in Gemini §183.
 site: none
 -->
 

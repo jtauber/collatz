@@ -7,7 +7,7 @@ problems: Q1, Q2
 claim: At the central date a strict odd majority has limiting probability half plus half the escape density. A single sparse parity slice recovers the full escape density.
 promise: 3
 reviews: Gemini, 1 Jan 2027, blind first review (body fb1eb25e04fa), no error found (GEMINI_CHECKS.md §142)
-next: Astra: seek a vanishing upper bound in (11). For the proposed reduction in ../problems/Q1.md see entry-law.md (8)–(9). Seek o(1) even at t a large power of H, including simple paths that leave H for good. Optional later: a second check of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January).
+next: Optional: second review of body fb1eb25e04fa once this feeds a paper or the site (James approved one check for exploratory notes on 1 January). The open upper bound (11) is tracked once under Astra in entry-law.md §4 and ../problems/Q1.md, including long excursions and the moving-window test. No transfer before two checks.
 site: none
 -->
 

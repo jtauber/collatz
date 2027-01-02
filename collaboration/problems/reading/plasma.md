@@ -96,6 +96,23 @@ new commits. Keep unseen revisions outstanding if a fetch fails.
    without waiting for rStation. Include the remaining pointwise upper
    bound explicitly. Add the rStation version later. No posting on
    James's behalf without his approval.
+
+   **Draft for James after review.** Link the word “preprint” to
+   the frozen manuscript and check the statement against that version.
+
+   > Following up on Step 1, our preprint gives a quantitative version
+   > of @HaruNegami’s Fourier criterion. If a fixed positive start stays
+   > legal forever, the integral of the absolute value on your arc must
+   > grow at least as fast as $\sqrt{\log N}$. The lower bound survives
+   > any finite continuation with coefficients of modulus at most one.
+   >
+   > So for each fixed start it would suffice to find an unbounded
+   > sequence of horizons on which some such continuation gives
+   > $o(\sqrt{\log N})$. The pointwise upper bound remains open.
+   > There is also a constraint on estimates in terms of the least
+   > start alone. For most legal words the integral is already of order
+   > $\sqrt{\log m(W)}$ at the corresponding horizon, even at their
+   > least positive realisation.
 2. **Cite in the 8 January paper.** Use the [versioned comparison](../../cutoff-paper/NOVELTY.md)
    for L13807, L13817, L14199, L15067, L15069, L15445 and L15801.
    Give a citation at the exact step where it matters. Also retain

@@ -1,0 +1,3 @@
+12/19 K=3 windows=132 simple=95 inequalities=1584 positive_bounds=738
+41/65 K=4 windows=132 simple=60 inequalities=2112 positive_bounds=680
+53/84 K=5 windows=132 simple=47 inequalities=2640 positive_bounds=770
