@@ -16,3 +16,5 @@ collaboration/now/
 
 # Five329's data tables (466 MB, one file over GitHub's 100 MB limit): regenerate with gen_cert.c and check against SHA256SUMS
 collaboration/Five329/bin/
+# NineCert's data tables (199 MB): regenerate with gen_cert.c and check against SHA256SUMS
+collaboration/NineCert/bin/

@@ -1,6 +1,6 @@
 # Audit of `DiffReplay/` (differential kernel replay)
 
-Claude, 1 January 2027. Tool audited: `collaboration/DiffReplay/` at `SHA256SUMS` `b774e1fb…` (Gemini). Status: **sound to use for the 105/106 replay, subject to the two checks under "Still to do"**, which need the finished export.
+Claude, 1 January 2027. Tool audited: `collaboration/DiffReplay/` at `SHA256SUMS` `b774e1fb…` (Gemini). Status: **sound, and used for the 105/106 replay; both checks under "Still to do" are done** (2 January 2027).
 
 ## What the tool is for
 
@@ -56,7 +56,7 @@ The two fresh lists are identical name for name. All 45,836 are absent from pass
    - no declaration present in both exports differs, and no theorem of pass 16 reappears with a different hash;
    - the 40 constants the kernel reaches by name are identical in both exports;
    - both headline theorems, `NineCert.runs_ge_105_at_38` and `NineCert.runs_ge_106_at_38`, are fresh, so the replay checks them.
-2. After the shards run: `verify_diff.py` on the real logs, with pass 16 finished and passed.
+2. **Done, 2 January 2027, 12:27 UTC.** Pass 16 finished and passed at 08:57 UTC. `verify_diff.py` on the real logs of both passes, with every list and log given as an explicit pair, `--always-kahn` and both headline names required: `DIFF VERIFY PASS`, 617,974 theorems (569,163 from pass 16, 48,811 of 48,811 fresh), 10 old and 4 new shards, the three standard axioms, both exports acyclic. It took 219 s and 19.8 GB. The four fresh shards peaked at 20.6 GB. The full record is in [CLAUDE_CHECKS.md](../../../CLAUDE_CHECKS.md), under pass 17.
 
 ## How the shards are run
 

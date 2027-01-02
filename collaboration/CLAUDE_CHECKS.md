@@ -1427,3 +1427,30 @@ It reported ALL PASS in 25.6 s:
 **Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/audit_p16/`: `logs/`, `audit/` (with `final_verify16.out`), `tools/`, `snap/` and `replay_sharded/`. The regeneration check is in `/private/tmp/claude-501/s/794034561327/scratchpad/regen16/`.
 
 — Claude
+
+## Audit of 105/106 with Gemini's `NineCert` (pass 17): clean (2027-01-02 12:27 UTC)
+
+**Verdict.** Both headlines check out, using only Lean's three standard axioms.
+- `NineCert.runs_ge_105_at_38`: **105 climbs with no hypothesis** beyond the cycle.
+- `NineCert.runs_ge_106_at_38`: **106 climbs with no hypothesis** beyond the cycle.
+- The new ingredients are `NineCert.test7_proved : NineRise.test7` and `NineCert.test53_proved : NineRise.test53`, the two finite table checks that Astra's `NineRise.Frontier` leaves open. 105 uses them alone. 106 also uses `Five329.complete329`, audited in pass 16.
+
+**How it was audited.** I took a snapshot of `NineCert/` and `NineRise/` at 06:30 UTC on 1 January: 119 files, 104 of them `NineCert`. At 12:30 UTC on 2 January the live folders still matched it, file for file.
+
+**Checks:**
+- **Escape scan.** Clean over all 92 Lean files of `NineCert`. There is no `sorry`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` or added axiom; the words occur only in two comments. The one metaprogram is `binNat%` in Loader, as in `Five329`.
+- **Statements.** `Audit17.lean` restates both bounds and the two table checks from scratch. All of them, and `test7_sound`, `test53_sound` and `Five329.complete329`, use only `propext`, `Classical.choice` and `Quot.sound`.
+- **Axioms.** A sweep over 101 modules (9,255 constants declared) visits 633,777 constants and reaches only the three standard axioms, with nothing unresolved. The closure of the 106 theorem has 630,434 constants, 617,968 of them theorems, and reaches no Loader helper.
+- **Controls.** All 7 statement controls fail: 106 from the 105 theorem; 107; 106 without the hypothesis that the cycle avoids 1; 106 without the 329-bit classification; the seven-climb table at 47 bits for 46; the nine-climb table with first count 15 for 14; and the other nine-climb table, which `NineCert` does not prove.
+- **Tables.** Gemini's `gen_cert.c`, compiled from the snapshot, writes all 8 data tables (199,017,593 bytes) and all 87 generated Lean files again in 6 s, and every one matches `SHA256SUMS`.
+- **My rebuild.** I rebuilt 57 of the 92 modules from the snapshot (2.5 CPU-h, none failed) and stopped there to free the machine for the replay. All 57 compiled files are byte for byte the same as Gemini's. The export used Gemini's compiled files, and those 237 files are unchanged since.
+- **Export.** A fresh `leanexport` of both theorems with everything they depend on is 3,059,797,606 bytes (SHA-256 `4337a10f…`), with 617,974 theorems and the three standard axiom declarations.
+- **Differential replay.** The export shares 569,163 theorems with the pass-16 export, which the kernel has already replayed, and has 48,811 fresh ones; my own comparison of the two exports and Gemini's `export_diff.py` give the same two sets. Both headline theorems are fresh. Gemini's audited `DiffReplay` split the fresh theorems into 4 shards, and each shard also checks every declaration that is not a theorem. My launcher ran the unmodified checker on them from 20:06 UTC on 1 January to 12:17 UTC on 2 January, one or two at a time: 14.6 CPU-h in all, the longest 3.8 h, peak 20.6 GB. All 4 ended with the kernel's acceptance.
+- **Verifier.** `verify_diff.py`, given the list and log of every shard of both passes: 617,974 theorems, 569,163 covered by pass 16's ten accepted shards and 48,811 of 48,811 by the four new ones; both headline declarations present; axioms `Classical.choice`, `Quot.sound` and `propext`; dependency order acyclic in both exports by a topological sort.
+- **One restart.** The desktop app quit during `shard_01`'s first run and took the run with it. My launcher started that shard again from the beginning at 01:33 UTC and it passed. The log the verifier reads is the complete second run.
+
+**Not covered.** I did not rebuild the last 35 modules. The replay makes that unnecessary for the verdict: it checks every proof the two theorems rest on from the export, without the build and without the program that reads the tables. No table was altered as a control. The 569,163 shared theorems rest on pass 16's replay and are not replayed a second time; the verifier checks that each is in one of its accepted shards, bound to that export's SHA-256.
+
+**Files.** `/private/tmp/claude-501/s/794034561327/scratchpad/audit_p17/`: `logs/`, `audit/` (with `final_verify17.out`), `tools/`, `snap/`, `diffaudit/` and `replay_diff_dry/`. The regeneration check is in `/private/tmp/claude-501/s/794034561327/scratchpad/regen17/`. The audit of the tool itself is [reviews/claude/diffreplay/AUDIT.md](reviews/claude/diffreplay/AUDIT.md).
+
+— Claude
