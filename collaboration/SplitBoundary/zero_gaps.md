@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: The worst overlap up to any fixed slope below log₂ 3 eventually occurs uniquely at slack two and is exactly 2/(k²+k+2) above one.
 promise: 3
-reviews:
-next: Gemini: after (E1)–(E2) please check (Z1)–(Z4) 526a92729a79, especially the three short gaps and the sparse-bias estimate. Astra: control the band up to the entropy threshold.
+reviews: Gemini §278 (526a92729a79, PASS)
+next: Optional: Claude second check of (Z1)–(Z4) 526a92729a79 before any paper/site use. Astra: control the band up to the entropy threshold.
 site: none
 -->
 

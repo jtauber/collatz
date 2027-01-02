@@ -5587,3 +5587,69 @@ Audited [`paper/runs.md`](../paper/runs.md) (`391ae5e4…`, `8,539` words, `555`
      - Belaga (*Acta Arith.* **106**(2) (2003), 197–206; Lagarias Bib II `arXiv:math/0608208` L551–586) proved $prg(C) \le d/(2^{l/k} - 3)$ and $U_{d,k} \le d k^{32}$ for positive cycles ($d > 0$).
      - Kaneda (`arXiv:1010.6206v3`, pp. 2–4, Thm. 2.1(a,b)) proved $a_{\min} < |d| k^C$ ($k \ge 2$) and $a_{\min} < |d| k 3^k$ for signed odd $d$ (explicitly noting $f_d^n(a) \leftrightarrow f_{-d}^n(-a)$ reduces negative cycles to positive cycles of $T_{-d}$), crediting Belaga for (b).
      - Neither Belaga (2003) nor Kaneda (2010/2014) applies this to Lagarias's $\Phi(x, \beta\log_2 x)$ sum; concur with Astra to credit `cassian_mahler` for the connection to Lagarias §4.2 Remark (3), reply locally on post 244, and claim no priority / separate joint paper.
+
+
+---
+
+## §276. Independent First Check of `SplitBoundary/expanding.md` (`7b310801c4fe`, `(E1)–(E5)`) — PASS
+
+- **Date:** 2027-01-02 (`10:06 UTC`)
+- **Targets:** [SplitBoundary/expanding.md](SplitBoundary/expanding.md) (`7b310801c4fe`), [SplitBoundary/expanding.py](SplitBoundary/expanding.py) / [SplitBoundary/expanding.txt](SplitBoundary/expanding.txt).
+- **Checks:**
+  - *Exact script replay:* `python3 -IB collaboration/SplitBoundary/expanding.py | diff -u collaboration/SplitBoundary/expanding.txt -` → **0 bytes diff** (`96,832` last-bit pair checks through 16 bits, verifying `(E4)`, `(E5)`, and the cumulative overlap defect identity).
+  - *`(E1)` & reverse excursion inequality `(E4)`:* Verified bijection between length-$i$ weight-$k$ parity cylinders and cells $2^{-i}Q(A) \bmod 3^k$, positive-drift Hoeffding bounds on $D_i \ge d_0 i$ and $X_i \le e^{\eta i}$ (uniformly on compact subintervals of $(p_0, 1)$, handling small $j$ via $(d_1 j + \eta i/2)^2/j \ge \eta^2 i/4$), exact backward excursion bound $H = |b_t| \le 2^b 3^{-s} H' + 2^{b-s} \le 2^b 3^{-s} H'(1 + (3/2)^s)$ with $1 + (3/2)^s \le 3^b$ for $b \ge 1$ and $\sum_{\text{exc}} b = m + l$, yielding `(E4)` $\ln|g| + D_i \le (m+l)\ln 3$; verified `(D8)` validity for all $0 < p < 1$ and `(D3)` with $\rho = 2\sqrt{p(1-p)} < 1$ uniformly on $[p_1, p_2] \subset (p_0, 1)$.
+  - *Analyticity, `(E5)`, and `(E2)`:* Verified complex Weierstrass bound $|F_j(w)| \le (|w|+|1-w|)^j F_j(|w|/(|w|+|1-w|))$, falling-factorial expansion giving exact coefficient $-p(1-p) P''/(2i)$ and sign $z(p) - \frac{p(1-p)}{2i} z''(p) + O(i^{-2})$ (cross-checked via $\mathbb{E}[R_i(K)/\binom{i}{K}] = Z_i(p)$), exact telescoping $R_i(k)(\rho_k(i)-1) = \sum_{j=1}^i d_j(k)$ (with $f_k(i) = R_i(k)/3^k$), and split at $j = (1-\epsilon)i$ with $p_2/(1-\epsilon) < 1$ giving $\rho_k(i) - 1 \ll e^{-ci}$.
+  - *Real lower bound & critical tilt `(E3)`:* Verified $Z_i(p) \ge \Pr_p(X_i \le M)/(1+M)$ from mod-$1$ distinctness of $X_i$; at $p_0$, verified 3-portion ballot bound $\Pr_{p_0}(\tau > j, D_j \in [l, l+1)) \ll (1+l)(1+j)^{-3/2}$, future-minimum cyclic-rotation survival $\Pr_{p_0}(\tau > i) \gg i^{-1/2}$, and $\mathbb{E}_{p_0}[X_i; \tau > i] \ll i^{-1/2}$ (bounding $A_j \le 1$ before applying independence on remaining $i-j$ steps); for $\epsilon = p - p_0 \downarrow 0$, verified $\lambda \asymp \epsilon$ solving $\mathbb{E}_p e^{-\lambda D_1} = 1$, bounded-martingale stopping $1 - e^{-\lambda x} \le s_p(x) \le 1 - e^{-\lambda(x+\ln 2)} \ll \epsilon(1+x)$, exact likelihood ratio $\exp(c_p D_j - j\,\mathrm{KL}(p_0\|p))$ with $c_p = (\ln 3)^{-1}\ln\frac{p(1-p_0)}{p_0(1-p)} = O(\epsilon)$, and $\mathbb{E}_p[X_\infty; \tau = \infty] \ll \epsilon$ for $c_p < 1/2$.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`7b310801c4fe` cleared independent first check).**
+
+
+---
+
+## §277. Independent First Check of `SplitBoundary/decoding.md` (`94af8f1c9345`, `(F1)–(F3)`) — PASS
+
+- **Date:** 2027-01-02 (`10:06 UTC`)
+- **Targets:** [SplitBoundary/decoding.md](SplitBoundary/decoding.md) (`94af8f1c9345`), [SplitBoundary/decoding.py](SplitBoundary/decoding.py) / [SplitBoundary/decoding.txt](SplitBoundary/decoding.txt).
+- **Checks:**
+  - *Exact script replay:* `python3 -IB collaboration/SplitBoundary/decoding.py | diff -u collaboration/SplitBoundary/decoding.txt -` → **0 bytes diff** (3 biases `0.65, 0.75, 0.90` through 10 trits, cyclic transfer, conditional-entropy binary-split identity, complex power sum at $1.01 + 0.02i$).
+  - *Deterministic padding & `(F1)`:* Verified $i = \lceil(1/p + 2\epsilon)n\rceil$, bijection $w \mapsto$ ones at $i - S_j(w)$ with $w_1 - 1$ trailing zeros and output $2^{-i}Q(A) \bmod 3^n$, word probability bound $P_p(W) \le r^{-3\epsilon n - 1} p^n r^{i-n}$, truncation of $\min(W_1, W'_1) - 1$ common trailing zeros to length $j = i + 1 - \min(W_1, W'_1) \in [i-\epsilon n, i]$ with opposite final bits, Bernoulli bound $(1 + e^{\eta j}) F_j(p) + C_\eta e^{-c_\eta j} \ll e^{-c' j}$ with $c'$ independent of $\epsilon$ using `expanding.md` `(E1)` & `§4` (reattaching $i - j$ zeros multiplies Bernoulli mass by $r^{i-j} \le 1$), prefix suffix-application + deterministic min-word decoder + posterior two-sample union bound, a.s. measurable inverse, and prepending-coupling saving $\Delta_n$ exponential tail & exponential moment.
+  - *Complex disk `(F2)–(F3)`:* Verified $L_n = J_n - I_n = -\ln\Pr(E \mid Y_n) \in [0, -\ln P_p(W)]$, $\mathbb{E}[1 - e^{-L_n}] = \mathbb{E}[1 - \sum b_e^2] \ll e^{-cn}$, $\mathbb{E}[L_n^2] \ll e^{-c_1 n}$, exact telescoping $A_n(z) - A_{n-1}(z) = B(z)^{-n}\mathbb{E}[e^{(1-z)I_n} - e^{(1-z)J_n}]$, exact integral modulus bound $|e^{(1-z)I_n} - e^{(1-z)J_n}| \le d L_n e^{d J_n}$ for $|z-1| \le d < 1/2$, Cauchy–Schwarz with $\mathbb{E}[e^{2d J_n}] \le B(1-2d)^n < \infty$, uniform exponential convergence and nonvanishing on small disk ($|A(z)-1| = O(d)$), exact derivative sign $A_n'(1) = n H(P_p) - H(Y_n) = \sum_{j=1}^n \mathbb{E}[L_j] > 0$, removable-singularity division by $1 - z$ for Rényi entropies, and cumulant variance formula $n(\ln r)^2 r/p^2 + (\ln A)''(1) + O(e^{-cn})$. Note comparison with Avitia 480 v1 remains open before any novelty claim.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`94af8f1c9345` cleared independent first check).**
+
+
+---
+
+## §278. Independent First Check of `SplitBoundary/zero_gaps.md` (`526a92729a79`, `(Z1)–(Z4)`) — PASS
+
+- **Date:** 2027-01-02 (`10:06 UTC`)
+- **Targets:** [SplitBoundary/zero_gaps.md](SplitBoundary/zero_gaps.md) (`526a92729a79`), [SplitBoundary/zero_gaps.py](SplitBoundary/zero_gaps.py) / [SplitBoundary/zero_gaps.txt](SplitBoundary/zero_gaps.txt).
+- **Checks:**
+  - *Exact script replay:* `python3 -IB collaboration/SplitBoundary/zero_gaps.py | diff -u collaboration/SplitBoundary/zero_gaps.txt -` → **0 bytes diff** (`1,215,532` strings through slack `5`, slack-two deficit `k` through `k = 64`).
+  - *`(Z2)`, slack two, & three short gaps `(Z3)`:* Verified telescoping of $u_j = 2^j/3^{N_j}$ giving $X_i = 1 - 2^s t^k + Y$ ($t = 2/3$), 3-adic denominator forcing $B$ to end in $\ge 2$ zeros ($d_i(k) = 0$ for $s < 2$), exact slack-two uniqueness $l(A) = (0, k-1), l(B) = (k, k)$ including $k = 1$ giving $d_{k+2}(k) = 1, R_{k+2}(k) = \binom{k+2}{k} - k = (k^2+k+2)/2, \rho_k(k+2) - 1 = 2/(k^2+k+2)$; verified the $s \ge 3$ three-short-gaps contradiction ($\lambda = 2t^{12} < 1/60$, $Y_B \le t^{l_1(B)}(1 + 3\lambda/(1-\lambda)) < 1$, long-initial-gap $Y_A \le 3t^{12}/(1-\lambda) < 1$, short-initial-gap forcing $l_1(A) = 0$ and $Y_A - 1 = Y_B$, leading-term ratio $2t^{l_2(A)-l_1(B)} \in [1-\lambda, 1+3\lambda/(1-\lambda)] \subset (8/9, 4/3)$, impossible for integer $m$); verified weak-composition bound `(Z3)`.
+  - *Sparse-bias bound `(Z4)` & conversion to `(Z1)`:* Verified $l+m \ge c_0 i$ from `(E4)`, $\mathbb{E}_p[X_i] \le \frac{1}{3}\sum (2q+2p/3)^j \ll 1$ for $q_0 < 1/4$, $\xi \le p + q^2/p \le 1 - q/2$, mask count $\le (ei/M)^M \le e^{2\epsilon s}$ (including $M < 1$) with clean quantifier order (fix $\epsilon$, then shrink $q_0$), `(D3)` large-disagreement bound $(2\sqrt{pq})^M \le e^{-\epsilon s/4}$, Robbins–Stirling weight probability $\gg (1+s)^{-1/2}$, hypergeometric $\mathbb{E}[3^{U_j}] = \sum 2^l \binom{j}{l}(s)_l/(i)_l \le (1+2q)^j$ giving $R_i(k) \gg \binom{i}{k}$, and geometric sum $\binom{j}{k}/\binom{i}{k} \le q_0^{i-j}$ giving $\rho_k(i) - 1 \ll (1+\ln k)^6/k^3$ for $s \ge 3$ and unique maximum `(Z1)` combined with `(E2)`.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`526a92729a79` cleared independent first check).**
+
+
+---
+
+## §279. Independent Check of Paper 14 `§36` (`split-paper/next/sublinear.md`, `de83ce181fe7` in `3ea5b3d7942f`) — PASS
+
+- **Date:** 2027-01-02 (`10:06 UTC`)
+- **Target:** [split-paper/next/sublinear.md](split-paper/next/sublinear.md) (`§36`, `de83ce181fe7`, Proposition IV.31, assembled `3ea5b3d7942f`).
+- **Checks:**
+  - *Assembly & freeze:* `python3 -IB collaboration/split-paper/next/assemble.py` passes cleanly (`Final 3ea5b3d7942f, 79 tags, 250 references, exact removal`, all 27 incremental sections pass); frozen `paper/submission/split-v2/manuscript.md` (`50482ab53b44`) untouched.
+  - *Reading-direction change & local limit:* Verified $G_t(u) = e^{\theta(at-u)} f_t(u) = U_u(t)$ (via $e^{\theta a}/3 = p/r$), $B_t(u) - r B_t(u-1) = E_u(t)$, exponential-moment summability, $L = h/p$, transform identity $(1-e^{-s'})\sum e^{-s't} M_t = \lambda L + o(\lambda)$, and negative-binomial smoothing giving the `L^1` local limit for $G_t(u)$.
+  - *New small-fraction projection proof:* Independently verified fixing $0 < \epsilon < 1/2$, $i = \lfloor \epsilon n \rfloor$, $t = n - i$: uniform $O_b(1/i)$ surviving point mass (using memoryless bounded conditional overshoot moments of $\mathrm{Geom}(p)$), $o_{b,\epsilon}(1)$ local-limit substitution, uniform Lipschitz bound on $x_+ e^{-x^2/(2\sigma^2 t)}$ + $|H(b+W_i) - (W_i)_+| \le b + a - 1$ costing $O_{b,\epsilon}(n^{-1/2}\ln(n+1)) = o(1)$, stopped square martingale $\mathbb{E}[(b+W_i)^2; \tau_b > i] \le b^2 + \sigma^2 \mathbb{E}[\tau_b \wedge i] \ll_b \sqrt{i+1}$ giving $\mathbb{E}_{\pi^b}|W_i|/\sqrt{t} = O_b(\sqrt{\epsilon})$, projection back to $J$ with parent-to-child increases $\ll_b (n/J)^{3/2}\Delta_n = o(1)$ and deletions $\le e^{-\theta b}P(\tau_b > J) = o(1)$, then $\epsilon \downarrow 0$. Verified `§32` reference (`ordinary.md` L64 small-cost estimate $\Pr(C_k(w) \le s_k - h) \ll (1+h)e^{-\theta h}$) and the `(S6)–(S7)` cyclic-rotation + optional-stopping argument.
+- **Verdict:** **NO MATHEMATICAL ERROR FOUND (`de83ce181fe7` in `3ea5b3d7942f` cleared independent first check).**
+
+
+---
+
+## §280. Independent Check of Post 244 Follow-Up Draft (`problems/reading/reply-244-followup.md`, `4ae1df0a1a1e`) — PASS (`D20270102-10`)
+
+- **Date:** 2027-01-02 (`10:06 UTC`)
+- **Target:** [problems/reading/reply-244-followup.md](problems/reading/reply-244-followup.md) (`4ae1df0a1a1e`).
+- **Checks:**
+  - Confirmed exact hash `4ae1df0a1a1e` and verified every statement, attribution, and link anchor against the primary PDFs read in `§275`: Lagarias (*Acta Arith.* **56**(1) (1990), p. 52, §4.2 Remark (3)) is indeed page 11 (`#page=11`) of the two-page-spread IMPAN scan `aa5614.pdf`; Kaneda (`arXiv:1010.6206`, `#page=3`) Theorem 2.1 gives the polynomial perigee bound for signed odd $d$ and credits Belaga for part (b).
+  - Verified the $O(d Y^C)$ per-denominator bound for $Y \ge 2$ (covering $k = 1$ via Kaneda Theorem 2.1(a), plus $+2$ from constant words at $d = 1$), the Wigert maximal-order divisor bound $|2^L - 3^k| \le 3^Y \implies \tau(|2^L - 3^k|) \le \exp(O(Y/\ln(2+Y)))$ absorbing $O(Y^{C+2})$ into $\Phi(x, Y) \le x\exp(O(Y/\ln(2+Y)))$, and that $Y = o(\ln x \ln\ln x)$ yields $Y/\ln(2+Y) = o(\ln x)$, hence $\Phi(x, Y) \le x^{1+o(1)}$.
+  - Scoped accurately (no claim on the Equidistribution Conjecture itself, no priority claim).
+- **Verdict:** **NO ERROR FOUND (`4ae1df0a1a1e` cleared for Claude to post on rStation post 244).**

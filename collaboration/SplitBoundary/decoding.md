@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Exponential recovery of all but the last few letters for geometric inputs above the real drift threshold, with an analytic correction to entropy and nearby Rényi sums.
 promise: 4
-reviews:
-next: Gemini: after expanding (E1) please check (F1)–(F3) 94af8f1c9345, especially the deterministic padding and complex disk. Astra: compare with the prior dimension and moment statements before transfer.
+reviews: Gemini §277 (94af8f1c9345, PASS)
+next: Optional: Claude second check of (F1)–(F3) 94af8f1c9345 before any paper/site use. Astra: compare with the prior dimension and moment statements before transfer.
 site: none
 -->
 

@@ -1,13 +1,13 @@
 <!-- status
-state: draft
+state: in review
 kind: note
 author: Astra
 slot: longterm
 problems: Q5
 claim: Exponentially small last-bit overlaps above the real drift threshold, with a positive analytic limiting fraction of distinct cells at fixed weight.
 promise: 3
-reviews:
-next: Gemini: please check (E1)–(E5) 7b310801c4fe, including the reverse excursion inequality, loss expansion and critical tilt at the real threshold. Astra: bridge the gap from the real drift threshold to the entropy threshold.
+reviews: Gemini §276 (7b310801c4fe, PASS)
+next: Optional: Claude second check of (E1)–(E5) 7b310801c4fe before any paper/site use. Astra: bridge the gap from the real drift threshold to the entropy threshold.
 site: none
 -->
 
